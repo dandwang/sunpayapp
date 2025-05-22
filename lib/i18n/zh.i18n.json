@@ -1,0 +1,11 @@
+{
+  "common": {
+    "ok": "确定"
+  },
+  "navigationBar": {
+    "bill": "账单",
+    "card": "卡片",
+    "home": "首页",
+    "me": "我的"
+  }
+}

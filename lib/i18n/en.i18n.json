@@ -1,0 +1,11 @@
+{
+  "common": {
+    "ok": "OK"
+  },
+  "navigationBar": {
+    "bill": "",
+    "card": "",
+    "home": "",
+    "me": ""
+  }
+}
