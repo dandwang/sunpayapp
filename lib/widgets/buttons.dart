@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../common/providers/countdown.dart';
 import '../common/extensions/duration.dart';
 
-class BottomFloatingButton extends ConsumerWidget {
+class ActionButton extends ConsumerWidget {
   final EdgeInsets margin;
   final VoidCallback? onPressed;
   final Widget child;
 
-  const BottomFloatingButton({
+  const ActionButton({
     super.key,
     this.margin = EdgeInsets.zero,
     this.onPressed,
@@ -42,26 +42,68 @@ class VerificationCodeButton extends ConsumerWidget {
   const VerificationCodeButton({super.key, required this.preCountdownHandler});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return switch (ref.watch(countdownProvider)) {
-      final remainingDuration? => Padding(
-        padding: const EdgeInsets.only(right: 16),
-        child: Text('${remainingDuration.inRoundedSeconds}s'),
+  Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(
+    countdownProvider,
+  )) {
+    final remainingDuration? => Padding(
+      padding: const EdgeInsets.only(right: 16),
+      child: Text('${remainingDuration.inRoundedSeconds}s'),
+    ),
+    null => Padding(
+      padding: const EdgeInsets.only(right: 4),
+      child: TextButton(
+        onPressed: () async {
+          final shouldStartCountdown = await preCountdownHandler.call();
+          if (shouldStartCountdown) {
+            ref
+                .read(countdownProvider.notifier)
+                .start(const Duration(seconds: 60));
+          }
+        },
+        child: const Text('获取验证码'),
       ),
-      null => Padding(
-        padding: const EdgeInsets.only(right: 4),
-        child: TextButton(
-          onPressed: () async {
-            final shouldStartCountdown = await preCountdownHandler.call();
-            if (shouldStartCountdown) {
-              ref
-                  .read(countdownProvider.notifier)
-                  .start(const Duration(seconds: 60));
-            }
-          },
-          child: const Text('获取验证码'),
+    ),
+  };
+}
+
+class ColumnButton extends ConsumerWidget {
+  final String icon;
+  final String text;
+  final double spacing;
+  final VoidCallback? onPressed;
+  final Color? backgroundColor;
+  final BorderSide? borderSide;
+  final OutlinedBorder? shape;
+
+  const ColumnButton({
+    super.key,
+    required this.icon,
+    required this.text,
+    this.spacing = 6,
+    this.onPressed,
+    this.backgroundColor,
+    this.borderSide,
+    this.shape,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => TextButton(
+    onPressed: onPressed,
+    style: TextButton.styleFrom(
+      backgroundColor: backgroundColor,
+      side: borderSide,
+      shape: shape,
+    ),
+    child: Column(
+      children: [
+        Image.asset(icon),
+        SizedBox(height: spacing),
+        Text(
+          text,
+          style: Theme.of(context).textTheme.labelMedium!,
+          textAlign: TextAlign.center,
         ),
-      ),
-    };
-  }
+      ],
+    ),
+  );
 }

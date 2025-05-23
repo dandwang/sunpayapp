@@ -23,12 +23,11 @@ void main() {
   runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
-      LocaleSettings.useDeviceLocale(); 
       runApp(
         ProviderScope(
           overrides: await _overrides(),
-          child: _overlay(
-            child: TranslationProvider(
+          child: TranslationProvider(
+            child: _overlay(
               child: const ToastificationWrapper(child: _App()),
             ),
           ),
@@ -72,7 +71,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     // The following providers should be alive through the app lifecycle
     ref.watch(localeProvider);
     ref.watch(meProvider);
-    
+
     return MaterialApp.router(
       title: appName,
       locale: TranslationProvider.of(context).flutterLocale,

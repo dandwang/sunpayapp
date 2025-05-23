@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/values.dart';
 import '../providers/objects.dart' show CountryCodeFamilies, countryCodeProvider;
-import '../widgets/buttons.dart' show BottomFloatingButton, VerificationCodeButton;
+import '../widgets/buttons.dart' show ActionButton, VerificationCodeButton;
 import '../widgets/input.dart';
 import '../providers/me.dart';
 
@@ -88,7 +88,7 @@ class LoginPage extends ConsumerWidget {
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: BottomFloatingButton(
+      floatingActionButton: ActionButton(
         onPressed:
             enabled
                 ? () {

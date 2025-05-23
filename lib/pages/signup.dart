@@ -200,7 +200,7 @@ class _FloatingBottom extends ConsumerWidget {
             ),
           ],
         ),
-        BottomFloatingButton(
+        ActionButton(
           onPressed:
               enabled
                   ? () {

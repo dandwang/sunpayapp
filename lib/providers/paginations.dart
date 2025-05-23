@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../models/order.dart';
 import '../models/paginations.dart';
 import '../models/product.dart';
-import '../utils/handlers.dart' show deferToThrowException;
+import '../utils/misc.dart' show delayThrowingException;
 import 'apis.dart';
 
 part 'paginations.g.dart';
@@ -24,7 +24,7 @@ class ProductPagination extends _$ProductPagination {
   }
 
   Future<void> loadMore() async {
-    await deferToThrowException(() async {
+    await delayThrowingException(() async {
       final lastPagination = state.requireValue;
       final pagination = await ref.read(
         apiGetProductPaginationProvider(
@@ -48,7 +48,7 @@ class OrderPagination extends _$OrderPagination {
   }
 
   Future<void> loadMore() async {
-    await deferToThrowException(() async {
+    await delayThrowingException(() async {
       final lastPagination = state.requireValue;
       final pagination = await ref.read(
         apiGetOrderPaginationProvider(

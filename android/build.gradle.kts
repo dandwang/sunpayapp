@@ -3,6 +3,16 @@ allprojects {
         google()
         mavenCentral()
     }
+    // WORKROUND: namespace not specified 
+    subprojects {
+        afterEvaluate {
+            extensions.configure<com.android.build.gradle.BaseExtension> {
+                if (namespace == null) {
+                    namespace = project.group.toString()
+                }
+            }
+        }
+    }
 }
 
 val newBuildDir: Directory = rootProject.layout.buildDirectory.dir("../../build").get()
