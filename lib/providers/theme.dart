@@ -39,7 +39,7 @@ ThemeData theme(Ref ref) {
       ),
       bodyMedium: TextStyle(
         color: AppColors.text,
-        fontSize: 14,
+        fontSize: 15,
         fontWeight: FontWeight.normal,
       ),
       bodySmall: TextStyle(

@@ -296,7 +296,7 @@ class _Settings extends ConsumerWidget {
             leading: const Text('个人资料'),
             trailing: const Icon(Icons.keyboard_arrow_right),
             onTap: () {
-              print('password');
+              ref.read(meProvider.notifier).logout();
             },
           ),
         ],

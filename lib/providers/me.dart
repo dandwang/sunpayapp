@@ -75,24 +75,24 @@ class Me extends _$Me {
     }
   }
 
-  // Future<void> logout() async {
-  //   final confirmed =
-  //       await showClosableDialog(
-  //         titleText: t.providers.tips,
-  //         contentText: t.providers.signOutTips,
-  //         confirmButtonText: t.providers.confirm,
-  //       );
-  //   if (confirmed ?? false) {
-  //     try {
-  //       await ref.read(apiLogoutProvider.future);
-  //     } catch (e) {
-  //       // allow user to logout anyway
-  //     }
-  //     ref.read(equipmentIdProvider.notifier).clear();
-  //     ref.read(accessTokenProvider.notifier).setAccessToken(null);
-  //     ref.read(routerProvider).goNamed(AppRoute.login.name);
-  //   }
-  // }
+  Future<void> logout() async {
+    // final confirmed =
+    //     await showClosableDialog(
+    //       titleText: t.providers.tips,
+    //       contentText: t.providers.signOutTips,
+    //       confirmButtonText: t.providers.confirm,
+    //     );
+    // if (confirmed ?? false) {
+    //   try {
+    //     await ref.read(apiLogoutProvider.future);
+    //   } catch (e) {
+    //     // allow user to logout anyway
+    //   }
+      // ref.read(equipmentIdProvider.notifier).clear();
+      ref.read(accessTokenProvider.notifier).set(null);
+      ref.read(routerProvider).goNamed(AppRoute.login.name);
+    // }
+  }
 
   void reload() {
     logger.d('MeProvider reload');

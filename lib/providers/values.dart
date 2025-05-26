@@ -7,17 +7,36 @@ part 'values.g.dart';
 enum InputFamilies {
   general,
   signupPhoneNumber,
-  signupVerificationCode,
+  verificationCode,
   loginPhoneNumber,
-  loginVerificationCode,
+  loginPassword,
   invitationCode,
+  setName,
+  setPassword,
+  setPinCodeFirst,
+  setPinCodeAgain,
+  forgotPasswordPhoneNumber,
+  pinCodeVerify,
 }
 
-enum StringValueFamilies { general }
+enum StringValueFamilies { 
+  general,
+  setPincodeError
+}
 
 enum IntValueFamilies { general }
 
-enum BoolValueFamilies { general, userAgreementChecked }
+enum BoolValueFamilies { 
+  general, 
+  userAgreementChecked,
+  signinPasswordVisible,
+  signinLoading,
+  signupLoading,
+  setNameLoading,
+  setNamePasswordVisible,
+  setPinCodeFirst,
+  setPinCodeLoading,
+}
 
 @riverpod
 class Input extends _$Input {

@@ -36,6 +36,9 @@ void main() {
     },
     (e, st) {
       final errorMessage = e is DioException ? '${e.message}' : '$e';
+      if (kDebugMode) {
+        debugPrint(errorMessage);
+      }
       showToast(errorMessage, type: ToastType.error);
     },
   );
@@ -103,7 +106,7 @@ Future<List<Override>> _overrides() async {
   );
   if (kDebugMode) {
     // await sharedPrefs.writeAccessToken(null);
-    await sharedPrefs.saveAccessToken('AccessToken666');
+    // await sharedPrefs.saveAccessToken('AccessToken666');
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 

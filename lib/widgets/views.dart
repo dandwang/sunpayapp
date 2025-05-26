@@ -1,4 +1,7 @@
+import 'package:auto_size_text/auto_size_text.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:sunpay/utils/colors.dart';
 
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
@@ -42,5 +45,133 @@ class ErrorView extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class TitleTile extends StatelessWidget {
+  const TitleTile(this.value, { super.key });
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: 5,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AutoSizeText(
+          value,
+          style: TextStyle(fontSize: 28, color: AppColors.text),
+          maxLines: 1,
+        ),
+        Container(
+          width: 22,
+          height: 4,
+          decoration: BoxDecoration(
+            color: AppColors.primary,
+            borderRadius: BorderRadius.circular(4),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// 该控件支持标题, 不支持定制样式
+class TextInputView extends StatelessWidget {
+  const TextInputView({
+    super.key,
+    this.margin = const EdgeInsets.symmetric(horizontal: 15),
+    this.title,
+    required this.placeholder,
+    this.initialValue,
+    this.errorText,
+    this.leading,
+    this.trailing,
+    this.readOnly = false,
+    this.obscureText = false,
+    this.keyboardType,
+    this.textInputAction,
+    required this.onChanged
+  });
+  /// Geometry
+  final EdgeInsetsGeometry? margin;
+  /// Strings
+  final String? title;
+  final String placeholder;
+  final String? initialValue;
+  final String? errorText;
+  /// Widgets
+  final Widget? leading;
+  final Widget? trailing;
+  /// Others
+  final bool readOnly;
+  final bool obscureText;
+  final TextInputAction? textInputAction;
+  final TextInputType? keyboardType;
+  /// Callbacks
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = Theme.of(context).textTheme.bodyMedium;
+    final greyTextStyle = textStyle?.copyWith(
+      color: AppColors.grey8F
+    );
+
+    Widget child = Container(
+      height: 44,
+      decoration: BoxDecoration(
+        color: AppColors.greyF6,
+        borderRadius: BorderRadius.circular(6),
+        border: errorText != null
+          ? Border.all(color: Colors.red)
+          : null
+      ),
+      child: Row(
+        children: [
+          if (leading != null) leading!,
+          Expanded(
+            child: CupertinoTextField(
+              readOnly: readOnly,
+              obscureText: obscureText,
+              decoration: null,
+              onChanged: onChanged,
+              placeholder: placeholder,
+              placeholderStyle: greyTextStyle,
+              style: textStyle,
+              clearButtonMode: OverlayVisibilityMode.editing,
+              textInputAction: textInputAction,
+              keyboardType: keyboardType,
+            ),
+          ),
+          if (trailing != null) 
+            trailing!
+          else
+            const SizedBox(width: 5,)
+        ],
+      ),
+    );
+
+    child = Column(
+      spacing: 5,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (title != null) Text(title!, style: textStyle),
+        child,
+        if (errorText != null)
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              errorText!, 
+              style: textStyle?.copyWith(color: Colors.red),
+              textAlign: TextAlign.right,
+            ),
+          ),
+      ],
+    );
+    if (margin != null) {
+      child = Padding(padding: margin!, child: child,);
+    }
+    return child;
   }
 }

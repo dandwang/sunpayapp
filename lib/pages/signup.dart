@@ -1,7 +1,10 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/widgets/views.dart';
 
 import '../models/web.dart';
 import '../providers/me.dart';
@@ -16,207 +19,156 @@ class SignupPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final countryCode = ref.watch(
-      countryCodeProvider(CountryCodeFamilies.selected),
-    );
+    final textStyle = Theme.of(context).textTheme.bodyMedium;
     return Scaffold(
-      appBar: AppBar(title: const Text('注册')),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          shrinkWrap: true,
+      extendBodyBehindAppBar: true,
+      resizeToAvoidBottomInset: false,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        actions: [
+          CupertinoButton(
+            onPressed: () {}, 
+            child: Row(
+              spacing: 5,
+              children: [
+                Image.asset('assets/earth.png'),
+                Text('English', style: textStyle?.copyWith(color: AppColors.grey8F),),
+                Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
+              ],
+            ),
+          ),
+        ],
+      ),
+      body: GestureDetector(
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              alignment: Alignment.topCenter,
+              fit: BoxFit.fitWidth,
+              image: AssetImage('assets/sign_bg.png'),
+            ),
+          ),
+          child: SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SignupLogo(),
+                const SizedBox(height: 30),
+                _PhoneNumberInput(),
+                _Agreement(),
+                const SizedBox(height: 50),
+                _SubmitButton(),
+              ],
+            ),
+          ),
+        ),
+      )
+    );
+  }
+}
+
+class _SignupLogo extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.asset('assets/sign_logo.png'),
+          TitleTile('Sign Up'),
+        ],
+      ),
+    );
+  }
+}
+
+class _PhoneNumberInput extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = inputProvider(InputFamilies.signupPhoneNumber);
+    ref.listen(provider, (_, __) {});
+    return TextInputView(
+      title: 'Phone Number',
+      placeholder: 'Enter phone number', 
+      keyboardType: TextInputType.phone,
+      leading: TextButton(
+        onPressed: () {}, 
+        child: Row(
           children: [
-            _subtitle(text: '手机号'),
-            _inputDecorator(
-              child: Row(
-                children: [
-                  CountryCodePicker(
-                    onChanged: (value) {
-                      ref
-                          .read(
-                            countryCodeProvider(
-                              CountryCodeFamilies.selected,
-                            ).notifier,
-                          )
-                          .set(value);
-                    },
-                    initialSelection: countryCode?.dialCode,
-                    favorite: ['+84'],
-                  ),
-                  Expanded(
-                    child: InputWidget(
-                      inputProvider: inputProvider(
-                        InputFamilies.signupPhoneNumber,
-                      ),
-                      hintText: '请输入手机号',
-                      updateProviderOnChanged: true,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            _spacer,
-            _subtitle(text: '验证码'),
-            _inputDecorator(
-              child: Row(
-                children: [
-                  Expanded(
-                    child: InputWidget(
-                      inputProvider: inputProvider(
-                        InputFamilies.signupVerificationCode,
-                      ),
-                      hintText: '请输入验证码',
-                      updateProviderOnChanged: true,
-                    ),
-                  ),
-                  VerificationCodeButton(
-                    preCountdownHandler: () => Future.value(true),
-                  ),
-                ],
-              ),
-            ),
-            _spacer,
-            _subtitle(text: '邀请码'),
-            _inputDecorator(
-              child: InputWidget(
-                inputProvider: inputProvider(InputFamilies.invitationCode),
-                hintText: '请输入邀请码（非必填）',
-              ),
-            ),
-            _spacer,
-            ListTileTheme(
-              controlAffinity: ListTileControlAffinity.leading,
-              horizontalTitleGap: 0.0,
-              child: CheckboxListTile(
-                title: Row(
-                  children: [
-                    const Text('勾选代表同意'),
-                    TextButton(
-                      onPressed: () {
-                        context.pushNamed(
-                          AppRoute.web.name,
-                          extra: const Web(
-                            title: '用户协议',
-                            url: 'https://baidu.com',
-                          ),
-                        );
-                      },
-                      style: ButtonStyle(
-                        padding: WidgetStateProperty.all(EdgeInsets.zero),
-                      ),
-                      child: const Text(
-                        '用户协议',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                contentPadding: const EdgeInsets.all(0),
-                value: ref.watch(
-                  boolValueProvider(BoolValueFamilies.userAgreementChecked),
-                ),
-                onChanged:
-                    (value) => ref
-                        .read(
-                          boolValueProvider(
-                            BoolValueFamilies.userAgreementChecked,
-                          ).notifier,
-                        )
-                        .set(value ?? false),
-              ),
-            ),
+            Text('+852', style: Theme.of(context).textTheme.bodyMedium,),
+            Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
           ],
         ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: const _FloatingBottom(),
+      onChanged: (text) {
+        ref.read(provider.notifier).set(text);
+      }
     );
   }
-
-  Widget _inputDecorator({required Widget child}) => Container(
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: child,
-  );
-
-  Widget _subtitle({required String text}) =>
-      ListTile(title: Text(text), contentPadding: EdgeInsets.zero);
-
-  Widget get _spacer => const SizedBox(height: 8);
 }
 
-class _FloatingBottom extends ConsumerWidget {
-  const _FloatingBottom();
-
+class _Agreement extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final countryCode = ref.watch(
-      countryCodeProvider(CountryCodeFamilies.selected),
+    final textStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: AppColors.grey8F
     );
-    final phoneNumber = ref.watch(
-      inputProvider(InputFamilies.signupPhoneNumber),
+    final loading = ref.watch(boolValueProvider(BoolValueFamilies.signupLoading));
+
+    final provider = boolValueProvider(BoolValueFamilies.userAgreementChecked);
+    final agreed = ref.watch(provider);
+    final color = agreed ? AppColors.primary : AppColors.grey8F;
+    return CupertinoButton(
+      padding: EdgeInsets.zero,
+      sizeStyle: CupertinoButtonSize.small,
+      child: Row(
+        spacing: 5,
+        children: [
+          const SizedBox(width: 15,),
+          if (agreed)
+            Icon(Icons.check_circle, size: 14, color: color,)
+          else
+            Icon(Icons.circle_outlined, size: 14, color: color,),
+          Text('Agree to the user agreement', style: textStyle,)
+        ],
+      ), 
+      onPressed: () {
+        if (loading) {
+          return;
+        }
+        ref.read(provider.notifier).set(!agreed);
+      },
     );
-    final verificationCode = ref.watch(
-      inputProvider(InputFamilies.signupVerificationCode),
-    );
-    final invitationCode = ref.watch(
-      inputProvider(InputFamilies.invitationCode),
-    );
-    final userAgreementChecked = ref.watch(
-      boolValueProvider(BoolValueFamilies.userAgreementChecked),
-    );
-    final enabled =
-        countryCode != null &&
-        phoneNumber.isNotEmpty &&
-        verificationCode.isNotEmpty &&
-        userAgreementChecked;
-    return ListView(
-      shrinkWrap: true,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text('已有账号，'),
-            TextButton(
-              onPressed: () {
-                context.pushNamed(AppRoute.login.name);
-              },
-              style: ButtonStyle(
-                padding: WidgetStateProperty.all(EdgeInsets.zero),
-              ),
-              child: const Text(
-                '立即登录',
-                style: TextStyle(
-                  decoration: TextDecoration.underline,
-                  decorationColor: Colors.blueAccent,
-                  decorationThickness: 2,
-                ),
-              ),
-            ),
-          ],
-        ),
-        ActionButton(
-          onPressed:
-              enabled
-                  ? () {
-                    ref
-                        .read(meProvider.notifier)
-                        .signup(
-                          countryCode: countryCode.dialCode!,
-                          phoneNumber: phoneNumber,
-                          verificationCode: verificationCode,
-                          invitationCode: invitationCode,
-                        );
-                  }
-                  : null,
-          child: const Text('注册'),
-        ),
-      ],
+  }
+}
+
+class _SubmitButton extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final phoneNumber = ref.watch(inputProvider(InputFamilies.signupPhoneNumber));
+    final agreed = ref.watch(boolValueProvider(BoolValueFamilies.userAgreementChecked));
+
+    final isEmpty = phoneNumber.isEmpty || !agreed;
+    final loading = ref.watch(boolValueProvider(BoolValueFamilies.signupLoading));
+    final state = loading
+      ? ButtonState.loading
+      : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
+    return StateButton(
+      label: 'Next', 
+      state: state,
+      onPressed: () {
+        context.pushNamed(
+          AppRoute.verificationCode.name, 
+          extra: {
+            'phoneNumber': phoneNumber,
+            'routeChain': [AppRoute.setName],
+          },
+        );
+      },
     );
   }
 }

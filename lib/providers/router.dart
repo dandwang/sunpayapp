@@ -1,7 +1,13 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/pages/forgot_password.dart';
+import 'package:sunpay/pages/pin_code_verify.dart';
+import 'package:sunpay/pages/set_name.dart';
+import 'package:sunpay/pages/pin_code_setting.dart';
+import 'package:sunpay/pages/verification_code.dart';
 
 import '../models/web.dart';
 import '../pages/home.dart';
@@ -30,19 +36,10 @@ GoRouter router(Ref ref) {
     navigatorKey: rootNavigatorKey,
     initialLocation:
         accessToken == null
-            ? '/${AppRoute.signup.name}'
+            ? '/${AppRoute.login.name}'
             : '/${AppRoute.home.name}',
     routes: [
-      GoRoute(
-        name: AppRoute.signup.name,
-        path: '/${AppRoute.signup.name}',
-        builder: (context, state) => const SignupPage(),
-      ),
-      GoRoute(
-        name: AppRoute.login.name,
-        path: '/${AppRoute.login.name}',
-        builder: (context, state) => const LoginPage(),
-      ),
+      _signRoute,
       GoRoute(
         name: AppRoute.web.name,
         path: '/${AppRoute.web.name}',
@@ -137,3 +134,64 @@ List<BottomTabBar> _bottomTabBars = [
     ),
   ),
 ];
+
+GoRoute _signRoute = GoRoute(
+  name: AppRoute.login.name,
+  path: '/${AppRoute.login.name}',
+  builder: (context, state) => const LoginPage(),
+  routes: [
+    GoRoute(
+      name: AppRoute.signup.name,
+      path: '/${AppRoute.signup.name}',
+      builder: (context, state) => const SignupPage(),
+      pageBuilder: (_, __) => CupertinoPage(child: const SignupPage()),
+      routes: [
+        GoRoute(
+          name: AppRoute.setName.name,
+          path: '/${AppRoute.setName.name}',
+          pageBuilder: (_, state) {
+            final data = state.extra as Map;
+            return CupertinoPage(
+              child: SetNamePage(
+                phoneNumber: data['phoneNumber']!,
+                verificationCode: data['verificationCode']!,
+              ),
+            );
+          },
+        ),
+      ],
+    ),
+    GoRoute(
+      name: AppRoute.pinCodeSetting.name,
+      path: '/${AppRoute.pinCodeSetting.name}',
+      builder: (context, state) => PinCodeSettingPage(userId: ''),
+    ),
+    GoRoute(
+      name: AppRoute.forgotPassword.name,
+      path: '/${AppRoute.forgotPassword.name}',
+      builder: (context, state) => ForgotPasswordPage(),
+    ),
+    /// Use [context.pushName] instead of [context.goName]
+    GoRoute(
+      name: AppRoute.verificationCode.name,
+      path: '/${AppRoute.verificationCode.name}',
+      pageBuilder: (_, state) {
+        final data = state.extra as Map;
+        return CupertinoPage(
+          child: VerificationCodePage(
+            phoneNumber: data['phoneNumber'],
+            routeChain: data['routeChain'],
+          ),
+        );
+      },
+    ),
+    /// Use [context.pushName] instead of [context.goName]
+    GoRoute(
+      name: AppRoute.pinCodeVerify.name,
+      path: '/${AppRoute.pinCodeVerify.name}',
+      builder: (context, state) => PinCodeVerifyPage(
+        options: state.extra as Map?,
+      ),
+    ),
+  ],
+);

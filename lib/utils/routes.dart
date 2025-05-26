@@ -8,4 +8,9 @@ enum AppRoute {
   live,
   messageList,
   me,
+  verificationCode,
+  setName,
+  pinCodeSetting,
+  pinCodeVerify,
+  forgotPassword,
 }

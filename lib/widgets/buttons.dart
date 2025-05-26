@@ -1,5 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/colors.dart';
 
 import '../common/providers/countdown.dart';
 import '../common/extensions/duration.dart';
@@ -106,4 +108,69 @@ class ColumnButton extends ConsumerWidget {
       ],
     ),
   );
+}
+
+enum ButtonState {
+  enabled,
+  disabled,
+  loading
+}
+
+class StateButton extends StatelessWidget {
+  const StateButton({
+    super.key,
+    this.height = 44,
+    this.margin = const EdgeInsets.symmetric(horizontal: 15),
+    required this.label,
+    required this.state,
+    this.onPressed,
+  });
+  final double height;
+  final EdgeInsets? margin;
+  final String label;
+  final ButtonState state;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
+      color: Colors.white
+    );
+    final backgroundColor = switch (state) {
+      ButtonState.enabled => AppColors.primary,
+      _ => AppColors.greyC5
+    };
+
+    Widget child = switch (state) {
+      ButtonState.loading => Center(
+        child: CupertinoActivityIndicator(radius: 8,),
+      ),
+      _ => Center(
+        child: Text(label, style: textStyle,),
+      ),
+    };
+
+    Widget contentView = Container(
+      width: double.infinity,
+      height: height,
+      margin: margin,
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(6)
+      ),
+      child: child
+    );
+    return switch (state) {
+      ButtonState.enabled => CupertinoButton(
+        padding: EdgeInsets.zero,
+        onPressed: () {
+          if (state == ButtonState.enabled) {
+            onPressed?.call();
+          }
+        },
+        child: contentView, 
+      ),
+      _ => contentView
+    };
+  }
 }
