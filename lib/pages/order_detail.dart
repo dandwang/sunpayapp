@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../utils/modal_bottom_sheets.dart';
+import '../utils/sheets.dart';
 import '../utils/overlays.dart';
 
 class OrderDetailPage extends ConsumerWidget {
@@ -15,7 +15,7 @@ class OrderDetailPage extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () {
-              showMbs(
+              showSheet(
                 context,
                 builder:
                     (_) => ListView(

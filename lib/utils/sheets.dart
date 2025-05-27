@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-Future<T?> showMbs<T>(
+Future<T?> showSheet<T>(
   BuildContext context, {
   required Widget Function(BuildContext) builder,
   bool isScrollControlled = true,

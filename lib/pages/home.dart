@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
-import '../utils/modal_bottom_sheets.dart';
+import '../utils/sheets.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 
