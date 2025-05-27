@@ -8,6 +8,7 @@ class AppColors {
   static const background2 = Color(0xFFFFF4E4);
   static const divider = Color(0xFFAAAAAA);
   static const grey8F = Color(0xFF8F8F8F);
+  static const greyBB = Color(0xFFBBBBBB);
   static const greyC5 = Color(0xFFC5C5C5);
   static const greyF6 = Color(0xFFF5F6F8);
 }
