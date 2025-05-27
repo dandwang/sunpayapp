@@ -1,6 +1,12 @@
 {
   "common": {
-    "ok": "OK"
+    "ok": "OK",
+    "contactUs": "Contact Us",
+    "next": "Next",
+    "done": "Done",
+    "search": "Search",
+    "reload": "Reload",
+    "networkError": "Network error"
   },
     "languageSettings": {
     "en": "English",
@@ -16,5 +22,57 @@
     "card": "",
     "home": "",
     "me": ""
+  },
+  "sign": {
+    "signin": "Sign In",
+    "signup": "Sign Up",
+    "phoneNumber": "Phone Number",
+    "pPhoneNumber": "Enter phone number",
+    "password": "Password",
+    "pPassword": "Enter password",
+    "forgetPassword": "Forget password?",
+    "newAccount": "new account",
+    "userAgreement": "Agree to the user agreement"
+  },
+  "language": {
+    "english": "English",
+    "chinese": "Chinese",
+    "khmer": "Khmer"
+  },
+  "forgetPassword": {
+    "title": "Input your phone number",
+    "phoneNumber": "Phone Number",
+    "pPhoneNumber": "Enter phone number"
+  },
+  "verificationCode": {
+    "self": "Verification Code",
+    "hintText": "Please check the phone $number SMS information",
+    "resend": "Resend",
+    "countDown": "Resend in $seconds"
+  },
+  "pinCodeSetting": {
+    "title": "Set PIN Code",
+    "confirmTitle": "Confirm PIN Code",
+    "hintText": "Fill in a 6 -digit password to increase account security"
+  },
+  "pinCoderVerify": {
+    "title": "PIN Code",
+    "hintText": "Please enter a 6-digit PIN code"
+  },
+  "setName": {
+    "title": "Set Name and Password",
+    "name": "Name",
+    "pName": "Enter name",
+    "password": "New Password",
+    "pPassword": "Enter password",
+    "limitHintText": "Please set a name the range of 2~16 characters"
+  },
+  "setPassword": {
+    "title": "Set new password",
+    "hintText": "Please set a password of more than 8 characters",
+    "password": "New Password",
+    "pPassword": "Enter password",
+    "confirmPassword": "Confirm Password",
+    "pConfirmPassword": "Enter confirm password"
   }
 }

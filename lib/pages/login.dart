@@ -1,17 +1,23 @@
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/models/kyc.dart';
+import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/views.dart';
 
 import '../providers/values.dart';
-import '../providers/objects.dart';
 import '../widgets/buttons.dart';
-import '../widgets/input.dart';
-import '../providers/me.dart';
+
+mixin _Providers {
+  StringValueProvider get countryProvider => stringValueProvider(StringValueFamilies.countryCode);
+  InputProvider get phoneNumberProvider => inputProvider(InputFamilies.loginPhoneNumber);
+  InputProvider get passwordProvider => inputProvider(InputFamilies.loginPassword);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.signinLoading);
+}
 
 class LoginPage extends ConsumerWidget {
   const LoginPage({super.key});
@@ -32,7 +38,7 @@ class LoginPage extends ConsumerWidget {
             spacing: 5,
             children: [
               Image.asset('assets/contact_us.png'),
-              Text('Contact Us', style: textStyle,)
+              Text(context.t.common.contactUs, style: textStyle,)
             ],
           ),
         ),
@@ -43,7 +49,10 @@ class LoginPage extends ConsumerWidget {
               spacing: 5,
               children: [
                 Image.asset('assets/earth.png'),
-                Text('English', style: textStyle?.copyWith(color: AppColors.grey8F),),
+                Text(
+                  context.t.language.english, 
+                  style: textStyle?.copyWith(color: AppColors.grey8F),
+                ),
                 Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
               ],
             ),
@@ -95,76 +104,89 @@ class _SigninLogo extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Image.asset('assets/sign_logo.png'),
-          TitleTile('Sign In'),
+          TitleTile(context.t.sign.signin),
         ],
       ),
     );
   }
 }
 
-class _PhoneNumberInput extends ConsumerWidget {
+class _PhoneNumberInput extends ConsumerWidget with _Providers {
+  onCountryPick(WidgetRef ref) async {
+    final countryCode = ref.read(countryProvider);
+    final selectedCountry = countryCode.isEmpty ? '+855' : countryCode;
+    final country = await showCountryPicker(
+      context: ref.context,
+      selectedCountry: selectedCountry
+    );
+    if (country != null) {
+      ref.read(countryProvider.notifier).set(country.code);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = inputProvider(InputFamilies.loginPhoneNumber);
-    ref.listen(provider, (_, __) {});
-    final readOnly = ref.watch(boolValueProvider(BoolValueFamilies.signinLoading));
+    ref.listen(phoneNumberProvider, (_, __) {});
+    final readOnly = ref.watch(loadingProvider);
+
+    final countryCode = ref.watch(countryProvider);
+    var code = countryCode.isEmpty ? '+855' : countryCode;
+
     return TextInputView(
-      title: 'Phone Number',
-      placeholder: 'Enter phone number', 
+      title: context.t.sign.phoneNumber,
+      placeholder: context.t.sign.pPhoneNumber, 
       keyboardType: TextInputType.phone,
       readOnly: readOnly,
       leading: TextButton(
         onPressed: () {}, 
         child: Row(
           children: [
-            Text('+852', style: Theme.of(context).textTheme.bodyMedium,),
+            Text(code, style: Theme.of(context).textTheme.bodyMedium,),
             Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
           ],
         ),
       ),
       onChanged: (text) {
-        ref.read(provider.notifier).set(text);
+        ref.read(phoneNumberProvider.notifier).set(text);
       }
     );
   }
 }
 
-class _PasswordInput extends ConsumerWidget {
+class _PasswordInput extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = inputProvider(InputFamilies.loginPassword);
-    ref.listen(provider, (_, __) {});
-    final readOnly = ref.watch(boolValueProvider(BoolValueFamilies.signinLoading));
+    ref.listen(passwordProvider, (_, __) {});
+    final readOnly = ref.watch(loadingProvider);
     return TextInputView(
-      title: 'Password',
-      placeholder: 'Enter password', 
+      title: context.t.sign.password,
+      placeholder: context.t.sign.pPassword, 
       readOnly: readOnly,
       trailing: IconButton(
         onPressed: () {}, 
         icon: Icon(Icons.visibility, size: 18,)
       ),
       onChanged: (text) {
-        ref.read(provider.notifier).set(text);
+        ref.read(passwordProvider.notifier).set(text);
       }
     );
   }
 }
 
-class _SubmitButton extends ConsumerWidget {
+class _SubmitButton extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final phoneNumber = ref.watch(inputProvider(InputFamilies.loginPhoneNumber));
-    final password = ref.watch(inputProvider(InputFamilies.loginPassword));
+    final phoneNumber = ref.watch(phoneNumberProvider);
+    final password = ref.watch(passwordProvider);
+    final loading = ref.watch(loadingProvider);
     final isEmpty = phoneNumber.isEmpty || password.isEmpty;
-    final loading = ref.watch(boolValueProvider(BoolValueFamilies.signinLoading));
     final state = loading
       ? ButtonState.loading
       : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
     return StateButton(
-      label: 'Sign In', 
+      label: context.t.sign.signin, 
       state: state,
       onPressed: () {
-
       },
     );
   }
@@ -180,7 +202,7 @@ class _ForgotPassword extends StatelessWidget {
           padding: EdgeInsets.only(right: 15),
           sizeStyle: CupertinoButtonSize.small,
           child: Text(
-            'Forget Password?',
+            context.t.sign.forgetPassword,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.primary,
               decoration: TextDecoration.underline,
@@ -205,8 +227,14 @@ class _SignUp extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('Sign up ', style: textStyle?.copyWith(color: AppColors.primary,),),
-          Text('new account', style: textStyle?.copyWith(color: AppColors.grey8F,),),
+          Text(
+            context.t.sign.signup, 
+            style: textStyle?.copyWith(color: AppColors.primary,),
+          ),
+          Text(
+            context.t.sign.newAccount, 
+            style: textStyle?.copyWith(color: AppColors.grey8F,),
+          ),
         ],
       ), 
       onPressed: () {

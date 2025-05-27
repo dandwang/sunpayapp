@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/cupertino_keyboard.dart';
+
+mixin _Providers {
+  InputProvider get codeProvider => inputProvider(InputFamilies.pinCodeVerify);
+}
 
 /// 验证PIN码, 和设置PIN码不一样
 /// 
@@ -48,14 +52,14 @@ class _TitleText extends ConsumerWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 15),
           child: Text(
-            'PIN Code', 
+            t.pinCoderVerify.title, 
             style: TextStyle(fontSize: 28, color: AppColors.text,),
           ),
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 67),
           child: Text(
-            'Please enter a 6-digit PIN code',
+            t.pinCoderVerify.hintText,
             style: TextStyle(fontSize: 14, color: AppColors.grey8F,),
             textAlign: TextAlign.center,
           ),
@@ -65,14 +69,14 @@ class _TitleText extends ConsumerWidget {
   }
 }
 
-class _Inputs extends ConsumerWidget {
+class _Inputs extends ConsumerWidget with _Providers {
   const _Inputs({
     this.options
   });
   final Map? options;
 
   onSubmit(WidgetRef ref) async {
-    final code = ref.watch(inputProvider(InputFamilies.pinCodeVerify));
+    final code = ref.watch(codeProvider);
     final List<AppRoute>? routeChain = options?['routeChain'];
     if (routeChain == null || routeChain.isEmpty) {
       ref.context.pop(code);
@@ -91,8 +95,12 @@ class _Inputs extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(inputProvider(InputFamilies.pinCodeVerify), (_, __) {});
-    final text = ref.watch(inputProvider(InputFamilies.pinCodeVerify));
+    ref.listen(codeProvider, (_, code) {
+      if (code.length == 6) {
+        onSubmit(ref);
+      }
+    });
+    final text = ref.watch(codeProvider);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 26),
@@ -114,24 +122,23 @@ class _Inputs extends ConsumerWidget {
   }
 }
 
-class _Keyboard extends ConsumerWidget {
+class _Keyboard extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = inputProvider(InputFamilies.pinCodeVerify);
     return CupertinoNumberKeyboard2(
       onInput: (char) {
-        final text = ref.read(provider);
+        final text = ref.read(codeProvider);
         if (text.length == 6) {
           return;
         }
-        ref.read(provider.notifier).set(text + char);
+        ref.read(codeProvider.notifier).set(text + char);
       }, 
       onBackspace: () {
-        final text = ref.read(provider);
+        final text = ref.read(codeProvider);
         if (text.isEmpty) {
           return;
         }
-        ref.read(provider.notifier).set(text.substring(0, text.length - 1));
+        ref.read(codeProvider.notifier).set(text.substring(0, text.length - 1));
       }
     );
   }

@@ -1,12 +1,16 @@
+import 'dart:ffi';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/models/kyc.dart';
 import 'package:sunpay/pages/forgot_password.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/pages/set_name.dart';
 import 'package:sunpay/pages/pin_code_setting.dart';
+import 'package:sunpay/pages/set_password.dart';
 import 'package:sunpay/pages/verification_code.dart';
 
 import '../models/web.dart';
@@ -210,14 +214,20 @@ GoRoute _signRoute = GoRoute(
     GoRoute(
       name: AppRoute.pinCodeSetting.name,
       path: '/${AppRoute.pinCodeSetting.name}',
-      builder: (context, state) => PinCodeSettingPage(userId: ''),
+      builder: (context, state) => PinCodeSettingPage(),
     ),
     GoRoute(
       name: AppRoute.forgotPassword.name,
       path: '/${AppRoute.forgotPassword.name}',
       builder: (context, state) => ForgotPasswordPage(),
     ),
-
+    GoRoute(
+      name: AppRoute.setPassword.name,
+      path: '/${AppRoute.setPassword.name}',
+      builder: (context, state) => SetPasswordPage(
+        options: state.extra as Map?,
+      ),
+    ),
     /// Use [context.pushName] instead of [context.goName]
     GoRoute(
       name: AppRoute.verificationCode.name,

@@ -121,7 +121,7 @@ class TextInputView extends StatelessWidget {
     Widget child = Container(
       height: 44,
       decoration: BoxDecoration(
-        color: AppColors.greyF6,
+        color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),
         border: errorText != null
           ? Border.all(color: Colors.red)
@@ -171,6 +171,90 @@ class TextInputView extends StatelessWidget {
     );
     if (margin != null) {
       child = Padding(padding: margin!, child: child,);
+    }
+    return child;
+  }
+}
+
+
+/// 选择视图
+/// +----------------------------------+
+/// | [title]                          |
+/// |+--------------------------------+|
+/// ||[initialValue]                  ||
+/// |+--------------------------------+|
+/// +----------------------------------+
+class SelectorView extends StatelessWidget {
+  const SelectorView({
+    super.key,
+    this.margin = const EdgeInsets.symmetric(horizontal: 15),
+    this.title,
+    required this.placeholder,
+    this.value,
+    this.readOnly = false,
+    this.onTap
+  });
+  /// Geometry
+  final EdgeInsetsGeometry? margin;
+  /// Strings
+  final String? title;
+  final String placeholder;
+  final String? value;
+  /// Others
+  final bool readOnly;
+  /// Callbacks
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    var textStyle = Theme.of(context).textTheme.bodyLarge;
+    var greyTextStyle = textStyle;
+    if (value == null || value!.isEmpty) {
+      greyTextStyle = greyTextStyle?.copyWith(color: AppColors.grey8F,);
+    }
+
+    var text = value;
+    if (value == null || value!.isEmpty) {
+      text = placeholder;
+    }
+
+    Widget child = Container(
+      height: 44,
+      decoration: BoxDecoration(
+        color: AppColors.greyF5,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      padding: EdgeInsets.symmetric(horizontal: 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            text!,
+            style: greyTextStyle,
+          ),
+          if (onTap != null)
+            Icon(Icons.arrow_drop_down, color: Color(0xFFA3A3A3),),
+        ],
+      ),
+    );
+
+    child = Column(
+      spacing: 5,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (title != null) Text(title!, style: textStyle),
+        child,
+      ],
+    );
+    if (margin != null) {
+      child = Padding(padding: margin!, child: child,);
+    }
+    if (onTap != null) {
+      child = CupertinoButton(
+        padding: EdgeInsets.zero,
+        onPressed: onTap,
+        child: child, 
+      );
     }
     return child;
   }

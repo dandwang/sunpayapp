@@ -4,19 +4,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/common/extensions/duration.dart';
 import 'package:sunpay/common/providers/countdown.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/cupertino_keyboard.dart';
 import 'package:sunpay/widgets/views.dart';
 
+mixin _Providers {
+  InputProvider get codeProvider => inputProvider(InputFamilies.verificationCode);
+}
+
 /// 验证码页面
 /// 
 /// [routeChain] 路由链, 验证成功后读取第一个路由进行跳转, 跳转时会继续将剩余
 /// 的路由传入下一个页面
 /// 
-/// 验证码页面验证成功后会将[phoneNumber]和[code]合并传给[nextRoute]的extra字段,
+/// 验证码页面验证成功后会将[phoneNumber]和[code]合并传给extra字段,
 /// extra: {
+///   'routeChain': routeChain
 ///   'phoneNumber': phoneNumber,
 ///   'code': verificationCode
 /// }
@@ -75,10 +81,10 @@ class _VerificationCodeText extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TitleTile('Verification Code'),
+        TitleTile(t.verificationCode.self),
         const SizedBox(height: 10,),
         Text(
-          'Please check the phone $safeNumber SMS information', 
+          t.verificationCode.hintText(number: safeNumber), 
           style: TextStyle(
             fontSize: 14,
             color: AppColors.grey8F
@@ -89,7 +95,7 @@ class _VerificationCodeText extends ConsumerWidget {
   }
 }
 
-class _Inputs extends ConsumerWidget {
+class _Inputs extends ConsumerWidget with _Providers {
   const _Inputs({
     required this.phoneNumber,
     required this.routeChain
@@ -98,7 +104,7 @@ class _Inputs extends ConsumerWidget {
   final List<AppRoute> routeChain;
 
   onVerify(WidgetRef ref) async {
-    final code = ref.read(inputProvider(InputFamilies.verificationCode));
+    final code = ref.read(codeProvider);
     await Future.delayed(const Duration(seconds: 3),);
     final nextRoute = routeChain.removeAt(0);
     ref.context.goNamed(
@@ -113,12 +119,12 @@ class _Inputs extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(inputProvider(InputFamilies.verificationCode), (_, text) {
+    ref.listen(codeProvider, (_, text) {
       if (text.length == 6) {
         onVerify(ref);
       }
     });
-    final text = ref.watch(inputProvider(InputFamilies.verificationCode));
+    final text = ref.watch(codeProvider);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 11),
       child: Row(
@@ -155,7 +161,7 @@ class _Coundown extends ConsumerWidget {
         sizeStyle: CupertinoButtonSize.small,
         padding: EdgeInsets.zero,
         child: Text(
-          '重新发送', 
+          t.verificationCode.resend, 
           style: TextStyle(
             fontSize: 14,
             color: Color(0xFF0075FC),
@@ -164,7 +170,7 @@ class _Coundown extends ConsumerWidget {
         onPressed: () => onResend(ref),
       ),
       _ => Text(
-        'Resend in ${duration.inRoundedSeconds} s',
+        t.verificationCode.countDown(seconds: duration.inRoundedSeconds),
         style: TextStyle(
           fontSize: 14,
           color: AppColors.grey8F,
@@ -180,24 +186,23 @@ class _Coundown extends ConsumerWidget {
   }
 }
 
-class _Keyboard extends ConsumerWidget {
+class _Keyboard extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = inputProvider(InputFamilies.verificationCode);
     return CupertinoNumberKeyboard(
       onInput: (char) {
-        final text = ref.read(provider);
+        final text = ref.read(codeProvider);
         if (text.length == 6) {
           return;
         }
-        ref.read(provider.notifier).set(text + char);
+        ref.read(codeProvider.notifier).set(text + char);
       }, 
       onBackspace: () {
-        final text = ref.read(provider);
+        final text = ref.read(codeProvider);
         if (text.isEmpty) {
           return;
         }
-        ref.read(provider.notifier).set(text.substring(0, text.length - 1));
+        ref.read(codeProvider.notifier).set(text.substring(0, text.length - 1));
       }
     );
   }

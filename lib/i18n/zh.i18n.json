@@ -1,6 +1,12 @@
 {
   "common": {
-    "ok": "确定"
+    "ok": "确定",
+    "contactUs": "联系我们",
+    "next": "下一步",
+    "done": "完成",
+    "search": "搜索",
+    "reload": "重新加载",
+    "networkError": "网络错误"
   },
   "languageSettings": {
     "en": "英语",
@@ -15,5 +21,57 @@
     "card": "卡片",
     "home": "首页",
     "me": "我的"
+  },
+  "sign": {
+    "signin": "登录",
+    "signup": "注册",
+    "phoneNumber": "手机号",
+    "pPhoneNumber": "输入手机号",
+    "password": "密码",
+    "pPassword": "输入密码",
+    "forgotPassword": "忘记密码?",
+    "goSignup": "注册新账户",
+    "userAgreement": "注册视为同意我们的用户协议"
+  },
+  "language": {
+    "english": "英文",
+    "chinese": "中文",
+    "khmer": "高棉语"
+  },
+  "forgetPassword": {
+    "title": "输入您的手机号",
+    "phoneNumber": "手机号",
+    "pPhoneNumber": "输入手机号"
+  },
+  "verificationCode": {
+    "self": "验证码",
+    "hintText": "请注意发送到 $number 手机号的信息",
+    "resend": "重新发送",
+    "countDown": "$seconds秒后重新发送"
+  },
+  "pinCodeSetting": {
+    "title": "设置PIN码",
+    "confirmTitle": "确认PIN码",
+    "hintText": "输入6位密码保护账户安全"
+  },
+  "pinCoderVerify": {
+    "title": "PIN码",
+    "hintText": "请输入6位PIN码"
+  },
+  "setName": {
+    "title": "设置名称和密码",
+    "name": "名称",
+    "pName": "输入名称",
+    "password": "密码",
+    "pPassword": "输入密码",
+    "limitHintText": "请输入2～16位字符的名称"
+  },
+  "setPassword": {
+    "title": "设置新密码",
+    "hintText": "请设置8位及以上的密码",
+    "password": "新密码",
+    "pPassword": "输入密码",
+    "confirmPassword": "确认密码",
+    "pConfirmPassword": "输入确认密码"
   }
 }

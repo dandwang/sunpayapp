@@ -11,20 +11,28 @@ enum InputFamilies {
   loginPhoneNumber,
   loginPassword,
   invitationCode,
-  setName,
-  setPassword,
+  name,
+  password,
+  confirmPassword,
   setPinCodeFirst,
   setPinCodeAgain,
   forgotPasswordPhoneNumber,
   pinCodeVerify,
+  countryCode,
 }
 
 enum StringValueFamilies { 
   general,
-  setPincodeError
+  setPincodeError,
+  countryCode,
+  region,
+  birthday
 }
 
-enum IntValueFamilies { general }
+enum IntValueFamilies { 
+  general,
+  cardType
+}
 
 enum BoolValueFamilies { 
   general, 
@@ -36,6 +44,10 @@ enum BoolValueFamilies {
   setNamePasswordVisible,
   setPinCodeFirst,
   setPinCodeLoading,
+  setPasswordLoading,
+  setPasswordVisible,
+  confirmPasswordVisible,
+  forgotPasswordLoading,
 }
 
 @riverpod

@@ -1,18 +1,21 @@
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/views.dart';
 
-import '../models/web.dart';
-import '../providers/me.dart';
-import '../providers/objects.dart';
 import '../providers/values.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
-import '../widgets/input.dart';
+
+mixin _Providers {
+  StringValueProvider get countryProvider => stringValueProvider(StringValueFamilies.countryCode);
+  InputProvider get phoneNumberProvider => inputProvider(InputFamilies.signupPhoneNumber);
+  BoolValueProvider get agreementProvider => boolValueProvider(BoolValueFamilies.userAgreementChecked);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.signupLoading);
+}
 
 class SignupPage extends ConsumerWidget {
   const SignupPage({super.key});
@@ -32,7 +35,10 @@ class SignupPage extends ConsumerWidget {
               spacing: 5,
               children: [
                 Image.asset('assets/earth.png'),
-                Text('English', style: textStyle?.copyWith(color: AppColors.grey8F),),
+                Text(
+                  context.t.language.english, 
+                  style: textStyle?.copyWith(color: AppColors.grey8F),
+                ),
                 Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
               ],
             ),
@@ -79,48 +85,51 @@ class _SignupLogo extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Image.asset('assets/sign_logo.png'),
-          TitleTile('Sign Up'),
+          TitleTile(context.t.sign.signup),
         ],
       ),
     );
   }
 }
 
-class _PhoneNumberInput extends ConsumerWidget {
+class _PhoneNumberInput extends ConsumerWidget with _Providers {
+
+  onCountryPick(WidgetRef ref) async {}
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = inputProvider(InputFamilies.signupPhoneNumber);
-    ref.listen(provider, (_, __) {});
+    ref.listen(phoneNumberProvider, (_, __) {});
+    final countryCode = ref.watch(countryProvider);
+    var code = countryCode.isEmpty ? '+855' : countryCode;
+
     return TextInputView(
-      title: 'Phone Number',
-      placeholder: 'Enter phone number', 
+      title: context.t.sign.phoneNumber,
+      placeholder: context.t.sign.pPhoneNumber, 
       keyboardType: TextInputType.phone,
       leading: TextButton(
-        onPressed: () {}, 
+        onPressed: () => onCountryPick(ref), 
         child: Row(
           children: [
-            Text('+852', style: Theme.of(context).textTheme.bodyMedium,),
+            Text(code, style: Theme.of(context).textTheme.bodyMedium,),
             Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
           ],
         ),
       ),
       onChanged: (text) {
-        ref.read(provider.notifier).set(text);
+        ref.read(phoneNumberProvider.notifier).set(text);
       }
     );
   }
 }
 
-class _Agreement extends ConsumerWidget {
+class _Agreement extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
       color: AppColors.grey8F
     );
-    final loading = ref.watch(boolValueProvider(BoolValueFamilies.signupLoading));
-
-    final provider = boolValueProvider(BoolValueFamilies.userAgreementChecked);
-    final agreed = ref.watch(provider);
+    final loading = ref.watch(loadingProvider);
+    final agreed = ref.watch(agreementProvider);
     final color = agreed ? AppColors.primary : AppColors.grey8F;
     return CupertinoButton(
       padding: EdgeInsets.zero,
@@ -133,32 +142,32 @@ class _Agreement extends ConsumerWidget {
             Icon(Icons.check_circle, size: 14, color: color,)
           else
             Icon(Icons.circle_outlined, size: 14, color: color,),
-          Text('Agree to the user agreement', style: textStyle,)
+          Text(context.t.sign.userAgreement, style: textStyle,)
         ],
       ), 
       onPressed: () {
         if (loading) {
           return;
         }
-        ref.read(provider.notifier).set(!agreed);
+        ref.read(agreementProvider.notifier).set(!agreed);
       },
     );
   }
 }
 
-class _SubmitButton extends ConsumerWidget {
+class _SubmitButton extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final phoneNumber = ref.watch(inputProvider(InputFamilies.signupPhoneNumber));
-    final agreed = ref.watch(boolValueProvider(BoolValueFamilies.userAgreementChecked));
+    final phoneNumber = ref.watch(phoneNumberProvider);
+    final agreed = ref.watch(agreementProvider);
+    final loading = ref.watch(loadingProvider);
 
     final isEmpty = phoneNumber.isEmpty || !agreed;
-    final loading = ref.watch(boolValueProvider(BoolValueFamilies.signupLoading));
     final state = loading
       ? ButtonState.loading
       : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
     return StateButton(
-      label: 'Next', 
+      label: context.t.common.next, 
       state: state,
       onPressed: () {
         context.pushNamed(

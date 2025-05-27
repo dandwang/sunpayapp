@@ -19,4 +19,5 @@ enum AppRoute {
   contactUs,
   settings,
   editAvatar,
+  setPassword,
 }

@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/pages/country_picker.dart';
+import 'package:sunpay/providers/locale.dart';
 
 import '../models/order.dart' show Order;
 import '../models/paginations.dart';
@@ -103,4 +105,12 @@ Future<Pagination<Order>> apiGetOrderPagination(
     (json) => Order.fromJson(json as Map<String, dynamic>),
     'products',
   );
+}
+
+@riverpod
+Future<List<CountryCode>> apiGetCountryListProvider(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.get('/pub/countryList');
+  final data = response.data['data'] as List;
+  return data.map((e) => CountryCode.from(e)).toList();
 }

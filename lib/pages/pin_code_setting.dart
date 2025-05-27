@@ -1,20 +1,27 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/cupertino_keyboard.dart';
 
-/// 设置PIN码, 和输入PIN不一样
+mixin _Providers {
+  BoolValueProvider get isSecondInputProvider => boolValueProvider(BoolValueFamilies.setPinCodeFirst);
+  InputProvider get firstInputProvider => inputProvider(InputFamilies.setPinCodeFirst);
+  InputProvider get secondInputProvider => inputProvider(InputFamilies.setPinCodeAgain);
+  StringValueProvider get errorProvider => stringValueProvider(StringValueFamilies.setPincodeError);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.setPinCodeLoading);
+}
+
+/// 设置PIN码
 class PinCodeSettingPage extends StatelessWidget {
   const PinCodeSettingPage({
     super.key,
-    required this.userId
+    this.options
   });
-  final String userId;
+  final Map? options;
 
   @override
   Widget build(BuildContext context) {
@@ -44,10 +51,10 @@ class PinCodeSettingPage extends StatelessWidget {
   }
 }
 
-class _TitleText extends ConsumerWidget {
+class _TitleText extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSecondTime = ref.watch(boolValueProvider(BoolValueFamilies.setPinCodeFirst));
+    final isSecondTime = ref.watch(isSecondInputProvider);
     return Column(
       spacing: 10,
       children: [
@@ -55,15 +62,15 @@ class _TitleText extends ConsumerWidget {
           padding: EdgeInsets.symmetric(horizontal: 15),
           child: Text(
             isSecondTime 
-              ? 'Confirm PIN Code'
-              : 'Set PIN Code', 
+              ? t.pinCodeSetting.confirmTitle
+              : t.pinCodeSetting.title, 
             style: TextStyle(fontSize: 28, color: AppColors.text,),
           ),
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 67),
           child: Text(
-            'Fill in a 6 -digit password to increase account security',
+            t.pinCodeSetting.hintText,
             style: TextStyle(fontSize: 14, color: AppColors.grey8F,),
             textAlign: TextAlign.center,
           ),
@@ -73,22 +80,22 @@ class _TitleText extends ConsumerWidget {
   }
 }
 
-class _Inputs extends ConsumerWidget {
+class _Inputs extends ConsumerWidget with _Providers {
   const _Inputs();
 
   onSubmit(WidgetRef ref) async {}
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(inputProvider(InputFamilies.setPinCodeFirst), (_, __) {});
-    ref.listen(inputProvider(InputFamilies.setPinCodeAgain), (_, __) {});
+    ref.listen(firstInputProvider, (_, __) {});
+    ref.listen(secondInputProvider, (_, __) {});
 
-    final isSecondTimes = ref.watch(boolValueProvider(BoolValueFamilies.setPinCodeFirst));
+    final isSecondTimes = ref.watch(isSecondInputProvider);
     final provider = isSecondTimes 
-      ? inputProvider(InputFamilies.setPinCodeAgain)
-      : inputProvider(InputFamilies.setPinCodeFirst);
+      ? secondInputProvider
+      : firstInputProvider;
     final text = ref.watch(provider);
-    final error = ref.watch(stringValueProvider(StringValueFamilies.setPincodeError));
+    final error = ref.watch(errorProvider);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 26),
@@ -110,10 +117,10 @@ class _Inputs extends ConsumerWidget {
   }
 }
 
-class _ErrorText extends ConsumerWidget {
+class _ErrorText extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final error = ref.watch(stringValueProvider(StringValueFamilies.setPincodeError));
+    final error = ref.watch(errorProvider);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 26),
       child: Text(
@@ -125,23 +132,23 @@ class _ErrorText extends ConsumerWidget {
   }
 }
 
-class _SubmitButton extends ConsumerWidget {
+class _SubmitButton extends ConsumerWidget with _Providers {
   onSubmit(WidgetRef ref) async {
-    final isSecondTimes = ref.read(boolValueProvider(BoolValueFamilies.setPinCodeFirst));
+    final isSecondTimes = ref.read(isSecondInputProvider);
     if (!isSecondTimes) {
-      ref.read(boolValueProvider(BoolValueFamilies.setPinCodeFirst).notifier).toggle();
+      ref.read(isSecondInputProvider.notifier).toggle();
       return;
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSecondTimes = ref.watch(boolValueProvider(BoolValueFamilies.setPinCodeFirst));
+    final isSecondTimes = ref.watch(isSecondInputProvider);
     final provider = isSecondTimes 
-      ? inputProvider(InputFamilies.setPinCodeAgain)
-      : inputProvider(InputFamilies.setPinCodeFirst);
+      ? secondInputProvider
+      : firstInputProvider;
     final text = ref.watch(provider);
-    final loading = ref.watch(boolValueProvider(BoolValueFamilies.setPinCodeLoading));
+    final loading = ref.watch(loadingProvider);
     
     final state = switch (loading) {
       true => ButtonState.loading,
@@ -151,7 +158,7 @@ class _SubmitButton extends ConsumerWidget {
     };
 
     return StateButton(
-      label: 'Next', 
+      label: t.common.next, 
       state: state,
       margin: EdgeInsets.symmetric(horizontal: 67),
       onPressed: () => onSubmit(ref),
@@ -159,13 +166,13 @@ class _SubmitButton extends ConsumerWidget {
   }
 }
 
-class _Keyboard extends ConsumerWidget {
+class _Keyboard extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSecondTime = ref.watch(boolValueProvider(BoolValueFamilies.setPinCodeFirst));
+    final isSecondTime = ref.watch(isSecondInputProvider);
     final provider = isSecondTime 
-      ? inputProvider(InputFamilies.setPinCodeAgain)
-      : inputProvider(InputFamilies.setPinCodeFirst);
+      ? secondInputProvider
+      : firstInputProvider;
     return CupertinoNumberKeyboard(
       onInput: (char) {
         final text = ref.read(provider);
