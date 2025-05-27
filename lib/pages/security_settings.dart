@@ -13,75 +13,38 @@ class SecuritySettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     return Scaffold(
-      appBar: AppBar(title: Text('安全设置')),
+      appBar: AppBar(title: Text('安全')),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
           children: [
-            ListTile(
-              leading: SizedBox(width: 60, height: 60, child: Avatar()),
-              title: Text(me?.nickname ?? ''),
-              trailing: TileDetailArrow(),
-            ),
-            _spacer,
             _boxWrapper(
               child: ListView(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    leadingImage: 'assets/me_security.png',
-                    titleText: '安全中心',
+                    titleText: '更改登录密码',
                     hasDetail: true,
                     onTap: () {},
                   ),
                   _divider,
                   AppListTile(
-                    leadingImage: 'assets/me_kyc.png',
-                    titleText: '实名认证',
-                    hasDetail: true,
-                    onTap: () {},
-                  ),
-                ],
-              ),
-            ),
-            _spacer,
-            _boxWrapper(
-              child: ListView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  AppListTile(
-                    leadingImage: 'assets/me_language.png',
-                    titleText: '语言',
+                    titleText: '修改PIN码',
                     hasDetail: true,
                     onTap: () {},
                   ),
                   _divider,
                   AppListTile(
-                    leadingImage: 'assets/me_contact_us.png',
-                    titleText: '联系我们',
+                    titleText: 'PIN过期时间',
+                    trailingText: '3分钟',
                     hasDetail: true,
                     onTap: () {},
                   ),
                 ],
               ),
             ),
-            _spacer,
-            _boxWrapper(
-              child: ListView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  AppListTile(
-                    leadingImage: 'assets/me_settings.png',
-                    titleText: '设置',
-                    hasDetail: true,
-                    onTap: () {},
-                  ),
-                ],
-              ),
-            ),
+            
           ],
         ),
       ),
