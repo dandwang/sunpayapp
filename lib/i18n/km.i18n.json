@@ -33,7 +33,7 @@
     "idCard": "",
     "lastName": "",
     "limit": "",
-    "limitSize": "",
+    "limitSize": "xxx $size",
     "pCardNo": "",
     "pCardType": "",
     "pConfirmPassword": "",
