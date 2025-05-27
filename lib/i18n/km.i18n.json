@@ -2,6 +2,14 @@
   "common": {
     "ok": "kmOK"
   },
+  "languageSettings": {
+    "en": "អង់គ្លេស",
+    "km": "ខ្មែរ",
+    "self": "កំណត់ភាសា",
+    "system": "កំណត់ភាសាតាមប្រព័ន្ធ",
+    "vi": "វៀតណាម",
+    "zh": "ភាសាចិន"
+  },
   "navigationBar": {
     "bill": "",
     "card": "",

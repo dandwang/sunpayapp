@@ -9,17 +9,15 @@ abstract class User with _$User {
 
   const factory User({
     required int id,
-    required String firstName,
-    required String lastName,
-    required String image,
-    @JsonKey(name: 'ein') required String invitationCode,
+    required String nickname,
+    required String avatar,
   }) = _User;
+  
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+
   static const empty = User(
     id: 0,
-    firstName: '',
-    lastName: '',
-    image: '',
-    invitationCode: '',
+    nickname: '匿名用户',
+    avatar: '',
   );
 }

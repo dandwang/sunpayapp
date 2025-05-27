@@ -29,7 +29,7 @@ Future<bool?> showClosableDialog({
                 contentText,
                 style: Theme.of(
                   context,
-                ).textTheme.bodyMedium!.copyWith(color: AppColors.grey777),
+                ).textTheme.bodyMedium!.copyWith(color: AppColors.text2),
                 textAlign: TextAlign.center,
               ),
               null => null,

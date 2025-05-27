@@ -2,6 +2,14 @@
   "common": {
     "ok": "确定"
   },
+  "languageSettings": {
+    "en": "英语",
+    "km": "高棉语",
+    "self": "语言设置",
+    "system": "跟随系统",
+    "vi": "越南语",
+    "zh": "简体中文"
+  },
   "navigationBar": {
     "bill": "账单",
     "card": "卡片",

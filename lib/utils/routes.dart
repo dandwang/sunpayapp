@@ -13,4 +13,9 @@ enum AppRoute {
   pinCodeSetting,
   pinCodeVerify,
   forgotPassword,
+  profileSettings,
+  securitySettings,
+  languageSettings,
+  contactUs,
+  settings,
 }

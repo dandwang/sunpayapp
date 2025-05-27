@@ -2,6 +2,15 @@
   "common": {
     "ok": "OK"
   },
+    "languageSettings": {
+    "en": "English",
+    "km": "Khmer",
+    "self": "Language Settings",
+    "system": "Follow the system",
+    "vi": "Vietnamese",
+    "zh": "Simplified Chinese"
+  },
+
   "navigationBar": {
     "bill": "",
     "card": "",

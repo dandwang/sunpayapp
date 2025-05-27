@@ -10,13 +10,18 @@ import 'package:sunpay/pages/pin_code_setting.dart';
 import 'package:sunpay/pages/verification_code.dart';
 
 import '../models/web.dart';
+import '../pages/contact_us.dart';
 import '../pages/home.dart';
+import '../pages/language_settings.dart';
 import '../pages/live.dart';
 import '../pages/login.dart';
 import '../pages/me.dart';
 import '../pages/message_list.dart';
 import '../pages/order_detail.dart';
 import '../pages/order_list.dart';
+import '../pages/profile_settings.dart';
+import '../pages/security_settings.dart';
+import '../pages/settings.dart';
 import '../pages/signup.dart';
 import '../pages/web.dart';
 import '../utils/globals.dart';
@@ -129,6 +134,38 @@ List<BottomTabBar> _bottomTabBars = [
           name: AppRoute.me.name,
           path: '/${AppRoute.me.name}',
           builder: (context, state) => const MePage(),
+          routes: [
+            GoRoute(
+              parentNavigatorKey: rootNavigatorKey,
+              name: AppRoute.profileSettings.name,
+              path: '/${AppRoute.profileSettings.name}',
+              builder: (context, state) => const ProfileSettingsPage(),
+            ),
+            GoRoute(
+              parentNavigatorKey: rootNavigatorKey,
+              name: AppRoute.securitySettings.name,
+              path: '/${AppRoute.securitySettings.name}',
+              builder: (context, state) => const SecuritySettingsPage(),
+            ),
+            GoRoute(
+              parentNavigatorKey: rootNavigatorKey,
+              name: AppRoute.languageSettings.name,
+              path: '/${AppRoute.languageSettings.name}',
+              builder: (context, state) => const LanguageSettingsPage(),
+            ),
+            GoRoute(
+              parentNavigatorKey: rootNavigatorKey,
+              name: AppRoute.contactUs.name,
+              path: '/${AppRoute.contactUs.name}',
+              builder: (context, state) => const ContactUsPage(),
+            ),
+            GoRoute(
+              parentNavigatorKey: rootNavigatorKey,
+              name: AppRoute.settings.name,
+              path: '/${AppRoute.settings.name}',
+              builder: (context, state) => const SettingsPage(),
+            ),
+          ],
         ),
       ],
     ),

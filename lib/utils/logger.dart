@@ -9,7 +9,7 @@ final logger = Logger(
     // colors: stdout.supportsAnsiEscapes,
   ),
   // level: Level.debug,
-  level: Level.info,
+  level: Level.debug,
 );
 
 const _len = 20;

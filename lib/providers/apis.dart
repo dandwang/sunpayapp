@@ -58,10 +58,15 @@ Future<String> apiLogin(
 
 @riverpod
 Future<User> apiGetMe(Ref ref) async {
-  final dio = ref.watch(dioProvider);
-  final response = await dio.get('/users/1');
-  final data = response.data;
-  return User.fromJson(data);
+  // final dio = ref.watch(dioProvider);
+  // final response = await dio.get('/users/1');
+  // final data = response.data;
+  // return User.fromJson(data);
+  return User(
+    id: 1,
+    nickname: '老董',
+    avatar: 'https://dummyjson.com/icon/emilys/128',
+  );
 }
 
 @riverpod

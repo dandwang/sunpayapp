@@ -1,20 +1,24 @@
 import 'dart:async';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart';
 
+import 'providers/app_info.dart';
 import 'providers/locale.dart';
 import 'providers/me.dart';
 import 'providers/router.dart';
 import 'providers/shared_preferences.dart';
 import 'providers/theme.dart';
 import 'utils/constants.dart';
+import 'utils/logger.dart';
 import 'utils/overlays.dart';
 import 'widgets/overlays.dart';
 import 'i18n/strings.g.dart';
@@ -101,6 +105,17 @@ Widget _overlay({required Widget child}) => GlobalLoaderOverlay(
 Future<List<Override>> _overrides() async {
   final overrides = <Override>[];
 
+  final packageInfo = await PackageInfo.fromPlatform();
+  overrides.add(appPackageInfoProvider.overrideWithValue(packageInfo));
+
+  final plugin = DeviceInfoPlugin();
+  final deviceInfo = await plugin.deviceInfo;
+  if (kDebugMode) {
+    logger.d('$deviceInfo');
+    logger.d('Device Name: ${deviceInfo.name}');
+  }
+  overrides.add(deviceInfoProvider.overrideWithValue(deviceInfo));
+  
   final sharedPrefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(),
   );

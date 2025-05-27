@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../models/order.dart';
+import '../utils/colors.dart';
 import '../utils/routes.dart';
 
 class LoadMoreTile extends StatelessWidget {
@@ -37,5 +38,91 @@ class OrderTile extends StatelessWidget {
         context.pushNamed(AppRoute.orderDetail.name);
       },
     );
+  }
+}
+
+class AppListTile extends StatelessWidget {
+  final Widget? leading;
+  final String? leadingImage;
+  final Widget? title;
+  final String? titleText;
+  final Widget? trailing;
+  final String? trailingText;
+  final bool? hasDetail;
+  final VoidCallback? onTap;
+
+  const AppListTile({
+    super.key,
+    this.leading,
+    this.leadingImage,
+    this.title,
+    this.titleText,
+    this.trailing,
+    this.trailingText,
+    this.hasDetail,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading:
+          leading ??
+          ((leadingImage?.isNotEmpty ?? false)
+              ? Image.asset(leadingImage!)
+              : null),
+      title:
+          title ?? ((titleText?.isNotEmpty ?? false) ? Text(titleText!) : null),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (trailing != null)
+            trailing!
+          else if (trailingText?.isNotEmpty ?? false)
+            Text(
+              trailingText!,
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall!.copyWith(fontSize: 13),
+            ),
+          if (hasDetail ?? false) const TileDetailArrow(),
+        ],
+      ),
+      onTap: onTap,
+    );
+  }
+}
+
+class AppDivider extends StatelessWidget {
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final Color? color;
+  final double? height;
+
+  const AppDivider({
+    super.key,
+    this.margin,
+    this.padding,
+    this.color = AppColors.divider,
+    this.height = 0.5,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: margin,
+      padding: padding,
+      color: color,
+      height: height,
+    );
+  }
+}
+
+class TileDetailArrow extends StatelessWidget {
+  const TileDetailArrow({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Icon(Icons.keyboard_arrow_right, color: Colors.grey);
   }
 }
