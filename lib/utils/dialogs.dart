@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sunpay/widgets/dialogs.dart';
 
 import 'colors.dart';
 import 'globals.dart';
@@ -21,7 +22,7 @@ Future<bool?> showClosableDialog({
         alignment: const Alignment(0, -0.3),
         titlePadding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
         contentPadding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-        title: _DialogTitleWidget(titleText ?? ''),
+        title: DialogTitle(title: titleText ?? ''),
         content:
             content ??
             switch (contentText) {
@@ -54,27 +55,4 @@ Future<bool?> showClosableDialog({
       );
     },
   );
-}
-
-class _DialogTitleWidget extends StatelessWidget {
-  final String title;
-  const _DialogTitleWidget(this.title);
-
-  @override
-  Widget build(BuildContext context) {
-    const iconSize = 16.0;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: <Widget>[
-        const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
-        Text(title, style: Theme.of(context).textTheme.titleLarge),
-        IconButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          icon: const Icon(Icons.close, size: iconSize),
-        ),
-      ],
-    );
-  }
 }

@@ -18,4 +18,5 @@ enum AppRoute {
   languageSettings,
   contactUs,
   settings,
+  editAvatar,
 }

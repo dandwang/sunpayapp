@@ -11,6 +11,7 @@ import 'package:sunpay/pages/verification_code.dart';
 
 import '../models/web.dart';
 import '../pages/contact_us.dart';
+import '../pages/edit_avatar.dart';
 import '../pages/home.dart';
 import '../pages/language_settings.dart';
 import '../pages/live.dart';
@@ -140,6 +141,14 @@ List<BottomTabBar> _bottomTabBars = [
               name: AppRoute.profileSettings.name,
               path: '/${AppRoute.profileSettings.name}',
               builder: (context, state) => const ProfileSettingsPage(),
+              routes: [
+                GoRoute(
+                  parentNavigatorKey: rootNavigatorKey,
+                  name: AppRoute.editAvatar.name,
+                  path: '/${AppRoute.editAvatar.name}',
+                  builder: (context, state) => const EditAvatarPage(),
+                ),
+              ],
             ),
             GoRoute(
               parentNavigatorKey: rootNavigatorKey,
@@ -208,6 +217,7 @@ GoRoute _signRoute = GoRoute(
       path: '/${AppRoute.forgotPassword.name}',
       builder: (context, state) => ForgotPasswordPage(),
     ),
+
     /// Use [context.pushName] instead of [context.goName]
     GoRoute(
       name: AppRoute.verificationCode.name,
@@ -222,13 +232,13 @@ GoRoute _signRoute = GoRoute(
         );
       },
     ),
+
     /// Use [context.pushName] instead of [context.goName]
     GoRoute(
       name: AppRoute.pinCodeVerify.name,
       path: '/${AppRoute.pinCodeVerify.name}',
-      builder: (context, state) => PinCodeVerifyPage(
-        options: state.extra as Map?,
-      ),
+      builder:
+          (context, state) => PinCodeVerifyPage(options: state.extra as Map?),
     ),
   ],
 );

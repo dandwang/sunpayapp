@@ -15,6 +15,7 @@ class MePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     return Scaffold(
+      appBar: AppBar(title: const Text('我的')),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,

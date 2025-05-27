@@ -62,11 +62,7 @@ Future<User> apiGetMe(Ref ref) async {
   // final response = await dio.get('/users/1');
   // final data = response.data;
   // return User.fromJson(data);
-  return User(
-    id: 1,
-    nickname: '老董',
-    avatar: 'https://dummyjson.com/icon/emilys/128',
-  );
+  return User.dong;
 }
 
 @riverpod

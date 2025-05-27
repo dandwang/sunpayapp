@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/widgets/tiles.dart';
+
+class SheetTitle extends StatelessWidget {
+  final String title;
+  const SheetTitle({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    const iconSize = 16.0;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: <Widget>[
+        const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
+        Text(title, style: Theme.of(context).textTheme.titleLarge),
+        IconButton(
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+          icon: const Icon(Icons.close, size: iconSize),
+        ),
+      ],
+    );
+  }
+}
+
+class SheetBottom extends StatelessWidget {
+  const SheetBottom({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      SizedBox(height: MediaQuery.of(context).viewPadding.bottom);
+}
+
+class EditAvatarSheet extends ConsumerWidget {
+  const EditAvatarSheet({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      _tile(title: '拍照', onTap: () {}),
+      _divider(),
+      _tile(title: '重新上传', onTap: () {}),
+      _divider(),
+      _tile(title: '保存', onTap: () {}),
+      _divider(),
+      _tile(
+        title: '取消',
+        onTap: () {
+          Navigator.of(context).pop();
+        },
+      ),
+      const SheetBottom(),
+    ],
+  );
+
+  Widget _tile({required String title, VoidCallback? onTap}) => AppListTile(
+    titleText: title,
+    titleTextAlign: TextAlign.center,
+    onTap: onTap,
+  );
+
+  Widget _divider() => AppDivider();
+}

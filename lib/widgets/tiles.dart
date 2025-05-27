@@ -46,6 +46,7 @@ class AppListTile extends StatelessWidget {
   final String? leadingImage;
   final Widget? title;
   final String? titleText;
+  final TextAlign? titleTextAlign;
   final Widget? trailing;
   final String? trailingText;
   final bool? hasDetail;
@@ -57,6 +58,7 @@ class AppListTile extends StatelessWidget {
     this.leadingImage,
     this.title,
     this.titleText,
+    this.titleTextAlign,
     this.trailing,
     this.trailingText,
     this.hasDetail,
@@ -72,7 +74,10 @@ class AppListTile extends StatelessWidget {
               ? Image.asset(leadingImage!)
               : null),
       title:
-          title ?? ((titleText?.isNotEmpty ?? false) ? Text(titleText!) : null),
+          title ??
+          ((titleText?.isNotEmpty ?? false)
+              ? Text(titleText!, textAlign: titleTextAlign)
+              : null),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

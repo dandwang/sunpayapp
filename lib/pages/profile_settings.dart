@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../providers/me.dart';
+import '../utils/routes.dart';
 import '../widgets/tiles.dart';
 import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
@@ -18,64 +20,30 @@ class ProfileSettingsPage extends ConsumerWidget {
         child: ListView(
           shrinkWrap: true,
           children: [
-            ListTile(
-              leading: SizedBox(width: 60, height: 60, child: Avatar()),
-              title: Text(me?.nickname ?? ''),
-              trailing: TileDetailArrow(),
-            ),
-            _spacer,
             _boxWrapper(
               child: ListView(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    leadingImage: 'assets/me_security.png',
-                    titleText: '安全中心',
+                    titleText: '头像',
+                    trailing: Avatar(),
+                    hasDetail: true,
+                    onTap: () {
+                      context.pushNamed(AppRoute.editAvatar.name);
+                    },
+                  ),
+                  _divider,
+                  AppListTile(
+                    titleText: '昵称',
+                    trailingText: me?.nickname,
                     hasDetail: true,
                     onTap: () {},
                   ),
                   _divider,
                   AppListTile(
-                    leadingImage: 'assets/me_kyc.png',
-                    titleText: '实名认证',
-                    hasDetail: true,
-                    onTap: () {},
-                  ),
-                ],
-              ),
-            ),
-            _spacer,
-            _boxWrapper(
-              child: ListView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  AppListTile(
-                    leadingImage: 'assets/me_language.png',
-                    titleText: '语言',
-                    hasDetail: true,
-                    onTap: () {},
-                  ),
-                  _divider,
-                  AppListTile(
-                    leadingImage: 'assets/me_contact_us.png',
-                    titleText: '联系我们',
-                    hasDetail: true,
-                    onTap: () {},
-                  ),
-                ],
-              ),
-            ),
-            _spacer,
-            _boxWrapper(
-              child: ListView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  AppListTile(
-                    leadingImage: 'assets/me_settings.png',
-                    titleText: '设置',
+                    titleText: '手机',
+                    trailingText: me?.desensitizedPhoneNumber,
                     hasDetail: true,
                     onTap: () {},
                   ),
