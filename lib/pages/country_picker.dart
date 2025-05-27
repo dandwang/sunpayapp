@@ -140,7 +140,7 @@ class _Countries extends ConsumerWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.greyBBB),
+              border: Border.all(color: AppColors.greyBB),
             ),
             child: SingleChildScrollView(
               child: Column(
