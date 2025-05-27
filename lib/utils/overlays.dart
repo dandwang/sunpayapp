@@ -22,17 +22,38 @@ void showToast(
   ToastType type = ToastType.none,
   Duration? duration = const Duration(seconds: 3),
 }) async {
-  toastification.show(
-    description: Text(description),
-    title: switch (title) {
-      final title? => Text(title),
-      null => null,
-    },
-    style: ToastificationStyle.fillColored,
+  // toastification.show(
+  //   description: Text(description),
+  //   title: switch (title) {
+  //     final title? => Text(title),
+  //     null => null,
+  //   },
+  //   style: ToastificationStyle.fillColored,
+  //   autoCloseDuration: duration,
+  //   type: type.toastificationType,
+  //   showIcon: type != ToastType.none,
+  //   showProgressBar: false,
+  // );
+  toastification.showCustom(
+    alignment: const Alignment(0, 0),
     autoCloseDuration: duration,
-    type: type.toastificationType,
-    showIcon: type != ToastType.none,
-    showProgressBar: false,
+    builder: (context, item) {
+      return Center(
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          constraints: const BoxConstraints(minWidth: 120, maxWidth: 240),
+          decoration: BoxDecoration(
+            color: Colors.black.withAlpha(205),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            description,
+            style: const TextStyle(color: Colors.white),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    },
   );
 }
 

@@ -33,6 +33,10 @@ abstract class User with _$User {
     avatar: 'https://dummyjson.com/icon/emilys/60',
   );
 
+  String get countryPhoneNumber {
+    return '+$countryCode $phoneNumber';
+  }
+
   String get desensitizedPhoneNumber {
     return '+$countryCode ${phoneNumber.desensitizedPhoneNumber}';
   }

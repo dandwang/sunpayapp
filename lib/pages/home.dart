@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/overlays.dart';
 
 import '../i18n/strings.g.dart';
-import '../utils/sheets.dart';
-import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 
 class HomePage extends ConsumerWidget {
@@ -15,7 +14,12 @@ class HomePage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(t.navigationBar.home),
         actions: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.music_video)),
+          IconButton(
+            onPressed: () {
+              showToast('验证码错误');
+            },
+            icon: const Icon(Icons.music_video),
+          ),
         ],
       ),
       body: SafeArea(
@@ -23,20 +27,17 @@ class HomePage extends ConsumerWidget {
           shrinkWrap: true,
           children: [
             Container(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               alignment: Alignment.centerLeft,
               child: Image.asset('assets/home_logo.png'),
             ),
             const SizedBox(height: 16),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  ColumnButton(
-                    icon: 'assets/home_khqr.png',
-                    text: 'KHQR',
-                  ),
+                  ColumnButton(icon: 'assets/home_khqr.png', text: 'KHQR'),
                   ColumnButton(
                     icon: 'assets/home_account.png',
                     text: 'Accounts',

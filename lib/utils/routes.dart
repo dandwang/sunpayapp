@@ -20,4 +20,6 @@ enum AppRoute {
   settings,
   editAvatar,
   setPassword,
+  editNickname,
+  editPhoneNumber,
 }

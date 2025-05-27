@@ -19,6 +19,7 @@ enum InputFamilies {
   forgotPasswordPhoneNumber,
   pinCodeVerify,
   countryCode,
+  editNickname,
 }
 
 enum StringValueFamilies { 

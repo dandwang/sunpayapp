@@ -21,9 +21,9 @@ class MePage extends ConsumerWidget {
           shrinkWrap: true,
           children: [
             ListTile(
-              leading: SizedBox(width: 60, height: 60, child: Avatar()),
+              leading: const SizedBox(width: 60, height: 60, child: Avatar()),
               title: Text(me?.nickname ?? ''),
-              trailing: TileDetailArrow(),
+              trailing: const TileDetailArrow(),
               onTap: () {
                 context.pushNamed(AppRoute.profileSettings.name);
               },
@@ -107,5 +107,5 @@ class MePage extends ConsumerWidget {
   );
 
   Widget get _divider =>
-      AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
+      const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
 }

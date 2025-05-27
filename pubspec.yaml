@@ -59,6 +59,7 @@ dependencies:
   auto_size_text: ^3.0.0
   package_info_plus: ^8.3.0
   device_info_plus: ^11.4.0
+  flutter_svg: ^2.1.0
 
 dev_dependencies:
   flutter_test:

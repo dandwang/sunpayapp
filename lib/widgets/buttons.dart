@@ -6,35 +6,26 @@ import 'package:sunpay/utils/colors.dart';
 import '../common/providers/countdown.dart';
 import '../common/extensions/duration.dart';
 
-class ActionButton extends ConsumerWidget {
-  final EdgeInsets margin;
+class ActionButton extends StatelessWidget {
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
   final VoidCallback? onPressed;
-  final Widget child;
+  final String text;
 
   const ActionButton({
     super.key,
-    this.margin = EdgeInsets.zero,
+    this.margin,
+    this.padding,
     this.onPressed,
-    required this.child,
+    required this.text,
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
-      height: 54,
       margin: margin,
-      padding: const EdgeInsets.symmetric(horizontal: 48),
-      child: FilledButton(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          foregroundColor: Colors.white,
-          textStyle: Theme.of(
-            context,
-          ).textTheme.labelLarge!.copyWith(fontSize: 18),
-        ),
-        child: child,
-      ),
+      padding: padding,
+      child: FilledButton(onPressed: onPressed, child: Text(text)),
     );
   }
 }
@@ -110,11 +101,7 @@ class ColumnButton extends ConsumerWidget {
   );
 }
 
-enum ButtonState {
-  enabled,
-  disabled,
-  loading
-}
+enum ButtonState { enabled, disabled, loading }
 
 class StateButton extends StatelessWidget {
   const StateButton({
@@ -133,21 +120,19 @@ class StateButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
-      color: Colors.white
-    );
+    final textStyle = Theme.of(
+      context,
+    ).textTheme.bodyLarge?.copyWith(color: Colors.white);
     final backgroundColor = switch (state) {
       ButtonState.enabled => AppColors.primary,
-      _ => AppColors.greyC5
+      _ => AppColors.greyC5,
     };
 
     Widget child = switch (state) {
       ButtonState.loading => Center(
-        child: CupertinoActivityIndicator(radius: 8,),
+        child: CupertinoActivityIndicator(radius: 8),
       ),
-      _ => Center(
-        child: Text(label, style: textStyle,),
-      ),
+      _ => Center(child: Text(label, style: textStyle)),
     };
 
     Widget contentView = Container(
@@ -156,9 +141,9 @@ class StateButton extends StatelessWidget {
       margin: margin,
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(6)
+        borderRadius: BorderRadius.circular(6),
       ),
-      child: child
+      child: child,
     );
     return switch (state) {
       ButtonState.enabled => CupertinoButton(
@@ -168,9 +153,9 @@ class StateButton extends StatelessWidget {
             onPressed?.call();
           }
         },
-        child: contentView, 
+        child: contentView,
       ),
-      _ => contentView
+      _ => contentView,
     };
   }
 }

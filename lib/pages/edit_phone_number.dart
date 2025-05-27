@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:sunpay/widgets/buttons.dart';
+
+import '../providers/me.dart';
+import '../utils/colors.dart';
+
+class EditPhoneNumberPage extends ConsumerWidget {
+  final eyeOpenedNotifier = ValueNotifier(false);
+
+  EditPhoneNumberPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
+    return Scaffold(
+      appBar: AppBar(title: const Text('手机号')),
+      body: SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            const SizedBox(height: 60),
+            const Text(
+              '绑定的手机号',
+              style: TextStyle(color: AppColors.text2),
+              textAlign: TextAlign.center,
+            ),
+            ValueListenableBuilder(
+              valueListenable: eyeOpenedNotifier,
+              builder: (_, eyeOpened, _) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      eyeOpened
+                          ? me?.countryPhoneNumber ?? ''
+                          : me?.desensitizedPhoneNumber ?? '',
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        eyeOpenedNotifier.value = !eyeOpenedNotifier.value;
+                      },
+                      icon: SvgPicture.asset(
+                        eyeOpened
+                            ? 'assets/eye_opened.svg'
+                            : 'assets/eye_closed.svg',
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 100),
+            ActionButton(
+              text: '修改手机号',
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              onPressed: () {},
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

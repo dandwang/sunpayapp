@@ -27,7 +27,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                 children: [
                   AppListTile(
                     titleText: '头像',
-                    trailing: Avatar(),
+                    trailing: const Avatar(),
                     hasDetail: true,
                     onTap: () {
                       context.pushNamed(AppRoute.editAvatar.name);
@@ -38,14 +38,18 @@ class ProfileSettingsPage extends ConsumerWidget {
                     titleText: '昵称',
                     trailingText: me?.nickname,
                     hasDetail: true,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(AppRoute.editNickname.name);
+                    },
                   ),
                   _divider,
                   AppListTile(
                     titleText: '手机',
                     trailingText: me?.desensitizedPhoneNumber,
                     hasDetail: true,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(AppRoute.editPhoneNumber.name);
+                    },
                   ),
                 ],
               ),
@@ -62,6 +66,6 @@ class ProfileSettingsPage extends ConsumerWidget {
   );
 
   Widget get _divider =>
-      AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
+      const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
   Widget get _spacer => const SizedBox(height: 16);
 }

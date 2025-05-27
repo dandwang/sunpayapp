@@ -16,6 +16,8 @@ import 'package:sunpay/pages/verification_code.dart';
 import '../models/web.dart';
 import '../pages/contact_us.dart';
 import '../pages/edit_avatar.dart';
+import '../pages/edit_nickname.dart';
+import '../pages/edit_phone_number.dart';
 import '../pages/home.dart';
 import '../pages/language_settings.dart';
 import '../pages/live.dart';
@@ -151,6 +153,18 @@ List<BottomTabBar> _bottomTabBars = [
                   name: AppRoute.editAvatar.name,
                   path: '/${AppRoute.editAvatar.name}',
                   builder: (context, state) => const EditAvatarPage(),
+                ),
+                GoRoute(
+                  parentNavigatorKey: rootNavigatorKey,
+                  name: AppRoute.editNickname.name,
+                  path: '/${AppRoute.editNickname.name}',
+                  builder: (context, state) => const EditNicknamePage(),
+                ),
+                GoRoute(
+                  parentNavigatorKey: rootNavigatorKey,
+                  name: AppRoute.editPhoneNumber.name,
+                  path: '/${AppRoute.editPhoneNumber.name}',
+                  builder: (context, state) => EditPhoneNumberPage(),
                 ),
               ],
             ),
