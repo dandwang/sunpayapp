@@ -1,14 +1,70 @@
 {
   "common": {
-    "ok": "OK",
     "contactUs": "Contact Us",
-    "next": "Next",
     "done": "Done",
-    "search": "Search",
+    "networkError": "Network error",
+    "next": "Next",
+    "ok": "OK",
     "reload": "Reload",
-    "networkError": "Network error"
+    "search": "Search"
   },
-    "languageSettings": {
+  "forgetPassword": {
+    "pPhoneNumber": "Enter phone number",
+    "phoneNumber": "Phone Number",
+    "title": "Input your phone number"
+  },
+  "kyc": {
+    "benefit": "",
+    "benefitComparsion": "",
+    "benefits": {
+      "bkBank": "",
+      "bkWallet": "",
+      "charge": "",
+      "exchange": "",
+      "transfer": ""
+    },
+    "cardNumber": "",
+    "cardType": "",
+    "completeSelf": "",
+    "completeSelfHintText": "",
+    "firstName": "",
+    "gallery": "",
+    "hintText": "",
+    "idCard": "",
+    "lastName": "",
+    "limit": "",
+    "limitSize": "",
+    "pCardNo": "",
+    "pCardType": "",
+    "pConfirmPassword": "",
+    "pFirstName": "",
+    "pLastName": "",
+    "pPassword": "",
+    "passport": "",
+    "password": "",
+    "safeTitle": "",
+    "status": {
+      "audit": "",
+      "failed": "",
+      "granted": "",
+      "none": "",
+      "succeed": ""
+    },
+    "statusText": "",
+    "takePhoto": "",
+    "title": "",
+    "uploadIdFrontHintText": "",
+    "uploadIdRearHintText": "",
+    "uploadIdTile": "",
+    "uploadPassportHintText": "",
+    "uploadPassportTitle": ""
+  },
+  "language": {
+    "chinese": "Chinese",
+    "english": "English",
+    "khmer": "Khmer"
+  },
+  "languageSettings": {
     "en": "English",
     "km": "Khmer",
     "self": "Language Settings",
@@ -16,106 +72,54 @@
     "vi": "Vietnamese",
     "zh": "Simplified Chinese"
   },
-
   "navigationBar": {
     "bill": "",
     "card": "",
     "home": "",
     "me": ""
   },
-  "sign": {
-    "signin": "Sign In",
-    "signup": "Sign Up",
-    "phoneNumber": "Phone Number",
-    "pPhoneNumber": "Enter phone number",
-    "password": "Password",
-    "pPassword": "Enter password",
-    "forgetPassword": "Forget password?",
-    "newAccount": "new account",
-    "userAgreement": "Agree to the user agreement"
-  },
-  "language": {
-    "english": "English",
-    "chinese": "Chinese",
-    "khmer": "Khmer"
-  },
-  "forgetPassword": {
-    "title": "Input your phone number",
-    "phoneNumber": "Phone Number",
-    "pPhoneNumber": "Enter phone number"
-  },
-  "verificationCode": {
-    "self": "Verification Code",
-    "hintText": "Please check the phone $number SMS information",
-    "resend": "Resend",
-    "countDown": "Resend in $seconds"
-  },
   "pinCodeSetting": {
-    "title": "Set PIN Code",
     "confirmTitle": "Confirm PIN Code",
-    "hintText": "Fill in a 6 -digit password to increase account security"
+    "hintText": "Fill in a 6 -digit password to increase account security",
+    "title": "Set PIN Code"
   },
   "pinCoderVerify": {
-    "title": "PIN Code",
-    "hintText": "Please enter a 6-digit PIN code"
+    "hintText": "Please enter a 6-digit PIN code",
+    "title": "PIN Code"
   },
   "setName": {
-    "title": "Set Name and Password",
+    "limitHintText": "Please set a name the range of 2~16 characters",
     "name": "Name",
     "pName": "Enter name",
-    "password": "New Password",
     "pPassword": "Enter password",
-    "limitHintText": "Please set a name the range of 2~16 characters"
+    "password": "New Password",
+    "title": "Set Name and Password"
   },
   "setPassword": {
-    "title": "Set new password",
-    "hintText": "Please set a password of more than 8 characters",
-    "password": "New Password",
-    "pPassword": "Enter password",
     "confirmPassword": "Confirm Password",
-    "pConfirmPassword": "Enter confirm password"
+    "hintText": "Please set a password of more than 8 characters",
+    "pConfirmPassword": "Enter confirm password",
+    "pPassword": "Enter password",
+    "password": "New Password",
+    "title": "Set new password"
   },
-  "kyc": {
-    "title": "",
-    "safeTitle": "",
-    "statusText": "",
-    "status": {
-      "none": "",
-      "succeed": "",
-      "failed": "",
-      "audit": "",
-      "granted": ""
-    },
-    "hintText": "Completing KYC security verification is crucial for the security of your account. Through KYC verification, you can authenticate your identity, enhance the security of your account, and gain access to more services and features of the PAI wallet. If your TELEGRAM account is lost or encounters any issues, your KYC verification information will also assist you in quickly restoring access to your PA wallet account and funds. We recommend that you complete KYC verification as soon as possible to enjoy a safer and more convenient payment experience",
-    "benefitComparsion": "",
-    "benefit": "",
-    "benefits": {
-      "transfer": "",
-      "bkBank": "",
-      "bkWallet": "",
-      "exchange": "",
-      "charge": ""
-    },
-    "firstName": "First Name",
-    "pFirstName": "Enter first name",
-    "lastName": "Last Name",
-    "pLastName": "Enter last name",
-    "cardType": "Document Type",
-    "pCardType": "Select",
-    "cardNumber": "Card Number",
-    "pCardNo": "Enter card number",
-    "gallery": "Choose From Gallery",
-    "takePhoto": "Take Photo",
-    "uploadPassportTitle": "",
-    "uploadIdTile": "",
-    "uploadPassportHintText": "",
-    "uploadIdFrontHintText": "",
-    "uploadIdRearHintText": "",
-    "limit": "1. Image must not exceed 10MB;\n2. Supported formats: JPG, JPEG, PNG, BMP, HEIC, WebP;\n3. Indentity number must match the number in the indentity photo;\n4. Indentity photo must be clear",
-    "limitSize": "Image must not exceed $size",
-    "completeSelf": "",
-    "completeSelfHintText": "",
-    "idCard": "ID Card",
-    "passport": "Passport"
+  "sign": {
+    "forgetPassword": "Forget password?",
+    "forgotPassword": "",
+    "goSignup": "",
+    "newAccount": "new account",
+    "pPassword": "Enter password",
+    "pPhoneNumber": "Enter phone number",
+    "password": "Password",
+    "phoneNumber": "Phone Number",
+    "signin": "Sign In",
+    "signup": "Sign Up",
+    "userAgreement": "Agree to the user agreement"
+  },
+  "verificationCode": {
+    "countDown": "Resend in $seconds",
+    "hintText": "Please check the phone $number SMS information",
+    "resend": "Resend",
+    "self": "Verification Code"
   }
 }

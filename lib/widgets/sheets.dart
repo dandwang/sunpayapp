@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/widgets/tiles.dart';
 
+import '../models/coin.dart';
+import 'images.dart';
+
 class SheetTitle extends StatelessWidget {
   final String title;
   const SheetTitle({super.key, required this.title});
@@ -62,5 +65,65 @@ class EditAvatarSheet extends ConsumerWidget {
     onTap: onTap,
   );
 
-  Widget _divider() => AppDivider();
+  Widget _divider() => const AppDivider();
+}
+
+class SelectCoinSheet extends StatefulWidget {
+  final List<Coin> coins;
+  final Coin? initialSelectedCoin;
+
+  const SelectCoinSheet({
+    super.key,
+    required this.coins,
+    this.initialSelectedCoin,
+  });
+
+  @override
+  State<SelectCoinSheet> createState() => _SelectCoinSheetState();
+}
+
+class _SelectCoinSheetState extends State<SelectCoinSheet> {
+  late ValueNotifier<Coin?> _selectedCoinNotifier;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedCoinNotifier = ValueNotifier(widget.initialSelectedCoin);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListView.separated(
+          shrinkWrap: true,
+          itemBuilder:
+              (BuildContext context, int index) => ValueListenableBuilder(
+                valueListenable: _selectedCoinNotifier,
+                builder:
+                    (context, coin, _) => _tile(
+                      widget.coins[index],
+                      coin?.code == widget.coins[index].code,
+                    ),
+              ),
+          separatorBuilder:
+              (BuildContext context, int index) => const SizedBox(height: 4),
+          itemCount: widget.coins.length,
+        ),
+        const SheetBottom(),
+      ],
+    );
+  }
+
+  Widget _tile(Coin coin, bool isSelected) => ListTile(
+    onTap: () {
+      _selectedCoinNotifier.value = coin;
+      Navigator.of(context).pop(coin);
+    },
+    // contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    leading: UriImage(uri: coin.icon, size: 36),
+    title: Text(coin.code ?? ''),
+    trailing: isSelected ? Image.asset('assets/checked.png') : null,
+  );
 }

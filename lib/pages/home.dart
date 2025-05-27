@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/utils/overlays.dart';
+import 'package:sunpay/utils/sheets.dart';
+import 'package:sunpay/widgets/sheets.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/coin.dart';
 import '../widgets/buttons.dart';
 
 class HomePage extends ConsumerWidget {
@@ -16,7 +19,16 @@ class HomePage extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () {
-              showToast('验证码错误');
+              // showToast('验证码错误');
+              final coins = [Coin.usd, Coin.khr];
+              showSheet(
+                context,
+                builder:
+                    (_) => SelectCoinSheet(
+                      coins: coins,
+                      initialSelectedCoin: Coin.usd,
+                    ),
+              );
             },
             icon: const Icon(Icons.music_video),
           ),
