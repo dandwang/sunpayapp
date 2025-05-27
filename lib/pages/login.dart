@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/kyc.dart';
 import 'package:sunpay/pages/country_picker.dart';
+import 'package:sunpay/pages/kyc.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/views.dart';
@@ -238,7 +239,8 @@ class _SignUp extends StatelessWidget {
         ],
       ), 
       onPressed: () {
-        context.goNamed(AppRoute.signup.name);
+        // context.goNamed(AppRoute.signup.name);
+        showKycAuth(context);
       },
     );
   }

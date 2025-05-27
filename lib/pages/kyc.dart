@@ -1,0 +1,800 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:sunpay/models/kyc.dart';
+import 'package:sunpay/providers/kyc.dart';
+import 'package:sunpay/utils/overlays.dart';
+import 'package:sunpay/utils/sheets.dart';
+import 'package:sunpay/widgets/buttons.dart';
+import 'package:sunpay/widgets/sheets.dart';
+import 'package:sunpay/widgets/views.dart';
+
+import '../utils/colors.dart';
+import '../providers/me.dart';
+import '../i18n/strings.g.dart';
+
+/// 图片大小限制
+const _kb = 1024;
+const _mb = 1024 * _kb;
+
+showKycAuth(BuildContext context) {
+  final route = CupertinoPageRoute(
+    builder: (context) => const _KycEntry(),
+  );
+  Navigator.of(context, rootNavigator: true).push(route);
+}
+
+/// KYC认证入口
+class _KycEntry extends StatelessWidget {
+  const _KycEntry();
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = Theme.of(context).textTheme.bodyMedium;
+    return Scaffold(
+      appBar: AppBar(title: Text(t.kyc.title),),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          child: Column(
+            spacing: 15,
+            children: [
+              _KysStatus(),
+              Text(t.kyc.hintText, style: textStyle,),
+              _KycEquityComparison()
+            ],
+          ),
+        ),
+      )
+    );
+  }
+}
+
+class _KysStatus extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textStyle = Theme.of(context).textTheme.bodyMedium;
+    final kycData = ref.watch(kycDataProvider);
+    final kycStatusText = switch (kycData) {
+      AsyncValue(isLoading: true) => const CupertinoActivityIndicator(),
+      AsyncData(:final value) => Text(
+        value.status!.label, 
+        style: textStyle,
+      ),
+      _ => IconButton(
+        onPressed: () {
+          ref.invalidate(kycDataProvider);
+        }, 
+        icon: const Icon(Icons.refresh, size: 18,)
+      )
+    };
+    final double paddingRight = switch (kycData) {
+      AsyncValue(isLoading: true) => 16,
+      AsyncData() => 16,
+      _ => 8,
+    };
+
+    final child = Column(
+      spacing: 10,
+      children: [
+        Row(
+          spacing: 5,
+          children: [
+            Image.asset('assets/kyc_safe.png'),
+            Text(
+              t.kyc.title, 
+              style: textStyle?.copyWith(fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+        Container(
+          height: 48,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.greyBB)
+          ),
+          padding: EdgeInsets.only(left: 16, right: paddingRight),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(t.kyc.statusText, style: textStyle,),
+              kycStatusText,
+            ],
+          ),
+        )
+      ],
+    );
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        if (kycData.valueOrNull == null) {
+          final page = CupertinoPageRoute(
+            builder: (context) => _KycAuthPage(),
+          );
+          Navigator.of(context).push(page);
+          return;
+        }
+        switch (kycData.value!.status) {
+          case KycStatus.audit:
+            _showKycAuthStatus(
+              context: context, 
+              statusText: kycData.value!.status!.label, 
+              statusAssetName: 'kyc_audit.png', 
+              buttonLabel: t.common.ok
+            );
+            break;
+          case KycStatus.failed:
+            _showKycAuthStatus(
+              context: context, 
+              statusText: kycData.value!.status!.label, 
+              statusAssetName: 'kyc_failed.png', 
+              buttonLabel: '重新认证',
+              onPressedButton: () {
+                final page = CupertinoPageRoute(builder: (context) => _KycAuthPage());
+                Navigator.of(context).push(page);
+              }
+            );
+            break;
+          case KycStatus.none:
+            final page = CupertinoPageRoute(builder: (context) => _KycAuthPage());
+            Navigator.of(context).push(page);
+            break;
+          default:
+        }
+      },
+      child: child,
+    );
+  }
+}
+
+class _KycEquityComparison extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    const greyLine = Divider(
+      thickness: 0,
+      indent: 10,
+      endIndent: 10,
+      color: AppColors.greyC5,
+    );
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          SizedBox(
+            height: 57,
+            child: Center(
+              child: Text(
+                t.kyc.benefitComparsion, 
+                style: textTheme.titleMedium?.copyWith(color: Colors.white),
+              ),
+            ),
+          ),
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.greyEE)
+            ),
+            child: Column(
+              children: [
+                _ComparisonTile(
+                  leading: t.kyc.benefit, 
+                  middle: t.kyc.status.granted, 
+                  trailing: t.kyc.status.none,
+                ),
+                greyLine,
+                _ComparisonTile(
+                  leading: t.kyc.benefits.transfer, 
+                  middle: Image.asset('assets/check_green.png'), 
+                  trailing: '--',
+                ),
+                greyLine,
+                _ComparisonTile(
+                  leading: t.kyc.benefits.bkBank, 
+                  middle: Image.asset('assets/check_green.png'), 
+                  trailing: '--',
+                ),
+                greyLine,
+                _ComparisonTile(
+                  leading: t.kyc.benefits.bkWallet, 
+                  middle: Image.asset('assets/check_green.png'), 
+                  trailing: '--',
+                ),
+                greyLine,
+                _ComparisonTile(
+                  leading: t.kyc.benefits.exchange, 
+                  middle: Image.asset('assets/check_green.png'), 
+                  trailing: '--',
+                ),
+                greyLine,
+                _ComparisonTile(
+                  leading: t.kyc.benefits.charge, 
+                  middle: Image.asset('assets/check_green.png'), 
+                  trailing: '--',
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+class _ComparisonTile extends StatelessWidget {
+  const _ComparisonTile({
+    required this.leading,
+    required this.middle,
+    required this.trailing,
+  });
+  final String leading;
+  final Object middle;
+  final Object trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    TextStyle? textStyle = Theme.of(context).textTheme.bodyMedium;
+    if (middle is! Widget) {
+      textStyle = textStyle?.copyWith(color: AppColors.grey8F);
+    }
+    final child = Row(
+      children: [
+        Expanded(
+          child: Center(
+            child: Text(
+              leading, 
+              style: textStyle,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+        Expanded(
+          child: Center(
+            child: middle is Widget 
+            ? middle as Widget
+            : Text(
+                middle.toString(),
+                style: textStyle,
+              ),
+          )
+        ),
+        Expanded(
+          child: Center(
+            child: trailing is Widget 
+            ? trailing as Widget
+            : Text(
+                trailing.toString(),
+                style: textStyle,
+              ),
+          )
+        ),
+      ],
+    );
+    return SizedBox(
+      height: 55,
+      child: child,
+    );
+  }
+}
+
+class _KycAuthPage extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textTheme = Theme.of(context).textTheme;
+    final kycData = ref.watch(kycDataProvider).valueOrNull;
+    final contentView = SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        children: [
+          Image.asset('assets/kyc_none.png'),
+          Text(
+            t.kyc.completeSelf,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,),
+          ),
+          Text(
+            t.kyc.completeSelfHintText,
+            style: textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 15,),
+          Column(
+            spacing: 15,
+            children: [
+              _FirstNameInput(initValue: kycData?.firstName,),
+              _LastNameInput(initValue: kycData?.lastName,),
+              _CardTypeSelector(initValue: kycData?.cardType,),
+              _CardNoInput(initValue: kycData?.cardNunber,),
+              const SizedBox(height: 15,),
+              const _NextStep(),
+              const SizedBox(height: 34,),
+            ],
+          ),
+        ],
+      ),
+    );
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(t.kyc.title),
+      ),
+      body: SafeArea(
+        child: contentView
+      ),
+    );
+  }
+}
+
+class _FirstNameInput extends ConsumerWidget {
+  const _FirstNameInput({
+    this.initValue
+  });
+  final String? initValue;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(kycFirstNameProvider(initValue), (_, __) {});
+    return TextInputView(
+      title: t.kyc.firstName, 
+      placeholder: t.kyc.pFirstName,
+      initialValue: initValue,
+      onChanged: (text) {
+        ref.read(kycFirstNameProvider(initValue).notifier).set(text);
+      },
+    );
+  }
+}
+
+class _LastNameInput extends ConsumerWidget {
+  const _LastNameInput({
+    this.initValue
+  });
+  final String? initValue;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(kycLastNameProvider(initValue), (_, __) {});
+    return TextInputView(
+      title: t.kyc.lastName, 
+      placeholder: t.kyc.pLastName,
+      initialValue: initValue,
+      onChanged: (text) {
+        ref.read(kycLastNameProvider(initValue).notifier).set(text);
+      },
+    );
+  }
+}
+
+class _CardTypeSelector extends ConsumerWidget {
+  const _CardTypeSelector({
+    this.initValue,
+  });
+  final KycCardType? initValue;
+
+  onSelect(WidgetRef ref) async {
+    showText('测试提示' * 20);
+    // final result = await showSheet<String>(
+    //   ref.context,
+    //   builder: (_) {
+    //     return ListTileSheet(items: [t.kyc.idCard, t.kyc.passport],);
+    //   }
+    // );
+    // if (result != null) {
+    //   final cardType = result == t.kyc.idCard 
+    //     ? KycCardType.id 
+    //     : KycCardType.passport;
+    //   ref.read(kycCardProvider(initValue).notifier).set(cardType);
+    // }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cardType = ref.watch(kycCardProvider(initValue));
+    return SelectorView(
+      title: t.kyc.cardType, 
+      placeholder: t.kyc.pCardType,
+      value: cardType?.label,
+      onTap: () => onSelect(ref)
+    );
+  }
+}
+
+class _CardNoInput extends ConsumerWidget {
+  const _CardNoInput({
+    this.initValue
+  });
+  final String? initValue;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(kycCardNumberProvider(initValue), (_, __) {});
+    return TextInputView(
+      title: t.kyc.cardNumber, 
+      placeholder: t.kyc.pCardNo,
+      initialValue: initValue,
+      onChanged: (text) {
+        ref.read(kycCardNumberProvider(initValue).notifier).set(text);
+      },
+    );
+  }
+}
+
+class _NextStep extends ConsumerWidget {
+  const _NextStep();
+  
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final firstName = ref.watch(kycFirstNameProvider(kycData?.firstName));
+    final lastName = ref.watch(kycLastNameProvider(kycData?.lastName));
+    final cardType = ref.watch(kycCardProvider(kycData?.cardType));
+    final cardNo = ref.watch(kycCardNumberProvider(kycData?.cardNunber));
+    final disabled = firstName.isEmpty || lastName.isEmpty || cardType == null || cardNo.isEmpty;
+    final state = disabled ? ButtonState.disabled : ButtonState.enabled;
+    return StateButton(
+      label: t.common.next,
+      state: state,
+      onPressed: disabled ? null : () {
+        final page = CupertinoPageRoute(builder: (context) => _KycCardImages());
+        Navigator.of(context).push(page);
+      },
+    );
+  }
+}
+
+class _KycCardImages extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final textTheme = Theme.of(context).textTheme;
+    final cardType = ref.watch(kycCardProvider(kycData?.cardType));
+    final contentView = SingleChildScrollView(
+      child: Column(
+        children: [
+          Image.asset('assets/kyc_auth_image.png'),
+          Text(
+            cardType == KycCardType.id
+              ? t.kyc.uploadIdTile
+              : t.kyc.uploadPassportTitle,
+            style: textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 15,),
+          Column(
+            children: [
+              const SizedBox(height: 20,),
+              if (cardType == KycCardType.passport)
+                _UploadPassportImage(),
+              if (cardType == KycCardType.id)
+                _UploadIdImages(),
+              const SizedBox(height: 30,),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 34),
+                child: Text(
+                  t.kyc.limit,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: const Color(0x99D92227),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(t.kyc.title),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(child: contentView),
+            _SubmitButton(),
+            const SizedBox(height: 34,)
+          ],
+        )
+      ),
+    );
+  }
+}
+
+class _UploadPassportImage extends ConsumerWidget with _ImagePickerBuilder, _ImagePicker {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final images = ref.watch(kycImagesProvider(kycData?.images));
+    return GestureDetector(
+      onTap: () async {
+        final url = await pickImage(ref);
+        if (url != null) {
+          ref.read(kycImagesProvider(kycData?.images).notifier).setImage(url, at: 0,);
+        }
+      },
+      child: buildImageContainer(
+        assetName: 'upload_passport_placeholder.png',
+        placeholder: t.kyc.uploadPassportHintText,
+        url: images != null ? images[0] : null,
+        onDelete: () {
+          ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 0,);
+        }
+      ),
+    );
+  }
+}
+
+class _UploadIdImages extends ConsumerWidget with _ImagePickerBuilder, _ImagePicker {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final images = ref.watch(kycImagesProvider(kycData?.images));
+    return Column(
+      spacing: 10,
+      children: [
+        GestureDetector(
+          onTap: () async {
+            final url = await pickImage(ref);
+            if (url != null) {
+              ref.read(kycImagesProvider(kycData?.images).notifier).setImage(url, at: 0);
+            }
+          },
+          child: buildImageContainer(
+            assetName: 'upload_idcard_front_placeholder.png',
+            placeholder: t.kyc.uploadIdFrontHintText,
+            url: images != null ? images[0] : null,
+            onDelete: () {
+              ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 0);
+            }
+          ),
+        ),
+        GestureDetector(
+          onTap: () async {
+            final url = await pickImage(ref);
+            if (url != null) {
+              ref.read(kycImagesProvider(kycData?.images).notifier).setImage(url, at: 1);
+            }
+          },
+          child: buildImageContainer(
+            assetName: 'upload_idcard_rear_placeholder.png',
+            placeholder: t.kyc.uploadIdRearHintText,
+            url: images != null ? images[1] : null,
+            onDelete: () {
+              ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 1);
+            }
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SubmitButton extends ConsumerWidget {
+  /// 提交认证资料
+  onSubmitted(WidgetRef ref) async {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final firstName = ref.read(kycFirstNameProvider(kycData?.firstName));
+    final lastName = ref.read(kycLastNameProvider(kycData?.lastName));
+    final cardType = ref.read(kycCardProvider(kycData?.cardType));
+    final cardNo = ref.read(kycCardNumberProvider(kycData?.cardNunber));
+    final images = ref.read(kycImagesProvider(kycData?.images));
+    final data = KycData(
+      firstName: firstName,
+      lastName: lastName,
+      cardType: cardType!,
+      cardNunber: cardNo,
+      frontImage: images![0],
+      rearImage: images[1],
+    );
+    try {
+      final userData = data.toJson();
+      await ref.read(submitKYCAuthProvider(userData).future);
+      ref.invalidate(kycDataProvider);
+      ref.read(meProvider.notifier).reload();
+      Navigator.of(ref.context).pop();
+    } catch (e) {
+      showToast(e.toString());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final images = ref.watch(kycImagesProvider(kycData?.images));
+    final disabled = images?.any((e) => e == null) ?? true;
+    final state = disabled ? ButtonState.disabled : ButtonState.enabled;
+    return StateButton(
+      label: t.common.done,
+      state: state,
+      onPressed: disabled ? null : () {},
+    );
+  }
+}
+
+mixin _ImagePickerBuilder {
+  Widget buildImageContainer({
+    required String assetName,
+    required String placeholder,
+    String? url,
+    required VoidCallback onDelete
+  }) {
+    BoxBorder? border;
+    if (url != null) {
+      border = Border.all(
+        color: AppColors.greyBB,
+        strokeAlign: BorderSide.strokeAlignOutside,
+      );
+    }
+    BorderRadius? borderRadius;
+    if (url != null) {
+      borderRadius = BorderRadius.circular(12);
+    }
+    DecorationImage? decorationImage;
+    if (url == null) {
+      decorationImage = DecorationImage(
+        image: AssetImage('assets/$assetName',)
+      );
+    }
+    Widget? image;
+    if (url != null) {
+      image = Image.network(url, fit: BoxFit.cover,);
+    }
+
+    Widget child = Container(
+      width: double.infinity,
+      height: double.infinity,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        border: border,
+        image: decorationImage,
+        borderRadius: borderRadius,
+      ),
+      child: image,
+    );
+    if (url != null) {
+      child = Stack(
+        alignment: const Alignment(0.9, -0.9),
+        children: [
+          child,
+          buildCloseButton(onTap: onDelete)
+        ],
+      );
+    } else {
+      child = Stack(
+        alignment: const Alignment(0, 0.35),
+        children: [
+          child,
+          Text(placeholder)
+        ],
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 57),
+      child: AspectRatio(
+        aspectRatio: 261 / 166,
+        child: child
+      ),
+    );
+  }
+
+  Widget buildCloseButton({ required VoidCallback onTap }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 22,
+        height: 22,
+        decoration: BoxDecoration(
+          color: const Color(0xFFE5EAEF),
+          borderRadius: BorderRadius.circular(11),
+        ),
+        child: const Icon(
+          Icons.close,
+          color: Color(0xFF0041CD),
+          size: 18,
+        ),
+      ),
+    );
+  }
+}
+
+mixin _ImagePicker {
+  Future<ImageSource?> pickSource(BuildContext context) async {
+    // final imageSource = await showSheet(
+    //   context, 
+    //   builder: (_) {
+    //     return ListTileSheet(items: [t.kyc.takePhoto, t.kyc.gallery],);
+    //   },
+    // );
+    // if (imageSource != null) {
+    //   return imageSource == t.kyc.gallery
+    //     ? ImageSource.gallery
+    //     : ImageSource.camera;
+    // }
+    return null;
+  }
+
+  Future<String?> pickImage(WidgetRef ref) async {
+    final source = await pickSource(ref.context);
+    if (source == null) {
+      return null;
+    }
+    final image = await ImagePicker().pickImage(source: source);
+    if (image != null) {
+      // final bytes = await image.readAsBytes();
+      // if (bytes.length > 10 * _mb) {
+      //   EasyLoading.showToast(t.kyc.imageSizeLimit);
+      //   return null;
+      // }
+      // EasyLoading.show(maskType: EasyLoadingMaskType.clear);
+      // try {
+      //   final result = await ref.read(uploadFileProvider(File(image.path)).future,);
+      //   EasyLoading.dismiss();
+      //   return result.url;
+      // } catch (e) {
+      //   EasyLoading.showToast("$e");
+      // }
+    }
+    return null;
+  }
+}
+
+_showKycAuthStatus({
+  required BuildContext context,
+  required String statusText,
+  required String statusAssetName,
+  required String buttonLabel,
+  VoidCallback? onPressedButton
+}) async {
+  showModalBottomSheet(
+    context: context, 
+    isDismissible: true,
+    isScrollControlled: false,
+    builder: (context) {
+      return Material(
+        type: MaterialType.transparency,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              clipBehavior: Clip.antiAlias,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(12)
+                ),
+              ),
+              child: Column(
+                children: [
+                  AppBar(
+                    centerTitle: true,
+                    automaticallyImplyLeading: false,
+                    title: Text(statusText),
+                    backgroundColor: AppColors.background,
+                    actions: const [
+                      CloseButton(),
+                      SizedBox(width: 5,)
+                    ],
+                  ),
+                  const SizedBox(height: 30,),
+                  Image.asset('assets/$statusAssetName'),
+                  const SizedBox(height: 30,),
+                  StateButton(
+                    label: buttonLabel, 
+                    state: ButtonState.enabled,
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      onPressedButton?.call();
+                    },
+                  ),
+                  const SizedBox(height: 34,),
+                ],
+              ),
+            )       
+          ],
+        ),
+      );
+    },
+  );
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:sunpay/widgets/overlays.dart';
 import 'package:toastification/toastification.dart';
 
 import 'globals.dart';
@@ -67,4 +68,16 @@ void showLoading() {
 
 void hideLoading() {
   rootNavigatorKey.currentContext!.loaderOverlay.hide();
+}
+
+void showText(String text, { 
+  Duration duration = const Duration(seconds: 3),
+}) {
+  rootNavigatorKey.currentContext!.loaderOverlay.show(
+    widgetBuilder: (_) => ToastOverlay(text)
+  );
+  Future.delayed(
+    duration, 
+    () => rootNavigatorKey.currentContext!.loaderOverlay.hide(),
+  );
 }

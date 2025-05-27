@@ -29,8 +29,8 @@
     "pPhoneNumber": "输入手机号",
     "password": "密码",
     "pPassword": "输入密码",
-    "forgotPassword": "忘记密码?",
-    "goSignup": "注册新账户",
+    "forgetPassword": "忘记密码?",
+    "newAccount": "新账户",
     "userAgreement": "注册视为同意我们的用户协议"
   },
   "language": {
@@ -73,5 +73,48 @@
     "pPassword": "输入密码",
     "confirmPassword": "确认密码",
     "pConfirmPassword": "输入确认密码"
+  },
+  "kyc": {
+    "title": "KYC 认证",
+    "safeTitle": "KYC安全认证",
+    "statusText": "认证状态",
+    "status": {
+      "none": "未认证",
+      "succeed": "认证成功",
+      "failed": "认证失败",
+      "audit": "审核中",
+      "granted": "已认证"
+    },
+    "hintText": "完成KYC安全认证对您的账户安全至关重要。通过KYC认证，您可以验证您的身份，提高账户的安全性，并获得更多PAI钱包产品服务的权限。如果您的TELEGRAM账户遗失或出现问题，KYC认证信息还将帮助您快速恢复PAI钱包账户访问和资金，建议您尽快完成KYC认证，以享受更安全、更便捷的支付体验。",
+    "benefitComparsion": "认证权益对比",
+    "benefit": "权益",
+    "benefits": {
+      "transfer": "sunpay转账",
+      "bkBank": "Bakong银行转账",
+      "bkWallet": "Bakong钱包转账",
+      "exchange": "兑汇",
+      "charge": "手机充值"
+    },
+    "firstName": "姓氏",
+    "pFirstName": "请输入姓氏",
+    "lastName": "名字",
+    "pLastName": "请输入名字",
+    "cardType": "证件类型",
+    "pCardType": "请选择证件类型",
+    "cardNumber": "证件号码",
+    "pCardNo": "请输入证件号码",
+    "gallery": "从相册上传",
+    "takePhoto": "拍照",
+    "uploadPassportTitle": "请上传护照",
+    "uploadIdTile": "请上传身份证正反照",
+    "uploadPassportHintText": "上传或拍摄护照页",
+    "uploadIdFrontHintText": "上传或拍摄身份证正面",
+    "uploadIdRearHintText": "上传或拍摄身份证反面",
+    "limit": "1. 图片不可大于10M;\n2.支持格式JPG、JPEG、PNG、BMP、HEIC、WebP;\n3.证件号码需与证件照片中的号码保特一致；\n4.证件图片需保证完整清晰",
+    "limitSize": "图片不可大于$size",
+    "completeSelf": "完成实名认证",
+    "completeSelfHintText": "解锁全部功能，保障账户安全",
+    "idCard": "身份证",
+    "passport": "护照"
   }
 }

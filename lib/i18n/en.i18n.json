@@ -74,5 +74,48 @@
     "pPassword": "Enter password",
     "confirmPassword": "Confirm Password",
     "pConfirmPassword": "Enter confirm password"
+  },
+  "kyc": {
+    "title": "",
+    "safeTitle": "",
+    "statusText": "",
+    "status": {
+      "none": "",
+      "succeed": "",
+      "failed": "",
+      "audit": "",
+      "granted": ""
+    },
+    "hintText": "Completing KYC security verification is crucial for the security of your account. Through KYC verification, you can authenticate your identity, enhance the security of your account, and gain access to more services and features of the PAI wallet. If your TELEGRAM account is lost or encounters any issues, your KYC verification information will also assist you in quickly restoring access to your PA wallet account and funds. We recommend that you complete KYC verification as soon as possible to enjoy a safer and more convenient payment experience",
+    "benefitComparsion": "",
+    "benefit": "",
+    "benefits": {
+      "transfer": "",
+      "bkBank": "",
+      "bkWallet": "",
+      "exchange": "",
+      "charge": ""
+    },
+    "firstName": "First Name",
+    "pFirstName": "Enter first name",
+    "lastName": "Last Name",
+    "pLastName": "Enter last name",
+    "cardType": "Document Type",
+    "pCardType": "Select",
+    "cardNumber": "Card Number",
+    "pCardNo": "Enter card number",
+    "gallery": "Choose From Gallery",
+    "takePhoto": "Take Photo",
+    "uploadPassportTitle": "",
+    "uploadIdTile": "",
+    "uploadPassportHintText": "",
+    "uploadIdFrontHintText": "",
+    "uploadIdRearHintText": "",
+    "limit": "1. Image must not exceed 10MB;\n2. Supported formats: JPG, JPEG, PNG, BMP, HEIC, WebP;\n3. Indentity number must match the number in the indentity photo;\n4. Indentity photo must be clear",
+    "limitSize": "Image must not exceed $size",
+    "completeSelf": "",
+    "completeSelfHintText": "",
+    "idCard": "ID Card",
+    "passport": "Passport"
   }
 }
