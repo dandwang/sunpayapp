@@ -46,7 +46,6 @@ class AppListTile extends StatelessWidget {
   final String? leadingImage;
   final Widget? title;
   final String? titleText;
-  final TextAlign? titleTextAlign;
   final Widget? trailing;
   final String? trailingText;
   final bool? hasDetail;
@@ -58,7 +57,6 @@ class AppListTile extends StatelessWidget {
     this.leadingImage,
     this.title,
     this.titleText,
-    this.titleTextAlign,
     this.trailing,
     this.trailingText,
     this.hasDetail,
@@ -67,6 +65,8 @@ class AppListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasTrailingText = trailingText?.isNotEmpty ?? false;
+    final hasTrailingDetail = hasDetail ?? false;
     return ListTile(
       leading:
           leading ??
@@ -74,25 +74,24 @@ class AppListTile extends StatelessWidget {
               ? Image.asset(leadingImage!)
               : null),
       title:
-          title ??
-          ((titleText?.isNotEmpty ?? false)
-              ? Text(titleText!, textAlign: titleTextAlign)
+          title ?? ((titleText?.isNotEmpty ?? false) ? Text(titleText!) : null),
+      trailing:
+          trailing ??
+          (hasTrailingText || hasTrailingDetail
+              ? Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (hasTrailingText)
+                    Text(
+                      trailingText!,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall!.copyWith(fontSize: 13),
+                    ),
+                  if (hasTrailingDetail) const TileDetailArrow(),
+                ],
+              )
               : null),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (trailing != null)
-            trailing!
-          else if (trailingText?.isNotEmpty ?? false)
-            Text(
-              trailingText!,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall!.copyWith(fontSize: 13),
-            ),
-          if (hasDetail ?? false) const TileDetailArrow(),
-        ],
-      ),
       onTap: onTap,
     );
   }

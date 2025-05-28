@@ -20,16 +20,17 @@ class HomePage extends ConsumerWidget {
           IconButton(
             onPressed: () async {
               // showToast('验证码错误');
-              final coins = [Coin.usd, Coin.khr];
-              final selectedCoin = await showSheet<Coin>(
-                context,
-                builder:
-                    (_) => SelectCoinSheet(
-                      coins: coins,
-                      initialSelectedCoin: Coin.usd,
-                    ),
-              );
-              print('selected coin $selectedCoin');
+              showSheet(context, builder:(p0) => EditAvatarSheet());
+              // final coins = [Coin.usd, Coin.khr];
+              // final selectedCoin = await showSheet<Coin>(
+              //   context,
+              //   builder:
+              //       (_) => SelectCoinSheet(
+              //         coins: coins,
+              //         initialSelectedCoin: Coin.usd,
+              //       ),
+              // );
+              // print('selected coin $selectedCoin');
             },
             icon: const Icon(Icons.music_video),
           ),

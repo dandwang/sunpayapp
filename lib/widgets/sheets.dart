@@ -64,8 +64,7 @@ class EditAvatarSheet extends ConsumerWidget {
   );
 
   Widget _tile({required String title, VoidCallback? onTap}) => AppListTile(
-    titleText: title,
-    titleTextAlign: TextAlign.center,
+    title: Text(title, textAlign: TextAlign.center),
     onTap: onTap,
   );
 
