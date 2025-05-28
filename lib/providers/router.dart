@@ -3,11 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/models/payment.dart';
+import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/pages/forgot_password.dart';
+import 'package:sunpay/pages/payment_result.dart';
 import 'package:sunpay/pages/pin_code_setting.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/pages/set_name.dart';
 import 'package:sunpay/pages/set_password.dart';
+import 'package:sunpay/pages/transfer2bakong_bank.dart';
+import 'package:sunpay/pages/transfer2bakong_wallet.dart';
+import 'package:sunpay/pages/transfer2sunpay.dart';
+import 'package:sunpay/pages/transfer_confirm.dart';
+import 'package:sunpay/pages/transfer_entry.dart';
 import 'package:sunpay/pages/verification_code.dart';
 
 import '../models/web.dart';
@@ -86,6 +93,17 @@ List<BottomTabBar> _bottomTabBars = [
           name: AppRoute.home.name,
           path: '/${AppRoute.home.name}',
           builder: (context, state) => const HomePage(),
+          routes: [
+            _transferRoute,
+            GoRoute(
+              path: AppRoute.paymentResult.name,
+              name: AppRoute.paymentResult.name,
+              parentNavigatorKey: rootNavigatorKey,
+              builder: (_, state) => PaymentResultPage(
+                data: state.extra as PaymentResult,
+              ),
+            ),
+          ]
         ),
       ],
     ),
@@ -272,13 +290,50 @@ GoRoute _signRoute = GoRoute(
         );
       },
     ),
-
-    /// Use [context.pushName] instead of [context.goName]
-    GoRoute(
-      name: AppRoute.pinCodeVerify.name,
-      path: '/${AppRoute.pinCodeVerify.name}',
-      builder:
-          (context, state) => PinCodeVerifyPage(options: state.extra as Map?),
-    ),
   ],
+);
+
+GoRoute _transferRoute = GoRoute(
+  path: AppRoute.transfer.name,
+  name: AppRoute.transfer.name,
+  parentNavigatorKey: rootNavigatorKey,
+  pageBuilder: (_, __) {
+    return const CupertinoPage(child: TransferEntryPage());
+  },
+  routes: [
+    GoRoute(
+      path: AppRoute.transfer2Sunpay.name,
+      name: AppRoute.transfer2Sunpay.name,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, __) {
+        return const CupertinoPage(child: Transfer2SunpayPage());
+      },
+    ),
+    GoRoute(
+      path: AppRoute.transfer2BakongBank.name,
+      name: AppRoute.transfer2BakongBank.name,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, __) {
+        return const CupertinoPage(child: Transfer2BakongBankPage());
+      },
+    ),
+    GoRoute(
+      path: AppRoute.transfer2BakongWallet.name,
+      name: AppRoute.transfer2BakongWallet.name,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, __) {
+        return const CupertinoPage(child: Transfer2BakongWalletPage());
+      },
+    ),
+    GoRoute(
+      path: AppRoute.transferConfirm.name,
+      name: AppRoute.transferConfirm.name,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, state) {
+        return CupertinoPage(
+          child: TransferConfirmPage(data: state.extra as TransferPreview,),
+        );
+      },
+    ),
+  ]
 );

@@ -69,15 +69,3 @@ void showLoading() {
 void hideLoading() {
   rootNavigatorKey.currentContext!.loaderOverlay.hide();
 }
-
-void showText(String text, { 
-  Duration duration = const Duration(seconds: 3),
-}) {
-  rootNavigatorKey.currentContext!.loaderOverlay.show(
-    widgetBuilder: (_) => ToastOverlay(text)
-  );
-  Future.delayed(
-    duration, 
-    () => rootNavigatorKey.currentContext!.loaderOverlay.hide(),
-  );
-}

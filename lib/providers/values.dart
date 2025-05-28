@@ -17,9 +17,10 @@ enum InputFamilies {
   setPinCodeFirst,
   setPinCodeAgain,
   forgotPasswordPhoneNumber,
-  pinCodeVerify,
   countryCode,
   editNickname,
+  remark,
+  pinCode,
 }
 
 enum StringValueFamilies { 
@@ -28,6 +29,7 @@ enum StringValueFamilies {
   countryCode,
   region,
   birthday,
+  pinCodeError
 }
 
 enum IntValueFamilies { 
@@ -50,6 +52,9 @@ enum BoolValueFamilies {
   confirmPasswordVisible,
   forgotPasswordLoading,
   assetVisible,
+  pinCodeVerifying,
+  pinCodeLocked,
+  addFavorite,
 }
 
 @riverpod

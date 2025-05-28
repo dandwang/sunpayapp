@@ -6,7 +6,9 @@
     "next": "下一步",
     "ok": "确定",
     "reload": "重新加载",
-    "search": "搜索"
+    "search": "搜索",
+    "select": "选择",
+    "submit": "提交"
   },
   "forgetPassword": {
     "pPhoneNumber": "输入手机号",
@@ -29,19 +31,16 @@
     "completeSelfHintText": "解锁全部功能，保障账户安全",
     "firstName": "姓氏",
     "gallery": "从相册上传",
-    "hintText": "请设置8位及以上的密码",
+    "hintText": "完成KYC安全认证对您的账户安全至关重要。通过KYC认证，您可以验证您的身份，提高账户的安全性，并获得更多PAI钱包产品服务的权限。如果您的TELEGRAM账户遗失或出现问题，KYC认证信息还将帮助您快速恢复PAI钱包账户访问和资金，建议您尽快完成KYC认证，以享受更安全、更便捷的支付体验。",
     "idCard": "身份证",
     "lastName": "名字",
     "limit": "1. 图片不可大于10M;\n2.支持格式JPG、JPEG、PNG、BMP、HEIC、WebP;\n3.证件号码需与证件照片中的号码保特一致；\n4.证件图片需保证完整清晰",
     "limitSize": "图片不可大于$size",
     "pCardNo": "请输入证件号码",
     "pCardType": "请选择证件类型",
-    "pConfirmPassword": "输入确认密码",
     "pFirstName": "请输入姓氏",
     "pLastName": "请输入名字",
-    "pPassword": "输入密码",
     "passport": "护照",
-    "password": "新密码",
     "safeTitle": "KYC安全认证",
     "status": {
       "audit": "审核中",
@@ -52,17 +51,12 @@
     },
     "statusText": "认证状态",
     "takePhoto": "拍照",
-    "title": "设置新密码",
+    "title": "实名认证",
     "uploadIdFrontHintText": "上传或拍摄身份证正面",
     "uploadIdRearHintText": "上传或拍摄身份证反面",
-    "uploadIdTile": "请上传身份证正反照",
+    "uploadIdTitle": "请上传身份证正反照",
     "uploadPassportHintText": "上传或拍摄护照页",
     "uploadPassportTitle": "请上传护照"
-  },
-  "language": {
-    "chinese": "中文",
-    "english": "英文",
-    "khmer": "高棉语"
   },
   "languageSettings": {
     "en": "英语",
@@ -97,16 +91,14 @@
   },
   "setPassword": {
     "confirmPassword": "确认密码",
-    "hintText": "",
+    "hintText": "请输入8位及以上的字符作为密码",
     "pConfirmPassword": "输入确认密码",
-    "pPassword": "",
-    "password": "",
-    "title": ""
+    "pPassword": "输入密码",
+    "password": "新密码",
+    "title": "设置新密码"
   },
   "sign": {
     "forgetPassword": "忘记密码?",
-    "forgotPassword": "",
-    "goSignup": "",
     "newAccount": "新账户",
     "pPassword": "输入密码",
     "pPhoneNumber": "输入手机号",

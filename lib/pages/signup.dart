@@ -36,7 +36,7 @@ class SignupPage extends ConsumerWidget {
               children: [
                 Image.asset('assets/earth.png'),
                 Text(
-                  context.t.language.english, 
+                  context.t.languageSettings.en, 
                   style: textStyle?.copyWith(color: AppColors.grey8F),
                 ),
                 const Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),

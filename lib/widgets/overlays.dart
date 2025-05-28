@@ -35,31 +35,3 @@ class SquareOverlay extends StatelessWidget {
     );
   }
 }
-
-class ToastOverlay extends StatelessWidget {
-  const ToastOverlay(this.text, { super.key, });
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          margin: const EdgeInsets.symmetric(horizontal: 67),
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 254, 216, 216).withValues(alpha: 0.8),
-            borderRadius: BorderRadius.circular(12)
-          ),
-          child: Text(
-            text, 
-            style: const TextStyle(color: Colors.white),
-            textAlign: TextAlign.center,
-          ),
-        )
-      ],
-    );
-  }
-}

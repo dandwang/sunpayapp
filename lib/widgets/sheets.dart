@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/widgets/tiles.dart';
@@ -36,8 +38,11 @@ class SheetBottom extends StatelessWidget {
   const SheetBottom({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      SizedBox(height: MediaQuery.of(context).viewPadding.bottom);
+  Widget build(BuildContext context) {
+    /// 添加一个最小高度, 不然在Android上靠近屏幕最底部
+    final minHeight = max(MediaQuery.of(context).viewPadding.bottom, 15.0);
+    return SizedBox(height: minHeight);
+  }
 }
 
 class EditAvatarSheet extends ConsumerWidget {

@@ -127,6 +127,10 @@ class TextInputView extends StatelessWidget {
           ? Border.all(color: Colors.red)
           : null
       ),
+      padding: EdgeInsets.only(
+        left: leading != null ? 0 : 12,
+        right: trailing != null ? 0 : 12
+      ),
       child: Row(
         children: [
           if (leading != null) leading!,
@@ -142,6 +146,7 @@ class TextInputView extends StatelessWidget {
               clearButtonMode: OverlayVisibilityMode.editing,
               textInputAction: textInputAction,
               keyboardType: keyboardType,
+              padding: EdgeInsets.zero,
             ),
           ),
           if (trailing != null) 

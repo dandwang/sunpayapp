@@ -22,4 +22,10 @@ enum AppRoute {
   setPassword,
   editNickname,
   editPhoneNumber,
+  transfer,
+  transfer2Sunpay,
+  transfer2BakongBank,
+  transfer2BakongWallet,
+  transferConfirm,
+  paymentResult,
 }

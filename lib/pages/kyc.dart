@@ -83,7 +83,7 @@ class _KysStatus extends ConsumerWidget {
           children: [
             Image.asset('assets/kyc_safe.png'),
             Text(
-              t.kyc.title, 
+              t.kyc.safeTitle, 
               style: textStyle?.copyWith(fontWeight: FontWeight.bold),
             ),
           ],
@@ -375,19 +375,15 @@ class _CardTypeSelector extends ConsumerWidget {
   final KycCardType? initValue;
 
   onSelect(WidgetRef ref) async {
-    showText('测试提示' * 20);
-    // final result = await showSheet<String>(
-    //   ref.context,
-    //   builder: (_) {
-    //     return ListTileSheet(items: [t.kyc.idCard, t.kyc.passport],);
-    //   }
-    // );
-    // if (result != null) {
-    //   final cardType = result == t.kyc.idCard 
-    //     ? KycCardType.id 
-    //     : KycCardType.passport;
-    //   ref.read(kycCardProvider(initValue).notifier).set(cardType);
-    // }
+    final cardType = await showSheet<KycCardType>(
+      ref.context,
+      builder: (_) {
+        return _CardTypePickerView();
+      }
+    );
+    if (cardType != null) {
+      ref.read(kycCardProvider(initValue).notifier).set(cardType);
+    }
   }
 
   @override
@@ -454,12 +450,16 @@ class _KycCardImages extends ConsumerWidget {
     final contentView = SingleChildScrollView(
       child: Column(
         children: [
-          Image.asset('assets/kyc_auth_image.png'),
+          Image.asset('assets/kyc_none.png'),
+          const SizedBox(height: 10,),
           Text(
             cardType == KycCardType.id
-              ? t.kyc.uploadIdTile
+              ? t.kyc.uploadIdTitle
               : t.kyc.uploadPassportTitle,
-            style: textTheme.headlineSmall,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold
+            ),
           ),
           const SizedBox(height: 15,),
           Column(
@@ -514,7 +514,7 @@ class _UploadPassportImage extends ConsumerWidget with _ImagePickerBuilder, _Ima
         }
       },
       child: buildImageContainer(
-        assetName: 'upload_passport_placeholder.png',
+        assetName: 'upload_passport.png',
         placeholder: t.kyc.uploadPassportHintText,
         url: images != null ? images[0] : null,
         onDelete: () {
@@ -541,7 +541,7 @@ class _UploadIdImages extends ConsumerWidget with _ImagePickerBuilder, _ImagePic
             }
           },
           child: buildImageContainer(
-            assetName: 'upload_idcard_front_placeholder.png',
+            assetName: 'upload_id_front.png',
             placeholder: t.kyc.uploadIdFrontHintText,
             url: images != null ? images[0] : null,
             onDelete: () {
@@ -557,7 +557,7 @@ class _UploadIdImages extends ConsumerWidget with _ImagePickerBuilder, _ImagePic
             }
           },
           child: buildImageContainer(
-            assetName: 'upload_idcard_rear_placeholder.png',
+            assetName: 'upload_id_rear.png',
             placeholder: t.kyc.uploadIdRearHintText,
             url: images != null ? images[1] : null,
             onDelete: () {
@@ -605,7 +605,7 @@ class _SubmitButton extends ConsumerWidget {
     final disabled = images?.any((e) => e == null) ?? true;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(
-      label: t.common.done,
+      label: t.common.submit,
       state: state,
       onPressed: disabled ? null : () {},
     );
@@ -701,17 +701,17 @@ mixin _ImagePickerBuilder {
 
 mixin _ImagePicker {
   Future<ImageSource?> pickSource(BuildContext context) async {
-    // final imageSource = await showSheet(
-    //   context, 
-    //   builder: (_) {
-    //     return ListTileSheet(items: [t.kyc.takePhoto, t.kyc.gallery],);
-    //   },
-    // );
-    // if (imageSource != null) {
-    //   return imageSource == t.kyc.gallery
-    //     ? ImageSource.gallery
-    //     : ImageSource.camera;
-    // }
+    final imageSource = await showSheet(
+      context, 
+      builder: (_) {
+        return _ImageSourcePickerView();
+      },
+    );
+    if (imageSource != null) {
+      return imageSource == t.kyc.gallery
+        ? ImageSource.gallery
+        : ImageSource.camera;
+    }
     return null;
   }
 
@@ -722,18 +722,16 @@ mixin _ImagePicker {
     }
     final image = await ImagePicker().pickImage(source: source);
     if (image != null) {
-      // final bytes = await image.readAsBytes();
-      // if (bytes.length > 10 * _mb) {
-      //   EasyLoading.showToast(t.kyc.imageSizeLimit);
-      //   return null;
-      // }
-      // EasyLoading.show(maskType: EasyLoadingMaskType.clear);
+      final bytes = await image.readAsBytes();
+      if (bytes.length > 10 * _mb) {
+        showToast(t.kyc.limitSize(size: '10M'));
+        return null;
+      }
       // try {
       //   final result = await ref.read(uploadFileProvider(File(image.path)).future,);
-      //   EasyLoading.dismiss();
       //   return result.url;
       // } catch (e) {
-      //   EasyLoading.showToast("$e");
+      //   showToast('$e');
       // }
     }
     return null;
@@ -797,4 +795,115 @@ _showKycAuthStatus({
       );
     },
   );
+}
+
+class _CardTypePickerView extends StatelessWidget {
+
+  Widget buildTile(String text, { required VoidCallback onTap }) {
+    Widget child = Container(
+      height: 58, 
+      decoration: const BoxDecoration(
+        color: Colors.white,
+      ),
+      child: Center(
+        child: Text(
+          text,
+          style: const TextStyle(fontSize: 15, color: AppColors.text),
+        ),
+      ),
+    );
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: child,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Widget child = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AppBar(
+          automaticallyImplyLeading: false,
+          title: Text(t.kyc.cardType),
+          actions: const [
+            CloseButton(),
+            SizedBox(width: 5,)
+          ],
+        ),
+        const SizedBox(height: 1,),
+        buildTile(
+          t.kyc.idCard, 
+          onTap: () {
+            Navigator.of(context, rootNavigator: true).pop(KycCardType.id);
+          },
+        ),
+        const SizedBox(height: 1,),
+        buildTile(
+          t.kyc.passport,
+          onTap: () {
+            Navigator.of(context, rootNavigator: true).pop(KycCardType.passport);
+          },
+        ),
+        Container(height: 24, color: Colors.white,),
+      ],
+    );
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(
+        color: AppColors.greyF5,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+class _ImageSourcePickerView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    Widget child = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AppBar(
+          automaticallyImplyLeading: false,
+          title: Text(t.common.select),
+          actions: const [
+            CloseButton(),
+            SizedBox(width: 5,)
+          ],
+        ),
+        ListTile(
+          tileColor: Colors.white,
+          leading: Image.asset('assets/image_source_camera.png'),
+          title: Text(t.kyc.takePhoto),
+          onTap: () {
+            Navigator.of(context, rootNavigator: true).pop(ImageSource.camera);
+          },
+        ),
+        ListTile(
+          tileColor: Colors.white,
+          leading: Image.asset('assets/image_source_gallery.png'),
+          title: Text(t.kyc.gallery),
+          onTap: () {
+            Navigator.of(context, rootNavigator: true).pop(ImageSource.camera);
+          },
+        ),
+        const SizedBox(height: 24,),
+      ],
+    );
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16)
+        )
+      ),
+      child: child,
+    );
+  }
 }

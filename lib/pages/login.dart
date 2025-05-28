@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/kyc.dart';
 import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/pages/kyc.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -51,7 +50,7 @@ class LoginPage extends ConsumerWidget {
               children: [
                 Image.asset('assets/earth.png'),
                 Text(
-                  context.t.language.english, 
+                  context.t.languageSettings.en, 
                   style: textStyle?.copyWith(color: AppColors.grey8F),
                 ),
                 const Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
@@ -139,7 +138,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
       keyboardType: TextInputType.phone,
       readOnly: readOnly,
       leading: TextButton(
-        onPressed: () {}, 
+        onPressed: () => onCountryPick(ref), 
         child: Row(
           children: [
             Text(code, style: Theme.of(context).textTheme.bodyMedium,),
@@ -188,6 +187,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       label: context.t.sign.signin, 
       state: state,
       onPressed: () {
+        context.goNamed(AppRoute.home.name);
       },
     );
   }
@@ -239,8 +239,7 @@ class _SignUp extends StatelessWidget {
         ],
       ), 
       onPressed: () {
-        // context.goNamed(AppRoute.signup.name);
-        showKycAuth(context);
+        context.goNamed(AppRoute.signup.name);
       },
     );
   }

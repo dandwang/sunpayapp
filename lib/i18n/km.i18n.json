@@ -6,7 +6,9 @@
     "next": "",
     "ok": "kmOK",
     "reload": "",
-    "search": ""
+    "search": "",
+    "select": "",
+    "submit": ""
   },
   "forgetPassword": {
     "pPhoneNumber": "",
@@ -29,19 +31,16 @@
     "completeSelfHintText": "",
     "firstName": "",
     "gallery": "",
-    "hintText": "",
+    "hintText": "ការបំពេញការផ្ទៀងផ្ទាត់សុវត្ថិភាព KYC គឺមានសារៈសំខាន់ចំពោះសុវត្ថិភាពគណនីរបស់អ្នក។ តាមរយៈ KYC អ្នកអាចផ្ទៀងផ្ទាត់អត្តសញ្ញាណរបស់អ្នក បង្កើននូវសុវត្ថិភាពនៃគណនីរបស់អ្នក និងទទួលបានសិទ្ធិចូលប្រើប្រាស់ផលិតផល និងសេវាកម្មកាបូប PA កាន់តែច្រើន។ ប្រសិនបើគណនី TELEGRAM របស់អ្នកត្រូវបានបាត់បង់ឬមានបញ្ហា ព័ត៌មានផ្ទៀងផ្ទាត់ KYC ក៏នឹងជួយអ្នកក្នុងការស្ដារការចូលប្រើ និងគណនីកាបូប PA របស់អ្នកបានយ៉ាងឆាប់រហ័ស វាត្រូវបានណែនាំឱ្យអ្នកបញ្ចប់ការផ្ទៀងផ្ទាត់ KYC ឱ្យបានឆាប់តាមដែលអាចធ្វើទៅបាន ដើម្បីរីករាយជាមួយបទពិសោធន៍ទូទាត់ដែលកាន់តែមានសុវត្ថិភាព និងងាយស្រួលជាងមុន",
     "idCard": "",
     "lastName": "",
     "limit": "",
     "limitSize": "xxx $size",
     "pCardNo": "",
     "pCardType": "",
-    "pConfirmPassword": "",
     "pFirstName": "",
     "pLastName": "",
-    "pPassword": "",
     "passport": "",
-    "password": "",
     "safeTitle": "",
     "status": {
       "audit": "",
@@ -55,14 +54,9 @@
     "title": "",
     "uploadIdFrontHintText": "",
     "uploadIdRearHintText": "",
-    "uploadIdTile": "",
+    "uploadIdTitle": "",
     "uploadPassportHintText": "",
     "uploadPassportTitle": ""
-  },
-  "language": {
-    "chinese": "",
-    "english": "",
-    "khmer": ""
   },
   "languageSettings": {
     "en": "អង់គ្លេស",
@@ -105,8 +99,6 @@
   },
   "sign": {
     "forgetPassword": "",
-    "forgotPassword": "",
-    "goSignup": "",
     "newAccount": "",
     "pPassword": "",
     "pPhoneNumber": "",
