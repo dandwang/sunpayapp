@@ -18,10 +18,10 @@ class HomePage extends ConsumerWidget {
         title: Text(t.navigationBar.home),
         actions: [
           IconButton(
-            onPressed: () {
+            onPressed: () async {
               // showToast('验证码错误');
               final coins = [Coin.usd, Coin.khr];
-              showSheet(
+              final selectedCoin = await showSheet<Coin>(
                 context,
                 builder:
                     (_) => SelectCoinSheet(
@@ -29,6 +29,7 @@ class HomePage extends ConsumerWidget {
                       initialSelectedCoin: Coin.usd,
                     ),
               );
+              print('selected coin $selectedCoin');
             },
             icon: const Icon(Icons.music_video),
           ),

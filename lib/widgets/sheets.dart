@@ -8,23 +8,26 @@ import 'images.dart';
 
 class SheetTitle extends StatelessWidget {
   final String title;
-  const SheetTitle({super.key, required this.title});
+  const SheetTitle(this.title, {super.key});
 
   @override
   Widget build(BuildContext context) {
     const iconSize = 16.0;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: <Widget>[
-        const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
-        Text(title, style: Theme.of(context).textTheme.titleLarge),
-        IconButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          icon: const Icon(Icons.close, size: iconSize),
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
+          Text(title, style: Theme.of(context).textTheme.titleLarge),
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            icon: const Icon(Icons.close, size: iconSize),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -97,38 +100,41 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ListView.separated(
-          shrinkWrap: true,
-          itemBuilder:
-              (BuildContext context, int index) => ValueListenableBuilder(
-                valueListenable: _selectedCoinNotifier,
-                builder:
-                    (context, coin, _) => _tile(
-                      widget.coins[index],
-                      coin?.code == widget.coins[index].code,
-                    ),
-              ),
-          separatorBuilder:
-              (BuildContext context, int index) => const SizedBox(height: 4),
-          itemCount: widget.coins.length,
-        ),
+        const SheetTitle('选择币种'),
+        _listView(widget.coins),
         const SheetBottom(),
       ],
     );
   }
 
+  Widget _listView(List<Coin> coins) => ListView.separated(
+    shrinkWrap: true,
+    itemBuilder:
+        (BuildContext context, int index) => ValueListenableBuilder(
+          valueListenable: _selectedCoinNotifier,
+          builder:
+              (context, coin, _) => _tile(
+                widget.coins[index],
+                coin?.code == widget.coins[index].code,
+              ),
+        ),
+    separatorBuilder:
+        (BuildContext context, int index) => const SizedBox(height: 4),
+    itemCount: widget.coins.length,
+  );
+
   Widget _tile(Coin coin, bool isSelected) => BoxWrapper(
-    margin: const EdgeInsets.all(16),
+    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     child: ListTile(
       onTap: () {
         _selectedCoinNotifier.value = coin;
         Navigator.of(context).pop(coin);
       },
-      // contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       leading: UriImage(uri: coin.icon, size: 36),
       title: Text(coin.code ?? ''),
-      trailing: isSelected ? Image.asset('assets/checked.png') : null,
+      trailing: Image.asset(
+        isSelected ? 'assets/checked.png' : 'assets/unchecked.png',
+      ),
     ),
   );
-
 }
