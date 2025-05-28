@@ -33,7 +33,7 @@ class ForgotPasswordPage extends StatelessWidget {
             children: [
               const SizedBox(height: 40),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15),
+                padding: const EdgeInsets.symmetric(horizontal: 15),
                 child: TitleTile(t.forgetPassword.title),
               ),
               const SizedBox(height: 30),
@@ -79,7 +79,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
         child: Row(
           children: [
             Text(code, style: Theme.of(context).textTheme.bodyMedium,),
-            Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
+            const Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
           ],
         ),
       ),

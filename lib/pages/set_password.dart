@@ -55,7 +55,7 @@ class _TitleText extends StatelessWidget {
         const SizedBox(height: 10,),
         Text(
           t.setPassword.hintText, 
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 14,
             color: AppColors.grey8F
           ),
@@ -63,7 +63,7 @@ class _TitleText extends StatelessWidget {
       ],
     );
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 15),
       child: child,
     );
   }

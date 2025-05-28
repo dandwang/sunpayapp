@@ -38,7 +38,7 @@ class SetNamePage extends StatelessWidget {
             children: [
               const SizedBox(height: 40),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15),
+                padding: const EdgeInsets.symmetric(horizontal: 15),
                 child: TitleTile(t.setName.title),
               ),
               const SizedBox(height: 30),
@@ -103,7 +103,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       return showToast(t.setName.limitHintText);
     } 
     ref.watch(loadingProvider.notifier).set(true);
-    await Future.delayed(Duration(seconds: 3));
+    await Future.delayed(const Duration(seconds: 3));
     ref.context.goNamed(AppRoute.pinCodeSetting.name);
   }
 

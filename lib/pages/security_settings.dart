@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/me.dart';
 import '../widgets/tiles.dart';
-import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
 
 class SecuritySettingsPage extends ConsumerWidget {
@@ -13,7 +12,7 @@ class SecuritySettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     return Scaffold(
-      appBar: AppBar(title: Text('安全')),
+      appBar: AppBar(title: const Text('安全')),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
@@ -57,6 +56,6 @@ class SecuritySettingsPage extends ConsumerWidget {
   );
 
   Widget get _divider =>
-      AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
+      const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
   Widget get _spacer => const SizedBox(height: 16);
 }

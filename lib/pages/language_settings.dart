@@ -103,5 +103,5 @@ class LanguageSettingsPage extends ConsumerWidget {
   );
 
   Widget get _divider =>
-      AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
+      const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
 }

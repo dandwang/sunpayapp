@@ -35,8 +35,8 @@ class PinCodeSettingPage extends StatelessWidget {
                 const SizedBox(height: 30,),
                 _TitleText(), 
                 const SizedBox(height: 30,),
-                _Inputs(),
-                Spacer(),
+                const _Inputs(),
+                const Spacer(),
                 _ErrorText(),
                 const SizedBox(height: 10,),
                 _SubmitButton(),
@@ -59,19 +59,19 @@ class _TitleText extends ConsumerWidget with _Providers {
       spacing: 10,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 15),
+          padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Text(
             isSecondTime 
               ? t.pinCodeSetting.confirmTitle
               : t.pinCodeSetting.title, 
-            style: TextStyle(fontSize: 28, color: AppColors.text,),
+            style: const TextStyle(fontSize: 28, color: AppColors.text,),
           ),
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 67),
+          padding: const EdgeInsets.symmetric(horizontal: 67),
           child: Text(
             t.pinCodeSetting.hintText,
-            style: TextStyle(fontSize: 14, color: AppColors.grey8F,),
+            style: const TextStyle(fontSize: 14, color: AppColors.grey8F,),
             textAlign: TextAlign.center,
           ),
         ),
@@ -98,7 +98,7 @@ class _Inputs extends ConsumerWidget with _Providers {
     final error = ref.watch(errorProvider);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 26),
+      padding: const EdgeInsets.symmetric(horizontal: 26),
       child: Row(
         spacing: 10,
         children: List.generate(6, (index) {
@@ -122,10 +122,10 @@ class _ErrorText extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final error = ref.watch(errorProvider);
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 26),
+      padding: const EdgeInsets.symmetric(horizontal: 26),
       child: Text(
         error,
-        style: TextStyle(fontSize: 14, color: Colors.red),
+        style: const TextStyle(fontSize: 14, color: Colors.red),
         textAlign: TextAlign.center,
       ),
     );
@@ -160,7 +160,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     return StateButton(
       label: t.common.next, 
       state: state,
-      margin: EdgeInsets.symmetric(horizontal: 67),
+      margin: const EdgeInsets.symmetric(horizontal: 67),
       onPressed: () => onSubmit(ref),
     );
   }
@@ -211,11 +211,11 @@ class _InputTile extends StatelessWidget {
           color: hasFocus ? AppColors.primary.withValues(alpha: 0.1) : AppColors.greyF6,
           borderRadius: BorderRadius.circular(6),
           border: error
-            ? Border.all(color: Color(0xFFD70000))
+            ? Border.all(color: const Color(0xFFD70000))
             : (hasFocus ? Border.all(color: AppColors.primary) : null),
         ),
         child: char != null
-          ? Center(child: Text(char!, style: TextStyle(fontSize: 22),),)
+          ? Center(child: Text(char!, style: const TextStyle(fontSize: 22),),)
           : null,
       ),
     );

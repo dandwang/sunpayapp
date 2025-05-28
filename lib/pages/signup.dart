@@ -39,7 +39,7 @@ class SignupPage extends ConsumerWidget {
                   context.t.language.english, 
                   style: textStyle?.copyWith(color: AppColors.grey8F),
                 ),
-                Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
+                const Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
               ],
             ),
           ),
@@ -50,7 +50,7 @@ class SignupPage extends ConsumerWidget {
           FocusManager.instance.primaryFocus?.unfocus();
         },
         child: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             image: DecorationImage(
               alignment: Alignment.topCenter,
               fit: BoxFit.fitWidth,
@@ -80,7 +80,7 @@ class _SignupLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 15),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -111,7 +111,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
         child: Row(
           children: [
             Text(code, style: Theme.of(context).textTheme.bodyMedium,),
-            Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
+            const Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
           ],
         ),
       ),

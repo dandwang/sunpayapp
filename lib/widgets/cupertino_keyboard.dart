@@ -21,8 +21,8 @@ class CupertinoNumberKeyboard extends StatelessWidget {
     return Container(
       height: 260,
       width: double.infinity,
-      padding: EdgeInsets.only(left: 6, top: 6, right: 6),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.only(left: 6, top: 6, right: 6),
+      decoration: const BoxDecoration(
         color: Color(0xFFD1D5DB)
       ),
       child: Wrap(
@@ -64,7 +64,7 @@ class CupertinoNumberKeyboard2 extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 44),
+      padding: const EdgeInsets.symmetric(horizontal: 44),
       child: Wrap(
         spacing: 30,
         runSpacing: 20,
@@ -108,11 +108,11 @@ class _KeyButton extends StatelessWidget {
             color: tapDown ? AppColors.greyBB : Colors.white,
             borderRadius: BorderRadius.circular(6),
             boxShadow: [
-              BoxShadow(offset: Offset(0, 1), color: Color(0xFF898A8D))
+              const BoxShadow(offset: Offset(0, 1), color: Color(0xFF898A8D))
             ]
           ),
           child: Center(
-            child: Text(label, style: TextStyle(fontSize: 25),),
+            child: Text(label, style: const TextStyle(fontSize: 25),),
           ),
         );
       },
@@ -143,7 +143,7 @@ class _KeyButton2 extends StatelessWidget {
             borderRadius: BorderRadius.circular(size.height / 2),
           ),
           child: Center(
-            child: Text(label, style: TextStyle(fontSize: 32),),
+            child: Text(label, style: const TextStyle(fontSize: 32),),
           ),
         );
       },

@@ -39,7 +39,7 @@ class VerificationCodePage extends StatelessWidget {
   Widget build(BuildContext context) {
 
     final contentView = Padding(
-      padding: EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 15),
       child: Column(
         children: [
           const SizedBox(height: 40),
@@ -85,7 +85,7 @@ class _VerificationCodeText extends ConsumerWidget {
         const SizedBox(height: 10,),
         Text(
           t.verificationCode.hintText(number: safeNumber), 
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 14,
             color: AppColors.grey8F
           ),
@@ -126,7 +126,7 @@ class _Inputs extends ConsumerWidget with _Providers {
     });
     final text = ref.watch(codeProvider);
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 11),
+      padding: const EdgeInsets.symmetric(horizontal: 11),
       child: Row(
         spacing: 10,
         children: List.generate(6, (index) {
@@ -150,7 +150,7 @@ class _Coundown extends ConsumerWidget {
   final String phoneNumber;
 
   onResend(WidgetRef ref) async {
-    ref.read(countdownProvider.notifier).start(Duration(seconds: 10));
+    ref.read(countdownProvider.notifier).start(const Duration(seconds: 10));
   }
 
   @override
@@ -162,7 +162,7 @@ class _Coundown extends ConsumerWidget {
         padding: EdgeInsets.zero,
         child: Text(
           t.verificationCode.resend, 
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 14,
             color: Color(0xFF0075FC),
           ),
@@ -171,7 +171,7 @@ class _Coundown extends ConsumerWidget {
       ),
       _ => Text(
         t.verificationCode.countDown(seconds: duration.inRoundedSeconds),
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 14,
           color: AppColors.grey8F,
         ),
@@ -227,11 +227,11 @@ class _InputTile extends StatelessWidget {
           color: hasFocus ? AppColors.primary.withValues(alpha: 0.1) : AppColors.greyF6,
           borderRadius: BorderRadius.circular(6),
           border: error
-            ? Border.all(color: Color(0xFFD70000))
+            ? Border.all(color: const Color(0xFFD70000))
             : (hasFocus ? Border.all(color: AppColors.primary) : null),
         ),
         child: char != null
-          ? Center(child: Text(char!, style: TextStyle(fontSize: 22),),)
+          ? Center(child: Text(char!, style: const TextStyle(fontSize: 22),),)
           : null,
       ),
     );

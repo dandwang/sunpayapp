@@ -47,15 +47,15 @@ class ToastOverlay extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          margin: EdgeInsets.symmetric(horizontal: 67),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 67),
           decoration: BoxDecoration(
             color: const Color.fromARGB(255, 254, 216, 216).withValues(alpha: 0.8),
             borderRadius: BorderRadius.circular(12)
           ),
           child: Text(
             text, 
-            style: TextStyle(color: Colors.white),
+            style: const TextStyle(color: Colors.white),
             textAlign: TextAlign.center,
           ),
         )

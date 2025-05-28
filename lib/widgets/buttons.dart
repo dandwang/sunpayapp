@@ -129,7 +129,7 @@ class StateButton extends StatelessWidget {
     };
 
     Widget child = switch (state) {
-      ButtonState.loading => Center(
+      ButtonState.loading => const Center(
         child: CupertinoActivityIndicator(radius: 8),
       ),
       _ => Center(child: Text(label, style: textStyle)),

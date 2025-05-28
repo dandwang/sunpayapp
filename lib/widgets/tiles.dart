@@ -128,6 +128,6 @@ class TileDetailArrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Icon(Icons.keyboard_arrow_right, color: Colors.grey);
+    return const Icon(Icons.keyboard_arrow_right, color: Colors.grey);
   }
 }

@@ -295,7 +295,7 @@ class _KycAuthPage extends ConsumerWidget {
           Image.asset('assets/kyc_none.png'),
           Text(
             t.kyc.completeSelf,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold,),
           ),
           Text(
             t.kyc.completeSelfHintText,

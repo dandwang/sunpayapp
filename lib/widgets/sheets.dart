@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/widgets/tiles.dart';
+import 'package:sunpay/widgets/wrappers.dart';
 
 import '../models/coin.dart';
 import 'images.dart';
@@ -116,14 +117,18 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
     );
   }
 
-  Widget _tile(Coin coin, bool isSelected) => ListTile(
-    onTap: () {
-      _selectedCoinNotifier.value = coin;
-      Navigator.of(context).pop(coin);
-    },
-    // contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-    leading: UriImage(uri: coin.icon, size: 36),
-    title: Text(coin.code ?? ''),
-    trailing: isSelected ? Image.asset('assets/checked.png') : null,
+  Widget _tile(Coin coin, bool isSelected) => BoxWrapper(
+    margin: const EdgeInsets.all(16),
+    child: ListTile(
+      onTap: () {
+        _selectedCoinNotifier.value = coin;
+        Navigator.of(context).pop(coin);
+      },
+      // contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      leading: UriImage(uri: coin.icon, size: 36),
+      title: Text(coin.code ?? ''),
+      trailing: isSelected ? Image.asset('assets/checked.png') : null,
+    ),
   );
+
 }

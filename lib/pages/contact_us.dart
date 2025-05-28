@@ -18,9 +18,9 @@ class ContactUsPage extends ConsumerWidget {
           shrinkWrap: true,
           children: [
             ListTile(
-              leading: SizedBox(width: 60, height: 60, child: Avatar()),
+              leading: const SizedBox(width: 60, height: 60, child: Avatar()),
               title: Text(me?.nickname ?? ''),
-              trailing: TileDetailArrow(),
+              trailing: const TileDetailArrow(),
             ),
             _spacer,
             _boxWrapper(
@@ -93,6 +93,6 @@ class ContactUsPage extends ConsumerWidget {
   );
 
   Widget get _divider =>
-      AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
+      const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
   Widget get _spacer => const SizedBox(height: 16);
 }

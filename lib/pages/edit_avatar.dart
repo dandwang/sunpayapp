@@ -12,13 +12,13 @@ class EditAvatarPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         backgroundColor: Colors.black,
         title: const Text('头像', style: TextStyle(color: Colors.white)),
         actions: [
           IconButton(
             onPressed: () {
-              showSheet(context, builder: (context) => EditAvatarSheet());
+              showSheet(context, builder: (context) => const EditAvatarSheet());
             },
             icon: const Icon(Icons.more_horiz),
           ),
@@ -27,11 +27,11 @@ class EditAvatarPage extends ConsumerWidget {
       body: SafeArea(
         child: Container(
           color: Colors.black,
-          alignment: Alignment(0, 0),
+          alignment: const Alignment(0, 0),
           child: Container(
             width: double.infinity,
             color: Colors.blue,
-            child: FittedBox(child: Avatar()),
+            child: const FittedBox(child: Avatar()),
           ),
         ),
       ),

@@ -34,7 +34,7 @@ class LoginPage extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         leading: CupertinoButton(
           onPressed: () {}, 
-          padding: EdgeInsets.only(left: 15),
+          padding: const EdgeInsets.only(left: 15),
           child: Row(
             spacing: 5,
             children: [
@@ -54,7 +54,7 @@ class LoginPage extends ConsumerWidget {
                   context.t.language.english, 
                   style: textStyle?.copyWith(color: AppColors.grey8F),
                 ),
-                Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
+                const Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
               ],
             ),
           ),
@@ -65,7 +65,7 @@ class LoginPage extends ConsumerWidget {
           FocusManager.instance.primaryFocus?.unfocus();
         },
         child: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             image: DecorationImage(
               alignment: Alignment.topCenter,
               fit: BoxFit.fitWidth,
@@ -100,7 +100,7 @@ class _SigninLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
      return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 15),
         child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -143,7 +143,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
         child: Row(
           children: [
             Text(code, style: Theme.of(context).textTheme.bodyMedium,),
-            Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
+            const Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
           ],
         ),
       ),
@@ -165,7 +165,7 @@ class _PasswordInput extends ConsumerWidget with _Providers {
       readOnly: readOnly,
       trailing: IconButton(
         onPressed: () {}, 
-        icon: Icon(Icons.visibility, size: 18,)
+        icon: const Icon(Icons.visibility, size: 18,)
       ),
       onChanged: (text) {
         ref.read(passwordProvider.notifier).set(text);
@@ -200,7 +200,7 @@ class _ForgotPassword extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         CupertinoButton(
-          padding: EdgeInsets.only(right: 15),
+          padding: const EdgeInsets.only(right: 15),
           sizeStyle: CupertinoButtonSize.small,
           child: Text(
             context.t.sign.forgetPassword,

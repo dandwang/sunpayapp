@@ -34,9 +34,9 @@ class PinCodeVerifyPage extends StatelessWidget {
         children: [
           _TitleText(),
           _Inputs(options: options,),
-          Spacer(),
+          const Spacer(),
           _Keyboard(),
-          Spacer(),
+          const Spacer(),
         ],
       ),
     );
@@ -50,17 +50,17 @@ class _TitleText extends ConsumerWidget {
       spacing: 10,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 15),
+          padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Text(
             t.pinCoderVerify.title, 
-            style: TextStyle(fontSize: 28, color: AppColors.text,),
+            style: const TextStyle(fontSize: 28, color: AppColors.text,),
           ),
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 67),
+          padding: const EdgeInsets.symmetric(horizontal: 67),
           child: Text(
             t.pinCoderVerify.hintText,
-            style: TextStyle(fontSize: 14, color: AppColors.grey8F,),
+            style: const TextStyle(fontSize: 14, color: AppColors.grey8F,),
             textAlign: TextAlign.center,
           ),
         ),
@@ -103,7 +103,7 @@ class _Inputs extends ConsumerWidget with _Providers {
     final text = ref.watch(codeProvider);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 26),
+      padding: const EdgeInsets.symmetric(horizontal: 26),
       child: Row(
         spacing: 10,
         children: List.generate(6, (index) {
@@ -163,11 +163,11 @@ class _InputTile extends StatelessWidget {
           color: hasFocus ? AppColors.primary.withValues(alpha: 0.1) : AppColors.greyF6,
           borderRadius: BorderRadius.circular(6),
           border: error
-            ? Border.all(color: Color(0xFFD70000))
+            ? Border.all(color: const Color(0xFFD70000))
             : (hasFocus ? Border.all(color: AppColors.primary) : null),
         ),
         child: char != null
-          ? Center(child: Text(char!, style: TextStyle(fontSize: 22),),)
+          ? Center(child: Text(char!, style: const TextStyle(fontSize: 22),),)
           : null,
       ),
     );

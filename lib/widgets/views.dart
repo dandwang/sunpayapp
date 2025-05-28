@@ -60,7 +60,7 @@ class TitleTile extends StatelessWidget {
       children: [
         AutoSizeText(
           value,
-          style: TextStyle(fontSize: 28, color: AppColors.text),
+          style: const TextStyle(fontSize: 28, color: AppColors.text),
           maxLines: 1,
         ),
         Container(
@@ -224,7 +224,7 @@ class SelectorView extends StatelessWidget {
         color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),
       ),
-      padding: EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -233,7 +233,7 @@ class SelectorView extends StatelessWidget {
             style: greyTextStyle,
           ),
           if (onTap != null)
-            Icon(Icons.arrow_drop_down, color: Color(0xFFA3A3A3),),
+            const Icon(Icons.arrow_drop_down, color: Color(0xFFA3A3A3),),
         ],
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sunpay/utils/colors.dart';
 
 Future<T?> showSheet<T>(
   BuildContext context, {
@@ -13,7 +14,7 @@ Future<T?> showSheet<T>(
     isScrollControlled: isScrollControlled,
     useRootNavigator: useRootNavigator,
     useSafeArea: useSafeArea,
-    backgroundColor: Colors.white,
+    backgroundColor: AppColors.background,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
     ),

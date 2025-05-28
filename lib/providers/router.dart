@@ -1,15 +1,12 @@
-import 'dart:ffi';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/models/kyc.dart';
 import 'package:sunpay/pages/forgot_password.dart';
+import 'package:sunpay/pages/pin_code_setting.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/pages/set_name.dart';
-import 'package:sunpay/pages/pin_code_setting.dart';
 import 'package:sunpay/pages/set_password.dart';
 import 'package:sunpay/pages/verification_code.dart';
 
@@ -208,7 +205,7 @@ GoRoute _signRoute = GoRoute(
       name: AppRoute.signup.name,
       path: '/${AppRoute.signup.name}',
       builder: (context, state) => const SignupPage(),
-      pageBuilder: (_, __) => CupertinoPage(child: const SignupPage()),
+      pageBuilder: (_, __) => const CupertinoPage(child: SignupPage()),
       routes: [
         GoRoute(
           name: AppRoute.setName.name,
@@ -228,12 +225,12 @@ GoRoute _signRoute = GoRoute(
     GoRoute(
       name: AppRoute.pinCodeSetting.name,
       path: '/${AppRoute.pinCodeSetting.name}',
-      builder: (context, state) => PinCodeSettingPage(),
+      builder: (context, state) => const PinCodeSettingPage(),
     ),
     GoRoute(
       name: AppRoute.forgotPassword.name,
       path: '/${AppRoute.forgotPassword.name}',
-      builder: (context, state) => ForgotPasswordPage(),
+      builder: (context, state) => const ForgotPasswordPage(),
     ),
     GoRoute(
       name: AppRoute.setPassword.name,

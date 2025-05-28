@@ -22,9 +22,8 @@ class OrderDetailPage extends ConsumerWidget {
                       shrinkWrap: true,
                       children: [
                         ListTile(
-                          title: Text('1'),
+                          title: const Text('1'),
                           onTap: () async {
-                            print('tap 1');
                             // showToast('hi');
                             showLoading();
                             await Future.delayed(const Duration(seconds: 3));
@@ -32,23 +31,22 @@ class OrderDetailPage extends ConsumerWidget {
                           },
                         ),
                         ListTile(
-                          title: Text('2'),
+                          title: const Text('2'),
                           onTap: () {
-                            print('tap 2');
                           },
                         ),
-                        ListTile(title: Text('3')),
-                        ListTile(title: Text('4')),
-                        ListTile(title: Text('5')),
-                        ListTile(title: Text('6')),
-                        ListTile(title: Text('2')),
-                        ListTile(title: Text('3')),
-                        ListTile(title: Text('4')),
-                        ListTile(title: Text('5')),
-                        ListTile(title: Text('6')),
-                        ListTile(title: Text('2')),
-                        ListTile(title: Text('3')),
-                        ListTile(title: Text('4')),
+                        const ListTile(title: Text('3')),
+                        const ListTile(title: Text('4')),
+                        const ListTile(title: Text('5')),
+                        const ListTile(title: Text('6')),
+                        const ListTile(title: Text('2')),
+                        const ListTile(title: Text('3')),
+                        const ListTile(title: Text('4')),
+                        const ListTile(title: Text('5')),
+                        const ListTile(title: Text('6')),
+                        const ListTile(title: Text('2')),
+                        const ListTile(title: Text('3')),
+                        const ListTile(title: Text('4')),
                       ],
                     ),
               );
