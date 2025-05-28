@@ -88,7 +88,7 @@ class AppListTile extends StatelessWidget {
                         context,
                       ).textTheme.bodySmall!.copyWith(fontSize: 13),
                     ),
-                  if (hasTrailingDetail) const TileDetailArrow(),
+                  if (hasTrailingDetail) const TileTrailingArrow(),
                 ],
               )
               : null),
@@ -122,11 +122,11 @@ class AppDivider extends StatelessWidget {
   }
 }
 
-class TileDetailArrow extends StatelessWidget {
-  const TileDetailArrow({super.key});
+class TileTrailingArrow extends StatelessWidget {
+  const TileTrailingArrow({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Icon(Icons.keyboard_arrow_right, color: Colors.grey);
+    return const Icon(Icons.keyboard_arrow_right, color: AppColors.greyA3);
   }
 }

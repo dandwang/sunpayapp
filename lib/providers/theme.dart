@@ -39,7 +39,7 @@ ThemeData theme(Ref ref) {
       ),
       bodyMedium: TextStyle(
         color: AppColors.text,
-        fontSize: 15,
+        fontSize: 14,
         fontWeight: FontWeight.normal,
       ),
       bodySmall: TextStyle(
@@ -97,13 +97,25 @@ ThemeData theme(Ref ref) {
       ),
     ),
     inputDecorationTheme: const InputDecorationTheme(
-      hintStyle: TextStyle(color: Colors.grey),
+      hintStyle: TextStyle(color: AppColors.text2),
       border: OutlineInputBorder(
         borderSide: BorderSide(width: 0, style: BorderStyle.none),
       ),
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(
       color: AppColors.primary,
+    ),
+    listTileTheme: const ListTileThemeData(
+      titleTextStyle: TextStyle(
+        color: AppColors.text,
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      ),
+      subtitleTextStyle: TextStyle(
+        color: AppColors.text2,
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+      ),
     ),
   );
 }

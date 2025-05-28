@@ -7,7 +7,7 @@ import '../providers/me.dart';
 import '../utils/colors.dart';
 
 class EditPhoneNumberPage extends ConsumerWidget {
-  final eyeOpenedNotifier = ValueNotifier(false);
+  final _showPlainPhoneNumberNotifier = ValueNotifier(false);
 
   EditPhoneNumberPage({super.key});
 
@@ -27,7 +27,7 @@ class EditPhoneNumberPage extends ConsumerWidget {
               textAlign: TextAlign.center,
             ),
             ValueListenableBuilder(
-              valueListenable: eyeOpenedNotifier,
+              valueListenable: _showPlainPhoneNumberNotifier,
               builder: (_, eyeOpened, _) {
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -39,7 +39,7 @@ class EditPhoneNumberPage extends ConsumerWidget {
                     ),
                     IconButton(
                       onPressed: () {
-                        eyeOpenedNotifier.value = !eyeOpenedNotifier.value;
+                        _showPlainPhoneNumberNotifier.value = !_showPlainPhoneNumberNotifier.value;
                       },
                       icon: SvgPicture.asset(
                         eyeOpened

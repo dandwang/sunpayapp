@@ -49,6 +49,7 @@ enum BoolValueFamilies {
   setPasswordVisible,
   confirmPasswordVisible,
   forgotPasswordLoading,
+  assetVisible,
 }
 
 @riverpod

@@ -57,5 +57,4 @@ class SecuritySettingsPage extends ConsumerWidget {
 
   Widget get _divider =>
       const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
-  Widget get _spacer => const SizedBox(height: 16);
 }

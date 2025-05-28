@@ -20,7 +20,7 @@ class ContactUsPage extends ConsumerWidget {
             ListTile(
               leading: const SizedBox(width: 60, height: 60, child: Avatar()),
               title: Text(me?.nickname ?? ''),
-              trailing: const TileDetailArrow(),
+              trailing: const TileTrailingArrow(),
             ),
             _spacer,
             _boxWrapper(

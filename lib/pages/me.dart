@@ -23,7 +23,7 @@ class MePage extends ConsumerWidget {
             ListTile(
               leading: const SizedBox(width: 60, height: 60, child: Avatar()),
               title: Text(me?.nickname ?? ''),
-              trailing: const TileDetailArrow(),
+              trailing: const TileTrailingArrow(),
               onTap: () {
                 context.pushNamed(AppRoute.profileSettings.name);
               },

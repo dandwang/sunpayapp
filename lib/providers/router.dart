@@ -75,7 +75,11 @@ typedef BottomTabBar =
     ({BottomNavigationBarItem item, StatefulShellBranch branch});
 List<BottomTabBar> _bottomTabBars = [
   (
-    item: BottomNavigationBarItem(icon: Container(), label: '首页'),
+    item: BottomNavigationBarItem(
+      icon: Image.asset('assets/nav_home.png'),
+      activeIcon: Image.asset('assets/nav_home_selected.png'),
+      label: '首页',
+    ),
     branch: StatefulShellBranch(
       routes: [
         GoRoute(
@@ -87,7 +91,11 @@ List<BottomTabBar> _bottomTabBars = [
     ),
   ),
   (
-    item: BottomNavigationBarItem(icon: Container(), label: '卡片'),
+    item: BottomNavigationBarItem(
+      icon: Image.asset('assets/nav_card.png'),
+      activeIcon: Image.asset('assets/nav_card_selected.png'),
+      label: '卡片',
+    ),
     branch: StatefulShellBranch(
       routes: [
         GoRoute(
@@ -107,7 +115,10 @@ List<BottomTabBar> _bottomTabBars = [
     ),
   ),
   (
-    item: BottomNavigationBarItem(icon: Container(), label: '扫码'),
+    item: BottomNavigationBarItem(
+      icon: Image.asset('assets/nav_scan.png'),
+      label: '',
+    ),
     branch: StatefulShellBranch(
       routes: [
         GoRoute(
@@ -119,7 +130,11 @@ List<BottomTabBar> _bottomTabBars = [
     ),
   ),
   (
-    item: BottomNavigationBarItem(icon: Container(), label: '账单'),
+    item: BottomNavigationBarItem(
+      icon: Image.asset('assets/nav_bill.png'),
+      activeIcon: Image.asset('assets/nav_bill_selected.png'),
+      label: '账单',
+    ),
     branch: StatefulShellBranch(
       routes: [
         GoRoute(
@@ -131,7 +146,11 @@ List<BottomTabBar> _bottomTabBars = [
     ),
   ),
   (
-    item: BottomNavigationBarItem(icon: Container(), label: '我的'),
+    item: BottomNavigationBarItem(
+      icon: Image.asset('assets/nav_me.png'),
+      activeIcon: Image.asset('assets/nav_me_selected.png'),
+      label: '我的',
+    ),
     branch: StatefulShellBranch(
       routes: [
         GoRoute(
@@ -235,10 +254,10 @@ GoRoute _signRoute = GoRoute(
     GoRoute(
       name: AppRoute.setPassword.name,
       path: '/${AppRoute.setPassword.name}',
-      builder: (context, state) => SetPasswordPage(
-        options: state.extra as Map?,
-      ),
+      builder:
+          (context, state) => SetPasswordPage(options: state.extra as Map?),
     ),
+
     /// Use [context.pushName] instead of [context.goName]
     GoRoute(
       name: AppRoute.verificationCode.name,
