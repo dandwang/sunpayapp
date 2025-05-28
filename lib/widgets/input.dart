@@ -10,11 +10,14 @@ import '../providers/values.dart';
 class InputWidget extends ConsumerStatefulWidget {
   /// NOTE: inputProvider should be watched before passed to InputWidget
   final InputProvider inputProvider;
+  
+  /// reset the state of inputProvider when resetProvider changes
+  final StringValueProvider? resetProvider;
 
   /// the initial text in TextFormField
   final String initialText;
 
-  /// update the state of inputProvider when text is changing
+  /// update the state of inputProvider when text changes
   final bool updateProviderOnChanged;
 
   /// scroll the text to the end when init
@@ -23,7 +26,7 @@ class InputWidget extends ConsumerStatefulWidget {
   // the following arguments will be passed to TextFormField directly
   final bool readOnly;
   final Widget? prefixIcon;
-    final Widget? suffixIcon;
+  final Widget? suffixIcon;
 
   final String? hintText;
   final Widget? error;
@@ -39,6 +42,7 @@ class InputWidget extends ConsumerStatefulWidget {
   const InputWidget({
     super.key,
     required this.inputProvider,
+    this.resetProvider,
     this.initialText = '',
     this.updateProviderOnChanged = false,
     this.scrollToEndOnInit = false,
@@ -71,7 +75,7 @@ class _InputWidgetState extends ConsumerState<InputWidget> {
     super.initState();
     assert(
       ref.exists(widget.inputProvider),
-      'InputProvider must be watched before passed to inputWidget',
+      'InputProvider must be watched before passed to InputWidget',
     );
     _textEditingController = TextEditingController(text: widget.initialText);
     final keyboardVisibilityController = KeyboardVisibilityController();
@@ -101,6 +105,11 @@ class _InputWidgetState extends ConsumerState<InputWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.resetProvider != null) {
+      ref.listen(widget.resetProvider!, (_, text) {
+        _setText(text);
+      });
+    }
     return Focus(
       onFocusChange: (focused) {
         if (!focused) {
@@ -124,10 +133,7 @@ class _InputWidgetState extends ConsumerState<InputWidget> {
                     icon: const Icon(Icons.cancel_outlined),
                     color: Colors.grey,
                     onPressed: () {
-                      ref.read(widget.inputProvider.notifier).set('');
-                      setState(() {
-                        _textEditingController.text = '';
-                      });
+                      _setText('');
                     },
                   ),
           filled: widget.fillColor != null,
@@ -149,5 +155,12 @@ class _InputWidgetState extends ConsumerState<InputWidget> {
         validator: widget.validator,
       ),
     );
+  }
+
+  void _setText(String text) {
+    ref.read(widget.inputProvider.notifier).set(text);
+    setState(() {
+      _textEditingController.text = text;
+    });
   }
 }

@@ -12,12 +12,14 @@ class EditNicknamePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
-    final provider = inputProvider(InputFamilies.editNickname);
-    final nickname = ref.watch(provider);
+    final nicknameProvider = inputProvider(InputFamilies.editNickname);
+    final nickname = ref.watch(nicknameProvider);
+    final resetProvider = stringValueProvider(StringValueFamilies.general);
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(
           onPressed: () {
+            print('nickname $nickname');
             Navigator.of(context).pop();
           },
           child: const Text('取消'),
@@ -26,7 +28,7 @@ class EditNicknamePage extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () {
-              print('nickname $nickname');
+              ref.read(resetProvider.notifier).set('fuck');
             },
             child: const Text('保存'),
           ),
@@ -39,7 +41,8 @@ class EditNicknamePage extends ConsumerWidget {
             BoxWrapper(
               margin: const EdgeInsets.all(16),
               child: InputWidget(
-                inputProvider: provider,
+                inputProvider: nicknameProvider,
+                resetProvider: resetProvider,
                 initialText: me?.nickname ?? '',
               ),
             ),

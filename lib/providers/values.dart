@@ -27,7 +27,7 @@ enum StringValueFamilies {
   setPincodeError,
   countryCode,
   region,
-  birthday
+  birthday,
 }
 
 enum IntValueFamilies { 

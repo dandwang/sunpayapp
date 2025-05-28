@@ -11,7 +11,7 @@ part 'theme.g.dart';
 ThemeData theme(Ref ref) {
   logRef(ref, 'ThemeProvider');
   return ThemeData(
-    scaffoldBackgroundColor: Colors.white,
+    scaffoldBackgroundColor: AppColors.background,
     // disable default splash effect
     splashColor: Colors.transparent,
     highlightColor: Colors.transparent,
@@ -64,7 +64,7 @@ ThemeData theme(Ref ref) {
       ),
     ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       elevation: 0,
       centerTitle: true,
       titleTextStyle: TextStyle(
