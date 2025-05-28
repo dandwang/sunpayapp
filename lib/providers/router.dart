@@ -24,13 +24,13 @@ import '../pages/edit_nickname.dart';
 import '../pages/edit_phone_number.dart';
 import '../pages/home.dart';
 import '../pages/language_settings.dart';
-import '../pages/live.dart';
 import '../pages/login.dart';
 import '../pages/me.dart';
 import '../pages/message_list.dart';
 import '../pages/order_detail.dart';
 import '../pages/order_list.dart';
 import '../pages/profile_settings.dart';
+import '../pages/scan.dart';
 import '../pages/security_settings.dart';
 import '../pages/settings.dart';
 import '../pages/signup.dart';
@@ -71,6 +71,14 @@ GoRouter router(Ref ref) {
                 items: _bottomTabBars.map((e) => e.item).toList(),
                 onTap: (int index) => navigationShell.goBranch(index),
               ),
+              floatingActionButton: IconButton(
+                onPressed: () {
+                  context.goNamed(AppRoute.scan.name);
+                },
+                icon: Image.asset('assets/nav_scan.png'),
+              ),
+              floatingActionButtonLocation:
+                  FloatingActionButtonLocation.centerDocked,
             ),
         branches: _bottomTabBars.map((e) => e.branch).toList(),
       ),
@@ -133,16 +141,16 @@ List<BottomTabBar> _bottomTabBars = [
     ),
   ),
   (
-    item: BottomNavigationBarItem(
-      icon: Image.asset('assets/nav_scan.png'),
+    item: const BottomNavigationBarItem(
+      icon: SizedBox.shrink(), // Image.asset('assets/nav_scan.png'),
       label: '',
     ),
     branch: StatefulShellBranch(
       routes: [
         GoRoute(
-          name: AppRoute.live.name,
-          path: '/${AppRoute.live.name}',
-          builder: (context, state) => const LivePage(),
+          name: AppRoute.scan.name,
+          path: '/${AppRoute.scan.name}',
+          builder: (context, state) => const ScanPage(),
         ),
       ],
     ),

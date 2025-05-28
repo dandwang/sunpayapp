@@ -5,7 +5,7 @@ enum AppRoute {
   home,
   orderList,
   orderDetail,
-  live,
+  scan,
   messageList,
   me,
   verificationCode,
