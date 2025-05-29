@@ -64,7 +64,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
               await _handleBarcodeCapture(capture);
             },
             overlayBuilder: (context, constraints) {
-              return Container(color: Colors.green, width: 300, height: 700);
+              return Image.asset('assets/camera_scan.png');
               // return Stack(
               //   children: [
               //     ColorFiltered(

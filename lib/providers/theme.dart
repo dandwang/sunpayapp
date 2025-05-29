@@ -108,7 +108,7 @@ ThemeData theme(Ref ref) {
     listTileTheme: const ListTileThemeData(
       titleTextStyle: TextStyle(
         color: AppColors.text,
-        fontSize: 14,
+        fontSize: 15,
         fontWeight: FontWeight.w500,
       ),
       subtitleTextStyle: TextStyle(

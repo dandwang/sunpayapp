@@ -35,6 +35,7 @@ import '../pages/security_settings.dart';
 import '../pages/settings.dart';
 import '../pages/signup.dart';
 import '../pages/web.dart';
+import '../utils/colors.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
 import '../utils/routes.dart';
@@ -114,7 +115,7 @@ class _BottomAppBarState extends State<_BottomAppBar> {
       height: 56,
       color: Colors.white,
       padding: EdgeInsets.zero,
-      shape: CircularNotchedRectangle(),
+      shape: const CircularNotchedRectangle(),
       child: Row(children: bars),
     );
   }
@@ -124,11 +125,18 @@ class _BottomAppBarState extends State<_BottomAppBar> {
 
   Widget _bar(int index) {
     final bar = _bottomTabBars[index];
+    final selected = index == _selectedIndex;
     return Expanded(
       flex: 2,
       child: ColumnButton(
-        icon: index == _selectedIndex ? bar.item.activeIcon : bar.item.icon,
-        text: bar.item.label!,
+        icon: selected ? bar.item.activeIcon : bar.item.icon,
+        label: Text(
+          bar.item.label!,
+          style: TextStyle(
+            color: selected ? AppColors.primary : AppColors.text2,
+            fontSize: 10,
+          ),
+        ),
         padding: EdgeInsets.zero,
         alignment: Alignment.center,
         onPressed: () {

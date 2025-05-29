@@ -134,7 +134,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
         _selectedCoinNotifier.value = coin;
         Navigator.of(context).pop(coin);
       },
-      leading: UriImage(uri: coin.icon, size: 36),
+      leading: UriImage(coin.icon, size: 36),
       title: Text(coin.code ?? ''),
       trailing: Image.asset(
         isSelected ? 'assets/checked.png' : 'assets/unchecked.png',

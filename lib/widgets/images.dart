@@ -6,7 +6,7 @@ class UriImage extends StatelessWidget {
   final double? size;
   final BoxFit? fit;
 
-  const UriImage({super.key, this.uri, this.size, this.fit});
+  const UriImage(this.uri, {super.key, this.size, this.fit});
 
   @override
   Widget build(BuildContext context) {

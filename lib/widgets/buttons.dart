@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/widgets/images.dart';
 
 import '../common/providers/countdown.dart';
 import '../common/extensions/duration.dart';
@@ -60,8 +61,10 @@ class VerificationCodeButton extends ConsumerWidget {
 }
 
 class ColumnButton extends ConsumerWidget {
-  final Widget icon;
-  final String text;
+  final Widget? icon;
+  final String? iconString;
+  final Widget? label;
+  final String? labelString;
   final double spacing;
   final EdgeInsets? padding;
   final AlignmentGeometry? alignment;
@@ -73,8 +76,10 @@ class ColumnButton extends ConsumerWidget {
 
   const ColumnButton({
     super.key,
-    required this.icon,
-    required this.text,
+    this.icon,
+    this.iconString,
+    this.label,
+    this.labelString,
     this.spacing = 0,
     this.padding,
     this.alignment,
@@ -90,10 +95,10 @@ class ColumnButton extends ConsumerWidget {
     final content = Column(
       mainAxisSize: alignment != null ? MainAxisSize.min : MainAxisSize.max,
       children: [
-        icon,
+        icon ?? UriImage(iconString),
         SizedBox(height: spacing),
-        Text(
-          text,
+        label ?? Text(
+          labelString!,
           style: Theme.of(context).textTheme.labelMedium!,
           textAlign: TextAlign.center,
         ),
