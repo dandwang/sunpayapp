@@ -33,6 +33,7 @@ import '../pages/order_detail.dart';
 import '../pages/order_list.dart';
 import '../pages/profile_settings.dart';
 import '../pages/scan.dart';
+import '../pages/scan_to_pay.dart';
 import '../pages/security_settings.dart';
 import '../pages/settings.dart';
 import '../pages/signup.dart';
@@ -69,22 +70,23 @@ GoRouter router(Ref ref) {
         name: AppRoute.scan.name,
         path: '/${AppRoute.scan.name}',
         builder: (context, state) => const ScanPage(),
+        routes: [
+          GoRoute(
+            name: AppRoute.scanToPay.name,
+            path: '/${AppRoute.scanToPay.name}',
+            builder: (context, state) => const ScanToPayPage(),
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         builder:
             (context, state, navigationShell) => Scaffold(
               body: navigationShell,
               extendBody: true,
-              // bottomNavigationBar: BottomNavigationBar(
-              //   type: BottomNavigationBarType.fixed,
-              //   currentIndex: navigationShell.currentIndex,
-              //   items: _bottomTabBars.map((e) => e.item).toList(),
-              //   onTap: (int index) => navigationShell.goBranch(index),
-              // ),
               bottomNavigationBar: _BottomAppBar(navigationShell),
               floatingActionButton: IconButton(
                 onPressed: () {
-                  context.pushNamed(AppRoute.scan.name);
+                  context.pushNamed(AppRoute.scanToPay.name);
                 },
                 icon: Image.asset('assets/nav_scan.png'),
               ),
@@ -208,21 +210,6 @@ List<BottomTabBar> _bottomTabBars = [
       ],
     ),
   ),
-  // (
-  //   item: const BottomNavigationBarItem(
-  //     icon: SizedBox.shrink(), // Image.asset('assets/nav_scan.png'),
-  //     label: '',
-  //   ),
-  //   branch: StatefulShellBranch(
-  //     routes: [
-  //       GoRoute(
-  //         name: AppRoute.scan.name,
-  //         path: '/${AppRoute.scan.name}',
-  //         builder: (context, state) => const ScanPage(),
-  //       ),
-  //     ],
-  //   ),
-  // ),
   (
     item: BottomNavigationBarItem(
       icon: Image.asset('assets/nav_bill.png'),

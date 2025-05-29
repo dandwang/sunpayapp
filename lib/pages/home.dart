@@ -7,7 +7,6 @@ import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/tiles.dart';
 
 import '../providers/me.dart';
-import '../utils/colors.dart';
 import '../widgets/buttons.dart';
 import '../widgets/wrappers.dart';
 

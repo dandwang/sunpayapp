@@ -40,7 +40,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = MediaQuery.of(context).viewPadding.top;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -53,159 +52,20 @@ class _ScanPageState extends ConsumerState<ScanPage> {
           ).textTheme.titleLarge!.copyWith(color: Colors.white),
         ),
       ),
-      body: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          final size = constraints.biggest;
-          print('size $size');
-          return MobileScanner(
-            controller: _controller,
-            onDetect: (capture) async {
-              await Future.delayed(const Duration(milliseconds: 500));
-              await _handleBarcodeCapture(capture);
-            },
-            overlayBuilder: (context, constraints) {
-              return Image.asset('assets/camera_scan.png');
-              // return Stack(
-              //   children: [
-              //     ColorFiltered(
-              //       colorFilter: ColorFilter.mode(
-              //         Colors.black.withAlpha(204),
-              //         BlendMode.srcOut,
-              //       ), // This one will create the magic
-              //       child: Stack(
-              //         fit: StackFit.expand,
-              //         children: [
-              //           Container(
-              //             decoration: const BoxDecoration(
-              //               color: Colors.black,
-              //               backgroundBlendMode: BlendMode.dstOut,
-              //             ), // This one will handle background + difference out
-              //           ),
-              //           Align(
-              //             alignment: const Alignment(0, -0.2),
-              //             child: Container(
-              //               width: scanWindowSize,
-              //               height: scanWindowSize,
-              //               decoration: BoxDecoration(
-              //                 color: Colors.black,
-              //                 borderRadius: BorderRadius.circular(16),
-              //               ),
-              //             ),
-              //           ),
-              //         ],
-              //       ),
-              //     ),
-              //     Positioned.fill(
-              //       child: Column(
-              //         children: [
-              //           SizedBox(height: topPadding + kToolbarHeight + 44),
-              //           Padding(
-              //             padding: const EdgeInsets.symmetric(horizontal: 16),
-              //             child: Text(
-              //               't.barCodeScanner.scanHints',
-              //               style: Theme.of(context)
-              //                   .textTheme
-              //                   .titleMedium
-              //                   ?.copyWith(color: Colors.white),
-              //               textAlign: TextAlign.center,
-              //             ),
-              //           ),
-              //           SizedBox(height: scanWindowSize + 160),
-              //           Row(
-              //             mainAxisAlignment: MainAxisAlignment.center,
-              //             children: [
-              //               Column(
-              //                 children: [
-              //                   IconButton(
-              //                     onPressed: () {
-              //                       setState(() {
-              //                         _torchOn = !_torchOn;
-              //                       });
-              //                       _controller.toggleTorch();
-              //                     },
-              //                     icon: Image.asset(
-              //                       _torchOn
-              //                           ? 'assets/camera_torch_on.png'
-              //                           : 'assets/camera_torch_off.png',
-              //                     ),
-              //                   ),
-              //                   Text(
-              //                     t.barCodeScanner.flash,
-              //                     style: Theme.of(context)
-              //                         .textTheme
-              //                         .bodyMedium!
-              //                         .copyWith(color: Colors.white),
-              //                   ),
-              //                 ],
-              //               ),
-              //               const SizedBox(width: 60),
-              //               Column(
-              //                 children: [
-              //                   IconButton(
-              //                     onPressed: () async {
-              //                       final imageFile = await ImagePicker()
-              //                           .pickImage(
-              //                               source: ImageSource.gallery,
-              //                               maxWidth: 600,
-              //                               maxHeight: 800);
-              //                       if (imageFile == null) {
-              //                         return;
-              //                       }
-              //                       final capture =
-              //                           await _controller.analyzeImage(
-              //                         imageFile.path,
-              //                         formats: _detectingBarcodeFormats,
-              //                       );
-              //                       if (capture == null) {
-              //                         showToast(t.barCodeScanner.unrecognize);
-              //                         return;
-              //                       }
-              //                       await _handleBarcodeCapture(capture);
-              //                     },
-              //                     icon: Image.asset('assets/camera_gallery.png'),
-              //                   ),
-              //                   Text(
-              //                     t.barCodeScanner.uploadQr,
-              //                     style: Theme.of(context)
-              //                         .textTheme
-              //                         .bodyMedium!
-              //                         .copyWith(color: Colors.white),
-              //                   ),
-              //                 ],
-              //               ),
-              //             ],
-              //           )
-              //         ],
-              //       ),
-              //     ),
-              //   ],
-              // );
-            },
-            // errorBuilder: (p0, p1, p2) => Center(
-            //   child: Center(
-            //     child: Column(
-            //       mainAxisSize: MainAxisSize.min,
-            //       children: [
-            //         Text(
-            //           t.barCodeScanner.cameraQuanity,
-            //           style: Theme.of(context).textTheme.titleMedium,
-            //         ),
-            //         if (Platform.isIOS) ...[
-            //           const SizedBox(height: 16),
-            //           FilledButton(
-            //             onPressed: () {
-            //               // can only open the main settings on ios >= 18
-            //               final settings =
-            //                   OpenSettingsPlus.shared as OpenSettingsPlusIOS;
-            //               settings.photosAndCamera();
-            //             },
-            //             child: Text(t.barCodeScanner.on),
-            //           ),
-            //         ]
-            //       ],
-            //     ),
-            //   ),
-            // ),
+      body: MobileScanner(
+        controller: _controller,
+        onDetect: (capture) async {
+          await Future.delayed(const Duration(milliseconds: 500));
+          await _handleBarcodeCapture(capture);
+        },
+        overlayBuilder: (context, constraints) {
+          return Container(
+            width: double.infinity,
+            color: Colors.green,
+            child: SafeArea(
+              child: Column(children: [Text('1'), Text('2'), Text('3')]),
+            ),
+            // child: Image.asset('assets/camera_scan.png')
           );
         },
       ),

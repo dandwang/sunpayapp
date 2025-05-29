@@ -29,5 +29,6 @@ enum AppRoute {
   transferConfirm,
   paymentResult,
   exchange,
-  exchangeConfirm
+  exchangeConfirm,
+  scanToPay,
 }
