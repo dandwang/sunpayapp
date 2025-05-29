@@ -29,10 +29,15 @@ mixin TransferMixin {
     String? account
   }) => _AccountInput(title: title, initValue: account,);
 
+  Widget buildCoinSwitcher({
+    String? coin
+  }) => _CoinSwitcher(initCoin: coin,);
+
   Widget buildAmount({
     String? amount,
-    String? coin
-  }) => _AmountInput(initAmount: amount, initCoin: coin,);
+    String? coin,
+    bool showCoinPicker = false,
+  }) => _AmountInput(initAmount: amount, initCoin: coin, showCoinPicker: showCoinPicker,);
 
   Widget buildRemark() => _RemarkInput();
 
@@ -98,14 +103,104 @@ class _AccountInput extends ConsumerWidget with TransferMixin {
   }
 }
 
+/// Coin switcher
+class _CoinSwitcher extends ConsumerWidget with TransferMixin {
+  const _CoinSwitcher({ this.initCoin });
+  final String? initCoin;
+
+  Widget coinTile(WidgetRef ref, {
+    required bool isUsd,
+    required bool selected
+  }) {
+    final color = selected ? Colors.white : AppColors.grey8F;
+    final textStyle = TextStyle(fontSize: 12, color: color);
+    final assetName = isUsd ? 'transfer_usd.png' : 'transfer_khr.png';
+    final coinName = isUsd ? 'US Dollar' : 'Khmer Reil';
+    Widget child = Row(
+      spacing: 5,
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        const SizedBox(height: double.infinity,),
+        Image.asset('assets/$assetName', color: color,), 
+        Text(coinName, style: textStyle,)
+      ],
+    );
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        final coin = isUsd ? Coin.usd : Coin.khr;
+        ref.read(coinProvider(initCoin).notifier).set(coin);
+      },
+      child: child,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final coin = ref.watch(coinProvider(initCoin));
+    final switchThumbnail = AnimatedAlign(
+      alignment: Alignment(coin.code == 'USD' ? -1 : 1, 0), 
+      duration: const Duration(milliseconds: 200),
+      child: FractionallySizedBox(
+        widthFactor: 0.5,
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.primary,
+            borderRadius: BorderRadius.circular(4)
+          ),
+        ),
+      ),
+    );
+    final coinsView = Row(
+      children: [
+        Expanded(child: coinTile(ref, isUsd: true, selected: coin.code == 'USD',),),
+        Expanded(child: coinTile(ref, isUsd: false, selected: coin.code == 'KHR',),),
+      ],
+    );
+    Widget child = Container(
+      height: 44,
+      margin: const EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppColors.greyF5,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Stack(
+        children: [
+          switchThumbnail,
+          coinsView
+        ],
+      )
+    );
+
+    return Column(
+      spacing: 5,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 15),
+          child: Text(
+            'Choose Transfer Currency',
+            style: TextStyle(fontSize: 14, color: AppColors.text),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
 /// Amount with Coin
 class _AmountInput extends ConsumerWidget with TransferMixin {
   const _AmountInput({ 
     this.initAmount,
-    this.initCoin
+    this.initCoin,
+    this.showCoinPicker = false,
   });
   final String? initAmount;
   final String? initCoin;
+  final bool showCoinPicker;
 
   onCoinPick(WidgetRef ref) async {
     showSheet(
@@ -123,24 +218,12 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
       placeholder: 'Enter', 
       readOnly: initAmount != null && initAmount!.isNotEmpty,
       initialValue: ref.read(amountProvider(initAmount)),
-      trailing: CupertinoButton(
-        padding: const EdgeInsets.only(right: 5),
-        child: Row(
-          children: [
-            Image.asset('assets/coin_usd.png', height: 25,),
-            const SizedBox(width: 5,),
-            Text(
-              coin.code!, 
-              style: const TextStyle(color: AppColors.grey8F),
-            ),
-            const Icon(
-              Icons.arrow_drop_down, 
-              color: AppColors.greyBB,
-            ),
-          ],
-        ), 
-        onPressed: () => onCoinPick(ref)
-      ),
+      trailing: showCoinPicker 
+        ? _CoinPickButton(
+            coin: coin, 
+            onPressed: () => onCoinPick(ref)
+          )
+        : null,
       onChanged: (text) {
         ref.read(amountProvider(initAmount).notifier).set(text);
       }
@@ -172,7 +255,8 @@ class _AddToFavorite extends ConsumerWidget with TransferMixin {
     if (added) {
       ref.listen(favoriteRemarkProvider, (_, __) {});
     }
-    return Padding(
+    return Container(
+      height: 44,
       padding: const EdgeInsets.symmetric(horizontal: 15),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -182,6 +266,7 @@ class _AddToFavorite extends ConsumerWidget with TransferMixin {
               child: TextInputView(
                 margin: const EdgeInsets.only(right: 15),
                 placeholder: 'Enter name', 
+                ignoreError: true,
                 onChanged: (text) {},
               ),
             )
@@ -224,7 +309,7 @@ class _Summary extends ConsumerWidget {
         ),
         if (hasFee)
           const _SummaryTile(
-            isPrimary: true, 
+            isPrimary: false, 
             title: 'Fee: ', 
             subtitle: '--'
           ),
@@ -238,6 +323,34 @@ class _Summary extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 15),
       child: child,
+    );
+  }
+}
+
+class _CoinPickButton extends StatelessWidget {
+  const _CoinPickButton({
+    required this.coin,
+    required this.onPressed
+  });
+  final Coin coin;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoButton(
+      padding: const EdgeInsets.only(right: 5),
+      onPressed: onPressed,
+      child: Row(
+        children: [
+          Image.asset(coin.icon!, height: 25),
+          const SizedBox(width: 5),
+          Text(
+            coin.code!,
+            style: const TextStyle(color: AppColors.grey8F, fontSize: 14),
+          ),
+          const Icon(Icons.arrow_drop_down, color: AppColors.greyBB),
+        ],
+      ),
     );
   }
 }

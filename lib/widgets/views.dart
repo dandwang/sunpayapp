@@ -77,6 +77,16 @@ class TitleTile extends StatelessWidget {
 }
 
 /// 该控件支持标题, 不支持定制样式
+/// 
+/// ```
+/// +-------------------------------+----
+/// |[title]                        | 25
+/// +-------------------------------+----
+/// |[TextField]                    | 44
+/// +-------------------------------+----
+/// |                    [errorText]| 20
+/// +-------------------------------+----
+/// ```
 class TextInputView extends StatelessWidget {
   const TextInputView({
     super.key,
@@ -89,6 +99,7 @@ class TextInputView extends StatelessWidget {
     this.trailing,
     this.readOnly = false,
     this.obscureText = false,
+    this.ignoreError = false,
     this.keyboardType,
     this.textInputAction,
     required this.onChanged
@@ -106,6 +117,7 @@ class TextInputView extends StatelessWidget {
   /// Others
   final bool readOnly;
   final bool obscureText;
+  final bool ignoreError;
   final TextInputAction? textInputAction;
   final TextInputType? keyboardType;
   /// Callbacks
@@ -158,19 +170,25 @@ class TextInputView extends StatelessWidget {
     );
 
     child = Column(
-      spacing: 5,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (title != null) Text(title!, style: textStyle),
-        child,
-        if (errorText != null)
+        if (title != null) 
           SizedBox(
+            height: 25, 
+            child: Text(title!, style: textStyle),
+          ),
+        child,
+        if (!ignoreError)
+          SizedBox(
+            height: 20,
             width: double.infinity,
-            child: Text(
-              errorText!, 
-              style: textStyle?.copyWith(color: Colors.red),
-              textAlign: TextAlign.right,
-            ),
+            child: errorText != null 
+            ? Text(
+                errorText!,
+                style: textStyle?.copyWith(fontSize: 12, color: Colors.red),
+                textAlign: TextAlign.right,
+              )
+            : null,
           ),
       ],
     );
@@ -196,7 +214,7 @@ class SelectorView extends StatelessWidget {
     this.title,
     required this.placeholder,
     this.value,
-    this.readOnly = false,
+    this.leading,
     this.onTap
   });
   /// Geometry
@@ -205,14 +223,14 @@ class SelectorView extends StatelessWidget {
   final String? title;
   final String placeholder;
   final String? value;
-  /// Others
-  final bool readOnly;
+  /// Widgets
+  final Widget? leading;
   /// Callbacks
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    var textStyle = Theme.of(context).textTheme.bodyLarge;
+    var textStyle = Theme.of(context).textTheme.bodyMedium;
     var greyTextStyle = textStyle;
     if (value == null || value!.isEmpty) {
       greyTextStyle = greyTextStyle?.copyWith(color: AppColors.grey8F,);
@@ -233,33 +251,39 @@ class SelectorView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            text!,
-            style: greyTextStyle,
+          if (leading != null)
+            leading!,
+          if (leading != null)
+            const SizedBox(width: 5,),
+          Expanded(
+            child: Text(
+              text!,
+              style: greyTextStyle,
+            ),
           ),
           if (onTap != null)
             const Icon(Icons.arrow_drop_down, color: Color(0xFFA3A3A3),),
         ],
       ),
     );
-
-    child = Column(
-      spacing: 5,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (title != null) Text(title!, style: textStyle),
-        child,
-      ],
-    );
-    if (margin != null) {
-      child = Padding(padding: margin!, child: child,);
-    }
     if (onTap != null) {
       child = CupertinoButton(
         padding: EdgeInsets.zero,
         onPressed: onTap,
         child: child, 
       );
+    }
+
+    child = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (title != null) 
+          SizedBox(height: 25, child: Text(title!, style: textStyle),),
+        child,
+      ],
+    );
+    if (margin != null) {
+      child = Padding(padding: margin!, child: child,);
     }
     return child;
   }

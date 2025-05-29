@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/overlays.dart';
@@ -27,7 +28,10 @@ class SetNamePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+      ),
+      backgroundColor: Colors.white,
       body: GestureDetector(
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
@@ -43,7 +47,6 @@ class SetNamePage extends StatelessWidget {
               ),
               const SizedBox(height: 30),
               _NameInput(),
-              const SizedBox(height: 20),
               _PasswordInput(),
               const SizedBox(height: 40),
               _SubmitButton(),
@@ -69,7 +72,7 @@ class _NameInput extends ConsumerWidget with _Providers {
   }
 }
 
-class _PasswordInput extends ConsumerWidget with _Providers {
+class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(passwordProvider, (_, __) {});
@@ -78,14 +81,11 @@ class _PasswordInput extends ConsumerWidget with _Providers {
       title: t.setName.password,
       placeholder: t.setName.pPassword,
       obscureText: !visible, 
-      trailing: IconButton(
+      trailing: buildVisibleButton(
+        visible: visible,
         onPressed: () {
-          ref.watch(visibleProvider.notifier).set(!visible);
-        }, 
-        icon: Icon(
-          visible ? Icons.visibility : Icons.visibility_off, 
-          size: 18,
-        ),
+          ref.read(visibleProvider.notifier).set(!visible);
+        }
       ),
       onChanged: (text) {
         ref.read(passwordProvider.notifier).set(text);

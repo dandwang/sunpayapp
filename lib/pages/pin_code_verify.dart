@@ -1,22 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/lock_screen_authentication.dart';
 import 'package:sunpay/widgets/pin_code_input.dart';
 
 /// 验证PIN码
 /// 
 /// 该页面不做任何多余的事, 仅验证PIN码, 成功返回true, 退出返回null
+/// 
+/// [contentView] 用于显示在PIN码输入框顶部的视图
+/// 
+/// [telCode] 手机区号
+/// 
+/// [telNumber] 手机号
+///
+/// 强制验证不要使用该控件, 查看[LockScreenAuth]
 Future<bool?> showPinCodeVerify(
   BuildContext context, { 
     PinCodeContentView contentView = const DefaultPinCodeContentView(), 
+    String? telCode,
+    String? telNumber
   }
 ) async {
-  final page = _PinCodeVerifyPage(contentView: contentView,);
+  final page = PinCodeVerifyView(
+    contentView: contentView,
+    force: false,
+    telCode: telCode,
+    telNumber: telNumber,
+  );
   final route = MaterialPageRoute<bool>(builder: (_) => page);
   return Navigator.of(context, rootNavigator: true).push(route);
 }
@@ -25,7 +40,7 @@ abstract class PinCodeContentView extends StatelessWidget {
   const PinCodeContentView({super.key});
 }
 
-/// 默认内容视图
+/// 默认内容视图, 不包括PIN码输入框和键盘
 class DefaultPinCodeContentView extends PinCodeContentView {
   const DefaultPinCodeContentView({ super.key });
 
@@ -54,6 +69,7 @@ class DefaultPinCodeContentView extends PinCodeContentView {
   }
 }
 
+/// 转账验证PIN码时的内容视图, 不包括PIN码输入框和键盘
 class TransferPinCodeContentView extends PinCodeContentView {
   const TransferPinCodeContentView({ super.key, required this.data });
   final TransferPreview data;
@@ -129,23 +145,41 @@ mixin _Providers {
   BoolValueProvider get lockProvider => boolValueProvider(BoolValueFamilies.pinCodeLocked);
 }
 
-class _PinCodeVerifyPage extends StatelessWidget {
-  const _PinCodeVerifyPage({ required this.contentView });
+class PinCodeVerifyView extends StatelessWidget {
+  const PinCodeVerifyView({ 
+    super.key,
+    required this.contentView,
+    required this.force,
+    this.dismissWhenForceVerified,
+    this.telCode,
+    this.telNumber
+  });
   final Widget contentView;
+  final bool force;
+  final VoidCallback? dismissWhenForceVerified;
+  final String? telCode;
+  final String? telNumber;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: force ? null : AppBar(backgroundColor: Colors.white,),
+      backgroundColor: Colors.white,
       body: Column(
         children: [
+          if (force)
+            const SizedBox(height: kToolbarHeight,),
           const SizedBox(height: 30,),
           contentView,
           const SizedBox(height: 30,),
           _ErrorText(),
           const SizedBox(height: 10,),
-          _Inputs(),
-          const Spacer(),
+          Flexible(
+            child: _Inputs(
+              forceVerify: force,
+              dismissWhenForceVerified: dismissWhenForceVerified,
+            ),
+          ),
         ],
       ),
     );
@@ -171,13 +205,23 @@ class _ErrorText extends ConsumerWidget with _Providers {
 }
 
 class _Inputs extends ConsumerWidget with _Providers {
+  _Inputs({
+    required this.forceVerify,
+    this.dismissWhenForceVerified
+  });
+  final bool forceVerify;
+  final VoidCallback? dismissWhenForceVerified;
 
   onSubmit(WidgetRef ref) async {
     ref.read(loadingProvider.notifier).set(true);
     /// 模拟验证
     try {
       await Future.delayed(const Duration(seconds: 3));
-      Navigator.of(ref.context, rootNavigator: true).pop(true);
+      if (forceVerify) {
+        dismissWhenForceVerified?.call();
+      } else {
+        Navigator.of(ref.context, rootNavigator: true).pop(true);
+      }
     } catch (e) {
       ref.read(errorProvider.notifier).set('密码错误, 还剩4次机会');
       ref.read(loadingProvider.notifier).set(false);

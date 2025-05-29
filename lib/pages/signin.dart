@@ -1,10 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/pages/country_picker.dart';
-import 'package:sunpay/pages/kyc.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/views.dart';
@@ -16,49 +17,25 @@ mixin _Providers {
   StringValueProvider get countryProvider => stringValueProvider(StringValueFamilies.countryCode);
   InputProvider get phoneNumberProvider => inputProvider(InputFamilies.loginPhoneNumber);
   InputProvider get passwordProvider => inputProvider(InputFamilies.loginPassword);
+  BoolValueProvider get passwordVisible => boolValueProvider(BoolValueFamilies.signinPasswordVisible);
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.signinLoading);
 }
 
-class LoginPage extends ConsumerWidget {
-  const LoginPage({super.key});
+class SigninPage extends StatelessWidget with SignMixin {
+  const SigninPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final textStyle = Theme.of(context).textTheme.bodyMedium;
+  Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leadingWidth: 200,
         backgroundColor: Colors.transparent,
-        leading: CupertinoButton(
-          onPressed: () {}, 
-          padding: const EdgeInsets.only(left: 15),
-          child: Row(
-            spacing: 5,
-            children: [
-              Image.asset('assets/contact_us.png'),
-              Text(context.t.common.contactUs, style: textStyle,)
-            ],
-          ),
-        ),
-        actions: [
-          CupertinoButton(
-            onPressed: () {}, 
-            child: Row(
-              spacing: 5,
-              children: [
-                Image.asset('assets/earth.png'),
-                Text(
-                  context.t.languageSettings.en, 
-                  style: textStyle?.copyWith(color: AppColors.grey8F),
-                ),
-                const Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
-              ],
-            ),
-          ),
-        ],
+        leading: contactUsButton,
+        actions: [languageButton,],
       ),
+      backgroundColor: Colors.white,
       body: GestureDetector(
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
@@ -78,7 +55,6 @@ class LoginPage extends ConsumerWidget {
                 _SigninLogo(),
                 const SizedBox(height: 30),
                 _PhoneNumberInput(),
-                const SizedBox(height: 20),
                 _PasswordInput(),
                 const SizedBox(height: 50),
                 _SubmitButton(),
@@ -153,18 +129,22 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
   }
 }
 
-class _PasswordInput extends ConsumerWidget with _Providers {
+class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(passwordProvider, (_, __) {});
     final readOnly = ref.watch(loadingProvider);
+    final visible = ref.watch(passwordVisible);
     return TextInputView(
       title: context.t.sign.password,
       placeholder: context.t.sign.pPassword, 
       readOnly: readOnly,
-      trailing: IconButton(
-        onPressed: () {}, 
-        icon: const Icon(Icons.visibility, size: 18,)
+      obscureText: !visible,
+      trailing: buildVisibleButton(
+        visible: visible,
+        onPressed: () {
+          ref.read(passwordVisible.notifier).set(!visible);
+        }
       ),
       onChanged: (text) {
         ref.read(passwordProvider.notifier).set(text);

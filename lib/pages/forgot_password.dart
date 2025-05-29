@@ -21,7 +21,10 @@ class ForgotPasswordPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+      ),
+      backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: GestureDetector(
         onTap: () {
@@ -93,11 +96,13 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
 class _SubmitButton extends ConsumerWidget with _Providers {
 
   onSubmit(WidgetRef ref) async {
-    final phoneNumber = ref.watch(phoneNumberProvider);
+    final country = ref.read(countryProvider);
+    final telNumber = ref.read(phoneNumberProvider);
     ref.context.pushNamed(
       AppRoute.verificationCode.name, 
       extra: {
-        'phoneNumber': phoneNumber,
+        'telCode': country, 
+        'telNumber': telNumber,
         'routeChain': [AppRoute.pinCodeVerify, AppRoute.setPassword],
       },
     );

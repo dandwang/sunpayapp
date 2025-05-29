@@ -28,4 +28,6 @@ enum AppRoute {
   transfer2BakongWallet,
   transferConfirm,
   paymentResult,
+  exchange,
+  exchangeConfirm
 }

@@ -1,7 +1,11 @@
 import 'dart:math';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/providers/locale.dart';
+import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/tiles.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
@@ -141,4 +145,138 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
       ),
     ),
   );
+}
+
+class LanguageSheet extends ConsumerWidget {
+  const LanguageSheet({ super.key, });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final language = ref.read(languageProvider);
+    Widget child = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: 5,),
+        Container(
+          width: 45,
+          height: 4,
+          decoration: BoxDecoration(
+            color: AppColors.greyEE,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(height: 15,),
+        Text(
+          context.t.languageSettings.self,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 15,),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1,),
+        const SizedBox(height: 10,),
+        ListTile(
+          leading: const CircleAvatar(radius: 18,),
+          title: Text(context.t.languageSettings.en),
+          trailing: language == 'en' || language == null
+            ? Image.asset('assets/checked.png', color: AppColors.primary,)
+            : null,
+          onTap: () {
+            ref.read(languageProvider.notifier).set('en');
+          },
+        ),
+        ListTile(
+          leading: CircleAvatar(radius: 18, child: Image.asset('assets/earth.png'),),
+          title: Text(context.t.languageSettings.km),
+          trailing: language == 'km'
+            ? Image.asset('assets/checked.png', color: AppColors.primary,)
+            : null,
+          onTap: () {
+            ref.read(languageProvider.notifier).set('km');
+          },
+        ),
+        ListTile(
+          leading: const CircleAvatar(radius: 18,),
+          title: Text(context.t.languageSettings.zh),
+          trailing: language == 'zh'
+            ? Image.asset('assets/checked.png', color: AppColors.primary,)
+            : null,
+          onTap: () {
+            ref.read(languageProvider.notifier).set('zh');
+          },
+        ),
+        const SizedBox(height: 24,),
+      ],
+    );
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16)
+        )
+      ),
+      child: child,
+    );
+  }
+}
+
+class ContactUsSheet extends StatelessWidget {
+  const ContactUsSheet({ super.key, });
+
+  @override
+  Widget build(BuildContext context) {
+    Widget child = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: 5,),
+        Container(
+          width: 45,
+          height: 4,
+          decoration: BoxDecoration(
+            color: AppColors.greyEE,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(height: 15,),
+        Text(
+          context.t.common.select,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 15,),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1,),
+        CupertinoButton(
+          child: Text(
+            'Call Us', 
+            style: TextStyle(color: Colors.blue[600]),
+          ), 
+          onPressed: () {}
+        ),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1,),
+        CupertinoButton(
+          child: Text(
+            'Chat with us', 
+            style: TextStyle(color: Colors.blue[600]),
+          ), 
+          onPressed: () {}
+        ),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1,),
+        const SizedBox(height: 24,),
+      ],
+    );
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16)
+        )
+      ),
+      child: child,
+    );
+  }
 }

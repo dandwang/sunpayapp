@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:sunpay/utils/colors.dart';
 
@@ -51,39 +52,72 @@ class CupertinoNumberKeyboard extends StatelessWidget {
 class CupertinoNumberKeyboard2 extends StatelessWidget {
   const CupertinoNumberKeyboard2({
     super.key,
+    this.maxHeight = 370,
+    this.padding = const EdgeInsets.symmetric(horizontal: 44, vertical: 20),
     required this.onInput,
     required this.onBackspace
   });
+  final double maxHeight;
+  final EdgeInsets padding;
   final ValueChanged<String> onInput;
   final VoidCallback onBackspace;
 
   @override
   Widget build(BuildContext context) {
-    final itemWidth = (MediaQuery.of(context).size.width - 148) / 3;
-    final size = Size(itemWidth, itemWidth);
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 44),
-      child: Wrap(
-        spacing: 30,
-        runSpacing: 20,
-        children: [
-          _KeyButton2(size: size, label: '1', onPressed: () => onInput('1'),),
-          _KeyButton2(size: size, label: '2', onPressed: () => onInput('2'),),
-          _KeyButton2(size: size, label: '3', onPressed: () => onInput('3'),),
-          _KeyButton2(size: size, label: '4', onPressed: () => onInput('4'),),
-          _KeyButton2(size: size, label: '5', onPressed: () => onInput('5'),),
-          _KeyButton2(size: size, label: '6', onPressed: () => onInput('6'),),
-          _KeyButton2(size: size, label: '7', onPressed: () => onInput('7'),),
-          _KeyButton2(size: size, label: '8', onPressed: () => onInput('8'),),
-          _KeyButton2(size: size, label: '9', onPressed: () => onInput('9'),),
-          SizedBox(width: size.width, height: size.height,),
-          _KeyButton2(size: size, label: '0', onPressed: () => onInput('0'),),
-          _BackspaceButton(size: size, onPressed: onBackspace,)
-        ],
-      ),
-    );
+    return LayoutBuilder(builder: (_, c) {
+      return Container(
+        padding: padding,
+        constraints: BoxConstraints(
+          minHeight: 0,
+          maxHeight: min(maxHeight, c.maxHeight)
+        ),
+        child: Column(
+          spacing: 20,
+          children: [
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _KeyButton2(label: '1', onPressed: () => onInput('1'),),
+                  _KeyButton2(label: '2', onPressed: () => onInput('2'),),
+                  _KeyButton2(label: '3', onPressed: () => onInput('3'),),
+                ],
+              )
+            ),
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _KeyButton2(label: '4', onPressed: () => onInput('4'),),
+                  _KeyButton2(label: '5', onPressed: () => onInput('5'),),
+                  _KeyButton2(label: '6', onPressed: () => onInput('6'),),
+                ],
+              )
+            ),
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _KeyButton2(label: '7', onPressed: () => onInput('7'),),
+                  _KeyButton2(label: '8', onPressed: () => onInput('8'),),
+                  _KeyButton2(label: '9', onPressed: () => onInput('9'),),
+                ],
+              )
+            ),
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const _KeyButton2(),
+                  _KeyButton2(label: '0', onPressed: () => onInput('0'),),
+                  _KeyButton2(isBackspace: true, onPressed: () => onBackspace(),),
+                ],
+              )
+            ),
+          ],
+        ),
+      );
+    });
   }
 }
 
@@ -123,28 +157,40 @@ class _KeyButton extends StatelessWidget {
 
 class _KeyButton2 extends StatelessWidget {
   const _KeyButton2({
-    required this.size,
-    required this.label,
+    this.label,
+    this.isBackspace = false,
     this.onPressed
   });
-  final Size size;
-  final String label;
+  final String? label;
+  final bool isBackspace;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
     return _TapFeedback(
       builder: (tapDown) {
-        return Container(
-          width: size.width,
-          height: size.height,
-          decoration: BoxDecoration(
-            color: tapDown ? AppColors.greyBB : AppColors.greyF5,
-            borderRadius: BorderRadius.circular(size.height / 2),
-          ),
-          child: Center(
-            child: Text(label, style: const TextStyle(fontSize: 32),),
-          ),
+        final child = switch (isBackspace) {
+          true => Icon(tapDown ? Icons.backspace : Icons.backspace_outlined),
+          _ => switch (label) {
+            null => null,
+            _ => Text(label!, style: const TextStyle(fontSize: 25)),
+          },
+        };
+        return AspectRatio(
+          aspectRatio: 1,
+          child: child != null 
+            ? LayoutBuilder(builder: (_, c) {
+              return Container(
+                width: double.infinity,
+                height: double.infinity,
+                decoration: BoxDecoration(
+                  color: tapDown ? AppColors.greyBB : AppColors.greyF5,
+                  borderRadius: BorderRadius.circular(c.maxHeight / 2),
+                ),
+                child: Center(child: child,),
+              );
+            })
+            : null
         );
       },
       onTap: onPressed,

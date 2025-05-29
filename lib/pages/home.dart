@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sunpay/providers/values.dart';
+import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/tiles.dart';
 
 import '../providers/me.dart';
@@ -213,13 +215,17 @@ class _MainButtons extends ConsumerWidget {
             iconString: 'assets/home_transfer.png',
             labelString: 'Transfer',
             spacing: spacing,
-            onPressed: () {},
+            onPressed: () {
+              context.goNamed(AppRoute.transfer.name);
+            },
           ),
           ColumnButton(
             iconString: 'assets/home_account.png',
             labelString: 'Accounts',
             spacing: spacing,
-            onPressed: () {},
+            onPressed: () {
+              context.goNamed(AppRoute.exchange.name);
+            },
           ),
           ColumnButton(
             iconString: 'assets/home_favorite.png',

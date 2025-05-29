@@ -16,19 +16,24 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: const Text('Transfers'),
       ),
+      backgroundColor: Colors.white,
       body: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: 24),
         child: Column(
-          spacing: 20,
           children: [
             buildHeader(
               assetName: 'transfer_bakong.png', 
               title: 'Bakong Send to Local Banks',
             ),
+            const SizedBox(height: 10,),
             _SelectBank(),
+            const SizedBox(height: 20,),
             buildAccount(title: '对方银行账号'),
+            buildCoinSwitcher(),
+            const SizedBox(height: 15,),
             buildAmount(),
             buildRemark(),
             buildFavorite(),
@@ -39,6 +44,7 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
               thickness: 0.5,
             ),
             buildSummary(),
+            const SizedBox(height: 20,),
             _SubmitButton(),
           ],
         ),
@@ -128,6 +134,7 @@ class _BankSheetView extends ConsumerWidget {
           ),
           onChanged: (text) {}
         ),
+        const SizedBox(height: 10,),
         child
       ],
     );

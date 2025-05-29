@@ -21,6 +21,7 @@ enum InputFamilies {
   editNickname,
   remark,
   pinCode,
+  exchange,
 }
 
 enum StringValueFamilies { 
@@ -29,7 +30,9 @@ enum StringValueFamilies {
   countryCode,
   region,
   birthday,
-  pinCodeError
+  pinCodeError,
+  exchangeInCoin,
+  exchangeOutCoin
 }
 
 enum IntValueFamilies { 

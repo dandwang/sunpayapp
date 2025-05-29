@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/models/transfer.dart';
+import 'package:sunpay/pages/exchange.dart';
+import 'package:sunpay/pages/exchange_confirm.dart';
 import 'package:sunpay/pages/forgot_password.dart';
 import 'package:sunpay/pages/payment_result.dart';
 import 'package:sunpay/pages/pin_code_setting.dart';
@@ -24,7 +26,7 @@ import '../pages/edit_nickname.dart';
 import '../pages/edit_phone_number.dart';
 import '../pages/home.dart';
 import '../pages/language_settings.dart';
-import '../pages/login.dart';
+import '../pages/signin.dart';
 import '../pages/me.dart';
 import '../pages/message_list.dart';
 import '../pages/order_detail.dart';
@@ -168,6 +170,7 @@ List<BottomTabBar> _bottomTabBars = [
           builder: (context, state) => const HomePage(),
           routes: [
             _transferRoute,
+            _exchangeRoute,
             GoRoute(
               path: AppRoute.paymentResult.name,
               name: AppRoute.paymentResult.name,
@@ -309,7 +312,7 @@ List<BottomTabBar> _bottomTabBars = [
 GoRoute _signRoute = GoRoute(
   name: AppRoute.login.name,
   path: '/${AppRoute.login.name}',
-  builder: (context, state) => const LoginPage(),
+  builder: (context, state) => const SigninPage(),
   routes: [
     GoRoute(
       name: AppRoute.signup.name,
@@ -325,7 +328,7 @@ GoRoute _signRoute = GoRoute(
             return CupertinoPage(
               child: SetNamePage(
                 phoneNumber: data['phoneNumber']!,
-                verificationCode: data['verificationCode']!,
+                verificationCode: data['code']!,
               ),
             );
           },
@@ -357,7 +360,8 @@ GoRoute _signRoute = GoRoute(
         final data = state.extra as Map;
         return CupertinoPage(
           child: VerificationCodePage(
-            phoneNumber: data['phoneNumber'],
+            telCode: data['telCode'],
+            telNumber: data['telNumber'],
             routeChain: data['routeChain'],
           ),
         );
@@ -408,5 +412,26 @@ GoRoute _transferRoute = GoRoute(
         );
       },
     ),
-  ],
+  ]
+);
+
+GoRoute _exchangeRoute = GoRoute(
+  path: AppRoute.exchange.name,
+  name: AppRoute.exchange.name,
+  parentNavigatorKey: rootNavigatorKey,
+  pageBuilder: (_, __) {
+    return const CupertinoPage(child: ExchangePage());
+  },
+  routes: [
+    GoRoute(
+      path: AppRoute.exchangeConfirm.name,
+      name: AppRoute.exchangeConfirm.name,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, state) {
+        return const CupertinoPage(
+          child: ExchangeConfirmPage(),
+        );
+      },
+    ),
+  ]
 );

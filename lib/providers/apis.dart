@@ -108,9 +108,15 @@ Future<Pagination<Order>> apiGetOrderPagination(
 }
 
 @riverpod
-Future<List<CountryCode>> apiGetCountryListProvider(Ref ref) async {
+Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
   final dio = ref.read(dioProvider);
   final response = await dio.get('/pub/countryList');
   final data = response.data['data'] as List;
   return data.map((e) => CountryCode.from(e)).toList();
+}
+
+@riverpod
+Future<String> fetchBalance(Ref ref, String coin) async {
+  await Future.delayed(const Duration(seconds: 3));
+  return '10000';
 }

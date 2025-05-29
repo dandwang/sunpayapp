@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/views.dart';
@@ -17,34 +18,19 @@ mixin _Providers {
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.signupLoading);
 }
 
-class SignupPage extends ConsumerWidget {
+class SignupPage extends StatelessWidget with SignMixin {
   const SignupPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final textStyle = Theme.of(context).textTheme.bodyMedium;
+  Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        actions: [
-          CupertinoButton(
-            onPressed: () {}, 
-            child: Row(
-              spacing: 5,
-              children: [
-                Image.asset('assets/earth.png'),
-                Text(
-                  context.t.languageSettings.en, 
-                  style: textStyle?.copyWith(color: AppColors.grey8F),
-                ),
-                const Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F,),
-              ],
-            ),
-          ),
-        ],
+        actions: [languageButton,],
       ),
+      backgroundColor: Colors.white,
       body: GestureDetector(
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
@@ -106,6 +92,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
       title: context.t.sign.phoneNumber,
       placeholder: context.t.sign.pPhoneNumber, 
       keyboardType: TextInputType.phone,
+      ignoreError: true,
       leading: TextButton(
         onPressed: () => onCountryPick(ref), 
         child: Row(
@@ -158,6 +145,7 @@ class _Agreement extends ConsumerWidget with _Providers {
 class _SubmitButton extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final country = ref.watch(countryProvider);
     final phoneNumber = ref.watch(phoneNumberProvider);
     final agreed = ref.watch(agreementProvider);
     final loading = ref.watch(loadingProvider);
@@ -173,7 +161,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         context.pushNamed(
           AppRoute.verificationCode.name, 
           extra: {
-            'phoneNumber': phoneNumber,
+            'telCode': country,
+            'telNumber': phoneNumber,
             'routeChain': [AppRoute.setName],
           },
         );

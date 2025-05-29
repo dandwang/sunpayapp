@@ -45,8 +45,8 @@ class PinCodeInput extends StatelessWidget {
           locked: locked,
           onSubmitted: onSubmitted,
         ),
-        const SizedBox(height: 20,),
-        _Keyboard(locked: locked,)
+        const SizedBox(height: 40,),
+        Flexible(child: _Keyboard(locked: locked,),),
       ],
     );
   }

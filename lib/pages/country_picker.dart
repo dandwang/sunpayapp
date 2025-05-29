@@ -101,7 +101,7 @@ class _CountriesFetch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final countries = ref.watch(apiGetCountryListProviderProvider);
+    final countries = ref.watch(apiGetCountryListProvider);
     return switch (countries) {
       AsyncValue(isLoading: true) => const Center(
         child: CupertinoActivityIndicator(),
@@ -221,7 +221,7 @@ class _FailedWidget extends ConsumerWidget {
           style: const TextStyle(color: AppColors.grey8F),
         ),
         FilledButton(
-          onPressed: () => ref.refresh(apiGetCountryListProviderProvider),
+          onPressed: () => ref.refresh(apiGetCountryListProvider),
           child: Text(t.common.reload),
         )
       ],

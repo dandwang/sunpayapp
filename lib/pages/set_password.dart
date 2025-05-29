@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -26,7 +27,10 @@ class SetPasswordPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+      ),
+      backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +73,7 @@ class _TitleText extends StatelessWidget {
   }
 }
 
-class _PasswordInput extends ConsumerWidget with _Providers {
+class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(passwordProvider, (_, __) {});
@@ -79,14 +83,11 @@ class _PasswordInput extends ConsumerWidget with _Providers {
       title: t.setPassword.password,
       placeholder: t.setPassword.pPassword, 
       obscureText: !visible,
-      trailing: IconButton(
+      trailing: buildVisibleButton(
+        visible: visible,
         onPressed: () {
           ref.watch(visibleProvider.notifier).set(!visible);
         }, 
-        icon: Icon(
-          visible ? Icons.visibility : Icons.visibility_off, 
-          size: 18,
-        ),
       ),
       onChanged: (text) {
         ref.read(passwordProvider.notifier).set(text);
@@ -95,7 +96,7 @@ class _PasswordInput extends ConsumerWidget with _Providers {
   }
 }
 
-class _ConfirmPasswordInput extends ConsumerWidget with _Providers {
+class _ConfirmPasswordInput extends ConsumerWidget with _Providers, SignMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(confirmPasswordProvider, (_, __) {});
@@ -105,14 +106,11 @@ class _ConfirmPasswordInput extends ConsumerWidget with _Providers {
       title: t.setPassword.confirmPassword,
       placeholder: t.setPassword.pConfirmPassword,
       obscureText: !visible, 
-      trailing: IconButton(
+      trailing: buildVisibleButton(
+        visible: visible,
         onPressed: () {
           ref.watch(confirmVisibleProvider.notifier).set(!visible);
         }, 
-        icon: Icon(
-          visible ? Icons.visibility : Icons.visibility_off, 
-          size: 18,
-        ),
       ),
       onChanged: (text) {
         ref.read(confirmPasswordProvider.notifier).set(text);

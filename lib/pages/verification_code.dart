@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sunpay/common/extensions/duration.dart';
 import 'package:sunpay/common/providers/countdown.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/routes.dart';
@@ -21,18 +22,23 @@ mixin _Providers {
 /// 的路由传入下一个页面
 /// 
 /// 验证码页面验证成功后会将[phoneNumber]和[code]合并传给extra字段,
+/// ```
 /// extra: {
 ///   'routeChain': routeChain
-///   'phoneNumber': phoneNumber,
+///   'telCode': telCode,
+///   'telNumber': telNumber,
 ///   'code': verificationCode
 /// }
+/// ```
 class VerificationCodePage extends StatelessWidget {
   const VerificationCodePage({ 
     super.key,
-    required this.phoneNumber,
+    required this.telCode,
+    required this.telNumber,
     required this.routeChain
   });
-  final String phoneNumber;
+  final String telCode;
+  final String telNumber;
   final List<AppRoute> routeChain;
 
   @override
@@ -43,17 +49,20 @@ class VerificationCodePage extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 40),
-          _VerificationCodeText(phoneNumber: phoneNumber),
+          _VerificationCodeText(telCode: telCode, telNumber: telNumber,),
           const SizedBox(height: 30),
-          _Inputs(phoneNumber: phoneNumber, routeChain: routeChain,),
+          _Inputs(telCode: telCode, telNumber: telNumber, routeChain: routeChain,),
           const SizedBox(height: 5),
-          _Coundown(phoneNumber: phoneNumber),
+          _Coundown(telCode: telCode, telNumber: telNumber,),
         ],
       ),
     );
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+      ),
+      backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Column(
@@ -67,20 +76,22 @@ class VerificationCodePage extends StatelessWidget {
   }
 }
 
-class _VerificationCodeText extends ConsumerWidget {
+class _VerificationCodeText extends _ConsumerWidget {
   const _VerificationCodeText({
-    required this.phoneNumber
+    required super.telCode,
+    required super.telNumber
   });
-  final String phoneNumber;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     /// 显示前2后4
+    final phoneNumber = '$telCode$telNumber';
     var hideCount = phoneNumber.substring(2, phoneNumber.length - 4).length;
     final safeNumber = phoneNumber.replaceRange(2, phoneNumber.length - 4, '*' * hideCount);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SizedBox(width: double.infinity,),
         TitleTile(t.verificationCode.self),
         const SizedBox(height: 10,),
         Text(
@@ -95,22 +106,35 @@ class _VerificationCodeText extends ConsumerWidget {
   }
 }
 
-class _Inputs extends ConsumerWidget with _Providers {
+class _Inputs extends _ConsumerWidget {
   const _Inputs({
-    required this.phoneNumber,
-    required this.routeChain
+    required super.telCode,
+    required super.telNumber,
+    required this.routeChain,
   });
-  final String phoneNumber;
   final List<AppRoute> routeChain;
 
   onVerify(WidgetRef ref) async {
     final code = ref.read(codeProvider);
     await Future.delayed(const Duration(seconds: 3),);
-    final nextRoute = routeChain.removeAt(0);
-    ref.context.goNamed(
+    var nextRoute = routeChain.removeAt(0);
+    if (nextRoute == AppRoute.pinCodeVerify) {
+      final verified = await showPinCodeVerify(
+        ref.context, 
+        telCode: telCode, 
+        telNumber: telNumber,
+      );
+      if (verified == null || routeChain.isEmpty) {
+        ref.context.pop();
+        return;
+      }
+      nextRoute = routeChain.removeAt(0);
+    }
+    ref.context.pushReplacementNamed(
       nextRoute.name, 
       extra: {
-        'phoneNumber': phoneNumber,
+        'telCode': telCode,
+        'telNumber': telNumber,
         'code': code,
         'routeChain': routeChain
       },
@@ -145,9 +169,8 @@ class _Inputs extends ConsumerWidget with _Providers {
   }
 }
 
-class _Coundown extends ConsumerWidget {
-  const _Coundown({ required this.phoneNumber });
-  final String phoneNumber;
+class _Coundown extends _ConsumerWidget {
+  const _Coundown({ required super.telCode, required super.telNumber});
 
   onResend(WidgetRef ref) async {
     ref.read(countdownProvider.notifier).start(const Duration(seconds: 10));
@@ -236,4 +259,13 @@ class _InputTile extends StatelessWidget {
       ),
     );
   }
+}
+
+abstract class _ConsumerWidget extends ConsumerWidget with _Providers {
+  const _ConsumerWidget({
+    required this.telCode,
+    required this.telNumber,
+  });
+  final String telCode;
+  final String telNumber;
 }

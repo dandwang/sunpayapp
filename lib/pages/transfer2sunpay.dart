@@ -23,21 +23,23 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: const Text('Transfers'),
       ),
+      backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
-          spacing: 15,
           children: [
             buildHeader(
               assetName: 'transfer_sunpay.png', 
               title: 'Transfer to other Sunpay Account',
             ),
+            const SizedBox(height: 10,),
             buildAccount(title: '收款人账户', account: account),
-            buildAmount(amount: amount, coin: coin),
+            buildAmount(amount: amount, coin: coin, showCoinPicker: true),
             buildRemark(),
             buildSummary(hasFee: false),
-            const SizedBox(height: 5,),
+            const SizedBox(height: 50,),
             _SubmitButton(
               initAccount: account,
               initAmount: amount,

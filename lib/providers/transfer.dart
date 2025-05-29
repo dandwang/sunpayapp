@@ -36,10 +36,10 @@ class TransferAmount extends _$TransferAmount {
 class TransferCoin extends _$TransferCoin {
   @override
   Coin build(String? coin) {
-    if (coin == 'USD') {
-      return Coin.usd;
+    if (coin == 'KHR') {
+      return Coin.khr;
     }
-    return Coin.khr;
+    return Coin.usd;
   }
 
   void set(Coin value) {
