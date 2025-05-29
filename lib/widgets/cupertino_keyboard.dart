@@ -54,11 +54,13 @@ class CupertinoNumberKeyboard2 extends StatelessWidget {
     super.key,
     this.maxHeight = 370,
     this.padding = const EdgeInsets.symmetric(horizontal: 44, vertical: 20),
+    this.showDot = false,
     required this.onInput,
     required this.onBackspace
   });
   final double maxHeight;
   final EdgeInsets padding;
+  final bool showDot;
   final ValueChanged<String> onInput;
   final VoidCallback onBackspace;
 
@@ -108,7 +110,10 @@ class CupertinoNumberKeyboard2 extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const _KeyButton2(),
+                  if (showDot)
+                    _KeyButton2(label: '.', onPressed: () => onInput('.'),)
+                  else
+                    const _KeyButton2(),
                   _KeyButton2(label: '0', onPressed: () => onInput('0'),),
                   _KeyButton2(isBackspace: true, onPressed: () => onBackspace(),),
                 ],
