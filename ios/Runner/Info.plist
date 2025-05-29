@@ -45,5 +45,22 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>用于拍摄照片</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>用于保存图片</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>用于上传图片</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>用于登录验证</string>
+	<key>NSContactsUsageDescription</key>
+	<string>用于选择手机号</string>
 </dict>
 </plist>

@@ -15,7 +15,7 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      // backgroundColor: Colors.white,
       // appBar: AppBar(
       //   title: Text(t.navigationBar.home),
       //   actions: [
@@ -68,9 +68,7 @@ class _TopBar extends ConsumerWidget {
         children: [
           Image.asset('assets/home_logo.png'),
           IconButton(
-            onPressed: () {
-
-            },
+            onPressed: () {},
             icon: Image.asset('assets/notification.png'),
           ),
         ],
@@ -199,15 +197,33 @@ class _MainButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    const spacing = 6.0;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: const Row(
+      child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          ColumnButton(icon: 'assets/home_khqr.png', text: 'KHQR'),
-          ColumnButton(icon: 'assets/home_transfer.png', text: 'Transfer'),
-          ColumnButton(icon: 'assets/home_account.png', text: 'Accounts'),
-          ColumnButton(icon: 'assets/home_favorite.png', text: 'Favorites'),
+          ColumnButton(
+            icon: Image.asset('assets/home_khqr.png'),
+            text: 'KHQR',
+            spacing: spacing,
+            onPressed: () {},
+          ),
+          ColumnButton(
+            icon: Image.asset('assets/home_transfer.png'),
+            text: 'Transfer',
+            spacing: spacing,
+          ),
+          ColumnButton(
+            icon: Image.asset('assets/home_account.png'),
+            text: 'Accounts',
+            spacing: spacing,
+          ),
+          ColumnButton(
+            icon: Image.asset('assets/home_favorite.png'),
+            text: 'Favorites',
+            spacing: spacing,
+          ),
         ],
       ),
     );
@@ -236,7 +252,7 @@ class _PayService extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           BoxWrapper(
-            backgroundColor: AppColors.background,
+            // backgroundColor: AppColors.background,
             borderRadius: 12,
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(
@@ -265,7 +281,6 @@ class _Banner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
       margin: const EdgeInsets.all(16),
-      // color: Colors.red,
       child: AspectRatio(
         aspectRatio: 3 / 1,
         child: FittedBox(

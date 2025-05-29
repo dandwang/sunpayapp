@@ -38,6 +38,7 @@ import '../pages/web.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
 import '../utils/routes.dart';
+import '../widgets/buttons.dart';
 import 'access_token.dart';
 
 part 'router.g.dart';
@@ -61,19 +62,26 @@ GoRouter router(Ref ref) {
         path: '/${AppRoute.web.name}',
         builder: (context, state) => WebPage(state.extra as Web),
       ),
+      GoRoute(
+        name: AppRoute.scan.name,
+        path: '/${AppRoute.scan.name}',
+        builder: (context, state) => const ScanPage(),
+      ),
       StatefulShellRoute.indexedStack(
         builder:
             (context, state, navigationShell) => Scaffold(
               body: navigationShell,
-              bottomNavigationBar: BottomNavigationBar(
-                type: BottomNavigationBarType.fixed,
-                currentIndex: navigationShell.currentIndex,
-                items: _bottomTabBars.map((e) => e.item).toList(),
-                onTap: (int index) => navigationShell.goBranch(index),
-              ),
+              extendBody: true,
+              // bottomNavigationBar: BottomNavigationBar(
+              //   type: BottomNavigationBarType.fixed,
+              //   currentIndex: navigationShell.currentIndex,
+              //   items: _bottomTabBars.map((e) => e.item).toList(),
+              //   onTap: (int index) => navigationShell.goBranch(index),
+              // ),
+              bottomNavigationBar: _BottomAppBar(navigationShell),
               floatingActionButton: IconButton(
                 onPressed: () {
-                  context.goNamed(AppRoute.scan.name);
+                  context.pushNamed(AppRoute.scan.name);
                 },
                 icon: Image.asset('assets/nav_scan.png'),
               ),
@@ -86,8 +94,57 @@ GoRouter router(Ref ref) {
   );
 }
 
+class _BottomAppBar extends StatefulWidget {
+  final StatefulNavigationShell navigationShell;
+
+  const _BottomAppBar(this.navigationShell);
+
+  @override
+  State<_BottomAppBar> createState() => _BottomAppBarState();
+}
+
+class _BottomAppBarState extends State<_BottomAppBar> {
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final bars = List.generate(_bottomTabBars.length, (int i) => _bar(i));
+    bars.insert(bars.length >> 1, centerPlaceholder());
+    return BottomAppBar(
+      height: 56,
+      color: Colors.white,
+      padding: EdgeInsets.zero,
+      shape: CircularNotchedRectangle(),
+      child: Row(children: bars),
+    );
+  }
+
+  Widget centerPlaceholder() =>
+      const Expanded(flex: 1, child: SizedBox.expand());
+
+  Widget _bar(int index) {
+    final bar = _bottomTabBars[index];
+    return Expanded(
+      flex: 2,
+      child: ColumnButton(
+        icon: index == _selectedIndex ? bar.item.activeIcon : bar.item.icon,
+        text: bar.item.label!,
+        padding: EdgeInsets.zero,
+        alignment: Alignment.center,
+        onPressed: () {
+          widget.navigationShell.goBranch(index);
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
+    );
+  }
+}
+
 typedef BottomTabBar =
     ({BottomNavigationBarItem item, StatefulShellBranch branch});
+
 List<BottomTabBar> _bottomTabBars = [
   (
     item: BottomNavigationBarItem(
@@ -107,11 +164,11 @@ List<BottomTabBar> _bottomTabBars = [
               path: AppRoute.paymentResult.name,
               name: AppRoute.paymentResult.name,
               parentNavigatorKey: rootNavigatorKey,
-              builder: (_, state) => PaymentResultPage(
-                data: state.extra as PaymentResult,
-              ),
+              builder:
+                  (_, state) =>
+                      PaymentResultPage(data: state.extra as PaymentResult),
             ),
-          ]
+          ],
         ),
       ],
     ),
@@ -140,21 +197,21 @@ List<BottomTabBar> _bottomTabBars = [
       ],
     ),
   ),
-  (
-    item: const BottomNavigationBarItem(
-      icon: SizedBox.shrink(), // Image.asset('assets/nav_scan.png'),
-      label: '',
-    ),
-    branch: StatefulShellBranch(
-      routes: [
-        GoRoute(
-          name: AppRoute.scan.name,
-          path: '/${AppRoute.scan.name}',
-          builder: (context, state) => const ScanPage(),
-        ),
-      ],
-    ),
-  ),
+  // (
+  //   item: const BottomNavigationBarItem(
+  //     icon: SizedBox.shrink(), // Image.asset('assets/nav_scan.png'),
+  //     label: '',
+  //   ),
+  //   branch: StatefulShellBranch(
+  //     routes: [
+  //       GoRoute(
+  //         name: AppRoute.scan.name,
+  //         path: '/${AppRoute.scan.name}',
+  //         builder: (context, state) => const ScanPage(),
+  //       ),
+  //     ],
+  //   ),
+  // ),
   (
     item: BottomNavigationBarItem(
       icon: Image.asset('assets/nav_bill.png'),
@@ -339,9 +396,9 @@ GoRoute _transferRoute = GoRoute(
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, state) {
         return CupertinoPage(
-          child: TransferConfirmPage(data: state.extra as TransferPreview,),
+          child: TransferConfirmPage(data: state.extra as TransferPreview),
         );
       },
     ),
-  ]
+  ],
 );

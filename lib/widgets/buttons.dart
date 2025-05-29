@@ -60,11 +60,14 @@ class VerificationCodeButton extends ConsumerWidget {
 }
 
 class ColumnButton extends ConsumerWidget {
-  final String icon;
+  final Widget icon;
   final String text;
   final double spacing;
+  final EdgeInsets? padding;
+  final AlignmentGeometry? alignment;
   final VoidCallback? onPressed;
   final Color? backgroundColor;
+  final Color? overlayColor;
   final BorderSide? borderSide;
   final OutlinedBorder? shape;
 
@@ -72,24 +75,22 @@ class ColumnButton extends ConsumerWidget {
     super.key,
     required this.icon,
     required this.text,
-    this.spacing = 6,
+    this.spacing = 0,
+    this.padding,
+    this.alignment,
     this.onPressed,
     this.backgroundColor,
+    this.overlayColor = Colors.transparent,
     this.borderSide,
     this.shape,
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => TextButton(
-    onPressed: onPressed,
-    style: TextButton.styleFrom(
-      backgroundColor: backgroundColor,
-      side: borderSide,
-      shape: shape,
-    ),
-    child: Column(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final content = Column(
+      mainAxisSize: alignment != null ? MainAxisSize.min : MainAxisSize.max,
       children: [
-        Image.asset(icon),
+        icon,
         SizedBox(height: spacing),
         Text(
           text,
@@ -97,8 +98,22 @@ class ColumnButton extends ConsumerWidget {
           textAlign: TextAlign.center,
         ),
       ],
-    ),
-  );
+    );
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        backgroundColor: backgroundColor,
+        overlayColor: overlayColor,
+        padding: padding,
+        side: borderSide,
+        shape: shape,
+      ),
+      child:
+          alignment != null
+              ? Align(alignment: alignment!, child: content)
+              : content,
+    );
+  }
 }
 
 enum ButtonState { enabled, disabled, loading }
