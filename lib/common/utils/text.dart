@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+
+enum AppFontSize {
+  large,
+  mediumLarge,
+  medium,
+  mediumSmall,
+  small;
+
+  double get fontSize => switch (this) {
+    AppFontSize.large => 16,
+    AppFontSize.mediumLarge => 15,
+    AppFontSize.medium => 14,
+    AppFontSize.mediumSmall => 13,
+    AppFontSize.small => 12,
+  };
+}
+
+enum AppFontWeight {
+  bold,
+  semiBold,
+  medium,
+  normal;
+
+  FontWeight get fontWeight => switch (this) {
+    AppFontWeight.bold => FontWeight.w700,
+    AppFontWeight.semiBold => FontWeight.w600,
+    AppFontWeight.medium => FontWeight.w500,
+    AppFontWeight.normal => FontWeight.w400,
+  };
+}
+
+Widget makeText(
+  String text, {
+  Color? color,
+  AppFontSize? size,
+  double? fontSize,
+  AppFontWeight? weight,
+}) {
+  return Text(
+    text,
+    style: TextStyle(
+      color: color,
+      fontSize: size?.fontSize ?? fontSize,
+      fontWeight: weight?.fontWeight,
+    ),
+  );
+}

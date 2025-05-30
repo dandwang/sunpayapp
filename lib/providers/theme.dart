@@ -16,59 +16,15 @@ ThemeData theme(Ref ref) {
     splashColor: Colors.transparent,
     highlightColor: Colors.transparent,
     colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-    textTheme: const TextTheme(
-      titleLarge: TextStyle(
-        color: AppColors.text,
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-      ),
-      titleMedium: TextStyle(
-        color: AppColors.text,
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
-      ),
-      titleSmall: TextStyle(
-        color: AppColors.text,
-        fontSize: 14,
-        fontWeight: FontWeight.bold,
-      ),
-      bodyLarge: TextStyle(
-        color: AppColors.text,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
-      bodyMedium: TextStyle(
-        color: AppColors.text,
-        fontSize: 14,
-        fontWeight: FontWeight.normal,
-      ),
-      bodySmall: TextStyle(
-        color: AppColors.text,
-        fontSize: 12,
-        fontWeight: FontWeight.normal,
-      ),
-      labelLarge: TextStyle(
-        color: AppColors.text,
-        fontSize: 16,
-        fontWeight: FontWeight.w500,
-      ),
-      labelMedium: TextStyle(
-        color: AppColors.text,
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-      ),
-      labelSmall: TextStyle(
-        color: AppColors.text,
-        fontSize: 12,
-        fontWeight: FontWeight.w500,
-      ),
+    textTheme: const TextTheme().apply(
+      displayColor: AppColors.text,
+      bodyColor: AppColors.text,
     ),
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.background,
       elevation: 0,
       centerTitle: true,
       titleTextStyle: TextStyle(
-        color: AppColors.text,
         fontSize: 18,
         fontWeight: FontWeight.bold,
       ),
@@ -97,7 +53,7 @@ ThemeData theme(Ref ref) {
       ),
     ),
     inputDecorationTheme: const InputDecorationTheme(
-      hintStyle: TextStyle(color: AppColors.text2),
+      // hintStyle: TextStyle(color: AppColors.text2),
       border: OutlineInputBorder(
         borderSide: BorderSide(width: 0, style: BorderStyle.none),
       ),
