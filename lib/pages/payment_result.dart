@@ -96,7 +96,7 @@ class _ContentView extends StatelessWidget {
       children: [
         child,
         Image.asset('assets/payment_dotted_line.png'),
-        _DetailView(),
+        _DetailView(data),
       ],
     );
 
@@ -114,20 +114,18 @@ class _ContentView extends StatelessWidget {
 }
 
 class _DetailView extends ConsumerWidget {
+  const _DetailView(this.data);
+  final PaymentResult data;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return const Column(
+    final labelValues = data.lableValues();
+    return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        _Tile(title: 'Transaction ID', subtitle: 'A1029301920319203'),
-        _Tile(title: 'Transaction date', subtitle: 'May 3 2025 7:30AM'),
-        _Tile(title: 'Paid Account', subtitle: '130 123 2312'),
-        _Tile(title: 'Reference number', subtitle: '1234567890'),
-        _Tile(title: 'Card', subtitle: 'A1029301920319203'),
-        _Tile(title: 'Card Holder', subtitle: 'ZHANG DAPAO'),
-        _Tile(title: 'Original amount', subtitle: '20.0 USD'),
-        _Tile(title: 'Terminal name', subtitle: 'Sunpay'),
-      ],
+      children: List.generate(labelValues.length, (index) {
+        final labelValue = labelValues[index];
+        return _Tile(title: labelValue.label, subtitle: labelValue.value);
+      })
     );
   }
 }

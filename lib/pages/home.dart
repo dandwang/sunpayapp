@@ -274,6 +274,9 @@ class _PayService extends ConsumerWidget {
               title: const Text('手机'),
               subtitle: const Text('手机充值'),
               trailing: const TileTrailingArrow(),
+              onTap: () {
+                context.goNamed(AppRoute.recharge.name);
+              },
             ),
           ),
         ],

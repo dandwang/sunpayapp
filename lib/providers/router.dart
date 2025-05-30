@@ -10,6 +10,7 @@ import 'package:sunpay/pages/exchange_confirm.dart';
 import 'package:sunpay/pages/forgot_password.dart';
 import 'package:sunpay/pages/payment_result.dart';
 import 'package:sunpay/pages/pin_code_setting.dart';
+import 'package:sunpay/pages/recharge.dart';
 import 'package:sunpay/pages/set_name.dart';
 import 'package:sunpay/pages/set_password.dart';
 import 'package:sunpay/pages/transfer2bakong_bank.dart';
@@ -172,6 +173,7 @@ List<BottomTabBar> _bottomTabBars = [
           routes: [
             _transferRoute,
             _exchangeRoute,
+            _rechargeRoute,
             GoRoute(
               path: AppRoute.paymentResult.name,
               name: AppRoute.paymentResult.name,
@@ -418,4 +420,13 @@ GoRoute _exchangeRoute = GoRoute(
       },
     ),
   ],
+);
+
+GoRoute _rechargeRoute = GoRoute(
+  path: AppRoute.recharge.name,
+  name: AppRoute.recharge.name,
+  parentNavigatorKey: rootNavigatorKey,
+  pageBuilder: (_, __) {
+    return const CupertinoPage(child: RechargePage());
+  },
 );

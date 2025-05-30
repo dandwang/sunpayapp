@@ -22,6 +22,7 @@ enum InputFamilies {
   remark,
   pinCode,
   exchange,
+  rechargePhoneNumber,
 }
 
 enum StringValueFamilies { 

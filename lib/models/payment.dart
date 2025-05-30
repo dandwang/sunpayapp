@@ -9,6 +9,8 @@ enum PaymentType {
   transfer,
   /// 兑汇
   exchange,
+  /// 充值
+  recharge
 }
 
 abstract class PaymentResult {
@@ -21,4 +23,13 @@ abstract class PaymentResult {
   final String orderId;
   final PaymentStatus status;
   final PaymentType type;
+
+  /// Sub-class must be implemented it.
+  List<LabelValue> lableValues() => throw UnimplementedError();
+}
+
+class LabelValue {
+  LabelValue(this.label, this.value);
+  final String label;
+  final String value;
 }

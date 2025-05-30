@@ -36,10 +36,9 @@ class LockScreenAuth {
     if (_alreadyPopup) {
       return;
     }
-    if (_lastVerifiedDate == null) {
-      return;
-    }
-    if (_lastVerifiedDate!.isAfter(DateTime.now().subtract(_duration))) {
+    if (_lastVerifiedDate != null && 
+        _lastVerifiedDate!.isAfter(DateTime.now().subtract(_duration))
+    ) {
       return;
     }
     final overlayState = rootNavigatorKey.currentState!.overlay!;
