@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/common/utils/text.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/images.dart';
 
@@ -61,7 +62,7 @@ class VerificationCodeButton extends ConsumerWidget {
   };
 }
 
-class ColumnButton extends ConsumerWidget {
+class ColumnButton extends StatelessWidget {
   final Widget? icon;
   final String? iconString;
   final Widget? label;
@@ -92,7 +93,7 @@ class ColumnButton extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final content = Column(
       mainAxisSize: alignment != null ? MainAxisSize.min : MainAxisSize.max,
       children: [
@@ -100,7 +101,68 @@ class ColumnButton extends ConsumerWidget {
         SizedBox(height: spacing),
         label ?? Text(
           labelString!,
-          style: Theme.of(context).textTheme.labelMedium!,
+          style: makeTextStyle(size: AppFontSize.medium, weight: AppFontWeight.normal),
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        backgroundColor: backgroundColor,
+        overlayColor: overlayColor,
+        padding: padding,
+        side: borderSide,
+        shape: shape,
+      ),
+      child:
+          alignment != null
+              ? Align(alignment: alignment!, child: content)
+              : content,
+    );
+  }
+}
+
+class RowButton extends StatelessWidget {
+  final Widget? icon;
+  final String? iconString;
+  final Widget? label;
+  final String? labelString;
+  final double spacing;
+  final EdgeInsets? padding;
+  final AlignmentGeometry? alignment;
+  final VoidCallback? onPressed;
+  final Color? backgroundColor;
+  final Color? overlayColor;
+  final BorderSide? borderSide;
+  final OutlinedBorder? shape;
+
+  const RowButton({
+    super.key,
+    this.icon,
+    this.iconString,
+    this.label,
+    this.labelString,
+    this.spacing = 0,
+    this.padding,
+    this.alignment,
+    this.onPressed,
+    this.backgroundColor,
+    this.overlayColor = Colors.transparent,
+    this.borderSide,
+    this.shape,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final content = Row(
+      mainAxisSize: alignment != null ? MainAxisSize.min : MainAxisSize.max,
+      children: [
+        icon ?? UriImage(iconString),
+        SizedBox(width: spacing),
+        label ?? Text(
+          labelString!,
+          style: makeTextStyle(size: AppFontSize.medium, weight: AppFontWeight.normal),
           textAlign: TextAlign.center,
         ),
       ],

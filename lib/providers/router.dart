@@ -88,7 +88,7 @@ GoRouter router(Ref ref) {
               bottomNavigationBar: _BottomAppBar(navigationShell),
               floatingActionButton: IconButton(
                 onPressed: () {
-                  context.pushNamed(AppRoute.scanToPay.name);
+                  context.pushNamed(AppRoute.scan.name);
                 },
                 icon: Image.asset('assets/nav_scan.png'),
               ),

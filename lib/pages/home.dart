@@ -6,6 +6,7 @@ import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/tiles.dart';
 
+import '../common/utils/text.dart';
 import '../providers/me.dart';
 import '../widgets/buttons.dart';
 import '../widgets/wrappers.dart';
@@ -108,18 +109,12 @@ class _Asset extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 16),
-                  Text(
-                    'USD账户',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall!.copyWith(color: titleColor),
-                  ),
-                  Text(
+                  makeText('USD账户', color: titleColor, size: AppFontSize.small),
+                  makeText(
                     '203 393 284',
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      color: usdTextColor,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    color: usdTextColor,
+                    size: AppFontSize.medium,
+                    weight: AppFontWeight.semiBold,
                   ),
                 ],
               ),
@@ -127,17 +122,9 @@ class _Asset extends ConsumerWidget {
                 onPressed: () {
                   // context.goNamed(AppRoute.receiveQrCode.name);
                 },
-                // style: TextButton.styleFrom(
-                //   backgroundColor: Colors.red,
-                // ),
                 child: Row(
                   children: [
-                    Text(
-                      '资产',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall!.copyWith(color: titleColor),
-                    ),
+                    makeText('资产', color: titleColor, size: AppFontSize.small),
                     Icon(Icons.keyboard_arrow_right, color: titleColor),
                   ],
                 ),
@@ -153,11 +140,10 @@ class _Asset extends ConsumerWidget {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      Text(
+                      makeText(
                         '余额折合（USD）',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.bodySmall!.copyWith(color: titleColor),
+                        color: titleColor,
+                        size: AppFontSize.small,
                       ),
                       GestureDetector(
                         onTap: () {
@@ -175,13 +161,11 @@ class _Asset extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  Text(
+                  makeText(
                     assetVisible ? '\$78,575.00' : '******',
-                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                      color: Colors.white,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    color: Colors.white,
+                    fontSize: 24,
+                    weight: AppFontWeight.semiBold,
                   ),
                 ],
               ),
@@ -249,12 +233,10 @@ class _PayService extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Text(
+              makeText(
                 'Pay Services',
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
+                size: AppFontSize.mediumLarge,
+                weight: AppFontWeight.semiBold,
               ),
             ],
           ),

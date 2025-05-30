@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sunpay/widgets/dialogs.dart';
 
+import '../common/utils/text.dart';
 import 'colors.dart';
 import 'globals.dart';
 
@@ -28,9 +29,10 @@ Future<bool?> showClosableDialog({
             switch (contentText) {
               final contentText? => Text(
                 contentText,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium!.copyWith(color: AppColors.text2),
+                style: makeTextStyle(
+                  color: AppColors.text2,
+                  size: AppFontSize.medium,
+                ),
                 textAlign: TextAlign.center,
               ),
               null => null,

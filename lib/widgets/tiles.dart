@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../common/utils/text.dart';
 import '../models/order.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
@@ -82,12 +83,7 @@ class AppListTile extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (hasTrailingText)
-                    Text(
-                      trailingText!,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall!.copyWith(fontSize: 13),
-                    ),
+                    makeText(trailingText!, size: AppFontSize.mediumSmall),
                   if (hasTrailingDetail) const TileTrailingArrow(),
                 ],
               )

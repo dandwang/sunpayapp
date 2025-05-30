@@ -167,7 +167,10 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
                     child: Row(
                       children: [
                         Text('USD'),
-                        Icon(Icons.keyboard_arrow_down, color: AppColors.orange),
+                        Icon(
+                          Icons.keyboard_arrow_down,
+                          color: AppColors.orange,
+                        ),
                       ],
                     ),
                   ),

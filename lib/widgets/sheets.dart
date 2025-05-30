@@ -9,6 +9,7 @@ import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/tiles.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
+import '../common/utils/text.dart';
 import '../models/coin.dart';
 import 'images.dart';
 
@@ -25,7 +26,11 @@ class SheetTitle extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
           const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
-          Text(title, style: Theme.of(context).textTheme.titleLarge),
+          makeText(
+            title,
+            size: AppFontSize.large,
+            weight: AppFontWeight.semiBold,
+          ),
           IconButton(
             onPressed: () {
               Navigator.of(context).pop();
@@ -148,7 +153,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
 }
 
 class LanguageSheet extends ConsumerWidget {
-  const LanguageSheet({ super.key, });
+  const LanguageSheet({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -156,7 +161,7 @@ class LanguageSheet extends ConsumerWidget {
     Widget child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SizedBox(height: 5,),
+        const SizedBox(height: 5),
         Container(
           width: 45,
           height: 4,
@@ -165,57 +170,59 @@ class LanguageSheet extends ConsumerWidget {
             borderRadius: BorderRadius.circular(2),
           ),
         ),
-        const SizedBox(height: 15,),
-        Text(
+        const SizedBox(height: 15),
+        makeText(
           context.t.languageSettings.self,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
+          size: AppFontSize.large,
+          weight: AppFontWeight.medium,
         ),
-        const SizedBox(height: 15,),
-        const Divider(color: AppColors.greyEE, thickness: 0, height: 1,),
-        const SizedBox(height: 10,),
+        const SizedBox(height: 15),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
+        const SizedBox(height: 10),
         ListTile(
-          leading: const CircleAvatar(radius: 18,),
+          leading: const CircleAvatar(radius: 18),
           title: Text(context.t.languageSettings.en),
-          trailing: language == 'en' || language == null
-            ? Image.asset('assets/checked.png', color: AppColors.primary,)
-            : null,
+          trailing:
+              language == 'en' || language == null
+                  ? Image.asset('assets/checked.png', color: AppColors.primary)
+                  : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('en');
           },
         ),
         ListTile(
-          leading: CircleAvatar(radius: 18, child: Image.asset('assets/earth.png'),),
+          leading: CircleAvatar(
+            radius: 18,
+            child: Image.asset('assets/earth.png'),
+          ),
           title: Text(context.t.languageSettings.km),
-          trailing: language == 'km'
-            ? Image.asset('assets/checked.png', color: AppColors.primary,)
-            : null,
+          trailing:
+              language == 'km'
+                  ? Image.asset('assets/checked.png', color: AppColors.primary)
+                  : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('km');
           },
         ),
         ListTile(
-          leading: const CircleAvatar(radius: 18,),
+          leading: const CircleAvatar(radius: 18),
           title: Text(context.t.languageSettings.zh),
-          trailing: language == 'zh'
-            ? Image.asset('assets/checked.png', color: AppColors.primary,)
-            : null,
+          trailing:
+              language == 'zh'
+                  ? Image.asset('assets/checked.png', color: AppColors.primary)
+                  : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('zh');
           },
         ),
-        const SizedBox(height: 24,),
+        const SizedBox(height: 24),
       ],
     );
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16)
-        )
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: child,
     );
@@ -223,14 +230,14 @@ class LanguageSheet extends ConsumerWidget {
 }
 
 class ContactUsSheet extends StatelessWidget {
-  const ContactUsSheet({ super.key, });
+  const ContactUsSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
     Widget child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SizedBox(height: 5,),
+        const SizedBox(height: 5),
         Container(
           width: 45,
           height: 4,
@@ -239,42 +246,32 @@ class ContactUsSheet extends StatelessWidget {
             borderRadius: BorderRadius.circular(2),
           ),
         ),
-        const SizedBox(height: 15,),
-        Text(
+        const SizedBox(height: 15),
+        makeText(
           context.t.common.select,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
+          size: AppFontSize.large,
+          weight: AppFontWeight.medium,
         ),
-        const SizedBox(height: 15,),
-        const Divider(color: AppColors.greyEE, thickness: 0, height: 1,),
+        const SizedBox(height: 15),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
-          child: Text(
-            'Call Us', 
-            style: TextStyle(color: Colors.blue[600]),
-          ), 
-          onPressed: () {}
+          child: makeText('Call Us', color: Colors.blue[600]),
+          onPressed: () {},
         ),
-        const Divider(color: AppColors.greyEE, thickness: 0, height: 1,),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
-          child: Text(
-            'Chat with us', 
-            style: TextStyle(color: Colors.blue[600]),
-          ), 
-          onPressed: () {}
+          child: makeText('Chat with us', color: Colors.blue[600]),
+          onPressed: () {},
         ),
-        const Divider(color: AppColors.greyEE, thickness: 0, height: 1,),
-        const SizedBox(height: 24,),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
+        const SizedBox(height: 24),
       ],
     );
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16)
-        )
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: child,
     );

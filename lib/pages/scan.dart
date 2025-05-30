@@ -1,15 +1,11 @@
-import 'dart:io';
-
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-import '../utils/constants.dart';
+import '../common/utils/text.dart';
 import '../utils/logger.dart';
-import '../i18n/strings.g.dart';
+import '../widgets/buttons.dart';
 
 class ScanPage extends ConsumerStatefulWidget {
   const ScanPage({super.key});
@@ -26,14 +22,12 @@ class _ScanPageState extends ConsumerState<ScanPage> {
 
   @override
   void initState() {
-    print('Scan page init');
     super.initState();
     _controller = MobileScannerController(formats: _detectingBarcodeFormats);
   }
 
   @override
   void dispose() {
-    print('Scan page dispose');
     _controller.dispose();
     super.dispose();
   }
@@ -45,12 +39,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       appBar: AppBar(
         foregroundColor: Colors.white,
         backgroundColor: Colors.transparent,
-        title: Text(
-          '扫码',
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge!.copyWith(color: Colors.white),
-        ),
+        title: makeText('扫码', color: Colors.white),
       ),
       body: MobileScanner(
         controller: _controller,
@@ -59,16 +48,97 @@ class _ScanPageState extends ConsumerState<ScanPage> {
           await _handleBarcodeCapture(capture);
         },
         overlayBuilder: (context, constraints) {
-          return Container(
-            width: double.infinity,
-            color: Colors.green,
-            child: SafeArea(
-              child: Column(children: [Text('1'), Text('2'), Text('3')]),
+          return SizedBox.expand(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: Image.asset('assets/camera_focus.png')),
+                FittedBox(
+                  fit: BoxFit.fill,
+                  child: Stack(
+                    children: [
+                      Image.asset('assets/camera_mask.png'),
+                      Positioned.fill(
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 36),
+                            _cameraButtonsRow(),
+                            const SizedBox(height: 16),
+                            _logosRow(),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            // child: Image.asset('assets/camera_scan.png')
           );
         },
       ),
+    );
+  }
+
+  Widget _cameraButtonsRow() {
+    const textColor = Colors.white;
+    final backgroundColor = Colors.white10;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Row(
+        spacing: 20,
+        children: [
+          _cameraButton(
+            icon:
+                _torchOn
+                    ? 'assets/camera_flash_on.png'
+                    : 'assets/camera_flash.png',
+            text: 'Flash',
+            textColor: _torchOn ? Colors.black : textColor,
+            backgroundColor: _torchOn ? Colors.white : backgroundColor,
+            onPressed: () {
+              setState(() {
+                _torchOn = !_torchOn;
+              });
+              _controller.toggleTorch();
+            },
+          ),
+          _cameraButton(
+            icon: 'assets/camera_qrcode.png',
+            text: 'Upload QR',
+            textColor: textColor,
+            backgroundColor: backgroundColor,
+            onPressed: () {},
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cameraButton({
+    required String icon,
+    required String text,
+    required Color textColor,
+    required Color backgroundColor,
+    VoidCallback? onPressed,
+  }) => Expanded(
+    child: RowButton(
+      iconString: icon,
+      label: makeText(text, color: textColor, size: AppFontSize.small),
+      spacing: 4,
+      backgroundColor: backgroundColor,
+      alignment: Alignment.center,
+      onPressed: onPressed,
+    ),
+  );
+
+  Widget _logosRow() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: 20,
+      children: [
+        Image.asset('assets/camera_sunpay.png'),
+        Image.asset('assets/camera_khqr.png'),
+      ],
     );
   }
 
@@ -150,12 +220,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
   }
 
   List<BarcodeFormat> get _detectingBarcodeFormats {
-    // switch (widget.reason) {
-    //   case ScanCodeReason.pay:
-    //     return [BarcodeFormat.qrCode];
-    //   default:
-    //     return [];
-    // }
     return [BarcodeFormat.qrCode];
   }
 
