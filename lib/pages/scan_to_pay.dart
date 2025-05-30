@@ -1,5 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/providers/values.dart';
+import 'package:sunpay/widgets/input.dart';
+import 'package:sunpay/widgets/tiles.dart';
 
 import '../utils/colors.dart';
 import '../common/utils/text.dart';
@@ -25,14 +29,15 @@ enum _Coin {
   }
 }
 
-class ScanToPayPage extends StatefulWidget {
+class ScanToPayPage extends ConsumerStatefulWidget {
   const ScanToPayPage({super.key});
 
   @override
-  State<ScanToPayPage> createState() => _ScanToPayPageState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _ScanToPayPageState();
 }
 
-class _ScanToPayPageState extends State<ScanToPayPage> {
+class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
+  final _remarkProvider = inputProvider(InputFamilies.remark);
   _Coin _selectedCoin = _Coin.khr;
 
   @override
@@ -46,6 +51,7 @@ class _ScanToPayPageState extends State<ScanToPayPage> {
             _bank(),
             _coinSelection(),
             _amount(),
+            _payerInfo(),
             _keyboard(),
             _action(),
           ],
@@ -55,11 +61,12 @@ class _ScanToPayPageState extends State<ScanToPayPage> {
   }
 
   Widget _bank() {
-    return _boxWrapper(
+    return BoxWrapper(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ListTile(
         leading: Image.asset('assets/scan_khqr.png'),
-        title: const Text('123'),
-        subtitle: const Text('data'),
+        title: const Text('Lucy Fan'),
+        subtitle: const Text('ACLEDA Bank Plc'),
       ),
     );
   }
@@ -92,7 +99,8 @@ class _ScanToPayPageState extends State<ScanToPayPage> {
             makeText('100', fontSize: 54, weight: AppFontWeight.semiBold),
             const SizedBox(width: 4),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              height: 24,
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               decoration: BoxDecoration(
                 color: AppColors.orange,
                 borderRadius: BorderRadius.circular(14),
@@ -123,6 +131,74 @@ class _ScanToPayPageState extends State<ScanToPayPage> {
     );
   }
 
+  Widget _payerInfo() {
+    final remark = ref.watch(_remarkProvider);
+    const iconSize = 16.0;
+    const prefixSpacing = 16.0;
+    return BoxWrapper(
+      margin: EdgeInsets.all(16),
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                makeText('Pay from:', color: AppColors.hintText),
+                SizedBox(width: 8),
+                Text('230 123 888'),
+                const Spacer(),
+                SizedBox(
+                  height: 24,
+                  child: FilledButton(
+                    onPressed: () {},
+                    style: FilledButton.styleFrom(
+                      foregroundColor: AppColors.orange,
+                      backgroundColor: AppColors.orange.withAlpha(26),
+                      padding: EdgeInsets.zero,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      textStyle: makeTextStyle(
+                        size: AppFontSize.small,
+                        weight: AppFontWeight.medium,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Text('USD'),
+                        Icon(Icons.keyboard_arrow_down, color: AppColors.orange),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          AppDivider(margin: const EdgeInsets.symmetric(horizontal: 16)),
+          InputWidget(
+            inputProvider: _remarkProvider,
+            isDense: true,
+            prefixIcon: Row(
+              children: [
+                const SizedBox(width: prefixSpacing),
+                Image.asset(
+                  'assets/edit.png',
+                  width: iconSize,
+                  height: iconSize,
+                ),
+              ],
+            ),
+            prefixIconConstraints: BoxConstraints.tight(
+              const Size(prefixSpacing + iconSize, iconSize),
+            ),
+            hintText: 'Remark',
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _keyboard() {
     return Expanded(
       child: CupertinoNumberKeyboard2(
@@ -137,13 +213,8 @@ class _ScanToPayPageState extends State<ScanToPayPage> {
   Widget _action() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ActionButton(text: 'Pay Now', onPressed: () {}),
     );
   }
-
-  Widget _boxWrapper({required Widget child}) => BoxWrapper(
-    margin: const EdgeInsets.symmetric(horizontal: 16),
-    child: child,
-  );
 }

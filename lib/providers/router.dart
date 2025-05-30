@@ -19,6 +19,7 @@ import 'package:sunpay/pages/transfer_confirm.dart';
 import 'package:sunpay/pages/transfer_entry.dart';
 import 'package:sunpay/pages/verification_code.dart';
 
+import '../common/utils/text.dart';
 import '../models/web.dart';
 import '../pages/contact_us.dart';
 import '../pages/edit_avatar.dart';
@@ -134,12 +135,10 @@ class _BottomAppBarState extends State<_BottomAppBar> {
       flex: 2,
       child: ColumnButton(
         icon: selected ? bar.item.activeIcon : bar.item.icon,
-        label: Text(
+        label: makeText(
           bar.item.label!,
-          style: TextStyle(
-            color: selected ? AppColors.primary : AppColors.text2,
-            fontSize: 10,
-          ),
+          color: selected ? AppColors.primary : AppColors.text2,
+          fontSize: 10,
         ),
         padding: EdgeInsets.zero,
         alignment: Alignment.center,
@@ -399,7 +398,7 @@ GoRoute _transferRoute = GoRoute(
         );
       },
     ),
-  ]
+  ],
 );
 
 GoRoute _exchangeRoute = GoRoute(
@@ -415,10 +414,8 @@ GoRoute _exchangeRoute = GoRoute(
       name: AppRoute.exchangeConfirm.name,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, state) {
-        return const CupertinoPage(
-          child: ExchangeConfirmPage(),
-        );
+        return const CupertinoPage(child: ExchangeConfirmPage());
       },
     ),
-  ]
+  ],
 );

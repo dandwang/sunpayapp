@@ -10,7 +10,7 @@ import '../providers/values.dart';
 class InputWidget extends ConsumerStatefulWidget {
   /// NOTE: inputProvider should be watched before passed to InputWidget
   final InputProvider inputProvider;
-  
+
   /// reset the state of inputProvider when resetProvider changes
   final StringValueProvider? resetProvider;
 
@@ -24,10 +24,12 @@ class InputWidget extends ConsumerStatefulWidget {
   final bool scrollToEndOnInit;
 
   // the following arguments will be passed to TextFormField directly
+  final bool isDense;
   final bool readOnly;
   final Widget? prefixIcon;
+  final BoxConstraints? prefixIconConstraints;
   final Widget? suffixIcon;
-
+  final BoxConstraints? suffixIconConstraints;
   final String? hintText;
   final Widget? error;
   final String? errorText;
@@ -46,9 +48,12 @@ class InputWidget extends ConsumerStatefulWidget {
     this.initialText = '',
     this.updateProviderOnChanged = false,
     this.scrollToEndOnInit = false,
+    this.isDense = false,
     this.readOnly = false,
     this.prefixIcon,
+    this.prefixIconConstraints,
     this.suffixIcon,
+    this.suffixIconConstraints,
     this.hintText,
     this.error,
     this.errorText,
@@ -77,6 +82,12 @@ class _InputWidgetState extends ConsumerState<InputWidget> {
       ref.exists(widget.inputProvider),
       'InputProvider must be watched before passed to InputWidget',
     );
+    if (widget.resetProvider != null) {
+      assert(
+        ref.exists(widget.resetProvider!),
+        'ResetProvider must be watched before passed to InputWidget',
+      );
+    }
     _textEditingController = TextEditingController(text: widget.initialText);
     final keyboardVisibilityController = KeyboardVisibilityController();
     _keyboardSubscription = keyboardVisibilityController.onChange.listen((
@@ -122,20 +133,23 @@ class _InputWidgetState extends ConsumerState<InputWidget> {
         controller: _textEditingController,
         scrollController: _scrollController,
         decoration: InputDecoration(
+          isDense: widget.isDense,
           hintText: widget.hintText,
           errorText: widget.errorText,
           error: widget.error,
           prefixIcon: widget.prefixIcon,
+          prefixIconConstraints: widget.prefixIconConstraints,
           suffixIcon:
               _textEditingController.text.isEmpty
                   ? widget.suffixIcon
                   : IconButton(
                     icon: const Icon(Icons.cancel_outlined),
-                    color: Colors.grey,
+                    color: Colors.grey[400],
                     onPressed: () {
                       _setText('');
                     },
                   ),
+          suffixIconConstraints: widget.suffixIconConstraints,
           filled: widget.fillColor != null,
           fillColor: widget.fillColor,
           contentPadding: widget.contentPadding,

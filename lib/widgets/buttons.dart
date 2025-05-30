@@ -24,9 +24,10 @@ class ActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: 44,
       margin: margin,
       padding: padding,
-      child: FilledButton(onPressed: onPressed, child: Text(text)),
+      child: FilledButton(onPressed: onPressed, child: Text(text), ),
     );
   }
 }

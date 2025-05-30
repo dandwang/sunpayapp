@@ -25,6 +25,7 @@ ThemeData theme(Ref ref) {
       elevation: 0,
       centerTitle: true,
       titleTextStyle: TextStyle(
+        color: AppColors.text,
         fontSize: 18,
         fontWeight: FontWeight.bold,
       ),
@@ -53,7 +54,7 @@ ThemeData theme(Ref ref) {
       ),
     ),
     inputDecorationTheme: const InputDecorationTheme(
-      // hintStyle: TextStyle(color: AppColors.text2),
+      hintStyle: TextStyle(color: AppColors.hintText),
       border: OutlineInputBorder(
         borderSide: BorderSide(width: 0, style: BorderStyle.none),
       ),

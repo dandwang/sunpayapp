@@ -4,6 +4,7 @@ class AppColors {
   static const primary = Color(0xFFEB5E1B);
   static const text = Colors.black;
   static const text2 = Color(0xFF797979);
+  static const hintText = Color(0xFFC5C5C5);
   static const background = Color(0xFFF8F8F8);
   static const background2 = Color(0xFFF0F0F0);
   static const divider = Color(0xFFAAAAAA);

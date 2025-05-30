@@ -36,13 +36,23 @@ Widget makeText(
   AppFontSize? size,
   double? fontSize,
   AppFontWeight? weight,
-}) {
-  return Text(
-    text,
-    style: TextStyle(
-      color: color,
-      fontSize: size?.fontSize ?? fontSize,
-      fontWeight: weight?.fontWeight,
-    ),
-  );
-}
+}) => Text(
+  text,
+  style: makeTextStyle(
+    color: color,
+    size: size,
+    fontSize: fontSize,
+    weight: weight,
+  ),
+);
+
+TextStyle makeTextStyle({
+  Color? color,
+  AppFontSize? size,
+  double? fontSize,
+  AppFontWeight? weight,
+}) => TextStyle(
+  color: color,
+  fontSize: size?.fontSize ?? fontSize,
+  fontWeight: weight?.fontWeight,
+);
