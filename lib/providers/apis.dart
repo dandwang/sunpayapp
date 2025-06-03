@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/pages/country_picker.dart';
@@ -116,7 +117,47 @@ Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
 }
 
 @riverpod
-Future<String> fetchBalance(Ref ref, String coin) async {
+Future<String> apiGetBalance(Ref ref, String coin) async {
   await Future.delayed(const Duration(seconds: 3));
   return '10000';
+}
+
+/// 查询用户是否存在
+@riverpod
+Future<bool> apiCheckUserExist(Ref ref, {
+  required String telCode,
+  required String telNo
+}) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/entrance/check/exist', data: { 'mobileArea': telCode, 'mobileNo': telNo, });
+  return false;
+}
+
+/// 获取验证码
+@riverpod
+Future<void> apiGetSmsCode(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  await dio.post('/entrance/sendCode', data: options);
+}
+
+/// 验证验证码是否正确
+/// 
+/// ```
+/// options: { 
+///   'mobileArea': '',
+///   'mobileNo': '',
+///   'verifyCode': '',
+/// }
+/// ```
+@riverpod
+Future<void> apiVerifySmsCode(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  await dio.post('/entrance/verifyCode', data: options);
+}
+
+/// 验证用户名是否唯一
+@riverpod
+Future<void> apiUniqueName(Ref ref, String userName) async {
+  final dio = ref.read(dioProvider);
+  await dio.post('/entrance/verifyUserName', data: { 'userName': userName, });
 }

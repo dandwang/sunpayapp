@@ -1,0 +1,290 @@
+import 'dart:convert';
+import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/overlays.dart';
+
+import '../providers/dio.dart';
+import '../providers/apis.dart';
+import '../i18n/strings.g.dart';
+
+/// 图片验证成功后, 自动发送验证码
+/// 
+/// [telNo] 手机号
+/// [telCode] 区号
+/// 
+/// 如果请求成功, 返回 true , 其它返回null或false
+Future<bool?> startSMSVerify({
+  required BuildContext context,
+  required String telNo,
+  required String telCode
+}) async {
+  return showGeneralDialog(
+    context: context, 
+    barrierLabel: 'Dismiss',
+    barrierDismissible: true,
+    pageBuilder: (context, _, __) => _ImageAuthWidget(telCode, telNo)
+  );
+}
+
+/// 图片素材
+class _AuthImages {
+  _AuthImages({
+    required this.bg,
+    required this.temp,
+    required this.seqNo
+  });
+
+  factory _AuthImages.from(Map object) {
+    final bg = _AuthImage(
+      bytes: base64Decode(object['backgroundImage']), 
+      height: object['backgroundImageHeight'], 
+      width: object['backgroundImageWidth']
+    );
+    final temp = _AuthImage(
+      bytes: base64Decode(object['templateImage']), 
+      height: object['templateImageHeight'], 
+      width: object['templateImageWidth']
+    );
+    return _AuthImages(
+      bg: bg, 
+      temp: temp, 
+      seqNo: object['seqNo']
+    );
+  }
+
+  final _AuthImage bg;
+  final _AuthImage temp;
+  final String seqNo;
+}
+
+/// 图片
+class _AuthImage {
+  _AuthImage({
+    required this.bytes,
+    required this.height,
+    required this.width
+  });
+
+  final Uint8List bytes;
+  final int height;
+  final int width;
+}
+
+class _ImageAuthWidget extends ConsumerStatefulWidget {
+  const _ImageAuthWidget(this.telCode, this.telNo);
+  final String telNo;
+  final String telCode;
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _ImageAuthWidgetState();
+}
+
+class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
+
+  _AuthImages? authImages;
+  String? errMsg;
+  final ratio = 602 / 362;
+
+  double slideValue = 0;
+  Alignment align = Alignment.centerLeft;
+  DateTime? startDate;
+  final List<(double, int)> records = [];
+
+  /// 验证中
+  bool isVerifying = false;
+  String? vErrMsg;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => onRequestAuthImages());
+  }
+
+  /// 获取图片素材
+  onRequestAuthImages() async {
+    try {
+      final dio = ref.watch(dioProvider);
+      final response = await dio.get('/security/slider/generate');
+      authImages = _AuthImages.from(response.data['data']);
+    } catch (e) {
+      errMsg = '$e';
+    }
+    if (mounted) {
+      setState(() {
+        vErrMsg = null;
+      });
+    }
+  }
+
+  /// 获取验证码
+  onRequestSMSCode() async {
+    try {
+      final range = authImages!.bg.width - authImages!.temp.width;
+      final trackInfo = records
+        .map((e) => { 'relativeTime': e.$2, "x": (range * e.$1).toInt(), "y": 0 })
+        .toList();
+      final body = {
+        'mobileArea': widget.telCode,
+        'mobileNo': widget.telNo,
+        'sliderVerifyReq': {
+          'seqNo': authImages!.seqNo,
+          'trackInfo': trackInfo
+        }
+      };
+      await ref.read(apiGetSmsCodeProvider(body).future);
+      Navigator.of(context).pop(true);
+    } on DioException catch (e) {
+      if (mounted) {
+        setState(() {
+          errMsg = null;
+          vErrMsg = "${e.message}";
+          authImages = null;
+          isVerifying = false;
+          slideValue = 0;
+          align = Alignment.centerLeft;
+        });
+        Future.delayed(const Duration(seconds: 1), onRequestAuthImages);
+      }
+    }
+  }
+
+  /// 刷新
+  onRefresh() {
+    if (mounted) {
+      setState(() {
+        errMsg = null;
+      });
+      onRequestAuthImages();
+    }
+  }
+
+  /// 开始滑动
+  onStartSliding(double value) {
+    startDate = DateTime.now();
+    records.clear();
+    records.add((0, 0));
+  }
+
+  /// 滑动
+  onSliding(double value) {
+    final now = DateTime.now();
+    final deltaTime = now.millisecondsSinceEpoch - startDate!.millisecondsSinceEpoch;
+    records.add((value, deltaTime));
+    setState(() {
+      slideValue = value;
+      align = Alignment(-1 + 2 * value, 0);
+    });
+  }
+
+  /// 滑动结束
+  onEndSlide(double value) {
+    setState(() {
+      isVerifying = true;
+    });
+    onRequestSMSCode();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    const titleTextView = SizedBox(
+      height: 50,
+      child: Center(
+        child: Text(
+          "Slide to complete the puzzle",
+          style: TextStyle(
+            fontSize: 16,
+          ),
+        ),
+      ),
+    );
+
+    Widget imageView;
+    if (authImages == null && errMsg == null) {
+      imageView = ColoredBox(
+        color: Colors.grey.shade300,
+        child: const Center(
+          child: CupertinoActivityIndicator(), 
+        )
+      );
+    } else if (errMsg != null) {
+      imageView = ColoredBox(
+        color: Colors.grey.shade300,
+        child: Center(
+          child: IconButton(onPressed: onRefresh, icon: const Icon(Icons.refresh)), 
+        )
+      );
+    } else {
+      imageView = Container(
+        alignment: Alignment.centerLeft,
+        decoration: BoxDecoration(
+          color: Colors.grey.shade300,
+          image: DecorationImage(
+            image: MemoryImage(authImages!.bg.bytes)
+          )
+        ),
+        child: Align(
+          alignment: align,
+          child: Image.memory(authImages!.temp.bytes),
+        ),
+      );
+    }
+
+    final disabledSlide = isVerifying || authImages == null;
+    Widget contentView = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        titleTextView,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: AspectRatio(
+            aspectRatio: ratio,
+            child: imageView,
+          ),
+        ),
+        Container(
+          height: 35,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(
+            vErrMsg ?? "", 
+            style: const TextStyle(color: Colors.red, fontSize: 12),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        Slider(
+          value: slideValue, 
+          onChangeStart: disabledSlide ? null : onStartSliding,
+          onChanged: disabledSlide ? null : onSliding,
+          onChangeEnd: disabledSlide ? null : onEndSlide,
+        ),
+        const SizedBox(height: 20,)
+      ],
+    );
+
+    contentView = Container(
+      margin: const EdgeInsets.symmetric(horizontal: 15),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(5)
+      ),
+      foregroundDecoration: isVerifying
+        ? BoxDecoration(
+            color: Colors.white60,
+            borderRadius: BorderRadius.circular(5)
+          )
+        : null,
+      child: contentView,
+    );
+
+    return Material(
+      type: MaterialType.transparency,
+      child: Center(
+        child: contentView,
+      )
+    );
+  }
+}

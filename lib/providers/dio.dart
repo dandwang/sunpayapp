@@ -12,7 +12,13 @@ import 'router.dart';
 part 'dio.g.dart';
 
 // const _baseURL = '$server/app/wallet-app';
-const _baseURL = 'https://dummyjson.com';
+
+final _baseURL = switch (const String.fromEnvironment('ENV')) {
+  'prod' => '',
+  'uat' => '',
+  'dev' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
+  _ => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
+};
 
 @riverpod
 Dio dio(Ref ref) {

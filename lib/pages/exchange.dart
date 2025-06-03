@@ -110,7 +110,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
     final coin = ref.watch(exchangeOutCoinProvider);
     final balance = switch (coin) {
       null => null,
-      _ => ref.watch(fetchBalanceProvider(coin.code!))
+      _ => ref.watch(apiGetBalanceProvider(coin.code!))
     };
     final balanceView = switch (balance) {
       null => null,
@@ -121,7 +121,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
       ),
       AsyncValue() => IconButton(
         onPressed: () {
-          ref.invalidate(fetchBalanceProvider);
+          ref.invalidate(apiGetBalanceProvider);
         }, 
         icon: const Icon(Icons.refresh, size: 18,),
       ),
