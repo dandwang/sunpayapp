@@ -27,6 +27,7 @@ import '../pages/edit_avatar.dart';
 import '../pages/edit_nickname.dart';
 import '../pages/edit_phone_number.dart';
 import '../pages/home.dart';
+import '../pages/khqr.dart';
 import '../pages/language_settings.dart';
 import '../pages/signin.dart';
 import '../pages/me.dart';
@@ -171,6 +172,7 @@ List<BottomTabBar> _bottomTabBars = [
           path: '/${AppRoute.home.name}',
           builder: (context, state) => const HomePage(),
           routes: [
+            _khqrRoute,
             _transferRoute,
             _exchangeRoute,
             _rechargeRoute,
@@ -356,6 +358,13 @@ GoRoute _signRoute = GoRoute(
       },
     ),
   ],
+);
+
+GoRoute _khqrRoute = GoRoute(
+  path: AppRoute.khqr.name,
+  name: AppRoute.khqr.name,
+  parentNavigatorKey: rootNavigatorKey,
+  builder: (context, state) => const KhqrPage(),
 );
 
 GoRoute _transferRoute = GoRoute(

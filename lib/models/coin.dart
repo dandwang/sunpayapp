@@ -14,4 +14,6 @@ abstract class Coin with _$Coin {
   static final usd = Coin(code: 'USD', icon: 'assets/coin_usd.png');
 
   static final khr = Coin(code: 'KHR', icon: 'assets/coin_khr.png');
+
+  static final allCoins = [Coin.usd, Coin.khr];
 }

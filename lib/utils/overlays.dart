@@ -69,3 +69,13 @@ void showLoading() {
 void hideLoading() {
   rootNavigatorKey.currentContext!.loaderOverlay.hide();
 }
+
+void showOverlay(Widget widget) {
+  rootNavigatorKey.currentContext!.loaderOverlay.show(
+    widgetBuilder:(_) => widget,
+  );
+}
+
+void hideOverlay() {
+  rootNavigatorKey.currentContext!.loaderOverlay.hide();
+}

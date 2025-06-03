@@ -1,0 +1,306 @@
+import 'package:barcode_widget/barcode_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/providers/coin.dart';
+import 'package:sunpay/utils/overlays.dart';
+
+import '../common/utils/text.dart';
+import '../models/coin.dart';
+import '../providers/me.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/sheets.dart';
+import '../widgets/buttons.dart';
+import '../widgets/sheets.dart';
+import '../widgets/tiles.dart';
+
+final _coinProvider = selectedCoinProvider(SelectedCoinFamilies.khqrReceive);
+final _amountProvider = stringValueProvider(
+  StringValueFamilies.khqrReceiveAmount,
+);
+final _viewHiddenProvider = boolValueProvider(
+  BoolValueFamilies.receiveViewHidden,
+);
+
+class KhqrPage extends ConsumerWidget {
+  const KhqrPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
+    final hidden = ref.watch(_viewHiddenProvider);
+    return Scaffold(
+      appBar: AppBar(title: Image.asset('assets/khqr_title.png')),
+      body: SafeArea(
+        child: Visibility.maintain(
+          visible: !hidden,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              const Text('使用此二维码收款', textAlign: TextAlign.center),
+              const SizedBox(height: 16),
+              const _QrCode(margin: EdgeInsets.symmetric(horizontal: 44)),
+              const SizedBox(height: 16),
+              const _ReceiveTo(),
+              const SizedBox(height: 16),
+              const _CoinAmountButtons(),
+              const SizedBox(height: 16),
+              const _DownloadShareButtons(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QrCode extends ConsumerWidget {
+  final EdgeInsets? margin;
+  const _QrCode({this.margin});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedCoin = ref.watch(_coinProvider)!;
+    final amount = ref.watch(_amountProvider);
+    const alignment = Alignment.centerLeft;
+    return Container(
+      margin: margin,
+      clipBehavior: Clip.hardEdge,
+      decoration: BoxDecoration(
+        color: AppColors.red,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey[350]!,
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          SizedBox(height: 50, child: Image.asset('assets/khqr_qr_title.png')),
+          Material(
+            color: Colors.white,
+            clipBehavior: Clip.hardEdge,
+            shape: const BeveledRectangleBorder(
+              borderRadius: BorderRadius.only(topRight: Radius.circular(20.0)),
+            ),
+            child: Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.fromLTRB(32, 16, 32, 4),
+                  alignment: alignment,
+                  child: const Text('昵称'),
+                ),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
+                  alignment: alignment,
+                  child: Text.rich(
+                    TextSpan(
+                      text: amount.isEmpty ? '0' : amount,
+                      style: makeTextStyle(
+                        fontSize: 24,
+                        weight: AppFontWeight.bold,
+                      ),
+                      children: [
+                        const TextSpan(text: ' '),
+                        TextSpan(
+                          text: selectedCoin.code,
+                          style: makeTextStyle(
+                            size: AppFontSize.medium,
+                            weight: AppFontWeight.normal,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const AppDottedLine(),
+                const SizedBox(height: 40),
+                Stack(
+                  children: [
+                    BarcodeWidget(
+                      barcode: Barcode.qrCode(),
+                      data: 'data',
+                      height: 210,
+                    ),
+                    Positioned.fill(
+                      child: Center(
+                        child: CircleAvatar(
+                          backgroundColor: Colors.white,
+                          radius: 20,
+                          child: Image.asset(
+                            'assets/khqr_bakong_logo.png',
+                            width: 34,
+                            height: 34,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 40),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReceiveTo extends ConsumerWidget {
+  const _ReceiveTo();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Text.rich(
+      textAlign: TextAlign.center,
+      TextSpan(
+        text: 'Receive to:',
+        style: makeTextStyle(
+          size: AppFontSize.medium,
+          weight: AppFontWeight.medium,
+        ),
+        children: [
+          const TextSpan(text: ' '),
+          TextSpan(
+            text: '123 456 789',
+            style: makeTextStyle(color: AppColors.primary),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CoinAmountButtons extends ConsumerWidget {
+  const _CoinAmountButtons({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedCoin = ref.watch(_coinProvider)!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 48),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 20,
+        children: [
+          _button(
+            text: '设置币种',
+            onPressed: () async {
+              final coin = await showSheet(
+                context,
+                builder:
+                    (_) => SelectCoinSheet(
+                      coins: Coin.allCoins,
+                      initialSelectedCoin: selectedCoin,
+                    ),
+              );
+              if (coin != null) {
+                ref.read(_coinProvider.notifier).set(coin);
+              }
+            },
+          ),
+          _button(
+            text: '设置金额',
+            onPressed: () async {
+              final amount = await showSheet<String>(
+                context,
+                backgroundColor: Colors.white,
+                builder: (_) => const InputNumberSheet(),
+              );
+              if (amount != null) {
+                ref.read(_amountProvider.notifier).set(amount);
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _button({required String text, VoidCallback? onPressed}) => Expanded(
+    child: FilledButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.primary,
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        textStyle: makeTextStyle(weight: AppFontWeight.semiBold),
+      ),
+      child: Text(text),
+    ),
+  );
+}
+
+class _DownloadShareButtons extends ConsumerWidget {
+  const _DownloadShareButtons();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _button(
+            iconString: 'assets/khqr_screenshot.png',
+            labelString: '截图',
+            onPressed: () async {
+              // final hidden = ref.watch(_viewHiddenProvider);
+
+              ref.read(_viewHiddenProvider.notifier).set(true);
+              showOverlay(
+                Center(
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.all(16),
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage('assets/khqr_screenshot_focus.png'),
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                    child: const Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [_QrCode()],
+                    ),
+                  ),
+                ),
+              );
+              await Future.delayed(const Duration(milliseconds: 3000));
+              hideOverlay();
+              ref.read(_viewHiddenProvider.notifier).set(false);
+            },
+          ),
+          _button(
+            iconString: 'assets/khqr_download.png',
+            labelString: '下载',
+            onPressed: () {},
+          ),
+          _button(
+            iconString: 'assets/khqr_share.png',
+            labelString: '分享',
+            onPressed: () {},
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _button({
+    required String iconString,
+    required String labelString,
+    VoidCallback? onPressed,
+  }) => Expanded(
+    child: ColumnButton(
+      onPressed: onPressed,
+      iconString: iconString,
+      spacing: 4,
+      label: makeText(labelString, color: AppColors.text2),
+    ),
+  );
+}

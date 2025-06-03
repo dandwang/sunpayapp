@@ -6,11 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/tiles.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
 import '../models/coin.dart';
+import '../providers/coin.dart';
+import 'cupertino_keyboard.dart';
 import 'images.dart';
 
 class SheetTitle extends StatelessWidget {
@@ -20,23 +23,34 @@ class SheetTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const iconSize = 16.0;
+    const barHeight = 4.0;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
           const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
-          makeText(
-            title,
-            size: AppFontSize.large,
-            weight: AppFontWeight.semiBold,
+          Column(
+            children: [
+              Container(
+                width: 48,
+                height: barHeight,
+                decoration: BoxDecoration(
+                  color: AppColors.hintText,
+                  borderRadius: BorderRadius.circular(barHeight / 2),
+                ),
+              ),
+              const SizedBox(height: 8),
+              makeText(title, color: AppColors.text2, size: AppFontSize.large),
+            ],
           ),
-          IconButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            icon: const Icon(Icons.close, size: iconSize),
-          ),
+          const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
+          // IconButton(
+          //   onPressed: () {
+          //     Navigator.of(context).pop();
+          //   },
+          //   icon: const Icon(Icons.close, size: iconSize),
+          // ),
         ],
       ),
     );
@@ -274,6 +288,79 @@ class ContactUsSheet extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: child,
+    );
+  }
+}
+
+class InputNumberSheet extends ConsumerStatefulWidget {
+  const InputNumberSheet({super.key});
+
+  @override
+  ConsumerState<InputNumberSheet> createState() => _InputNumberSheetState();
+}
+
+class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
+  final ValueNotifier<String> _inputNumberNotifier = ValueNotifier('');
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final selectedCoin =
+        ref.watch(selectedCoinProvider(SelectedCoinFamilies.khqrReceive))!;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SheetTitle('输入金额'),
+        ValueListenableBuilder<String>(
+          valueListenable: _inputNumberNotifier,
+          builder: (context, value, _) {
+            return Text.rich(
+              TextSpan(
+                text: value.isEmpty ? '0' : value,
+                style: makeTextStyle(fontSize: 24, weight: AppFontWeight.bold),
+                children: [
+                  const TextSpan(text: ' '),
+                  TextSpan(
+                    text: selectedCoin.code,
+                    style: makeTextStyle(
+                      size: AppFontSize.medium,
+                      weight: AppFontWeight.normal,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: CupertinoNumberKeyboard2(
+            onInput: (value) {
+              _inputNumberNotifier.value =
+                  '${_inputNumberNotifier.value}$value';
+            },
+            onBackspace: () {
+              final current = _inputNumberNotifier.value;
+              _inputNumberNotifier.value =
+                  current.isEmpty
+                      ? ''
+                      : current.substring(0, current.length - 1);
+            },
+          ),
+        ),
+        Container(
+          width: double.infinity,
+          margin: EdgeInsets.symmetric(horizontal: 16),
+          child: ActionButton(text: '确定', onPressed: () {
+            Navigator.of(context).pop(_inputNumberNotifier.value);
+          }),
+        ),
+        const SheetBottom(),
+      ],
     );
   }
 }

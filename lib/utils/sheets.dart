@@ -4,6 +4,7 @@ import 'package:sunpay/utils/colors.dart';
 Future<T?> showSheet<T>(
   BuildContext context, {
   required Widget Function(BuildContext) builder,
+  Color? backgroundColor,
   bool isScrollControlled = true,
   bool useRootNavigator = true,
   bool useSafeArea = false,
@@ -14,7 +15,7 @@ Future<T?> showSheet<T>(
     isScrollControlled: isScrollControlled,
     useRootNavigator: useRootNavigator,
     useSafeArea: useSafeArea,
-    backgroundColor: AppColors.background,
+    backgroundColor: backgroundColor ?? AppColors.background,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
     ),

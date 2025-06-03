@@ -11,9 +11,9 @@ enum CountryCodeFamilies { selected }
 @riverpod
 class CountryCode extends _$CountryCode {
   @override
-  country_code_picker.CountryCode? build(CountryCodeFamilies type) {
-    logRef(ref, 'CountryCodeProvider $type');
-    return switch (type) {
+  country_code_picker.CountryCode? build(CountryCodeFamilies families) {
+    logRef(ref, 'CountryCodeProvider $families');
+    return switch (families) {
       CountryCodeFamilies.selected => country_code_picker.CountryCode(
         dialCode: '+84',
       ),

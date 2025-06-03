@@ -33,7 +33,8 @@ enum StringValueFamilies {
   birthday,
   pinCodeError,
   exchangeInCoin,
-  exchangeOutCoin
+  exchangeOutCoin,
+  khqrReceiveAmount,
 }
 
 enum IntValueFamilies { 
@@ -59,6 +60,7 @@ enum BoolValueFamilies {
   pinCodeVerifying,
   pinCodeLocked,
   addFavorite,
+  receiveViewHidden,
 }
 
 @riverpod

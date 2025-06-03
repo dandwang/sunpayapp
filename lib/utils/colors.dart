@@ -18,4 +18,5 @@ class AppColors {
   static const greyF6 = Color(0xFFF5F6F8);
   static const greyF8 = Color(0xFFF8F8F8);
   static const orange = Color(0xFFF37337);
+  static const red = Color(0xFFE21A1A);
 }

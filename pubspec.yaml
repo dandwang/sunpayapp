@@ -64,6 +64,13 @@ dependencies:
   loading_indicator: ^3.1.1
   mobile_scanner: ^7.0.0
   audioplayers: ^6.4.0
+  barcode_widget: ^2.0.4
+  image: ^4.5.4
+  path_provider: ^2.1.5
+  screenshot: ^3.0.0
+  dotted_line: ^3.2.3
+  gal: ^2.3.1
+  share_plus: ^11.0.0
 
 dev_dependencies:
   flutter_test:

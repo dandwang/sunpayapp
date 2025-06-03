@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -115,6 +116,15 @@ class AppDivider extends StatelessWidget {
       color: color,
       height: height,
     );
+  }
+}
+
+class AppDottedLine extends StatelessWidget {
+  const AppDottedLine({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const DottedLine(dashColor: Colors.grey);
   }
 }
 

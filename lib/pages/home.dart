@@ -8,6 +8,7 @@ import 'package:sunpay/widgets/tiles.dart';
 
 import '../common/utils/text.dart';
 import '../providers/me.dart';
+import '../utils/colors.dart';
 import '../widgets/buttons.dart';
 import '../widgets/wrappers.dart';
 
@@ -17,29 +18,6 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      // backgroundColor: Colors.white,
-      // appBar: AppBar(
-      //   title: Text(t.navigationBar.home),
-      //   actions: [
-      //     IconButton(
-      //       onPressed: () async {
-      //         // showToast('验证码错误');
-      //         showSheet(context, builder: (p0) => const EditAvatarSheet());
-      //         // final coins = [Coin.usd, Coin.khr];
-      //         // final selectedCoin = await showSheet<Coin>(
-      //         //   context,
-      //         //   builder:
-      //         //       (_) => SelectCoinSheet(
-      //         //         coins: coins,
-      //         //         initialSelectedCoin: Coin.usd,
-      //         //       ),
-      //         // );
-      //         // print('selected coin $selectedCoin');
-      //       },
-      //       icon: const Icon(Icons.music_video),
-      //     ),
-      //   ],
-      // ),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
@@ -92,7 +70,7 @@ class _Asset extends ConsumerWidget {
     final titleColor = Colors.white.withAlpha(102);
     final usdTextColor = Colors.white.withAlpha(204);
     return Container(
-      height: 170,
+      height: 192,
       padding: const EdgeInsets.symmetric(horizontal: 36),
       decoration: const BoxDecoration(
         image: DecorationImage(
@@ -118,19 +96,27 @@ class _Asset extends ConsumerWidget {
                   ),
                 ],
               ),
-              TextButton(
-                onPressed: () {
-                  // context.goNamed(AppRoute.receiveQrCode.name);
-                },
-                child: Row(
-                  children: [
-                    makeText('资产', color: titleColor, size: AppFontSize.small),
-                    Icon(Icons.keyboard_arrow_right, color: titleColor),
-                  ],
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: TextButton(
+                  onPressed: () {
+                    // context.goNamed(AppRoute.receiveQrCode.name);
+                  },
+                  child: Row(
+                    children: [
+                      makeText(
+                        '资产',
+                        color: titleColor,
+                        size: AppFontSize.small,
+                      ),
+                      Icon(Icons.keyboard_arrow_right, color: titleColor),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
+          const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -192,7 +178,9 @@ class _MainButtons extends ConsumerWidget {
             iconString: 'assets/home_khqr.png',
             labelString: 'KHQR',
             spacing: spacing,
-            onPressed: () {},
+            onPressed: () {
+              context.goNamed(AppRoute.khqr.name);
+            },
           ),
           ColumnButton(
             iconString: 'assets/home_transfer.png',
@@ -242,7 +230,7 @@ class _PayService extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           BoxWrapper(
-            // backgroundColor: AppColors.background,
+            backgroundColor: const Color(0xFFF1F1F1),
             borderRadius: 12,
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(
