@@ -30,3 +30,55 @@ class APIException extends DioException {
     return message ?? '';
   }
 }
+
+class SigninParams {
+  SigninParams({
+    required this.telCode,
+    required this.telNo,
+    required this.password
+  });
+  final String telCode;
+  final String telNo;
+  final String password;
+
+  Map toJson() {
+    return {
+      'loginPassword': password,
+      'mobileArea': telCode,
+      'mobileNo': telNo,
+    };
+  }
+}
+
+class SignupParams extends SigninParams {
+  SignupParams({
+    required super.telCode, 
+    required super.telNo, 
+    required super.password,
+    required this.userName,
+    required this.verifyCode
+  });
+  final String userName;
+  final String verifyCode;
+
+  factory SignupParams.from(Map object) {
+    return SignupParams(
+      telCode: object['mobileArea'], 
+      telNo: object['mobileNo'], 
+      password: object['userLoginPassword'], 
+      userName: object['userName'], 
+      verifyCode: object['verifyCode']
+    );
+  }
+  
+  @override
+  Map toJson() {
+    return {
+      'mobileArea': telCode,
+      'mobileNo': telNo,
+      'userLoginPassword': password,
+      'userName': userName,
+      'verifyCode': verifyCode,
+    };
+  }
+}

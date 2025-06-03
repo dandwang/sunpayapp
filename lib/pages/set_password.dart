@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/pages/pin_code_verify.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/views.dart';
@@ -32,18 +35,24 @@ class SetPasswordPage extends StatelessWidget {
       ),
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 40,),
-          _TitleText(),
-          const SizedBox(height: 20,),
-          _PasswordInput(),
-          const SizedBox(height: 20,),
-          _ConfirmPasswordInput(),
-          const SizedBox(height: 40,),
-          _SubmitButton(),
-        ],
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 40,),
+            _TitleText(),
+            const SizedBox(height: 20,),
+            _PasswordInput(),
+            const SizedBox(height: 20,),
+            _ConfirmPasswordInput(),
+            const SizedBox(height: 40,),
+            _SubmitButton(options: options,),
+          ],
+        ),
       ),
     );
   }
@@ -120,9 +129,29 @@ class _ConfirmPasswordInput extends ConsumerWidget with _Providers, SignMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
+  const _SubmitButton({ this.options });
+  final Map? options;
 
   onSubmit(WidgetRef ref) async {
-    ref.context.goNamed(AppRoute.login.name);
+    final pwd = ref.read(passwordProvider);
+    final confirmPwd = ref.read(confirmPasswordProvider);
+    if (pwd != confirmPwd) {
+      showToast(t.setPassword.notEqual);
+      return;
+    }
+    final data = {
+      ...?options,
+      'loginPassword': pwd,
+    };
+    try {
+      ref.read(loadingProvider.notifier).set(true);
+      await ref.read(apiResetPasswordProvider(data).future);
+      showToast(t.setPassword.succeed);
+      ref.context.goNamed(AppRoute.login.name);
+    } catch (e) {
+      showToast('$e');
+      ref.read(loadingProvider.notifier).set(false);
+    }
   }
 
   @override

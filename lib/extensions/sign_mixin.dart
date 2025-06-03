@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/sheets.dart';
 
@@ -17,21 +19,26 @@ mixin SignMixin {
   }) => _VisibleButton(visible: visible, onPressed: onPressed,);
 }
 
-class _ContactUsButton extends StatelessWidget {
+class _ContactUsButton extends ConsumerWidget {
   const _ContactUsButton();
 
-  onTap(BuildContext context) {
-    showSheet(
-      context, 
-      builder: (_) => const ContactUsSheet()
-    );
+  onTap(WidgetRef ref) async {
+    try {
+      final customers = await ref.read(apiGetCustomerServicesProvider.future);
+      showSheet(
+        ref.context, 
+        builder: (_) => const ContactUsSheet()
+      );
+    } catch (e) {
+      showToast('$e') ;
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
     return CupertinoButton(
-      onPressed: () => onTap(context),
+      onPressed: () => onTap(ref),
       padding: const EdgeInsets.only(left: 15),
       child: Row(
         spacing: 5,
@@ -58,7 +65,8 @@ class _LanguageButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
     /// Use ref.read, because this widget will be rebuilt while language changed.
-    final language = ref.read(languageProvider);
+    final locale = ref.watch(localeProvider);
+    final language = ref.read(languageProvider) ?? locale.asData?.value.languageCode;
     final languageText = switch (language) {
       'zh' => t.languageSettings.zh,
       'km' => t.languageSettings.km,

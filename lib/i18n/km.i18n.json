@@ -72,9 +72,11 @@
     "home": "",
     "me": ""
   },
-  "pinCodeSetting": {
+  "pinCodeTwice": {
     "confirmTitle": "",
     "hintText": "",
+    "notEqual": "",
+    "signupSucceed": "",
     "title": ""
   },
   "pinCoderVerify": {
@@ -92,12 +94,15 @@
   "setPassword": {
     "confirmPassword": "",
     "hintText": "",
+    "notEqual": "",
     "pConfirmPassword": "",
     "pPassword": "",
     "password": "",
+    "succeed": "",
     "title": ""
   },
   "sign": {
+    "agreeTo": "",
     "forgetPassword": "",
     "newAccount": "",
     "pPassword": "",

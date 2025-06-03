@@ -72,9 +72,11 @@
     "home": "首页",
     "me": "我的"
   },
-  "pinCodeSetting": {
+  "pinCodeTwice": {
     "confirmTitle": "确认PIN码",
     "hintText": "输入6位密码保护账户安全",
+    "notEqual": "两次PIN输入不一致",
+    "signupSucceed": "注册成功",
     "title": "设置PIN码"
   },
   "pinCoderVerify": {
@@ -92,12 +94,15 @@
   "setPassword": {
     "confirmPassword": "确认密码",
     "hintText": "请输入8位及以上的字符作为密码",
+    "notEqual": "两次密码输入不一致",
     "pConfirmPassword": "输入确认密码",
     "pPassword": "输入密码",
     "password": "新密码",
+    "succeed": "密码更改成功",
     "title": "设置新密码"
   },
   "sign": {
+    "agreeTo": "注册视为同意我们的",
     "forgetPassword": "忘记密码?",
     "newAccount": "新账户",
     "pPassword": "输入密码",
@@ -106,7 +111,7 @@
     "phoneNumber": "手机号",
     "signin": "登录",
     "signup": "注册",
-    "userAgreement": "注册视为同意我们的用户协议"
+    "userAgreement": "用户协议"
   },
   "verificationCode": {
     "countDown": "$seconds秒后重新发送",

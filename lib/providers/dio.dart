@@ -2,6 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/models/apis.dart';
+import 'package:sunpay/providers/locale.dart';
 
 // import '../models/apis.dart' show APIException, APIResponse;
 import '../utils/logger.dart';
@@ -28,25 +31,27 @@ Dio dio(Ref ref) {
     logger.d('DioProvider accessToken -> $accessToken');
     dio.setAccessToken(accessToken);
   }, fireImmediately: true);
+  ref.listen(localeProvider, (_, locale) {
+    dio.setLanguage(locale.asData!.value);
+  }, fireImmediately: true);
   dio.options.baseUrl = _baseURL;
   dio.options.contentType = Headers.jsonContentType;
   dio.interceptors.add(
     QueuedInterceptorsWrapper(
       onResponse: (response, handler) {
         if (kDebugMode) _printResponse(response);
-        handler.next(response);
         // ignore response type, check if it is successful only
-        // final apiResponse = APIResponse<()>.fromJson(response.data, (_) => ());
-        // if (apiResponse.success) {
-        //   handler.next(response);
-        // } else {
-        //   handler.reject(
-        //     APIException(
-        //       requestOptions: response.requestOptions,
-        //       message: apiResponse.msg,
-        //     ),
-        //   );
-        // }
+        final apiResponse = APIResponse<()>.fromJson(response.data, (_) => ());
+        if (apiResponse.success) {
+          handler.next(response);
+        } else {
+          handler.reject(
+            APIException(
+              requestOptions: response.requestOptions,
+              message: apiResponse.msg,
+            ),
+          );
+        }
       },
       onError: (error, handler) {
         if (kDebugMode) _printError(error);
@@ -108,6 +113,10 @@ extension on Dio {
     } else {
       options.headers.remove(accessTokenKey);
     }
+  }
+
+  void setLanguage(AppLocale language) {
+    options.headers['lang'] = language.languageRegionCode;
   }
 }
 

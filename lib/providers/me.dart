@@ -1,4 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/models/apis.dart';
 
 import '../models/user.dart';
 import '../utils/logger.dart';
@@ -25,53 +27,28 @@ class Me extends _$Me {
     return me;
   }
 
-  Future<void> signup({
-    required String countryCode,
-    required String phoneNumber,
-    required String verificationCode,
-    String? invitationCode,
-  }) async {
+  Future<void> signup(SignupParams params) async {
     try {
       state = const AsyncLoading();
-      showLoading();
-      final accessToken = await ref.read(
-        apiSignupProvider(
-          countryCode: countryCode,
-          phoneNumber: phoneNumber,
-          verificationCode: verificationCode,
-          invitationCode: invitationCode,
-        ).future,
-      );
+      final accessToken = await ref.read(apiSignupProvider(params).future,);
+      showToast(t.pinCodeTwice.signupSucceed);
       ref.read(routerProvider).goNamed(AppRoute.home.name);
       ref.read(accessTokenProvider.notifier).set(accessToken);
     } catch (e) {
       rethrow;
     } finally {
-      hideLoading();
     }
   }
 
-  Future<void> login({
-    required String countryCode,
-    required String phoneNumber,
-    required String verificationCode,
-  }) async {
+  Future<void> login(SigninParams params) async {
     try {
       state = const AsyncLoading();
-      showLoading();
-      final accessToken = await ref.read(
-        apiLoginProvider(
-          countryCode: countryCode,
-          phoneNumber: phoneNumber,
-          verificationCode: verificationCode,
-        ).future,
-      );
+      final accessToken = await ref.read(apiLoginProvider(params).future,);
       ref.read(routerProvider).goNamed(AppRoute.home.name);
       ref.read(accessTokenProvider.notifier).set(accessToken);
     } catch (e) {
       rethrow;
     } finally {
-      hideLoading();
     }
   }
 
@@ -89,8 +66,8 @@ class Me extends _$Me {
     //     // allow user to logout anyway
     //   }
       // ref.read(equipmentIdProvider.notifier).clear();
-      ref.read(accessTokenProvider.notifier).set(null);
       ref.read(routerProvider).goNamed(AppRoute.login.name);
+      ref.read(accessTokenProvider.notifier).set(null);
     // }
   }
 

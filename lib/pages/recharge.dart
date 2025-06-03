@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/text_style.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/coin.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/models/recharge.dart';
@@ -11,24 +12,28 @@ import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/providers/recharge.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/sheets.dart';
 import 'package:sunpay/widgets/views.dart';
 
-class RechargePage extends StatelessWidget {
+// mixin _Providers {
+//   InputProvider get telNoProvider => inputProvider(InputFamilies.rechargePhoneNumber);
+// }
+
+class RechargePage extends ConsumerWidget {
   const RechargePage({ super.key });
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('充值'),
-        backgroundColor: Colors.white,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final config = ref.watch(fetchRechargeConfigProvider);
+    final child = switch (config) {
+      AsyncValue(isLoading: true) => const Center(
+        child: CupertinoActivityIndicator(),
       ),
-      backgroundColor: Colors.white,
-      body: SingleChildScrollView(
+      AsyncData(:final value) => SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: 24),
         child: Column(
           children: [
@@ -36,7 +41,7 @@ class RechargePage extends StatelessWidget {
             _PhoneNumberInput(),
             _CoinSelector(),
             const SizedBox(height: 20,),
-            _AmountSelector(),
+            _AmountSelector(data: value,),
             const SizedBox(height: 20,),
             _AddToFavorite(),
             const Divider(
@@ -51,6 +56,28 @@ class RechargePage extends StatelessWidget {
           ],
         ),
       ),
+      AsyncValue(:final error) => Center(
+        child: Column(
+          children: [
+            Text('$error', style: const TextStyle().small().grey8F(),),
+            FilledButton.icon(
+              onPressed: () {
+                ref.invalidate(fetchRechargeConfigProvider);
+              },
+              label: Text(t.common.reload), 
+              icon: const Icon(Icons.refresh),
+            )
+          ],
+        ),
+      )
+    };
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('充值'),
+        backgroundColor: Colors.white,
+      ),
+      backgroundColor: Colors.white,
+      body: child,
     );
   }
 }
@@ -79,13 +106,17 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _PhoneNumberInput extends ConsumerWidget {
+class _PhoneNumberInput extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final error = ref.watch(errorProvider);
     return TextInputView(
       title: 'Mobile Number',
       placeholder: 'Enter', 
-      onChanged: (text) {},
+      errorText: error,
+      onChanged: (text) {
+        ref.read(telCodeProvider.notifier).set(text);
+      },
     );
   }
 }
@@ -119,22 +150,71 @@ class _CoinSelector extends ConsumerWidget {
 }
 
 class _AmountSelector extends ConsumerWidget with _Providers {
+  const _AmountSelector({ required this.data });
+  final RechargeModel data;
 
-  onAmountPick(WidgetRef ref) async {
-    showSheet(
+  onProductPick(WidgetRef ref) async {
+    final telNo = ref.watch(telCodeProvider);
+    final selectedProduct = ref.read(selectedRechargeProductProvider);
+    if (!telNo.startsWith('0') && telNo.length < 2) {
+      return;
+    }
+    if (telNo.startsWith('0') && telNo.length < 3) {
+      return;
+    }
+    final prefix = telNo.startsWith('0')
+      ? telNo.substring(0, 3)
+      : '0${telNo.substring(0, 2)}';
+    final products = data.findProducts(prefix);
+    if (products == null || products.isEmpty) {
+      showToast('当前手机号无金额可选择');
+      return;
+    }
+    final product = await showSheet<RechargeProduct>(
       ref.context, 
       builder: (_) {
-        return _AmountSheet();
+        return _ProductSheet(
+          products: products, 
+          selected: selectedProduct,
+        );
       },
     );
+    if (product != null) {
+      ref.read(selectedRechargeProductProvider.notifier).set(product);
+    }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(telCodeProvider, (_, code) {
+      final telNo = ref.watch(telCodeProvider);
+      final selectedProduct = ref.read(selectedRechargeProductProvider);
+      if (selectedProduct == null) {
+        return;
+      }
+      if (!telNo.startsWith('0') && telNo.length < 2) {
+        return;
+      }
+      if (telNo.startsWith('0') && telNo.length < 3) {
+        return;
+      }
+      final prefix = telNo.startsWith('0')
+        ? telNo.substring(0, 3)
+        : '0${telNo.substring(0, 2)}';
+      final products = data.findProducts(prefix);
+      if (products != null && products.isNotEmpty) {
+        final index = products.indexWhere((e) => e.id == selectedProduct.id);
+        if (index < 0) {
+          ref.invalidate(selectedRechargeProductProvider);
+        }
+      }
+    });
+    final product = ref.watch(selectedRechargeProductProvider);
     return SelectorView(
       title: '充值金额',
       placeholder: '选择金额',
-      onTap: () => onAmountPick(ref),
+      value: product != null ? '${product.amount} ${product.coin}' : null,
+      onTap: () => onProductPick(ref),
     );
   }
 }
@@ -214,7 +294,7 @@ class _Summary extends ConsumerWidget {
 class _SubmitButton extends ConsumerWidget with _Providers {
 
   onSubmit(WidgetRef ref) async {
-    final phoneNumber = ref.read(phoneNumberProvider);
+    final phoneNumber = ref.read(telCodeProvider);
     final verified = await showPinCodeVerify(ref.context);
     if (verified == true) {
       showPaymentProcess(
@@ -267,12 +347,17 @@ class _SummaryTile extends StatelessWidget {
 }
 
 mixin _Providers {
-  InputProvider get phoneNumberProvider => inputProvider(InputFamilies.confirmPassword);
+  InputProvider get telCodeProvider => inputProvider(InputFamilies.confirmPassword);
+  StringValueProvider get errorProvider => stringValueProvider(StringValueFamilies.rechargeError);
   InputProvider get favoriteRemarkProvider => inputProvider(InputFamilies.remark);
   BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueFamilies.addFavorite);
 }
 
-class _AmountSheet extends ConsumerWidget {
+class _ProductSheet extends ConsumerWidget {
+  const _ProductSheet({ required this.products, this.selected });
+  final List<RechargeProduct> products;
+  final RechargeProduct? selected;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.of(context).size.width;
@@ -303,11 +388,12 @@ class _AmountSheet extends ConsumerWidget {
             spacing: 10,
             runSpacing: 10,
             children: List.generate(10, (index) {
-              return _AmountTile(
-                '$index', 
+              return _ProductTile(
+                products[index], 
+                selected: selected,
                 width: itemWidth,
                 onTap: () {
-                  Navigator.of(context, rootNavigator: true).pop('$index');
+                  Navigator.of(context, rootNavigator: true).pop(products[index]);
                 },
               );
             }),
@@ -330,30 +416,37 @@ class _AmountSheet extends ConsumerWidget {
   }
 }
 
-class _AmountTile extends StatelessWidget {
-  const _AmountTile(this.value, { 
+class _ProductTile extends StatelessWidget {
+  const _ProductTile(this.product, { 
+    this.selected,
     required this.width,
     required this.onTap
   });
-  final String value;
+  final RechargeProduct product;
+  final RechargeProduct? selected;
   final double width;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final isSelected = selected?.id == product.id;
     Widget child = SizedBox(
       width: width,
       child: AspectRatio(
         aspectRatio: 1.2,
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: isSelected 
+              ? AppColors.primary
+              : Colors.white,
             borderRadius: BorderRadius.circular(6)
           ),
           child: Center(
             child: Text(
-              '\$ $value', 
-              style: const TextStyle().medium().black(),
+              '${product.amount} ${product.coin}', 
+              style: const TextStyle().medium().colored(
+                isSelected ? Colors.white : Colors.black,
+              ),
             ),
           ),
         ),

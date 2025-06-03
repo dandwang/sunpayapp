@@ -72,9 +72,11 @@
     "home": "",
     "me": ""
   },
-  "pinCodeSetting": {
+  "pinCodeTwice": {
     "confirmTitle": "Confirm PIN Code",
     "hintText": "Fill in a 6 -digit password to increase account security",
+    "notEqual": "The two PIN entries are inconsistent",
+    "signupSucceed": "Successfully set",
     "title": "Set PIN Code"
   },
   "pinCoderVerify": {
@@ -92,12 +94,15 @@
   "setPassword": {
     "confirmPassword": "Confirm Password",
     "hintText": "Please set a password of more than 8 characters",
+    "notEqual": "The two password entries are inconsistent",
     "pConfirmPassword": "Enter confirm password",
     "pPassword": "Enter password",
     "password": "New Password",
+    "succeed": "",
     "title": "Set new password"
   },
   "sign": {
+    "agreeTo": "Registration is deemed to agree to our",
     "forgetPassword": "Forget password?",
     "newAccount": "new account",
     "pPassword": "Enter password",
@@ -106,7 +111,7 @@
     "phoneNumber": "Phone Number",
     "signin": "Sign In",
     "signup": "Sign Up",
-    "userAgreement": "Agree to the user agreement"
+    "userAgreement": "User Agreement"
   },
   "verificationCode": {
     "countDown": "Resend in $seconds",

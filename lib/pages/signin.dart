@@ -1,12 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/models/apis.dart';
 import 'package:sunpay/pages/country_picker.dart';
+import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/views.dart';
 
@@ -14,8 +16,8 @@ import '../providers/values.dart';
 import '../widgets/buttons.dart';
 
 mixin _Providers {
-  StringValueProvider get countryProvider => stringValueProvider(StringValueFamilies.countryCode);
-  InputProvider get phoneNumberProvider => inputProvider(InputFamilies.loginPhoneNumber);
+  StringValueProvider get telCodeProvider => stringValueProvider(StringValueFamilies.countryCode);
+  InputProvider get telNoProvider => inputProvider(InputFamilies.loginPhoneNumber);
   InputProvider get passwordProvider => inputProvider(InputFamilies.loginPassword);
   BoolValueProvider get passwordVisible => boolValueProvider(BoolValueFamilies.signinPasswordVisible);
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.signinLoading);
@@ -89,23 +91,23 @@ class _SigninLogo extends StatelessWidget {
 
 class _PhoneNumberInput extends ConsumerWidget with _Providers {
   onCountryPick(WidgetRef ref) async {
-    final countryCode = ref.read(countryProvider);
+    final countryCode = ref.read(telCodeProvider);
     final selectedCountry = countryCode.isEmpty ? '+855' : countryCode;
     final country = await showCountryPicker(
       context: ref.context,
       selectedCountry: selectedCountry
     );
     if (country != null) {
-      ref.read(countryProvider.notifier).set(country.code);
+      ref.read(telCodeProvider.notifier).set(country.code);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(phoneNumberProvider, (_, __) {});
+    ref.listen(telNoProvider, (_, __) {});
     final readOnly = ref.watch(loadingProvider);
 
-    final countryCode = ref.watch(countryProvider);
+    final countryCode = ref.watch(telCodeProvider);
     var code = countryCode.isEmpty ? '+855' : countryCode;
 
     return TextInputView(
@@ -123,7 +125,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
         ),
       ),
       onChanged: (text) {
-        ref.read(phoneNumberProvider.notifier).set(text);
+        ref.read(telNoProvider.notifier).set(text);
       }
     );
   }
@@ -154,9 +156,27 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
+
+  onSubmit(WidgetRef ref) async {
+    var telCode = ref.read(telCodeProvider);
+    if (telCode.isEmpty) {
+      telCode = '+855';
+    }
+    final telNo = ref.read(telNoProvider);
+    final password = ref.read(passwordProvider);
+    final params = SigninParams(telCode: telCode, telNo: telNo, password: password);
+    try {
+      ref.read(loadingProvider.notifier).set(true);
+      await ref.read(meProvider.notifier).login(params);
+    } catch (e) {
+      showToast('$e');
+      ref.read(loadingProvider.notifier).set(false);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final phoneNumber = ref.watch(phoneNumberProvider);
+    final phoneNumber = ref.watch(telNoProvider);
     final password = ref.watch(passwordProvider);
     final loading = ref.watch(loadingProvider);
     final isEmpty = phoneNumber.isEmpty || password.isEmpty;
@@ -166,9 +186,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     return StateButton(
       label: context.t.sign.signin, 
       state: state,
-      onPressed: () {
-        context.goNamed(AppRoute.home.name);
-      },
+      onPressed: () => onSubmit(ref),
     );
   }
 }

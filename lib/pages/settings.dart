@@ -24,7 +24,9 @@ class SettingsPage extends ConsumerWidget {
               ActionButton(
                 text: '退出登录',
                 margin: const EdgeInsets.symmetric(horizontal: 16),
-                onPressed: () {},
+                onPressed: () {
+                  ref.read(meProvider.notifier).logout();
+                },
               ),
             ],
           ),

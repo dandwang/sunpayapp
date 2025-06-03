@@ -2,14 +2,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:quiver/async.dart';
 import 'package:sunpay/common/extensions/duration.dart';
 import 'package:sunpay/common/providers/countdown.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/cupertino_keyboard.dart';
+import 'package:sunpay/widgets/sms_verify.dart';
 import 'package:sunpay/widgets/views.dart';
 
 mixin _Providers {
@@ -34,26 +38,25 @@ class VerificationCodePage extends StatelessWidget {
   const VerificationCodePage({ 
     super.key,
     required this.telCode,
-    required this.telNumber,
+    required this.telNo,
     required this.routeChain
   });
   final String telCode;
-  final String telNumber;
+  final String telNo;
   final List<AppRoute> routeChain;
 
   @override
   Widget build(BuildContext context) {
-
     final contentView = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 15),
       child: Column(
         children: [
           const SizedBox(height: 40),
-          _VerificationCodeText(telCode: telCode, telNumber: telNumber,),
+          _VerificationCodeText(telCode: telCode, telNo: telNo,),
           const SizedBox(height: 30),
-          _Inputs(telCode: telCode, telNumber: telNumber, routeChain: routeChain,),
+          _Inputs(telCode: telCode, telNo: telNo, routeChain: routeChain,),
           const SizedBox(height: 5),
-          _Coundown(telCode: telCode, telNumber: telNumber,),
+          _Coundown(telCode: telCode, telNo: telNo,),
         ],
       ),
     );
@@ -79,13 +82,13 @@ class VerificationCodePage extends StatelessWidget {
 class _VerificationCodeText extends _ConsumerWidget {
   const _VerificationCodeText({
     required super.telCode,
-    required super.telNumber
+    required super.telNo
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     /// 显示前2后4
-    final phoneNumber = '$telCode$telNumber';
+    final phoneNumber = '$telCode$telNo';
     var hideCount = phoneNumber.substring(2, phoneNumber.length - 4).length;
     final safeNumber = phoneNumber.replaceRange(2, phoneNumber.length - 4, '*' * hideCount);
     return Column(
@@ -109,36 +112,46 @@ class _VerificationCodeText extends _ConsumerWidget {
 class _Inputs extends _ConsumerWidget {
   const _Inputs({
     required super.telCode,
-    required super.telNumber,
+    required super.telNo,
     required this.routeChain,
   });
   final List<AppRoute> routeChain;
 
   onVerify(WidgetRef ref) async {
     final code = ref.read(codeProvider);
-    await Future.delayed(const Duration(seconds: 3),);
-    var nextRoute = routeChain.removeAt(0);
-    if (nextRoute == AppRoute.pinCodeVerify) {
-      final verified = await showPinCodeVerify(
-        ref.context, 
-        telCode: telCode, 
-        telNumber: telNumber,
-      );
-      if (verified == null || routeChain.isEmpty) {
-        ref.context.pop();
-        return;
+    final data = {
+      'mobileArea': telCode,
+      'mobileNo': telNo,
+      'verifyCode': code,
+    };
+    try {
+      await ref.read(apiVerifySmsCodeProvider(data).future);
+      var nextRoute = routeChain.removeAt(0);
+      String? pinCode;
+      if (nextRoute == AppRoute.pinCodeVerify) {
+        pinCode = await showPinCodeVerify(
+          ref.context, 
+          telCode: telCode, 
+          telNo: telNo,
+        );
+        if (pinCode == null || routeChain.isEmpty) {
+          ref.context.pop();
+          return;
+        }
+        nextRoute = routeChain.removeAt(0);
       }
-      nextRoute = routeChain.removeAt(0);
+      ref.context.pushReplacementNamed(
+        nextRoute.name, 
+        extra: {
+          ...data,
+          'payPassword': pinCode,
+          'routeChain': routeChain
+        },
+      );
+    } catch (e) {
+      showToast('$e');
+      ref.read(codeProvider.notifier).set('');
     }
-    ref.context.pushReplacementNamed(
-      nextRoute.name, 
-      extra: {
-        'telCode': telCode,
-        'telNumber': telNumber,
-        'code': code,
-        'routeChain': routeChain
-      },
-    );
   }
 
   @override
@@ -169,18 +182,59 @@ class _Inputs extends _ConsumerWidget {
   }
 }
 
-class _Coundown extends _ConsumerWidget {
-  const _Coundown({ required super.telCode, required super.telNumber});
+class _Coundown extends ConsumerStatefulWidget {
+  const _Coundown({ required this.telCode, required this.telNo});
+  final String telCode;
+  final String telNo;
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _CoundownState();
+}
+
+class _CoundownState extends ConsumerState<_Coundown> {
+  late CountdownTimer countdownTimer;
+
+  @override
+  initState() {
+    super.initState();
+    startCountDown();
+  }
+
+  startCountDown() {
+    countdownTimer = CountdownTimer(
+      const Duration(seconds: 60), 
+      const Duration(seconds: 1),
+    )..listen((_) {
+      if (mounted) {
+        setState(() {});
+      }
+    });
+  }
 
   onResend(WidgetRef ref) async {
-    ref.read(countdownProvider.notifier).start(const Duration(seconds: 10));
+    final verified = await startSMSVerify(
+      context, 
+      telNo: widget.telNo, 
+      telCode: widget.telCode,
+    );
+    if (verified == true) {
+      startCountDown();
+    }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final duration = ref.watch(countdownProvider);
-    final child = switch (duration) {
-      null => CupertinoButton(
+  Widget build(BuildContext context) {
+    final child = switch (countdownTimer.isRunning) {
+      true => Text(
+        t.verificationCode.countDown(
+          seconds: countdownTimer.remaining.inRoundedSeconds,
+        ),
+        style: const TextStyle(
+          fontSize: 14,
+          color: AppColors.grey8F,
+        ),
+      ),
+      _ => CupertinoButton(
         sizeStyle: CupertinoButtonSize.small,
         padding: EdgeInsets.zero,
         child: Text(
@@ -192,13 +246,6 @@ class _Coundown extends _ConsumerWidget {
         ), 
         onPressed: () => onResend(ref),
       ),
-      _ => Text(
-        t.verificationCode.countDown(seconds: duration.inRoundedSeconds),
-        style: const TextStyle(
-          fontSize: 14,
-          color: AppColors.grey8F,
-        ),
-      ),
     };
     return Row(
       children: [
@@ -206,6 +253,12 @@ class _Coundown extends _ConsumerWidget {
         child
       ],
     );
+  }
+
+  @override
+  void dispose() {
+    countdownTimer.cancel();
+    super.dispose();
   }
 }
 
@@ -264,8 +317,8 @@ class _InputTile extends StatelessWidget {
 abstract class _ConsumerWidget extends ConsumerWidget with _Providers {
   const _ConsumerWidget({
     required this.telCode,
-    required this.telNumber,
+    required this.telNo,
   });
   final String telCode;
-  final String telNumber;
+  final String telNo;
 }

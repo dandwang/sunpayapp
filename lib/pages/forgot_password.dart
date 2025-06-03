@@ -5,13 +5,15 @@ import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
+import 'package:sunpay/widgets/sms_verify.dart';
 import 'package:sunpay/widgets/views.dart';
 
 mixin _Providers {
-  StringValueProvider get countryProvider => stringValueProvider(StringValueFamilies.countryCode);
-  InputProvider get phoneNumberProvider => inputProvider(InputFamilies.forgotPasswordPhoneNumber);
+  StringValueProvider get telCodeProvider => stringValueProvider(StringValueFamilies.countryCode);
+  InputProvider get telNoProvider => inputProvider(InputFamilies.forgotPasswordPhoneNumber);
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.forgotPasswordLoading);
 }
 
@@ -53,23 +55,23 @@ class ForgotPasswordPage extends StatelessWidget {
 
 class _PhoneNumberInput extends ConsumerWidget with _Providers {
   onCountryPick(WidgetRef ref) async {
-    final countryCode = ref.read(countryProvider);
+    final countryCode = ref.read(telCodeProvider);
     final selectedCountry = countryCode.isEmpty ? '+855' : countryCode;
     final country = await showCountryPicker(
       context: ref.context,
       selectedCountry: selectedCountry
     );
     if (country != null) {
-      ref.read(countryProvider.notifier).set(country.code);
+      ref.read(telCodeProvider.notifier).set(country.code);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(phoneNumberProvider, (_, __) {});
+    ref.listen(telNoProvider, (_, __) {});
     final loading = ref.watch(loadingProvider);
 
-    final countryCode = ref.watch(countryProvider);
+    final countryCode = ref.watch(telCodeProvider);
     var code = countryCode.isEmpty ? '+855' : countryCode;
 
     return TextInputView(
@@ -87,7 +89,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
         ),
       ),
       onChanged: (text) {
-        ref.read(phoneNumberProvider.notifier).set(text);
+        ref.read(telNoProvider.notifier).set(text);
       }
     );
   }
@@ -96,23 +98,38 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
 class _SubmitButton extends ConsumerWidget with _Providers {
 
   onSubmit(WidgetRef ref) async {
-    final country = ref.read(countryProvider);
-    final telNumber = ref.read(phoneNumberProvider);
-    ref.context.pushNamed(
-      AppRoute.verificationCode.name, 
-      extra: {
-        'telCode': country, 
-        'telNumber': telNumber,
-        'routeChain': [AppRoute.pinCodeVerify, AppRoute.setPassword],
-      },
-    );
+    FocusManager.instance.primaryFocus?.unfocus();
+    var telCode = ref.read(telCodeProvider);
+    if (telCode.isEmpty) {
+      telCode = '+855';
+    }
+    final telNo = ref.read(telNoProvider);
+    try {
+      ref.read(loadingProvider.notifier).set(true);
+      final verified = await startSMSVerify(ref.context, telNo: telNo, telCode: telCode);
+      ref.read(loadingProvider.notifier).set(false);
+      if (verified != true) {
+        return;
+      }
+      ref.context.pushNamed(
+        AppRoute.verificationCode.name, 
+        extra: {
+          'telCode': telCode, 
+          'telNo': telNo,
+          'routeChain': [AppRoute.pinCodeVerify, AppRoute.setPassword],
+        },
+      );
+    } catch (e) {
+      showToast('$e');
+      ref.read(loadingProvider.notifier).set(false);
+    }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loading = ref.watch(loadingProvider);
-    final phoneNumber = ref.watch(phoneNumberProvider);
-    final disabled = phoneNumber.isEmpty;
+    final telNo = ref.watch(telNoProvider);
+    final disabled = telNo.isEmpty;
     final state = switch (loading) {
       true => ButtonState.loading,
       _ => disabled ? ButtonState.disabled : ButtonState.enabled

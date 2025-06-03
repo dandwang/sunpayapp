@@ -3,36 +3,38 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/transfer.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/lock_screen_authentication.dart';
+import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/pin_code_input.dart';
 
 /// 验证PIN码
 /// 
-/// 该页面不做任何多余的事, 仅验证PIN码, 成功返回true, 退出返回null
+/// 该页面不做任何多余的事, 仅验证PIN码, 成功返回PIN码, 退出返回null
 /// 
 /// [contentView] 用于显示在PIN码输入框顶部的视图
 /// 
 /// [telCode] 手机区号
 /// 
-/// [telNumber] 手机号
+/// [telNo] 手机号
 ///
 /// 强制验证不要使用该控件, 查看[LockScreenAuth]
-Future<bool?> showPinCodeVerify(
+Future<String?> showPinCodeVerify(
   BuildContext context, { 
     PinCodeContentView contentView = const DefaultPinCodeContentView(), 
     String? telCode,
-    String? telNumber
+    String? telNo
   }
 ) async {
   final page = PinCodeVerifyView(
     contentView: contentView,
     force: false,
     telCode: telCode,
-    telNumber: telNumber,
+    telNo: telNo,
   );
-  final route = MaterialPageRoute<bool>(builder: (_) => page);
+  final route = MaterialPageRoute<String>(builder: (_) => page);
   return Navigator.of(context, rootNavigator: true).push(route);
 }
 
@@ -152,13 +154,13 @@ class PinCodeVerifyView extends StatelessWidget {
     required this.force,
     this.dismissWhenForceVerified,
     this.telCode,
-    this.telNumber
+    this.telNo
   });
   final Widget contentView;
   final bool force;
   final VoidCallback? dismissWhenForceVerified;
   final String? telCode;
-  final String? telNumber;
+  final String? telNo;
 
   @override
   Widget build(BuildContext context) {
@@ -176,6 +178,8 @@ class PinCodeVerifyView extends StatelessWidget {
           const SizedBox(height: 10,),
           Flexible(
             child: _Inputs(
+              telCode: telCode,
+              telNo: telNo,
               forceVerify: force,
               dismissWhenForceVerified: dismissWhenForceVerified,
             ),
@@ -206,24 +210,29 @@ class _ErrorText extends ConsumerWidget with _Providers {
 
 class _Inputs extends ConsumerWidget with _Providers {
   _Inputs({
+    this.telCode,
+    this.telNo,
     required this.forceVerify,
     this.dismissWhenForceVerified
   });
+  final String? telCode;
+  final String? telNo;
   final bool forceVerify;
   final VoidCallback? dismissWhenForceVerified;
 
-  onSubmit(WidgetRef ref) async {
+  onSubmit(WidgetRef ref, String code) async {
     ref.read(loadingProvider.notifier).set(true);
     /// 模拟验证
     try {
-      await Future.delayed(const Duration(seconds: 3));
+      final provider = apiPinCodeVerifyProvider(code: code, telCode: telCode, telNo: telNo);
+      await ref.read(provider.future);
       if (forceVerify) {
         dismissWhenForceVerified?.call();
       } else {
-        Navigator.of(ref.context, rootNavigator: true).pop(true);
+        Navigator.of(ref.context, rootNavigator: true).pop(code);
       }
     } catch (e) {
-      ref.read(errorProvider.notifier).set('密码错误, 还剩4次机会');
+      ref.read(errorProvider.notifier).set('$e');
       ref.read(loadingProvider.notifier).set(false);
     }
   }
@@ -236,7 +245,7 @@ class _Inputs extends ConsumerWidget with _Providers {
       children: [
         PinCodeInput(
           locked: locked,
-          onSubmitted: (code) => onSubmit(ref),
+          onSubmitted: (code) => onSubmit(ref, code),
         ),
         if (loading)
           Positioned.fill(

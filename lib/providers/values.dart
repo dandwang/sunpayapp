@@ -35,6 +35,7 @@ enum StringValueFamilies {
   exchangeInCoin,
   exchangeOutCoin,
   khqrReceiveAmount,
+  rechargeError,
 }
 
 enum IntValueFamilies { 

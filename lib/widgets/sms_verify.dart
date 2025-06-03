@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/utils/overlays.dart';
 
 import '../providers/dio.dart';
 import '../providers/apis.dart';
@@ -16,8 +15,7 @@ import '../i18n/strings.g.dart';
 /// [telCode] 区号
 /// 
 /// 如果请求成功, 返回 true , 其它返回null或false
-Future<bool?> startSMSVerify({
-  required BuildContext context,
+Future<bool?> startSMSVerify(BuildContext context, {
   required String telNo,
   required String telCode
 }) async {
@@ -124,7 +122,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
     try {
       final range = authImages!.bg.width - authImages!.temp.width;
       final trackInfo = records
-        .map((e) => { 'relativeTime': e.$2, "x": (range * e.$1).toInt(), "y": 0 })
+        .map((e) => { 'relativeTime': e.$2, 'x': (range * e.$1).toInt(), 'y': 0 })
         .toList();
       final body = {
         'mobileArea': widget.telCode,
@@ -140,7 +138,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
       if (mounted) {
         setState(() {
           errMsg = null;
-          vErrMsg = "${e.message}";
+          vErrMsg = '${e.message}';
           authImages = null;
           isVerifying = false;
           slideValue = 0;
@@ -194,7 +192,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
       height: 50,
       child: Center(
         child: Text(
-          "Slide to complete the puzzle",
+          'Slide to complete the puzzle',
           style: TextStyle(
             fontSize: 16,
           ),
@@ -249,7 +247,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
           height: 35,
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-            vErrMsg ?? "", 
+            vErrMsg ?? '', 
             style: const TextStyle(color: Colors.red, fontSize: 12),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

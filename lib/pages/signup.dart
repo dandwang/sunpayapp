@@ -4,7 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/pages/country_picker.dart';
+import 'package:sunpay/providers/apis.dart';
+import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
+import 'package:sunpay/widgets/sms_verify.dart';
 import 'package:sunpay/widgets/views.dart';
 
 import '../providers/values.dart';
@@ -12,8 +17,8 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 
 mixin _Providers {
-  StringValueProvider get countryProvider => stringValueProvider(StringValueFamilies.countryCode);
-  InputProvider get phoneNumberProvider => inputProvider(InputFamilies.signupPhoneNumber);
+  StringValueProvider get telCodeProvider => stringValueProvider(StringValueFamilies.countryCode);
+  InputProvider get telNoProvider => inputProvider(InputFamilies.signupPhoneNumber);
   BoolValueProvider get agreementProvider => boolValueProvider(BoolValueFamilies.userAgreementChecked);
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.signupLoading);
 }
@@ -80,13 +85,23 @@ class _SignupLogo extends StatelessWidget {
 
 class _PhoneNumberInput extends ConsumerWidget with _Providers {
 
-  onCountryPick(WidgetRef ref) async {}
+  onCountryPick(WidgetRef ref) async {
+    final countryCode = ref.read(telCodeProvider);
+    final selectedCountry = countryCode.isEmpty ? '+855' : countryCode;
+    final country = await showCountryPicker(
+      context: ref.context,
+      selectedCountry: selectedCountry
+    );
+    if (country != null) {
+      ref.read(telCodeProvider.notifier).set(country.code);
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(phoneNumberProvider, (_, __) {});
-    final countryCode = ref.watch(countryProvider);
-    var code = countryCode.isEmpty ? '+855' : countryCode;
+    ref.listen(telNoProvider, (_, __) {});
+    final telCode = ref.watch(telCodeProvider);
+    var code = telCode.isEmpty ? '+855' : telCode;
 
     return TextInputView(
       title: context.t.sign.phoneNumber,
@@ -103,7 +118,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
         ),
       ),
       onChanged: (text) {
-        ref.read(phoneNumberProvider.notifier).set(text);
+        ref.read(telNoProvider.notifier).set(text);
       }
     );
   }
@@ -118,55 +133,85 @@ class _Agreement extends ConsumerWidget with _Providers {
     final loading = ref.watch(loadingProvider);
     final agreed = ref.watch(agreementProvider);
     final color = agreed ? AppColors.primary : AppColors.grey8F;
-    return CupertinoButton(
-      padding: EdgeInsets.zero,
-      sizeStyle: CupertinoButtonSize.small,
-      child: Row(
-        spacing: 5,
-        children: [
-          const SizedBox(width: 15,),
-          if (agreed)
-            Icon(Icons.check_circle, size: 14, color: color,)
-          else
-            Icon(Icons.circle_outlined, size: 14, color: color,),
-          Text(context.t.sign.userAgreement, style: textStyle,)
-        ],
-      ), 
-      onPressed: () {
-        if (loading) {
-          return;
-        }
-        ref.read(agreementProvider.notifier).set(!agreed);
-      },
+    return Row(
+      children: [
+        const SizedBox(width: 15,),
+        CupertinoButton(
+          padding: EdgeInsets.zero,
+          sizeStyle: CupertinoButtonSize.small,
+          child: agreed
+            ? Icon(Icons.check_circle, size: 14, color: color,)
+            : Icon(Icons.circle_outlined, size: 14, color: color,),
+          onPressed: () {
+            if (loading) {
+              return;
+            }
+            ref.read(agreementProvider.notifier).set(!agreed);
+          },
+        ),
+        Text(
+          context.t.sign.agreeTo, 
+          style: textStyle,
+        ),
+        CupertinoButton(
+          padding: EdgeInsets.zero,
+          sizeStyle: CupertinoButtonSize.small,
+          child: Text(
+            '《${context.t.sign.userAgreement}》', 
+            style: textStyle?.copyWith(color: AppColors.primary),
+          ), 
+          onPressed: () {},
+        )
+      ],
     );
   }
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
+
+  onSubmit(WidgetRef ref) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    var telCode = ref.read(telCodeProvider);
+    if (telCode.isEmpty) {
+      telCode = '+855';
+    }
+    final telNo = ref.read(telNoProvider);
+    try {
+      ref.read(loadingProvider.notifier).set(true);
+      await ref.read(apiCheckUserExistProvider(telCode: telCode, telNo: telNo).future);
+      ref.read(loadingProvider.notifier).set(false);
+      final verified = await startSMSVerify(ref.context, telNo: telNo, telCode: telCode);
+      if (verified != true) {
+        return;
+      }
+      ref.context.pushNamed(
+        AppRoute.verificationCode.name,
+        extra: {
+          'telCode': telCode,
+          'telNo': telNo,
+          'routeChain': [AppRoute.setName],
+        },
+      );
+    } catch (e) {
+      showToast('$e');
+      ref.read(loadingProvider.notifier).set(false);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final country = ref.watch(countryProvider);
-    final phoneNumber = ref.watch(phoneNumberProvider);
+    final telNo = ref.watch(telNoProvider);
     final agreed = ref.watch(agreementProvider);
     final loading = ref.watch(loadingProvider);
 
-    final isEmpty = phoneNumber.isEmpty || !agreed;
+    final isEmpty = telNo.isEmpty || !agreed;
     final state = loading
       ? ButtonState.loading
       : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
     return StateButton(
       label: context.t.common.next, 
       state: state,
-      onPressed: () {
-        context.pushNamed(
-          AppRoute.verificationCode.name, 
-          extra: {
-            'telCode': country,
-            'telNumber': phoneNumber,
-            'routeChain': [AppRoute.setName],
-          },
-        );
-      },
+      onPressed: () => onSubmit(ref),
     );
   }
 }

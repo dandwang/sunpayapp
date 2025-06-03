@@ -9,7 +9,6 @@ import 'package:sunpay/pages/exchange.dart';
 import 'package:sunpay/pages/exchange_confirm.dart';
 import 'package:sunpay/pages/forgot_password.dart';
 import 'package:sunpay/pages/payment_result.dart';
-import 'package:sunpay/pages/pin_code_setting.dart';
 import 'package:sunpay/pages/recharge.dart';
 import 'package:sunpay/pages/set_name.dart';
 import 'package:sunpay/pages/set_password.dart';
@@ -317,18 +316,14 @@ GoRoute _signRoute = GoRoute(
             final data = state.extra as Map;
             return CupertinoPage(
               child: SetNamePage(
-                phoneNumber: data['phoneNumber']!,
-                verificationCode: data['code']!,
+                telCode: data['mobileArea'],
+                telNo: data['mobileNo'],
+                verificationCode: data['verifyCode']!,
               ),
             );
           },
         ),
       ],
-    ),
-    GoRoute(
-      name: AppRoute.pinCodeSetting.name,
-      path: '/${AppRoute.pinCodeSetting.name}',
-      builder: (context, state) => const PinCodeSettingPage(),
     ),
     GoRoute(
       name: AppRoute.forgotPassword.name,
@@ -350,8 +345,8 @@ GoRoute _signRoute = GoRoute(
         final data = state.extra as Map;
         return CupertinoPage(
           child: VerificationCodePage(
-            telCode: data['telCode'],
-            telNumber: data['telNumber'],
+            telCode: data['mobileArea'],
+            telNo: data['mobileNo'],
             routeChain: data['routeChain'],
           ),
         );
