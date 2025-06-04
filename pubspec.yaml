@@ -77,6 +77,8 @@ dependencies:
   ecdsa: ^0.1.2
   url_launcher: ^6.3.1
   decimal: ^3.0.2
+  flutter_native_splash: ^2.4.6
+  jiffy: ^6.3.2
 
 dev_dependencies:
   flutter_test:
@@ -112,3 +114,12 @@ flutter:
   assets:
     - assets/
 
+# To generate splash for your application, run the following command:
+# dart run flutter_native_splash:create
+flutter_native_splash:
+  # background color
+  color: "#EB5E1B"
+  # 4x image
+  image: assets/splash.png
+  # don't generate for web
+  web: false

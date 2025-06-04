@@ -2,9 +2,12 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:loadmore_listview/loadmore_listview.dart';
 import 'package:sunpay/utils/colors.dart';
 
 import '../models/bill.dart';
+import '../models/paginations.dart';
+import '../providers/paginations.dart';
 import 'tiles.dart';
 
 class LoadingView extends StatelessWidget {
@@ -295,19 +298,75 @@ class SelectorView extends StatelessWidget {
 }
 
 class BillListView extends ConsumerWidget {
-  final List<DailyBill> dailyBills;
-
-  const BillListView({super.key, required this.dailyBills});
+  const BillListView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ListView.separated(
-      padding: EdgeInsets.zero,
-      itemCount: dailyBills.length,
-      itemBuilder: (context, i) => DailyBillTile(dailyBills[i]),
-      separatorBuilder:
+    final asyncPagination = ref.watch(billPaginationProvider);
+    return switch (asyncPagination) {
+      AsyncData(value: final pagination) =>
+        pagination.items.isEmpty
+            ? const BlankView()
+            : _listView(ref, pagination),
+      AsyncValue(isLoading: true) => const LoadingView(),
+      AsyncValue(:final error) => ErrorView(
+        error: error,
+        onPressed: () {
+          ref.invalidate(billPaginationProvider);
+        },
+      ),
+    };
+  }
+
+  Widget _listView(WidgetRef ref, Pagination<BillItem> pagination) {
+    final dailyBills = makeDailyBillList(pagination.items);
+    return LoadMoreListView.separated(
+      itemBuilder:
           (BuildContext context, int index) =>
-              Container(color: Colors.white, height: 12),
+              DailyBillTile(dailyBills[index]),
+      separatorBuilder:
+          (BuildContext context, int index) => const SizedBox(height: 16),
+      itemCount: dailyBills.length,
+      hasMoreItem: pagination.hasMoreItems,
+      loadMoreWidget: const LoadMoreTile(),
+      onLoadMore: () => ref.read(billPaginationProvider.notifier).loadMore(),
+      onRefresh: () => ref.refresh(billPaginationProvider.future),
     );
   }
 }
+
+// class _OrderList extends ConsumerWidget {
+//   const _OrderList();
+
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) {
+//     final asyncPagination = ref.watch(orderPaginationProvider);
+//     return switch (asyncPagination) {
+//       AsyncData(value: final pagination) =>
+//         pagination.items.isEmpty
+//             ? const BlankView()
+//             : _listView(ref, pagination),
+//       AsyncValue(isLoading: true) => const LoadingView(),
+//       AsyncValue(:final error) => ErrorView(
+//         error: error,
+//         onPressed: () {
+//           ref.invalidate(orderPaginationProvider);
+//         },
+//       ),
+//     };
+//   }
+
+//   Widget _listView(WidgetRef ref, Pagination<Order> pagination) =>
+//       LoadMoreListView.separated(
+//         itemBuilder:
+//             (BuildContext context, int index) =>
+//                 OrderTile(pagination.items[index]),
+//         separatorBuilder:
+//             (BuildContext context, int index) => const SizedBox(height: 16),
+//         itemCount: pagination.items.length,
+//         hasMoreItem: pagination.hasMoreItems,
+//         loadMoreWidget: const LoadMoreTile(),
+//         onLoadMore: () => ref.read(orderPaginationProvider.notifier).loadMore(),
+//         onRefresh: () => ref.refresh(orderPaginationProvider.future),
+//       );
+// }

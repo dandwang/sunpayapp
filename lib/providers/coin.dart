@@ -5,7 +5,7 @@ import '../utils/logger.dart';
 
 part 'coin.g.dart';
 
-enum SelectedCoinFamilies { general, khqrReceive }
+enum SelectedCoinFamilies { general, khqrReceive, billHistory }
 
 @riverpod
 class SelectedCoin extends _$SelectedCoin {

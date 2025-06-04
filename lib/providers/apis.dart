@@ -7,7 +7,9 @@ import 'package:sunpay/models/customer_service.dart';
 import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/providers/access_token.dart';
 
+import '../models/advertisement.dart';
 import '../models/asset.dart';
+import '../models/bill.dart';
 import '../models/order.dart' show Order;
 import '../models/paginations.dart';
 import '../models/product.dart';
@@ -27,10 +29,11 @@ Future<String> apiSignup(Ref ref, SignupParams params) async {
 @riverpod
 Future<String> apiLogin(Ref ref, SigninParams params) async {
   final dio = ref.watch(dioProvider);
-  final path = params.password != null
-    ? '/entrance/login'
-    : '/entrance/loginByVerifyCode';
-  final response = await dio.post(path, data: params.toJson(),);
+  final path =
+      params.password != null
+          ? '/entrance/login'
+          : '/entrance/loginByVerifyCode';
+  final response = await dio.post(path, data: params.toJson());
   final data = response.data['data'];
   return data['token'];
 }
@@ -52,44 +55,75 @@ Future<List<Asset>> apiGetAssetList(Ref ref) async {
 }
 
 @riverpod
-Future<Pagination<Product>> apiGetProductPagination(
-  Ref ref, {
-  required int pageNumber,
-  required int pageSize,
-}) async {
+Future<Advertisement> apiGetAdvertisement(Ref ref) async {
   final dio = ref.watch(dioProvider);
-  final limit = pageSize;
-  final skip = (pageNumber - 1) * pageSize;
-  final response = await dio.get(
-    '/products',
-    queryParameters: {'limit': limit, 'skip': skip},
+  final response = await dio.post(
+    '/mini/bill/queryBillPage',
+    data: {'pageIndex': 1, 'pageSize': 10, 'type': 2},
   );
-  return Pagination<Product>.fromJson(
+  final pagination = Pagination<Advertisement>.fromJson(
     response.data,
-    (json) => Product.fromJson(json as Map<String, dynamic>),
-    'products',
+    (json) => Advertisement.fromJson(json as Map<String, dynamic>),
   );
+  return pagination.items[0];
 }
 
 @riverpod
-Future<Pagination<Order>> apiGetOrderPagination(
+Future<Pagination<BillItem>> apiGetBillPagination(
   Ref ref, {
   required int pageNumber,
   required int pageSize,
 }) async {
   final dio = ref.watch(dioProvider);
-  final limit = pageSize;
-  final skip = (pageNumber - 1) * pageSize;
-  final response = await dio.get(
-    '/products',
-    queryParameters: {'limit': limit, 'skip': skip},
+  final response = await dio.post(
+    '/mini/bill/queryBillPage',
+    data: {'pageIndex': pageNumber, 'pageSize': pageSize},
   );
-  return Pagination<Order>.fromJson(
+  return Pagination<BillItem>.fromJson(
     response.data,
-    (json) => Order.fromJson(json as Map<String, dynamic>),
-    'products',
+    (json) => BillItem.fromJson(json as Map<String, dynamic>),
   );
 }
+
+// @riverpod
+// Future<Pagination<Product>> apiGetProductPagination(
+//   Ref ref, {
+//   required int pageNumber,
+//   required int pageSize,
+// }) async {
+//   final dio = ref.watch(dioProvider);
+//   final limit = pageSize;
+//   final skip = (pageNumber - 1) * pageSize;
+//   final response = await dio.get(
+//     '/products',
+//     queryParameters: {'limit': limit, 'skip': skip},
+//   );
+//   return Pagination<Product>.fromJson(
+//     response.data,
+//     (json) => Product.fromJson(json as Map<String, dynamic>),
+//     'products',
+//   );
+// }
+
+// @riverpod
+// Future<Pagination<Order>> apiGetOrderPagination(
+//   Ref ref, {
+//   required int pageNumber,
+//   required int pageSize,
+// }) async {
+//   final dio = ref.watch(dioProvider);
+//   final limit = pageSize;
+//   final skip = (pageNumber - 1) * pageSize;
+//   final response = await dio.get(
+//     '/products',
+//     queryParameters: {'limit': limit, 'skip': skip},
+//   );
+//   return Pagination<Order>.fromJson(
+//     response.data,
+//     (json) => Order.fromJson(json as Map<String, dynamic>),
+//     'products',
+//   );
+// }
 
 @riverpod
 Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
@@ -102,7 +136,7 @@ Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
 @riverpod
 Future<String> apiGetBalance(Ref ref, String coin) async {
   final dio = ref.read(dioProvider);
-  final response = await dio.post('/user/balance', data: { 'symbol': coin,});
+  final response = await dio.post('/user/balance', data: {'symbol': coin});
   return response.data['data']['balance'];
 }
 
@@ -150,7 +184,7 @@ Future<void> apiUniqueName(Ref ref, String userName) async {
 }
 
 /// 重置密码
-/// 
+///
 /// ```
 /// options: {
 ///   "loginPassword": "",
@@ -169,7 +203,7 @@ Future<void> apiResetPassword(Ref ref, Map options) async {
 Future<void> apiSetPassword(Ref ref, String password) async {
   final dio = ref.read(dioProvider);
   await dio.post(
-    '/user/center/updateLoginPassword', 
+    '/user/center/updateLoginPassword',
     data: {'newLoginPassword': password},
   );
 }
@@ -207,14 +241,15 @@ Future<List<CustomerService>> apiGetCustomerServices(Ref ref) async {
 
 /// 查询账号是否设置过密码
 @riverpod
-Future<bool> apiCheckPasswordExisted(Ref ref, {
+Future<bool> apiCheckPasswordExisted(
+  Ref ref, {
   required String telCode,
-  required String telNo
+  required String telNo,
 }) async {
   final dio = ref.read(dioProvider);
   final respone = await dio.post(
-    '/entrance/check/set/loginPassword', 
-    data: { 'mobileArea': telCode, 'mobileNo': telNo, },
+    '/entrance/check/set/loginPassword',
+    data: {'mobileArea': telCode, 'mobileNo': telNo},
   );
   return respone.data['data']['existLoginPassword'];
 }
@@ -232,7 +267,8 @@ Future<bool> apiCheckPinCodeExisted(Ref ref, String token) async {
 
 /// 设置用户名与登录密码
 @riverpod
-Future<void> apiSetNameAndPassword(Ref ref, {
+Future<void> apiSetNameAndPassword(
+  Ref ref, {
   required String userName,
   required String password,
   required String token,
@@ -242,8 +278,8 @@ Future<void> apiSetNameAndPassword(Ref ref, {
     ..options = uniqueDio.options
     ..options.headers['app-token'] = token;
   await dio.post(
-    '/user/center/setLoginPassword', 
-    data: { 'userName': userName, 'loginPassword': password, },
+    '/user/center/setLoginPassword',
+    data: {'userName': userName, 'loginPassword': password},
   );
 }
 

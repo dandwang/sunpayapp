@@ -49,9 +49,9 @@ class OrderTile extends StatelessWidget {
 }
 
 class DailyBillTile extends StatelessWidget {
-  final DailyBill bill;
+  final DailyBill dailyBill;
 
-  const DailyBillTile(this.bill, {super.key});
+  const DailyBillTile(this.dailyBill, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -60,12 +60,12 @@ class DailyBillTile extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           alignment: Alignment.centerLeft,
-          child: const Text('2025/05/06'),
+          child: Text('${dailyBill.date}'),
         ),
         Column(
           children: [
-            for (var item in bill.items)
-              ListTile(title: Text(item.title ?? 'no title')),
+            for (var item in dailyBill.items)
+              ListTile(title: Text(item.description)),
           ],
         ),
       ],
@@ -101,7 +101,6 @@ class AssetTile extends StatelessWidget {
               valueListenable: _showBalanceNotifier,
               builder: (_, showBalance, _) {
                 return ListTile(
-                  // title: Text(showBalance ? asset.balance ?? '--' : '******'),
                   title: Text.rich(
                     TextSpan(
                       text: '余额：',
@@ -111,7 +110,7 @@ class AssetTile extends StatelessWidget {
                       ),
                       children: [
                         TextSpan(
-                          text: asset.balance,
+                          text: showBalance ? asset.balance ?? '--' : '******',
                           style: makeTextStyle(
                             fontSize: 24,
                             weight: AppFontWeight.medium,

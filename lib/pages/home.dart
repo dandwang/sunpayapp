@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/routes.dart';
+import 'package:sunpay/widgets/images.dart';
 import 'package:sunpay/widgets/tiles.dart';
 
 import '../common/utils/text.dart';
@@ -260,13 +262,18 @@ class _Banner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
+    print('ad $ad');
     return Container(
       margin: const EdgeInsets.all(16),
       child: AspectRatio(
         aspectRatio: 3 / 1,
         child: FittedBox(
           fit: BoxFit.fill,
-          child: Image.asset('assets/asset_background.png'),
+          child:
+              ad != null
+                  ? UriImage(ad.imageUrl)
+                  : Image.asset('assets/asset_background.png'),
         ),
       ),
     );

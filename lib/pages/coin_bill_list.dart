@@ -13,18 +13,18 @@ class CoinBillListPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dailyBills = [
-      DailyBill(items: [BillItem(title: 'taobao'), BillItem(title: 'douyin')]),
-      DailyBill(items: [BillItem(title: 'bank 1'), BillItem(title: 'bank 2')]),
-      DailyBill(
-        items: [BillItem(title: 'taobao 1'), BillItem(title: 'douyin 1')],
-      ),
-      DailyBill(items: [BillItem(title: 'bank 1'), BillItem(title: 'bank 2')]),
-      DailyBill(
-        items: [BillItem(title: 'taobao 2'), BillItem(title: 'douyin 2')],
-      ),
-      DailyBill(items: [BillItem(title: 'bank 1'), BillItem(title: 'bank 2')]),
-    ];
+    // final dailyBills = [
+    //   DailyBill(items: [BillItem(title: 'taobao'), BillItem(title: 'douyin')]),
+    //   DailyBill(items: [BillItem(title: 'bank 1'), BillItem(title: 'bank 2')]),
+    //   DailyBill(
+    //     items: [BillItem(title: 'taobao 1'), BillItem(title: 'douyin 1')],
+    //   ),
+    //   DailyBill(items: [BillItem(title: 'bank 1'), BillItem(title: 'bank 2')]),
+    //   DailyBill(
+    //     items: [BillItem(title: 'taobao 2'), BillItem(title: 'douyin 2')],
+    //   ),
+    //   DailyBill(items: [BillItem(title: 'bank 1'), BillItem(title: 'bank 2')]),
+    // ];
     print(MediaQuery.of(context).viewPadding);
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -109,7 +109,7 @@ class CoinBillListPage extends ConsumerWidget {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: BillListView(dailyBills: dailyBills),
+                // child: BillListView(dailyBills: dailyBills),
               ),
             ),
           ],
