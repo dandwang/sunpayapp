@@ -148,13 +148,8 @@ Future<void> apiUniqueName(Ref ref, String userName) async {
   await dio.post('/entrance/verifyUserName', data: {'userName': userName});
 }
 
-<<<<<<< HEAD
 /// 重置密码
 /// 
-=======
-/// 重制密码
-///
->>>>>>> 365a5fd (me asset list)
 /// ```
 /// options: {
 ///   "loginPassword": "",
@@ -204,7 +199,6 @@ Future<void> apiPinCodeVerify(
 @riverpod
 Future<CustomerServices> apiGetCustomerServices(Ref ref) async {
   final dio = ref.read(dioProvider);
-<<<<<<< HEAD
   final response = await dio.post('/user/center/getCustomer');
   final data = response.data['data'];
   return CustomerServices.from(data);
@@ -246,9 +240,3 @@ Future<void> apiSetPinCode(Ref ref, String code) async {
     data: { 'payPassword': code, },
   );
 }
-=======
-  final response = await dio.post('/customer/service/queryList');
-  final data = response.data['data'] as List;
-  return data.map((e) => CustomerService.from(e)).toList();
-}
->>>>>>> 365a5fd (me asset list)
