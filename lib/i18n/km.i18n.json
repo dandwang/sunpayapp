@@ -10,6 +10,11 @@
     "select": "",
     "submit": ""
   },
+  "customerService": {
+    "call": "",
+    "chat": "",
+    "self": ""
+  },
   "forgetPassword": {
     "pPhoneNumber": "",
     "phoneNumber": "",
@@ -118,10 +123,5 @@
     "hintText": "$number",
     "resend": "",
     "self": ""
-  },
-  "customerService": {
-    "self": "",
-    "call": "",
-    "chat": ""
   }
 }

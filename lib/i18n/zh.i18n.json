@@ -10,6 +10,11 @@
     "select": "选择",
     "submit": "提交"
   },
+  "customerService": {
+    "call": "电话联系",
+    "chat": "联系客服",
+    "self": "客服中心"
+  },
   "forgetPassword": {
     "pPhoneNumber": "输入手机号",
     "phoneNumber": "手机号",
@@ -118,10 +123,5 @@
     "hintText": "请注意发送到 $number 手机号的信息",
     "resend": "重新发送",
     "self": "验证码"
-  },
-  "customerService": {
-    "self": "客服中心",
-    "call": "电话联系",
-    "chat": "联系客服"
   }
 }

@@ -10,6 +10,11 @@
     "select": "Select",
     "submit": "Submit"
   },
+  "customerService": {
+    "call": "Call Us",
+    "chat": "Support Chat",
+    "self": ""
+  },
   "forgetPassword": {
     "pPhoneNumber": "Enter phone number",
     "phoneNumber": "Phone Number",
@@ -118,10 +123,5 @@
     "hintText": "Please check the phone $number SMS information",
     "resend": "Resend",
     "self": "Verification Code"
-  },
-  "customerService": {
-    "self": "",
-    "call": "Call Us",
-    "chat": "Support Chat"
   }
 }
