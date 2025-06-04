@@ -9,6 +9,7 @@ import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/tiles.dart';
 import 'package:sunpay/widgets/wrappers.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/utils/text.dart';
 import '../models/coin.dart';
@@ -246,6 +247,12 @@ class LanguageSheet extends ConsumerWidget {
 class ContactUsSheet extends StatelessWidget {
   const ContactUsSheet({super.key});
 
+  onCall(String telNo) async {
+    launchUrlString(telNo);
+  }
+
+  onChat() async {}
+
   @override
   Widget build(BuildContext context) {
     Widget child = Column(
@@ -269,13 +276,19 @@ class ContactUsSheet extends StatelessWidget {
         const SizedBox(height: 15),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
-          child: makeText('Call Us', color: Colors.blue[600]),
-          onPressed: () {},
+          child: makeText(
+            t.customerService.call, 
+            color: Colors.blue[600],
+          ),
+          onPressed: () => onCall('telNo'),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
-          child: makeText('Chat with us', color: Colors.blue[600]),
-          onPressed: () {},
+          child: makeText(
+            t.customerService.chat, 
+            color: Colors.blue[600],
+          ),
+          onPressed: () => onChat(),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         const SizedBox(height: 24),
@@ -354,7 +367,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
         ),
         Container(
           width: double.infinity,
-          margin: EdgeInsets.symmetric(horizontal: 16),
+          margin: const EdgeInsets.symmetric(horizontal: 16),
           child: ActionButton(text: '确定', onPressed: () {
             Navigator.of(context).pop(_inputNumberNotifier.value);
           }),

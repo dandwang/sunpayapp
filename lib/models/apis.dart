@@ -35,15 +35,20 @@ class SigninParams {
   SigninParams({
     required this.telCode,
     required this.telNo,
-    required this.password
+    this.password,
+    this.smsCode
   });
   final String telCode;
   final String telNo;
-  final String password;
+  final String? password;
+  final String? smsCode;
 
   Map toJson() {
     return {
-      'loginPassword': password,
+      if (password != null)
+        'loginPassword': password,
+      if (smsCode != null)
+        'verifyCode': smsCode,
       'mobileArea': telCode,
       'mobileNo': telNo,
     };
@@ -53,32 +58,8 @@ class SigninParams {
 class SignupParams extends SigninParams {
   SignupParams({
     required super.telCode, 
-    required super.telNo, 
-    required super.password,
-    required this.userName,
-    required this.verifyCode
+    required super.telNo,
+    super.password,
+    super.smsCode
   });
-  final String userName;
-  final String verifyCode;
-
-  factory SignupParams.from(Map object) {
-    return SignupParams(
-      telCode: object['mobileArea'], 
-      telNo: object['mobileNo'], 
-      password: object['userLoginPassword'], 
-      userName: object['userName'], 
-      verifyCode: object['verifyCode']
-    );
-  }
-  
-  @override
-  Map toJson() {
-    return {
-      'mobileArea': telCode,
-      'mobileNo': telNo,
-      'userLoginPassword': password,
-      'userName': userName,
-      'verifyCode': verifyCode,
-    };
-  }
 }

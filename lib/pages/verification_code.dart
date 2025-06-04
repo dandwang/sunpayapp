@@ -1,49 +1,55 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:quiver/async.dart';
 import 'package:sunpay/common/extensions/duration.dart';
-import 'package:sunpay/common/providers/countdown.dart';
 import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/cupertino_keyboard.dart';
 import 'package:sunpay/widgets/sms_verify.dart';
 import 'package:sunpay/widgets/views.dart';
 
 mixin _Providers {
   InputProvider get codeProvider => inputProvider(InputFamilies.verificationCode);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.setNameLoading);
 }
 
 /// 验证码页面
 /// 
-/// [routeChain] 路由链, 验证成功后读取第一个路由进行跳转, 跳转时会继续将剩余
-/// 的路由传入下一个页面
+/// [telCode] 区号
 /// 
-/// 验证码页面验证成功后会将[phoneNumber]和[code]合并传给extra字段,
-/// ```
-/// extra: {
-///   'routeChain': routeChain
-///   'telCode': telCode,
-///   'telNumber': telNumber,
-///   'code': verificationCode
-/// }
-/// ```
-class VerificationCodePage extends StatelessWidget {
-  const VerificationCodePage({ 
-    super.key,
+/// [telNo]   手机号
+/// 
+/// 验证码验证成功后退出并返回当前验证码, 失败后停留页面不返回
+Future<String?> showVerificationCodePage(BuildContext context, {
+  required String telCode,
+  required String telNo,
+  Future<bool> Function(String)? syncCallAfterVerified,
+  bool isMaterial = false,
+}) async {
+  final page = _VerificationCodePage(
+    telCode: telCode, 
+    telNo: telNo,
+    syncCallAfterVerified: syncCallAfterVerified,
+  );
+  final Route<String> route = isMaterial
+    ? MaterialPageRoute(builder: (_) => page)
+    : CupertinoPageRoute(builder: (route) => page);
+  return Navigator.of(context).push(route);
+}
+
+class _VerificationCodePage extends StatelessWidget {
+  const _VerificationCodePage({ 
     required this.telCode,
     required this.telNo,
-    required this.routeChain
+    this.syncCallAfterVerified,
   });
   final String telCode;
   final String telNo;
-  final List<AppRoute> routeChain;
+  final Future<bool> Function(String)? syncCallAfterVerified;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +60,11 @@ class VerificationCodePage extends StatelessWidget {
           const SizedBox(height: 40),
           _VerificationCodeText(telCode: telCode, telNo: telNo,),
           const SizedBox(height: 30),
-          _Inputs(telCode: telCode, telNo: telNo, routeChain: routeChain,),
+          _Inputs(
+            telCode: telCode, 
+            telNo: telNo,
+            syncCallAfterVerified: syncCallAfterVerified,
+          ),
           const SizedBox(height: 5),
           _Coundown(telCode: telCode, telNo: telNo,),
         ],
@@ -113,9 +123,9 @@ class _Inputs extends _ConsumerWidget {
   const _Inputs({
     required super.telCode,
     required super.telNo,
-    required this.routeChain,
+    this.syncCallAfterVerified,
   });
-  final List<AppRoute> routeChain;
+  final Future<bool> Function(String)? syncCallAfterVerified;
 
   onVerify(WidgetRef ref) async {
     final code = ref.read(codeProvider);
@@ -125,31 +135,20 @@ class _Inputs extends _ConsumerWidget {
       'verifyCode': code,
     };
     try {
+      ref.read(loadingProvider.notifier).set(true);
       await ref.read(apiVerifySmsCodeProvider(data).future);
-      var nextRoute = routeChain.removeAt(0);
-      String? pinCode;
-      if (nextRoute == AppRoute.pinCodeVerify) {
-        pinCode = await showPinCodeVerify(
-          ref.context, 
-          telCode: telCode, 
-          telNo: telNo,
-        );
-        if (pinCode == null || routeChain.isEmpty) {
-          ref.context.pop();
+      if (syncCallAfterVerified != null) {
+        final succeed = await syncCallAfterVerified?.call(code);
+        if (succeed != true) {
+          ref.read(loadingProvider.notifier).set(false);
           return;
         }
-        nextRoute = routeChain.removeAt(0);
       }
-      ref.context.pushReplacementNamed(
-        nextRoute.name, 
-        extra: {
-          ...data,
-          'payPassword': pinCode,
-          'routeChain': routeChain
-        },
-      );
+      ref.read(loadingProvider.notifier).set(false);
+      Navigator.of(ref.context).pop(code);
     } catch (e) {
       showToast('$e');
+      ref.read(loadingProvider.notifier).set(false);
       ref.read(codeProvider.notifier).set('');
     }
   }
@@ -162,6 +161,7 @@ class _Inputs extends _ConsumerWidget {
       }
     });
     final text = ref.watch(codeProvider);
+    final loading = ref.watch(loadingProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 11),
       child: Row(
@@ -173,7 +173,7 @@ class _Inputs extends _ConsumerWidget {
                 ? null
                 : (index < text.length ? text[index] : null),
               hasFocus: text.length == index,
-              error: false,
+              loading: loading,
             ),
           );
         }),
@@ -288,11 +288,11 @@ class _InputTile extends StatelessWidget {
   const _InputTile({ 
     this.char, 
     this.hasFocus = false,
-    this.error = false
+    this.loading = false
   });
   final String? char;
   final bool hasFocus;
-  final bool error;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
@@ -300,11 +300,10 @@ class _InputTile extends StatelessWidget {
       aspectRatio: 1,
       child: Container(
         decoration: BoxDecoration(
-          color: hasFocus ? AppColors.primary.withValues(alpha: 0.1) : AppColors.greyF6,
+          color: loading 
+            ? AppColors.greyBB
+            : (hasFocus ? AppColors.primary.withValues(alpha: 0.1) : AppColors.greyF6),
           borderRadius: BorderRadius.circular(6),
-          border: error
-            ? Border.all(color: const Color(0xFFD70000))
-            : (hasFocus ? Border.all(color: AppColors.primary) : null),
         ),
         child: char != null
           ? Center(child: Text(char!, style: const TextStyle(fontSize: 22),),)

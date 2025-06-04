@@ -7,7 +7,6 @@ import 'package:sunpay/providers/kyc.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/sheets.dart';
 import 'package:sunpay/widgets/views.dart';
 
 import '../utils/colors.dart';
@@ -607,7 +606,7 @@ class _SubmitButton extends ConsumerWidget {
     return StateButton(
       label: t.common.submit,
       state: state,
-      onPressed: disabled ? null : () {},
+      onPressed: disabled ? null : () => onSubmitted(ref),
     );
   }
 }
@@ -889,7 +888,7 @@ class _ImageSourcePickerView extends StatelessWidget {
           leading: Image.asset('assets/image_source_gallery.png'),
           title: Text(t.kyc.gallery),
           onTap: () {
-            Navigator.of(context, rootNavigator: true).pop(ImageSource.camera);
+            Navigator.of(context, rootNavigator: true).pop(ImageSource.gallery);
           },
         ),
         const SizedBox(height: 24,),

@@ -7,7 +7,6 @@ import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/lock_screen_authentication.dart';
-import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/pin_code_input.dart';
 
 /// 验证PIN码

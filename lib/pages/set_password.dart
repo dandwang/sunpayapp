@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/views.dart';
 
@@ -20,11 +17,20 @@ mixin _Providers {
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.setPasswordLoading);
 }
 
-class SetPasswordPage extends StatelessWidget {
-  const SetPasswordPage({
-    super.key,
-    this.options
-  });
+/// 设置用户名与密码
+/// 
+/// options: 'mobileArea', 'mobileNo', 'payPassword'
+/// 
+/// [options] 为空时, 调用更新密码接口 '/user/center/updateLoginPassword'
+///           不为空时, 调用充值密码接口 '/password/forgetPassword'
+Future<bool?> showPasswordSetting(BuildContext context, [Map? options]) async {
+  final page = _SetPasswordPage(options: options,);
+  final route = MaterialPageRoute<bool>(builder: (_) => page,);
+  return await Navigator.of(context).push(route);
+}
+
+class _SetPasswordPage extends StatelessWidget {
+  const _SetPasswordPage({ this.options });
   final Map? options;
 
   @override
@@ -139,15 +145,16 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       showToast(t.setPassword.notEqual);
       return;
     }
-    final data = {
-      ...?options,
-      'loginPassword': pwd,
-    };
     try {
       ref.read(loadingProvider.notifier).set(true);
-      await ref.read(apiResetPasswordProvider(data).future);
+      if (options != null) {
+        final data = { ...?options, 'loginPassword': pwd, };
+        await ref.read(apiResetPasswordProvider(data).future);
+      } else {
+        await ref.read(apiSetPasswordProvider(pwd).future);
+      }
       showToast(t.setPassword.succeed);
-      ref.context.goNamed(AppRoute.login.name);
+      Navigator.of(ref.context).pop(true);
     } catch (e) {
       showToast('$e');
       ref.read(loadingProvider.notifier).set(false);

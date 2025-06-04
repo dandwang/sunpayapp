@@ -1,9 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/apis.dart';
-import 'package:sunpay/providers/me.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
@@ -23,26 +21,15 @@ enum PinCodeTwiceMode {
   other
 }
 
-/// 两次PIN码输入
-Future<T?> showEnterPinCodeTwice<T>(BuildContext context, {
-  required PinCodeTwiceMode mode,
-  Map? options,
-}) async {
-  final route = CupertinoPageRoute<T>(builder: (_) {
-    return _EnterPinCodeTwicePage<T>(options: options, mode: mode,);
-  });
-  return Navigator.of(context).push<T>(route);
+/// 设置PIN码
+Future<bool?> showPinCodeSetting(BuildContext context) async {
+  final route = MaterialPageRoute<bool>(builder: (_) => const _SetPinCodePage(),);
+  return await Navigator.of(context).push(route);
 }
 
 /// 设置PIN码
-class _EnterPinCodeTwicePage<T> extends ConsumerWidget with _Providers {
-  const _EnterPinCodeTwicePage({
-    super.key,
-    this.options,
-    required this.mode,
-  });
-  final PinCodeTwiceMode mode;
-  final Map? options;
+class _SetPinCodePage extends ConsumerWidget with _Providers {
+  const _SetPinCodePage();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -76,7 +63,7 @@ class _EnterPinCodeTwicePage<T> extends ConsumerWidget with _Providers {
                 const Spacer(),
                 _ErrorText(),
                 const SizedBox(height: 10,),
-                _SubmitButton<T>(options: options, mode: mode,),
+                const _SubmitButton(),
                 const SizedBox(height: 60,)
               ],
             ),
@@ -167,10 +154,8 @@ class _ErrorText extends ConsumerWidget with _Providers {
   }
 }
 
-class _SubmitButton<T> extends ConsumerWidget with _Providers {
-  const _SubmitButton({ this.options, required this.mode });
-  final Map? options;
-  final PinCodeTwiceMode mode;
+class _SubmitButton extends ConsumerWidget with _Providers {
+  const _SubmitButton();
 
   onSubmit(WidgetRef ref) async {
     final isSecondTimes = ref.read(isSecondInputProvider);
@@ -184,23 +169,13 @@ class _SubmitButton<T> extends ConsumerWidget with _Providers {
       ref.read(errorProvider.notifier).set(t.pinCodeTwice.notEqual);
       return;
     }
-    switch (mode) {
-      case PinCodeTwiceMode.signup:
-        try {
-          ref.read(loadingProvider.notifier).set(true);
-          final data = {
-            'pinCode': secondInput,
-            ...?options
-          };
-          final params = SignupParams.from(data);
-          await ref.read(meProvider.notifier).signup(params);
-        } catch (e) {
-          showToast('$e');
-          ref.read(loadingProvider.notifier).set(false);
-        }
-        break;
-      default:
-        Navigator.of(ref.context).pop(secondInput);
+    try {
+      ref.read(loadingProvider.notifier).set(true);
+      await ref.read(apiSetPinCodeProvider(secondInput).future);
+      Navigator.of(ref.context).pop(true);
+    } catch (e) {
+      ref.read(loadingProvider.notifier).set(false);
+      showToast('$e');
     }
   }
 

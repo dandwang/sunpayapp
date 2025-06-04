@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/pages/country_picker.dart';
+import 'package:sunpay/pages/pin_code_verify.dart';
+import 'package:sunpay/pages/set_password.dart';
+import 'package:sunpay/pages/verification_code.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
@@ -111,14 +114,31 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (verified != true) {
         return;
       }
-      ref.context.pushNamed(
-        AppRoute.verificationCode.name, 
-        extra: {
-          'telCode': telCode, 
-          'telNo': telNo,
-          'routeChain': [AppRoute.pinCodeVerify, AppRoute.setPassword],
-        },
+      var code = await showVerificationCodePage(
+        ref.context,
+        telCode: telCode,
+        telNo: telNo,
       );
+      if (code == null) {
+        return;
+      }
+      code = await showPinCodeVerify(
+        ref.context,
+        telCode: telCode,
+        telNo: telNo,
+      );
+      if (code == null) {
+        return;
+      }
+      final options = {
+        'mobileArea': telCode,
+        'mobileNo': telNo,
+        'payPassword': code
+      };
+      final succeed = await showPasswordSetting(ref.context, options);
+      if (succeed == true) {
+        ref.context.goNamed(AppRoute.login.name);
+      }
     } catch (e) {
       showToast('$e');
       ref.read(loadingProvider.notifier).set(false);

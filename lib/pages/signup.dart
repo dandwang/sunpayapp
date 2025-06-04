@@ -4,16 +4,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/models/apis.dart';
 import 'package:sunpay/pages/country_picker.dart';
+import 'package:sunpay/pages/set_name.dart';
+import 'package:sunpay/pages/set_pin_code.dart';
+import 'package:sunpay/pages/verification_code.dart';
+import 'package:sunpay/providers/access_token.dart';
 import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
+import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/sms_verify.dart';
 import 'package:sunpay/widgets/views.dart';
 
 import '../providers/values.dart';
-import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 
 mixin _Providers {
@@ -70,15 +74,15 @@ class SignupPage extends StatelessWidget with SignMixin {
 class _SignupLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Image.asset('assets/sign_logo.png'),
-          TitleTile(context.t.sign.signup),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Image.asset('assets/sign_logo.png'),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          child: TitleTile(context.t.sign.signup),
+        ),
+      ],
     );
   }
 }
@@ -184,14 +188,30 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (verified != true) {
         return;
       }
-      ref.context.pushNamed(
-        AppRoute.verificationCode.name,
-        extra: {
-          'telCode': telCode,
-          'telNo': telNo,
-          'routeChain': [AppRoute.setName],
-        },
+      await showVerificationCodePage(
+        ref.context, 
+        telCode: telCode, 
+        telNo: telNo,
+        syncCallAfterVerified: (smsCode) async {
+          try {
+            final params = SignupParams(telCode: telCode, telNo: telNo, smsCode: smsCode);
+            final token = await ref.read(apiSignupProvider(params).future);
+            ref.read(accessTokenProvider.notifier).set(token);
+            return true;
+          } catch (e) {
+            showToast('$e');
+            return false;
+          }
+        }
       );
+      var succeed = await showNameSetting(ref.context);
+      if (succeed != true) {
+        return;
+      }
+      succeed = await showPinCodeSetting(ref.context);
+      if (succeed == true) {
+        ref.context.goNamed(AppRoute.home.name);
+      }
     } catch (e) {
       showToast('$e');
       ref.read(loadingProvider.notifier).set(false);

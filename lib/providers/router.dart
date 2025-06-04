@@ -323,49 +323,11 @@ GoRoute _signRoute = GoRoute(
       path: '/${AppRoute.signup.name}',
       builder: (context, state) => const SignupPage(),
       pageBuilder: (_, __) => const CupertinoPage(child: SignupPage()),
-      routes: [
-        GoRoute(
-          name: AppRoute.setName.name,
-          path: '/${AppRoute.setName.name}',
-          pageBuilder: (_, state) {
-            final data = state.extra as Map;
-            return CupertinoPage(
-              child: SetNamePage(
-                telCode: data['mobileArea'],
-                telNo: data['mobileNo'],
-                verificationCode: data['verifyCode']!,
-              ),
-            );
-          },
-        ),
-      ],
     ),
     GoRoute(
       name: AppRoute.forgotPassword.name,
       path: '/${AppRoute.forgotPassword.name}',
       builder: (context, state) => const ForgotPasswordPage(),
-    ),
-    GoRoute(
-      name: AppRoute.setPassword.name,
-      path: '/${AppRoute.setPassword.name}',
-      builder:
-          (context, state) => SetPasswordPage(options: state.extra as Map?),
-    ),
-
-    /// Use [context.pushName] instead of [context.goName]
-    GoRoute(
-      name: AppRoute.verificationCode.name,
-      path: '/${AppRoute.verificationCode.name}',
-      pageBuilder: (_, state) {
-        final data = state.extra as Map;
-        return CupertinoPage(
-          child: VerificationCodePage(
-            telCode: data['mobileArea'],
-            telNo: data['mobileNo'],
-            routeChain: data['routeChain'],
-          ),
-        );
-      },
     ),
   ],
 );

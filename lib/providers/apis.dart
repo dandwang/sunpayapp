@@ -24,7 +24,10 @@ Future<String> apiSignup(Ref ref, SignupParams params) async {
 @riverpod
 Future<String> apiLogin(Ref ref, SigninParams params) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.post('/entrance/login', data: params.toJson(),);
+  final path = params.password != null
+    ? '/entrance/login'
+    : '/entrance/loginByVerifyCode';
+  final response = await dio.post(path, data: params.toJson(),);
   final data = response.data['data'];
   return data['token'];
 }
@@ -87,8 +90,9 @@ Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
 
 @riverpod
 Future<String> apiGetBalance(Ref ref, String coin) async {
-  await Future.delayed(const Duration(seconds: 3));
-  return '10000';
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/user/balance', data: { 'symbol': coin,});
+  return response.data['data']['balance'];
 }
 
 /// 查询用户是否存在
@@ -130,7 +134,7 @@ Future<void> apiUniqueName(Ref ref, String userName) async {
   await dio.post('/entrance/verifyUserName', data: { 'userName': userName, });
 }
 
-/// 重制密码
+/// 重置密码
 /// 
 /// ```
 /// options: {
@@ -144,6 +148,15 @@ Future<void> apiUniqueName(Ref ref, String userName) async {
 Future<void> apiResetPassword(Ref ref, Map options) async {
   final dio = ref.read(dioProvider);
   await dio.post('/password/forgetPassword', data: options);
+}
+
+@riverpod
+Future<void> apiSetPassword(Ref ref, String password) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/user/center/updateLoginPassword', 
+    data: {'newLoginPassword': password},
+  );
 }
 
 /// 验证PIN码
@@ -170,9 +183,46 @@ Future<void> apiPinCodeVerify(Ref ref, {
 
 /// 获取所有客服
 @riverpod
-Future<List<CustomerService>> apiGetCustomerServices(Ref ref) async {
+Future<CustomerServices> apiGetCustomerServices(Ref ref) async {
   final dio = ref.read(dioProvider);
-  final response = await dio.post('/customer/service/queryList');
-  final data = response.data['data'] as List;
-  return data.map((e) => CustomerService.from(e)).toList();
+  final response = await dio.post('/user/center/getCustomer');
+  final data = response.data['data'];
+  return CustomerServices.from(data);
+}
+
+/// 查询账号是否设置过密码
+@riverpod
+Future<bool> apiCheckPasswordExisted(Ref ref, {
+  required String telCode,
+  required String telNo
+}) async {
+  final dio = ref.read(dioProvider);
+  final respone = await dio.post(
+    '/entrance/check/set/loginPassword', 
+    data: { 'mobileArea': telCode, 'mobileNo': telNo, },
+  );
+  return respone.data['data']['existLoginPassword'];
+}
+
+/// 设置用户名与登录密码
+@riverpod
+Future<void> apiSetNameAndPassword(Ref ref, {
+  required String userName,
+  required String password,
+}) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/user/center/setLoginPassword', 
+    data: { 'userName': userName, 'loginPassword': password, },
+  );
+}
+
+/// 设置PIN码
+@riverpod
+Future<void> apiSetPinCode(Ref ref, String code) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/user/center/setPayPassword', 
+    data: { 'payPassword': code, },
+  );
 }

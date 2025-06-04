@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/apis.dart';
-import 'package:sunpay/pages/pin_code_twice.dart';
 import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/buttons.dart';
@@ -18,16 +15,14 @@ mixin _Providers {
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.setNameLoading);
 }
 
-class SetNamePage extends StatelessWidget {
-  const SetNamePage({ 
-    super.key,
-    required this.telCode,
-    required this.telNo,
-    required this.verificationCode
-  });
-  final String telCode;
-  final String telNo;
-  final String verificationCode;
+/// 设置用户名与密码
+Future<bool?> showNameSetting(BuildContext context) async {
+  final route = MaterialPageRoute<bool>(builder: (_) => const _SetNamePage(),);
+  return await Navigator.of(context).push(route);
+}
+
+class _SetNamePage extends StatelessWidget {
+  const _SetNamePage();
 
   @override
   Widget build(BuildContext context) {
@@ -54,11 +49,7 @@ class SetNamePage extends StatelessWidget {
               _NameInput(),
               _PasswordInput(),
               const SizedBox(height: 40),
-              _SubmitButton(
-                telCode: telCode,
-                telNo: telNo,
-                verificationCode: verificationCode,
-              ),
+              _SubmitButton(),
             ],
           ),
         ),
@@ -108,14 +99,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  _SubmitButton({
-    required this.telCode,
-    required this.telNo,
-    required this.verificationCode,
-  });
-  final String telCode;
-  final String telNo;
-  final String verificationCode;
+  _SubmitButton();
 
   onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -127,16 +111,11 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     try {
       ref.read(loadingProvider.notifier).set(true);
       await ref.read(apiUniqueNameProvider(name).future);
-      ref.read(loadingProvider.notifier).set(true);
-      final data = {
-        'mobileArea': telCode,
-        'mobileNo': telNo,
-        'userName': name,
-        'userLoginPassword': password,
-        'verifyCode': verificationCode,
-      };
-      final params = SignupParams.from(data);
-      await ref.read(meProvider.notifier).signup(params);
+      await ref.read(apiSetNameAndPasswordProvider(
+        userName: name, 
+        password: password,
+      ).future);
+      Navigator.of(ref.context).pop(true);
     } catch (e) {
       showToast('$e');
       ref.read(loadingProvider.notifier).set(false);

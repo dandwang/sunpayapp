@@ -118,5 +118,10 @@
     "hintText": "Please check the phone $number SMS information",
     "resend": "Resend",
     "self": "Verification Code"
+  },
+  "customerService": {
+    "self": "",
+    "call": "Call Us",
+    "chat": "Support Chat"
   }
 }

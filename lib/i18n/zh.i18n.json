@@ -118,5 +118,10 @@
     "hintText": "请注意发送到 $number 手机号的信息",
     "resend": "重新发送",
     "self": "验证码"
+  },
+  "customerService": {
+    "self": "客服中心",
+    "call": "电话咨询",
+    "chat": "联系客服"
   }
 }

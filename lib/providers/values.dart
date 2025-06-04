@@ -46,6 +46,7 @@ enum IntValueFamilies {
 enum BoolValueFamilies { 
   general, 
   userAgreementChecked,
+  signinShowPassword,
   signinPasswordVisible,
   signinLoading,
   signupLoading,
