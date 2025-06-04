@@ -20,7 +20,9 @@ import 'package:sunpay/pages/transfer_entry.dart';
 import 'package:sunpay/pages/verification_code.dart';
 
 import '../common/utils/text.dart';
+import '../models/coin.dart';
 import '../models/web.dart';
+import '../pages/asset_list.dart';
 import '../pages/contact_us.dart';
 import '../pages/edit_avatar.dart';
 import '../pages/edit_nickname.dart';
@@ -30,7 +32,7 @@ import '../pages/khqr.dart';
 import '../pages/language_settings.dart';
 import '../pages/signin.dart';
 import '../pages/me.dart';
-import '../pages/message_list.dart';
+import '../pages/bill_list.dart';
 import '../pages/order_detail.dart';
 import '../pages/order_list.dart';
 import '../pages/profile_settings.dart';
@@ -183,6 +185,12 @@ List<BottomTabBar> _bottomTabBars = [
                   (_, state) =>
                       PaymentResultPage(data: state.extra as PaymentResult),
             ),
+            GoRoute(
+              path: AppRoute.assetList.name,
+              name: AppRoute.assetList.name,
+              parentNavigatorKey: rootNavigatorKey,
+              builder: (_, state) => const AssetListPage(),
+            ),
           ],
         ),
       ],
@@ -221,9 +229,9 @@ List<BottomTabBar> _bottomTabBars = [
     branch: StatefulShellBranch(
       routes: [
         GoRoute(
-          name: AppRoute.messageList.name,
-          path: '/${AppRoute.messageList.name}',
-          builder: (context, state) => const MessageListPage(),
+          name: AppRoute.billList.name,
+          path: '/${AppRoute.billList.name}',
+          builder: (context, state) => BillListPage(coin: state.extra as Coin?),
         ),
       ],
     ),

@@ -1,9 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
+import '../models/asset.dart';
+import '../models/bill.dart';
 import '../models/order.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
@@ -39,6 +43,71 @@ class OrderTile extends StatelessWidget {
       onTap: () {
         context.pushNamed(AppRoute.orderDetail.name);
       },
+    );
+  }
+}
+
+class DailyBillTile extends StatelessWidget {
+  final DailyBill bill;
+
+  const DailyBillTile(this.bill, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          alignment: Alignment.centerLeft,
+          child: const Text('2025/05/06'),
+        ),
+        ListView(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          children: [
+            for (var item in bill.items)
+              ListTile(title: Text(item.title ?? 'no title')),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class AssetTile extends StatelessWidget {
+  final _showBalanceNotifier = ValueNotifier(false);
+
+  final Asset asset;
+
+  AssetTile(this.asset, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BoxWrapper(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          ListTile(title: Text(asset.code ?? 'no code')),
+          ValueListenableBuilder(
+            valueListenable: _showBalanceNotifier,
+            builder: (context, showBalance, _) {
+              return ListTile(
+                title: Text(showBalance? 'balance' : '******'),
+                trailing: IconButton(
+                  onPressed: () {
+                    _showBalanceNotifier.value = !showBalance;
+                  },
+                  icon: SvgPicture.asset(
+                    showBalance
+                        ? 'assets/eye_opened.svg'
+                        : 'assets/eye_closed.svg',
+                  ),
+                ),
+              );
+            }
+          ),
+        ],
+      ),
     );
   }
 }

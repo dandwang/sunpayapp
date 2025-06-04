@@ -1,7 +1,11 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/utils/colors.dart';
+
+import '../models/bill.dart';
+import 'tiles.dart';
 
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
@@ -17,11 +21,12 @@ class BlankView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Container(
+      alignment: const Alignment(0, -0.2),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
-        children: [Icon(Icons.sentiment_dissatisfied), Text('无内容')],
+        children: [Image.asset('assets/blank_view.png'), Text('内容为空')],
       ),
     );
   }
@@ -49,7 +54,7 @@ class ErrorView extends StatelessWidget {
 }
 
 class TitleTile extends StatelessWidget {
-  const TitleTile(this.value, { super.key });
+  const TitleTile(this.value, {super.key});
   final String value;
 
   @override
@@ -77,7 +82,7 @@ class TitleTile extends StatelessWidget {
 }
 
 /// 该控件支持标题, 不支持定制样式
-/// 
+///
 /// ```
 /// +-------------------------------+----
 /// |[title]                        | 25
@@ -102,46 +107,47 @@ class TextInputView extends StatelessWidget {
     this.ignoreError = false,
     this.keyboardType,
     this.textInputAction,
-    required this.onChanged
+    required this.onChanged,
   });
+
   /// Geometry
   final EdgeInsetsGeometry? margin;
+
   /// Strings
   final String? title;
   final String placeholder;
   final String? initialValue;
   final String? errorText;
+
   /// Widgets
   final Widget? leading;
   final Widget? trailing;
+
   /// Others
   final bool readOnly;
   final bool obscureText;
   final bool ignoreError;
   final TextInputAction? textInputAction;
   final TextInputType? keyboardType;
+
   /// Callbacks
   final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
-    final greyTextStyle = textStyle?.copyWith(
-      color: AppColors.grey8F
-    );
+    final greyTextStyle = textStyle?.copyWith(color: AppColors.grey8F);
 
     Widget child = Container(
       height: 44,
       decoration: BoxDecoration(
         color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),
-        border: errorText != null
-          ? Border.all(color: Colors.red)
-          : null
+        border: errorText != null ? Border.all(color: Colors.red) : null,
       ),
       padding: EdgeInsets.only(
         left: leading != null ? 0 : 12,
-        right: trailing != null ? 0 : 12
+        right: trailing != null ? 0 : 12,
       ),
       child: Row(
         children: [
@@ -161,10 +167,7 @@ class TextInputView extends StatelessWidget {
               padding: EdgeInsets.zero,
             ),
           ),
-          if (trailing != null) 
-            trailing!
-          else
-            const SizedBox(width: 5,)
+          if (trailing != null) trailing! else const SizedBox(width: 5),
         ],
       ),
     );
@@ -172,33 +175,33 @@ class TextInputView extends StatelessWidget {
     child = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (title != null) 
-          SizedBox(
-            height: 25, 
-            child: Text(title!, style: textStyle),
-          ),
+        if (title != null)
+          SizedBox(height: 25, child: Text(title!, style: textStyle)),
         child,
         if (!ignoreError)
           SizedBox(
             height: 20,
             width: double.infinity,
-            child: errorText != null 
-            ? Text(
-                errorText!,
-                style: textStyle?.copyWith(fontSize: 12, color: Colors.red),
-                textAlign: TextAlign.right,
-              )
-            : null,
+            child:
+                errorText != null
+                    ? Text(
+                      errorText!,
+                      style: textStyle?.copyWith(
+                        fontSize: 12,
+                        color: Colors.red,
+                      ),
+                      textAlign: TextAlign.right,
+                    )
+                    : null,
           ),
       ],
     );
     if (margin != null) {
-      child = Padding(padding: margin!, child: child,);
+      child = Padding(padding: margin!, child: child);
     }
     return child;
   }
 }
-
 
 /// 选择视图
 /// +----------------------------------+
@@ -215,16 +218,20 @@ class SelectorView extends StatelessWidget {
     required this.placeholder,
     this.value,
     this.leading,
-    this.onTap
+    this.onTap,
   });
+
   /// Geometry
   final EdgeInsetsGeometry? margin;
+
   /// Strings
   final String? title;
   final String placeholder;
   final String? value;
+
   /// Widgets
   final Widget? leading;
+
   /// Callbacks
   final VoidCallback? onTap;
 
@@ -233,7 +240,7 @@ class SelectorView extends StatelessWidget {
     var textStyle = Theme.of(context).textTheme.bodyMedium;
     var greyTextStyle = textStyle;
     if (value == null || value!.isEmpty) {
-      greyTextStyle = greyTextStyle?.copyWith(color: AppColors.grey8F,);
+      greyTextStyle = greyTextStyle?.copyWith(color: AppColors.grey8F);
     }
 
     var text = value;
@@ -251,18 +258,11 @@ class SelectorView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          if (leading != null)
-            leading!,
-          if (leading != null)
-            const SizedBox(width: 5,),
-          Expanded(
-            child: Text(
-              text!,
-              style: greyTextStyle,
-            ),
-          ),
+          if (leading != null) leading!,
+          if (leading != null) const SizedBox(width: 5),
+          Expanded(child: Text(text!, style: greyTextStyle)),
           if (onTap != null)
-            const Icon(Icons.arrow_drop_down, color: Color(0xFFA3A3A3),),
+            const Icon(Icons.arrow_drop_down, color: Color(0xFFA3A3A3)),
         ],
       ),
     );
@@ -270,21 +270,38 @@ class SelectorView extends StatelessWidget {
       child = CupertinoButton(
         padding: EdgeInsets.zero,
         onPressed: onTap,
-        child: child, 
+        child: child,
       );
     }
 
     child = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (title != null) 
-          SizedBox(height: 25, child: Text(title!, style: textStyle),),
+        if (title != null)
+          SizedBox(height: 25, child: Text(title!, style: textStyle)),
         child,
       ],
     );
     if (margin != null) {
-      child = Padding(padding: margin!, child: child,);
+      child = Padding(padding: margin!, child: child);
     }
     return child;
+  }
+}
+
+class BillListView extends ConsumerWidget {
+  final List<DailyBill> dailyBills;
+
+  const BillListView({super.key, required this.dailyBills});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ListView.separated(
+      itemCount: dailyBills.length,
+      itemBuilder: (context, i) => DailyBillTile(dailyBills[i]),
+      separatorBuilder:
+          (BuildContext context, int index) =>
+              Container(color: Colors.white, height: 12),
+    );
   }
 }

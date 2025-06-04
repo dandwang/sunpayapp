@@ -100,7 +100,7 @@ class _Asset extends ConsumerWidget {
                 padding: const EdgeInsets.only(top: 8),
                 child: TextButton(
                   onPressed: () {
-                    // context.goNamed(AppRoute.receiveQrCode.name);
+                    context.goNamed(AppRoute.assetList.name);
                   },
                   child: Row(
                     children: [
