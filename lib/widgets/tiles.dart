@@ -3,6 +3,7 @@ import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/widgets/images.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
@@ -85,19 +86,49 @@ class AssetTile extends StatelessWidget {
       onTap: () {
         context.pushNamed(
           AppRoute.coinBillList.name,
-          extra: asset.toCoin(),
+          pathParameters: {AppRoutePathParameter.symbol.name: asset.symbol},
         );
       },
       child: BoxWrapper(
         margin: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
-            ListTile(title: Text(asset.code ?? 'no code')),
+            ListTile(
+              leading: UriImage(asset.icon, size: 36),
+              title: Text(asset.symbol),
+            ),
             ValueListenableBuilder(
               valueListenable: _showBalanceNotifier,
               builder: (_, showBalance, _) {
                 return ListTile(
-                  title: Text(showBalance ? 'balance' : '******'),
+                  // title: Text(showBalance ? asset.balance ?? '--' : '******'),
+                  title: Text.rich(
+                    TextSpan(
+                      text: '余额：',
+                      style: makeTextStyle(
+                        size: AppFontSize.medium,
+                        weight: AppFontWeight.medium,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: asset.balance,
+                          style: makeTextStyle(
+                            fontSize: 24,
+                            weight: AppFontWeight.medium,
+                          ),
+                        ),
+                        const WidgetSpan(child: SizedBox(width: 4)),
+                        TextSpan(
+                          text: asset.symbol,
+                          style: makeTextStyle(
+                            color: AppColors.grey21.withAlpha(128),
+                            size: AppFontSize.medium,
+                            weight: AppFontWeight.normal,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   trailing: IconButton(
                     onPressed: () {
                       _showBalanceNotifier.value = !showBalance;

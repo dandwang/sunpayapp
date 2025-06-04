@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/models/apis.dart';
@@ -5,6 +6,7 @@ import 'package:sunpay/models/customer_service.dart';
 import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/providers/access_token.dart';
 
+import '../models/asset.dart';
 import '../models/order.dart' show Order;
 import '../models/paginations.dart';
 import '../models/product.dart';
@@ -38,6 +40,14 @@ Future<User> apiGetMe(Ref ref) async {
   final response = await dio.get('/user/center/findOne');
   final data = response.data['data'];
   return User.fromJson(data);
+}
+
+@riverpod
+Future<List<Asset>> apiGetAssetList(Ref ref) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post('/currency/assetInfoList');
+  final data = response.data['data'] as List;
+  return data.map((e) => Asset.fromJson(e)).toList();
 }
 
 @riverpod
@@ -97,12 +107,16 @@ Future<String> apiGetBalance(Ref ref, String coin) async {
 
 /// 查询用户是否存在
 @riverpod
-Future<void> apiCheckUserExist(Ref ref, {
+Future<void> apiCheckUserExist(
+  Ref ref, {
   required String telCode,
-  required String telNo
+  required String telNo,
 }) async {
   final dio = ref.read(dioProvider);
-  await dio.post('/entrance/check/exist', data: { 'mobileArea': telCode, 'mobileNo': telNo, });
+  await dio.post(
+    '/entrance/check/exist',
+    data: {'mobileArea': telCode, 'mobileNo': telNo},
+  );
 }
 
 /// 获取验证码
@@ -113,9 +127,9 @@ Future<void> apiGetSmsCode(Ref ref, Map options) async {
 }
 
 /// 验证验证码是否正确
-/// 
+///
 /// ```
-/// options: { 
+/// options: {
 ///   'mobileArea': '',
 ///   'mobileNo': '',
 ///   'verifyCode': '',
@@ -131,11 +145,16 @@ Future<void> apiVerifySmsCode(Ref ref, Map options) async {
 @riverpod
 Future<void> apiUniqueName(Ref ref, String userName) async {
   final dio = ref.read(dioProvider);
-  await dio.post('/entrance/verifyUserName', data: { 'userName': userName, });
+  await dio.post('/entrance/verifyUserName', data: {'userName': userName});
 }
 
+<<<<<<< HEAD
 /// 重置密码
 /// 
+=======
+/// 重制密码
+///
+>>>>>>> 365a5fd (me asset list)
 /// ```
 /// options: {
 ///   "loginPassword": "",
@@ -161,21 +180,21 @@ Future<void> apiSetPassword(Ref ref, String password) async {
 
 /// 验证PIN码
 @riverpod
-Future<void> apiPinCodeVerify(Ref ref, {
+Future<void> apiPinCodeVerify(
+  Ref ref, {
   String? telCode,
   String? telNo,
-  required String code
+  required String code,
 }) async {
   final token = ref.read(accessTokenProvider);
-  final path = (token != null)
-    ? '/user/center/checkCommonPinCode'
-    : '/password/checkPinCode';
+  final path =
+      (token != null)
+          ? '/user/center/checkCommonPinCode'
+          : '/password/checkPinCode';
   final options = {
     'payPassword': code,
-    if (telCode != null && telCode.isNotEmpty)
-      'mobileArea': telCode,
-    if (telNo != null && telNo.isNotEmpty)
-      'mobileNo': telNo,
+    if (telCode != null && telCode.isNotEmpty) 'mobileArea': telCode,
+    if (telNo != null && telNo.isNotEmpty) 'mobileNo': telNo,
   };
   final dio = ref.read(dioProvider);
   await dio.post(path, data: options);
@@ -185,6 +204,7 @@ Future<void> apiPinCodeVerify(Ref ref, {
 @riverpod
 Future<CustomerServices> apiGetCustomerServices(Ref ref) async {
   final dio = ref.read(dioProvider);
+<<<<<<< HEAD
   final response = await dio.post('/user/center/getCustomer');
   final data = response.data['data'];
   return CustomerServices.from(data);
@@ -226,3 +246,9 @@ Future<void> apiSetPinCode(Ref ref, String code) async {
     data: { 'payPassword': code, },
   );
 }
+=======
+  final response = await dio.post('/customer/service/queryList');
+  final data = response.data['data'] as List;
+  return data.map((e) => CustomerService.from(e)).toList();
+}
+>>>>>>> 365a5fd (me asset list)

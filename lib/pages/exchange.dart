@@ -77,7 +77,7 @@ class _SelectInCoin extends ConsumerWidget with _Providers {
       leading: coin != null
         ? SizedBox(height: 25, child: Image.asset(coin.icon!),)
         : null,
-      value: coin?.code,
+      value: coin?.symbol,
       placeholder: t.common.select,
       onTap: () => onCoinPick(ref),
     );
@@ -87,7 +87,7 @@ class _SelectInCoin extends ConsumerWidget with _Providers {
 class _SelectOutCoin extends ConsumerWidget with _Providers {
   onCoinPick(WidgetRef ref) async {
     final excludeCoin = ref.read(exchangeInCoinProvider);
-    final coins = switch (excludeCoin?.code) {
+    final coins = switch (excludeCoin?.symbol) {
       'USD' => [Coin.khr],
       'KHR' => [Coin.usd],
       _ => [Coin.khr, Coin.usd]
@@ -110,13 +110,13 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
     final coin = ref.watch(exchangeOutCoinProvider);
     final balance = switch (coin) {
       null => null,
-      _ => ref.watch(apiGetBalanceProvider(coin.code!))
+      _ => ref.watch(apiGetBalanceProvider(coin.symbol))
     };
     final balanceView = switch (balance) {
       null => null,
       AsyncValue(isLoading: true) => const CupertinoActivityIndicator(radius: 8,),
       AsyncData(:final value) => Text(
-        '余额: $value ${coin!.code}',
+        '余额: $value ${coin!.symbol}',
         style: const TextStyle(color: AppColors.grey8F),
       ),
       AsyncValue() => IconButton(
@@ -134,7 +134,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
           leading: coin != null
             ? SizedBox(height: 25, child: Image.asset(coin.icon!),)
             : null,
-          value: coin?.code,
+          value: coin?.symbol,
           placeholder: t.common.select,
           onTap: () => onCoinPick(ref),
         ),

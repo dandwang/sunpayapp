@@ -8,8 +8,8 @@ import '../utils/colors.dart';
 import '../widgets/views.dart';
 
 class CoinBillListPage extends ConsumerWidget {
-  final Coin coin;
-  const CoinBillListPage({super.key, required this.coin});
+  final String symbol;
+  const CoinBillListPage({super.key, required this.symbol});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

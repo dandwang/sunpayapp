@@ -140,7 +140,7 @@ class _CoinSwitcher extends ConsumerWidget with TransferMixin {
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(coinProvider(initCoin));
     final switchThumbnail = AnimatedAlign(
-      alignment: Alignment(coin.code == 'USD' ? -1 : 1, 0), 
+      alignment: Alignment(coin.symbol == 'USD' ? -1 : 1, 0), 
       duration: const Duration(milliseconds: 200),
       child: FractionallySizedBox(
         widthFactor: 0.5,
@@ -154,8 +154,8 @@ class _CoinSwitcher extends ConsumerWidget with TransferMixin {
     );
     final coinsView = Row(
       children: [
-        Expanded(child: coinTile(ref, isUsd: true, selected: coin.code == 'USD',),),
-        Expanded(child: coinTile(ref, isUsd: false, selected: coin.code == 'KHR',),),
+        Expanded(child: coinTile(ref, isUsd: true, selected: coin.symbol == 'USD',),),
+        Expanded(child: coinTile(ref, isUsd: false, selected: coin.symbol == 'KHR',),),
       ],
     );
     Widget child = Container(
@@ -345,7 +345,7 @@ class _CoinPickButton extends StatelessWidget {
           Image.asset(coin.icon!, height: 25),
           const SizedBox(width: 5),
           Text(
-            coin.code!,
+            coin.symbol,
             style: const TextStyle(color: AppColors.grey8F, fontSize: 14),
           ),
           const Icon(Icons.arrow_drop_down, color: AppColors.greyBB),

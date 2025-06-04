@@ -143,7 +143,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
           builder:
               (context, coin, _) => _tile(
                 widget.coins[index],
-                coin?.code == widget.coins[index].code,
+                coin?.symbol == widget.coins[index].symbol,
               ),
         ),
     separatorBuilder:
@@ -159,7 +159,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
         Navigator.of(context).pop(coin);
       },
       leading: UriImage(coin.icon, size: 36),
-      title: Text(coin.code ?? ''),
+      title: Text(coin.symbol),
       trailing: Image.asset(
         isSelected ? 'assets/checked.png' : 'assets/unchecked.png',
       ),
@@ -338,7 +338,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 children: [
                   const TextSpan(text: ' '),
                   TextSpan(
-                    text: selectedCoin.code,
+                    text: selectedCoin.symbol,
                     style: makeTextStyle(
                       size: AppFontSize.medium,
                       weight: AppFontWeight.normal,

@@ -143,7 +143,7 @@ class _CoinSelector extends ConsumerWidget {
     return SelectorView(
       title: '选择付款币种',
       placeholder: 'Select',
-      value: coin?.code,
+      value: coin?.symbol,
       onTap: () => onCoinPick(ref),
     );
   }

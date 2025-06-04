@@ -106,7 +106,7 @@ class _QrCode extends ConsumerWidget {
                       children: [
                         const TextSpan(text: ' '),
                         TextSpan(
-                          text: selectedCoin.code,
+                          text: selectedCoin.symbol,
                           style: makeTextStyle(
                             size: AppFontSize.medium,
                             weight: AppFontWeight.normal,

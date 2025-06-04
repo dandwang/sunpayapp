@@ -34,3 +34,5 @@ enum AppRoute {
   recharge,
   khqr,
 }
+
+enum AppRoutePathParameter { id, symbol }

@@ -85,9 +85,12 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(
         name: AppRoute.coinBillList.name,
-        path: '/${AppRoute.coinBillList.name}',
+        path:
+            '/${AppRoute.coinBillList.name}/:${AppRoutePathParameter.symbol.name}',
         builder:
-            (context, state) => CoinBillListPage(coin: state.extra as Coin),
+            (context, state) => CoinBillListPage(
+              symbol: state.pathParameters[AppRoutePathParameter.symbol.name]!,
+            ),
       ),
       StatefulShellRoute.indexedStack(
         builder:
