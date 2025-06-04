@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/coin.dart';
@@ -9,15 +8,18 @@ import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/models/recharge.dart';
 import 'package:sunpay/pages/payment_process.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
+import 'package:sunpay/providers/apis.dart';
+import 'package:sunpay/providers/pay_crypto.dart';
 import 'package:sunpay/providers/recharge.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/routes.dart';
+import 'package:sunpay/utils/pay_crypto.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/sheets.dart';
 import 'package:sunpay/widgets/views.dart';
+import 'package:decimal/decimal.dart';
 
 // mixin _Providers {
 //   InputProvider get telNoProvider => inputProvider(InputFamilies.rechargePhoneNumber);
@@ -58,6 +60,7 @@ class RechargePage extends ConsumerWidget {
       ),
       AsyncValue(:final error) => Center(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('$error', style: const TextStyle().small().grey8F(),),
             FilledButton.icon(
@@ -113,9 +116,10 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
     return TextInputView(
       title: 'Mobile Number',
       placeholder: 'Enter', 
-      errorText: error,
+      errorText: error.isEmpty ? null : error,
+      maxLength: 10,
       onChanged: (text) {
-        ref.read(telCodeProvider.notifier).set(text);
+        ref.read(telNoProvider.notifier).set(text);
       },
     );
   }
@@ -154,7 +158,7 @@ class _AmountSelector extends ConsumerWidget with _Providers {
   final RechargeModel data;
 
   onProductPick(WidgetRef ref) async {
-    final telNo = ref.watch(telCodeProvider);
+    final telNo = ref.watch(telNoProvider);
     final selectedProduct = ref.read(selectedRechargeProductProvider);
     if (!telNo.startsWith('0') && telNo.length < 2) {
       return;
@@ -186,8 +190,8 @@ class _AmountSelector extends ConsumerWidget with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(telCodeProvider, (_, code) {
-      final telNo = ref.watch(telCodeProvider);
+    ref.listen(telNoProvider, (_, code) {
+      final telNo = ref.watch(telNoProvider);
       final selectedProduct = ref.read(selectedRechargeProductProvider);
       if (selectedProduct == null) {
         return;
@@ -258,29 +262,56 @@ class _AddToFavorite extends ConsumerWidget with _Providers {
 }
 
 /// Summary
-class _Summary extends ConsumerWidget {
+class _Summary extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
+    final currencies = ref.watch(apiGetCurrenciesProvider).valueOrNull;
+    final coin = ref.watch(rechargeCoinProvider);
+    final product = ref.watch(selectedRechargeProductProvider);
+    String billAmount = '--';
+    String rate = '--';
+    if (coin != null && product != null && currencies != null) {
+      final index = currencies.indexWhere((e) => e.currency == coin.code);
+      if (index >= 0) {
+        rate = '1 USD = ${currencies[index].liveRate} ${coin.code}';
+        final amount1 = Decimal.parse(product.amount);
+        final amount2 = Decimal.parse(currencies[index].liveRate);
+        billAmount = '${(amount1 * amount2).toString()} ${coin.code}';
+      }
+    }
     Widget child = Column(
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('摘要', style: textTheme.bodyLarge,),
-        const _SummaryTile(
+        _SummaryTile(
           isPrimary: false, 
-          title: '付款金额: ', 
-          subtitle: '--'
+          title: '充值金额: ', 
+          subtitle: product != null 
+            ? '${product.amount} ${product.coin}' 
+            : '--',
         ),
-        const _SummaryTile(
-          isPrimary: false, 
-          title: '手续费: ', 
-          subtitle: '--'
-        ),
-        const _SummaryTile(
+        if (coin != null && coin.code != product?.coin)
+          Column(
+            spacing: 10,
+            children: [
+              _SummaryTile(
+                isPrimary: false, 
+                title: '付款金额: ', 
+                subtitle: billAmount
+              ),
+              _SummaryTile(
+                isPrimary: false, 
+                title: '汇率: ', 
+                subtitle: rate
+              ),
+            ],
+          ),
+        _SummaryTile(
           isPrimary: true, 
           title: 'Debit Amount:', 
-          subtitle: '--'
+          subtitle: billAmount
         ),
       ],
     );
@@ -294,15 +325,38 @@ class _Summary extends ConsumerWidget {
 class _SubmitButton extends ConsumerWidget with _Providers {
 
   onSubmit(WidgetRef ref) async {
-    final phoneNumber = ref.read(telCodeProvider);
-    final verified = await showPinCodeVerify(ref.context);
-    if (verified == true) {
+    final telNo = ref.read(telNoProvider);
+    final coin = ref.read(rechargeCoinProvider);
+    final product = ref.read(selectedRechargeProductProvider);
+    final pinCode = await showPinCodeVerify(ref.context);
+    if (pinCode != null) {
       showPaymentProcess(
         context: ref.context, 
-        accountId: phoneNumber, 
+        accountId: telNo, 
         asyncPayment: () async {
-          await Future.delayed(const Duration(seconds: 3));
-          return RechargeResult(orderId: '123', status: PaymentStatus.succeed);
+          String? orderId;
+          try {
+            final data = {
+              'mobileArea': '+855',
+              'mobileNo': telNo,
+              'payCurrency': coin?.code,
+              'productId': product!.id
+            };
+            var order = await ref.read(createRechargeOrderProvider(data).future);
+            orderId = order['orderNo'];
+            final cryptoObj = PayCrypto();
+            await ref.read(guardSafeProvider(cryptoObj).future);
+            order['clientSign'] = cryptoObj.sign(order['clientSign']);
+            order['payPassword'] = pinCode;
+            await ref.read(payRechargeOrderProvider(order).future);
+            return await ref.read(getRechargeOrderProvider(order['orderNo']).future);
+          } catch (e) {
+            showToast('$e');
+            return RechargeResult(
+              orderId: orderId ?? telNo, 
+              status: PaymentStatus.failed,
+            );
+          }
         }
       );
     }
@@ -310,9 +364,18 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final telNo = ref.watch(telNoProvider);
+    final coin = ref.watch(rechargeCoinProvider);
+    final product = ref.watch(selectedRechargeProductProvider);
+    var state = coin == null || product == null
+      ? ButtonState.disabled
+      : ButtonState.enabled;
+    if (telNo.length < 6) {
+      state = ButtonState.disabled;
+    }
     return StateButton(
       label: 'Pay now', 
-      state: ButtonState.enabled,
+      state: state,
       onPressed: () => onSubmit(ref),
     );
   }
@@ -347,7 +410,7 @@ class _SummaryTile extends StatelessWidget {
 }
 
 mixin _Providers {
-  InputProvider get telCodeProvider => inputProvider(InputFamilies.confirmPassword);
+  InputProvider get telNoProvider => inputProvider(InputFamilies.rechargePhoneNumber);
   StringValueProvider get errorProvider => stringValueProvider(StringValueFamilies.rechargeError);
   InputProvider get favoriteRemarkProvider => inputProvider(InputFamilies.remark);
   BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueFamilies.addFavorite);
@@ -387,7 +450,7 @@ class _ProductSheet extends ConsumerWidget {
           child: Wrap(
             spacing: 10,
             runSpacing: 10,
-            children: List.generate(10, (index) {
+            children: List.generate(products.length, (index) {
               return _ProductTile(
                 products[index], 
                 selected: selected,
@@ -443,7 +506,7 @@ class _ProductTile extends StatelessWidget {
           ),
           child: Center(
             child: Text(
-              '${product.amount} ${product.coin}', 
+              '\$ ${product.amount}', 
               style: const TextStyle().medium().colored(
                 isSelected ? Colors.white : Colors.black,
               ),

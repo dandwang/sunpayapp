@@ -1,6 +1,6 @@
 #!/bin/zsh
 
-APP_NAME="7Pay"
+APP_NAME="Sunpay"
 
 # 参数校验框架
 TYPE=${1:-}

@@ -36,6 +36,7 @@ Dio dio(Ref ref) {
   }, fireImmediately: true);
   dio.options.baseUrl = _baseURL;
   dio.options.contentType = Headers.jsonContentType;
+  dio.options.headers['equipmentId'] = '1';
   dio.interceptors.add(
     QueuedInterceptorsWrapper(
       onResponse: (response, handler) {

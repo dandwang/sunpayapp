@@ -23,15 +23,7 @@ class _ContactUsButton extends ConsumerWidget {
   const _ContactUsButton();
 
   onTap(WidgetRef ref) async {
-    try {
-      final customers = await ref.read(apiGetCustomerServicesProvider.future);
-      showSheet(
-        ref.context, 
-        builder: (_) => const ContactUsSheet()
-      );
-    } catch (e) {
-      showToast('$e') ;
-    }
+    showSheet(ref.context, builder: (_) => const ContactUsSheet());
   }
 
   @override

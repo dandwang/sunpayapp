@@ -121,7 +121,7 @@
   },
   "customerService": {
     "self": "客服中心",
-    "call": "电话咨询",
+    "call": "电话联系",
     "chat": "联系客服"
   }
 }

@@ -274,6 +274,9 @@ class _Keyboard extends ConsumerWidget with _Providers {
         ref.read(codeProvider.notifier).set(text + char);
       }, 
       onBackspace: () {
+        if (ref.read(loadingProvider)) {
+          return;
+        }
         final text = ref.read(codeProvider);
         if (text.isEmpty) {
           return;

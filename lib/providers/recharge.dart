@@ -11,9 +11,35 @@ Future<RechargeModel> fetchRechargeConfig(Ref ref) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
     '/recharge/support/config',
-    data: {'countryId': '1'},
+    data: {'countryId': '2'},
   );
   return RechargeModel.from(response.data['data']);
+}
+
+@riverpod
+Future<Map> createRechargeOrder(Ref ref, Map data) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/recharge/order/create', data: data);
+  return response.data['data'];
+}
+
+@riverpod
+Future<void> payRechargeOrder(Ref ref, Map data) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/recharge/pay', 
+    data: { ...data, 'equipmentId': '1', },
+  );
+}
+
+@riverpod
+Future<RechargeResult> getRechargeOrder(Ref ref, String orderId) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/recharge/detail', 
+    data: {'orderNo': orderId,},
+  );
+  return RechargeResult.from(response.data['data']);
 }
 
 @riverpod

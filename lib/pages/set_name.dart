@@ -16,13 +16,17 @@ mixin _Providers {
 }
 
 /// 设置用户名与密码
-Future<bool?> showNameSetting(BuildContext context) async {
-  final route = MaterialPageRoute<bool>(builder: (_) => const _SetNamePage(),);
+Future<bool?> showNameSetting(BuildContext context, {
+  required String token
+}) async {
+  final page = _SetNamePage(token: token,);
+  final route = MaterialPageRoute<bool>(builder: (_) => page,);
   return await Navigator.of(context).push(route);
 }
 
 class _SetNamePage extends StatelessWidget {
-  const _SetNamePage();
+  const _SetNamePage({ required this.token });
+  final String token;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +53,7 @@ class _SetNamePage extends StatelessWidget {
               _NameInput(),
               _PasswordInput(),
               const SizedBox(height: 40),
-              _SubmitButton(),
+              _SubmitButton(token: token,),
             ],
           ),
         ),
@@ -99,7 +103,8 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  _SubmitButton();
+  const _SubmitButton({ required this.token, });
+  final String token;
 
   onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -114,6 +119,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       await ref.read(apiSetNameAndPasswordProvider(
         userName: name, 
         password: password,
+        token: token
       ).future);
       Navigator.of(ref.context).pop(true);
     } catch (e) {

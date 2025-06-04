@@ -21,22 +21,26 @@ class PaymentResultPage extends StatelessWidget {
         backgroundColor: AppColors.greyF8,
       ),
       backgroundColor: AppColors.greyF8,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            _ContentView(data: data,),
-            if (data.status == PaymentStatus.succeed)
-              _ExtraButtons(),
-            StateButton(
-              label: t.common.done, 
-              state: ButtonState.enabled,
-              onPressed: () {
-                context.pop();
-              },
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: _ContentView(data: data,),
             ),
-          ],
-        ),
-      ),
+          ),
+          if (data.status == PaymentStatus.succeed)
+            _ExtraButtons(),
+          const SizedBox(height: 15,),
+          StateButton(
+            label: t.common.done,
+            state: ButtonState.enabled,
+            onPressed: () {
+              context.pop();
+            },
+          ),
+          const SizedBox(height: 24,),
+        ],
+      )
     );
   }
 }
@@ -67,28 +71,7 @@ class _ContentView extends StatelessWidget {
           style: const TextStyle(fontSize: 20, color: AppColors.text,),
         ),
         const SizedBox(height: 15,),
-        const SizedBox(
-          height: 42,
-          child: Row(
-            spacing: 5,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                '-100', 
-                style: TextStyle(
-                  fontSize: 34, 
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600
-                ),
-              ),
-              Text(
-                'USD', 
-                style: TextStyle(fontSize: 16, color: AppColors.grey8F,),
-              ),
-            ],
-          ),
-        ),
+        data.amountView,
       ],
     );
     child = Column(

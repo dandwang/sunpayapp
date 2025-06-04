@@ -1,21 +1,21 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../models/customer_service.dart';
 import '../i18n/strings.g.dart';
 
-showCustomerService(BuildContext context, List<CustomerService> items) {
-  final page = _CustomerServicePage(items: items);
+showCustomerService(BuildContext context) {
+  final page = const _CustomerServicePage();
   final route = CupertinoPageRoute(builder: (_) => page,);
   Navigator.of(context).push(route);
 }
 
 class _CustomerServicePage extends StatelessWidget {
-  const _CustomerServicePage({ required this.items });
-  final List<CustomerService> items;
+  const _CustomerServicePage();
 
   @override
   Widget build(BuildContext context) {
@@ -26,12 +26,10 @@ class _CustomerServicePage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            AspectRatio(
-              aspectRatio: 1, 
-              child: Image.asset('assets/sign_logo.png'),
-            ),
-            const SizedBox(height: 10,),
-            Expanded(child: _ServicesListView(items: items,),),
+            const SizedBox(height: 24, width: double.infinity,),
+            Image.asset('assets/sign_logo.png'),
+            const SizedBox(height: 34,),
+            Expanded(child: _ServicesListView(),),
           ],
         )
       ),
@@ -41,19 +39,23 @@ class _CustomerServicePage extends StatelessWidget {
 
 /// list of servicers
 class _ServicesListView extends ConsumerWidget {
-  const _ServicesListView({ required this.items });
-  final List<CustomerService> items;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ListView.separated(
-      padding: const EdgeInsets.only(top: 15),
-      itemBuilder: (context, index) {
-        return _ServicerTile(data: items[index]);
-      },
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
-      itemCount: items.length,
-    );
+    final services = ref.watch(apiGetCustomerServicesProvider);
+    return switch (services) {
+      AsyncData(:final value) => 
+        ListView.separated(
+          padding: const EdgeInsets.only(top: 15),
+          itemBuilder: (context, index) {
+            return _ServicerTile(data: value[index],);
+          }, 
+          separatorBuilder: (_, __) => const SizedBox(height: 10,), 
+          itemCount: value.length
+        ),
+      AsyncError(:final error) => Text('$error'),
+      _ => const CupertinoActivityIndicator()
+    };
   }
 }
 
@@ -63,13 +65,13 @@ class _ServicerTile extends StatelessWidget {
   final CustomerService data;
 
   onTap() async {
-    // if (data.contact.startsWith("http")) {
-    //   if (await canLaunchUrlString(data.contact)) {
-    //     launchUrlString(data.contact, mode: LaunchMode.inAppBrowserView);
-    //   }
-    // } else {
-    //   launchUrlString("https://t.me/${data.contact.replaceFirst("@", "")}");
-    // }
+    if (data.content.startsWith('http')) {
+      if (await canLaunchUrlString(data.content)) {
+        launchUrlString(data.content, mode: LaunchMode.inAppBrowserView);
+      }
+    } else {
+      launchUrlString("https://t.me/${data.content.replaceFirst("@", "")}");
+    }
   }
 
   @override
@@ -91,7 +93,7 @@ class _ServicerTile extends StatelessWidget {
           Image.asset('assets/contact_us.png'),
           Expanded(
             child: Text(
-              '客户名称', 
+              data.name, 
               style: textTheme.bodyMedium?.copyWith(
                 color: AppColors.text,
               ),

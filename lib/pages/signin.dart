@@ -11,7 +11,6 @@ import 'package:sunpay/pages/set_pin_code.dart';
 import 'package:sunpay/pages/verification_code.dart';
 import 'package:sunpay/providers/access_token.dart';
 import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';
@@ -218,6 +217,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       telCode: telCode,
     );
     if (verified == true) {
+      String? token;
       final smsCode = await showVerificationCodePage(
         ref.context,
         telCode: telCode,
@@ -229,8 +229,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             smsCode: smsCode,
           );
           try {
-            final token = await ref.read(apiLoginProvider(params).future);
-            ref.read(accessTokenProvider.notifier).set(token);
+            token = await ref.read(apiLoginProvider(params).future);
             return true;
           } catch (e) {
             return false; 
@@ -240,12 +239,13 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (smsCode == null) {
         return;
       }
-      var succeed = await showNameSetting(ref.context);
+      var succeed = await showNameSetting(ref.context, token: token!);
       if (succeed != true) {
         return;
       }
-      succeed = await showPinCodeSetting(ref.context);
+      succeed = await showPinCodeSetting(ref.context, token: token!);
       if (succeed == true) {
+        ref.read(accessTokenProvider.notifier).set(token!);
         ref.context.goNamed(AppRoute.home.name);
       }
     }
@@ -259,9 +259,20 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       telNo: telNo, 
       password: password
     );
+    String? token;
     try {
       ref.read(loadingProvider.notifier).set(true);
-      await ref.read(meProvider.notifier).login(params);
+      token = await ref.read(apiLoginProvider(params).future,);
+      final pinCodeExited = await ref.read(apiCheckPinCodeExistedProvider(token!).future);
+      ref.read(loadingProvider.notifier).set(false);
+      bool? succeed = true;
+      if (!pinCodeExited) {
+        succeed = await showPinCodeSetting(ref.context, token: token);
+      }
+      if (succeed == true) {
+        ref.read(accessTokenProvider.notifier).set(token);
+        ref.context.goNamed(AppRoute.home.name);
+      }
     } catch (e) {
       showToast('$e');
       ref.read(loadingProvider.notifier).set(false);

@@ -1,20 +1,3 @@
-class CustomerServices {
-  CustomerServices({
-    required this.telNo,
-    required this.items
-  });
-
-  final String telNo;
-  final List<CustomerService> items;
-
-  factory CustomerServices.from(Map object) {
-    return CustomerServices(
-      telNo: object[''],
-      items: object[''].map<CustomerService>((e) => CustomerService.from(e)).toList()
-    );
-  }
-}
-
 class CustomerService {
   CustomerService({
     required this.bizNo,

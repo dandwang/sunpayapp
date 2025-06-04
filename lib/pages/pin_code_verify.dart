@@ -53,14 +53,14 @@ class DefaultPinCodeContentView extends PinCodeContentView {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Text(
-            t.pinCoderVerify.title, 
+            context.t.pinCoderVerify.title, 
             style: const TextStyle(fontSize: 28, color: AppColors.text,),
           ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 67),
           child: Text(
-            t.pinCoderVerify.hintText,
+            context.t.pinCoderVerify.hintText,
             style: const TextStyle(fontSize: 14, color: AppColors.grey8F,),
             textAlign: TextAlign.center,
           ),

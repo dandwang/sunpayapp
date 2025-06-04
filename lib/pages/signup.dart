@@ -188,15 +188,16 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (verified != true) {
         return;
       }
-      await showVerificationCodePage(
+      String? token;
+      final smsCode = await showVerificationCodePage(
         ref.context, 
         telCode: telCode, 
         telNo: telNo,
         syncCallAfterVerified: (smsCode) async {
           try {
             final params = SignupParams(telCode: telCode, telNo: telNo, smsCode: smsCode);
-            final token = await ref.read(apiSignupProvider(params).future);
-            ref.read(accessTokenProvider.notifier).set(token);
+            token = await ref.read(apiSignupProvider(params).future);
+            showToast(ref.context.t.pinCodeTwice.signupSucceed);
             return true;
           } catch (e) {
             showToast('$e');
@@ -204,12 +205,16 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           }
         }
       );
-      var succeed = await showNameSetting(ref.context);
+      if (smsCode == null) {
+        return;
+      }
+      var succeed = await showNameSetting(ref.context, token: token!);
       if (succeed != true) {
         return;
       }
-      succeed = await showPinCodeSetting(ref.context);
+      succeed = await showPinCodeSetting(ref.context, token: token!);
       if (succeed == true) {
+        ref.read(accessTokenProvider.notifier).set(token!);
         ref.context.goNamed(AppRoute.home.name);
       }
     } catch (e) {

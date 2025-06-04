@@ -14,8 +14,8 @@ class CountryCode {
   });
   factory CountryCode.from(Map object) {
     return CountryCode(
-      name: object['name'],
-      code: object['code']
+      name: object['countryName'],
+      code: object['countryCode']
     );
   }
 
@@ -54,6 +54,8 @@ class _CountryPickerPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Select Area Code'),
         automaticallyImplyLeading: false,
+        forceMaterialTransparency: false,
+        surfaceTintColor: Colors.white,
         actions: const [
           CloseButton(),
           SizedBox(width: 5,),
@@ -86,7 +88,9 @@ class _SearchBar extends ConsumerWidget {
         child: Image.asset('assets/search.png'),
       ),
       placeholder: t.common.search,
-      onChanged: (text) {},
+      onChanged: (text) {
+        ref.read(inputProvider(InputFamilies.countryCode).notifier).set(text);
+      },
     );
   }
 }
@@ -132,46 +136,29 @@ class _Countries extends ConsumerWidget {
     final filters = countries.where(
       (e) => e.code.contains(keyword) || e.name.contains(keyword)
     ).toList();
-    return Column(
-      children: [
-        Flexible(
-          child: Container(
-            margin: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.greyBB),
-            ),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: List.generate(
-                  filters.length,
-                  (index) {
-                    return Column(
-                      children: [
-                        _CountryTile(
-                          country: filters[index],
-                          selected: filters[index].code == selectedCountry,
-                          showDialCode: showDialCode,
-                        ),
-                        if (index != filters.length - 1)
-                          const Divider(
-                            height: 1, 
-                            thickness: 0, 
-                            color: AppColors.greyC5,
-                            indent: 15,
-                            endIndent: 15,
-                          )
-                      ],
-                    );
-                  },
-                ),
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: List.generate(filters.length, (index) {
+          return Column(
+            children: [
+              _CountryTile(
+                country: filters[index],
+                selected: filters[index].code == selectedCountry,
+                showDialCode: showDialCode,
               ),
-            ),
-          ),
-        ),
-      ],
+              if (index != filters.length - 1)
+                const Divider(
+                  height: 1,
+                  thickness: 0,
+                  color: AppColors.greyC5,
+                  indent: 15,
+                  endIndent: 15,
+                ),
+            ],
+          );
+        }),
+      ),
     );
   }
 }

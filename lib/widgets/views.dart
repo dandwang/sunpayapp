@@ -109,6 +109,7 @@ class TextInputView extends StatelessWidget {
     this.ignoreError = false,
     this.keyboardType,
     this.textInputAction,
+    this.maxLength,
     required this.onChanged,
   });
 
@@ -131,6 +132,7 @@ class TextInputView extends StatelessWidget {
   final bool ignoreError;
   final TextInputAction? textInputAction;
   final TextInputType? keyboardType;
+  final int? maxLength;
 
   /// Callbacks
   final ValueChanged<String> onChanged;
@@ -166,6 +168,7 @@ class TextInputView extends StatelessWidget {
               clearButtonMode: OverlayVisibilityMode.editing,
               textInputAction: textInputAction,
               keyboardType: keyboardType,
+              maxLength: maxLength,
               padding: EdgeInsets.zero,
             ),
           ),

@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 enum PaymentStatus {
   processing,
   succeed,
@@ -17,12 +19,15 @@ abstract class PaymentResult {
   PaymentResult({
     required this.orderId,
     required this.status,
-    required this.type
+    required this.type,
   });
 
   final String orderId;
   final PaymentStatus status;
   final PaymentType type;
+
+  /// 金额与币种
+  Widget get amountView => throw UnimplementedError();
 
   /// Sub-class must be implemented it.
   List<LabelValue> lableValues() => throw UnimplementedError();

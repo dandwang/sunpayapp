@@ -17,7 +17,7 @@ import 'package:sunpay/widgets/buttons.dart';
 Future<void> showPaymentProcess({
   required BuildContext context,
   required String accountId,
-  required Future<PaymentResult?> Function() asyncPayment,
+  required Future<PaymentResult> Function() asyncPayment,
 }) async {
   final page = _PaymentProcessPage(
     accountId: accountId,
@@ -33,7 +33,7 @@ class _PaymentProcessPage extends StatefulWidget {
     required this.asyncPayment,
   });
   final String accountId;
-  final Future<PaymentResult?> Function() asyncPayment;
+  final Future<PaymentResult> Function() asyncPayment;
 
   @override
   State<StatefulWidget> createState() => _PaymentProcessPageState();

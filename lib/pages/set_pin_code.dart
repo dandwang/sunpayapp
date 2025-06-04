@@ -22,14 +22,18 @@ enum PinCodeTwiceMode {
 }
 
 /// 设置PIN码
-Future<bool?> showPinCodeSetting(BuildContext context) async {
-  final route = MaterialPageRoute<bool>(builder: (_) => const _SetPinCodePage(),);
+Future<bool?> showPinCodeSetting(BuildContext context, {
+  required String token,
+}) async {
+  final page = _SetPinCodePage(token: token);
+  final route = MaterialPageRoute<bool>(builder: (_) => page,);
   return await Navigator.of(context).push(route);
 }
 
 /// 设置PIN码
 class _SetPinCodePage extends ConsumerWidget with _Providers {
-  const _SetPinCodePage();
+  const _SetPinCodePage({ required this.token, });
+  final String token;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -63,7 +67,7 @@ class _SetPinCodePage extends ConsumerWidget with _Providers {
                 const Spacer(),
                 _ErrorText(),
                 const SizedBox(height: 10,),
-                const _SubmitButton(),
+                _SubmitButton(token: token),
                 const SizedBox(height: 60,)
               ],
             ),
@@ -155,7 +159,8 @@ class _ErrorText extends ConsumerWidget with _Providers {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  const _SubmitButton();
+  const _SubmitButton({ required this.token, });
+  final String token;
 
   onSubmit(WidgetRef ref) async {
     final isSecondTimes = ref.read(isSecondInputProvider);
@@ -171,7 +176,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     }
     try {
       ref.read(loadingProvider.notifier).set(true);
-      await ref.read(apiSetPinCodeProvider(secondInput).future);
+      await ref.read(apiSetPinCodeProvider(code: secondInput, token: token).future);
       Navigator.of(ref.context).pop(true);
     } catch (e) {
       ref.read(loadingProvider.notifier).set(false);

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/models/apis.dart';
+import 'package:sunpay/models/currency.dart';
 import 'package:sunpay/models/customer_service.dart';
 import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/providers/access_token.dart';
@@ -95,7 +96,7 @@ Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
   final dio = ref.read(dioProvider);
   final response = await dio.get('/pub/countryList');
   final data = response.data['data'] as List;
-  return data.map((e) => CountryCode.from(e)).toList();
+  return data.map<CountryCode>((e) => CountryCode.from(e)).toList();
 }
 
 @riverpod
@@ -197,11 +198,11 @@ Future<void> apiPinCodeVerify(
 
 /// 获取所有客服
 @riverpod
-Future<CustomerServices> apiGetCustomerServices(Ref ref) async {
+Future<List<CustomerService>> apiGetCustomerServices(Ref ref) async {
   final dio = ref.read(dioProvider);
-  final response = await dio.post('/user/center/getCustomer');
+  final response = await dio.get('/user/center/getCustomer');
   final data = response.data['data'];
-  return CustomerServices.from(data);
+  return data.map<CustomerService>((e) => CustomerService.from(e)).toList();
 }
 
 /// 查询账号是否设置过密码
@@ -218,13 +219,28 @@ Future<bool> apiCheckPasswordExisted(Ref ref, {
   return respone.data['data']['existLoginPassword'];
 }
 
+/// 查询账号是否设置过支付密码
+@riverpod
+Future<bool> apiCheckPinCodeExisted(Ref ref, String token) async {
+  final uniqueDio = ref.read(dioProvider);
+  final dio = Dio()
+    ..options = uniqueDio.options
+    ..options.headers['app-token'] = token;
+  final respone = await dio.get('/user/center/queryUserSetPassword',);
+  return respone.data['data']['existPayPassword'];
+}
+
 /// 设置用户名与登录密码
 @riverpod
 Future<void> apiSetNameAndPassword(Ref ref, {
   required String userName,
   required String password,
+  required String token,
 }) async {
-  final dio = ref.read(dioProvider);
+  final uniqueDio = ref.read(dioProvider);
+  final dio = Dio()
+    ..options = uniqueDio.options
+    ..options.headers['app-token'] = token;
   await dio.post(
     '/user/center/setLoginPassword', 
     data: { 'userName': userName, 'loginPassword': password, },
@@ -233,10 +249,23 @@ Future<void> apiSetNameAndPassword(Ref ref, {
 
 /// 设置PIN码
 @riverpod
-Future<void> apiSetPinCode(Ref ref, String code) async {
-  final dio = ref.read(dioProvider);
+Future<void> apiSetPinCode(Ref ref, {
+  required String code,
+  required String token,
+}) async {
+  final uniqueDio = ref.read(dioProvider);
+  final dio = Dio()
+    ..options = uniqueDio.options
+    ..options.headers['app-token'] = token;
   await dio.post(
     '/user/center/setPayPassword', 
     data: { 'payPassword': code, },
   );
+}
+
+@riverpod
+Future<List<Currency>> apiGetCurrencies(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/currency/list',);
+  return response.data['data'].map<Currency>((e) => Currency.fromJson(e)).toList();
 }

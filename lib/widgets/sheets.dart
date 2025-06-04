@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/buttons.dart';
@@ -195,7 +196,7 @@ class LanguageSheet extends ConsumerWidget {
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         const SizedBox(height: 10),
         ListTile(
-          leading: const CircleAvatar(radius: 18),
+          leading: Image.asset('assets/lang_en.png'),
           title: Text(context.t.languageSettings.en),
           trailing:
               language == 'en' || language == null
@@ -206,10 +207,7 @@ class LanguageSheet extends ConsumerWidget {
           },
         ),
         ListTile(
-          leading: CircleAvatar(
-            radius: 18,
-            child: Image.asset('assets/earth.png'),
-          ),
+          leading: Image.asset('assets/lang_km.png'),
           title: Text(context.t.languageSettings.km),
           trailing:
               language == 'km'
@@ -220,7 +218,7 @@ class LanguageSheet extends ConsumerWidget {
           },
         ),
         ListTile(
-          leading: const CircleAvatar(radius: 18),
+          leading: Image.asset('assets/lang_zh.png'),
           title: Text(context.t.languageSettings.zh),
           trailing:
               language == 'zh'
@@ -248,10 +246,9 @@ class ContactUsSheet extends StatelessWidget {
   const ContactUsSheet({super.key});
 
   onCall(String telNo) async {
-    launchUrlString(telNo);
+    final uri = Uri(scheme: 'tel', path: telNo);
+    launchUrlString(uri.toString());
   }
-
-  onChat() async {}
 
   @override
   Widget build(BuildContext context) {
@@ -277,10 +274,10 @@ class ContactUsSheet extends StatelessWidget {
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
           child: makeText(
-            t.customerService.call, 
+            '${t.customerService.call}(+012345678)', 
             color: Colors.blue[600],
           ),
-          onPressed: () => onCall('telNo'),
+          onPressed: () => onCall('+012345678'),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
@@ -288,7 +285,7 @@ class ContactUsSheet extends StatelessWidget {
             t.customerService.chat, 
             color: Colors.blue[600],
           ),
-          onPressed: () => onChat(),
+          onPressed: () => showCustomerService(context),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         const SizedBox(height: 24),
