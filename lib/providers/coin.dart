@@ -5,15 +5,15 @@ import '../utils/logger.dart';
 
 part 'coin.g.dart';
 
-enum SelectedCoinFamilies { general, khqrReceive, billHistory }
+enum SelectedCoinClan { general, khqrReceive, billHistory }
 
 @riverpod
 class SelectedCoin extends _$SelectedCoin {
   @override
-  Coin? build(SelectedCoinFamilies families) {
-    logRef(ref, 'SelectedCoinProvider $families');
-    return switch (families) {
-      SelectedCoinFamilies.khqrReceive => Coin.usd,
+  Coin? build(SelectedCoinClan clan) {
+    logRef(ref, 'SelectedCoinProvider $clan');
+    return switch (clan) {
+      SelectedCoinClan.khqrReceive => Coin.usd,
       _ => null,
     };
   }

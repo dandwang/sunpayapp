@@ -21,12 +21,12 @@ import '../providers/values.dart';
 import '../widgets/buttons.dart';
 
 mixin _Providers {
-  StringValueProvider get telCodeProvider => stringValueProvider(StringValueFamilies.countryCode);
-  InputProvider get telNoProvider => inputProvider(InputFamilies.loginPhoneNumber);
-  BoolValueProvider get showPasswordProvider => boolValueProvider(BoolValueFamilies.signinShowPassword);
-  InputProvider get passwordProvider => inputProvider(InputFamilies.loginPassword);
-  BoolValueProvider get passwordVisible => boolValueProvider(BoolValueFamilies.signinPasswordVisible);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.signinLoading);
+  StringValueProvider get telCodeProvider => stringValueProvider(StringValueClan.countryCode);
+  InputProvider get telNoProvider => inputProvider(InputClan.loginPhoneNumber);
+  BoolValueProvider get showPasswordProvider => boolValueProvider(BoolValueClan.signinShowPassword);
+  InputProvider get passwordProvider => inputProvider(InputClan.loginPassword);
+  BoolValueProvider get passwordVisible => boolValueProvider(BoolValueClan.signinPasswordVisible);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.signinLoading);
 }
 
 class SigninPage extends StatelessWidget with SignMixin {

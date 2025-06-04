@@ -9,10 +9,10 @@ import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/views.dart';
 
 mixin _Providers {
-  InputProvider get nameProvider => inputProvider(InputFamilies.name);
-  InputProvider get passwordProvider => inputProvider(InputFamilies.password);
-  BoolValueProvider get visibleProvider => boolValueProvider(BoolValueFamilies.setNamePasswordVisible);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.setNameLoading);
+  InputProvider get nameProvider => inputProvider(InputClan.name);
+  InputProvider get passwordProvider => inputProvider(InputClan.password);
+  BoolValueProvider get visibleProvider => boolValueProvider(BoolValueClan.setNamePasswordVisible);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.setNameLoading);
 }
 
 /// 设置用户名与密码

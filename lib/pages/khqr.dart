@@ -14,12 +14,12 @@ import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/tiles.dart';
 
-final _coinProvider = selectedCoinProvider(SelectedCoinFamilies.khqrReceive);
+final _coinProvider = selectedCoinProvider(SelectedCoinClan.khqrReceive);
 final _amountProvider = stringValueProvider(
-  StringValueFamilies.khqrReceiveAmount,
+  StringValueClan.khqrReceiveAmount,
 );
 final _viewHiddenProvider = boolValueProvider(
-  BoolValueFamilies.receiveViewHidden,
+  BoolValueClan.receiveViewHidden,
 );
 
 class KhqrPage extends ConsumerWidget {

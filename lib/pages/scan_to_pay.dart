@@ -37,7 +37,7 @@ class ScanToPayPage extends ConsumerStatefulWidget {
 }
 
 class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
-  final _remarkProvider = inputProvider(InputFamilies.remark);
+  final _remarkProvider = inputProvider(InputClan.remark);
   _Coin _selectedCoin = _Coin.khr;
 
   @override

@@ -12,9 +12,9 @@ class EditNicknamePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
-    final nicknameProvider = inputProvider(InputFamilies.editNickname);
+    final nicknameProvider = inputProvider(InputClan.editNickname);
     final nickname = ref.watch(nicknameProvider);
-    final resetProvider = stringValueProvider(StringValueFamilies.general);
+    final resetProvider = stringValueProvider(StringValueClan.general);
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(

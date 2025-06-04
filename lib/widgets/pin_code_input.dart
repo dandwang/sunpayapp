@@ -23,7 +23,7 @@ import 'package:sunpay/widgets/cupertino_keyboard.dart';
 /// notes: 可以使用Provider来操作
 /// 
 /// ```
-/// final codeProvider = inputProvider(InputFamilies.pinCode);
+/// final codeProvider = inputProvider(InputClan.pinCode);
 /// ```
 class PinCodeInput extends StatelessWidget {
   const PinCodeInput({
@@ -64,7 +64,7 @@ class _Inputs extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final codeProvider = inputProvider(InputFamilies.pinCode);
+    final codeProvider = inputProvider(InputClan.pinCode);
     ref.listen(codeProvider, (_, code) {
       if (code.length == count) {
         onSubmitted(code);
@@ -98,7 +98,7 @@ class _Keyboard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final codeProvider = inputProvider(InputFamilies.pinCode);
+    final codeProvider = inputProvider(InputClan.pinCode);
     return CupertinoNumberKeyboard2(
       onInput: (char) {
         if (locked) {

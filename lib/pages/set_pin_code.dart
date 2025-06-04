@@ -9,11 +9,11 @@ import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/cupertino_keyboard.dart';
 
 mixin _Providers {
-  BoolValueProvider get isSecondInputProvider => boolValueProvider(BoolValueFamilies.setPinCodeFirst);
-  InputProvider get firstInputProvider => inputProvider(InputFamilies.setPinCodeFirst);
-  InputProvider get secondInputProvider => inputProvider(InputFamilies.setPinCodeAgain);
-  StringValueProvider get errorProvider => stringValueProvider(StringValueFamilies.setPincodeError);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.setPinCodeLoading);
+  BoolValueProvider get isSecondInputProvider => boolValueProvider(BoolValueClan.setPinCodeFirst);
+  InputProvider get firstInputProvider => inputProvider(InputClan.setPinCodeFirst);
+  InputProvider get secondInputProvider => inputProvider(InputClan.setPinCodeAgain);
+  StringValueProvider get errorProvider => stringValueProvider(StringValueClan.setPincodeError);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.setPinCodeLoading);
 }
 
 enum PinCodeTwiceMode {

@@ -248,5 +248,5 @@ class _SummaryTile extends StatelessWidget {
 }
 
 mixin _Providers {
-  InputProvider get amountProvider => inputProvider(InputFamilies.rechargePhoneNumber);
+  InputProvider get amountProvider => inputProvider(InputClan.rechargePhoneNumber);
 }

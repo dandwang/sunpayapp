@@ -89,7 +89,7 @@ class _SearchBar extends ConsumerWidget {
       ),
       placeholder: t.common.search,
       onChanged: (text) {
-        ref.read(inputProvider(InputFamilies.countryCode).notifier).set(text);
+        ref.read(inputProvider(InputClan.countryCode).notifier).set(text);
       },
     );
   }
@@ -132,7 +132,7 @@ class _Countries extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final keyword = ref.watch(inputProvider(InputFamilies.countryCode));
+    final keyword = ref.watch(inputProvider(InputClan.countryCode));
     final filters = countries.where(
       (e) => e.code.contains(keyword) || e.name.contains(keyword)
     ).toList();

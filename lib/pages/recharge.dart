@@ -22,7 +22,7 @@ import 'package:sunpay/widgets/views.dart';
 import 'package:decimal/decimal.dart';
 
 // mixin _Providers {
-//   InputProvider get telNoProvider => inputProvider(InputFamilies.rechargePhoneNumber);
+//   InputProvider get telNoProvider => inputProvider(InputClan.rechargePhoneNumber);
 // }
 
 class RechargePage extends ConsumerWidget {
@@ -272,12 +272,12 @@ class _Summary extends ConsumerWidget with _Providers {
     String billAmount = '--';
     String rate = '--';
     if (coin != null && product != null && currencies != null) {
-      final index = currencies.indexWhere((e) => e.currency == coin.code);
+      final index = currencies.indexWhere((e) => e.currency == coin.symbol);
       if (index >= 0) {
-        rate = '1 USD = ${currencies[index].liveRate} ${coin.code}';
+        rate = '1 USD = ${currencies[index].liveRate} ${coin.symbol}';
         final amount1 = Decimal.parse(product.amount);
         final amount2 = Decimal.parse(currencies[index].liveRate);
-        billAmount = '${(amount1 * amount2).toString()} ${coin.code}';
+        billAmount = '${(amount1 * amount2).toString()} ${coin.symbol}';
       }
     }
     Widget child = Column(
@@ -292,7 +292,7 @@ class _Summary extends ConsumerWidget with _Providers {
             ? '${product.amount} ${product.coin}' 
             : '--',
         ),
-        if (coin != null && coin.code != product?.coin)
+        if (coin != null && coin.symbol != product?.coin)
           Column(
             spacing: 10,
             children: [
@@ -339,7 +339,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             final data = {
               'mobileArea': '+855',
               'mobileNo': telNo,
-              'payCurrency': coin?.code,
+              'payCurrency': coin?.symbol,
               'productId': product!.id
             };
             var order = await ref.read(createRechargeOrderProvider(data).future);
@@ -410,10 +410,10 @@ class _SummaryTile extends StatelessWidget {
 }
 
 mixin _Providers {
-  InputProvider get telNoProvider => inputProvider(InputFamilies.rechargePhoneNumber);
-  StringValueProvider get errorProvider => stringValueProvider(StringValueFamilies.rechargeError);
-  InputProvider get favoriteRemarkProvider => inputProvider(InputFamilies.remark);
-  BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueFamilies.addFavorite);
+  InputProvider get telNoProvider => inputProvider(InputClan.rechargePhoneNumber);
+  StringValueProvider get errorProvider => stringValueProvider(StringValueClan.rechargeError);
+  InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
+  BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
 }
 
 class _ProductSheet extends ConsumerWidget {

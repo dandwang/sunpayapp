@@ -14,9 +14,9 @@ mixin TransferMixin {
   TransferAccountProvider accountProvider(String? value) => transferAccountProvider(value);
   TransferAmountProvider amountProvider(String? value) => transferAmountProvider(value);
   TransferCoinProvider coinProvider(String? value) => transferCoinProvider(value);
-  InputProvider get remarkProvider => inputProvider(InputFamilies.remark);
-  InputProvider get favoriteRemarkProvider => inputProvider(InputFamilies.remark);
-  BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueFamilies.addFavorite);
+  InputProvider get remarkProvider => inputProvider(InputClan.remark);
+  InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
+  BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
 
   /// Widgets
   Widget buildHeader({

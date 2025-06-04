@@ -13,8 +13,8 @@ import 'package:sunpay/widgets/sms_verify.dart';
 import 'package:sunpay/widgets/views.dart';
 
 mixin _Providers {
-  InputProvider get codeProvider => inputProvider(InputFamilies.verificationCode);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.setNameLoading);
+  InputProvider get codeProvider => inputProvider(InputClan.verificationCode);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.setNameLoading);
 }
 
 /// 验证码页面

@@ -66,7 +66,7 @@ class _Asset extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     final assetVisibleProvider = boolValueProvider(
-      BoolValueFamilies.assetVisible,
+      BoolValueClan.assetVisible,
     );
     final assetVisible = ref.watch(assetVisibleProvider);
     final titleColor = Colors.white.withAlpha(102);

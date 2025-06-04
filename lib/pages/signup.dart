@@ -21,10 +21,10 @@ import '../providers/values.dart';
 import '../widgets/buttons.dart';
 
 mixin _Providers {
-  StringValueProvider get telCodeProvider => stringValueProvider(StringValueFamilies.countryCode);
-  InputProvider get telNoProvider => inputProvider(InputFamilies.signupPhoneNumber);
-  BoolValueProvider get agreementProvider => boolValueProvider(BoolValueFamilies.userAgreementChecked);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.signupLoading);
+  StringValueProvider get telCodeProvider => stringValueProvider(StringValueClan.countryCode);
+  InputProvider get telNoProvider => inputProvider(InputClan.signupPhoneNumber);
+  BoolValueProvider get agreementProvider => boolValueProvider(BoolValueClan.userAgreementChecked);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.signupLoading);
 }
 
 class SignupPage extends StatelessWidget with SignMixin {

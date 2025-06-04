@@ -15,9 +15,9 @@ import 'package:sunpay/widgets/sms_verify.dart';
 import 'package:sunpay/widgets/views.dart';
 
 mixin _Providers {
-  StringValueProvider get telCodeProvider => stringValueProvider(StringValueFamilies.countryCode);
-  InputProvider get telNoProvider => inputProvider(InputFamilies.forgotPasswordPhoneNumber);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.forgotPasswordLoading);
+  StringValueProvider get telCodeProvider => stringValueProvider(StringValueClan.countryCode);
+  InputProvider get telNoProvider => inputProvider(InputClan.forgotPasswordPhoneNumber);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.forgotPasswordLoading);
 }
 
 class ForgotPasswordPage extends StatelessWidget {

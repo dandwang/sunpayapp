@@ -4,7 +4,7 @@ import '../utils/logger.dart' show logRef;
 
 part 'values.g.dart';
 
-enum InputFamilies {
+enum InputClan {
   general,
   signupPhoneNumber,
   verificationCode,
@@ -25,7 +25,7 @@ enum InputFamilies {
   rechargePhoneNumber,
 }
 
-enum StringValueFamilies { 
+enum StringValueClan { 
   general,
   setPincodeError,
   countryCode,
@@ -38,12 +38,12 @@ enum StringValueFamilies {
   rechargeError,
 }
 
-enum IntValueFamilies { 
+enum IntValueClan { 
   general,
   cardType
 }
 
-enum BoolValueFamilies { 
+enum BoolValueClan { 
   general, 
   userAgreementChecked,
   signinShowPassword,
@@ -68,7 +68,7 @@ enum BoolValueFamilies {
 @riverpod
 class Input extends _$Input {
   @override
-  String build(InputFamilies family) {
+  String build(InputClan family) {
     logRef(ref, 'InputProvider $family');
     return '';
   }
@@ -81,7 +81,7 @@ class Input extends _$Input {
 @riverpod
 class StringValue extends _$StringValue {
   @override
-  String build(StringValueFamilies type) {
+  String build(StringValueClan type) {
     logRef(ref, 'StringValueProvider $type');
     return '';
   }
@@ -94,7 +94,7 @@ class StringValue extends _$StringValue {
 @riverpod
 class NullableStringValue extends _$NullableStringValue {
   @override
-  String? build(StringValueFamilies type) {
+  String? build(StringValueClan type) {
     logRef(ref, 'NullableStringValueProvider $type');
     return null;
   }
@@ -107,7 +107,7 @@ class NullableStringValue extends _$NullableStringValue {
 @riverpod
 class IntValue extends _$IntValue {
   @override
-  int build(IntValueFamilies type) {
+  int build(IntValueClan type) {
     logRef(ref, 'IntValueProvider $type');
     return 0;
   }
@@ -128,7 +128,7 @@ class IntValue extends _$IntValue {
 @riverpod
 class NullableIntValue extends _$NullableIntValue {
   @override
-  int? build(IntValueFamilies type) {
+  int? build(IntValueClan type) {
     logRef(ref, 'NullableIntValueProvider $type');
     return null;
   }
@@ -151,7 +151,7 @@ class NullableIntValue extends _$NullableIntValue {
 @riverpod
 class BoolValue extends _$BoolValue {
   @override
-  bool build(BoolValueFamilies type) {
+  bool build(BoolValueClan type) {
     logRef(ref, 'BoolValueProvider $type');
     return false;
   }
@@ -168,7 +168,7 @@ class BoolValue extends _$BoolValue {
 @riverpod
 class NullableBoolValue extends _$NullableBoolValue {
   @override
-  bool? build(BoolValueFamilies type) {
+  bool? build(BoolValueClan type) {
     logRef(ref, 'NullableBoolValueProvider $type');
     return null;
   }

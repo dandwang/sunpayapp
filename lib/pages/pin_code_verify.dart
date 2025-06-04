@@ -140,10 +140,10 @@ class TransferPinCodeContentView extends PinCodeContentView {
 }
 
 mixin _Providers {
-  InputProvider get codeProvider => inputProvider(InputFamilies.pinCode);
-  StringValueProvider get errorProvider => stringValueProvider(StringValueFamilies.pinCodeError);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.pinCodeVerifying);
-  BoolValueProvider get lockProvider => boolValueProvider(BoolValueFamilies.pinCodeLocked);
+  InputProvider get codeProvider => inputProvider(InputClan.pinCode);
+  StringValueProvider get errorProvider => stringValueProvider(StringValueClan.pinCodeError);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.pinCodeVerifying);
+  BoolValueProvider get lockProvider => boolValueProvider(BoolValueClan.pinCodeLocked);
 }
 
 class PinCodeVerifyView extends StatelessWidget {
