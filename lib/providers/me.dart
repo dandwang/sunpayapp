@@ -20,7 +20,7 @@ class Me extends _$Me {
     final accessToken = ref.watch(accessTokenProvider);
     if (accessToken == null) {
       logger.i('MeProvider init with empty user');
-      return User.empty;
+      return User.dummy;
     }
     final me = await ref.read(apiGetMeProvider.future);
     logger.i('MeProvider init: $me');

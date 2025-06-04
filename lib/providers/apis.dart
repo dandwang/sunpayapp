@@ -31,11 +31,10 @@ Future<String> apiLogin(Ref ref, SigninParams params) async {
 
 @riverpod
 Future<User> apiGetMe(Ref ref) async {
-  // final dio = ref.watch(dioProvider);
-  // final response = await dio.get('/users/1');
-  // final data = response.data;
-  // return User.fromJson(data);
-  return User.dong;
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/user/center/findOne');
+  final data = response.data['data'];
+  return User.fromJson(data);
 }
 
 @riverpod

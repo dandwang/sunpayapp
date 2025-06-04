@@ -11,8 +11,8 @@ class Avatar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
-    return me?.avatar.isNotEmpty ?? false
-        ? CachedNetworkImage(imageUrl: me!.avatar, fit: fit)
+    return me?.avatar?.isNotEmpty ?? false
+        ? CachedNetworkImage(imageUrl: me!.avatar!, fit: fit)
         : Image.asset('assets/avatar_placeholder.png', fit: fit);
   }
 }

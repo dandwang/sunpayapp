@@ -32,7 +32,7 @@ Dio dio(Ref ref) {
     dio.setAccessToken(accessToken);
   }, fireImmediately: true);
   ref.listen(localeProvider, (_, locale) {
-    dio.setLanguage(locale.asData!.value);
+    dio.setLanguage(locale.valueOrNull);
   }, fireImmediately: true);
   dio.options.baseUrl = _baseURL;
   dio.options.contentType = Headers.jsonContentType;
@@ -46,7 +46,7 @@ Dio dio(Ref ref) {
           handler.next(response);
         } else {
           handler.reject(
-            APIException(
+            DioException(
               requestOptions: response.requestOptions,
               message: apiResponse.msg,
             ),
@@ -115,8 +115,10 @@ extension on Dio {
     }
   }
 
-  void setLanguage(AppLocale language) {
-    options.headers['lang'] = language.languageRegionCode;
+  void setLanguage(AppLocale? language) {
+    if (language != null) {
+      options.headers['lang'] = language.languageRegionCode;
+    }
   }
 }
 

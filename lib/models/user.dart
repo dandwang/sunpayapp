@@ -9,28 +9,21 @@ abstract class User with _$User {
   const User._();
 
   const factory User({
-    required int id,
-    required String countryCode,
-    required String phoneNumber,
-    required String nickname,
-    required String avatar,
+    @JsonKey(name: 'xoneId') required String id,
+    @JsonKey(name: 'mobileArea') required String countryCode,
+    @JsonKey(name: 'mobileNo') required String phoneNumber,
+    @JsonKey(name: 'userName') required String nickname,
+    String? avatar,
   }) = _User;
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
-  static const empty = User(
-    id: 0,
+  static const dummy = User(
+    id: '',
     countryCode: '',
     phoneNumber: '',
     nickname: '匿名用户',
-    avatar: 'https://dummyjson.com/icon/michaelw/60',
-  );
-  static const dong = User(
-    id: 1,
-    countryCode: '86',
-    phoneNumber: '13901234567',
-    nickname: '老董',
-    avatar: 'https://dummyjson.com/icon/emilys/60',
+    avatar: '',
   );
 
   String get countryPhoneNumber {

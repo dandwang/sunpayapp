@@ -23,6 +23,7 @@ import '../common/utils/text.dart';
 import '../models/coin.dart';
 import '../models/web.dart';
 import '../pages/asset_list.dart';
+import '../pages/coin_bill_list.dart';
 import '../pages/contact_us.dart';
 import '../pages/edit_avatar.dart';
 import '../pages/edit_nickname.dart';
@@ -81,6 +82,12 @@ GoRouter router(Ref ref) {
             builder: (context, state) => const ScanToPayPage(),
           ),
         ],
+      ),
+      GoRoute(
+        name: AppRoute.coinBillList.name,
+        path: '/${AppRoute.coinBillList.name}',
+        builder:
+            (context, state) => CoinBillListPage(coin: state.extra as Coin),
       ),
       StatefulShellRoute.indexedStack(
         builder:
@@ -231,7 +238,7 @@ List<BottomTabBar> _bottomTabBars = [
         GoRoute(
           name: AppRoute.billList.name,
           path: '/${AppRoute.billList.name}',
-          builder: (context, state) => BillListPage(coin: state.extra as Coin?),
+          builder: (context, state) => const BillListPage(),
         ),
       ],
     ),

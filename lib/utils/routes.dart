@@ -8,6 +8,7 @@ enum AppRoute {
   scan,
   assetList,
   billList,
+  coinBillList,
   me,
   verificationCode,
   setName,

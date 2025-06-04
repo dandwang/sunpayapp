@@ -61,9 +61,7 @@ class DailyBillTile extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: const Text('2025/05/06'),
         ),
-        ListView(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
+        Column(
           children: [
             for (var item in bill.items)
               ListTile(title: Text(item.title ?? 'no title')),
@@ -83,30 +81,38 @@ class AssetTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BoxWrapper(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          ListTile(title: Text(asset.code ?? 'no code')),
-          ValueListenableBuilder(
-            valueListenable: _showBalanceNotifier,
-            builder: (context, showBalance, _) {
-              return ListTile(
-                title: Text(showBalance? 'balance' : '******'),
-                trailing: IconButton(
-                  onPressed: () {
-                    _showBalanceNotifier.value = !showBalance;
-                  },
-                  icon: SvgPicture.asset(
-                    showBalance
-                        ? 'assets/eye_opened.svg'
-                        : 'assets/eye_closed.svg',
+    return GestureDetector(
+      onTap: () {
+        context.pushNamed(
+          AppRoute.coinBillList.name,
+          extra: asset.toCoin(),
+        );
+      },
+      child: BoxWrapper(
+        margin: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          children: [
+            ListTile(title: Text(asset.code ?? 'no code')),
+            ValueListenableBuilder(
+              valueListenable: _showBalanceNotifier,
+              builder: (_, showBalance, _) {
+                return ListTile(
+                  title: Text(showBalance ? 'balance' : '******'),
+                  trailing: IconButton(
+                    onPressed: () {
+                      _showBalanceNotifier.value = !showBalance;
+                    },
+                    icon: SvgPicture.asset(
+                      showBalance
+                          ? 'assets/eye_opened.svg'
+                          : 'assets/eye_closed.svg',
+                    ),
                   ),
-                ),
-              );
-            }
-          ),
-        ],
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

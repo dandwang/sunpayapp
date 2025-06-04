@@ -297,6 +297,7 @@ class BillListView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ListView.separated(
+      padding: EdgeInsets.zero,
       itemCount: dailyBills.length,
       itemBuilder: (context, i) => DailyBillTile(dailyBills[i]),
       separatorBuilder:

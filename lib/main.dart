@@ -40,9 +40,7 @@ void main() {
     },
     (e, st) {
       final errorMessage = e is DioException ? '${e.message}' : '$e';
-      if (kDebugMode) {
-        debugPrint(errorMessage);
-      }
+      logger.e(errorMessage);
       showToast(errorMessage, type: ToastType.error);
     },
   );
@@ -120,8 +118,10 @@ Future<List<Override>> _overrides() async {
     cacheOptions: const SharedPreferencesWithCacheOptions(),
   );
   if (kDebugMode) {
+    // const expiredToken = 'OGMyNmQzNzMtNGE0MS00NGQ1LWFmN2ItNDQzYmI2YzU5MThi';
+    const token = 'OGMyNmQzNzMtNGE0MS00NGQ1LWFmN2ItNDQzYmI2YzU5MThi';
     // await sharedPrefs.writeAccessToken(null);
-    // await sharedPrefs.saveAccessToken('AccessToken666');
+    await sharedPrefs.saveAccessToken(token);
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 
