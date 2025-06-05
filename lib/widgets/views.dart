@@ -298,11 +298,12 @@ class SelectorView extends StatelessWidget {
 }
 
 class BillListView extends ConsumerWidget {
-  const BillListView({super.key});
+  final String? symbol;
+  const BillListView({super.key, this.symbol});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final asyncPagination = ref.watch(billPaginationProvider);
+    final asyncPagination = ref.watch(_provider);
     return switch (asyncPagination) {
       AsyncData(value: final pagination) =>
         pagination.items.isEmpty
@@ -312,25 +313,26 @@ class BillListView extends ConsumerWidget {
       AsyncValue(:final error) => ErrorView(
         error: error,
         onPressed: () {
-          ref.invalidate(billPaginationProvider);
+          ref.invalidate(_provider);
         },
       ),
     };
   }
 
+  BillPaginationProvider get _provider => billPaginationProvider(symbol);
+
   Widget _listView(WidgetRef ref, Pagination<BillItem> pagination) {
     final dailyBills = makeDailyBillList(pagination.items);
     return LoadMoreListView.separated(
       itemBuilder:
-          (BuildContext context, int index) =>
-              DailyBillTile(dailyBills[index]),
+          (BuildContext context, int index) => DailyBillTile(dailyBills[index]),
       separatorBuilder:
           (BuildContext context, int index) => const SizedBox(height: 16),
       itemCount: dailyBills.length,
       hasMoreItem: pagination.hasMoreItems,
       loadMoreWidget: const LoadMoreTile(),
-      onLoadMore: () => ref.read(billPaginationProvider.notifier).loadMore(),
-      onRefresh: () => ref.refresh(billPaginationProvider.future),
+      onLoadMore: () => ref.read(_provider.notifier).loadMore(),
+      onRefresh: () => ref.refresh(_provider.future),
     );
   }
 }

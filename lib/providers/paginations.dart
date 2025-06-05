@@ -1,9 +1,11 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/providers/coin.dart';
 
 import '../models/bill.dart';
 import '../models/paginations.dart';
 import '../utils/misc.dart' show delayThrowingException;
 import 'apis.dart';
+import 'values.dart';
 
 part 'paginations.g.dart';
 
@@ -14,11 +16,12 @@ class BillPagination extends _$BillPagination {
   final _paginationProvider = apiGetBillPaginationProvider;
 
   @override
-  Future<Pagination<BillItem>> build() async {
+  Future<Pagination<BillItem>> build(String? symbol) async {
     final pagination = await ref.read(
       _paginationProvider(
         pageNumber: 1,
         pageSize: _pageSize,
+        symbol: symbol,
       ).future,
     );
     return pagination;

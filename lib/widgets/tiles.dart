@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/widgets/images.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
@@ -12,6 +14,8 @@ import '../models/bill.dart';
 import '../models/order.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
+import '../utils/sheets.dart';
+import 'sheets.dart';
 
 class LoadMoreTile extends StatelessWidget {
   const LoadMoreTile({super.key});
@@ -60,33 +64,66 @@ class DailyBillTile extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           alignment: Alignment.centerLeft,
-          child: Text('${dailyBill.date}'),
+          child: Text(dailyBill.dateDescription),
         ),
-        Column(
-          children: [
-            for (var item in dailyBill.items)
-              ListTile(title: Text(item.description)),
-          ],
+        BoxWrapper(
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(children: _tiles(context)),
         ),
       ],
     );
   }
+
+  List<Widget> _tiles(BuildContext context) {
+    List<Widget> joined = [];
+    for (var i = 0; i < dailyBill.items.length; i++) {
+      final item = dailyBill.items[i];
+      joined.add(_tile(context, item));
+      if (i != dailyBill.items.length - 1) {
+        joined.add(const AppDivider());
+      }
+    }
+    return joined;
+  }
+
+  Widget _tile(BuildContext context, BillItem item) {
+    final amountColor = switch (item.direction) {
+      TxDirection.out => AppColors.primary,
+      _ => AppColors.text,
+    };
+    final amountPrefix = switch (item.direction) {
+      TxDirection.out => '-',
+      _ => '',
+    };
+    return ListTile(
+      title: Text(item.title),
+      trailing: makeText(
+        '$amountPrefix\$${item.amount}',
+        color: amountColor,
+        size: AppFontSize.large,
+        weight: AppFontWeight.semiBold,
+      ),
+      onTap: () {
+        showSheet(context, builder: (_) => BillDetailSheet(bill: item));
+      },
+    );
+  }
 }
 
-class AssetTile extends StatelessWidget {
-  final _showBalanceNotifier = ValueNotifier(false);
 
+class AssetTile extends ConsumerWidget {
+  final _showBalanceNotifier = ValueNotifier(false);
   final Asset asset;
 
   AssetTile(this.asset, {super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return GestureDetector(
       onTap: () {
         context.pushNamed(
-          AppRoute.coinBillList.name,
-          pathParameters: {AppRoutePathParameter.symbol.name: asset.symbol},
+          AppRoute.assetBillList.name,
+          extra: asset,
         );
       },
       child: BoxWrapper(
@@ -143,6 +180,35 @@ class AssetTile extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );;
+  }
+}
+
+class AppLeftRightRow extends StatelessWidget {
+  final Widget left;
+  final Widget? right;
+  final EdgeInsets? padding;
+  final double spacing;
+
+  const AppLeftRightRow({
+    super.key,
+    required this.left,
+    this.right,
+    this.padding,
+    this.spacing = 8,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: padding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: Row(
+        children: [
+          left,
+          SizedBox(width: spacing),
+          if (right != null) Expanded(child: right!),
+        ],
       ),
     );
   }
@@ -209,7 +275,7 @@ class AppDivider extends StatelessWidget {
     super.key,
     this.margin,
     this.padding,
-    this.color = AppColors.divider,
+    this.color,
     this.height = 0.5,
   });
 
@@ -218,7 +284,7 @@ class AppDivider extends StatelessWidget {
     return Container(
       margin: margin,
       padding: padding,
-      color: color,
+      color: color ?? AppColors.divider,
       height: height,
     );
   }

@@ -6,10 +6,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jiffy/jiffy.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sunpay/models/user.dart';
 import 'package:toastification/toastification.dart';
+import 'package:collection/collection.dart';
 
 import 'providers/app_info.dart';
 import 'providers/locale.dart';
@@ -31,9 +34,7 @@ void main() {
         ProviderScope(
           overrides: await _overrides(),
           child: TranslationProvider(
-            child: _overlay(
-              child: const ToastificationWrapper(child: _App()),
-            ),
+            child: _overlay(child: const ToastificationWrapper(child: _App())),
           ),
         ),
       );
@@ -74,7 +75,12 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     // The following providers should be alive through the app lifecycle
-    ref.watch(localeProvider);
+    ref.listen(localeProvider, (_, asyncLocale) {
+      if (asyncLocale.valueOrNull case final locale?) {
+        Jiffy.setLocale(locale.languageCode);
+        // Jiffy.setLocale('en_US');
+      }
+    });
     ref.watch(meProvider);
 
     return MaterialApp.router(
@@ -113,15 +119,15 @@ Future<List<Override>> _overrides() async {
     logger.d('Device Name: ${deviceInfo.name}');
   }
   overrides.add(deviceInfoProvider.overrideWithValue(deviceInfo));
-  
+
   final sharedPrefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(),
   );
   if (kDebugMode) {
-    const expiredToken = 'M2FhNWFkOGQtMTk4YS00OWFiLTkzNzUtNWYwZGYxYTY4YTVj';
-    const token = 'OTFjZjRhMTktMzBhYS00MGEwLWI2NzMtYWY2ZGM2OTE2YTIx';
+    const expiredToken = 'OTFjZjRhMTktMzBhYS00MGEwLWI2NzMtYWY2ZGM2OTE2YTIx';
+    const token = 'NGRhYTBmZDMtMjAwMi00MGI1LWIyMjAtMzc3MDhhZWE4OTky';
     // await sharedPrefs.writeAccessToken(null);
-    // await sharedPrefs.saveAccessToken(token);
+    await sharedPrefs.saveAccessToken(token);
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 

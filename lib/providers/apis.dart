@@ -12,9 +12,7 @@ import 'package:sunpay/providers/access_token.dart';
 import '../models/advertisement.dart';
 import '../models/asset.dart';
 import '../models/bill.dart';
-import '../models/order.dart' show Order;
 import '../models/paginations.dart';
-import '../models/product.dart';
 import '../models/user.dart';
 import 'dio.dart';
 
@@ -36,35 +34,33 @@ Future<String> apiLogin(Ref ref, SigninParams params) async {
           ? '/entrance/login'
           : '/entrance/loginByVerifyCode';
   final response = await dio.post(path, data: params.toJson());
-  final data = response.data['data'];
-  return data['token'];
+  return response.apiData['token'];
 }
 
 @riverpod
 Future<User> apiGetMe(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.get('/user/center/findOne');
-  final data = response.data['data'];
-  return User.fromJson(data);
+  return User.fromJson(response.apiData);
 }
 
 @riverpod
 Future<List<Asset>> apiGetAssetList(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/currency/assetInfoList');
-  final data = response.data['data'] as List;
-  return data.map((e) => Asset.fromJson(e)).toList();
+  final list = response.apiData as List;
+  return list.map((e) => Asset.fromJson(e)).toList();
 }
 
 @riverpod
 Future<Advertisement> apiGetAdvertisement(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
-    '/mini/bill/queryBillPage',
-    data: {'pageIndex': 1, 'pageSize': 10, 'type': 2},
+    '/advertisement/list',
+    data: {'pageIndex': 1, 'pageSize': 1, 'type': 2},
   );
   final pagination = Pagination<Advertisement>.fromJson(
-    response.data,
+    response.apiData,
     (json) => Advertisement.fromJson(json as Map<String, dynamic>),
   );
   return pagination.items[0];
@@ -75,14 +71,19 @@ Future<Pagination<BillItem>> apiGetBillPagination(
   Ref ref, {
   required int pageNumber,
   required int pageSize,
+  String? symbol,
 }) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
     '/mini/bill/queryBillPage',
-    data: {'pageIndex': pageNumber, 'pageSize': pageSize},
+    data: {
+      'pageIndex': pageNumber,
+      'pageSize': pageSize,
+      if (symbol != null) 'currency': symbol,
+    },
   );
   return Pagination<BillItem>.fromJson(
-    response.data,
+    response.apiData,
     (json) => BillItem.fromJson(json as Map<String, dynamic>),
   );
 }
@@ -139,7 +140,7 @@ Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
 Future<String> apiGetBalance(Ref ref, String coin) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post('/user/balance', data: {'symbol': coin});
-  return response.data['data']['balance'];
+  return response.apiData['balance'];
 }
 
 /// 查询用户是否存在
@@ -249,22 +250,23 @@ Future<bool> apiCheckPasswordExisted(
   required String telNo,
 }) async {
   final dio = ref.read(dioProvider);
-  final respone = await dio.post(
+  final response = await dio.post(
     '/entrance/check/set/loginPassword',
     data: {'mobileArea': telCode, 'mobileNo': telNo},
   );
-  return respone.data['data']['existLoginPassword'];
+  return response.apiData['existLoginPassword'];
 }
 
 /// 查询账号是否设置过支付密码
 @riverpod
 Future<bool> apiCheckPinCodeExisted(Ref ref, String token) async {
   final uniqueDio = ref.read(dioProvider);
-  final dio = Dio()
-    ..options = uniqueDio.options
-    ..options.headers['app-token'] = token;
-  final respone = await dio.get('/user/center/queryUserSetPassword',);
-  return respone.data['data']['existPayPassword'];
+  final dio =
+      Dio()
+        ..options = uniqueDio.options
+        ..options.headers['app-token'] = token;
+  final response = await dio.get('/user/center/queryUserSetPassword');
+  return response.apiData['existPayPassword'];
 }
 
 /// 设置用户名与登录密码
@@ -276,9 +278,10 @@ Future<void> apiSetNameAndPassword(
   required String token,
 }) async {
   final uniqueDio = ref.read(dioProvider);
-  final dio = Dio()
-    ..options = uniqueDio.options
-    ..options.headers['app-token'] = token;
+  final dio =
+      Dio()
+        ..options = uniqueDio.options
+        ..options.headers['app-token'] = token;
   await dio.post(
     '/user/center/setLoginPassword',
     data: {'userName': userName, 'loginPassword': password},
@@ -287,25 +290,28 @@ Future<void> apiSetNameAndPassword(
 
 /// 设置PIN码
 @riverpod
-Future<void> apiSetPinCode(Ref ref, {
+Future<void> apiSetPinCode(
+  Ref ref, {
   required String code,
   required String token,
 }) async {
   final uniqueDio = ref.read(dioProvider);
-  final dio = Dio()
-    ..options = uniqueDio.options
-    ..options.headers['app-token'] = token;
-  await dio.post(
-    '/user/center/setPayPassword', 
-    data: { 'payPassword': code, },
-  );
+  final dio =
+      Dio()
+        ..options = uniqueDio.options
+        ..options.headers['app-token'] = token;
+  await dio.post('/user/center/setPayPassword', data: {'payPassword': code});
 }
 
 @riverpod
 Future<List<Currency>> apiGetCurrencies(Ref ref) async {
   final dio = ref.read(dioProvider);
-  final response = await dio.post('/currency/list',);
-  return response.data['data'].map<Currency>((e) => Currency.fromJson(e)).toList();
+  final response = await dio.post('/currency/list');
+  return response.apiData.map<Currency>((e) => Currency.fromJson(e)).toList();
+}
+
+extension on Response {
+  dynamic get apiData => data['data'];
 }
 
 /// 上传文件

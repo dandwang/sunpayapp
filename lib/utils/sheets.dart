@@ -4,7 +4,7 @@ import 'package:sunpay/utils/colors.dart';
 Future<T?> showSheet<T>(
   BuildContext context, {
   required Widget Function(BuildContext) builder,
-  Color? backgroundColor,
+  Color? backgroundColor = Colors.white,
   bool isScrollControlled = true,
   bool useRootNavigator = true,
   bool useSafeArea = false,

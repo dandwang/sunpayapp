@@ -33,6 +33,8 @@ Dio dio(Ref ref) {
   }, fireImmediately: true);
   ref.listen(localeProvider, (_, locale) {
     dio.setLanguage(locale.valueOrNull);
+      // Jiffy.setLocale(LocaleSettings.currentLocale.languageCode);
+
   }, fireImmediately: true);
   dio.options.baseUrl = _baseURL;
   dio.options.contentType = Headers.jsonContentType;

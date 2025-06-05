@@ -26,6 +26,8 @@ abstract class User with _$User {
     avatar: '',
   );
 
+  String get account => id;
+  
   String get countryPhoneNumber {
     return '+$countryCode $phoneNumber';
   }

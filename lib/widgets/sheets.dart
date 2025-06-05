@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jiffy/jiffy.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/providers/locale.dart';
@@ -13,6 +14,7 @@ import 'package:sunpay/widgets/wrappers.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/utils/text.dart';
+import '../models/bill.dart';
 import '../models/coin.dart';
 import '../providers/coin.dart';
 import 'cupertino_keyboard.dart';
@@ -274,17 +276,14 @@ class ContactUsSheet extends StatelessWidget {
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
           child: makeText(
-            '${t.customerService.call}(+012345678)', 
+            '${t.customerService.call}(+012345678)',
             color: Colors.blue[600],
           ),
           onPressed: () => onCall('+012345678'),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
-          child: makeText(
-            t.customerService.chat, 
-            color: Colors.blue[600],
-          ),
+          child: makeText(t.customerService.chat, color: Colors.blue[600]),
           onPressed: () => showCustomerService(context),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
@@ -333,7 +332,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 text: value.isEmpty ? '0' : value,
                 style: makeTextStyle(fontSize: 24, weight: AppFontWeight.bold),
                 children: [
-                  const TextSpan(text: ' '),
+                  const WidgetSpan(child:SizedBox(width: 4)),
                   TextSpan(
                     text: selectedCoin.symbol,
                     style: makeTextStyle(
@@ -365,12 +364,123 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
         Container(
           width: double.infinity,
           margin: const EdgeInsets.symmetric(horizontal: 16),
-          child: ActionButton(text: '确定', onPressed: () {
-            Navigator.of(context).pop(_inputNumberNotifier.value);
-          }),
+          child: ActionButton(
+            text: '确定',
+            onPressed: () {
+              Navigator.of(context).pop(_inputNumberNotifier.value);
+            },
+          ),
         ),
         const SheetBottom(),
       ],
     );
   }
+}
+
+class BillDetailSheet extends StatelessWidget {
+  final BillItem bill;
+
+  const BillDetailSheet({super.key, required this.bill});
+
+  @override
+  Widget build(BuildContext context) {
+    final amountColor = switch (bill.direction) {
+      TxDirection.out => AppColors.primary,
+      _ => AppColors.text,
+    };
+    final amountPrefix = switch (bill.direction) {
+      TxDirection.out => '-',
+      _ => '',
+    };
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SheetTitle('账单详情'),
+        Text.rich(
+          TextSpan(
+            text: '$amountPrefix\$${bill.amount}',
+            style: makeTextStyle(
+              color: amountColor,
+              fontSize: 32,
+              weight: AppFontWeight.semiBold,
+            ),
+            children: [
+              const WidgetSpan(child:SizedBox(width: 4)),
+              TextSpan(
+                text: bill.symbol,
+                style: makeTextStyle(
+                  color: AppColors.text2,
+                  size: AppFontSize.large,
+                  weight: AppFontWeight.normal,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        const AppDivider(),
+        _listTile('交易ID', bill.txId),
+        _listTile('交易类型', bill.title),
+        _listTile('交易日期', Jiffy.parseFromDateTime(bill.txDate).yMMMd),
+        _listTile('金额', bill.amount),
+        const AppDivider(),
+        const SizedBox(height: 8),
+        _buttonsRow(),
+        const SheetBottom(),
+      ],
+    );
+  }
+
+  Widget _listTile(String left, String? right) {
+    return AppLeftRightRow(
+      left: makeText(
+        left,
+        color: AppColors.text2,
+        size: AppFontSize.mediumLarge,
+      ),
+      right: Text(
+        right ?? '',
+        style: makeTextStyle(size: AppFontSize.mediumLarge),
+        textAlign: TextAlign.end,
+      ),
+    );
+  }
+
+  Widget _buttonsRow() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        children: [
+          _button(
+            iconString: 'assets/bill_repeat.png',
+            labelString: '重复',
+            onPressed: () async {},
+          ),
+          _button(
+            iconString: 'assets/bill_download.png',
+            labelString: '下载',
+            onPressed: () {},
+          ),
+          _button(
+            iconString: 'assets/bill_share.png',
+            labelString: '分享',
+            onPressed: () {},
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _button({
+    required String iconString,
+    required String labelString,
+    VoidCallback? onPressed,
+  }) => Expanded(
+    child: ColumnButton(
+      onPressed: onPressed,
+      iconString: iconString,
+      spacing: 4,
+      label: makeText(labelString, color: AppColors.text2),
+    ),
+  );
 }

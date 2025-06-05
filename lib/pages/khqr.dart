@@ -104,7 +104,7 @@ class _QrCode extends ConsumerWidget {
                         weight: AppFontWeight.bold,
                       ),
                       children: [
-                        const TextSpan(text: ' '),
+                        const WidgetSpan(child:SizedBox(width: 4)),
                         TextSpan(
                           text: selectedCoin.symbol,
                           style: makeTextStyle(
@@ -165,7 +165,7 @@ class _ReceiveTo extends ConsumerWidget {
           weight: AppFontWeight.medium,
         ),
         children: [
-          const TextSpan(text: ' '),
+          const WidgetSpan(child:SizedBox(width: 4)),
           TextSpan(
             text: '123 456 789',
             style: makeTextStyle(color: AppColors.primary),
@@ -250,8 +250,6 @@ class _DownloadShareButtons extends ConsumerWidget {
             iconString: 'assets/khqr_screenshot.png',
             labelString: '截图',
             onPressed: () async {
-              // final hidden = ref.watch(_viewHiddenProvider);
-
               ref.read(_viewHiddenProvider.notifier).set(true);
               showOverlay(
                 Center(

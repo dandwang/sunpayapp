@@ -79,6 +79,7 @@ dependencies:
   decimal: ^3.0.2
   flutter_native_splash: ^2.4.6
   jiffy: ^6.3.2
+  collection: ^1.19.1
 
 dev_dependencies:
   flutter_test:

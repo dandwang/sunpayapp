@@ -43,16 +43,4 @@ class _AssetList extends ConsumerWidget {
     itemBuilder: (context, i) => AssetTile(assets[i]),
     separatorBuilder: (context, index) => Container(height: 12),
   );
-  // LoadMoreListView.separated(
-  //   itemBuilder:
-  //       (BuildContext context, int index) =>
-  //           OrderTile(pagination.items[index]),
-  //   separatorBuilder:
-  //       (BuildContext context, int index) => const SizedBox(height: 16),
-  //   itemCount: pagination.items.length,
-  //   hasMoreItem: pagination.hasMoreItems,
-  //   loadMoreWidget: const LoadMoreTile(),
-  //   onLoadMore: () => ref.read(orderPaginationProvider.notifier).loadMore(),
-  //   onRefresh: () => ref.refresh(orderPaginationProvider.future),
-  // );
 }

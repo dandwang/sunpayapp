@@ -65,9 +65,7 @@ class _Asset extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
-    final assetVisibleProvider = boolValueProvider(
-      BoolValueClan.assetVisible,
-    );
+    final assetVisibleProvider = boolValueProvider(BoolValueClan.assetVisible);
     final assetVisible = ref.watch(assetVisibleProvider);
     final titleColor = Colors.white.withAlpha(102);
     final usdTextColor = Colors.white.withAlpha(204);
@@ -91,7 +89,7 @@ class _Asset extends ConsumerWidget {
                   const SizedBox(height: 16),
                   makeText('USD账户', color: titleColor, size: AppFontSize.small),
                   makeText(
-                    '203 393 284',
+                    me?.account ?? '',
                     color: usdTextColor,
                     size: AppFontSize.medium,
                     weight: AppFontWeight.semiBold,
@@ -263,9 +261,10 @@ class _Banner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
-    print('ad $ad');
     return Container(
       margin: const EdgeInsets.all(16),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+      clipBehavior: Clip.hardEdge,
       child: AspectRatio(
         aspectRatio: 3 / 1,
         child: FittedBox(

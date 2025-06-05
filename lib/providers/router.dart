@@ -20,10 +20,11 @@ import 'package:sunpay/pages/transfer_entry.dart';
 import 'package:sunpay/pages/verification_code.dart';
 
 import '../common/utils/text.dart';
+import '../models/asset.dart';
 import '../models/coin.dart';
 import '../models/web.dart';
 import '../pages/asset_list.dart';
-import '../pages/coin_bill_list.dart';
+import '../pages/asset_bill_list.dart';
 import '../pages/contact_us.dart';
 import '../pages/edit_avatar.dart';
 import '../pages/edit_nickname.dart';
@@ -84,13 +85,9 @@ GoRouter router(Ref ref) {
         ],
       ),
       GoRoute(
-        name: AppRoute.coinBillList.name,
-        path:
-            '/${AppRoute.coinBillList.name}/:${AppRoutePathParameter.symbol.name}',
-        builder:
-            (context, state) => CoinBillListPage(
-              symbol: state.pathParameters[AppRoutePathParameter.symbol.name]!,
-            ),
+        name: AppRoute.assetBillList.name,
+        path: '/${AppRoute.assetBillList.name}',
+        builder: (context, state) => AssetBillListPage(asset: state.extra as Asset),
       ),
       StatefulShellRoute.indexedStack(
         builder:
