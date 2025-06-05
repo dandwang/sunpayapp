@@ -1,4 +1,4 @@
-const appName = 'Sunpay';
+const appName = 'SunPay';
 const appPackageName = 'com.sunpay.app';
 
 // const server = 'https://dev-7pay-h5-docs.paiops.com';

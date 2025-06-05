@@ -23,8 +23,8 @@ class _AssetList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = apiGetAssetListProvider;
-    final asyncValue = ref.watch(provider);
+    final assetListProvider = apiGetAssetListProvider;
+    final asyncValue = ref.watch(assetListProvider);
     return switch (asyncValue) {
       AsyncData(value: final assets) =>
         assets.isEmpty ? const BlankView() : _listView(ref, assets),
@@ -32,7 +32,7 @@ class _AssetList extends ConsumerWidget {
       AsyncValue(:final error) => ErrorView(
         error: error,
         onPressed: () {
-          ref.invalidate(provider);
+          ref.invalidate(assetListProvider);
         },
       ),
     };

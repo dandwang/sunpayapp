@@ -2,16 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/widgets/images.dart';
-import 'package:sunpay/widgets/tiles.dart';
 
 import '../common/utils/text.dart';
+import '../providers/apis.dart';
 import '../providers/me.dart';
-import '../utils/colors.dart';
+import '../providers/values.dart';
+import '../utils/routes.dart';
 import '../widgets/buttons.dart';
+import '../widgets/images.dart';
+import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 
 class HomePage extends ConsumerWidget {
