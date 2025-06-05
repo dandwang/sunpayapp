@@ -1,7 +1,11 @@
+import 'dart:async';
+
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/transfer_mixin.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
@@ -24,7 +28,7 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: const Text('Transfers'),
+        title: Text(t.transfer.self),
       ),
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -32,13 +36,20 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
           children: [
             buildHeader(
               assetName: 'transfer_sunpay.png', 
-              title: 'Transfer to other Sunpay Account',
+              title: t.transfer.toSunpayHintText,
             ),
             const SizedBox(height: 10,),
-            buildAccount(title: '收款人账户', account: account),
+            buildAccount(
+              title: t.transfer.account, 
+              account: account,
+            ),
             buildAmount(amount: amount, coin: coin, showCoinPicker: true),
             buildRemark(),
-            buildSummary(hasFee: false),
+            buildSummary(
+              initAccount: account, 
+              initAmount: amount, 
+              initCoin: coin,
+            ),
             const SizedBox(height: 50,),
             _SubmitButton(
               initAccount: account,
@@ -49,6 +60,38 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
         ),
       ),
     );
+  }
+}
+
+class _Account extends ConsumerStatefulWidget {
+  const _Account(this.initValue);
+  final String? initValue;
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _AccountState();
+}
+
+class _AccountState extends ConsumerState<_Account> with TransferMixin {
+  Timer? timer;
+
+  fetchAccount() async {
+    if (timer != null) {
+      timer?.cancel();
+    }
+    timer = Timer(const Duration(milliseconds: 500), () {
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen(accountProvider(widget.initValue), (_, __) {});
+    return buildSummary(hasFee: true);
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
   }
 }
 
@@ -64,19 +107,21 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final account = ref.watch(accountProvider(initAccount));
-    final amount = ref.watch(amountProvider(initAmount));
-    final coin = ref.watch(coinProvider(initCoin));
-    final disabled = account == null || amount == null;
-    final state = disabled ? ButtonState.disabled : ButtonState.enabled;
+    final account = ref.read(accountProvider(initAccount));
+    final amount = ref.read(amountProvider(initAmount));
+    final coin = ref.read(coinProvider(initCoin));
+    final enabled = ref.watch(enabledSubmitButton);
+    final fees = ref.read(feeProvider);
+    final state = enabled ? ButtonState.enabled : ButtonState.disabled;
     return StateButton(
-      label: 'Transfer', 
+      label: t.transfer.self, 
       state: state,
       onPressed: () {
         final data = TransferPreview(
           user: account!, 
           amount: amount!, 
-          coin: coin.symbol
+          coin: coin.symbol,
+          fees: fees
         );
         context.pushNamed(
           AppRoute.transferConfirm.name, 

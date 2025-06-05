@@ -255,7 +255,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   goPasswordRoutes(WidgetRef ref, String telCode, String telNo) async {
     final password = ref.read(passwordProvider);
     final params = SigninParams(
-      telCode: telCode, 
+      telCode: telCode.replaceAll('+', ''), 
       telNo: telNo, 
       password: password
     );

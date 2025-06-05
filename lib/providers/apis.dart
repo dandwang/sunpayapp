@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -304,4 +306,20 @@ Future<List<Currency>> apiGetCurrencies(Ref ref) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post('/currency/list',);
   return response.data['data'].map<Currency>((e) => Currency.fromJson(e)).toList();
+}
+
+/// 上传文件
+@riverpod
+Future<String> apiUploadFile(Ref ref, { required File file, Function(int, int)? onProgress}) async {
+  final dio = ref.watch(dioProvider);
+  final fileName = file.path.substring(file.path.lastIndexOf('/') + 1);
+  final formData = FormData.fromMap({
+    'file': [await MultipartFile.fromFile(file.path, filename: fileName)]
+  });
+  final response = await dio.post(
+    '/amazonS3/upload',
+    data: formData,
+    onSendProgress: onProgress,
+  );
+  return response.data['data']['url'];
 }

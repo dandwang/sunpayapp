@@ -26,8 +26,8 @@ enum KycCardType {
 
   String get label {
     return switch (this) {
-      id => '身份证',
-      _ => '护照'
+      id => t.kyc.idCard,
+      _ => t.kyc.passport
     };
   }
 }
@@ -53,7 +53,10 @@ class KycData {
     this.status,
   });
 
-  factory KycData.from(Map object) {
+  factory KycData.from(Map? object) {
+    if (object == null) {
+      return KycData(status: KycStatus.none);
+    }
     return KycData(
       firstName: object['firstName'],
       lastName: object['lastName'],
@@ -80,30 +83,9 @@ class KycData {
   final String? frontImage;
   final String? rearImage;
   final KycStatus? status;
-  List<String?>? get images => [frontImage, rearImage];
+  late final List<String?>? images = [frontImage, rearImage];
   
   Map toJson() {
-    if (firstName == null || firstName!.isEmpty) {
-      throw '';
-    }
-    if (lastName == null || lastName!.isEmpty) {
-      throw '';
-    }
-    if (cardType == null) {
-      throw '';
-    }
-    if (cardNunber == null || cardNunber!.isEmpty) {
-      throw '';
-    }
-    if (cardType == KycCardType.passport) {
-      if (frontImage == null) {
-        throw '';
-      }
-    } else {
-      if (frontImage == null || rearImage == null) {
-        throw '';
-      }
-    }
     return {
       'firstName': firstName,
       'lastName': lastName,

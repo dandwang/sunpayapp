@@ -8,7 +8,10 @@
     "reload": "",
     "search": "",
     "select": "",
-    "submit": ""
+    "submit": "",
+    "confirm": "",
+    "option": "",
+    "summary": ""
   },
   "customerService": {
     "call": "",
@@ -61,7 +64,8 @@
     "uploadIdRearHintText": "",
     "uploadIdTitle": "",
     "uploadPassportHintText": "",
-    "uploadPassportTitle": ""
+    "uploadPassportTitle": "",
+    "reauth": ""
   },
   "languageSettings": {
     "en": "អង់គ្លេស",
@@ -123,5 +127,38 @@
     "hintText": "$number",
     "resend": "",
     "self": ""
+  },
+  "transfer": {
+    "account": "",
+    "pAccount": "",
+    "fees": "",
+    "remark": "",
+    "amount": "",
+    "pAmount": "",
+    "receivedAmount": "",
+    "debitAmount": "",
+    "orderId": "",
+    "dateTime": "",
+    "status": "",
+    "paidAccount": "",
+    "receiveAccount": "",
+    "referenceNo": "",
+    "hintText": "",
+    "state(map)": {
+      "TRANSFER_PAYING": "កំពុងផ្ទេរ",
+      "TRANSFER_PAY_CANCEL": "បោះបង់ទូទាត់",
+      "TRANSFER_PAY_EXPIRE": "ពេលវេលាទូទាត់ហួសពេលត្រូវបានបិទ",
+      "TRANSFER_PAY_FAIL": "ផ្ទេរប្រាក់បរាជ័យ",
+      "TRANSFER_PAY_SUCCESS": "ផ្ទេរជោគជ័យ",
+      "TRANSFER_TRANSFERRED": "បានទទួល",
+      "TRANSFER_TRANSFER_FAIL": "ផ្ទេរប្រាក់បរាជ័យ",
+      "TRANSFER_WAIT_INCOME": "កំពុងផ្ទេរ",
+      "TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់"
+    },
+    "toSunpay": "",
+    "toBakongBank": "",
+    "toBakongWallet": "",
+    "self": "",
+    "toSunpayHintText": ""
   }
 }

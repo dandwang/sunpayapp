@@ -8,7 +8,10 @@
     "reload": "重新加载",
     "search": "搜索",
     "select": "选择",
-    "submit": "提交"
+    "submit": "提交",
+    "confirm": "确认",
+    "option": "可选",
+    "summary": "摘要"
   },
   "customerService": {
     "call": "电话联系",
@@ -61,7 +64,8 @@
     "uploadIdRearHintText": "上传或拍摄身份证反面",
     "uploadIdTitle": "请上传身份证正反照",
     "uploadPassportHintText": "上传或拍摄护照页",
-    "uploadPassportTitle": "请上传护照"
+    "uploadPassportTitle": "请上传护照",
+    "reauth": "重新认证"
   },
   "languageSettings": {
     "en": "英语",
@@ -123,5 +127,38 @@
     "hintText": "请注意发送到 $number 手机号的信息",
     "resend": "重新发送",
     "self": "验证码"
+  },
+  "transfer": {
+    "account": "账户",
+    "pAccount": "请输入",
+    "fees": "手续费",
+    "remark": "备注",
+    "amount": "转账金额",
+    "pAmount": "请输入",
+    "receivedAmount": "到账金额",
+    "debitAmount": "借记金额",
+    "orderId": "交易单号",
+    "dateTime": "交易时间",
+    "status": "订单状态",
+    "paidAccount": "付款账户",
+    "receiveAccount": "收款账号",
+    "referenceNo": "到账账户",
+    "hintText": "您即将转账",
+    "state(map)": {
+      "TRANSFER_PAYING": "转账中",
+      "TRANSFER_PAY_CANCEL": "支付取消",
+      "TRANSFER_PAY_EXPIRE": "支付超时关闭",
+      "TRANSFER_PAY_FAIL": "转账失败",
+      "TRANSFER_PAY_SUCCESS": "转账成功",
+      "TRANSFER_TRANSFERRED": "已到账",
+      "TRANSFER_TRANSFER_FAIL": "转账失败",
+      "TRANSFER_WAIT_INCOME": "转账中",
+      "TRANSFER_WAIT_PAY": "待支付"
+    },
+    "toSunpay": "向其他 Sunpay 客户转账",
+    "toBakongBank": "转账至 Bakong 网络内任何一家银行",
+    "toBakongWallet": "向任意 Bakong 账户转账",
+    "self": "转账",
+    "toSunpayHintText": "向其他 Sunpay 账号转账"
   }
 }

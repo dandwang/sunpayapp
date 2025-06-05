@@ -1,9 +1,48 @@
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/models/coin.dart';
 import 'package:sunpay/models/transfer.dart';
+import 'package:sunpay/providers/dio.dart';
 
 part 'transfer.g.dart';
+
+/// 计算手续费
+@riverpod
+Future<String> transferFee(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/mini/transfer/calculate', data: options);
+  final data = response.data['data'];
+  return data['fee'];
+}
+
+/// 创建账单
+@riverpod
+Future<Map> createTransferOrder(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/mini/transfer/orderCreate', data: options);
+  return response.data['data'];
+}
+
+/// 支付
+@riverpod
+Future<Map> payTransferOrder(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/mini/transfer/orderCreatePay', data: options);
+  return response.data['data'];
+}
+
+/// 查询账单信息
+/// 支付
+@riverpod
+Future<TransferPaymentResult> getTransferOrder(Ref ref, String orderId) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/mini/transfer/orderInfo', 
+    data: { 'transferCode': orderId, },
+  );
+  return TransferPaymentResult.from(response.data['data']);
+}
 
 @riverpod
 class TransferAccount extends _$TransferAccount {

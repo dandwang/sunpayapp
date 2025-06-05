@@ -7,15 +7,16 @@ part 'kyc.g.dart';
 
 @riverpod
 Future<KycData> kycData(Ref ref) async {
-  await Future.delayed(const Duration(seconds: 2));
-  return KycData.from({});
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/user/center/findKycStatus');
+  return KycData.from(response.data['data']);
 }
 
 /// 提交KYC认证信息
 @riverpod
-Future<bool> submitKYCAuth(Ref ref, Object userData) async {
+Future<bool> submitKycAuth(Ref ref, Object userData) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.post('/user/addKyc', data: userData);
+  final response = await dio.post('/user/center/addKyc', data: userData);
   return response.data != null && response.data['data'] == true;
 }
 

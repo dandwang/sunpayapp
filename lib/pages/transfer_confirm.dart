@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/pages/payment_process.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
+import 'package:sunpay/providers/pay_crypto.dart';
+import 'package:sunpay/providers/transfer.dart';
+import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
+import 'package:sunpay/utils/pay_crypto.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
 /// 转账确认
@@ -72,19 +78,20 @@ class _TopView extends _Widget {
             ],
           ),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(6)
-          ),
-          child: Text(
-            'Debit Amount: 0.25USD',
-            style: textTheme.bodySmall?.copyWith(
-              color: AppColors.primary,
+        if (data.fees != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(6)
+            ),
+            child: Text(
+              'Debit Amount: ${data.payAmount} ${data.coin}',
+              style: textTheme.bodySmall?.copyWith(
+                color: AppColors.primary,
+              ),
             ),
           ),
-        ),
       ],
     );
   }
@@ -167,41 +174,66 @@ class _BottomView extends _Widget {
   }
 }
 
-class _SubmitButton extends StatelessWidget {
+class _SubmitButton extends ConsumerWidget with _Providers {
   const _SubmitButton({ required this.data });
   final TransferPreview data;
 
-  onSubmit(BuildContext context) async {
-    final verifySuccess = await showPinCodeVerify(
-      context,
-      contentView: TransferPinCodeContentView(data: data),
-    );
-    if (verifySuccess == true) {
+  onSubmit(WidgetRef ref) async {
+    try {
+      final options = {
+        'amount': data.amount,
+        'bizType': 'TRANSFER',
+        'fee': data.fees,
+        'payeeId': data.user.id,
+        'remark': data.remark,
+        'symbol': data.coin
+      };
+      ref.read(loadingProvider.notifier).set(true);
+      var order = await ref.read(createTransferOrderProvider(options).future);
+      ref.read(loadingProvider.notifier).set(false);
+      final pinCode = await showPinCodeVerify(
+        ref.context,
+        contentView: TransferPinCodeContentView(data: data),
+      );
+      if (pinCode == null) {
+        return;
+      }
       showPaymentProcess(
-        context: context, 
+        context: ref.context, 
         accountId: data.user.id, 
         asyncPayment: () async {
+          String? orderId = order['transferCode'];
           try {
-            /// 模拟支付
-            final result = await Future.delayed(const Duration(seconds: 3));
-            return TransferPaymentResult.from(result);
+            order = {
+              'clientSign': order['clientSign'],
+              'payPassword': pinCode,
+              'transferCode': order['transferCode']
+            };
+            final cryptoObj = PayCrypto();
+            await ref.read(guardSafeProvider(cryptoObj).future);
+            order['clientSign'] = cryptoObj.sign(order['clientSign']);
+            await ref.read(payTransferOrderProvider(order).future);
+            return await ref.read(getTransferOrderProvider(order['transferCode']).future);
           } catch (e) {
-            return TransferPaymentResult(
-              orderId: 'orderId', 
-              status: PaymentStatus.failed
-            );
+            showToast('$e');
+            return TransferPaymentResult.failed(orderId ?? data.user.id);
           }
         }
       );
+    } catch (e) {
+      showToast('$e');
+      ref.read(loadingProvider.notifier).set(false);
     }
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loading = ref.watch(loadingProvider);
+    final state = loading ? ButtonState.loading : ButtonState.enabled;
     return StateButton(
       label: 'Confirm', 
-      state: ButtonState.enabled,
-      onPressed: () => onSubmit(context),
+      state: state,
+      onPressed: () => onSubmit(ref),
     );
   }
 }
@@ -209,4 +241,8 @@ class _SubmitButton extends StatelessWidget {
 abstract class _Widget extends StatelessWidget {
   const _Widget({ required this.data });
   final TransferPreview data;
+}
+
+mixin _Providers {
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.transferLoading);
 }

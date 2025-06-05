@@ -36,6 +36,8 @@ enum StringValueClan {
   exchangeOutCoin,
   khqrReceiveAmount,
   rechargeError,
+  transferAccountError,
+  transferFees
 }
 
 enum IntValueClan { 
@@ -63,6 +65,8 @@ enum BoolValueClan {
   pinCodeLocked,
   addFavorite,
   receiveViewHidden,
+  transferEnabled,
+  transferLoading,
 }
 
 @riverpod

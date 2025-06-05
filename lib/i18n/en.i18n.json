@@ -8,7 +8,10 @@
     "reload": "Reload",
     "search": "Search",
     "select": "Select",
-    "submit": "Submit"
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "option": "Option",
+    "summary": "Summary"
   },
   "customerService": {
     "call": "Call Us",
@@ -61,7 +64,8 @@
     "uploadIdRearHintText": "",
     "uploadIdTitle": "",
     "uploadPassportHintText": "",
-    "uploadPassportTitle": ""
+    "uploadPassportTitle": "",
+    "reauth": ""
   },
   "languageSettings": {
     "en": "English",
@@ -123,5 +127,38 @@
     "hintText": "Please check the phone $number SMS information",
     "resend": "Resend",
     "self": "Verification Code"
+  },
+  "transfer": {
+    "account": "Account",
+    "pAccount": "Enter",
+    "fees": "Fee",
+    "remark": "Remark",
+    "amount": "Transfer Amount",
+    "pAmount": "Enter",
+    "receivedAmount": "Amount to Receive",
+    "debitAmount": "Debit Amount",
+    "orderId": "Transaction ID",
+    "dateTime": "Transaction date",
+    "status": "Transaction status",
+    "paidAccount": "Paid Account",
+    "receiveAccount": "",
+    "referenceNo": "Reference number",
+    "hintText": "You are about to transfer",
+    "state(map)": {
+      "TRANSFER_PAYING": "Transferring",
+      "TRANSFER_PAY_CANCEL": "Payment Canceled",
+      "TRANSFER_PAY_EXPIRE": "Payment Timeout Closed",
+      "TRANSFER_PAY_FAIL": "Transfer failed",
+      "TRANSFER_PAY_SUCCESS": "Transfer Successful",
+      "TRANSFER_TRANSFERRED": "Received",
+      "TRANSFER_TRANSFER_FAIL": "Transfer failed",
+      "TRANSFER_WAIT_INCOME": "Transferring",
+      "TRANSFER_WAIT_PAY": "Pending Payment"
+    },
+    "toSunpay": "Transfer money to other Sunpay customers",
+    "toBakongBank": "Transfer to any bank in Bakong network",
+    "toBakongWallet": "Transfer money to any Bakong account",
+    "self": "Transfer",
+    "toSunpayHintText": "Transfer to other Sunpay Account"
   }
 }

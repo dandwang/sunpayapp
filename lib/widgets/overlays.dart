@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:loading_indicator/loading_indicator.dart';
+import 'package:sunpay/utils/colors.dart';
 
 class LoadingOverlay extends StatelessWidget {
   const LoadingOverlay({super.key});
@@ -31,6 +33,29 @@ class SquareOverlay extends StatelessWidget {
         width: 96,
         height: 96,
         color: Colors.amber,
+      ),
+    );
+  }
+}
+
+class PacmanOverlay extends StatelessWidget {
+  const PacmanOverlay({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(
+        width: 80,
+        height: 80,
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const LoadingIndicator(
+          indicatorType: Indicator.pacman,
+          colors: [AppColors.primary],
+        ),
       ),
     );
   }

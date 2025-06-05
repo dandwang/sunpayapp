@@ -27,10 +27,10 @@ abstract class PaymentResult {
   final PaymentType type;
 
   /// 金额与币种
-  Widget get amountView => throw UnimplementedError();
+  Widget get amountView;
 
   /// Sub-class must be implemented it.
-  List<LabelValue> lableValues() => throw UnimplementedError();
+  List<LabelValue> lableValues();
 }
 
 class LabelValue {

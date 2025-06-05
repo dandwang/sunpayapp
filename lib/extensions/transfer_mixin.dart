@@ -1,6 +1,9 @@
+import 'dart:async';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/coin.dart';
 import 'package:sunpay/providers/transfer.dart';
 import 'package:sunpay/providers/values.dart';
@@ -12,11 +15,14 @@ import 'package:sunpay/widgets/views.dart';
 mixin TransferMixin {
   /// Providers
   TransferAccountProvider accountProvider(String? value) => transferAccountProvider(value);
+  StringValueProvider get accountErrorProvider => stringValueProvider(StringValueClan.transferAccountError);
   TransferAmountProvider amountProvider(String? value) => transferAmountProvider(value);
   TransferCoinProvider coinProvider(String? value) => transferCoinProvider(value);
+  StringValueProvider get feeProvider => stringValueProvider(StringValueClan.transferFees);
   InputProvider get remarkProvider => inputProvider(InputClan.remark);
   InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
   BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
+  BoolValueProvider get enabledSubmitButton => boolValueProvider(BoolValueClan.transferEnabled);
 
   /// Widgets
   Widget buildHeader({
@@ -43,7 +49,17 @@ mixin TransferMixin {
 
   Widget buildFavorite() => _AddToFavorite();
 
-  Widget buildSummary({ bool hasFee = true }) => _Summary(hasFee: hasFee);
+  Widget buildSummary({ 
+    bool hasFee = true,
+    String? initAmount,
+    String? initCoin,
+    String? initAccount,
+  }) => _Summary(
+    hasFee: hasFee, 
+    initAmount: initAmount, 
+    initCoin: initCoin,
+    initAccount: initAccount,
+  );
 }
 
 /// Header
@@ -91,11 +107,13 @@ class _AccountInput extends ConsumerWidget with TransferMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(accountProvider(initValue), (_, __) {});
+    final error = ref.watch(accountErrorProvider);
     return TextInputView(
       title: title,
-      placeholder: 'Enter', 
+      placeholder: t.transfer.pAccount, 
       readOnly: initValue != null && initValue!.isNotEmpty,
       initialValue: ref.read(accountProvider(initValue))?.name,
+      errorText: error.isEmpty ? null : error,
       onChanged: (text) {
         ref.read(accountProvider(initValue).notifier).set(text);
       }
@@ -178,8 +196,8 @@ class _CoinSwitcher extends ConsumerWidget with TransferMixin {
       spacing: 5,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 15),
+        const Padding(
+          padding: EdgeInsets.only(left: 15),
           child: Text(
             'Choose Transfer Currency',
             style: TextStyle(fontSize: 14, color: AppColors.text),
@@ -203,10 +221,19 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
   final bool showCoinPicker;
 
   onCoinPick(WidgetRef ref) async {
-    showSheet(
+    final coin = ref.read(coinProvider(initCoin));
+    final selectedCoin = await showSheet<Coin>(
       ref.context, 
-      builder: (_) => SelectCoinSheet(coins: [Coin.usd, Coin.khr])
+      builder: (_) {
+        return SelectCoinSheet(
+          coins: [Coin.usd, Coin.khr],
+          initialSelectedCoin: coin,
+        );
+      }
     );
+    if (selectedCoin != null) {
+      ref.read(coinProvider(initCoin).notifier).set(selectedCoin);
+    }
   }
 
   @override
@@ -214,8 +241,8 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
     ref.listen(amountProvider(initAmount), (_, __) {});
     final coin = ref.watch(coinProvider(initCoin));
     return TextInputView(
-      title: '金额',
-      placeholder: 'Enter', 
+      title: t.transfer.amount,
+      placeholder: t.transfer.pAmount, 
       readOnly: initAmount != null && initAmount!.isNotEmpty,
       initialValue: ref.read(amountProvider(initAmount)),
       trailing: showCoinPicker 
@@ -237,8 +264,8 @@ class _RemarkInput extends ConsumerWidget with TransferMixin {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(remarkProvider, (_, __) {});
     return TextInputView(
-      title: '备注',
-      placeholder: 'Optional (2~50 chars)', 
+      title: t.transfer.remark,
+      placeholder: '${t.common.option} (2~50 chars)', 
       onChanged: (text) {
         ref.read(remarkProvider.notifier).set(text);
       }
@@ -285,38 +312,119 @@ class _AddToFavorite extends ConsumerWidget with TransferMixin {
 }
 
 /// Summary
-class _Summary extends ConsumerWidget {
-  const _Summary({ required this.hasFee });
+class _Summary extends ConsumerStatefulWidget {
+  const _Summary({ 
+    required this.hasFee,
+    this.initAccount,
+    this.initAmount,
+    this.initCoin,
+  });
   final bool hasFee;
+  final String? initAccount;
+  final String? initAmount;
+  final String? initCoin;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _SummaryState();
+}
+
+class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
+  Timer? timer;
+
+  fetchFees() async {
+    if (timer != null) {
+      timer?.cancel();
+    }
+    final amount = ref.read(amountProvider(widget.initAmount));
+    if (amount == null || amount.isEmpty) {
+      ref.invalidate(feeProvider);
+      ref.read(enabledSubmitButton.notifier).set(false);
+      return;
+    }
+    if (Decimal.tryParse(amount) == null) {
+      ref.invalidate(feeProvider);
+      ref.read(enabledSubmitButton.notifier).set(false);
+      return;
+    }
+    final account = ref.read(accountProvider(widget.initAccount))?.id;
+    if (account == null || account.isEmpty) {
+      ref.invalidate(feeProvider);
+      ref.read(enabledSubmitButton.notifier).set(false);
+      return;
+    }
+    timer = Timer(const Duration(milliseconds: 500), () async {
+      final coin = ref.read(coinProvider(widget.initCoin));
+      try {
+        final options = {
+          'symbol': coin.symbol,
+          'amount': amount,
+          'bizType': 'TRANSFER',
+          'payeeId': account
+        };
+        ref.read(enabledSubmitButton.notifier).set(false);
+        final fees = await ref.read(transferFeeProvider(options).future);
+        ref.read(feeProvider.notifier).set(fees);
+        ref.read(enabledSubmitButton.notifier).set(true);
+      } catch (e) {
+        ref.invalidate(feeProvider);
+        ref.read(enabledSubmitButton.notifier).set(false);
+        if ('$e'.contains('[W1049]')) {
+          ref.read(accountErrorProvider.notifier).set('帐户不存在');
+        }
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    ref.listen(accountProvider(widget.initAccount), (_, __) {
+      ref.read(accountErrorProvider.notifier).set('');
+      fetchFees();
+    });
+    ref.listen(coinProvider(widget.initCoin), (_, __) => fetchFees());
+    ref.listen(amountProvider(widget.initAmount), (_, __) => fetchFees());
+    final fees = ref.watch(feeProvider);
+    final amount = ref.read(amountProvider(widget.initAmount));
+    final coin = ref.read(coinProvider(widget.initCoin));
+    
+    final amountText = fees.isNotEmpty
+      ? '$amount ${coin.symbol}'
+      : '--';
+    final feesText = fees.isNotEmpty
+      ? '$fees ${coin.symbol}'
+      : '--';
+    var billAmountText = '--';
+    if (amount != null && fees.isNotEmpty) {
+      final billAmount = Decimal.parse(amount) + Decimal.parse(fees);
+      billAmountText = '$billAmount ${coin.symbol}';
+    }
+
     Widget child = Column(
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('摘要', style: textTheme.bodyLarge,),
-        const _SummaryTile(
+        Text(t.common.summary, style: textTheme.bodyLarge,),
+        _SummaryTile(
           isPrimary: false, 
-          title: 'Amount to Receive:', 
-          subtitle: '--'
+          title: '${t.transfer.receivedAmount}: ', 
+          subtitle: amountText
         ),
-        const _SummaryTile(
+        _SummaryTile(
           isPrimary: false, 
-          title: 'Transfer Amount:', 
-          subtitle: '--'
+          title: '${t.transfer.amount}: ', 
+          subtitle: amountText
         ),
-        if (hasFee)
-          const _SummaryTile(
+        if (widget.hasFee)
+          _SummaryTile(
             isPrimary: false, 
-            title: 'Fee: ', 
-            subtitle: '--'
+            title: '${t.transfer.fees}: ', 
+            subtitle: feesText
           ),
-        const _SummaryTile(
+        _SummaryTile(
           isPrimary: true, 
-          title: 'Debit Amount:', 
-          subtitle: '--'
+          title: '${t.transfer.debitAmount}:', 
+          subtitle: billAmountText
         ),
       ],
     );

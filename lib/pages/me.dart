@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/common/utils/text.dart';
+import 'package:sunpay/pages/kyc.dart';
 
 import '../providers/me.dart';
 import '../utils/routes.dart';
@@ -48,7 +49,9 @@ class MePage extends ConsumerWidget {
                     leadingImage: 'assets/me_kyc.png',
                     titleText: '实名认证',
                     hasDetail: true,
-                    onTap: () {},
+                    onTap: () {
+                      showKycAuth(context);
+                    },
                   ),
                 ],
               ),
