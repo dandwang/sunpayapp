@@ -184,6 +184,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     if (telCode.isEmpty) {
       telCode = '+855';
     }
+    telCode = telCode.replaceAll('+', '');
     final telNo = ref.read(telNoProvider);
     final showPassword = ref.read(showPasswordProvider);
     /// 还没有检测密码
