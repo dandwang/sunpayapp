@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/pages/payment_process.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
@@ -244,5 +243,5 @@ abstract class _Widget extends StatelessWidget {
 }
 
 mixin _Providers {
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueFamilies.transferLoading);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.transferLoading);
 }
