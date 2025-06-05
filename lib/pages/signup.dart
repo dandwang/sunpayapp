@@ -177,8 +177,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     FocusManager.instance.primaryFocus?.unfocus();
     var telCode = ref.read(telCodeProvider);
     if (telCode.isEmpty) {
-      telCode = '+855';
+      telCode = '855';
     }
+    telCode = telCode.replaceAll('+', '');
     final telNo = ref.read(telNoProvider);
     try {
       ref.read(loadingProvider.notifier).set(true);

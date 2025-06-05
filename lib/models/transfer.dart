@@ -76,7 +76,7 @@ class TransferPaymentResult extends PaymentResult {
       amount: object['amount'],
       coin: object['currencyCode'],
       fees: object['feeAmount'],
-      payUser: object['payerUserAccount'],
+      payUser: object['payerUserCodeNew'],
       remark: object['remark'],
       dateTime: DateTime.fromMillisecondsSinceEpoch(object['completeTime'] ?? object['createTime']),
       stateType: object['type'],
