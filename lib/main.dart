@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sunpay/models/user.dart';
 import 'package:toastification/toastification.dart';
@@ -115,8 +116,9 @@ Future<List<Override>> _overrides() async {
   final plugin = DeviceInfoPlugin();
   final deviceInfo = await plugin.deviceInfo;
   if (kDebugMode) {
-    logger.d('$deviceInfo');
+    logger.d('Device Info: $deviceInfo');
     logger.d('Device Name: ${deviceInfo.name}');
+    logger.d(await getApplicationDocumentsDirectory());
   }
   overrides.add(deviceInfoProvider.overrideWithValue(deviceInfo));
 

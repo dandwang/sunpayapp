@@ -35,8 +35,7 @@ Future<File> saveInvisibleWidgeteToFile(
   String fileName,
 ) async {
   final controller = ScreenshotController();
-
-  /// Use the given context, or will cause the logo to be blurred
+  /// Use the given context, or logo will be blurred
   final pngImageData = await controller.captureFromWidget(
     invisibleWidget,
     context: context,
@@ -45,11 +44,11 @@ Future<File> saveInvisibleWidgeteToFile(
   return file;
 }
 
-Future<void> saveFileToAlbum(BuildContext context, File file) async {
+Future<void> saveFileToAlbum(File file) async {
   await Gal.putImage(file.path);
 }
 
-Future<void> shareFile(BuildContext context, File file, {String? text}) async {
+Future<void> shareFile(File file, {String? text}) async {
   final params = ShareParams(text: text, files: [XFile(file.path)]);
   await SharePlus.instance.share(params);
 }

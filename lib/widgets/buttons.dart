@@ -1,12 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:sunpay/common/utils/text.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/images.dart';
 
 import '../common/providers/countdown.dart';
 import '../common/extensions/duration.dart';
+import '../i18n/strings.g.dart';
+import '../utils/overlays.dart';
 
 class ActionButton extends StatelessWidget {
   final EdgeInsets? margin;
@@ -28,7 +32,7 @@ class ActionButton extends StatelessWidget {
       height: 44,
       margin: margin,
       padding: padding,
-      child: FilledButton(onPressed: onPressed, child: Text(text), ),
+      child: FilledButton(onPressed: onPressed, child: Text(text)),
     );
   }
 }
@@ -99,11 +103,15 @@ class ColumnButton extends StatelessWidget {
       children: [
         icon ?? UriImage(iconString),
         SizedBox(height: spacing),
-        label ?? Text(
-          labelString!,
-          style: makeTextStyle(size: AppFontSize.medium, weight: AppFontWeight.normal),
-          textAlign: TextAlign.center,
-        ),
+        label ??
+            Text(
+              labelString!,
+              style: makeTextStyle(
+                size: AppFontSize.medium,
+                weight: AppFontWeight.normal,
+              ),
+              textAlign: TextAlign.center,
+            ),
       ],
     );
     return TextButton(
@@ -160,11 +168,15 @@ class RowButton extends StatelessWidget {
       children: [
         icon ?? UriImage(iconString),
         SizedBox(width: spacing),
-        label ?? Text(
-          labelString!,
-          style: makeTextStyle(size: AppFontSize.medium, weight: AppFontWeight.normal),
-          textAlign: TextAlign.center,
-        ),
+        label ??
+            Text(
+              labelString!,
+              style: makeTextStyle(
+                size: AppFontSize.medium,
+                weight: AppFontWeight.normal,
+              ),
+              textAlign: TextAlign.center,
+            ),
       ],
     );
     return TextButton(
@@ -180,6 +192,37 @@ class RowButton extends StatelessWidget {
           alignment != null
               ? Align(alignment: alignment!, child: content)
               : content,
+    );
+  }
+}
+
+class CopyToClipboardButton extends ConsumerWidget {
+  final String text;
+  final Color? color;
+  final EdgeInsets? padding;
+
+  const CopyToClipboardButton(
+    this.text, {
+    super.key,
+    this.color,
+    this.padding = const EdgeInsets.all(4),
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return GestureDetector(
+      onTap: () {
+        Clipboard.setData(ClipboardData(text: text));
+        showToast('已经拷贝至剪贴板');
+      },
+      child: Container(
+        padding: padding,
+        child: SvgPicture.asset(
+          'assets/copy_to_clipboard.svg',
+          colorFilter:
+              color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
+        ),
+      ),
     );
   }
 }

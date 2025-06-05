@@ -15,6 +15,7 @@ import '../models/order.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
+import 'album.dart';
 import 'sheets.dart';
 
 class LoadMoreTile extends StatelessWidget {
@@ -86,30 +87,38 @@ class DailyBillTile extends StatelessWidget {
     return joined;
   }
 
-  Widget _tile(BuildContext context, BillItem item) {
-    final amountColor = switch (item.direction) {
+  Widget _tile(BuildContext context, BillItem bill) {
+    final amountColor = switch (bill.direction) {
       TxDirection.out => AppColors.primary,
       _ => AppColors.text,
     };
-    final amountPrefix = switch (item.direction) {
+    final amountPrefix = switch (bill.direction) {
       TxDirection.out => '-',
       _ => '',
     };
     return ListTile(
-      title: Text(item.title),
+      title: Text(bill.title),
       trailing: makeText(
-        '$amountPrefix\$${item.amount}',
+        '$amountPrefix\$${bill.amount}',
         color: amountColor,
         size: AppFontSize.large,
         weight: AppFontWeight.semiBold,
       ),
       onTap: () {
-        showSheet(context, builder: (_) => BillDetailSheet(bill: item));
+        showSheet(
+          context,
+          builder: (_) => BillDetailSheet(bill: bill),
+        );
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (BuildContext context) => AlbumBillDetail(bill: bill),
+        //   ),
+        // );
       },
     );
   }
 }
-
 
 class AssetTile extends ConsumerWidget {
   final _showBalanceNotifier = ValueNotifier(false);
@@ -121,10 +130,7 @@ class AssetTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return GestureDetector(
       onTap: () {
-        context.pushNamed(
-          AppRoute.assetBillList.name,
-          extra: asset,
-        );
+        context.pushNamed(AppRoute.assetBillList.name, extra: asset);
       },
       child: BoxWrapper(
         margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -181,7 +187,8 @@ class AssetTile extends ConsumerWidget {
           ],
         ),
       ),
-    );;
+    );
+    ;
   }
 }
 
@@ -202,7 +209,8 @@ class AppLeftRightRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: padding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      padding:
+          padding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Row(
         children: [
           left,

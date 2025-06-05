@@ -1,13 +1,16 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jiffy/jiffy.dart';
+import 'package:sunpay/common/utils/file.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/tiles.dart';
 import 'package:sunpay/widgets/wrappers.dart';
@@ -17,12 +20,14 @@ import '../common/utils/text.dart';
 import '../models/bill.dart';
 import '../models/coin.dart';
 import '../providers/coin.dart';
+import 'album.dart';
 import 'cupertino_keyboard.dart';
 import 'images.dart';
 
 class SheetTitle extends StatelessWidget {
   final String title;
-  const SheetTitle(this.title, {super.key});
+  final bool showBar;
+  const SheetTitle(this.title, {super.key, this.showBar = true});
 
   @override
   Widget build(BuildContext context) {
@@ -36,14 +41,15 @@ class SheetTitle extends StatelessWidget {
           const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
           Column(
             children: [
-              Container(
-                width: 48,
-                height: barHeight,
-                decoration: BoxDecoration(
-                  color: AppColors.hintText,
-                  borderRadius: BorderRadius.circular(barHeight / 2),
+              if (showBar)
+                Container(
+                  width: 48,
+                  height: barHeight,
+                  decoration: BoxDecoration(
+                    color: AppColors.hintText,
+                    borderRadius: BorderRadius.circular(barHeight / 2),
+                  ),
                 ),
-              ),
               const SizedBox(height: 8),
               makeText(title, color: AppColors.text2, size: AppFontSize.large),
             ],
@@ -332,7 +338,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 text: value.isEmpty ? '0' : value,
                 style: makeTextStyle(fontSize: 24, weight: AppFontWeight.bold),
                 children: [
-                  const WidgetSpan(child:SizedBox(width: 4)),
+                  const WidgetSpan(child: SizedBox(width: 4)),
                   TextSpan(
                     text: selectedCoin.symbol,
                     style: makeTextStyle(
@@ -379,8 +385,15 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
 
 class BillDetailSheet extends StatelessWidget {
   final BillItem bill;
+  final bool showBar;
+  final bool showButtons;
 
-  const BillDetailSheet({super.key, required this.bill});
+  const BillDetailSheet({
+    super.key,
+    required this.bill,
+    this.showBar = true,
+    this.showButtons = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -395,7 +408,7 @@ class BillDetailSheet extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SheetTitle('账单详情'),
+        SheetTitle('账单详情', showBar: showBar),
         Text.rich(
           TextSpan(
             text: '$amountPrefix\$${bill.amount}',
@@ -405,7 +418,7 @@ class BillDetailSheet extends StatelessWidget {
               weight: AppFontWeight.semiBold,
             ),
             children: [
-              const WidgetSpan(child:SizedBox(width: 4)),
+              const WidgetSpan(child: SizedBox(width: 4)),
               TextSpan(
                 text: bill.symbol,
                 style: makeTextStyle(
@@ -419,13 +432,15 @@ class BillDetailSheet extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         const AppDivider(),
+        const SizedBox(height: 8),
         _listTile('交易ID', bill.txId),
         _listTile('交易类型', bill.title),
         _listTile('交易日期', Jiffy.parseFromDateTime(bill.txDate).yMMMd),
         _listTile('金额', bill.amount),
-        const AppDivider(),
         const SizedBox(height: 8),
-        _buttonsRow(),
+        const AppDivider(),
+        const SizedBox(height: 16),
+        if (showButtons) _buttonsRow(context),
         const SheetBottom(),
       ],
     );
@@ -446,7 +461,7 @@ class BillDetailSheet extends StatelessWidget {
     );
   }
 
-  Widget _buttonsRow() {
+  Widget _buttonsRow(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
@@ -454,17 +469,31 @@ class BillDetailSheet extends StatelessWidget {
           _button(
             iconString: 'assets/bill_repeat.png',
             labelString: '重复',
-            onPressed: () async {},
+            onPressed: () async {
+              print('repeat');
+            },
           ),
           _button(
             iconString: 'assets/bill_download.png',
             labelString: '下载',
-            onPressed: () {},
+            onPressed: () async {
+              showLoading();
+              await _saveToAlbum(context);
+              hideLoading();
+              showToast('已保存至相册');
+              Navigator.of(context).pop();
+            },
           ),
           _button(
             iconString: 'assets/bill_share.png',
             labelString: '分享',
-            onPressed: () {},
+            onPressed: () async {
+              showLoading();
+              final file = await _saveToAlbum(context);
+              hideLoading();
+              Navigator.of(context).pop();
+              shareFile(file);
+            },
           ),
         ],
       ),
@@ -483,4 +512,13 @@ class BillDetailSheet extends StatelessWidget {
       label: makeText(labelString, color: AppColors.text2),
     ),
   );
+
+  Future<File> _saveToAlbum(BuildContext context) async {
+    final file = await saveInvisibleWidgeteToFile(
+      context,
+      AlbumBillDetail(bill: bill),
+      'bill_detail',
+    );
+    return file;
+  }
 }

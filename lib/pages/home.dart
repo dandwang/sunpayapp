@@ -23,7 +23,7 @@ class HomePage extends ConsumerWidget {
         child: ListView(
           shrinkWrap: true,
           children: [
-            const _TopBar(),
+            const _Logo(),
             const _Asset(),
             const _MainButtons(),
             const SizedBox(height: 4),
@@ -36,8 +36,8 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-class _TopBar extends ConsumerWidget {
-  const _TopBar();
+class _Logo extends ConsumerWidget {
+  const _Logo();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -87,11 +87,16 @@ class _Asset extends ConsumerWidget {
                 children: [
                   const SizedBox(height: 16),
                   makeText('USD账户', color: titleColor, size: AppFontSize.small),
-                  makeText(
-                    me?.account ?? '',
-                    color: usdTextColor,
-                    size: AppFontSize.medium,
-                    weight: AppFontWeight.semiBold,
+                  Row(
+                    children: [
+                      makeText(
+                        me?.account ?? '',
+                        color: usdTextColor,
+                        size: AppFontSize.medium,
+                        weight: AppFontWeight.semiBold,
+                      ),
+                      CopyToClipboardButton(me?.account ?? ''),
+                    ],
                   ),
                 ],
               ),
