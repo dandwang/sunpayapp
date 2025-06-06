@@ -469,9 +469,7 @@ class BillDetailSheet extends StatelessWidget {
           _button(
             iconString: 'assets/bill_repeat.png',
             labelString: '重复',
-            onPressed: () async {
-              print('repeat');
-            },
+            onPressed: () async {},
           ),
           _button(
             iconString: 'assets/bill_download.png',

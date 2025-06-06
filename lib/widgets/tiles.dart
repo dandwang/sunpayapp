@@ -1,21 +1,17 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/widgets/images.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
 import '../models/asset.dart';
 import '../models/bill.dart';
-import '../models/order.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
-import 'album.dart';
 import 'sheets.dart';
 
 class LoadMoreTile extends StatelessWidget {
@@ -27,28 +23,6 @@ class LoadMoreTile extends StatelessWidget {
       margin: const EdgeInsets.all(20.0),
       alignment: Alignment.center,
       child: const CircularProgressIndicator(),
-    );
-  }
-}
-
-class OrderTile extends StatelessWidget {
-  final Order order;
-
-  const OrderTile(this.order, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: Container(
-        color: Colors.blueGrey,
-        width: 60,
-        height: 60,
-        child: CachedNetworkImage(imageUrl: order.thumbnail),
-      ),
-      title: Text('${order.id} ${order.title}'),
-      onTap: () {
-        context.pushNamed(AppRoute.orderDetail.name);
-      },
     );
   }
 }
@@ -188,7 +162,6 @@ class AssetTile extends ConsumerWidget {
         ),
       ),
     );
-    ;
   }
 }
 

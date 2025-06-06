@@ -11,10 +11,9 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sunpay/models/user.dart';
 import 'package:toastification/toastification.dart';
-import 'package:collection/collection.dart';
 
+import 'i18n/strings.g.dart';
 import 'providers/app_info.dart';
 import 'providers/locale.dart';
 import 'providers/me.dart';
@@ -25,7 +24,6 @@ import 'utils/constants.dart';
 import 'utils/logger.dart';
 import 'utils/overlays.dart';
 import 'widgets/overlays.dart';
-import 'i18n/strings.g.dart';
 
 void main() {
   runZonedGuarded(

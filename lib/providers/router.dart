@@ -10,21 +10,19 @@ import 'package:sunpay/pages/exchange_confirm.dart';
 import 'package:sunpay/pages/forgot_password.dart';
 import 'package:sunpay/pages/payment_result.dart';
 import 'package:sunpay/pages/recharge.dart';
-import 'package:sunpay/pages/set_name.dart';
-import 'package:sunpay/pages/set_password.dart';
 import 'package:sunpay/pages/transfer2bakong_bank.dart';
 import 'package:sunpay/pages/transfer2bakong_wallet.dart';
 import 'package:sunpay/pages/transfer2sunpay.dart';
 import 'package:sunpay/pages/transfer_confirm.dart';
 import 'package:sunpay/pages/transfer_entry.dart';
-import 'package:sunpay/pages/verification_code.dart';
 
 import '../common/utils/text.dart';
 import '../models/asset.dart';
-import '../models/coin.dart';
 import '../models/web.dart';
-import '../pages/asset_list.dart';
 import '../pages/asset_bill_list.dart';
+import '../pages/asset_list.dart';
+import '../pages/bill_list.dart';
+import '../pages/cards.dart';
 import '../pages/contact_us.dart';
 import '../pages/edit_avatar.dart';
 import '../pages/edit_nickname.dart';
@@ -32,16 +30,13 @@ import '../pages/edit_phone_number.dart';
 import '../pages/home.dart';
 import '../pages/khqr.dart';
 import '../pages/language_settings.dart';
-import '../pages/signin.dart';
 import '../pages/me.dart';
-import '../pages/bill_list.dart';
-import '../pages/order_detail.dart';
-import '../pages/order_list.dart';
 import '../pages/profile_settings.dart';
 import '../pages/scan.dart';
 import '../pages/scan_to_pay.dart';
 import '../pages/security_settings.dart';
 import '../pages/settings.dart';
+import '../pages/signin.dart';
 import '../pages/signup.dart';
 import '../pages/web.dart';
 import '../utils/colors.dart';
@@ -87,7 +82,8 @@ GoRouter router(Ref ref) {
       GoRoute(
         name: AppRoute.assetBillList.name,
         path: '/${AppRoute.assetBillList.name}',
-        builder: (context, state) => AssetBillListPage(asset: state.extra as Asset),
+        builder:
+            (context, state) => AssetBillListPage(asset: state.extra as Asset),
       ),
       StatefulShellRoute.indexedStack(
         builder:
@@ -212,17 +208,9 @@ List<BottomTabBar> _bottomTabBars = [
     branch: StatefulShellBranch(
       routes: [
         GoRoute(
-          name: AppRoute.orderList.name,
-          path: '/${AppRoute.orderList.name}',
-          builder: (context, state) => const OrderListPage(),
-          routes: [
-            GoRoute(
-              parentNavigatorKey: rootNavigatorKey,
-              name: AppRoute.orderDetail.name,
-              path: '/${AppRoute.orderDetail.name}',
-              builder: (context, state) => const OrderDetailPage(),
-            ),
-          ],
+          name: AppRoute.cards.name,
+          path: '/${AppRoute.cards.name}',
+          builder: (context, state) => const CardsPage(),
         ),
       ],
     ),
