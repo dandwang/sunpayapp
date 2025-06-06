@@ -10,7 +10,7 @@ import '../utils/colors.dart';
 class AlbumBillDetail extends StatelessWidget {
   final BillItem bill;
 
-  const AlbumBillDetail({required this.bill});
+  const AlbumBillDetail({super.key, required this.bill});
 
   @override
   Widget build(BuildContext context) {

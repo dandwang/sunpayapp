@@ -310,10 +310,6 @@ Future<List<Currency>> apiGetCurrencies(Ref ref) async {
   return response.apiData.map<Currency>((e) => Currency.fromJson(e)).toList();
 }
 
-extension on Response {
-  dynamic get apiData => data['data'];
-}
-
 /// 上传文件
 @riverpod
 Future<String> apiUploadFile(Ref ref, { required File file, Function(int, int)? onProgress}) async {
@@ -327,5 +323,9 @@ Future<String> apiUploadFile(Ref ref, { required File file, Function(int, int)? 
     data: formData,
     onSendProgress: onProgress,
   );
-  return response.data['data']['url'];
+  return response.apiData['url'];
+}
+
+extension on Response {
+  dynamic get apiData => data['data'];
 }
