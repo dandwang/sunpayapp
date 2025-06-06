@@ -27,8 +27,17 @@ class ProfileSettingsPage extends ConsumerWidget {
                 children: [
                   AppListTile(
                     titleText: '头像',
-                    trailing: const Avatar(),
-                    hasDetail: true,
+                    trailing: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: 40,
+                          height: 40,
+                          child: Avatar(),
+                        ),
+                        TileTrailingArrow(),
+                      ],
+                    ),
                     onTap: () {
                       context.pushNamed(AppRoute.editAvatar.name);
                     },

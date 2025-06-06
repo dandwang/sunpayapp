@@ -30,7 +30,7 @@ class EditAvatarPage extends ConsumerWidget {
           alignment: const Alignment(0, 0),
           child: Container(
             width: double.infinity,
-            color: Colors.blue,
+            color: Colors.white,
             child: const FittedBox(child: Avatar()),
           ),
         ),
