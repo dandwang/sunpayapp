@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:sunpay/common/utils/file.dart';
 import 'package:sunpay/i18n/strings.g.dart';
@@ -19,10 +20,14 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../common/utils/text.dart';
 import '../models/bill.dart';
 import '../models/coin.dart';
+import '../providers/apis.dart';
 import '../providers/coin.dart';
+import '../providers/me.dart';
 import 'album.dart';
 import 'cupertino_keyboard.dart';
 import 'images.dart';
+import 'overlays.dart';
+import 'user.dart';
 
 class SheetTitle extends StatelessWidget {
   final String title;
@@ -82,24 +87,51 @@ class EditAvatarSheet extends ConsumerWidget {
   const EditAvatarSheet({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      _tile(title: '拍照', onTap: () {}),
-      _divider(),
-      _tile(title: '重新上传', onTap: () {}),
-      _divider(),
-      _tile(title: '保存', onTap: () {}),
-      _divider(),
-      _tile(
-        title: '取消',
-        onTap: () {
-          Navigator.of(context).pop();
-        },
-      ),
-      const SheetBottom(),
-    ],
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _tile(title: '拍照', onTap: () {}),
+        _divider(),
+        _tile(
+          title: '从相册选择',
+          onTap: () async {
+            final image = await ImagePicker().pickImage(
+              source: ImageSource.gallery,
+            );
+            if (image == null) return;
+            try {
+              showOverlay(const PacmanOverlay());
+              final provider = apiUploadFileProvider(file: File(image.path));
+              final avatarUrl = await ref.read(provider.future);
+              print('avatarUrl $avatarUrl');
+              ref.read(meProvider.notifier).reload();
+            } catch (e) {
+              showToast('$e');
+            } finally {
+              hideOverlay();
+            }
+          },
+        ),
+        _divider(),
+        _tile(
+          title: '保存',
+          onTap: () {
+            saveWidgeteToFile(context, Avatar(user: me), 'avatar');
+          },
+        ),
+        _divider(),
+        _tile(
+          title: '取消',
+          onTap: () {
+            Navigator.of(context).pop();
+          },
+        ),
+        const SheetBottom(),
+      ],
+    );
+  }
 
   Widget _tile({required String title, VoidCallback? onTap}) => AppListTile(
     title: Text(title, textAlign: TextAlign.center),
@@ -512,7 +544,7 @@ class BillDetailSheet extends StatelessWidget {
   );
 
   Future<File> _saveToAlbum(BuildContext context) async {
-    final file = await saveInvisibleWidgeteToFile(
+    final file = await saveWidgeteToFile(
       context,
       AlbumBillDetail(bill: bill),
       'bill_detail',

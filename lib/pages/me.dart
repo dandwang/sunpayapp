@@ -22,7 +22,7 @@ class MePage extends ConsumerWidget {
           shrinkWrap: true,
           children: [
             ListTile(
-              leading: const SizedBox(child: Avatar()),
+              leading: SizedBox(child: Avatar(user: me)),
               title: Text(me?.nickname ?? ''),
               trailing: const TileTrailingArrow(),
               onTap: () {

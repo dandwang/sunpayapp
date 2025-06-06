@@ -27,15 +27,15 @@ class ProfileSettingsPage extends ConsumerWidget {
                 children: [
                   AppListTile(
                     titleText: '头像',
-                    trailing: const Row(
+                    trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         SizedBox(
                           width: 40,
                           height: 40,
-                          child: Avatar(),
+                          child: Avatar(user: me),
                         ),
-                        TileTrailingArrow(),
+                        const TileTrailingArrow(),
                       ],
                     ),
                     onTap: () {

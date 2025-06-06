@@ -29,18 +29,18 @@ Future<File> savePngImageDataToFile(
   return file;
 }
 
-Future<File> saveInvisibleWidgeteToFile(
+Future<File> saveWidgeteToFile(
   BuildContext context,
-  Widget invisibleWidget,
-  String fileName,
+  Widget widget,
+  String fileBaseName,
 ) async {
   final controller = ScreenshotController();
   /// Use the given context, or logo will be blurred
   final pngImageData = await controller.captureFromWidget(
-    invisibleWidget,
+    widget,
     context: context,
   );
-  final file = await savePngImageDataToFile(pngImageData, fileName);
+  final file = await savePngImageDataToFile(pngImageData, fileBaseName);
   return file;
 }
 

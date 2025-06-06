@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/sheets.dart';
 
@@ -10,7 +11,9 @@ class EditAvatarPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
     return Scaffold(
+      backgroundColor: Colors.black,
       appBar: AppBar(
         iconTheme: const IconThemeData(color: Colors.white),
         backgroundColor: Colors.black,
@@ -25,13 +28,11 @@ class EditAvatarPage extends ConsumerWidget {
         ],
       ),
       body: SafeArea(
-        child: Container(
-          color: Colors.black,
-          alignment: const Alignment(0, 0),
+        child: Center(
           child: Container(
             width: double.infinity,
             color: Colors.white,
-            child: const FittedBox(child: Avatar()),
+            child: FittedBox(child: Avatar(user: me)),
           ),
         ),
       ),

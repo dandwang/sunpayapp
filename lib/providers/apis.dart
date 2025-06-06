@@ -44,6 +44,17 @@ Future<User> apiGetMe(Ref ref) async {
 }
 
 @riverpod
+Future<void> apiUpdateMyAvatar(
+  Ref ref, {
+  required String avatarUrl,
+}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post('/user/center/change/avatar', data: {
+    'avatar': avatarUrl,
+  });
+}
+
+@riverpod
 Future<List<Asset>> apiGetAssetList(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/currency/assetInfoList');
