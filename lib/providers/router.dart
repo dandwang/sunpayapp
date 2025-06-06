@@ -39,6 +39,7 @@ import '../pages/security_settings.dart';
 import '../pages/settings.dart';
 import '../pages/signin.dart';
 import '../pages/signup.dart';
+import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
 import '../utils/colors.dart';
 import '../utils/globals.dart';
@@ -84,7 +85,8 @@ GoRouter router(Ref ref) {
         name: AppRoute.coinedBillList.name,
         path: '/${AppRoute.coinedBillList.name}',
         builder:
-            (context, state) => CoinedBillListPage(asset: state.extra as BillAsset),
+            (context, state) =>
+                CoinedBillListPage(asset: state.extra as BillAsset),
       ),
       StatefulShellRoute.indexedStack(
         builder:
@@ -268,6 +270,14 @@ List<BottomTabBar> _bottomTabBars = [
                   name: AppRoute.changePhoneNumber.name,
                   path: '/${AppRoute.changePhoneNumber.name}',
                   builder: (context, state) => ChangePhoneNumberPage(),
+                  routes: [
+                    GoRoute(
+                      parentNavigatorKey: rootNavigatorKey,
+                      name: AppRoute.verifyPhoneNumber.name,
+                      path: '/${AppRoute.verifyPhoneNumber.name}',
+                      builder: (context, state) => const VerifyPhoneNumberPage(),
+                    ),
+                  ],
                 ),
               ],
             ),

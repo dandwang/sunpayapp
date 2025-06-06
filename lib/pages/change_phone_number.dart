@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
 import '../providers/me.dart';
@@ -55,7 +57,9 @@ class ChangePhoneNumberPage extends ConsumerWidget {
             ActionButton(
               text: '修改手机号',
               margin: const EdgeInsets.symmetric(horizontal: 16),
-              onPressed: () {},
+              onPressed: () {
+                context.pushNamed(AppRoute.verifyPhoneNumber.name);
+              },
             ),
           ],
         ),

@@ -18,11 +18,12 @@ enum InputClan {
   setPinCodeAgain,
   forgotPasswordPhoneNumber,
   countryCode,
-  editNickname,
+  changeNickname,
   remark,
   pinCode,
   exchange,
   rechargePhoneNumber,
+  verifyPhoneNumber,
 }
 
 enum StringValueClan { 
@@ -73,8 +74,8 @@ enum BoolValueClan {
 @riverpod
 class Input extends _$Input {
   @override
-  String build(InputClan family) {
-    logRef(ref, 'InputProvider $family');
+  String build(InputClan clan) {
+    logRef(ref, 'InputProvider $clan');
     return '';
   }
 
@@ -86,9 +87,12 @@ class Input extends _$Input {
 @riverpod
 class StringValue extends _$StringValue {
   @override
-  String build(StringValueClan type) {
-    logRef(ref, 'StringValueProvider $type');
-    return '';
+  String build(StringValueClan clan) {
+    logRef(ref, 'StringValueProvider $clan');
+    return switch (clan) {
+      StringValueClan.countryCode => '+855',
+      _ => '',
+    };
   }
 
   void set(String value) {
@@ -99,8 +103,8 @@ class StringValue extends _$StringValue {
 @riverpod
 class NullableStringValue extends _$NullableStringValue {
   @override
-  String? build(StringValueClan type) {
-    logRef(ref, 'NullableStringValueProvider $type');
+  String? build(StringValueClan clan) {
+    logRef(ref, 'NullableStringValueProvider $clan');
     return null;
   }
 
@@ -112,8 +116,8 @@ class NullableStringValue extends _$NullableStringValue {
 @riverpod
 class IntValue extends _$IntValue {
   @override
-  int build(IntValueClan type) {
-    logRef(ref, 'IntValueProvider $type');
+  int build(IntValueClan clan) {
+    logRef(ref, 'IntValueProvider $clan');
     return 0;
   }
 
@@ -133,8 +137,8 @@ class IntValue extends _$IntValue {
 @riverpod
 class NullableIntValue extends _$NullableIntValue {
   @override
-  int? build(IntValueClan type) {
-    logRef(ref, 'NullableIntValueProvider $type');
+  int? build(IntValueClan clan) {
+    logRef(ref, 'NullableIntValueProvider $clan');
     return null;
   }
 
@@ -156,8 +160,8 @@ class NullableIntValue extends _$NullableIntValue {
 @riverpod
 class BoolValue extends _$BoolValue {
   @override
-  bool build(BoolValueClan type) {
-    logRef(ref, 'BoolValueProvider $type');
+  bool build(BoolValueClan clan) {
+    logRef(ref, 'BoolValueProvider $clan');
     return false;
   }
 
@@ -173,8 +177,8 @@ class BoolValue extends _$BoolValue {
 @riverpod
 class NullableBoolValue extends _$NullableBoolValue {
   @override
-  bool? build(BoolValueClan type) {
-    logRef(ref, 'NullableBoolValueProvider $type');
+  bool? build(BoolValueClan clan) {
+    logRef(ref, 'NullableBoolValueProvider $clan');
     return null;
   }
 

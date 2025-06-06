@@ -21,6 +21,7 @@ enum AppRoute {
   changeAvatar,
   changeNickname,
   changePhoneNumber,
+  verifyPhoneNumber,
   transfer,
   transfer2Sunpay,
   transfer2BakongBank,
