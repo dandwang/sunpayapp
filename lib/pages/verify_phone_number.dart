@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/widgets/input.dart';
 
 import '../common/utils/text.dart';
-import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
-import '../utils/overlays.dart';
-import '../widgets/wrappers.dart';
-import 'country_picker.dart';
+import '../widgets/input_phone_number.dart';
 
 class VerifyPhoneNumberPage extends ConsumerWidget {
   const VerifyPhoneNumberPage({super.key});
@@ -17,57 +13,36 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
-    final phoneNumberProvider = inputProvider(InputClan.verifyPhoneNumber);
-    final phoneNumber = ref.watch(phoneNumberProvider);
+    final phoneNumber = ref.watch(_phoneNumberProvider);
     final countryCode = ref.watch(_countryCodeProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('修改手机号')),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Text('验证手机号'),
-            ),
-            BoxWrapper(
-              margin: const EdgeInsets.all(16),
-              padding: const EdgeInsets.only(left: 16),
-              backgroundColor: const Color(0xFFE0E0E0),
-              child: Row(
-                children: [
-                  GestureDetector(
-                    onTap: () async {
-                      final country = await showCountryPicker(
-                        context: ref.context,
-                        selectedCountry: countryCode ?? '+855',
-                      );
-                      if (country != null) {
-                        ref.read(_countryCodeProvider.notifier).set(country.code);
-                      }
-                    },
-                    child: Row(
-                      children: [
-                        makeText(countryCode, size: AppFontSize.medium),
-                        const Icon(
-                          Icons.keyboard_arrow_down,
-                          size: 18,
-                          color: AppColors.text,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Container(color: AppColors.text, width: 1, height: 20),
-                  Expanded(
-                    child: InputWidget(
-                      inputProvider: phoneNumberProvider,
-                      initialText: me?.phoneNumber ?? '',
-                      isDense: true,
-                    ),
-                  ),
-                ],
+            const SizedBox(height: 62),
+            makeText('验证手机号', fontSize: 28, weight: AppFontWeight.medium),
+            const SizedBox(height: 6),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                width: 22,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
+            ),
+            const SizedBox(height: 36),
+            makeText('手机号', size: AppFontSize.mediumLarge),
+            const SizedBox(height: 8),
+            InputPhoneNumber(
+              countryCodeProvider: _countryCodeProvider,
+              phoneNumberProvider: _phoneNumberProvider,
+              initialPhoneNumber: me?.phoneNumber ?? '',
             ),
           ],
         ),
@@ -75,5 +50,8 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
     );
   }
 
-  StringValueProvider get _countryCodeProvider => stringValueProvider(StringValueClan.countryCode);
+  InputProvider get _phoneNumberProvider =>
+      inputProvider(InputClan.verifyPhoneNumber);
+  StringValueProvider get _countryCodeProvider =>
+      stringValueProvider(StringValueClan.countryCodeOnVerifyingPhoneNumber);
 }

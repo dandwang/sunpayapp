@@ -91,10 +91,9 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
 
   onCountryPick(WidgetRef ref) async {
     final countryCode = ref.read(telCodeProvider);
-    final selectedCountry = countryCode.isEmpty ? '+855' : countryCode;
     final country = await showCountryPicker(
       context: ref.context,
-      selectedCountry: selectedCountry
+      selectedCountry: countryCode
     );
     if (country != null) {
       ref.read(telCodeProvider.notifier).set(country.code);
@@ -104,9 +103,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(telNoProvider, (_, __) {});
-    final telCode = ref.watch(telCodeProvider);
-    var code = telCode.isEmpty ? '+855' : telCode;
-
+    final countryCode = ref.watch(telCodeProvider);
     return TextInputView(
       title: context.t.sign.phoneNumber,
       placeholder: context.t.sign.pPhoneNumber, 
@@ -116,7 +113,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
         onPressed: () => onCountryPick(ref), 
         child: Row(
           children: [
-            Text(code, style: Theme.of(context).textTheme.bodyMedium,),
+            Text('+$countryCode', style: Theme.of(context).textTheme.bodyMedium,),
             const Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
           ],
         ),
@@ -175,11 +172,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 
   onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
-    var telCode = ref.read(telCodeProvider);
-    if (telCode.isEmpty) {
-      telCode = '855';
-    }
-    telCode = telCode.replaceAll('+', '');
+    final telCode = ref.read(telCodeProvider);
     final telNo = ref.read(telNoProvider);
     try {
       ref.read(loadingProvider.notifier).set(true);
