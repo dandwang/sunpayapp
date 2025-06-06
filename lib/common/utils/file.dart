@@ -32,15 +32,20 @@ Future<File> savePngImageDataToFile(
 Future<File> saveWidgeteToFile(
   BuildContext context,
   Widget widget,
-  String fileBaseName,
-) async {
+  String fileBaseName, {
+  bool saveToAlbum = false,
+}) async {
   final controller = ScreenshotController();
+
   /// Use the given context, or logo will be blurred
   final pngImageData = await controller.captureFromWidget(
     widget,
     context: context,
   );
   final file = await savePngImageDataToFile(pngImageData, fileBaseName);
+  if (saveToAlbum) {
+    saveFileToAlbum(file);
+  }
   return file;
 }
 

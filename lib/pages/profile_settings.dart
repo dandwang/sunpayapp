@@ -30,11 +30,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SizedBox(
-                          width: 40,
-                          height: 40,
-                          child: Avatar(user: me),
-                        ),
+                        OvalAvatar(user: me, width: 40, height: 40),
                         const TileTrailingArrow(),
                       ],
                     ),

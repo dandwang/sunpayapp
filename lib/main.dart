@@ -26,24 +26,17 @@ import 'utils/overlays.dart';
 import 'widgets/overlays.dart';
 
 void main() {
-  runZonedGuarded(
-    () async {
-      WidgetsFlutterBinding.ensureInitialized();
-      runApp(
-        ProviderScope(
-          overrides: await _overrides(),
-          child: TranslationProvider(
-            child: _overlay(child: const ToastificationWrapper(child: _App())),
-          ),
+  runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized();
+    runApp(
+      ProviderScope(
+        overrides: await _overrides(),
+        child: TranslationProvider(
+          child: _overlay(child: const ToastificationWrapper(child: _App())),
         ),
-      );
-    },
-    (e, st) {
-      final errorMessage = e is DioException ? '${e.message}' : '$e';
-      logger.e(errorMessage);
-      showToast(errorMessage, type: ToastType.error);
-    },
-  );
+      ),
+    );
+  }, (e, _) => showErrorToast(e));
 }
 
 class _App extends ConsumerStatefulWidget {

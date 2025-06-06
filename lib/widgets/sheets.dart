@@ -20,6 +20,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../common/utils/text.dart';
 import '../models/bill.dart';
 import '../models/coin.dart';
+import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/coin.dart';
 import '../providers/me.dart';
@@ -83,42 +84,44 @@ class SheetBottom extends StatelessWidget {
   }
 }
 
-class EditAvatarSheet extends ConsumerWidget {
-  const EditAvatarSheet({super.key});
+class EditAvatarSheet extends StatelessWidget {
+  final WidgetRef ref;
+
+  const EditAvatarSheet(this.ref, {super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final me = ref.watch(meProvider).valueOrNull;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _tile(title: '拍照', onTap: () {}),
+        _tile(
+          title: '拍照',
+          onTap: () async {
+            Navigator.of(context).pop();
+            final image = await ImagePicker().pickImage(
+              source: ImageSource.camera,
+            );
+            await _updateAvatar(image);
+          },
+        ),
         _divider(),
         _tile(
           title: '从相册选择',
           onTap: () async {
+            Navigator.of(context).pop();
             final image = await ImagePicker().pickImage(
               source: ImageSource.gallery,
             );
-            if (image == null) return;
-            try {
-              showOverlay(const PacmanOverlay());
-              final provider = apiUploadFileProvider(file: File(image.path));
-              final avatarUrl = await ref.read(provider.future);
-              print('avatarUrl $avatarUrl');
-              ref.read(meProvider.notifier).reload();
-            } catch (e) {
-              showToast('$e');
-            } finally {
-              hideOverlay();
-            }
+            await _updateAvatar(image);
           },
         ),
         _divider(),
         _tile(
           title: '保存',
-          onTap: () {
-            saveWidgeteToFile(context, Avatar(user: me), 'avatar');
+          onTap: () async {
+            Navigator.of(context).pop();
+            _saveAvatar(context, me);
           },
         ),
         _divider(),
@@ -131,6 +134,39 @@ class EditAvatarSheet extends ConsumerWidget {
         const SheetBottom(),
       ],
     );
+  }
+
+  Future<void> _updateAvatar(XFile? image) async {
+    if (image == null) return;
+    try {
+      showLoading();
+      final avatarUrl = await ref.read(
+        apiUploadFileProvider(file: File(image.path)).future,
+      );
+      await ref.read(apiUpdateMyAvatarProvider(avatarUrl: avatarUrl).future);
+      ref.read(meProvider.notifier).reload();
+    } catch (e) {
+      showErrorToast(e);
+    } finally {
+      hideLoading();
+    }
+  }
+
+  Future<void> _saveAvatar(BuildContext context, User? me) async {
+    try {
+      showLoading();
+      await saveWidgeteToFile(
+        context,
+        Avatar(user: me),
+        'avatar',
+        saveToAlbum: true,
+      );
+      showToast('已保存至相册');
+    } catch (e) {
+      showErrorToast(e);
+    } finally {
+      hideLoading();
+    }
   }
 
   Widget _tile({required String title, VoidCallback? onTap}) => AppListTile(
@@ -548,6 +584,7 @@ class BillDetailSheet extends StatelessWidget {
       context,
       AlbumBillDetail(bill: bill),
       'bill_detail',
+      saveToAlbum: true,
     );
     return file;
   }

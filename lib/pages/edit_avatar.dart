@@ -21,7 +21,10 @@ class EditAvatarPage extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () {
-              showSheet(context, builder: (context) => const EditAvatarSheet());
+              showSheet(
+                context,
+                builder: (_) => EditAvatarSheet(ref),
+              );
             },
             icon: const Icon(Icons.more_horiz),
           ),

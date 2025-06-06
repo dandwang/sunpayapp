@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sunpay/widgets/overlays.dart';
@@ -58,6 +59,11 @@ void showToast(
   );
 }
 
+void showErrorToast(Object e) {
+  final errorMessage = e is DioException ? '${e.message}' : '$e';
+  showToast(errorMessage, type: ToastType.error);
+}
+
 void dismissToast({bool delayForAnimation = false}) {
   toastification.dismissAll(delayForAnimation: delayForAnimation);
 }
@@ -72,7 +78,7 @@ void hideLoading() {
 
 void showOverlay(Widget widget) {
   rootNavigatorKey.currentContext!.loaderOverlay.show(
-    widgetBuilder:(_) => widget,
+    widgetBuilder: (_) => widget,
   );
 }
 

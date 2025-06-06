@@ -7,12 +7,49 @@ import '../models/user.dart';
 class Avatar extends ConsumerWidget {
   final User? user;
   final BoxFit fit;
-  const Avatar({super.key, this.user, this.fit = BoxFit.cover});
+  final double? width;
+  final double? height;
+  const Avatar({
+    super.key,
+    this.user,
+    this.width,
+    this.height,
+    this.fit = BoxFit.cover,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return user?.avatar?.isNotEmpty ?? false
-        ? CachedNetworkImage(imageUrl: user!.avatar!, fit: fit)
-        : Image.asset('assets/avatar_placeholder.png', fit: fit);
+        ? CachedNetworkImage(
+          imageUrl: user!.avatar!,
+          width: width,
+          height: height,
+          fit: fit,
+        )
+        : Image.asset(
+          'assets/avatar_placeholder.png',
+          width: width,
+          height: height,
+          fit: fit,
+        );
   }
+}
+
+class OvalAvatar extends StatelessWidget {
+  final User? user;
+  final BoxFit fit;
+  final double? width;
+  final double? height;
+  const OvalAvatar({
+    super.key,
+    this.user,
+    this.width,
+    this.height,
+    this.fit = BoxFit.cover,
+  });
+
+  @override
+  Widget build(BuildContext context) => ClipOval(
+    child: Avatar(user: user, width: width, height: height, fit: fit),
+  );
 }

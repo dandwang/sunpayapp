@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/pages/kyc.dart';
 
+import '../common/utils/text.dart';
 import '../providers/me.dart';
 import '../utils/routes.dart';
 import '../widgets/tiles.dart';
@@ -21,13 +22,25 @@ class MePage extends ConsumerWidget {
         child: ListView(
           shrinkWrap: true,
           children: [
-            ListTile(
-              leading: SizedBox(child: Avatar(user: me)),
-              title: Text(me?.nickname ?? ''),
-              trailing: const TileTrailingArrow(),
-              onTap: () {
-                context.pushNamed(AppRoute.profileSettings.name);
-              },
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: GestureDetector(
+                onTap: () => context.pushNamed(AppRoute.profileSettings.name),
+                child: Row(
+                  spacing: 10,
+                  children: [
+                    OvalAvatar(user: me, width: 60, height: 60),
+                    Expanded(
+                      child: makeText(
+                        me?.nickname ?? '',
+                        fontSize: 20,
+                        weight: AppFontWeight.medium,
+                      ),
+                    ),
+                    const TileTrailingArrow(),
+                  ],
+                ),
+              ),
             ),
             const SizedBox(height: 16),
             _boxWrapper(
