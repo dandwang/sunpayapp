@@ -22,8 +22,7 @@ part 'apis.g.dart';
 Future<String> apiSignup(Ref ref, SignupParams params) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/entrance/register', data: params.toJson());
-  final data = response.data['data'];
-  return data['token'];
+  return response.apiData['token'];
 }
 
 @riverpod
@@ -88,52 +87,12 @@ Future<Pagination<BillItem>> apiGetBillPagination(
   );
 }
 
-// @riverpod
-// Future<Pagination<Product>> apiGetProductPagination(
-//   Ref ref, {
-//   required int pageNumber,
-//   required int pageSize,
-// }) async {
-//   final dio = ref.watch(dioProvider);
-//   final limit = pageSize;
-//   final skip = (pageNumber - 1) * pageSize;
-//   final response = await dio.get(
-//     '/products',
-//     queryParameters: {'limit': limit, 'skip': skip},
-//   );
-//   return Pagination<Product>.fromJson(
-//     response.data,
-//     (json) => Product.fromJson(json as Map<String, dynamic>),
-//     'products',
-//   );
-// }
-
-// @riverpod
-// Future<Pagination<Order>> apiGetOrderPagination(
-//   Ref ref, {
-//   required int pageNumber,
-//   required int pageSize,
-// }) async {
-//   final dio = ref.watch(dioProvider);
-//   final limit = pageSize;
-//   final skip = (pageNumber - 1) * pageSize;
-//   final response = await dio.get(
-//     '/products',
-//     queryParameters: {'limit': limit, 'skip': skip},
-//   );
-//   return Pagination<Order>.fromJson(
-//     response.data,
-//     (json) => Order.fromJson(json as Map<String, dynamic>),
-//     'products',
-//   );
-// }
-
 @riverpod
 Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
   final dio = ref.read(dioProvider);
   final response = await dio.get('/pub/countryList');
-  final data = response.data['data'] as List;
-  return data.map<CountryCode>((e) => CountryCode.from(e)).toList();
+  final list = response.apiData as List;
+  return list.map<CountryCode>((e) => CountryCode.from(e)).toList();
 }
 
 @riverpod
@@ -238,8 +197,8 @@ Future<void> apiPinCodeVerify(
 Future<List<CustomerService>> apiGetCustomerServices(Ref ref) async {
   final dio = ref.read(dioProvider);
   final response = await dio.get('/user/center/getCustomer');
-  final data = response.data['data'];
-  return data.map<CustomerService>((e) => CustomerService.from(e)).toList();
+  final list = response.apiData as List;
+  return list.map<CustomerService>((e) => CustomerService.from(e)).toList();
 }
 
 /// 查询账号是否设置过密码
