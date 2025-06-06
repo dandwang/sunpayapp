@@ -90,7 +90,7 @@ class _Asset extends ConsumerWidget {
                   Row(
                     children: [
                       makeText(
-                        me?.account ?? '',
+                        me?.account ?? '000 000 000',
                         color: usdTextColor,
                         size: AppFontSize.medium,
                         weight: AppFontWeight.semiBold,

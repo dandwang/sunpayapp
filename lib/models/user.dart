@@ -10,6 +10,7 @@ abstract class User with _$User {
 
   const factory User({
     @JsonKey(name: 'xoneId') required String id,
+    @JsonKey(name: 'accountNo') String? account,
     @JsonKey(name: 'mobileArea') required String countryCode,
     @JsonKey(name: 'mobileNo') required String phoneNumber,
     @JsonKey(name: 'userName') required String nickname,
@@ -25,8 +26,6 @@ abstract class User with _$User {
     nickname: '匿名用户',
     avatar: '',
   );
-
-  String get account => id;
   
   String get countryPhoneNumber {
     return '+$countryCode $phoneNumber';
