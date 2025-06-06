@@ -15,6 +15,10 @@ extension RxTextStyle on TextStyle {
     return copyWith(fontSize: AppFontSize.medium.fontSize);
   }
 
+  TextStyle mediumLarge() {
+    return copyWith(fontSize: AppFontSize.mediumLarge.fontSize);
+  }
+
   TextStyle large() {
     return copyWith(fontSize: AppFontSize.large.fontSize);
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/pages/payment_process.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
@@ -49,7 +50,7 @@ class _TopView extends _Widget {
       children: [
         Image.asset('assets/transfer_trans.png'),
         Text(
-          'You are about to transfer',
+          t.transfer.hintText,
           style: textTheme.bodyMedium?.copyWith(
             color: AppColors.text
           ),
@@ -85,7 +86,7 @@ class _TopView extends _Widget {
               borderRadius: BorderRadius.circular(6)
             ),
             child: Text(
-              'Debit Amount: ${data.payAmount} ${data.coin}',
+              '${t.transfer.debitAmount}: ${data.payAmount} ${data.coin}',
               style: textTheme.bodySmall?.copyWith(
                 color: AppColors.primary,
               ),

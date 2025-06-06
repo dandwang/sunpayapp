@@ -33,7 +33,6 @@ Future<Map> payTransferOrder(Ref ref, Map options) async {
 }
 
 /// 查询账单信息
-/// 支付
 @riverpod
 Future<TransferPaymentResult> getTransferOrder(Ref ref, String orderId) async {
   final dio = ref.read(dioProvider);
@@ -42,6 +41,15 @@ Future<TransferPaymentResult> getTransferOrder(Ref ref, String orderId) async {
     data: { 'transferCode': orderId, },
   );
   return TransferPaymentResult.from(response.data['data']);
+}
+
+/// 获取转账配置详情
+@riverpod
+Future<List<TransferCoin>> getTransferConfig(Ref ref) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/mini/transfer/getConfigDetail');
+  final data = response.data['data']['configDetails'];
+  return data.map<TransferCoin>((e) => TransferCoin.fromJson(e)).toList();
 }
 
 @riverpod
@@ -72,10 +80,26 @@ class TransferAmount extends _$TransferAmount {
 }
 
 @riverpod
-class TransferCoin extends _$TransferCoin {
+class SelectedSunpayCoin extends _$SelectedSunpayCoin {
+  @override
+  Future<TransferCoin> build({ String? coin }) async {
+    final coins = await ref.watch(getTransferConfigProvider.future);
+    return coins.firstWhere(
+      (e) => e.currencyCode == coin,
+      orElse: () => coins[0]
+    );
+  }
+
+  void set(TransferCoin value) {
+    state = AsyncData(value);
+  }
+}
+
+@riverpod
+class SelectedBakongCoin extends _$SelectedBakongCoin {
   @override
   Coin build(String? coin) {
-    if (coin == 'KHR') {
+    if (coin == Coin.khr.symbol) {
       return Coin.khr;
     }
     return Coin.usd;

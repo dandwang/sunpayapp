@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:sunpay/models/order.dart';
 
 enum PaymentStatus {
   processing,
@@ -15,7 +15,7 @@ enum PaymentType {
   recharge
 }
 
-abstract class PaymentResult {
+abstract class PaymentResult extends OrderDetailInterface {
   PaymentResult({
     required this.orderId,
     required this.status,
@@ -25,16 +25,4 @@ abstract class PaymentResult {
   final String orderId;
   final PaymentStatus status;
   final PaymentType type;
-
-  /// 金额与币种
-  Widget get amountView;
-
-  /// Sub-class must be implemented it.
-  List<LabelValue> lableValues();
-}
-
-class LabelValue {
-  LabelValue(this.label, this.value);
-  final String label;
-  final String value;
 }

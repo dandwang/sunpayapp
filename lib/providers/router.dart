@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/models/exchange.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/pages/exchange.dart';
@@ -385,7 +386,11 @@ GoRoute _exchangeRoute = GoRoute(
       name: AppRoute.exchangeConfirm.name,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, state) {
-        return const CupertinoPage(child: ExchangeConfirmPage());
+        return CupertinoPage(
+          child: ExchangeConfirmPage(
+            data: state.extra as ExchangePreview,
+          ),
+        );
       },
     ),
   ],

@@ -159,6 +159,10 @@
     "toBakongBank": "转账至 Bakong 网络内任何一家银行",
     "toBakongWallet": "向任意 Bakong 账户转账",
     "self": "转账",
-    "toSunpayHintText": "向其他 Sunpay 账号转账"
+    "toSunpayHintText": "向其他 Sunpay 账号转账",
+    "pRemark": "可选(2 ~ 50字)",
+    "pickCoin": "选择币种",
+    "addToFavorite": "添加到收藏",
+    "pName": "输入标签"
   }
 }

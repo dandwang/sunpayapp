@@ -63,38 +63,6 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
   }
 }
 
-class _Account extends ConsumerStatefulWidget {
-  const _Account(this.initValue);
-  final String? initValue;
-
-  @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _AccountState();
-}
-
-class _AccountState extends ConsumerState<_Account> with TransferMixin {
-  Timer? timer;
-
-  fetchAccount() async {
-    if (timer != null) {
-      timer?.cancel();
-    }
-    timer = Timer(const Duration(milliseconds: 500), () {
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    ref.listen(accountProvider(widget.initValue), (_, __) {});
-    return buildSummary(hasFee: true);
-  }
-
-  @override
-  void dispose() {
-    timer?.cancel();
-    super.dispose();
-  }
-}
-
 class _SubmitButton extends ConsumerWidget with TransferMixin {
   const _SubmitButton({
     this.initAccount,
@@ -109,7 +77,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
   Widget build(BuildContext context, WidgetRef ref) {
     final account = ref.read(accountProvider(initAccount));
     final amount = ref.read(amountProvider(initAmount));
-    final coin = ref.read(coinProvider(initCoin));
+    final coin = ref.read(sunpayCoinProvider(initCoin)).value;
     final enabled = ref.watch(enabledSubmitButton);
     final fees = ref.read(feeProvider);
     final state = enabled ? ButtonState.enabled : ButtonState.disabled;
@@ -120,8 +88,9 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         final data = TransferPreview(
           user: account!, 
           amount: amount!, 
-          coin: coin.symbol,
-          fees: fees
+          coin: coin!.currencyCode,
+          fees: fees,
+          remark: ref.read(remarkProvider)
         );
         context.pushNamed(
           AppRoute.transferConfirm.name, 

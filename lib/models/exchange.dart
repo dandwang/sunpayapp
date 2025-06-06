@@ -1,8 +1,7 @@
-
 import 'dart:math';
-
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:sunpay/models/order.dart';
 import 'package:sunpay/models/payment.dart';
 
 class ExchangeCoinPair {
@@ -162,6 +161,28 @@ class ExchangeCoin {
   final int display;
 }
 
+// final data = TransferPreview(
+//           user: account!, 
+//           amount: amount!, 
+//           coin: coin!.currencyCode,
+//           fees: fees,
+//           remark: ref.read(remarkProvider)
+//         );
+
+class ExchangePreview {
+  ExchangePreview({
+    required this.inCoin,
+    required this.inAmount,
+    required this.outCoin,
+    required this.outAmount
+  });
+
+  final String inCoin;
+  final String inAmount;
+  final String outCoin;
+  final String outAmount;
+}
+
 class ExchangeResult extends PaymentResult {
   ExchangeResult({
     required super.orderId, 
@@ -169,7 +190,7 @@ class ExchangeResult extends PaymentResult {
   }): super(type: PaymentType.exchange);
 
   @override
-  List<LabelValue> lableValues() => [
+  List<LabelValue> listTiles() => [
     LabelValue('label1', 'value1'),
     LabelValue('label2', 'value2'),
     LabelValue('label3', 'value3'),
@@ -179,5 +200,7 @@ class ExchangeResult extends PaymentResult {
   ];
 
   @override
-  Widget get amountView => throw UnimplementedError();
+  Widget buildHeader() {
+    return const SizedBox();
+  }
 }

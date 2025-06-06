@@ -1,6 +1,10 @@
 import 'package:collection/collection.dart';
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:jiffy/jiffy.dart';
+import 'package:sunpay/common/utils/text.dart';
+import 'package:sunpay/models/order.dart';
+import 'package:sunpay/utils/colors.dart';
 
 import '../common/json_converters.dart';
 
@@ -27,7 +31,7 @@ abstract class DailyBill with _$DailyBill {
 }
 
 @freezed
-abstract class BillItem with _$BillItem {
+abstract class BillItem with _$BillItem implements OrderDetailInterface {
   const BillItem._();
 
   factory BillItem({
@@ -65,6 +69,49 @@ abstract class BillItem with _$BillItem {
     'TRANSFER_OUT' => TxDirection.out,
     _ => TxDirection.inout,
   };
+
+  @override
+  Widget buildHeader() {
+    final amountColor = switch (direction) {
+      TxDirection.out => AppColors.primary,
+      _ => AppColors.text,
+    };
+    final amountPrefix = switch (direction) {
+      TxDirection.out => '-',
+      _ => '',
+    };
+    return Text.rich(
+      TextSpan(
+        text: '$amountPrefix\$$amount',
+        style: makeTextStyle(
+          color: amountColor,
+          fontSize: 32,
+          weight: AppFontWeight.semiBold,
+        ),
+        children: [
+          const WidgetSpan(child: SizedBox(width: 4)),
+          TextSpan(
+            text: symbol,
+            style: makeTextStyle(
+              color: AppColors.text2,
+              size: AppFontSize.large,
+              weight: AppFontWeight.normal,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  List<LabelValue> listTiles() {
+    return [
+      LabelValue('交易ID', txId),
+      LabelValue('交易类型', title),
+      LabelValue('交易日期', Jiffy.parseFromDateTime(txDate).yMMMd),
+      LabelValue('金额', amount),
+    ];
+  }
 }
 
 List<DailyBill> makeDailyBillList(List<BillItem> billItems) {

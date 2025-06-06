@@ -159,6 +159,10 @@
     "toBakongBank": "Transfer to any bank in Bakong network",
     "toBakongWallet": "Transfer money to any Bakong account",
     "self": "Transfer",
-    "toSunpayHintText": "Transfer to other Sunpay Account"
+    "toSunpayHintText": "Transfer to other Sunpay Account",
+    "pRemark": "Option (2 ~ 50 chars)",
+    "pickCoin": "Choose Transfer Currency",
+    "addToFavorite": "Add To Favorite",
+    "pName": "Enter name"
   }
 }

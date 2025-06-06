@@ -1,10 +1,17 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:sunpay/common/utils/file.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/constants.dart';
+import 'package:sunpay/utils/overlays.dart';
+import 'package:sunpay/widgets/album.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
 class PaymentResultPage extends StatelessWidget {
@@ -29,7 +36,7 @@ class PaymentResultPage extends StatelessWidget {
             ),
           ),
           if (data.status == PaymentStatus.succeed)
-            _ExtraButtons(),
+            _ExtraButtons(data: data,),
           const SizedBox(height: 15,),
           StateButton(
             label: t.common.done,
@@ -71,7 +78,7 @@ class _ContentView extends StatelessWidget {
           style: const TextStyle(fontSize: 20, color: AppColors.text,),
         ),
         const SizedBox(height: 15,),
-        data.amountView,
+        data.buildHeader(),
       ],
     );
     child = Column(
@@ -102,7 +109,7 @@ class _DetailView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final labelValues = data.lableValues();
+    final labelValues = data.listTiles();
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: List.generate(labelValues.length, (index) {
@@ -114,6 +121,28 @@ class _DetailView extends ConsumerWidget {
 }
 
 class _ExtraButtons extends StatelessWidget {
+  const _ExtraButtons({ required this.data });
+  final PaymentResult data;
+
+  onAction(BuildContext context, { bool isDownload = true }) async {
+    final name = switch (data.type) {
+      PaymentType.exchange => 'EXCHANGE',
+      PaymentType.transfer => 'TRANSFER',
+      PaymentType.recharge => 'RECHARGE',
+    };
+    final widget = AlbumBillDetail(bill: data);
+    _showAnimator(
+      context, 
+      child: widget, 
+      forDownload: isDownload,
+      file: saveWidgeteToFile(
+        context, 
+        widget, 
+        'SUNPAY-$name-${DateTime.now().toString()}'
+      )
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     const textStyle = TextStyle(
@@ -132,7 +161,7 @@ class _ExtraButtons extends StatelessWidget {
               const Text('Download', style: textStyle,),
             ],
           ), 
-          onPressed: () {}
+          onPressed: () => onAction(context, isDownload: true)
         ),
         CupertinoButton(
           child: Column(
@@ -142,7 +171,7 @@ class _ExtraButtons extends StatelessWidget {
               const Text('Share to', style: textStyle,),
             ],
           ), 
-          onPressed: () {}
+          onPressed: () => onAction(context, isDownload: false)
         )
       ],
     );
@@ -172,5 +201,96 @@ class _Tile extends StatelessWidget {
         style: textStyle,
       ),
     );
+  }
+}
+
+_showAnimator(BuildContext context, {
+  required Widget child,
+  required bool forDownload,
+  required Future<File> file,
+}) {
+  showGeneralDialog(
+    context: context, 
+    barrierDismissible: true,
+    barrierLabel: 'Dismiss',
+    pageBuilder: (_, ani1, ani2) {
+      return _AnimatorView(
+        forDownload: forDownload,
+        file: file,
+        child: child,
+      );
+    },
+    transitionDuration: const Duration(milliseconds: 250),
+    transitionBuilder: (_, ani1, ani2, child) {
+      if (ani1.status == AnimationStatus.reverse) {
+        return ScaleTransition(
+          scale: Tween<double>(begin: 0.75, end: 0.75,).animate(ani1),
+          child: FadeTransition(
+            opacity: Tween<double>(begin: 1, end: 0.35,).animate(ani1),
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 1),
+                end: Offset.zero,
+              ).animate(ani1),
+              child: child,
+            ),
+          )
+        );
+      }
+      return FadeTransition(
+        opacity: ani1, 
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 1, end: 0.75).animate(ani1),
+          child: child,
+        ),
+      );
+    }
+  );
+}
+
+class _AnimatorView extends StatefulWidget {
+  const _AnimatorView({ 
+    required this.child, 
+    required this.forDownload,
+    required this.file
+  });
+  final Widget child;
+  final bool forDownload;
+  final Future<File> file;
+
+  @override
+  State<StatefulWidget> createState() => _AnimatorViewState();
+}
+
+class _AnimatorViewState extends State<_AnimatorView> with TickerProviderStateMixin {
+  late AnimationController animator;
+
+  @override
+  void initState() {
+    super.initState();
+    runNextAction();
+  }
+
+  runNextAction() async {
+    final file = await widget.file;
+    final fileName = file.path.substring(file.path.lastIndexOf('/') + 1);
+    if (widget.forDownload) {
+      showToast('已保存到相册');
+      saveFileToAlbum(file);
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    } else {
+      final params = ShareParams(text: fileName, files: [XFile(file.path)]);
+      await SharePlus.instance.share(params);
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(child: widget.child,);
   }
 }

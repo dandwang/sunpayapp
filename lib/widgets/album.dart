@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:sunpay/models/order.dart';
 import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/widgets/sheets.dart';
 
 import '../common/utils/text.dart';
-import '../models/bill.dart';
 import '../utils/colors.dart';
 
 class AlbumBillDetail extends StatelessWidget {
-  final BillItem bill;
+  final OrderDetailInterface bill;
 
   const AlbumBillDetail({super.key, required this.bill});
 

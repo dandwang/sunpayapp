@@ -159,6 +159,10 @@
     "toBakongBank": "",
     "toBakongWallet": "",
     "self": "",
-    "toSunpayHintText": ""
+    "toSunpayHintText": "",
+    "pRemark": "",
+    "pickCoin": "",
+    "addToFavorite": "",
+    "pName": ""
   }
 }

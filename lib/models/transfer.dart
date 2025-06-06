@@ -1,11 +1,16 @@
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:intl/intl.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/models/order.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/utils/colors.dart';
+
+part 'transfer.freezed.dart';
+part 'transfer.g.dart';
 
 /// 转账用户
 class TransferUser {
@@ -108,7 +113,7 @@ class TransferPaymentResult extends PaymentResult {
   }
 
   @override
-  List<LabelValue> lableValues() {
+  List<LabelValue> listTiles() {
     return switch (status) {
       PaymentStatus.failed => [
         LabelValue(t.transfer.orderId, orderId),
@@ -131,7 +136,7 @@ class TransferPaymentResult extends PaymentResult {
   }
 
   @override
-  Widget get amountView {
+  Widget buildHeader() {
     return SizedBox(
       height: 42,
       child: Row(
@@ -154,5 +159,51 @@ class TransferPaymentResult extends PaymentResult {
         ],
       ),
     );
+  }
+}
+
+@freezed
+abstract class TransferCoin with _$TransferCoin {
+  const TransferCoin._();
+
+  factory TransferCoin({
+    required String currencyCode,
+    required String currencyId,
+    required int currencyType,
+    int? feeType,
+    String? feeValue,
+    String? transferMax,
+    String? transferMin,
+    int? outerFeeType,
+    String? outerFeeValue,
+    String? outerTransferMax,
+    String? outerTransferMin,
+  }) = _TransferCoin;
+
+  factory TransferCoin.fromJson(Map<String, dynamic> json) =>
+      _$TransferCoinFromJson(json);
+
+  /// 金额限制
+  /// 
+  /// [userType] 1:内部用户, 2:外部用户
+  String? limit(int userType, String amount) {
+    if (userType == 1) {
+      if (feeValue == null) {
+        return null;
+      }
+      /// 1: 固定费用, 2:比例
+      if (feeType == 1) {
+        return feeValue;
+      }
+      return (Decimal.parse(amount) * Decimal.parse(feeValue!)).toString();
+    }
+    if (outerFeeValue == null) {
+        return null;
+      }
+    /// 1: 固定费用, 2:比例
+    if (outerFeeType == 1) {
+      return outerFeeValue;
+    }
+    return (Decimal.parse(amount) * Decimal.parse(outerFeeValue!)).toString();
   }
 }

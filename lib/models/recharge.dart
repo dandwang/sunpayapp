@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 import 'package:sunpay/extensions/text_style.dart';
+import 'package:sunpay/models/order.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/utils/colors.dart';
 
@@ -53,7 +54,7 @@ class RechargeResult extends PaymentResult {
   final DateTime? dateTime; 
 
   @override
-  Widget get amountView {
+  Widget buildHeader() {
     return SizedBox(
       height: 42,
       child: Row(
@@ -79,7 +80,7 @@ class RechargeResult extends PaymentResult {
   }
 
   @override
-  List<LabelValue> lableValues() {
+  List<LabelValue> listTiles() {
     return switch (status) {
       PaymentStatus.failed => [
         LabelValue('订单号', orderId),

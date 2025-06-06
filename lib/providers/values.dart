@@ -37,7 +37,8 @@ enum StringValueClan {
   khqrReceiveAmount,
   rechargeError,
   transferAccountError,
-  transferFees
+  transferFees,
+  exchangeError,
 }
 
 enum IntValueClan { 

@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:sunpay/common/utils/file.dart';
+import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/models/order.dart';
 import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -451,7 +453,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
 }
 
 class BillDetailSheet extends StatelessWidget {
-  final BillItem bill;
+  final OrderDetailInterface bill;
   final bool showBar;
   final bool showButtons;
 
@@ -464,46 +466,19 @@ class BillDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final amountColor = switch (bill.direction) {
-      TxDirection.out => AppColors.primary,
-      _ => AppColors.text,
-    };
-    final amountPrefix = switch (bill.direction) {
-      TxDirection.out => '-',
-      _ => '',
-    };
+    final header = bill.buildHeader();
+    final tiles = bill.listTiles();
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         SheetTitle('账单详情', showBar: showBar),
-        Text.rich(
-          TextSpan(
-            text: '$amountPrefix\$${bill.amount}',
-            style: makeTextStyle(
-              color: amountColor,
-              fontSize: 32,
-              weight: AppFontWeight.semiBold,
-            ),
-            children: [
-              const WidgetSpan(child: SizedBox(width: 4)),
-              TextSpan(
-                text: bill.symbol,
-                style: makeTextStyle(
-                  color: AppColors.text2,
-                  size: AppFontSize.large,
-                  weight: AppFontWeight.normal,
-                ),
-              ),
-            ],
-          ),
-        ),
+        header,
         const SizedBox(height: 16),
         const AppDivider(),
         const SizedBox(height: 8),
-        _listTile('交易ID', bill.txId),
-        _listTile('交易类型', bill.title),
-        _listTile('交易日期', Jiffy.parseFromDateTime(bill.txDate).yMMMd),
-        _listTile('金额', bill.amount),
+        ...List.generate(tiles.length, (index) {
+          return _listTile(tiles[index].label, tiles[index].value);
+        }),
         const SizedBox(height: 8),
         const AppDivider(),
         const SizedBox(height: 16),
@@ -586,5 +561,68 @@ class BillDetailSheet extends StatelessWidget {
       saveToAlbum: true,
     );
     return file;
+  }
+}
+
+class ListTileSheet extends StatelessWidget {
+  const ListTileSheet({
+    super.key,
+    required this.title,
+    required this.items,
+    this.selectedItem
+  });
+  final String title;
+  final List<String> items;
+  final String? selectedItem;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget child = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: 5),
+        Container(
+          width: 45,
+          height: 4,
+          decoration: BoxDecoration(
+            color: AppColors.greyEE,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(height: 15),
+        Text(
+          title,
+          style: const TextStyle().large().bold(),
+        ),
+        const SizedBox(height: 15),
+        const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
+        Flexible(
+          child: SingleChildScrollView(
+            child: Column(
+              children: List.generate(items.length, (index) {
+                return ListTile(
+                  title: Text(items[index]),
+                  trailing: items[index] == selectedItem
+                    ? Image.asset('assets/checked.png')
+                    : null,
+                  onTap: () {
+                    Navigator.of(context).pop(items[index]);
+                  },
+                );
+              }),
+            ),
+          )
+        ),
+        const SheetBottom(),
+      ],
+    );
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      child: child,
+    );
   }
 }

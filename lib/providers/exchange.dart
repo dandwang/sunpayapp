@@ -1,27 +1,38 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/models/coin.dart';
 import 'package:sunpay/models/exchange.dart';
 import 'package:sunpay/providers/dio.dart';
 
 part 'exchange.g.dart';
 
-// @riverpod
-// Future<List<ExchangeCoin>> getExchangeCoins(Ref ref) async {
-//   final dio = ref.read(dioProvider);
-//   final response = await dio.post('/exchange/list');
-//   return response.data['data']?.map<ExchangeCoin>((e) => ExchangeCoin.from(e)).toList();
-// } 
+@riverpod
+Future<List<ExchangeCoinPair>> getExchangeCoins(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/exchange/list');
+  var pairs = (response.data['data'] as List)
+    .map<ExchangeCoinPair>((e) => ExchangeCoinPair.from(e))
+    .toList();
+  final finalPairs = <ExchangeCoinPair>[];
+  for (final pair in pairs) {
+    if (pair.enabled) {
+      finalPairs.add(pair);
+    }
+    if (pair.canExchange) {
+      finalPairs.add(pair.exchange());
+    }
+  }
+  return finalPairs;
+} 
 
 @riverpod
 class ExchangeInCoin extends _$ExchangeInCoin {
   @override
-  Coin? build() {
+  ExchangeCoin? build() {
     return null;
   }
 
-  void set(Coin coin) {
+  void set(ExchangeCoin coin) {
     state = coin;
   }
 }
@@ -29,11 +40,11 @@ class ExchangeInCoin extends _$ExchangeInCoin {
 @riverpod
 class ExchangeOutCoin extends _$ExchangeOutCoin {
   @override
-  Coin? build() {
+  ExchangeCoin? build() {
     return null;
   }
 
-  void set(Coin coin) {
+  void set(ExchangeCoin coin) {
     state = coin;
   }
 }
