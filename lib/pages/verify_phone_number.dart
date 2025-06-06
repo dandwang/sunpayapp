@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sunpay/providers/values.dart';
+import 'package:sunpay/widgets/buttons.dart';
 
 import '../common/utils/text.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
+import '../utils/routes.dart';
 import '../widgets/input_phone_number.dart';
+import 'verification_code.dart';
 
 class VerifyPhoneNumberPage extends ConsumerWidget {
-  const VerifyPhoneNumberPage({super.key});
+  final bool isNewPhoneNumber;
+  const VerifyPhoneNumberPage({super.key, required this.isNewPhoneNumber});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -37,12 +42,45 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 36),
-            makeText('手机号', size: AppFontSize.mediumLarge),
+            makeText(
+              isNewPhoneNumber ? '新手机号' : '原有手机号',
+              size: AppFontSize.mediumLarge,
+            ),
             const SizedBox(height: 8),
             InputPhoneNumber(
               countryCodeProvider: _countryCodeProvider,
               phoneNumberProvider: _phoneNumberProvider,
-              initialPhoneNumber: me?.phoneNumber ?? '',
+              initialPhoneNumber: isNewPhoneNumber ? '' : me?.phoneNumber ?? '',
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                child: makeText('不能接收短信?', color: AppColors.blue),
+                onPressed: () {},
+              ),
+            ),
+            const SizedBox(height: 36),
+            ActionButton(
+              text: '下一步',
+              onPressed: () async {
+                final verificationCode = await showVerificationCodePage(
+                  context,
+                  telCode: countryCode,
+                  telNo: phoneNumber,
+                );
+                print('verificationCode: $verificationCode');
+                if (verificationCode != null) {
+                  if (isNewPhoneNumber) {
+                    // verify PIN code
+                  } else {
+                    // go to verify new phone number
+                    context.pushNamed(
+                      AppRoute.verifyPhoneNumber.name,
+                      queryParameters: {AppRouteQueryParameter.isNew.name: 'true'},
+                    );
+                  }
+                }
+              },
             ),
           ],
         ),
@@ -50,8 +88,12 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
     );
   }
 
-  InputProvider get _phoneNumberProvider =>
-      inputProvider(InputClan.verifyPhoneNumber);
-  StringValueProvider get _countryCodeProvider =>
-      stringValueProvider(StringValueClan.countryCodeOnVerifyingPhoneNumber);
+  InputProvider get _phoneNumberProvider => inputProvider(
+    isNewPhoneNumber ? InputClan.newPhoneNumber : InputClan.oldPhoneNumber,
+  );
+  StringValueProvider get _countryCodeProvider => stringValueProvider(
+    isNewPhoneNumber
+        ? StringValueClan.countryCodeOnNewPhoneNumber
+        : StringValueClan.countryCodeOnOldPhoneNumber,
+  );
 }

@@ -36,3 +36,5 @@ enum AppRoute {
 }
 
 enum AppRoutePathParameter { id, symbol }
+
+enum AppRouteQueryParameter { isNew }

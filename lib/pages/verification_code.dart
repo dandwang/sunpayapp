@@ -147,7 +147,7 @@ class _Inputs extends _ConsumerWidget {
       ref.read(loadingProvider.notifier).set(false);
       Navigator.of(ref.context).pop(code);
     } catch (e) {
-      showToast('$e');
+      showErrorToast(e);
       ref.read(loadingProvider.notifier).set(false);
       ref.read(codeProvider.notifier).set('');
     }

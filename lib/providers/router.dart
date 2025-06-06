@@ -275,7 +275,11 @@ List<BottomTabBar> _bottomTabBars = [
                       parentNavigatorKey: rootNavigatorKey,
                       name: AppRoute.verifyPhoneNumber.name,
                       path: '/${AppRoute.verifyPhoneNumber.name}',
-                      builder: (context, state) => const VerifyPhoneNumberPage(),
+                      builder: (context, state) {
+                        final isNew = state.uri.queryParameters[AppRouteQueryParameter.isNew.name];
+                        final isNewPhoneNumber = isNew != null ? bool.parse(isNew) : false;
+                        return VerifyPhoneNumberPage(isNewPhoneNumber: isNewPhoneNumber);
+                      },
                     ),
                   ],
                 ),

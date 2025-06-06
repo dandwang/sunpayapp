@@ -41,7 +41,8 @@ class ChangePhoneNumberPage extends ConsumerWidget {
                     ),
                     IconButton(
                       onPressed: () {
-                        _showPlainPhoneNumberNotifier.value = !_showPlainPhoneNumberNotifier.value;
+                        _showPlainPhoneNumberNotifier.value =
+                            !_showPlainPhoneNumberNotifier.value;
                       },
                       icon: SvgPicture.asset(
                         eyeOpened
@@ -58,7 +59,9 @@ class ChangePhoneNumberPage extends ConsumerWidget {
               text: '修改手机号',
               margin: const EdgeInsets.symmetric(horizontal: 16),
               onPressed: () {
-                context.pushNamed(AppRoute.verifyPhoneNumber.name);
+                context.pushNamed(
+                  AppRoute.verifyPhoneNumber.name,
+                );
               },
             ),
           ],

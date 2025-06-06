@@ -19,6 +19,24 @@ import 'dio.dart';
 part 'apis.g.dart';
 
 @riverpod
+Future<void> apiCheckVerificationCode(
+  Ref ref, {
+  required String countryCode,
+  required String phoneNumber,
+  required String verificationCode,
+}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post(
+    '/entrance/verifyCode',
+    data: {
+      'mobileArea': countryCode,
+      'mobileNo': phoneNumber,
+      'verifyCode': verificationCode,
+    },
+  );
+}
+
+@riverpod
 Future<String> apiSignup(Ref ref, SignupParams params) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/entrance/register', data: params.toJson());
