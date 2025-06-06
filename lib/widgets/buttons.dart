@@ -7,9 +7,8 @@ import 'package:sunpay/common/utils/text.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/widgets/images.dart';
 
-import '../common/providers/countdown.dart';
 import '../common/extensions/duration.dart';
-import '../i18n/strings.g.dart';
+import '../common/providers/countdown.dart';
 import '../utils/overlays.dart';
 
 class ActionButton extends StatelessWidget {

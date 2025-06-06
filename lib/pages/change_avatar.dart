@@ -6,8 +6,8 @@ import 'package:sunpay/widgets/sheets.dart';
 
 import '../widgets/user.dart';
 
-class EditAvatarPage extends ConsumerWidget {
-  const EditAvatarPage({super.key});
+class ChangeAvatarPage extends ConsumerWidget {
+  const ChangeAvatarPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

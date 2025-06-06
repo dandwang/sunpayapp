@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/apis.dart';
 
-import '../models/asset.dart';
+import '../models/assets.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 
@@ -38,7 +38,7 @@ class _AssetList extends ConsumerWidget {
     };
   }
 
-  Widget _listView(WidgetRef ref, List<Asset> assets) => ListView.separated(
+  Widget _listView(WidgetRef ref, List<BillAsset> assets) => ListView.separated(
     itemCount: assets.length,
     itemBuilder: (context, i) => AssetTile(assets[i]),
     separatorBuilder: (context, index) => Container(height: 12),

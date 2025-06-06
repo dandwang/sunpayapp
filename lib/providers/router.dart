@@ -17,16 +17,16 @@ import 'package:sunpay/pages/transfer_confirm.dart';
 import 'package:sunpay/pages/transfer_entry.dart';
 
 import '../common/utils/text.dart';
-import '../models/asset.dart';
+import '../models/assets.dart';
 import '../models/web.dart';
-import '../pages/asset_bill_list.dart';
+import '../pages/coined_bill_list.dart';
 import '../pages/asset_list.dart';
 import '../pages/bill_list.dart';
 import '../pages/cards.dart';
 import '../pages/contact_us.dart';
-import '../pages/edit_avatar.dart';
-import '../pages/edit_nickname.dart';
-import '../pages/edit_phone_number.dart';
+import '../pages/change_avatar.dart';
+import '../pages/change_nickname.dart';
+import '../pages/change_phone_number.dart';
 import '../pages/home.dart';
 import '../pages/khqr.dart';
 import '../pages/language_settings.dart';
@@ -80,10 +80,10 @@ GoRouter router(Ref ref) {
         ],
       ),
       GoRoute(
-        name: AppRoute.assetBillList.name,
-        path: '/${AppRoute.assetBillList.name}',
+        name: AppRoute.coinedBillList.name,
+        path: '/${AppRoute.coinedBillList.name}',
         builder:
-            (context, state) => AssetBillListPage(asset: state.extra as Asset),
+            (context, state) => CoinedBillListPage(asset: state.extra as BillAsset),
       ),
       StatefulShellRoute.indexedStack(
         builder:
@@ -252,21 +252,21 @@ List<BottomTabBar> _bottomTabBars = [
               routes: [
                 GoRoute(
                   parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.editAvatar.name,
-                  path: '/${AppRoute.editAvatar.name}',
-                  builder: (context, state) => const EditAvatarPage(),
+                  name: AppRoute.changeAvatar.name,
+                  path: '/${AppRoute.changeAvatar.name}',
+                  builder: (context, state) => const ChangeAvatarPage(),
                 ),
                 GoRoute(
                   parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.editNickname.name,
-                  path: '/${AppRoute.editNickname.name}',
-                  builder: (context, state) => const EditNicknamePage(),
+                  name: AppRoute.changeNickname.name,
+                  path: '/${AppRoute.changeNickname.name}',
+                  builder: (context, state) => const ChangeNicknamePage(),
                 ),
                 GoRoute(
                   parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.editPhoneNumber.name,
-                  path: '/${AppRoute.editPhoneNumber.name}',
-                  builder: (context, state) => EditPhoneNumberPage(),
+                  name: AppRoute.changePhoneNumber.name,
+                  path: '/${AppRoute.changePhoneNumber.name}',
+                  builder: (context, state) => ChangePhoneNumberPage(),
                 ),
               ],
             ),

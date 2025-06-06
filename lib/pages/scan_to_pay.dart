@@ -136,7 +136,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
     const iconSize = 16.0;
     const prefixSpacing = 16.0;
     return BoxWrapper(
-      margin: EdgeInsets.all(16),
+      margin: const EdgeInsets.all(16),
       child: ListView(
         shrinkWrap: true,
         children: [
@@ -145,8 +145,8 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             child: Row(
               children: [
                 makeText('Pay from:', color: AppColors.hintText),
-                SizedBox(width: 8),
-                Text('230 123 888'),
+                const SizedBox(width: 8),
+                const Text('230 123 888'),
                 const Spacer(),
                 SizedBox(
                   height: 24,
@@ -164,7 +164,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
                         weight: AppFontWeight.medium,
                       ),
                     ),
-                    child: Row(
+                    child: const Row(
                       children: [
                         Text('USD'),
                         Icon(
@@ -178,7 +178,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
               ],
             ),
           ),
-          AppDivider(margin: const EdgeInsets.symmetric(horizontal: 16)),
+          const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16)),
           InputWidget(
             inputProvider: _remarkProvider,
             isDense: true,

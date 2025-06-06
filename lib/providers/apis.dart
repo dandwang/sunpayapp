@@ -10,7 +10,7 @@ import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/providers/access_token.dart';
 
 import '../models/advertisement.dart';
-import '../models/asset.dart';
+import '../models/assets.dart';
 import '../models/bill.dart';
 import '../models/paginations.dart';
 import '../models/user.dart';
@@ -44,22 +44,30 @@ Future<User> apiGetMe(Ref ref) async {
 }
 
 @riverpod
-Future<void> apiUpdateMyAvatar(
-  Ref ref, {
-  required String avatarUrl,
-}) async {
+Future<void> apiUpdateMyNickname(Ref ref, {required String nickname}) async {
   final dio = ref.watch(dioProvider);
-  await dio.post('/user/center/change/avatar', data: {
-    'avatar': avatarUrl,
-  });
+  await dio.post('/user/center/change/userName', data: {'userName': nickname});
 }
 
 @riverpod
-Future<List<Asset>> apiGetAssetList(Ref ref) async {
+Future<void> apiUpdateMyAvatar(Ref ref, {required String avatarUrl}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post('/user/center/change/avatar', data: {'avatar': avatarUrl});
+}
+
+@riverpod
+Future<List<BillAsset>> apiGetAssetList(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/currency/assetInfoList');
   final list = response.apiData as List;
-  return list.map((e) => Asset.fromJson(e)).toList();
+  return list.map((e) => BillAsset.fromJson(e)).toList();
+}
+
+@riverpod
+Future<AssetsInfo> apiGetAssetsInfo(Ref ref) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/user/account/asset');
+  return AssetsInfo.fromJson(response.apiData);
 }
 
 @riverpod
@@ -282,11 +290,15 @@ Future<List<Currency>> apiGetCurrencies(Ref ref) async {
 
 /// 上传文件
 @riverpod
-Future<String> apiUploadFile(Ref ref, { required File file, Function(int, int)? onProgress}) async {
+Future<String> apiUploadFile(
+  Ref ref, {
+  required File file,
+  Function(int, int)? onProgress,
+}) async {
   final dio = ref.watch(dioProvider);
   final fileName = file.path.substring(file.path.lastIndexOf('/') + 1);
   final formData = FormData.fromMap({
-    'file': [await MultipartFile.fromFile(file.path, filename: fileName)]
+    'file': [await MultipartFile.fromFile(file.path, filename: fileName)],
   });
   final response = await dio.post(
     '/amazonS3/upload',

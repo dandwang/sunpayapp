@@ -19,6 +19,7 @@ abstract class User with _$User {
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
+  static const noAccount = '000 000 000';
   static const dummy = User(
     id: '',
     countryCode: '',

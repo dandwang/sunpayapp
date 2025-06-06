@@ -6,10 +6,10 @@ import 'package:sunpay/widgets/buttons.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
 
-class EditPhoneNumberPage extends ConsumerWidget {
+class ChangePhoneNumberPage extends ConsumerWidget {
   final _showPlainPhoneNumberNotifier = ValueNotifier(false);
 
-  EditPhoneNumberPage({super.key});
+  ChangePhoneNumberPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

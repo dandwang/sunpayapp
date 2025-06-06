@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../common/utils/text.dart';
+import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
@@ -66,6 +67,7 @@ class _Asset extends ConsumerWidget {
     final me = ref.watch(meProvider).valueOrNull;
     final assetVisibleProvider = boolValueProvider(BoolValueClan.assetVisible);
     final assetVisible = ref.watch(assetVisibleProvider);
+    final assetsInfo = ref.watch(apiGetAssetsInfoProvider).valueOrNull;
     final titleColor = Colors.white.withAlpha(102);
     final usdTextColor = Colors.white.withAlpha(204);
     return Container(
@@ -90,7 +92,7 @@ class _Asset extends ConsumerWidget {
                   Row(
                     children: [
                       makeText(
-                        me?.account ?? '000 000 000',
+                        me?.account ?? User.noAccount,
                         color: usdTextColor,
                         size: AppFontSize.medium,
                         weight: AppFontWeight.semiBold,
@@ -152,7 +154,7 @@ class _Asset extends ConsumerWidget {
                     ],
                   ),
                   makeText(
-                    assetVisible ? '\$78,575.00' : '******',
+                    assetVisible ? '\$${assetsInfo?.displayedBalance ?? "--"}' : '******',
                     color: Colors.white,
                     fontSize: 24,
                     weight: AppFontWeight.semiBold,

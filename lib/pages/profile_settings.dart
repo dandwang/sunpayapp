@@ -35,7 +35,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                       ],
                     ),
                     onTap: () {
-                      context.pushNamed(AppRoute.editAvatar.name);
+                      context.pushNamed(AppRoute.changeAvatar.name);
                     },
                   ),
                   _divider,
@@ -44,7 +44,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                     trailingText: me?.nickname,
                     hasDetail: true,
                     onTap: () {
-                      context.pushNamed(AppRoute.editNickname.name);
+                      context.pushNamed(AppRoute.changeNickname.name);
                     },
                   ),
                   _divider,
@@ -53,7 +53,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                     trailingText: me?.desensitizedPhoneNumber,
                     hasDetail: true,
                     onTap: () {
-                      context.pushNamed(AppRoute.editPhoneNumber.name);
+                      context.pushNamed(AppRoute.changePhoneNumber.name);
                     },
                   ),
                 ],

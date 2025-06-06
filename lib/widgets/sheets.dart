@@ -27,7 +27,6 @@ import '../providers/me.dart';
 import 'album.dart';
 import 'cupertino_keyboard.dart';
 import 'images.dart';
-import 'overlays.dart';
 import 'user.dart';
 
 class SheetTitle extends StatelessWidget {

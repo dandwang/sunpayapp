@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import 'package:sunpay/widgets/overlays.dart';
 import 'package:toastification/toastification.dart';
 
 import 'globals.dart';
@@ -72,9 +71,7 @@ void showLoading() {
   rootNavigatorKey.currentContext!.loaderOverlay.show();
 }
 
-void hideLoading() {
-  rootNavigatorKey.currentContext!.loaderOverlay.hide();
-}
+void hideLoading() => hideOverlay();
 
 void showOverlay(Widget widget) {
   rootNavigatorKey.currentContext!.loaderOverlay.show(

@@ -7,7 +7,7 @@ import 'package:sunpay/widgets/images.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
-import '../models/asset.dart';
+import '../models/assets.dart';
 import '../models/bill.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
@@ -96,7 +96,7 @@ class DailyBillTile extends StatelessWidget {
 
 class AssetTile extends ConsumerWidget {
   final _showBalanceNotifier = ValueNotifier(false);
-  final Asset asset;
+  final BillAsset asset;
 
   AssetTile(this.asset, {super.key});
 
@@ -104,7 +104,7 @@ class AssetTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return GestureDetector(
       onTap: () {
-        context.pushNamed(AppRoute.assetBillList.name, extra: asset);
+        context.pushNamed(AppRoute.coinedBillList.name, extra: asset);
       },
       child: BoxWrapper(
         margin: const EdgeInsets.symmetric(horizontal: 16),

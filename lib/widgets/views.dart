@@ -29,7 +29,7 @@ class BlankView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
-        children: [Image.asset('assets/blank_view.png'), Text('内容为空')],
+        children: [Image.asset('assets/blank_view.png'), const Text('内容为空')],
       ),
     );
   }

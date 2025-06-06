@@ -3,12 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/me.dart';
 
 import '../common/utils/text.dart';
-import '../models/asset.dart';
+import '../models/assets.dart';
+import '../models/user.dart';
 import '../widgets/views.dart';
 
-class AssetBillListPage extends ConsumerWidget {
-  final Asset asset;
-  const AssetBillListPage({super.key, required this.asset});
+class CoinedBillListPage extends ConsumerWidget {
+  final BillAsset asset;
+  const CoinedBillListPage({super.key, required this.asset});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,7 +41,7 @@ class AssetBillListPage extends ConsumerWidget {
               Container(
                 alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: makeText(me?.account ?? '', color: Colors.white),
+                child: makeText(me?.account ?? User.noAccount, color: Colors.white),
               ),
               Text(
                 '余额',

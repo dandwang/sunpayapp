@@ -3,23 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/widgets/input.dart';
 
+import '../providers/apis.dart';
 import '../providers/me.dart';
+import '../utils/overlays.dart';
 import '../widgets/wrappers.dart';
 
-class EditNicknamePage extends ConsumerWidget {
-  const EditNicknamePage({super.key});
+class ChangeNicknamePage extends ConsumerWidget {
+  const ChangeNicknamePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     final nicknameProvider = inputProvider(InputClan.editNickname);
     final nickname = ref.watch(nicknameProvider);
-    final resetProvider = stringValueProvider(StringValueClan.general);
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(
-          onPressed: () {
-            print('nickname $nickname');
+          onPressed: () async {
             Navigator.of(context).pop();
           },
           child: const Text('取消'),
@@ -27,8 +27,9 @@ class EditNicknamePage extends ConsumerWidget {
         title: const Text('昵称'),
         actions: [
           TextButton(
-            onPressed: () {
-              ref.read(resetProvider.notifier).set('fuck');
+            onPressed: () async {
+              await _updateNickname(ref, nickname);
+              Navigator.of(context).pop();
             },
             child: const Text('保存'),
           ),
@@ -42,7 +43,6 @@ class EditNicknamePage extends ConsumerWidget {
               margin: const EdgeInsets.all(16),
               child: InputWidget(
                 inputProvider: nicknameProvider,
-                resetProvider: resetProvider,
                 initialText: me?.nickname ?? '',
               ),
             ),
@@ -50,5 +50,18 @@ class EditNicknamePage extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _updateNickname(WidgetRef ref, String nickname) async {
+    if (nickname.isEmpty) return;
+    try {
+      showLoading();
+      await ref.read(apiUpdateMyNicknameProvider(nickname: nickname).future);
+      ref.read(meProvider.notifier).reload();
+    } catch (e) {
+      showErrorToast(e);
+    } finally {
+      hideLoading();
+    }
   }
 }
