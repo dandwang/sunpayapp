@@ -5,7 +5,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:jiffy/jiffy.dart';
 import 'package:sunpay/common/utils/file.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
@@ -20,7 +19,6 @@ import 'package:sunpay/widgets/wrappers.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/utils/text.dart';
-import '../models/bill.dart';
 import '../models/coin.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';

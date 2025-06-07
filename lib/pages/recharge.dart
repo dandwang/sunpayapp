@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/coin.dart';
-import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/models/recharge.dart';
 import 'package:sunpay/pages/payment_process.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';

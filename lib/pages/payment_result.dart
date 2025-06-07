@@ -1,6 +1,4 @@
 import 'dart:io';
-import 'dart:ui';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,7 +9,6 @@ import 'package:sunpay/common/utils/file.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/album.dart';
 import 'package:sunpay/widgets/buttons.dart';

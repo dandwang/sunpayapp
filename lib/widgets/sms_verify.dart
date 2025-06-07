@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/dio.dart';
 import '../providers/apis.dart';
-import '../i18n/strings.g.dart';
 
 /// 图片验证成功后, 自动发送验证码
 /// 
