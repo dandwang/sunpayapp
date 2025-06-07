@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/pages/verify_password.dart';
 import 'package:sunpay/utils/routes.dart';
 
 import '../providers/me.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'pin_code_verify.dart';
+import 'verify_phone_number.dart';
 
 class SecuritySettingsPage extends ConsumerWidget {
   const SecuritySettingsPage({super.key});
@@ -32,10 +34,8 @@ class SecuritySettingsPage extends ConsumerWidget {
                       final pinCode = await showPinCodeVerify(context);
                       if (pinCode == null) return;
                       context.pushNamed(
-                        AppRoute.changePassword.name,
-                        // queryParameters: {
-                        //   AppRouteQueryParameter.isNew.name: 'true',
-                        // },
+                        AppRoute.verifyPassword.name,
+                        extra: VerifyPasswordReason.changePassword
                       );
                     },
                   ),
@@ -43,7 +43,12 @@ class SecuritySettingsPage extends ConsumerWidget {
                   AppListTile(
                     titleText: '修改PIN码',
                     hasDetail: true,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(
+                        AppRoute.verifyPhoneNumber.name,
+                        extra: VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber
+                      );
+                    },
                   ),
                   _divider,
                   AppListTile(

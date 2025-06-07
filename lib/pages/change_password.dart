@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/overlays.dart';
@@ -12,21 +11,17 @@ import '../common/utils/text.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
-import '../utils/routes.dart';
 import '../widgets/input.dart';
 
-class ChangePasswordPage extends ConsumerWidget {
-  final bool isNewPasswordPage;
+class SetPasswordPage extends ConsumerWidget {
   final _showPlainPasswordNotifier = ValueNotifier(false);
   final _showPlainConfirmedPasswordNotifier = ValueNotifier(false);
 
-  ChangePasswordPage({super.key, required this.isNewPasswordPage});
+  SetPasswordPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
-    final oldPassword = ref.watch(_oldPasswordProvider);
-    final newPassword = ref.watch(_newPasswordProvider);
+    final password = ref.watch(_passwordProvider);
     final confirmedPassword = ref.watch(_confirmedPasswordProvider);
     return Scaffold(
       appBar: AppBar(),
@@ -49,15 +44,10 @@ class ChangePasswordPage extends ConsumerWidget {
                 ),
               ),
             ),
-            if (isNewPasswordPage) ...[
-              const SizedBox(height: 12),
-              makeText('请设置新的登录密码，长度必须大于等于8位', size: AppFontSize.mediumLarge),
-            ],
+            const SizedBox(height: 12),
+            makeText('请设置新的登录密码，长度必须大于等于8位', size: AppFontSize.mediumLarge),
             const SizedBox(height: 36),
-            makeText(
-              isNewPasswordPage ? '新的登录密码' : '当前登录密码',
-              size: AppFontSize.mediumLarge,
-            ),
+            makeText('新的登录密码', size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             BoxWrapper(
               backgroundColor: AppColors.backgroundInput,
@@ -68,10 +58,7 @@ class ChangePasswordPage extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: InputWidget(
-                          inputProvider:
-                              isNewPasswordPage
-                                  ? _newPasswordProvider
-                                  : _oldPasswordProvider,
+                          inputProvider: _passwordProvider,
                           isDense: true,
                           obscureText: !showPlainPassword,
                           suffixIconConstraints: const BoxConstraints.tightFor(
@@ -94,84 +81,61 @@ class ChangePasswordPage extends ConsumerWidget {
                 },
               ),
             ),
-            if (isNewPasswordPage) ...[
-              const SizedBox(height: 24),
-              makeText('再次确认密码', size: AppFontSize.mediumLarge),
-              const SizedBox(height: 8),
-              BoxWrapper(
-                backgroundColor: AppColors.backgroundInput,
-                child: ValueListenableBuilder(
-                  valueListenable: _showPlainConfirmedPasswordNotifier,
-                  builder: (_, showPlainPassword, _) {
-                    return Row(
-                      children: [
-                        Expanded(
-                          child: InputWidget(
-                            inputProvider: _confirmedPasswordProvider,
-                            isDense: true,
-                            obscureText: !showPlainPassword,
-                            suffixIconConstraints:
-                                const BoxConstraints.tightFor(width: 32),
+            const SizedBox(height: 24),
+            makeText('再次确认密码', size: AppFontSize.mediumLarge),
+            const SizedBox(height: 8),
+            BoxWrapper(
+              backgroundColor: AppColors.backgroundInput,
+              child: ValueListenableBuilder(
+                valueListenable: _showPlainConfirmedPasswordNotifier,
+                builder: (_, showPlainPassword, _) {
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: InputWidget(
+                          inputProvider: _confirmedPasswordProvider,
+                          isDense: true,
+                          obscureText: !showPlainPassword,
+                          suffixIconConstraints: const BoxConstraints.tightFor(
+                            width: 32,
                           ),
                         ),
-                        IconButton(
-                          onPressed: () async {
-                            _showPlainConfirmedPasswordNotifier.value =
-                                !showPlainPassword;
-                          },
-                          icon: SvgPicture.asset(
-                            showPlainPassword
-                                ? 'assets/eye_opened.svg'
-                                : 'assets/eye_closed.svg',
-                          ),
+                      ),
+                      IconButton(
+                        onPressed: () async {
+                          _showPlainConfirmedPasswordNotifier.value =
+                              !showPlainPassword;
+                        },
+                        icon: SvgPicture.asset(
+                          showPlainPassword
+                              ? 'assets/eye_opened.svg'
+                              : 'assets/eye_closed.svg',
                         ),
-                      ],
-                    );
-                  },
-                ),
+                      ),
+                    ],
+                  );
+                },
               ),
-              const SizedBox(height: 24),
-            ] else ...[
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  child: makeText('忘记密码?', color: AppColors.blue),
-                  onPressed: () {},
-                ),
-              ),
-            ],
+            ),
             const SizedBox(height: 48),
             ActionButton(
               text: '下一步',
               onPressed: () async {
-                if (isNewPasswordPage) {
-                  bool ok = await _setNewPassword(
-                    ref,
-                    newPassword,
-                    confirmedPassword,
-                  );
-                  if (!ok) return;
-                  final confirmed = await showAppDialog(
-                    dissmissible: false,
-                    closable: false,
-                    isFilledButton: false,
-                    titleText: '提示',
-                    contentText: '您已成功修改登录密码，需要请使用新的密码重新登录',
-                  );
-                  if (confirmed ?? false) {
-                    ref.read(meProvider.notifier).logout();
-                  }
-                } else {
-                  final passed = await _checkOldPassword(ref, oldPassword);
-                  if (passed) {
-                    // go to set new password
-                    context.pushNamed(
-                      AppRoute.changePassword.name,
-                      queryParameters: {
-                        AppRouteQueryParameter.isNew.name: 'true',
-                      },
-                    );
-                  }
+                bool ok = await _setPassword(
+                  ref,
+                  password,
+                  confirmedPassword,
+                );
+                if (!ok) return;
+                final confirmed = await showAppDialog(
+                  dissmissible: false,
+                  closable: false,
+                  isFilledButton: false,
+                  titleText: '提示',
+                  contentText: '您已成功修改登录密码，请使用新的密码重新登录',
+                );
+                if (confirmed ?? false) {
+                  ref.read(meProvider.notifier).logout();
                 }
               },
             ),
@@ -181,20 +145,7 @@ class ChangePasswordPage extends ConsumerWidget {
     );
   }
 
-  Future<bool> _checkOldPassword(WidgetRef ref, String password) async {
-    try {
-      showLoading();
-      await ref.read(apiCheckPasswordProvider(password: password).future);
-      return true;
-    } catch (e) {
-      showErrorToast(e);
-      return false;
-    } finally {
-      hideLoading();
-    }
-  }
-
-  Future<bool> _setNewPassword(
+  Future<bool> _setPassword(
     WidgetRef ref,
     String password,
     String confirmedPassword,
@@ -215,9 +166,7 @@ class ChangePasswordPage extends ConsumerWidget {
     }
   }
 
-  InputProvider get _oldPasswordProvider =>
-      inputProvider(InputClan.oldPassword);
-  InputProvider get _newPasswordProvider => inputProvider(InputClan.password);
+  InputProvider get _passwordProvider => inputProvider(InputClan.password);
   InputProvider get _confirmedPasswordProvider =>
       inputProvider(InputClan.confirmPassword);
 }

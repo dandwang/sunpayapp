@@ -9,7 +9,8 @@ abstract class User with _$User {
   const User._();
 
   const factory User({
-    @JsonKey(name: 'xoneId') required String id,
+    @JsonKey(name: 'userNo') required String id,
+    required String xoneId,
     @JsonKey(name: 'accountNo') String? account,
     @JsonKey(name: 'mobileArea') required String countryCode,
     @JsonKey(name: 'mobileNo') required String phoneNumber,
@@ -22,6 +23,7 @@ abstract class User with _$User {
   static const noAccount = '000 000 000';
   static const dummy = User(
     id: '',
+    xoneId: '',
     countryCode: '',
     phoneNumber: '',
     nickname: '匿名用户',

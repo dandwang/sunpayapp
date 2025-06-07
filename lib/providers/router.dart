@@ -40,7 +40,8 @@ import '../pages/security_settings.dart';
 import '../pages/settings.dart';
 import '../pages/signin.dart';
 import '../pages/signup.dart';
-import '../pages/change_phone_number.dart';
+import '../pages/verify_password.dart';
+import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
 import '../utils/colors.dart';
 import '../utils/globals.dart';
@@ -274,35 +275,29 @@ List<BottomTabBar> _bottomTabBars = [
                   routes: [
                     GoRoute(
                       parentNavigatorKey: rootNavigatorKey,
-                      name: AppRoute.changePhoneNumber.name,
-                      path: '/${AppRoute.changePhoneNumber.name}',
-                      builder: (context, state) {
-                        final isNew =
-                            state.uri.queryParameters[AppRouteQueryParameter
-                                .isNew
-                                .name];
-                        final isNewPhoneNumberPage =
-                            isNew != null ? bool.parse(isNew) : false;
-                        return ChangePhoneNumberPage(
-                          isNewPhoneNumberPage: isNewPhoneNumberPage,
-                        );
-                      },
+                      name: AppRoute.verifyPhoneNumber.name,
+                      path: '/${AppRoute.verifyPhoneNumber.name}',
+                      builder:
+                          (context, state) => VerifyPhoneNumberPage(
+                            reason: state.extra as VerifyPhoneNumberReason,
+                          ),
                     ),
                   ],
                 ),
                 GoRoute(
                   parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.changePassword.name,
-                  path: '/${AppRoute.changePassword.name}',
-                  builder: (context, state) {
-                    final isNew =
-                        state.uri.queryParameters[AppRouteQueryParameter
-                            .isNew
-                            .name];
-                    final isNewPasswordPage =
-                        isNew != null ? bool.parse(isNew) : false;
-                    return ChangePasswordPage(isNewPasswordPage: isNewPasswordPage);
-                  },
+                  name: AppRoute.verifyPassword.name,
+                  path: '/${AppRoute.verifyPassword.name}',
+                  builder:
+                      (context, state) => VerifyPasswordPage(
+                        reason: state.extra as VerifyPasswordReason,
+                      ),
+                ),
+                GoRoute(
+                  parentNavigatorKey: rootNavigatorKey,
+                  name: AppRoute.setPassword.name,
+                  path: '/${AppRoute.setPassword.name}',
+                  builder: (context, state) => SetPasswordPage(),
                 ),
               ],
             ),

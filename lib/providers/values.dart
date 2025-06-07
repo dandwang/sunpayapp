@@ -23,9 +23,11 @@ enum InputClan {
   pinCode,
   exchange,
   rechargePhoneNumber,
-  oldPhoneNumber,
-  newPhoneNumber,
-  oldPassword,
+  verifyPhoneNumber,
+  verifyOldPhoneNumber,
+  verifyNewPhoneNumber,
+  changePassword,
+  changePinCode,
 }
 
 enum StringValueClan {
@@ -44,8 +46,9 @@ enum StringValueClan {
   transferAmountError,
   transferFees,
   exchangeError,
-  countryCodeOnOldPhoneNumber,
-  countryCodeOnNewPhoneNumber,
+  countryCodeOnVerifyPhoneNumber,
+  countryCodeOnVerifyOldPhoneNumber,
+  countryCodeOnVerifyNewPhoneNumber,
   nameError,
   passwordError,
 }
@@ -98,8 +101,9 @@ class StringValue extends _$StringValue {
     logRef(ref, 'StringValueProvider $clan');
     return switch (clan) {
       StringValueClan.countryCode ||
-      StringValueClan.countryCodeOnOldPhoneNumber ||
-      StringValueClan.countryCodeOnNewPhoneNumber => '855',
+      StringValueClan.countryCodeOnVerifyPhoneNumber ||
+      StringValueClan.countryCodeOnVerifyOldPhoneNumber ||
+      StringValueClan.countryCodeOnVerifyNewPhoneNumber => '855',
       _ => '',
     };
   }

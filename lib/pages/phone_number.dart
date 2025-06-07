@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/pages/verify_phone_number.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
@@ -60,7 +61,8 @@ class PhoneNumberPage extends ConsumerWidget {
               margin: const EdgeInsets.symmetric(horizontal: 16),
               onPressed: () {
                 context.pushNamed(
-                  AppRoute.changePhoneNumber.name,
+                  AppRoute.verifyPhoneNumber.name,
+                  extra: VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber
                 );
               },
             ),

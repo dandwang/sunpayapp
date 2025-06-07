@@ -21,8 +21,9 @@ enum AppRoute {
   changeAvatar,
   changeNickname,
   phoneNumber,
-  changePhoneNumber,
-  changePassword,
+  verifyPhoneNumber,
+  verifyPassword,
+  setPassword,
   transfer,
   transfer2Sunpay,
   transfer2BakongBank,
@@ -38,4 +39,4 @@ enum AppRoute {
 
 enum AppRoutePathParameter { id, symbol }
 
-enum AppRouteQueryParameter { isNew }
+enum AppRouteQueryParameter { reason, isNew }
