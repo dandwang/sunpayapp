@@ -6,6 +6,7 @@ import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/pages/set_password.dart';
 import 'package:sunpay/pages/verification_code.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
@@ -100,6 +101,15 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     FocusManager.instance.primaryFocus?.unfocus();
     var telCode = ref.read(telCodeProvider);
     final telNo = ref.read(telNoProvider);
+    try {
+      ref.read(loadingProvider.notifier).set(true);
+      await ref.read(apiCheckUserExistProvider(telCode: telCode, telNo: telNo).future);
+      ref.read(loadingProvider.notifier).set(false);
+      showToast('手机号未注册');
+      return;
+    } catch (e) {
+      /// Nothing todo
+    }
     try {
       ref.read(loadingProvider.notifier).set(true);
       final verified = await startSMSVerify(ref.context, telNo: telNo, telCode: telCode);

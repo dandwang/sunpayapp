@@ -1,8 +1,11 @@
 import 'dart:math';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/models/order.dart';
 import 'package:sunpay/models/payment.dart';
+import 'package:sunpay/utils/colors.dart';
 
 class ExchangeCoinPair {
   ExchangeCoinPair({
@@ -161,46 +164,128 @@ class ExchangeCoin {
   final int display;
 }
 
-// final data = TransferPreview(
-//           user: account!, 
-//           amount: amount!, 
-//           coin: coin!.currencyCode,
-//           fees: fees,
-//           remark: ref.read(remarkProvider)
-//         );
-
 class ExchangePreview {
   ExchangePreview({
     required this.inCoin,
     required this.inAmount,
     required this.outCoin,
-    required this.outAmount
+    required this.outAmount,
+    required this.bizNo,
+    required this.rate,
+    required this.displayRate
   });
 
   final String inCoin;
   final String inAmount;
   final String outCoin;
   final String outAmount;
+  final String bizNo;
+  final String rate;
+  final String displayRate;
 }
 
-class ExchangeResult extends PaymentResult {
-  ExchangeResult({
+class ExchangePaymentResult extends PaymentResult {
+  ExchangePaymentResult({
     required super.orderId, 
     required super.status, 
+    this.billNo,
+    this.dateTime,
+    this.inAmount,
+    this.inCoin,
+    this.outAmount,
+    this.outCoin,
+    this.rate,
+    this.state
   }): super(type: PaymentType.exchange);
+
+  factory ExchangePaymentResult.from(Map object) {
+    return ExchangePaymentResult(
+      orderId: object['bizNo'],
+      status: PaymentStatus.succeed,
+      billNo: object['billNo'],
+      inAmount: object['inAmount'],
+      inCoin: object['inCurrency'],
+      outAmount: object['outAmount'],
+      outCoin: object['outCurrency'],
+      rate: object['price'],
+      state: object['status'],
+      dateTime: DateTime.fromMillisecondsSinceEpoch(object['completionTime'] ?? object['createTime'])
+    );
+  }
+
+  factory ExchangePaymentResult.failed(String orderId) {
+    return ExchangePaymentResult(
+      orderId: orderId, 
+      status: PaymentStatus.failed,
+    );
+  }
+
+  final String? billNo;
+  final DateTime? dateTime;
+  final String? inAmount;
+  final String? inCoin;
+  final String? outAmount;
+  final String? outCoin;
+  final String? rate;
+  final int? state;
 
   @override
   List<LabelValue> listTiles() => [
-    LabelValue('label1', 'value1'),
-    LabelValue('label2', 'value2'),
-    LabelValue('label3', 'value3'),
-    LabelValue('label4', 'value4'),
-    LabelValue('label5', 'value5'),
-    LabelValue('label6', 'value6'),
+    LabelValue('交易ID', orderId),
+    LabelValue('交易日期', DateFormat().format(dateTime ?? DateTime.now())),
+    LabelValue('账单号', billNo!),
+    LabelValue('购入金额', '$inAmount $inCoin'),
+    LabelValue('付款金额', '$outAmount $outCoin'),
+    LabelValue('汇率', rate!),
   ];
 
   @override
   Widget buildHeader() {
-    return const SizedBox();
+    final outView = SizedBox(
+      height: 42,
+      child: Row(
+        spacing: 5,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            '-$outAmount',
+            style: const TextStyle().size(20).bold().colored(AppColors.primary),
+          ),
+          Text(
+            outCoin!, 
+            style: const TextStyle().size(14).grey8F(),
+          ),
+        ],
+      ),
+    );
+    final inView = SizedBox(
+      height: 42,
+      child: Row(
+        spacing: 5,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            '+$inAmount',
+            style: const TextStyle(
+              fontSize: 34,
+              color: AppColors.text,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            inCoin!, 
+            style: const TextStyle().size(16).grey8F(),
+          ),
+        ],
+      ),
+    );
+    return Column(
+      children: [
+        outView,
+        inView
+      ],
+    );
   }
 }

@@ -1,9 +1,11 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sunpay/common/utils/file.dart';
 import 'package:sunpay/i18n/strings.g.dart';
@@ -13,6 +15,7 @@ import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/album.dart';
 import 'package:sunpay/widgets/buttons.dart';
+import 'package:sunpay/widgets/overlays.dart';
 
 class PaymentResultPage extends StatelessWidget {
   const PaymentResultPage({
@@ -208,8 +211,8 @@ _showAnimator(BuildContext context, {
   required Widget child,
   required bool forDownload,
   required Future<File> file,
-}) {
-  showGeneralDialog(
+}) async {
+  await showGeneralDialog(
     context: context, 
     barrierDismissible: true,
     barrierLabel: 'Dismiss',
@@ -238,7 +241,7 @@ _showAnimator(BuildContext context, {
         );
       }
       return FadeTransition(
-        opacity: ani1, 
+        opacity: ani1,
         child: ScaleTransition(
           scale: Tween<double>(begin: 1, end: 0.75).animate(ani1),
           child: child,
@@ -246,6 +249,7 @@ _showAnimator(BuildContext context, {
       );
     }
   );
+  hideOverlay();
 }
 
 class _AnimatorView extends StatefulWidget {
@@ -268,7 +272,12 @@ class _AnimatorViewState extends State<_AnimatorView> with TickerProviderStateMi
   @override
   void initState() {
     super.initState();
-    runNextAction();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      runNextAction();
+      showOverlay(const LoadingIndicatorOverlay(
+        indicator: Indicator.ballClipRotateMultiple,
+      ));
+    });
   }
 
   runNextAction() async {
@@ -291,6 +300,6 @@ class _AnimatorViewState extends State<_AnimatorView> with TickerProviderStateMi
 
   @override
   Widget build(BuildContext context) {
-    return Material(child: widget.child,);
+    return Material(child: widget.child);
   }
 }

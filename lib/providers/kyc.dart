@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/models/kyc.dart';
@@ -23,24 +24,24 @@ Future<bool> submitKycAuth(Ref ref, Object userData) async {
 @riverpod
 class KycFirstName extends _$KycFirstName {
   @override
-  String build(String? initValue) {
-    return initValue ?? '';
+  TextEditingController build(String? initValue) {
+    return TextEditingController(text: initValue);
   }
 
   void set(String text) {
-    state = text;
+    state.text = text;
   }
 }
 
 @riverpod
 class KycLastName extends _$KycLastName {
   @override
-  String build(String? initValue) {
-    return initValue ?? '';
+  TextEditingController build(String? initValue) {
+    return TextEditingController(text: initValue);
   }
 
   void set(String text) {
-    state = text;
+    state.text = text;
   }
 }
 
@@ -59,16 +60,16 @@ class KycCard extends _$KycCard {
 @riverpod
 class KycCardNumber extends _$KycCardNumber {
   @override
-  String build(String? initValue) {
-    return initValue ?? '';
+  TextEditingController build(String? initValue) {
+    return TextEditingController(text: initValue);
   }
 
   void set(String text) {
-    state = text;
+    state.text = text;
   }
 }
 
-@riverpod
+@Riverpod(keepAlive: true)
 class KycImages extends _$KycImages {
   @override
   List<String?>? build(List<String?>? images) {
@@ -81,5 +82,47 @@ class KycImages extends _$KycImages {
     } else {
       state = [state?[0], url];
     }
+  }
+}
+
+@riverpod
+class KycEnabledNextStep extends _$KycEnabledNextStep {
+  @override
+  bool build() {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final firstNameC = ref.watch(kycFirstNameProvider(kycData?.firstName));
+    final lastNameC = ref.watch(kycLastNameProvider(kycData?.lastName));
+    final cardType = ref.watch(kycCardProvider(kycData?.cardType));
+    final cardNoC = ref.watch(kycCardNumberProvider(kycData?.cardNunber));
+    firstNameC.removeListener(_onTextChanged);
+    lastNameC.removeListener(_onTextChanged);
+    cardNoC.removeListener(_onTextChanged);
+    firstNameC.addListener(_onTextChanged);
+    lastNameC.addListener(_onTextChanged);
+    cardNoC.addListener(_onTextChanged);
+    if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
+      return false;
+    }
+    if (cardType == null || cardNoC.text.isEmpty) {
+      return false;
+    }
+    return true;
+  }
+
+  _onTextChanged() {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final firstNameC = ref.read(kycFirstNameProvider(kycData?.firstName));
+    final lastNameC = ref.read(kycLastNameProvider(kycData?.lastName));
+    final cardType = ref.read(kycCardProvider(kycData?.cardType));
+    final cardNoC = ref.read(kycCardNumberProvider(kycData?.cardNunber));
+    if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
+      state = false;
+      return;
+    }
+    if (cardType == null || cardNoC.text.isEmpty) {
+      state = false;
+      return;
+    }
+    state = true;
   }
 }

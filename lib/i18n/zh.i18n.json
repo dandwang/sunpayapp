@@ -102,7 +102,7 @@
   },
   "setPassword": {
     "confirmPassword": "确认密码",
-    "hintText": "请输入8位及以上的字符作为密码",
+    "hintText": "登录密码需要6位以上包含数字和字符",
     "notEqual": "两次密码输入不一致",
     "pConfirmPassword": "输入确认密码",
     "pPassword": "输入密码",

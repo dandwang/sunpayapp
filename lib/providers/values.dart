@@ -42,7 +42,9 @@ enum StringValueClan {
   transferFees,
   exchangeError,
   countryCodeOnOldPhoneNumber,
-  countryCodeOnNewPhoneNumber
+  countryCodeOnNewPhoneNumber,
+  nameError,
+  passwordError,
 }
 
 enum IntValueClan { general, cardType }
@@ -69,6 +71,7 @@ enum BoolValueClan {
   receiveViewHidden,
   transferEnabled,
   transferLoading,
+  exchangeLoading,
 }
 
 @riverpod

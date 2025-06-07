@@ -115,7 +115,6 @@ class _AccountInput extends ConsumerWidget with TransferMixin {
       title: title,
       placeholder: t.transfer.pAccount, 
       readOnly: initValue != null && initValue!.isNotEmpty,
-      initialValue: ref.read(accountProvider(initValue))?.name,
       errorText: error.isEmpty ? null : error,
       onChanged: (text) {
         ref.read(accountProvider(initValue).notifier).set(text);
@@ -273,7 +272,6 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
         title: t.transfer.amount,
         placeholder: placeholder, 
         readOnly: initAmount != null && initAmount!.isNotEmpty,
-        initialValue: ref.read(amountProvider(initAmount)),
         trailing: trailing,
         onChanged: (text) {
           ref.read(amountProvider(initAmount).notifier).set(text);
@@ -284,7 +282,6 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
       title: t.transfer.amount,
       placeholder: t.transfer.pAmount,
       readOnly: initAmount != null && initAmount!.isNotEmpty,
-      initialValue: ref.read(amountProvider(initAmount)),
       onChanged: (text) {
         ref.read(amountProvider(initAmount).notifier).set(text);
       },

@@ -1,6 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loadmore_listview/loadmore_listview.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -103,17 +104,19 @@ class TextInputView extends StatelessWidget {
     this.margin = const EdgeInsets.symmetric(horizontal: 15),
     this.title,
     required this.placeholder,
-    this.initialValue,
     this.errorText,
     this.leading,
     this.trailing,
+    this.controller,
     this.readOnly = false,
     this.obscureText = false,
     this.ignoreError = false,
+    this.autofocus = false,
     this.keyboardType,
     this.textInputAction,
     this.maxLength,
-    required this.onChanged,
+    this.inputFormatters,
+    this.onChanged,
   });
 
   /// Geometry
@@ -122,7 +125,6 @@ class TextInputView extends StatelessWidget {
   /// Strings
   final String? title;
   final String placeholder;
-  final String? initialValue;
   final String? errorText;
 
   /// Widgets
@@ -130,15 +132,18 @@ class TextInputView extends StatelessWidget {
   final Widget? trailing;
 
   /// Others
+  final TextEditingController? controller;
   final bool readOnly;
   final bool obscureText;
   final bool ignoreError;
+  final bool autofocus;
   final TextInputAction? textInputAction;
   final TextInputType? keyboardType;
   final int? maxLength;
+  final List<TextInputFormatter>? inputFormatters;
 
   /// Callbacks
-  final ValueChanged<String> onChanged;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -161,8 +166,10 @@ class TextInputView extends StatelessWidget {
           if (leading != null) leading!,
           Expanded(
             child: CupertinoTextField(
+              controller: controller,
               readOnly: readOnly,
               obscureText: obscureText,
+              autofocus: autofocus,
               decoration: null,
               onChanged: onChanged,
               placeholder: placeholder,
@@ -173,6 +180,7 @@ class TextInputView extends StatelessWidget {
               keyboardType: keyboardType,
               maxLength: maxLength,
               padding: EdgeInsets.zero,
+              inputFormatters: inputFormatters,
             ),
           ),
           if (trailing != null) trailing! else const SizedBox(width: 5),

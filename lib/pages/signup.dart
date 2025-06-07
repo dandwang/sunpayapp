@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/apis.dart';
+import 'package:sunpay/models/web.dart';
 import 'package:sunpay/pages/country_picker.dart';
 import 'package:sunpay/pages/set_name.dart';
 import 'package:sunpay/pages/set_pin_code.dart';
@@ -109,6 +110,8 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
       placeholder: context.t.sign.pPhoneNumber, 
       keyboardType: TextInputType.phone,
       ignoreError: true,
+      autofocus: true,
+      maxLength: 15,
       leading: TextButton(
         onPressed: () => onCountryPick(ref), 
         child: Row(
@@ -161,7 +164,15 @@ class _Agreement extends ConsumerWidget with _Providers {
             '《${context.t.sign.userAgreement}》', 
             style: textStyle?.copyWith(color: AppColors.primary),
           ), 
-          onPressed: () {},
+          onPressed: () {
+            context.pushNamed(
+              AppRoute.web.name, 
+              extra: Web(
+                title: context.t.sign.userAgreement, 
+                url: 'https://cn.bing.com/',
+              ),
+            );
+          },
         )
       ],
     );
@@ -223,7 +234,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final agreed = ref.watch(agreementProvider);
     final loading = ref.watch(loadingProvider);
 
-    final isEmpty = telNo.isEmpty || !agreed;
+    final isEmpty = telNo.length < 3 || !agreed;
     final state = loading
       ? ButtonState.loading
       : (isEmpty ? ButtonState.disabled : ButtonState.enabled);

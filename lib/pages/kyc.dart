@@ -1,8 +1,10 @@
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:loading_indicator/loading_indicator.dart';
 import 'package:sunpay/models/kyc.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/kyc.dart';
@@ -334,6 +336,13 @@ class _KycAuthPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(t.kyc.title),
         backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        leading: BackButton(
+          onPressed: () {
+            ref.invalidate(kycImagesProvider(kycData?.images));
+            Navigator.of(context).pop();
+          },
+        ),
       ),
       backgroundColor: Colors.white,
       body: GestureDetector(
@@ -357,14 +366,11 @@ class _FirstNameInput extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(kycFirstNameProvider(initValue), (_, __) {});
     return TextInputView(
       title: t.kyc.firstName, 
       placeholder: t.kyc.pFirstName,
-      initialValue: initValue,
-      onChanged: (text) {
-        ref.read(kycFirstNameProvider(initValue).notifier).set(text);
-      },
+      maxLength: 16,
+      controller: ref.watch(kycFirstNameProvider(initValue)),
     );
   }
 }
@@ -377,14 +383,11 @@ class _LastNameInput extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(kycLastNameProvider(initValue), (_, __) {});
     return TextInputView(
       title: t.kyc.lastName, 
       placeholder: t.kyc.pLastName,
-      initialValue: initValue,
-      onChanged: (text) {
-        ref.read(kycLastNameProvider(initValue).notifier).set(text);
-      },
+      maxLength: 16,
+      controller: ref.watch(kycLastNameProvider(initValue)),
     );
   }
 }
@@ -402,7 +405,11 @@ class _CardTypeSelector extends ConsumerWidget {
         return _CardTypePickerView();
       }
     );
-    if (cardType != null) {
+    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final previous = ref.read(kycCardProvider(initValue));
+    if (cardType != null && cardType != previous) {
+      ref.read(kycCardNumberProvider(kycData?.cardNunber).notifier).set('');
+      ref.invalidate(kycImagesProvider(kycData?.images));
       ref.read(kycCardProvider(initValue).notifier).set(cardType);
     }
   }
@@ -427,14 +434,13 @@ class _CardNoInput extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(kycCardNumberProvider(initValue), (_, __) {});
     return TextInputView(
       title: t.kyc.cardNumber, 
       placeholder: t.kyc.pCardNo,
-      initialValue: initValue,
-      onChanged: (text) {
-        ref.read(kycCardNumberProvider(initValue).notifier).set(text);
-      },
+      controller: ref.read(kycCardNumberProvider(initValue)),
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]'))
+      ],
     );
   }
 }
@@ -444,17 +450,12 @@ class _NextStep extends ConsumerWidget {
   
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final kycData = ref.read(kycDataProvider).valueOrNull;
-    final firstName = ref.watch(kycFirstNameProvider(kycData?.firstName));
-    final lastName = ref.watch(kycLastNameProvider(kycData?.lastName));
-    final cardType = ref.watch(kycCardProvider(kycData?.cardType));
-    final cardNo = ref.watch(kycCardNumberProvider(kycData?.cardNunber));
-    final disabled = firstName.isEmpty || lastName.isEmpty || cardType == null || cardNo.isEmpty;
-    final state = disabled ? ButtonState.disabled : ButtonState.enabled;
+    final enabled = ref.watch(kycEnabledNextStepProvider);
+    final state = enabled ? ButtonState.enabled : ButtonState.disabled;
     return StateButton(
       label: t.common.next,
       state: state,
-      onPressed: disabled ? null : () {
+      onPressed: () {
         final page = CupertinoPageRoute(builder: (context) => _KycCardImages());
         Navigator.of(context).push(page);
       },
@@ -595,10 +596,10 @@ class _SubmitButton extends ConsumerWidget {
   /// 提交认证资料
   onSubmitted(WidgetRef ref) async {
     final kycData = ref.read(kycDataProvider).valueOrNull;
-    final firstName = ref.read(kycFirstNameProvider(kycData?.firstName));
-    final lastName = ref.read(kycLastNameProvider(kycData?.lastName));
+    final firstName = ref.read(kycFirstNameProvider(kycData?.firstName)).text;
+    final lastName = ref.read(kycLastNameProvider(kycData?.lastName)).text;
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
-    final cardNo = ref.read(kycCardNumberProvider(kycData?.cardNunber));
+    final cardNo = ref.read(kycCardNumberProvider(kycData?.cardNunber)).text;
     final images = ref.read(kycImagesProvider(kycData?.images));
     final data = KycData(
       firstName: firstName,
@@ -609,10 +610,11 @@ class _SubmitButton extends ConsumerWidget {
       rearImage: images[1],
     );
     try {
-      showOverlay(const PacmanOverlay());
+      showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman,));
       final userData = data.toJson();
       await ref.read(submitKycAuthProvider(userData).future);
       ref.invalidate(kycDataProvider);
+      ref.invalidate(kycImagesProvider(kycData?.images));
       ref.read(meProvider.notifier).reload();
       Navigator.of(ref.context).pop();
       Navigator.of(ref.context).pop();
@@ -755,7 +757,7 @@ mixin _ImagePicker {
         return null;
       }
       try {
-        showOverlay(const PacmanOverlay());
+        showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman,));
         final provider = apiUploadFileProvider(file: File(image.path),);
         return await ref.read(provider.future);
       } catch (e) {
@@ -856,6 +858,7 @@ class _CardTypePickerView extends StatelessWidget {
       children: [
         AppBar(
           automaticallyImplyLeading: false,
+          backgroundColor: Colors.white,
           title: Text(t.kyc.cardType),
           actions: const [
             CloseButton(),

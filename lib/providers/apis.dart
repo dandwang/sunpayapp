@@ -238,31 +238,31 @@ Future<List<CustomerService>> apiGetCustomerServices(Ref ref) async {
   return list.map<CustomerService>((e) => CustomerService.from(e)).toList();
 }
 
-/// 查询账号是否设置过密码
+/// 查询用户是否设置密码和PIN码
 @riverpod
-Future<bool> apiCheckPasswordExisted(
+Future<UserSecurity> apiCheckUserSecurity(
   Ref ref, {
   required String telCode,
   required String telNo,
 }) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
-    '/entrance/check/set/loginPassword',
+    '/entrance/check/set/exist/password',
     data: {'mobileArea': telCode, 'mobileNo': telNo},
   );
-  return response.apiData['existLoginPassword'];
+  return  UserSecurity.from(response.apiData);
 }
 
-/// 查询账号是否设置过支付密码
+/// 通过token查询用户是否设置密码和PIN码
 @riverpod
-Future<bool> apiCheckPinCodeExisted(Ref ref, String token) async {
+Future<UserSecurity> apiCheckUserSecurityWithToken(Ref ref, String token) async {
   final uniqueDio = ref.read(dioProvider);
   final dio =
       Dio()
         ..options = uniqueDio.options
         ..options.headers['app-token'] = token;
   final response = await dio.get('/user/center/queryUserSetPassword');
-  return response.apiData['existPayPassword'];
+  return UserSecurity.from(response.apiData);
 }
 
 /// 设置用户名与登录密码

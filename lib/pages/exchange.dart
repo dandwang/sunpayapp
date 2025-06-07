@@ -370,7 +370,12 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           inCoin: inCoin!.currency, 
           inAmount: amount, 
           outCoin: outCoin!.currency, 
-          outAmount: coinPair.outAmountBase(decimalAmount!).toString()
+          outAmount: coinPair.outAmountBase(decimalAmount!).toString(),
+          rate: coinPair.baseCoin == coinPair.from.currency
+            ? coinPair.rawData['outRate']
+            : coinPair.rawData['inRate'],
+          displayRate: coinPair.rate.truncate(scale: 4).toString(),
+          bizNo: coinPair.uid!
         );
         context.pushNamed(
           AppRoute.exchangeConfirm.name,

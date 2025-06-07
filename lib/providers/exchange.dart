@@ -26,6 +26,30 @@ Future<List<ExchangeCoinPair>> getExchangeCoins(Ref ref) async {
 } 
 
 @riverpod
+Future<Map> createExchangeOrder(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/exchange/createOrder', data: options,);
+  return response.data['data'];
+}
+
+@riverpod
+Future<Map> payExchangeOrder(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/exchange/launch', data: options,);
+  return response.data['data'];
+}
+
+@riverpod
+Future<ExchangePaymentResult> getExchangeOrder(Ref ref, String orderId) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/exchange/record/info', 
+    data: { 'bizNo': orderId, },
+  );
+  return ExchangePaymentResult.from(response.data['data']);
+}
+
+@riverpod
 class ExchangeInCoin extends _$ExchangeInCoin {
   @override
   ExchangeCoin? build() {

@@ -63,3 +63,20 @@ class SignupParams extends SigninParams {
     super.smsCode
   });
 }
+
+class UserSecurity {
+  UserSecurity({
+    this.existLoginPassword = false,
+    this.existPayPassword = false
+  });
+
+  factory UserSecurity.from(Map object) {
+    return UserSecurity(
+      existLoginPassword: object['existLoginPassword'],
+      existPayPassword: object['existPayPassword']
+    );
+  }
+
+  final bool existLoginPassword;
+  final bool existPayPassword;
+}

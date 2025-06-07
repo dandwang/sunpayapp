@@ -10,7 +10,9 @@ import 'package:sunpay/widgets/views.dart';
 
 mixin _Providers {
   InputProvider get nameProvider => inputProvider(InputClan.name);
+  StringValueProvider get nameErrorProvider => stringValueProvider(StringValueClan.nameError);
   InputProvider get passwordProvider => inputProvider(InputClan.password);
+  StringValueProvider get passwordErrorProvider => stringValueProvider(StringValueClan.passwordError);
   BoolValueProvider get visibleProvider => boolValueProvider(BoolValueClan.setNamePasswordVisible);
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.setNameLoading);
 }
@@ -66,12 +68,16 @@ class _NameInput extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(nameProvider, (_, __) {});
+    final error = ref.watch(nameErrorProvider);
     final loading = ref.watch(loadingProvider);
     return TextInputView(
       title: t.setName.name,
       placeholder: t.setName.pName, 
       readOnly: loading,
+      errorText: error.isEmpty ? null : error,
+      maxLength: 16,
       onChanged: (text) {
+        ref.read(nameErrorProvider.notifier).set('');
         ref.read(nameProvider.notifier).set(text);
       },
     );
@@ -84,11 +90,13 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
     ref.listen(passwordProvider, (_, __) {});
     final visible = ref.watch(visibleProvider);
     final loading = ref.watch(loadingProvider);
+    final error = ref.watch(passwordErrorProvider);
     return TextInputView(
       title: t.setName.password,
       placeholder: t.setName.pPassword,
       obscureText: !visible, 
       readOnly: loading,
+      errorText: error.isEmpty ? null : error,
       trailing: buildVisibleButton(
         visible: visible,
         onPressed: () {
@@ -96,6 +104,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
         }
       ),
       onChanged: (text) {
+        ref.read(passwordErrorProvider.notifier).set('');
         ref.read(passwordProvider.notifier).set(text);
       },
     );
@@ -109,10 +118,16 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
     final name = ref.read(nameProvider);
-    final password = ref.read(passwordProvider);
     if (name.length < 2 || name.length > 16) {
-      return showToast(t.setName.limitHintText);
-    } 
+      ref.read(nameErrorProvider.notifier).set(t.setName.limitHintText);
+      return;
+    }
+    final password = ref.read(passwordProvider);
+    final reg = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$');
+    if (!reg.hasMatch(password)) {
+      ref.read(passwordErrorProvider.notifier).set('密码长度必须大于6位且包含数字和字母');
+      return;
+    }
     try {
       ref.read(loadingProvider.notifier).set(true);
       await ref.read(apiUniqueNameProvider(name).future);

@@ -6,7 +6,12 @@ import 'package:sunpay/models/exchange.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/pages/payment_process.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
+import 'package:sunpay/providers/exchange.dart';
+import 'package:sunpay/providers/pay_crypto.dart';
+import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/overlays.dart';
+import 'package:sunpay/utils/pay_crypto.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
@@ -25,7 +30,7 @@ class ExchangeConfirmPage extends StatelessWidget {
         children: [
           _TopView(data: data),
           const Spacer(),
-          _SubmitButton(),
+          _SubmitButton(data),
           const SizedBox(height: 24,),
         ],
       ),
@@ -102,29 +107,71 @@ class _TopView extends StatelessWidget {
   }
 }
 
-class _SubmitButton extends ConsumerWidget {
+class _SubmitButton extends ConsumerWidget with _Providers {
+  const _SubmitButton(this.data);
+  final ExchangePreview data;
+
+  onSubmit(WidgetRef ref) async {
+    try {
+      final options = {
+        'acceptAmount': data.outAmount,
+        'acceptSymbol': data.outCoin,
+        'bizNo': data.bizNo,
+        'cashAmount': data.inAmount,
+        'cashSymbol': data.inCoin,
+        'displayExchangeRate': data.displayRate,
+        'exchangeRate': data.rate,
+        'out': false
+      };
+      ref.read(loadingProvider.notifier).set(true);
+      var order = await ref.read(createExchangeOrderProvider(options).future);
+      ref.read(loadingProvider.notifier).set(false);
+      final pinCode = await showPinCodeVerify(ref.context,);
+      if (pinCode == null) {
+        return;
+      }
+      final hintText = '${data.outCoin} - ${data.inCoin}';
+      showPaymentProcess(
+        context: ref.context, 
+        accountId: hintText, 
+        asyncPayment: () async {
+          String? orderId = order['bizNo'];
+          try {
+            order = {
+              'clientSign': order['clientSign'],
+              'password': pinCode,
+              'bizNo': order['bizNo']
+            };
+            final cryptoObj = PayCrypto();
+            await ref.read(guardSafeProvider(cryptoObj).future);
+            order['clientSign'] = cryptoObj.sign(order['clientSign']);
+            await ref.read(payExchangeOrderProvider(order).future);
+            final detail = await ref.read(getExchangeOrderProvider(order['bizNo']).future);
+            return detail;
+          } catch (e) {
+            showErrorToast('$e');
+            return ExchangePaymentResult.failed(orderId ?? hintText);
+          }
+        }
+      );
+    } catch (e) {
+      showErrorToast('$e');
+      ref.read(loadingProvider.notifier).set(false);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loading = ref.watch(loadingProvider);
+    final state = loading ? ButtonState.loading : ButtonState.enabled;
     return StateButton(
       label: t.common.confirm,
-      state: ButtonState.enabled,
-      onPressed: () async {
-        final pinCode = await showPinCodeVerify(context);
-        if (pinCode == null) {
-          return;
-        }
-        await showPaymentProcess(
-            context: context, 
-            accountId: 'USD - KHR', 
-            asyncPayment: () async {
-              await Future.delayed(const Duration(seconds: 3));
-              return ExchangeResult(
-                orderId: '123', 
-                status: PaymentStatus.succeed, 
-              );
-            }
-          );
-      },
+      state: state,
+      onPressed: () => onSubmit(ref),
     );
   }
+}
+
+mixin _Providers {
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.exchangeLoading);
 }

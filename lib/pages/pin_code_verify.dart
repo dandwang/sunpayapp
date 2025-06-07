@@ -222,7 +222,6 @@ class _Inputs extends ConsumerWidget with _Providers {
 
   onSubmit(WidgetRef ref, String code) async {
     ref.read(loadingProvider.notifier).set(true);
-    /// 模拟验证
     try {
       final provider = apiPinCodeVerifyProvider(code: code, telCode: telCode, telNo: telNo);
       await ref.read(provider.future);

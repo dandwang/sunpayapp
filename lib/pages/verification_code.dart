@@ -161,7 +161,7 @@ class _Inputs extends _ConsumerWidget {
       }
     });
     final text = ref.watch(codeProvider);
-    final loading = ref.watch(loadingProvider);
+    // final loading = ref.watch(loadingProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 11),
       child: Row(
@@ -173,7 +173,7 @@ class _Inputs extends _ConsumerWidget {
                 ? null
                 : (index < text.length ? text[index] : null),
               hasFocus: text.length == index,
-              loading: loading,
+              loading: false,
             ),
           );
         }),

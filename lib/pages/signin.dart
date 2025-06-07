@@ -6,6 +6,7 @@ import 'package:sunpay/extensions/sign_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/apis.dart';
 import 'package:sunpay/pages/country_picker.dart';
+import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/pages/set_name.dart';
 import 'package:sunpay/pages/set_pin_code.dart';
 import 'package:sunpay/pages/verification_code.dart';
@@ -148,7 +149,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
           TextInputView(
             title: context.t.sign.password,
             placeholder: context.t.sign.pPassword,
-            readOnly: readOnly,
+            readOnly: readOnly || !showPassword,
             obscureText: !visible,
             ignoreError: true,
             trailing: buildVisibleButton(
@@ -161,7 +162,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
               ref.read(passwordProvider.notifier).set(text);
             },
           ),
-          _ForgotPassword(),
+          _ForgotPassword(enabled: showPassword,),
         ],
       ),
     );
@@ -170,7 +171,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
 
 class _SubmitButton extends ConsumerWidget with _Providers {
 
-  /// 验证手机号是否设置密码
+  /// 验证手机号是否设置PIN码
   /// 
   /// case1: 未设置, 走验证码登录逻辑
   /// case2: 已设置, 走密码登录逻辑
@@ -184,12 +185,12 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     if (!showPassword) {
       try {
         ref.read(loadingProvider.notifier).set(true);
-        final provider = apiCheckPasswordExistedProvider(telCode: telCode, telNo: telNo);
-        final existed = await ref.read(provider.future);
+        final provider = apiCheckUserSecurityProvider(telCode: telCode, telNo: telNo);
+        final userSecurity = await ref.read(provider.future);
         ref.read(loadingProvider.notifier).set(false);
         /// case1
-        if (!existed) {
-          goVerifyRoutes(ref, telCode, telNo);
+        if (!userSecurity.existPayPassword) {
+          goVerifyRoutes(ref, telCode, telNo, userSecurity);
         } else {
           ref.read(showPasswordProvider.notifier).set(true);
         }
@@ -204,7 +205,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   }
 
   /// case1: 走验证码登录逻辑
-  goVerifyRoutes(WidgetRef ref, String telCode, String telNo) async {
+  goVerifyRoutes(WidgetRef ref, String telCode, String telNo, UserSecurity userSecurity) async {
     final verified = await startSMSVerify(
       ref.context,
       telNo: telNo,
@@ -233,11 +234,13 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (smsCode == null) {
         return;
       }
-      var succeed = await showNameSetting(ref.context, token: token!);
-      if (succeed != true) {
-        return;
+      if (!userSecurity.existLoginPassword) {
+        var succeed = await showNameSetting(ref.context, token: token!);
+        if (succeed != true) {
+          return;
+        }
       }
-      succeed = await showPinCodeSetting(ref.context, token: token!);
+      var succeed = await showPinCodeSetting(ref.context, token: token!);
       if (succeed == true) {
         ref.read(accessTokenProvider.notifier).set(token!);
         ref.context.goNamed(AppRoute.home.name);
@@ -257,13 +260,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     try {
       ref.read(loadingProvider.notifier).set(true);
       token = await ref.read(apiLoginProvider(params).future,);
-      final pinCodeExited = await ref.read(apiCheckPinCodeExistedProvider(token!).future);
+      final pinCode = await showPinCodeVerify(ref.context, telCode: telCode, telNo: telNo);
       ref.read(loadingProvider.notifier).set(false);
-      bool? succeed = true;
-      if (!pinCodeExited) {
-        succeed = await showPinCodeSetting(ref.context, token: token);
-      }
-      if (succeed == true) {
+      if (pinCode != null) {
         ref.read(accessTokenProvider.notifier).set(token);
         ref.context.goNamed(AppRoute.home.name);
       }
@@ -296,6 +295,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 }
 
 class _ForgotPassword extends StatelessWidget {
+  const _ForgotPassword({ required this.enabled });
+  final bool enabled;
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -313,6 +315,9 @@ class _ForgotPassword extends StatelessWidget {
             ),
           ), 
           onPressed: () {
+            if (!enabled) {
+              return;
+            }
             context.goNamed(AppRoute.forgotPassword.name);
           },
         )
