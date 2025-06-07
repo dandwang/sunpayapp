@@ -25,7 +25,7 @@ class InputPhoneNumber extends ConsumerWidget {
     final countryCode = ref.watch(countryCodeProvider);
     return BoxWrapper(
       padding: const EdgeInsets.only(left: 16),
-      backgroundColor: const Color(0xFFE0E0E0),
+      backgroundColor: AppColors.backgroundInput,
       child: Row(
         children: [
           GestureDetector(

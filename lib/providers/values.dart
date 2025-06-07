@@ -24,7 +24,8 @@ enum InputClan {
   exchange,
   rechargePhoneNumber,
   oldPhoneNumber,
-  newPhoneNumber
+  newPhoneNumber,
+  oldPassword,
 }
 
 enum StringValueClan {
@@ -94,7 +95,8 @@ class StringValue extends _$StringValue {
     logRef(ref, 'StringValueProvider $clan');
     return switch (clan) {
       StringValueClan.countryCode ||
-      StringValueClan.countryCodeOnOldPhoneNumber => '855',
+      StringValueClan.countryCodeOnOldPhoneNumber ||
+      StringValueClan.countryCodeOnNewPhoneNumber => '855',
       _ => '',
     };
   }

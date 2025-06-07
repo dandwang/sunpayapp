@@ -6,16 +6,28 @@ import 'colors.dart';
 import 'globals.dart';
 
 /// Return true on confirmed, false or null on cancelled
-Future<bool?> showClosableDialog({
+Future<bool?> showAppDialog({
   BuildContext? context,
   String? titleText,
   String? contentText,
   Widget? content,
-  required String confirmButtonText,
+  String? confirmButtonText,
+  bool dissmissible = true,
+  bool closable = true,
+  bool isFilledButton = true,
   VoidCallback? onConfirm,
 }) async {
+  final cxt = context ?? rootNavigatorKey.currentContext!;
+  onPressed() {
+    if (onConfirm != null) {
+      onConfirm.call();
+    } else {
+      Navigator.of(cxt).pop(true);
+    }
+  }
   return showDialog<bool>(
-    context: context ?? rootNavigatorKey.currentContext!,
+    context: cxt,
+    barrierDismissible: dissmissible,
     builder: (BuildContext context) {
       return AlertDialog(
         backgroundColor: Colors.white,
@@ -23,7 +35,7 @@ Future<bool?> showClosableDialog({
         alignment: const Alignment(0, -0.3),
         titlePadding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
         contentPadding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-        title: DialogTitle(title: titleText ?? ''),
+        title: DialogTitle(title: titleText ?? '', closable: closable),
         content:
             content ??
             switch (contentText) {
@@ -41,16 +53,18 @@ Future<bool?> showClosableDialog({
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              FilledButton(
-                onPressed: () {
-                  if (onConfirm != null) {
-                    onConfirm.call();
-                  } else {
-                    Navigator.of(context).pop(true);
-                  }
-                },
-                child: Text(confirmButtonText),
-              ),
+              isFilledButton
+                  ? FilledButton(
+                    onPressed: onPressed,
+                    child: Text(confirmButtonText ?? '确定'),
+                  )
+                  : TextButton(
+                    onPressed: onPressed,
+                    child: makeText(
+                      confirmButtonText ?? '确定',
+                      color: AppColors.primary,
+                    ),
+                  ),
             ],
           ),
         ],

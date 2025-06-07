@@ -38,6 +38,7 @@ class InputWidget extends ConsumerStatefulWidget {
   final EdgeInsets? contentPadding;
   final List<TextInputFormatter>? inputFormatters;
   final TextInputType? keyboardType;
+  final bool obscureText;
   final AutovalidateMode? autovalidateMode;
   final String? Function(String?)? validator;
 
@@ -62,6 +63,7 @@ class InputWidget extends ConsumerStatefulWidget {
     this.contentPadding,
     this.inputFormatters,
     this.keyboardType,
+    this.obscureText = false,
     this.autovalidateMode,
     this.validator,
   });
@@ -165,6 +167,7 @@ class _InputWidgetState extends ConsumerState<InputWidget> {
           setState(() {});
         },
         onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
+        obscureText: widget.obscureText,
         autovalidateMode: widget.autovalidateMode,
         validator: widget.validator,
       ),

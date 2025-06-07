@@ -21,7 +21,7 @@ class ChangeAvatarPage extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () {
-              showSheet(
+              showAppSheet(
                 context,
                 builder: (_) => EditAvatarSheet(ref),
               );

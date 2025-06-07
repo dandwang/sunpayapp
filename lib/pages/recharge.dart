@@ -128,7 +128,7 @@ class _CoinSelector extends ConsumerWidget {
 
   onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.watch(rechargeCoinProvider);
-    final coin = await showSheet<Coin>(
+    final coin = await showAppSheet<Coin>(
       ref.context, 
       builder: (_) => SelectCoinSheet(
         coins: [Coin.usd, Coin.khr],
@@ -173,7 +173,7 @@ class _AmountSelector extends ConsumerWidget with _Providers {
       showToast('当前手机号无金额可选择');
       return;
     }
-    final product = await showSheet<RechargeProduct>(
+    final product = await showAppSheet<RechargeProduct>(
       ref.context, 
       builder: (_) {
         return _ProductSheet(

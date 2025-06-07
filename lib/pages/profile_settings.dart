@@ -53,7 +53,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                     trailingText: me?.desensitizedPhoneNumber,
                     hasDetail: true,
                     onTap: () {
-                      context.pushNamed(AppRoute.changePhoneNumber.name);
+                      context.pushNamed(AppRoute.phoneNumber.name);
                     },
                   ),
                 ],

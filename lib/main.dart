@@ -117,9 +117,9 @@ Future<List<Override>> _overrides() async {
   );
   if (kDebugMode) {
     // const expiredToken = 'OTFjZjRhMTktMzBhYS00MGEwLWI2NzMtYWY2ZGM2OTE2YTIx';
-    // const token = 'NGRhYTBmZDMtMjAwMi00MGI1LWIyMjAtMzc3MDhhZWE4OTky';
+    const token = 'YjZjYTBlNjctZjI4MS00MjE3LTgzY2ItMWFjZWYxMTI0OGE3';
     // await sharedPrefs.writeAccessToken(null);
-    // await sharedPrefs.saveAccessToken(token);
+    await sharedPrefs.saveAccessToken(token);
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 

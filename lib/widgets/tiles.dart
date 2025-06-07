@@ -79,7 +79,7 @@ class DailyBillTile extends StatelessWidget {
         weight: AppFontWeight.semiBold,
       ),
       onTap: () {
-        showSheet(
+        showAppSheet(
           context,
           builder: (_) => BillDetailSheet(bill: bill),
         );

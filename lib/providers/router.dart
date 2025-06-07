@@ -20,6 +20,7 @@ import 'package:sunpay/pages/transfer_entry.dart';
 import '../common/utils/text.dart';
 import '../models/assets.dart';
 import '../models/web.dart';
+import '../pages/change_password.dart';
 import '../pages/coined_bill_list.dart';
 import '../pages/asset_list.dart';
 import '../pages/bill_list.dart';
@@ -27,7 +28,7 @@ import '../pages/cards.dart';
 import '../pages/contact_us.dart';
 import '../pages/change_avatar.dart';
 import '../pages/change_nickname.dart';
-import '../pages/change_phone_number.dart';
+import '../pages/phone_number.dart';
 import '../pages/home.dart';
 import '../pages/khqr.dart';
 import '../pages/language_settings.dart';
@@ -39,7 +40,7 @@ import '../pages/security_settings.dart';
 import '../pages/settings.dart';
 import '../pages/signin.dart';
 import '../pages/signup.dart';
-import '../pages/verify_phone_number.dart';
+import '../pages/change_phone_number.dart';
 import '../pages/web.dart';
 import '../utils/colors.dart';
 import '../utils/globals.dart';
@@ -267,21 +268,41 @@ List<BottomTabBar> _bottomTabBars = [
                 ),
                 GoRoute(
                   parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.changePhoneNumber.name,
-                  path: '/${AppRoute.changePhoneNumber.name}',
-                  builder: (context, state) => ChangePhoneNumberPage(),
+                  name: AppRoute.phoneNumber.name,
+                  path: '/${AppRoute.phoneNumber.name}',
+                  builder: (context, state) => PhoneNumberPage(),
                   routes: [
                     GoRoute(
                       parentNavigatorKey: rootNavigatorKey,
-                      name: AppRoute.verifyPhoneNumber.name,
-                      path: '/${AppRoute.verifyPhoneNumber.name}',
+                      name: AppRoute.changePhoneNumber.name,
+                      path: '/${AppRoute.changePhoneNumber.name}',
                       builder: (context, state) {
-                        final isNew = state.uri.queryParameters[AppRouteQueryParameter.isNew.name];
-                        final isNewPhoneNumber = isNew != null ? bool.parse(isNew) : false;
-                        return VerifyPhoneNumberPage(isNewPhoneNumber: isNewPhoneNumber);
+                        final isNew =
+                            state.uri.queryParameters[AppRouteQueryParameter
+                                .isNew
+                                .name];
+                        final isNewPhoneNumberPage =
+                            isNew != null ? bool.parse(isNew) : false;
+                        return ChangePhoneNumberPage(
+                          isNewPhoneNumberPage: isNewPhoneNumberPage,
+                        );
                       },
                     ),
                   ],
+                ),
+                GoRoute(
+                  parentNavigatorKey: rootNavigatorKey,
+                  name: AppRoute.changePassword.name,
+                  path: '/${AppRoute.changePassword.name}',
+                  builder: (context, state) {
+                    final isNew =
+                        state.uri.queryParameters[AppRouteQueryParameter
+                            .isNew
+                            .name];
+                    final isNewPasswordPage =
+                        isNew != null ? bool.parse(isNew) : false;
+                    return ChangePasswordPage(isNewPasswordPage: isNewPasswordPage);
+                  },
                 ),
               ],
             ),
@@ -401,9 +422,7 @@ GoRoute _exchangeRoute = GoRoute(
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, state) {
         return CupertinoPage(
-          child: ExchangeConfirmPage(
-            data: state.extra as ExchangePreview,
-          ),
+          child: ExchangeConfirmPage(data: state.extra as ExchangePreview),
         );
       },
     ),

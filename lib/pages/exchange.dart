@@ -81,7 +81,7 @@ class _SelectInCoin extends ConsumerWidget with _Providers {
   onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.read(exchangeInCoinProvider);
     final coins = ref.read(getExchangeCoinsProvider).value!;
-    final coin = await showSheet<String>(
+    final coin = await showAppSheet<String>(
       ref.context, 
       builder: (_) {
         return ListTileSheet(
@@ -130,7 +130,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
       coins = coins.where((e) => e.to.currency == inCoin.currency).toSet().toList();
     }
 
-    final coin = await showSheet<String>(
+    final coin = await showAppSheet<String>(
       ref.context, 
       builder: (_) {
         return ListTileSheet(

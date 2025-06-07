@@ -55,7 +55,7 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
 
 class _SelectBank extends ConsumerWidget {
   onBankPick(WidgetRef ref) async {
-    showSheet(
+    showAppSheet(
       ref.context, 
       builder: (_) => _BankSheetView()
     );

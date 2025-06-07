@@ -399,7 +399,7 @@ class _CardTypeSelector extends ConsumerWidget {
   final KycCardType? initValue;
 
   onSelect(WidgetRef ref) async {
-    final cardType = await showSheet<KycCardType>(
+    final cardType = await showAppSheet<KycCardType>(
       ref.context,
       builder: (_) {
         return _CardTypePickerView();
@@ -736,7 +736,7 @@ mixin _ImagePickerBuilder {
 
 mixin _ImagePicker {
   Future<ImageSource?> pickSource(BuildContext context) async {
-    return await showSheet<ImageSource>(
+    return await showAppSheet<ImageSource>(
       context, 
       builder: (_) {
         return _ImageSourcePickerView();

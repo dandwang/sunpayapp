@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sunpay/utils/colors.dart';
 
-Future<T?> showSheet<T>(
+Future<T?> showAppSheet<T>(
   BuildContext context, {
   required Widget Function(BuildContext) builder,
   Color? backgroundColor = Colors.white,

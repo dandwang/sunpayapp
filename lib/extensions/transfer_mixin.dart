@@ -225,7 +225,7 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
   onCoinPick(WidgetRef ref) async {
     final transferCoins = ref.read(getTransferConfigProvider).value!;
     final coin = ref.read(sunpayCoinProvider(initCoin));
-    final selectedCoin = await showSheet<String?>(
+    final selectedCoin = await showAppSheet<String?>(
       ref.context, 
       builder: (_) {
         return ListTileSheet(

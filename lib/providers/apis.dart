@@ -37,6 +37,21 @@ Future<void> apiCheckVerificationCode(
 }
 
 @riverpod
+Future<void> apiCheckPassword(
+  Ref ref, {
+  required String password,
+}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post(
+    '/user/center/checkOldLoginPassword',
+    data: {
+      'loginPassword': password,
+    },
+  );
+}
+
+
+@riverpod
 Future<String> apiSignup(Ref ref, SignupParams params) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/entrance/register', data: params.toJson());

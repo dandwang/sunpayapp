@@ -191,7 +191,7 @@ class _CoinAmountButtons extends ConsumerWidget {
           _button(
             text: '设置币种',
             onPressed: () async {
-              final coin = await showSheet(
+              final coin = await showAppSheet(
                 context,
                 builder:
                     (_) => SelectCoinSheet(
@@ -207,7 +207,7 @@ class _CoinAmountButtons extends ConsumerWidget {
           _button(
             text: '设置金额',
             onPressed: () async {
-              final amount = await showSheet<String>(
+              final amount = await showAppSheet<String>(
                 context,
                 backgroundColor: Colors.white,
                 builder: (_) => const InputNumberSheet(),

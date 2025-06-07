@@ -4,7 +4,8 @@ import '../common/utils/text.dart';
 
 class DialogTitle extends StatelessWidget {
   final String title;
-  const DialogTitle({super.key, required this.title});
+  final bool closable;
+  const DialogTitle({super.key, required this.title, this.closable = true});
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +19,15 @@ class DialogTitle extends StatelessWidget {
           size: AppFontSize.large,
           weight: AppFontWeight.semiBold,
         ),
-        IconButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          icon: const Icon(Icons.close, size: iconSize),
-        ),
+        if (closable)
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            icon: const Icon(Icons.close, size: iconSize),
+          )
+        else
+          const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
       ],
     );
   }

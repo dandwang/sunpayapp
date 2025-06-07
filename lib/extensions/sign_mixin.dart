@@ -21,7 +21,7 @@ class _ContactUsButton extends ConsumerWidget {
   const _ContactUsButton();
 
   onTap(WidgetRef ref) async {
-    showSheet(ref.context, builder: (_) => const ContactUsSheet());
+    showAppSheet(ref.context, builder: (_) => const ContactUsSheet());
   }
 
   @override
@@ -45,7 +45,7 @@ class _LanguageButton extends ConsumerWidget {
   const _LanguageButton();
 
   onLanguagePick(BuildContext context) {
-    showSheet(
+    showAppSheet(
       context, 
       builder: (_) => const LanguageSheet()
     );
