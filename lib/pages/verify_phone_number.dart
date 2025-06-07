@@ -9,6 +9,7 @@ import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../widgets/input_phone_number.dart';
+import 'pin_code_verify.dart';
 import 'verification_code.dart';
 
 class VerifyPhoneNumberPage extends ConsumerWidget {
@@ -43,7 +44,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
             ),
             const SizedBox(height: 36),
             makeText(
-              isNewPhoneNumber ? '新手机号' : '原有手机号',
+              isNewPhoneNumber ? '新的手机号' : '现有手机号',
               size: AppFontSize.mediumLarge,
             ),
             const SizedBox(height: 8),
@@ -68,17 +69,19 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                   telCode: countryCode,
                   telNo: phoneNumber,
                 );
-                print('verificationCode: $verificationCode');
-                if (verificationCode != null) {
-                  if (isNewPhoneNumber) {
-                    // verify PIN code
-                  } else {
-                    // go to verify new phone number
-                    context.pushNamed(
-                      AppRoute.verifyPhoneNumber.name,
-                      queryParameters: {AppRouteQueryParameter.isNew.name: 'true'},
-                    );
-                  }
+                if (verificationCode == null) return;
+                if (isNewPhoneNumber) {
+                  // verify PIN code
+                  final pinCode = await showPinCodeVerify(context);
+                  if (pinCode == null) return;
+                } else {
+                  // go to verify new phone number
+                  context.pushNamed(
+                    AppRoute.verifyPhoneNumber.name,
+                    queryParameters: {
+                      AppRouteQueryParameter.isNew.name: 'true',
+                    },
+                  );
                 }
               },
             ),

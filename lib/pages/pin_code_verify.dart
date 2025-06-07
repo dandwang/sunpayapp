@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loading_indicator/loading_indicator.dart';
+import 'package:sunpay/extensions/object.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/providers/apis.dart';
@@ -231,7 +232,7 @@ class _Inputs extends ConsumerWidget with _Providers {
         Navigator.of(ref.context, rootNavigator: true).pop(code);
       }
     } catch (e) {
-      ref.read(errorProvider.notifier).set('$e');
+      ref.read(errorProvider.notifier).set(e.errorMessage);
       ref.read(loadingProvider.notifier).set(false);
     }
   }

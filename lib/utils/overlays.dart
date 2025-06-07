@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:sunpay/extensions/object.dart';
 import 'package:toastification/toastification.dart';
 
 import 'globals.dart';
@@ -58,10 +59,8 @@ void showToast(
   );
 }
 
-void showErrorToast(Object e) {
-  final errorMessage = e is DioException ? '${e.message}' : '$e';
-  showToast(errorMessage, type: ToastType.error);
-}
+void showErrorToast(Object e) =>
+    showToast(e.errorMessage, type: ToastType.error);
 
 void dismissToast({bool delayForAnimation = false}) {
   toastification.dismissAll(delayForAnimation: delayForAnimation);
