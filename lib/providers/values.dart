@@ -39,7 +39,9 @@ enum StringValueClan {
   exchangeOutCoin,
   khqrReceiveAmount,
   rechargeError,
+  transferUser,
   transferAccountError,
+  transferAmountError,
   transferFees,
   exchangeError,
   countryCodeOnOldPhoneNumber,
@@ -73,6 +75,7 @@ enum BoolValueClan {
   transferEnabled,
   transferLoading,
   exchangeLoading,
+  transferUserLoading,
 }
 
 @riverpod

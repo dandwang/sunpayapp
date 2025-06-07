@@ -1,4 +1,5 @@
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/models/coin.dart';
@@ -7,13 +8,12 @@ import 'package:sunpay/providers/dio.dart';
 
 part 'transfer.g.dart';
 
-/// 计算手续费
+/// 查询用户是否存在
 @riverpod
-Future<String> transferFee(Ref ref, Map options) async {
+Future<TransferUser> checkTransferExist(Ref ref, String accountId) async {
   final dio = ref.read(dioProvider);
-  final response = await dio.post('/mini/transfer/calculate', data: options);
-  final data = response.data['data'];
-  return data['fee'];
+  final response = await dio.post('/user/detail', data: { 'bizNo': accountId, });
+  return TransferUser.from(response.data['data']);
 }
 
 /// 创建账单
@@ -65,6 +65,10 @@ class TransferAccount extends _$TransferAccount {
   void set(String id) {
     state = TransferUser(id: id, name: state?.name);
   }
+
+  void setUser(TransferUser user) {
+    state = user;
+  }
 }
 
 @riverpod
@@ -107,5 +111,40 @@ class SelectedBakongCoin extends _$SelectedBakongCoin {
 
   void set(Coin value) {
     state = value;
+  }
+}
+
+@riverpod
+class TransferEnabledSubmit extends _$TransferEnabledSubmit {
+  
+  @override
+  bool build(String? initUser, String? initAmount, String? initCoin) {
+    final user = ref.watch(transferAccountProvider(initUser));
+    final amount = ref.watch(transferAmountProvider(initAmount));
+    final coin = ref.watch(selectedSunpayCoinProvider(coin: initCoin));
+    if (user == null) {
+      return false;
+    }
+    if (amount == null || amount.isEmpty) {
+      return false;
+    }
+    final decimalAmount = Decimal.tryParse(amount);
+    if (decimalAmount == null) {
+      return false;
+    }
+    final coin_ = switch (coin) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
+    if (coin_ == null) {
+      return false;
+    }
+    if (coin_.transferMin != null && decimalAmount < Decimal.parse(coin_.transferMin!)) {
+      return false;
+    }
+    if (coin_.transferMax != null && decimalAmount > Decimal.parse(coin_.transferMax!)) {
+      return false;
+    }
+    return true;
   }
 }

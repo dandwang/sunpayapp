@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/transfer_mixin.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/transfer.dart';
+import 'package:sunpay/providers/transfer.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
@@ -75,7 +76,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     final account = ref.read(accountProvider(initAccount));
     final amount = ref.read(amountProvider(initAmount));
     final coin = ref.read(sunpayCoinProvider(initCoin)).value;
-    final enabled = ref.watch(enabledSubmitButton);
+    final enabled = ref.watch(transferEnabledSubmitProvider(initAccount, initAmount, initCoin));
     final fees = ref.read(feeProvider);
     final state = enabled ? ButtonState.enabled : ButtonState.disabled;
     return StateButton(

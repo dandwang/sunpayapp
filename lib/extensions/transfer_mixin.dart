@@ -17,15 +17,17 @@ import 'package:sunpay/widgets/views.dart';
 mixin TransferMixin {
   /// Providers
   TransferAccountProvider accountProvider(String? value) => transferAccountProvider(value);
+  StringValueProvider get accountIdProvider => stringValueProvider(StringValueClan.transferUser);
   StringValueProvider get accountErrorProvider => stringValueProvider(StringValueClan.transferAccountError);
+  BoolValueProvider get accountLoadingProvider => boolValueProvider(BoolValueClan.transferUserLoading);
   TransferAmountProvider amountProvider(String? value) => transferAmountProvider(value);
+  StringValueProvider get amountErrorProvider => stringValueProvider(StringValueClan.transferAmountError);
   SelectedSunpayCoinProvider sunpayCoinProvider(String? value) => selectedSunpayCoinProvider(coin: value);
   SelectedBakongCoinProvider bakongCoinProvider(String? value) => selectedBakongCoinProvider(value);
   StringValueProvider get feeProvider => stringValueProvider(StringValueClan.transferFees);
   InputProvider get remarkProvider => inputProvider(InputClan.remark);
   InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
   BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
-  BoolValueProvider get enabledSubmitButton => boolValueProvider(BoolValueClan.transferEnabled);
 
   /// Widgets
   Widget buildHeader({
@@ -99,7 +101,7 @@ class _Header extends StatelessWidget {
 }
 
 /// Account
-class _AccountInput extends ConsumerWidget with TransferMixin {
+class _AccountInput extends ConsumerStatefulWidget {
   const _AccountInput({ 
     required this.title,
     this.initValue,
@@ -108,18 +110,59 @@ class _AccountInput extends ConsumerWidget with TransferMixin {
   final String? initValue;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(accountProvider(initValue), (_, __) {});
+  ConsumerState<ConsumerStatefulWidget> createState() => _AccountInputState();
+}
+
+class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin {
+  Timer? timer;
+
+  onAccountFetch(String accountId) {
+    if (timer != null) {
+      timer?.cancel();
+    }
+    timer = Timer(const Duration(milliseconds: 500), () async {
+      if (accountId.isEmpty) {
+        return;
+      }
+      try {
+        ref.read(accountLoadingProvider.notifier).set(true);
+        final user = await ref.read(checkTransferExistProvider(accountId).future);
+        ref.read(accountLoadingProvider.notifier).set(false);
+        ref.read(accountProvider(widget.initValue).notifier).setUser(user);
+      } catch (e) {
+        ref.read(accountErrorProvider.notifier).set('用户不存在');
+        ref.read(accountLoadingProvider.notifier).set(false);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen(accountProvider(widget.initValue), (_, __) {});
     final error = ref.watch(accountErrorProvider);
+    final loading = ref.watch(accountLoadingProvider);
     return TextInputView(
-      title: title,
+      title: widget.title,
       placeholder: t.transfer.pAccount, 
-      readOnly: initValue != null && initValue!.isNotEmpty,
+      readOnly: widget.initValue != null && widget.initValue!.isNotEmpty,
       errorText: error.isEmpty ? null : error,
+      trailing: loading
+        ? const Padding(
+            padding: EdgeInsets.only(right: 15),
+            child: CupertinoActivityIndicator(radius: 8,),
+          )
+        : null,
       onChanged: (text) {
-        ref.read(accountProvider(initValue).notifier).set(text);
+        ref.read(accountErrorProvider.notifier).set('');
+        onAccountFetch(text);
       }
     );
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
   }
 }
 
@@ -212,7 +255,7 @@ class _CoinSwitcher extends ConsumerWidget with TransferMixin {
 }
 
 /// Amount with Coin
-class _AmountInput extends ConsumerWidget with TransferMixin {
+class _AmountInput extends ConsumerStatefulWidget {
   const _AmountInput({ 
     this.initAmount,
     this.initCoin,
@@ -222,9 +265,16 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
   final String? initCoin;
   final bool showCoinPicker;
 
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _AmountInputState();
+}
+
+class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
+  Timer? timer;
+
   onCoinPick(WidgetRef ref) async {
     final transferCoins = ref.read(getTransferConfigProvider).value!;
-    final coin = ref.read(sunpayCoinProvider(initCoin));
+    final coin = ref.read(sunpayCoinProvider(widget.initCoin));
     final selectedCoin = await showAppSheet<String?>(
       ref.context, 
       builder: (_) {
@@ -237,15 +287,47 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
     );
     if (selectedCoin != null) {
       final transferCoin = transferCoins.firstWhere((e) => e.currencyCode == selectedCoin);
-      ref.read(sunpayCoinProvider(initCoin).notifier).set(transferCoin);
+      ref.read(sunpayCoinProvider(widget.initCoin).notifier).set(transferCoin);
     }
   }
 
+  onAmountAvailable(WidgetRef ref) {
+    if (timer != null) {
+      timer?.cancel();
+    }
+    timer = Timer(const Duration(milliseconds: 500), () {
+      final amount =  ref.read(amountProvider(widget.initAmount));
+      if (amount == null || amount.isEmpty) {
+        return;
+      }
+      final decimalAmount = Decimal.tryParse(amount);
+      if (decimalAmount == null) {
+        return;
+      }
+      final coin = ref.read(sunpayCoinProvider(widget.initCoin)).value;
+      if (coin == null) {
+        return;
+      }
+      if (coin.transferMin != null && decimalAmount < Decimal.parse(coin.transferMin!)) {
+        ref.read(amountErrorProvider.notifier).set('最低转账 ${coin.transferMin} ${coin.currencyCode}');
+        return;
+      }
+      if (coin.transferMax != null && decimalAmount > Decimal.parse(coin.transferMax!)) {
+        ref.read(amountErrorProvider.notifier).set('最大转账 ${coin.transferMax} ${coin.currencyCode}');
+        return;
+      }
+    });
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(amountProvider(initAmount), (_, __) {});
-    if (showCoinPicker) {
-      final coin = ref.watch(sunpayCoinProvider(initCoin));
+  Widget build(BuildContext context) {
+    ref.listen(
+      amountProvider(widget.initAmount), 
+      (_, __) => onAmountAvailable(ref),
+    );
+    final error = ref.watch(amountErrorProvider);
+    if (widget.showCoinPicker) {
+      final coin = ref.watch(sunpayCoinProvider(widget.initCoin));
       final placeholder = switch (coin) {
         AsyncData(:final value) => value.transferMin == null
           ? t.transfer.pAmount
@@ -263,7 +345,7 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
         ),
         _ => IconButton(
           onPressed: () {
-            ref.invalidate(sunpayCoinProvider(initCoin));
+            ref.invalidate(sunpayCoinProvider(widget.initCoin));
           }, 
           icon: const Icon(Icons.refresh, color: AppColors.grey8F,),
         )
@@ -271,21 +353,29 @@ class _AmountInput extends ConsumerWidget with TransferMixin {
       return TextInputView(
         title: t.transfer.amount,
         placeholder: placeholder, 
-        readOnly: initAmount != null && initAmount!.isNotEmpty,
+        readOnly: widget.initAmount != null && widget.initAmount!.isNotEmpty,
+        errorText: error.isEmpty ? null : error,
         trailing: trailing,
         onChanged: (text) {
-          ref.read(amountProvider(initAmount).notifier).set(text);
+          ref.read(amountErrorProvider.notifier).set('');
+          ref.read(amountProvider(widget.initAmount).notifier).set(text);
         }
       );
     }
     return TextInputView(
       title: t.transfer.amount,
       placeholder: t.transfer.pAmount,
-      readOnly: initAmount != null && initAmount!.isNotEmpty,
+      readOnly: widget.initAmount != null && widget.initAmount!.isNotEmpty,
       onChanged: (text) {
-        ref.read(amountProvider(initAmount).notifier).set(text);
+        ref.read(amountProvider(widget.initAmount).notifier).set(text);
       },
     );
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
   }
 }
 
@@ -362,50 +452,22 @@ class _Summary extends ConsumerStatefulWidget {
 }
 
 class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
-  Timer? timer;
-
   fetchFees() async {
-    if (timer != null) {
-      timer?.cancel();
-    }
     final amount = ref.read(amountProvider(widget.initAmount));
     if (amount == null || amount.isEmpty) {
       ref.invalidate(feeProvider);
-      ref.read(enabledSubmitButton.notifier).set(false);
       return;
     }
     if (Decimal.tryParse(amount) == null) {
       ref.invalidate(feeProvider);
-      ref.read(enabledSubmitButton.notifier).set(false);
       return;
     }
-    final account = ref.read(accountProvider(widget.initAccount))?.id;
-    if (account == null || account.isEmpty) {
-      ref.invalidate(feeProvider);
-      ref.read(enabledSubmitButton.notifier).set(false);
+    final coin = ref.read(sunpayCoinProvider(widget.initCoin)).value;
+    if (coin == null) {
       return;
     }
-    timer = Timer(const Duration(milliseconds: 500), () async {
-      final coin = ref.read(sunpayCoinProvider(widget.initCoin)).value;
-      try {
-        final options = {
-          'symbol': coin?.currencyCode,
-          'amount': amount,
-          'bizType': 'TRANSFER',
-          'payeeId': account
-        };
-        ref.read(enabledSubmitButton.notifier).set(false);
-        final fees = await ref.read(transferFeeProvider(options).future);
-        ref.read(feeProvider.notifier).set(fees);
-        ref.read(enabledSubmitButton.notifier).set(true);
-      } catch (e) {
-        ref.invalidate(feeProvider);
-        ref.read(enabledSubmitButton.notifier).set(false);
-        if ('$e'.contains('[W1049]')) {
-          ref.read(accountErrorProvider.notifier).set('帐户不存在');
-        }
-      }
-    });
+    final fees = coin.fees(1, amount) ?? '';
+    ref.read(feeProvider.notifier).set(fees);
   }
 
   @override

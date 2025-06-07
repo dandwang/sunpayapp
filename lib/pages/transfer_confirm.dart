@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/pages/payment_process.dart';
@@ -141,10 +142,8 @@ class _BottomView extends _Widget {
           ),
         if (data.user.name != null)
           Text(
-            '用户名-可能没有', 
-            style: textTheme.bodyMedium?.copyWith(
-              color: AppColors.grey8F,
-            ),
+            data.user.name!, 
+            style: const TextStyle().size(24).w500(),
           ),
         if (!data.user.isKyced)
           Container(
@@ -165,7 +164,7 @@ class _BottomView extends _Widget {
         Text(
           data.user.id, 
           style: const TextStyle(
-            fontSize: 20,
+            fontSize: 18,
             color: AppColors.text
           ),
         ),

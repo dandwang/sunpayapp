@@ -20,6 +20,14 @@ class TransferUser {
     this.isKyced = true
   });
 
+  factory TransferUser.from(Map object) {
+    return TransferUser(
+      id: object['bizNo'],
+      name: object['nickName'] ?? object['userName'],
+      isKyced: object['kyc'] == 1
+    );
+  }
+
   final String? name;
   final String id;
   final bool isKyced;
@@ -183,10 +191,10 @@ abstract class TransferCoin with _$TransferCoin {
   factory TransferCoin.fromJson(Map<String, dynamic> json) =>
       _$TransferCoinFromJson(json);
 
-  /// 金额限制
+  /// 手续费
   /// 
   /// [userType] 1:内部用户, 2:外部用户
-  String? limit(int userType, String amount) {
+  String? fees(int userType, String amount) {
     if (userType == 1) {
       if (feeValue == null) {
         return null;
