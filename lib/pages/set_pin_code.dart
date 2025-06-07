@@ -9,31 +9,31 @@ import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/cupertino_keyboard.dart';
 
 mixin _Providers {
-  BoolValueProvider get isSecondInputProvider => boolValueProvider(BoolValueClan.setPinCodeFirst);
-  InputProvider get firstInputProvider => inputProvider(InputClan.setPinCodeFirst);
-  InputProvider get secondInputProvider => inputProvider(InputClan.setPinCodeAgain);
-  StringValueProvider get errorProvider => stringValueProvider(StringValueClan.setPincodeError);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.setPinCodeLoading);
+  BoolValueProvider get isSecondInputProvider =>
+      boolValueProvider(BoolValueClan.setPinCodeFirst);
+  InputProvider get firstInputProvider =>
+      inputProvider(InputClan.setPinCodeFirst);
+  InputProvider get secondInputProvider =>
+      inputProvider(InputClan.setPinCodeAgain);
+  StringValueProvider get errorProvider =>
+      stringValueProvider(StringValueClan.setPincodeError);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.setPinCodeLoading);
 }
 
-enum PinCodeTwiceMode {
-  signup,
-  other
-}
+enum PinCodeTwiceMode { signup, other }
 
 /// 设置PIN码
-Future<bool?> showPinCodeSetting(BuildContext context, {
-  required String token,
-}) async {
+Future<bool?> showPinCodeSetting(BuildContext context, {String? token}) async {
   final page = _SetPinCodePage(token: token);
-  final route = MaterialPageRoute<bool>(builder: (_) => page,);
+  final route = MaterialPageRoute<bool>(builder: (_) => page);
   return await Navigator.of(context).push(route);
 }
 
 /// 设置PIN码
 class _SetPinCodePage extends ConsumerWidget with _Providers {
-  const _SetPinCodePage({ required this.token, });
-  final String token;
+  const _SetPinCodePage({this.token});
+  final String? token;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,15 +60,15 @@ class _SetPinCodePage extends ConsumerWidget with _Providers {
           Expanded(
             child: Column(
               children: [
-                const SizedBox(height: 30,),
-                _TitleText(), 
-                const SizedBox(height: 30,),
+                const SizedBox(height: 30),
+                _TitleText(),
+                const SizedBox(height: 30),
                 const _Inputs(),
                 const Spacer(),
                 _ErrorText(),
-                const SizedBox(height: 10,),
+                const SizedBox(height: 10),
                 _SubmitButton(token: token),
-                const SizedBox(height: 60,)
+                const SizedBox(height: 60),
               ],
             ),
           ),
@@ -89,17 +89,15 @@ class _TitleText extends ConsumerWidget with _Providers {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Text(
-            isSecondTime 
-              ? t.pinCodeTwice.confirmTitle
-              : t.pinCodeTwice.title, 
-            style: const TextStyle(fontSize: 28, color: AppColors.text,),
+            isSecondTime ? t.pinCodeTwice.confirmTitle : t.pinCodeTwice.title,
+            style: const TextStyle(fontSize: 28, color: AppColors.text),
           ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 67),
           child: Text(
             t.pinCodeTwice.hintText,
-            style: const TextStyle(fontSize: 14, color: AppColors.grey8F,),
+            style: const TextStyle(fontSize: 14, color: AppColors.grey8F),
             textAlign: TextAlign.center,
           ),
         ),
@@ -117,9 +115,7 @@ class _Inputs extends ConsumerWidget with _Providers {
     ref.listen(secondInputProvider, (_, __) {});
 
     final isSecondTimes = ref.watch(isSecondInputProvider);
-    final provider = isSecondTimes 
-      ? secondInputProvider
-      : firstInputProvider;
+    final provider = isSecondTimes ? secondInputProvider : firstInputProvider;
     final text = ref.watch(provider);
     final error = ref.watch(errorProvider);
 
@@ -130,9 +126,7 @@ class _Inputs extends ConsumerWidget with _Providers {
         children: List.generate(6, (index) {
           return Expanded(
             child: _InputTile(
-              char: text.isEmpty 
-                ? null
-                : (index < text.length ? '*' : null),
+              char: text.isEmpty ? null : (index < text.length ? '*' : null),
               hasFocus: text.length == index,
               error: error.isNotEmpty,
             ),
@@ -159,8 +153,8 @@ class _ErrorText extends ConsumerWidget with _Providers {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  const _SubmitButton({ required this.token, });
-  final String token;
+  const _SubmitButton({this.token});
+  final String? token;
 
   onSubmit(WidgetRef ref) async {
     final isSecondTimes = ref.read(isSecondInputProvider);
@@ -176,32 +170,36 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     }
     try {
       ref.read(loadingProvider.notifier).set(true);
-      await ref.read(apiSetPinCodeProvider(code: secondInput, token: token).future);
+      if (token != null) {
+        // set pin code
+        await ref.read(
+          apiSetPinCodeProvider(code: secondInput, token: token!).future,
+        );
+      } else {
+        // update pin code
+        await ref.read(apiUpdatePinCodeProvider(pinCode: secondInput).future);
+      }
       Navigator.of(ref.context).pop(true);
     } catch (e) {
       ref.read(loadingProvider.notifier).set(false);
-      showToast('$e');
+      showErrorToast('$e');
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isSecondTimes = ref.watch(isSecondInputProvider);
-    final provider = isSecondTimes 
-      ? secondInputProvider
-      : firstInputProvider;
+    final provider = isSecondTimes ? secondInputProvider : firstInputProvider;
     final text = ref.watch(provider);
     final loading = ref.watch(loadingProvider);
-    
+
     final state = switch (loading) {
       true => ButtonState.loading,
-      _ => text.length == 6
-        ? ButtonState.enabled 
-        : ButtonState.disabled,
+      _ => text.length == 6 ? ButtonState.enabled : ButtonState.disabled,
     };
 
     return StateButton(
-      label: t.common.next, 
+      label: t.common.next,
       state: state,
       margin: const EdgeInsets.symmetric(horizontal: 67),
       onPressed: () => onSubmit(ref),
@@ -213,9 +211,7 @@ class _Keyboard extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isSecondTime = ref.watch(isSecondInputProvider);
-    final provider = isSecondTime 
-      ? secondInputProvider
-      : firstInputProvider;
+    final provider = isSecondTime ? secondInputProvider : firstInputProvider;
     return CupertinoNumberKeyboard(
       onInput: (char) {
         final text = ref.read(provider);
@@ -223,7 +219,7 @@ class _Keyboard extends ConsumerWidget with _Providers {
           return;
         }
         ref.read(provider.notifier).set(text + char);
-      }, 
+      },
       onBackspace: () {
         if (ref.read(loadingProvider)) {
           return;
@@ -238,17 +234,13 @@ class _Keyboard extends ConsumerWidget with _Providers {
           return;
         }
         ref.read(provider.notifier).set(text.substring(0, text.length - 1));
-      }
+      },
     );
   }
 }
 
 class _InputTile extends StatelessWidget {
-  const _InputTile({ 
-    this.char, 
-    this.hasFocus = false,
-    this.error = false
-  });
+  const _InputTile({this.char, this.hasFocus = false, this.error = false});
   final String? char;
   final bool hasFocus;
   final bool error;
@@ -259,15 +251,22 @@ class _InputTile extends StatelessWidget {
       aspectRatio: 1,
       child: Container(
         decoration: BoxDecoration(
-          color: hasFocus ? AppColors.primary.withValues(alpha: 0.1) : AppColors.greyF6,
+          color:
+              hasFocus
+                  ? AppColors.primary.withValues(alpha: 0.1)
+                  : AppColors.greyF6,
           borderRadius: BorderRadius.circular(6),
-          border: error
-            ? Border.all(color: const Color(0xFFD70000))
-            : (hasFocus ? Border.all(color: AppColors.primary) : null),
+          border:
+              error
+                  ? Border.all(color: const Color(0xFFD70000))
+                  : (hasFocus ? Border.all(color: AppColors.primary) : null),
         ),
-        child: char != null
-          ? Center(child: Text(char!, style: const TextStyle(fontSize: 22),),)
-          : null,
+        child:
+            char != null
+                ? Center(
+                  child: Text(char!, style: const TextStyle(fontSize: 22)),
+                )
+                : null,
       ),
     );
   }

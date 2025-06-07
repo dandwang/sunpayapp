@@ -111,17 +111,9 @@ GoRouter router(Ref ref) {
   );
 }
 
-class _BottomAppBar extends StatefulWidget {
+class _BottomAppBar extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
-
   const _BottomAppBar(this.navigationShell);
-
-  @override
-  State<_BottomAppBar> createState() => _BottomAppBarState();
-}
-
-class _BottomAppBarState extends State<_BottomAppBar> {
-  int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +133,7 @@ class _BottomAppBarState extends State<_BottomAppBar> {
 
   Widget _bar(int index) {
     final bar = _bottomTabBars[index];
-    final selected = index == _selectedIndex;
+    final selected = index == navigationShell.currentIndex;
     return Expanded(
       flex: 2,
       child: ColumnButton(
@@ -154,10 +146,7 @@ class _BottomAppBarState extends State<_BottomAppBar> {
         padding: EdgeInsets.zero,
         alignment: Alignment.center,
         onPressed: () {
-          widget.navigationShell.goBranch(index);
-          setState(() {
-            _selectedIndex = index;
-          });
+          navigationShell.goBranch(index);
         },
       ),
     );

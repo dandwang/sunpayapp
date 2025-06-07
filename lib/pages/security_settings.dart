@@ -35,7 +35,7 @@ class SecuritySettingsPage extends ConsumerWidget {
                       if (pinCode == null) return;
                       context.pushNamed(
                         AppRoute.verifyPassword.name,
-                        extra: VerifyPasswordReason.changePassword
+                        extra: VerifyPasswordReason.changePassword,
                       );
                     },
                   ),
@@ -43,7 +43,7 @@ class SecuritySettingsPage extends ConsumerWidget {
                   AppListTile(
                     titleText: '修改PIN码',
                     hasDetail: true,
-                    onTap: () {
+                    onTap: () async {
                       context.pushNamed(
                         AppRoute.verifyPhoneNumber.name,
                         extra: VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber

@@ -1,16 +1,16 @@
 {
   "common": {
+    "confirm": "",
     "contactUs": "",
     "done": "",
     "networkError": "",
     "next": "",
     "ok": "kmOK",
+    "option": "",
     "reload": "",
     "search": "",
     "select": "",
     "submit": "",
-    "confirm": "",
-    "option": "",
     "summary": ""
   },
   "customerService": {
@@ -49,6 +49,7 @@
     "pFirstName": "",
     "pLastName": "",
     "passport": "",
+    "reauth": "",
     "safeTitle": "",
     "status": {
       "audit": "",
@@ -64,8 +65,7 @@
     "uploadIdRearHintText": "",
     "uploadIdTitle": "",
     "uploadPassportHintText": "",
-    "uploadPassportTitle": "",
-    "reauth": ""
+    "uploadPassportTitle": ""
   },
   "languageSettings": {
     "en": "អង់គ្លេស",
@@ -86,7 +86,8 @@
     "hintText": "",
     "notEqual": "",
     "signupSucceed": "",
-    "title": ""
+    "title": "",
+    "titleForUpdate": ""
   },
   "pinCoderVerify": {
     "hintText": "",
@@ -122,28 +123,26 @@
     "signup": "",
     "userAgreement": ""
   },
-  "verificationCode": {
-    "countDown": "xxx $seconds",
-    "hintText": "$number",
-    "resend": "",
-    "self": ""
-  },
   "transfer": {
     "account": "",
-    "pAccount": "",
-    "fees": "",
-    "remark": "",
+    "addToFavorite": "",
     "amount": "",
-    "pAmount": "",
-    "receivedAmount": "",
-    "debitAmount": "",
-    "orderId": "",
     "dateTime": "",
-    "status": "",
-    "paidAccount": "",
-    "receiveAccount": "",
-    "referenceNo": "",
+    "debitAmount": "",
+    "fees": "",
     "hintText": "",
+    "orderId": "",
+    "pAccount": "",
+    "pAmount": "",
+    "pName": "",
+    "pRemark": "",
+    "paidAccount": "",
+    "pickCoin": "",
+    "receiveAccount": "",
+    "receivedAmount": "",
+    "referenceNo": "",
+    "remark": "",
+    "self": "",
     "state(map)": {
       "TRANSFER_PAYING": "កំពុងផ្ទេរ",
       "TRANSFER_PAY_CANCEL": "បោះបង់ទូទាត់",
@@ -155,14 +154,16 @@
       "TRANSFER_WAIT_INCOME": "កំពុងផ្ទេរ",
       "TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់"
     },
-    "toSunpay": "",
+    "status": "",
     "toBakongBank": "",
     "toBakongWallet": "",
-    "self": "",
-    "toSunpayHintText": "",
-    "pRemark": "",
-    "pickCoin": "",
-    "addToFavorite": "",
-    "pName": ""
+    "toSunpay": "",
+    "toSunpayHintText": ""
+  },
+  "verificationCode": {
+    "countDown": "xxx $seconds",
+    "hintText": "$number",
+    "resend": "",
+    "self": ""
   }
 }

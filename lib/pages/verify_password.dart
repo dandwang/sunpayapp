@@ -9,11 +9,10 @@ import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
-import '../providers/me.dart';
 import '../utils/colors.dart';
-import '../utils/dialogs.dart';
 import '../utils/routes.dart';
 import '../widgets/input.dart';
+import 'set_pin_code.dart';
 
 enum VerifyPasswordReason {
   changePassword,
@@ -34,25 +33,31 @@ enum VerifyPasswordReason {
   };
 }
 
-class VerifyPasswordPage extends ConsumerWidget {
+class VerifyPasswordPage extends ConsumerStatefulWidget {
   final VerifyPasswordReason reason;
-  final _showPlainPasswordNotifier = ValueNotifier(false);
 
-  VerifyPasswordPage({super.key, required this.reason});
+  const VerifyPasswordPage({super.key, required this.reason});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
-    final password = ref.watch(reason.passwordProvider);
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _VerifyPasswordPageState();
+}
+
+class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
+  final _showPlainPasswordNotifier = ValueNotifier(false);
+
+  @override
+  Widget build(BuildContext context) {
+    final password = ref.watch(widget.reason.passwordProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(reason.title)),
+      appBar: AppBar(title: Text(widget.reason.title)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 62),
-            makeText('验证密码', fontSize: 28, weight: AppFontWeight.medium),
+            makeText('验证登录密码', fontSize: 28, weight: AppFontWeight.medium),
             const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerLeft,
@@ -66,7 +71,7 @@ class VerifyPasswordPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 36),
-            makeText('当前登录密码', size: AppFontSize.mediumLarge),
+            makeText('当前密码', size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             BoxWrapper(
               backgroundColor: AppColors.backgroundInput,
@@ -77,7 +82,7 @@ class VerifyPasswordPage extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: InputWidget(
-                          inputProvider: reason.passwordProvider,
+                          inputProvider: widget.reason.passwordProvider,
                           isDense: true,
                           obscureText: !showPlainPassword,
                           suffixIconConstraints: const BoxConstraints.tightFor(
@@ -113,11 +118,15 @@ class VerifyPasswordPage extends ConsumerWidget {
               onPressed: () async {
                 final passed = await _checkPassword(ref, password);
                 if (!passed) return;
-                // go to set new password
-                switch (reason) {
+                switch (widget.reason) {
                   case VerifyPasswordReason.changePassword:
                     context.pushNamed(AppRoute.setPassword.name);
                   case VerifyPasswordReason.changePinCode:
+                    final succeeded = await showPinCodeSetting(context);
+                    if (succeeded ?? false) {
+                      showToast('修改PIN码成功');
+                      ref.context.goNamed(AppRoute.home.name);
+                    }
                 }
               },
             ),
@@ -131,27 +140,6 @@ class VerifyPasswordPage extends ConsumerWidget {
     try {
       showLoading();
       await ref.read(apiCheckPasswordProvider(password: password).future);
-      return true;
-    } catch (e) {
-      showErrorToast(e);
-      return false;
-    } finally {
-      hideLoading();
-    }
-  }
-
-  Future<bool> _setNewPassword(
-    WidgetRef ref,
-    String password,
-    String confirmedPassword,
-  ) async {
-    try {
-      if (password != confirmedPassword) {
-        showToast('两次输入的密码不一致');
-        return false;
-      }
-      showLoading();
-      await ref.read(apiSetPasswordProvider(password).future);
       return true;
     } catch (e) {
       showErrorToast(e);

@@ -1,16 +1,16 @@
 {
   "common": {
+    "confirm": "Confirm",
     "contactUs": "Contact Us",
     "done": "Done",
     "networkError": "Network error",
     "next": "Next",
     "ok": "OK",
+    "option": "Option",
     "reload": "Reload",
     "search": "Search",
     "select": "Select",
     "submit": "Submit",
-    "confirm": "Confirm",
-    "option": "Option",
     "summary": "Summary"
   },
   "customerService": {
@@ -49,6 +49,7 @@
     "pFirstName": "",
     "pLastName": "",
     "passport": "",
+    "reauth": "",
     "safeTitle": "",
     "status": {
       "audit": "",
@@ -64,8 +65,7 @@
     "uploadIdRearHintText": "",
     "uploadIdTitle": "",
     "uploadPassportHintText": "",
-    "uploadPassportTitle": "",
-    "reauth": ""
+    "uploadPassportTitle": ""
   },
   "languageSettings": {
     "en": "English",
@@ -86,7 +86,8 @@
     "hintText": "Fill in a 6 -digit password to increase account security",
     "notEqual": "The two PIN entries are inconsistent",
     "signupSucceed": "Successfully set",
-    "title": "Set PIN Code"
+    "title": "Set PIN Code",
+    "titleForUpdate": "New PIN Code"
   },
   "pinCoderVerify": {
     "hintText": "Please enter a 6-digit PIN code",
@@ -122,28 +123,26 @@
     "signup": "Sign Up",
     "userAgreement": "User Agreement"
   },
-  "verificationCode": {
-    "countDown": "Resend in $seconds",
-    "hintText": "Please check the phone $number SMS information",
-    "resend": "Resend",
-    "self": "Verification Code"
-  },
   "transfer": {
     "account": "Account",
-    "pAccount": "Enter",
-    "fees": "Fee",
-    "remark": "Remark",
+    "addToFavorite": "Add To Favorite",
     "amount": "Transfer Amount",
-    "pAmount": "Enter",
-    "receivedAmount": "Amount to Receive",
-    "debitAmount": "Debit Amount",
-    "orderId": "Transaction ID",
     "dateTime": "Transaction date",
-    "status": "Transaction status",
-    "paidAccount": "Paid Account",
-    "receiveAccount": "",
-    "referenceNo": "Reference number",
+    "debitAmount": "Debit Amount",
+    "fees": "Fee",
     "hintText": "You are about to transfer",
+    "orderId": "Transaction ID",
+    "pAccount": "Enter",
+    "pAmount": "Enter",
+    "pName": "Enter name",
+    "pRemark": "Option (2 ~ 50 chars)",
+    "paidAccount": "Paid Account",
+    "pickCoin": "Choose Transfer Currency",
+    "receiveAccount": "",
+    "receivedAmount": "Amount to Receive",
+    "referenceNo": "Reference number",
+    "remark": "Remark",
+    "self": "Transfer",
     "state(map)": {
       "TRANSFER_PAYING": "Transferring",
       "TRANSFER_PAY_CANCEL": "Payment Canceled",
@@ -155,14 +154,16 @@
       "TRANSFER_WAIT_INCOME": "Transferring",
       "TRANSFER_WAIT_PAY": "Pending Payment"
     },
-    "toSunpay": "Transfer money to other Sunpay customers",
+    "status": "Transaction status",
     "toBakongBank": "Transfer to any bank in Bakong network",
     "toBakongWallet": "Transfer money to any Bakong account",
-    "self": "Transfer",
-    "toSunpayHintText": "Transfer to other Sunpay Account",
-    "pRemark": "Option (2 ~ 50 chars)",
-    "pickCoin": "Choose Transfer Currency",
-    "addToFavorite": "Add To Favorite",
-    "pName": "Enter name"
+    "toSunpay": "Transfer money to other Sunpay customers",
+    "toSunpayHintText": "Transfer to other Sunpay Account"
+  },
+  "verificationCode": {
+    "countDown": "Resend in $seconds",
+    "hintText": "Please check the phone $number SMS information",
+    "resend": "Resend",
+    "self": "Verification Code"
   }
 }

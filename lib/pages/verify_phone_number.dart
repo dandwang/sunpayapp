@@ -12,6 +12,7 @@ import '../utils/routes.dart';
 import '../widgets/input_phone_number.dart';
 import 'pin_code_verify.dart';
 import 'verification_code.dart';
+import 'verify_password.dart';
 
 enum VerifyPhoneNumberReason {
   changePhoneNumberVerifyOldPhoneNumber,
@@ -52,6 +53,7 @@ enum VerifyPhoneNumberReason {
 
 class VerifyPhoneNumberPage extends ConsumerWidget {
   final VerifyPhoneNumberReason reason;
+  
   const VerifyPhoneNumberPage({super.key, required this.reason});
 
   @override
@@ -113,7 +115,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                 switch (reason) {
                   case VerifyPhoneNumberReason
                       .changePhoneNumberVerifyOldPhoneNumber:
-                    // go to step 2: verify new phone number
+                    // changePhoneNumber step 2: verify new phone number
                     context.pushNamed(
                       AppRoute.verifyPhoneNumber.name,
                       extra:
@@ -122,7 +124,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                     );
                   case VerifyPhoneNumberReason
                       .changePhoneNumberVerifyNewPhoneNumber:
-                    // step 3: verify PIN code
+                    // changePhoneNumber step 3: verify PIN code
                     final pinCode = await showPinCodeVerify(context);
                     if (pinCode == null) return;
                     final confirmed = await showAppDialog(
@@ -136,7 +138,11 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                       ref.read(meProvider.notifier).logout();
                     }
                   case VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber:
-                  // verify login password
+                    // changePinCode step 2: verify password
+                    context.pushNamed(
+                      AppRoute.verifyPassword.name,
+                      extra: VerifyPasswordReason.changePinCode,
+                    );
                 }
               },
             ),

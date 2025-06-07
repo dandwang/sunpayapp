@@ -37,19 +37,13 @@ Future<void> apiCheckVerificationCode(
 }
 
 @riverpod
-Future<void> apiCheckPassword(
-  Ref ref, {
-  required String password,
-}) async {
+Future<void> apiCheckPassword(Ref ref, {required String password}) async {
   final dio = ref.watch(dioProvider);
   await dio.post(
     '/user/center/checkOldLoginPassword',
-    data: {
-      'loginPassword': password,
-    },
+    data: {'loginPassword': password},
   );
 }
-
 
 @riverpod
 Future<String> apiSignup(Ref ref, SignupParams params) async {
@@ -265,12 +259,15 @@ Future<UserSecurity> apiCheckUserSecurity(
     '/entrance/check/set/exist/password',
     data: {'mobileArea': telCode, 'mobileNo': telNo},
   );
-  return  UserSecurity.from(response.apiData);
+  return UserSecurity.from(response.apiData);
 }
 
 /// 通过token查询用户是否设置密码和PIN码
 @riverpod
-Future<UserSecurity> apiCheckUserSecurityWithToken(Ref ref, String token) async {
+Future<UserSecurity> apiCheckUserSecurityWithToken(
+  Ref ref,
+  String token,
+) async {
   final uniqueDio = ref.read(dioProvider);
   final dio =
       Dio()
@@ -312,6 +309,12 @@ Future<void> apiSetPinCode(
         ..options = uniqueDio.options
         ..options.headers['app-token'] = token;
   await dio.post('/user/center/setPayPassword', data: {'payPassword': code});
+}
+
+@riverpod
+Future<void> apiUpdatePinCode(Ref ref, {required String pinCode}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post('/user/center/updatePinCode', data: {'payPassword': pinCode});
 }
 
 @riverpod
