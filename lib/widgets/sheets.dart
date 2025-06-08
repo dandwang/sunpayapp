@@ -5,12 +5,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sunpay/common/extensions/iterable.dart';
 import 'package:sunpay/common/utils/file.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/order.dart';
 import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/providers/locale.dart';
+import 'package:sunpay/providers/pin_code_auth_type.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/buttons.dart';
@@ -78,7 +80,7 @@ class SheetBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     /// 添加一个最小高度, 不然在Android上靠近屏幕最底部
-    final minHeight = max(MediaQuery.of(context).viewPadding.bottom, 15.0);
+    final minHeight = max(MediaQuery.of(context).viewPadding.bottom, 16.0);
     return SizedBox(height: minHeight);
   }
 }
@@ -567,7 +569,7 @@ class ListTileSheet extends StatelessWidget {
     super.key,
     required this.title,
     required this.items,
-    this.selectedItem
+    this.selectedItem,
   });
   final String title;
   final List<String> items;
@@ -588,10 +590,7 @@ class ListTileSheet extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 15),
-        Text(
-          title,
-          style: const TextStyle().large().bold(),
-        ),
+        Text(title, style: const TextStyle().large().bold()),
         const SizedBox(height: 15),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         Flexible(
@@ -600,16 +599,17 @@ class ListTileSheet extends StatelessWidget {
               children: List.generate(items.length, (index) {
                 return ListTile(
                   title: Text(items[index]),
-                  trailing: items[index] == selectedItem
-                    ? Image.asset('assets/checked.png')
-                    : null,
+                  trailing:
+                      items[index] == selectedItem
+                          ? Image.asset('assets/checked.png')
+                          : null,
                   onTap: () {
                     Navigator.of(context).pop(items[index]);
                   },
                 );
               }),
             ),
-          )
+          ),
         ),
         const SheetBottom(),
       ],
@@ -623,4 +623,56 @@ class ListTileSheet extends StatelessWidget {
       child: child,
     );
   }
+}
+
+class PinCodeSheet extends ConsumerWidget {
+  const PinCodeSheet({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SheetTitle('锁屏时间'),
+        ..._tiles(context, ref),
+        const SheetBottom(),
+      ],
+    );
+  }
+
+  void _setPinCodeAuthType(WidgetRef ref, PinCodeAuth type) async {
+    ref.read(pinCodeAuthTypeProvider.notifier).set(type);
+  }
+
+  List<Widget> _tiles(BuildContext context, WidgetRef ref) {
+    final authType = ref.watch(pinCodeAuthTypeProvider);
+    return PinCodeAuth.values
+        .map(
+          (e) => _tile(
+            e,
+            selected: e == authType,
+            onTap: () {
+              Navigator.of(context).pop();
+              _setPinCodeAuthType(ref, e);
+            },
+          ),
+        )
+        .superJoin(_divider())
+        .toList();
+  }
+
+  Widget _tile(
+    PinCodeAuth authType, {
+    required bool selected,
+    VoidCallback? onTap,
+  }) => ListTile(
+    title: Text(
+      authType.description,
+      style: TextStyle(color: selected ? AppColors.red : AppColors.text),
+      textAlign: TextAlign.center,
+    ),
+    onTap: onTap,
+  );
+
+  Widget _divider() => const AppDivider();
 }

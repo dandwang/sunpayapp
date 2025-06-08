@@ -9,7 +9,7 @@ import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/routes.dart';
-import '../widgets/input_phone_number.dart';
+import '../widgets/inputs.dart';
 import 'pin_code_verify.dart';
 import 'verification_code.dart';
 import 'verify_password.dart';

@@ -11,7 +11,7 @@ import 'package:sunpay/widgets/wrappers.dart';
 import '../common/utils/text.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
-import '../widgets/input.dart';
+import '../widgets/inputs.dart';
 import 'set_pin_code.dart';
 
 enum VerifyPasswordReason {
@@ -81,7 +81,7 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
                   return Row(
                     children: [
                       Expanded(
-                        child: InputWidget(
+                        child: InputText(
                           inputProvider: widget.reason.passwordProvider,
                           isDense: true,
                           obscureText: !showPlainPassword,

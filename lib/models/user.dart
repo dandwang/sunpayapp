@@ -30,6 +30,8 @@ abstract class User with _$User {
     avatar: '',
   );
   
+  bool get isRegistered => id.isNotEmpty;
+
   String get countryPhoneNumber {
     return '+$countryCode $phoneNumber';
   }

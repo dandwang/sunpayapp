@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/widgets/input.dart';
+import 'package:sunpay/widgets/inputs.dart';
 import 'package:sunpay/widgets/tiles.dart';
 
 import '../utils/colors.dart';
@@ -179,7 +179,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             ),
           ),
           const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16)),
-          InputWidget(
+          InputText(
             inputProvider: _remarkProvider,
             isDense: true,
             prefixIcon: Row(

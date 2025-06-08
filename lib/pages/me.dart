@@ -6,6 +6,8 @@ import 'package:sunpay/pages/kyc.dart';
 import '../common/utils/text.dart';
 import '../providers/me.dart';
 import '../utils/routes.dart';
+import '../utils/sheets.dart';
+import '../widgets/sheets.dart';
 import '../widgets/tiles.dart';
 import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
@@ -88,7 +90,10 @@ class MePage extends ConsumerWidget {
                     titleText: '联系我们',
                     hasDetail: true,
                     onTap: () {
-                      context.pushNamed(AppRoute.contactUs.name);
+                      showAppSheet(
+                        ref.context,
+                        builder: (_) => const ContactUsSheet(),
+                      );
                     },
                   ),
                 ],

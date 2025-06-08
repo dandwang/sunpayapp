@@ -6,6 +6,7 @@ part 'shared_preferences.g.dart';
 
 const _accessTokenKey = 'accessToken';
 const _languageKey = 'language';
+const _pinCodeAuthTimeKey = 'pinCodeAuthTime';
 
 @riverpod
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
@@ -16,12 +17,24 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
       _saveString(_accessTokenKey, value);
 
   String? get language => _readString(_languageKey);
-  Future<void> saveLanguage(String? value) =>
-      _saveString(_languageKey, value);
+  Future<void> saveLanguage(String? value) => _saveString(_languageKey, value);
+
+  Duration? get pinCodeAuthTime {
+    final seconds = _readInt(_pinCodeAuthTimeKey);
+    return seconds != null ? Duration(seconds: seconds) : null;
+  }
+  Future<void> savePinCodeAuthTime(Duration? value) =>
+      _saveInt(_pinCodeAuthTimeKey, value?.inSeconds);
 
   String? _readString(String key) => getString(key);
   Future<void> _saveString(String key, String? value) => switch (value) {
     final value? => setString(key, value),
+    null => remove(key),
+  };
+  
+  int? _readInt(String key) => getInt(key);
+  Future<void> _saveInt(String key, int? value) => switch (value) {
+    final value? => setInt(key, value),
     null => remove(key),
   };
 }

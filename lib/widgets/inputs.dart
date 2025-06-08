@@ -5,9 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../common/utils/text.dart';
+import '../pages/country_picker.dart';
 import '../providers/values.dart';
+import '../utils/colors.dart';
+import 'wrappers.dart';
 
-class InputWidget extends ConsumerStatefulWidget {
+class InputText extends ConsumerStatefulWidget {
   /// NOTE: inputProvider should be watched before passed to InputWidget
   final InputProvider inputProvider;
 
@@ -42,7 +46,7 @@ class InputWidget extends ConsumerStatefulWidget {
   final AutovalidateMode? autovalidateMode;
   final String? Function(String?)? validator;
 
-  const InputWidget({
+  const InputText({
     super.key,
     required this.inputProvider,
     this.resetProvider,
@@ -72,7 +76,7 @@ class InputWidget extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _InputWidgetState();
 }
 
-class _InputWidgetState extends ConsumerState<InputWidget> {
+class _InputWidgetState extends ConsumerState<InputText> {
   late final TextEditingController _textEditingController;
   final _scrollController = ScrollController();
   late StreamSubscription<bool> _keyboardSubscription;
@@ -179,5 +183,61 @@ class _InputWidgetState extends ConsumerState<InputWidget> {
     setState(() {
       _textEditingController.text = text;
     });
+  }
+}
+
+class InputPhoneNumber extends ConsumerWidget {
+  final StringValueProvider countryCodeProvider;
+  final InputProvider phoneNumberProvider;
+  final String initialPhoneNumber;
+  const InputPhoneNumber({
+    super.key,
+    required this.countryCodeProvider,
+    required this.phoneNumberProvider,
+    this.initialPhoneNumber = '',
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(phoneNumberProvider);
+    final countryCode = ref.watch(countryCodeProvider);
+    return BoxWrapper(
+      padding: const EdgeInsets.only(left: 16),
+      backgroundColor: AppColors.backgroundInput,
+      child: Row(
+        children: [
+          GestureDetector(
+            onTap: () async {
+              final country = await showCountryPicker(
+                context: ref.context,
+                selectedCountry: countryCode,
+              );
+              if (country != null) {
+                ref.read(countryCodeProvider.notifier).set(country.code);
+              }
+            },
+            child: Row(
+              children: [
+                makeText('+$countryCode', size: AppFontSize.medium),
+                const Icon(
+                  Icons.keyboard_arrow_down,
+                  size: 18,
+                  color: AppColors.text,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 4),
+          Container(color: AppColors.text, width: 1, height: 20),
+          Expanded(
+            child: InputText(
+              inputProvider: phoneNumberProvider,
+              initialText: initialPhoneNumber,
+              isDense: true,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

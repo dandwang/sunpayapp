@@ -10,6 +10,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sunpay/providers/pin_code_auth_type.dart';
 import 'package:toastification/toastification.dart';
 
 import 'i18n/strings.g.dart';
@@ -20,6 +21,7 @@ import 'providers/router.dart';
 import 'providers/shared_preferences.dart';
 import 'providers/theme.dart';
 import 'utils/constants.dart';
+import 'utils/lock_screen_authentication.dart';
 import 'utils/logger.dart';
 import 'utils/overlays.dart';
 import 'widgets/overlays.dart';
@@ -72,7 +74,15 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
         // Jiffy.setLocale('en_US');
       }
     });
-    ref.watch(meProvider);
+    ref.listen(meProvider.future, (_, userFuture) async {
+      final user = await userFuture;
+      if (user.isRegistered) {
+        LockScreenAuth.instance.startListening();
+      } else {
+        LockScreenAuth.instance.stopListening();
+      }
+    });
+    ref.watch(pinCodeAuthTypeProvider);
 
     return MaterialApp.router(
       title: appName,
@@ -117,9 +127,9 @@ Future<List<Override>> _overrides() async {
   );
   if (kDebugMode) {
     // const expiredToken = 'OTFjZjRhMTktMzBhYS00MGEwLWI2NzMtYWY2ZGM2OTE2YTIx';
-    const token = 'YjZjYTBlNjctZjI4MS00MjE3LTgzY2ItMWFjZWYxMTI0OGE3';
+    // const token = 'YjZjYTBlNjctZjI4MS00MjE3LTgzY2ItMWFjZWYxMTI0OGE3';
     // await sharedPrefs.writeAccessToken(null);
-    await sharedPrefs.saveAccessToken(token);
+    // await sharedPrefs.saveAccessToken(token);
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 

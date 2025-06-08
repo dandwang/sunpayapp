@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/common/extensions/iterable.dart';
 import 'package:sunpay/widgets/images.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
@@ -49,17 +50,11 @@ class DailyBillTile extends StatelessWidget {
     );
   }
 
-  List<Widget> _tiles(BuildContext context) {
-    List<Widget> joined = [];
-    for (var i = 0; i < dailyBill.items.length; i++) {
-      final item = dailyBill.items[i];
-      joined.add(_tile(context, item));
-      if (i != dailyBill.items.length - 1) {
-        joined.add(const AppDivider());
-      }
-    }
-    return joined;
-  }
+  List<Widget> _tiles(BuildContext context) =>
+      List.generate(
+        dailyBill.items.length,
+        (i) => _tile(context, dailyBill.items[i]),
+      ).superJoin(const AppDivider()).toList();
 
   Widget _tile(BuildContext context, BillItem bill) {
     final amountColor = switch (bill.direction) {
@@ -79,10 +74,7 @@ class DailyBillTile extends StatelessWidget {
         weight: AppFontWeight.semiBold,
       ),
       onTap: () {
-        showAppSheet(
-          context,
-          builder: (_) => BillDetailSheet(bill: bill),
-        );
+        showAppSheet(context, builder: (_) => BillDetailSheet(bill: bill));
         // Navigator.push(
         //   context,
         //   MaterialPageRoute(

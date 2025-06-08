@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/pages/verify_password.dart';
+import 'package:sunpay/providers/pin_code_auth_type.dart';
 import 'package:sunpay/utils/routes.dart';
+import 'package:sunpay/utils/sheets.dart';
+import 'package:sunpay/widgets/sheets.dart';
 
-import '../providers/me.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'pin_code_verify.dart';
@@ -15,7 +17,7 @@ class SecuritySettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final authType = ref.watch(pinCodeAuthTypeProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('安全')),
       body: SafeArea(
@@ -46,16 +48,23 @@ class SecuritySettingsPage extends ConsumerWidget {
                     onTap: () async {
                       context.pushNamed(
                         AppRoute.verifyPhoneNumber.name,
-                        extra: VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber
+                        extra:
+                            VerifyPhoneNumberReason
+                                .changePinCodeVerifyPhoneNumber,
                       );
                     },
                   ),
                   _divider,
                   AppListTile(
                     titleText: 'PIN过期时间',
-                    trailingText: '3分钟',
+                    trailingText: authType.description,
                     hasDetail: true,
-                    onTap: () {},
+                    onTap: () {
+                      showAppSheet(
+                        context,
+                        builder: (_) => const PinCodeSheet(),
+                      );
+                    },
                   ),
                 ],
               ),

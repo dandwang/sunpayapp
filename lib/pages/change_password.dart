@@ -11,7 +11,7 @@ import '../common/utils/text.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
-import '../widgets/input.dart';
+import '../widgets/inputs.dart';
 
 class SetPasswordPage extends ConsumerWidget {
   final _showPlainPasswordNotifier = ValueNotifier(false);
@@ -57,7 +57,7 @@ class SetPasswordPage extends ConsumerWidget {
                   return Row(
                     children: [
                       Expanded(
-                        child: InputWidget(
+                        child: InputText(
                           inputProvider: _passwordProvider,
                           isDense: true,
                           obscureText: !showPlainPassword,
@@ -92,7 +92,7 @@ class SetPasswordPage extends ConsumerWidget {
                   return Row(
                     children: [
                       Expanded(
-                        child: InputWidget(
+                        child: InputText(
                           inputProvider: _confirmedPasswordProvider,
                           isDense: true,
                           obscureText: !showPlainPassword,

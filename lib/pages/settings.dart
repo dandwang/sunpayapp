@@ -10,7 +10,6 @@ class SettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
     final packageInfo = ref.watch(appPackageInfoProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('设置')),
@@ -21,6 +20,7 @@ class SettingsPage extends ConsumerWidget {
             children: [
               const SizedBox(height: 60),
               Text('当前版本 V${packageInfo.version}', textAlign: TextAlign.center),
+              const SizedBox(height: 20),
               ActionButton(
                 text: '退出登录',
                 margin: const EdgeInsets.symmetric(horizontal: 16),

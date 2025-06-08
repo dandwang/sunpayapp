@@ -4,8 +4,8 @@ import 'package:sunpay/utils/globals.dart';
 
 /// PIN码强制认证, 用于解锁屏幕
 /// 
-/// 调用 [startListen] 开始监听应用生命周期, 使用 [setDuration]调整PIN验证的间隔时间,
-/// 调用 [stopListen] 停止监听, 不再弹出验证页面
+/// 调用 [startListening] 开始监听应用生命周期, 使用 [setDuration]调整PIN验证的间隔时间,
+/// 调用 [stopListening] 停止监听, 不再弹出验证页面
 class LockScreenAuth {
   LockScreenAuth._();
   static final instance = LockScreenAuth._();
@@ -18,7 +18,7 @@ class LockScreenAuth {
   DateTime? _lastVerifiedDate;
   OverlayEntry? _overlay;
 
-  void startListen() {
+  void startListening() {
     _keepListen = true;
     _lifecycleListener ??= AppLifecycleListener(
       onResume: _onResume,
@@ -62,7 +62,7 @@ class LockScreenAuth {
     _lastVerifiedDate = DateTime.now();
   }
 
-  void stopListen() {
+  void stopListening() {
     _overlay?.remove();
     _overlay = null;
     _alreadyPopup = false;

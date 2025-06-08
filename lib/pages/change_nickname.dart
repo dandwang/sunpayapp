@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/widgets/input.dart';
+import 'package:sunpay/widgets/inputs.dart';
 
 import '../providers/apis.dart';
 import '../providers/me.dart';
@@ -41,7 +41,7 @@ class ChangeNicknamePage extends ConsumerWidget {
           children: [
             BoxWrapper(
               margin: const EdgeInsets.all(16),
-              child: InputWidget(
+              child: InputText(
                 inputProvider: nicknameProvider,
                 initialText: me?.nickname ?? '',
               ),

@@ -24,6 +24,8 @@ mixin _Providers {
 enum PinCodeTwiceMode { signup, other }
 
 /// 设置PIN码
+/// if token is not null: sets pin code for the first time
+/// if token is null: update pin code
 Future<bool?> showPinCodeSetting(BuildContext context, {String? token}) async {
   final page = _SetPinCodePage(token: token);
   final route = MaterialPageRoute<bool>(builder: (_) => page);
