@@ -11,11 +11,7 @@ import '../common/json_converters.dart';
 part 'bill.freezed.dart';
 part 'bill.g.dart';
 
-enum TxDirection {
-  ingress,
-  out,
-  inout
-}
+enum TxDirection { ingress, out, inout }
 
 @freezed
 abstract class DailyBill with _$DailyBill {
@@ -58,6 +54,7 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
 
   String get title => switch (subType) {
     'MOBILE_RECHARGE' => '充值',
+    'TRANSFER_IN' => '转入',
     'TRANSFER_OUT' => '转出',
     'EXCHANGE_SUB' => '兑汇',
     _ => '',
@@ -65,7 +62,7 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
 
   // 0 in, 1 out, 2 inout
   TxDirection get direction => switch (subType) {
-    'MOBILE_RECHARGE' => TxDirection.ingress,
+    'MOBILE_RECHARGE' || 'TRANSFER_IN' => TxDirection.ingress,
     'TRANSFER_OUT' => TxDirection.out,
     _ => TxDirection.inout,
   };
