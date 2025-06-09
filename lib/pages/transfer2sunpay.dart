@@ -73,21 +73,17 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final account = ref.read(accountProvider(initAccount));
-    final amount = ref.read(amountProvider(initAmount));
-    final coin = ref.read(sunpayCoinProvider(initCoin)).value;
     final enabled = ref.watch(transferEnabledSubmitProvider(initAccount, initAmount, initCoin));
-    final fees = ref.read(feeProvider);
     final state = enabled ? ButtonState.enabled : ButtonState.disabled;
     return StateButton(
       label: t.transfer.self, 
       state: state,
       onPressed: () {
         final data = TransferPreview(
-          user: account!, 
-          amount: amount!, 
-          coin: coin!.currencyCode,
-          fees: fees,
+          user: ref.read(accountProvider(initAccount))!, 
+          amount: ref.read(amountProvider(initAmount))!, 
+          coin: ref.read(sunpayCoinProvider(initCoin)).value!.currencyCode,
+          fees: ref.read(feeProvider),
           remark: ref.read(remarkProvider)
         );
         context.pushNamed(

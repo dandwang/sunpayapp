@@ -117,6 +117,10 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
   Timer? timer;
 
   onAccountFetch(String accountId) {
+    if (accountId.length < 9) {
+      ref.invalidate(accountProvider(widget.initValue));
+      return;
+    }
     if (timer != null) {
       timer?.cancel();
     }
@@ -128,7 +132,7 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
         ref.read(accountLoadingProvider.notifier).set(true);
         final user = await ref.read(checkTransferExistProvider(accountId).future);
         ref.read(accountLoadingProvider.notifier).set(false);
-        ref.read(accountProvider(widget.initValue).notifier).setUser(user);
+        ref.read(accountProvider(widget.initValue).notifier).set(accountId, user.name);
       } catch (e) {
         ref.read(accountErrorProvider.notifier).set('用户不存在');
         ref.read(accountLoadingProvider.notifier).set(false);
@@ -490,9 +494,9 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
     }
     ref.listen(amountProvider(widget.initAmount), (_, __) => fetchFees());
     final fees = ref.watch(feeProvider);
-    final amount = ref.read(amountProvider(widget.initAmount));
+    final amount = ref.watch(amountProvider(widget.initAmount));
     
-    final amountText = fees.isNotEmpty
+    final amountText = amount != null
       ? '$amount $currency'
       : '--';
     final feesText = fees.isNotEmpty

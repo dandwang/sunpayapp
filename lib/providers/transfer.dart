@@ -8,6 +8,14 @@ import 'package:sunpay/providers/dio.dart';
 
 part 'transfer.g.dart';
 
+/// 获取转账开关配置
+@riverpod
+Future<List> getTransferSwitchConfig(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.get('/mini/transfer/getConfigList',);
+  return response.data['data'];
+}
+
 /// 查询用户是否存在
 @riverpod
 Future<TransferUser> checkTransferExist(Ref ref, String accountId) async {
@@ -62,8 +70,8 @@ class TransferAccount extends _$TransferAccount {
     return null;
   }
 
-  void set(String id) {
-    state = TransferUser(id: id, name: state?.name);
+  void set(String id, [String? name]) {
+    state = TransferUser(id: id, name: name ?? state?.name);
   }
 
   void setUser(TransferUser user) {

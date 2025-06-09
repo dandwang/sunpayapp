@@ -275,34 +275,40 @@ class LanguageSheet extends ConsumerWidget {
         ListTile(
           leading: Image.asset('assets/lang_en.png'),
           title: Text(context.t.languageSettings.en),
+          subtitle: const Text('English'),
           trailing:
               language == 'en' || language == null
                   ? Image.asset('assets/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('en');
+            Navigator.of(context).pop();
           },
         ),
         ListTile(
           leading: Image.asset('assets/lang_km.png'),
           title: Text(context.t.languageSettings.km),
+          subtitle: const Text('ខ្មែរ'),
           trailing:
               language == 'km'
                   ? Image.asset('assets/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('km');
+            Navigator.of(context).pop();
           },
         ),
         ListTile(
           leading: Image.asset('assets/lang_zh.png'),
           title: Text(context.t.languageSettings.zh),
+          subtitle: const Text('简体中文'),
           trailing:
               language == 'zh'
                   ? Image.asset('assets/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('zh');
+            Navigator.of(context).pop();
           },
         ),
         const SizedBox(height: 24),

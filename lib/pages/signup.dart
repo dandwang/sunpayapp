@@ -234,7 +234,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final agreed = ref.watch(agreementProvider);
     final loading = ref.watch(loadingProvider);
 
-    final isEmpty = telNo.length < 3 || !agreed;
+    final isEmpty = telNo.length < 6 || !agreed;
     final state = loading
       ? ButtonState.loading
       : (isEmpty ? ButtonState.disabled : ButtonState.enabled);

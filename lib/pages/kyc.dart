@@ -409,7 +409,8 @@ class _CardTypeSelector extends ConsumerWidget {
     final previous = ref.read(kycCardProvider(initValue));
     if (cardType != null && cardType != previous) {
       ref.read(kycCardNumberProvider(kycData?.cardNunber).notifier).set('');
-      ref.invalidate(kycImagesProvider(kycData?.images));
+      ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 0);
+      ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 1);
       ref.read(kycCardProvider(initValue).notifier).set(cardType);
     }
   }
@@ -528,6 +529,7 @@ class _UploadPassportImage extends ConsumerWidget with _ImagePickerBuilder, _Ima
   Widget build(BuildContext context, WidgetRef ref) {
     final kycData = ref.read(kycDataProvider).valueOrNull;
     final images = ref.watch(kycImagesProvider(kycData?.images));
+    debugPrint('-----> $images');
     return GestureDetector(
       onTap: () async {
         final url = await pickImage(ref);
@@ -552,6 +554,7 @@ class _UploadIdImages extends ConsumerWidget with _ImagePickerBuilder, _ImagePic
   Widget build(BuildContext context, WidgetRef ref) {
     final kycData = ref.read(kycDataProvider).valueOrNull;
     final images = ref.watch(kycImagesProvider(kycData?.images));
+    debugPrint('-----> $images');
     return Column(
       spacing: 10,
       children: [
@@ -724,11 +727,7 @@ mixin _ImagePickerBuilder {
           color: const Color(0xFFE5EAEF),
           borderRadius: BorderRadius.circular(11),
         ),
-        child: const Icon(
-          Icons.close,
-          color: Color(0xFF0041CD),
-          size: 18,
-        ),
+        child: Image.asset('assets/kyc_delete.png')
       ),
     );
   }

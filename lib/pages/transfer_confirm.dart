@@ -147,17 +147,19 @@ class _BottomView extends _Widget {
           ),
         if (!data.user.isKyced)
           Container(
-            height: 32,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
             decoration: BoxDecoration(
               border: Border.all(
                 color: AppColors.primary.withValues(alpha: 0.4)
               ),
               borderRadius: BorderRadius.circular(6),
             ),
-            child: Text(
-              'Not Verified',
-              style: textTheme.bodySmall?.copyWith(
-                color: AppColors.primary,
+            child: Center(
+              child: Text(
+                'Not Verified',
+                style: textTheme.bodySmall?.copyWith(
+                  color: AppColors.primary,
+                ),
               ),
             ),
           ),
