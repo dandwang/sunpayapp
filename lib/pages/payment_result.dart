@@ -111,7 +111,6 @@ class _DetailView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final labelValues = data.listTiles();
     return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: List.generate(labelValues.length, (index) {
         final labelValue = labelValues[index];
         return _Tile(title: labelValue.label, subtitle: labelValue.value);
@@ -189,16 +188,22 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
-    return ListTile(
-      minTileHeight: 35,
-      contentPadding: EdgeInsets.zero,
-      leading: Text(
-        title, 
-        style: textStyle?.copyWith(color: AppColors.grey8F,),
-      ),
-      trailing: Text(
-        subtitle, 
-        style: textStyle,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 35),
+      child: Row(
+        spacing: 10,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(title, style: textStyle?.copyWith(color: AppColors.grey8F)),
+          Flexible(
+            child: Text(
+              subtitle,
+              style: textStyle,
+              maxLines: null,
+              textAlign: TextAlign.right,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -287,7 +292,8 @@ class _AnimatorViewState extends State<_AnimatorView> with TickerProviderStateMi
         Navigator.of(context).pop();
       }
     } else {
-      final params = ShareParams(text: fileName, files: [XFile(file.path)]);
+      final xFile = XFile(file.path, mimeType: 'image/*');
+      final params = ShareParams(text: fileName, files: [xFile]);
       await SharePlus.instance.share(params);
       if (mounted) {
         Navigator.of(context).pop();

@@ -108,14 +108,22 @@ class ExchangeCoinPair {
 
   /// 汇率
   Decimal get rate {
-    /// 卖出
+    /// 兑出
     if (baseCoin == from.currency) {
       return Decimal.parse(rawData['outRate']);
     }
     return (Decimal.one / Decimal.parse(rawData['inRate'])).toDecimal(scaleOnInfinitePrecision: to.display);
   }
-  String get exchangeCoinDisplay {
-    return '(1 ${from.currency} = $rate ${to.currency})';
+
+  /// 汇率换算
+  String get exchangeRateDisplay {
+    /// 兑入
+    if (baseCoin == to.currency) {
+      return '$rate (1 ${to.currency} = ${rawData['inRate']} ${from.currency})';  
+    }
+    /// 兑出
+    final rate_ = (Decimal.one / Decimal.parse(rawData['outRate'])).toDecimal(scaleOnInfinitePrecision: from.display);
+    return '$rate (1 ${to.currency} = $rate_ ${from.currency})';
   }
 
   /// 支持交换
@@ -138,6 +146,15 @@ class ExchangeCoinPair {
       .toDecimal(scaleOnInfinitePrecision: max(from.display, from.calculate) + 1)
       .ceil(scale: from.display)
       .toString();
+  }
+
+  /// 限制金额
+  String limitAmount() {
+    /// 兑入
+    if (baseCoin == to.currency) {
+      return '${range[0]} ~ ${range[1]}';
+    }
+    return '${inAmountBase(range[0])} ~ ${inAmountBase(range[1])}';
   }
 
   /// 通过卖出金额, 计算买入金额

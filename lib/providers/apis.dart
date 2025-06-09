@@ -391,6 +391,14 @@ Future<String> apiUploadFile(
   return response.apiData['url'];
 }
 
+/// 获取客服联系电话
+@riverpod
+Future<String> apiGetCustomerServiceTelNo(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.get('/user/center/getCustomer/mobile');
+  return response.data['data'];
+}
+
 extension on Response {
   dynamic get apiData => data['data'];
 }

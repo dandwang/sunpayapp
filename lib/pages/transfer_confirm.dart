@@ -212,7 +212,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             await ref.read(guardSafeProvider(cryptoObj).future);
             order['clientSign'] = cryptoObj.sign(order['clientSign']);
             await ref.read(payTransferOrderProvider(order).future);
-            return await ref.read(getTransferOrderProvider(order['transferCode']).future);
+            final result = await ref.read(getTransferOrderProvider(order['transferCode']).future);
+            return result;
           } catch (e) {
             showToast('$e');
             return TransferPaymentResult.failed(orderId ?? data.user.id);

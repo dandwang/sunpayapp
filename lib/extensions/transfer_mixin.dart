@@ -387,6 +387,7 @@ class _RemarkInput extends ConsumerWidget with TransferMixin {
     return TextInputView(
       title: t.transfer.remark,
       placeholder: t.transfer.pRemark, 
+      maxLength: 50,
       onChanged: (text) {
         ref.read(remarkProvider.notifier).set(text);
       }

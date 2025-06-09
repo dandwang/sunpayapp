@@ -349,13 +349,34 @@ class ContactUsSheet extends StatelessWidget {
         ),
         const SizedBox(height: 15),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
-        CupertinoButton(
-          child: makeText(
-            '${t.customerService.call}(+012345678)',
-            color: Colors.blue[600],
-          ),
-          onPressed: () => onCall('+012345678'),
-        ),
+        Consumer(builder: (_, ref, child) {
+          final telNo = ref.watch(apiGetCustomerServiceTelNoProvider);
+            final child = switch (telNo) {
+              AsyncValue(isLoading: true) => const CupertinoActivityIndicator(
+                radius: 8,
+              ),
+              AsyncData(:final value) => Text(
+                '($value)',
+                style: const TextStyle().colored(Colors.blue[600]!),
+              ),
+              _ => const SizedBox(),
+            };
+          return CupertinoButton(
+            onPressed: telNo.value != null 
+              ? () => onCall(telNo.value!)
+              : null,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                makeText(
+                  t.customerService.call,
+                  color: Colors.blue[600],
+                ),
+                child
+              ],
+            ),
+          );
+        }),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
           child: makeText(t.customerService.chat, color: Colors.blue[600]),

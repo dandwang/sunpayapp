@@ -126,7 +126,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
                 ),
               ),
               Text(
-                data.user.id, 
+                data.user.name ?? data.user.id, 
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.text,
                   fontSize: 18,

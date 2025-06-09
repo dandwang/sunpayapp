@@ -238,7 +238,7 @@ class _AmountInput extends ConsumerWidget with _Providers {
       title: '购入金额',
       errorText: error.isEmpty ? null : error,
       placeholder: coinPair != null
-        ? '${coinPair.inAmountBase(coinPair.range[0])} ~ ${coinPair.inAmountBase(coinPair.range[1])}'
+        ? coinPair.limitAmount()
         : '输入金额',
       trailing: inCoin != null
         ? Padding(
@@ -299,7 +299,7 @@ class _Summary extends ConsumerWidget with _Providers {
         _SummaryTile(
           isPrimary: false, 
           title: '汇率: ', 
-          subtitle: coinPair?.exchangeCoinDisplay ?? '--',
+          subtitle: coinPair?.exchangeRateDisplay ?? '--',
         ),
         // const _SummaryTile(
         //   isPrimary: false, 
