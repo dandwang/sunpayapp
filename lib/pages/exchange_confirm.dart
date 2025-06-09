@@ -47,7 +47,7 @@ class _TopView extends StatelessWidget {
       children: [
         Image.asset('assets/exchange_confirm.png'),
         Text(
-          '你正在进行外汇兑换',
+          t.exchange.hintText,
           style: textTheme.bodyMedium?.copyWith(
             color: AppColors.text
           ),
@@ -60,7 +60,7 @@ class _TopView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '付款 ${data.outAmount}', 
+                '${t.exchange.loss} ${data.outAmount}', 
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.text,
                   fontSize: 20,
@@ -84,7 +84,7 @@ class _TopView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '获得: ${data.inAmount}', 
+                '${t.exchange.obtain}: ${data.inAmount}', 
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.primary,
                   fontSize: 20,

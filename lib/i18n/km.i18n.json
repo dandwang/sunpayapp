@@ -18,6 +18,26 @@
     "chat": "",
     "self": ""
   },
+  "exchange": {
+    "balance": "",
+    "debitAmount": "",
+    "fromCoin": "",
+    "hintText": "",
+    "lessBalance": "",
+    "limitAmount": "",
+    "loss": "",
+    "obtain": "",
+    "orderId": "",
+    "pAmount": "",
+    "rate": "",
+    "receivedAmount": "",
+    "selectCoin": "",
+    "self": "",
+    "taskId": "",
+    "toCoin": "",
+    "transactionDate": "",
+    "transferAmount": ""
+  },
   "forgetPassword": {
     "pPhoneNumber": "",
     "phoneNumber": "",

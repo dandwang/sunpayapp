@@ -18,6 +18,26 @@
     "chat": "联系客服",
     "self": "客服中心"
   },
+  "exchange": {
+    "balance": "余额",
+    "debitAmount": "借记金额",
+    "fromCoin": "付款币种",
+    "hintText": "你正在进行外汇兑换",
+    "lessBalance": "付款币种余额不足",
+    "limitAmount": "限额",
+    "loss": "付款",
+    "obtain": "获得",
+    "orderId": "交易ID",
+    "pAmount": "输入金额",
+    "rate": "汇率",
+    "receivedAmount": "购入金额",
+    "selectCoin": "选择币种",
+    "self": "兑汇",
+    "taskId": "账单号",
+    "toCoin": "购入币种",
+    "transactionDate": "交易日期",
+    "transferAmount": "支付金额"
+  },
   "forgetPassword": {
     "pPhoneNumber": "输入手机号",
     "phoneNumber": "手机号",

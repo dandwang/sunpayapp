@@ -58,7 +58,7 @@ class ExchangePage extends ConsumerWidget {
     };
     return Scaffold(
       appBar: AppBar(
-        title: const Text('兑汇'),
+        title: Text(t.exchange.self),
         backgroundColor: Colors.white,
       ),
       backgroundColor: Colors.white,
@@ -85,7 +85,7 @@ class _SelectInCoin extends ConsumerWidget with _Providers {
       ref.context, 
       builder: (_) {
         return ListTileSheet(
-          title: '选择币种',
+          title: t.exchange.selectCoin,
           items: coins.map((e) => e.to.currency).toSet().toList(),
           selectedItem: selectedCoin?.currency,
         );
@@ -107,7 +107,7 @@ class _SelectInCoin extends ConsumerWidget with _Providers {
       _ => null,
     };
     return SelectorView(
-      title: '购入币种',
+      title: t.exchange.toCoin,
       leading: assetName != null
         ? SizedBox(height: 25, child: Image.asset(assetName),)
         : null,
@@ -134,7 +134,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
       ref.context, 
       builder: (_) {
         return ListTileSheet(
-          title: '选择币种',
+          title: t.exchange.selectCoin,
           items: coins.map((e) => e.from.currency).toList(),
           selectedItem: selectedCoin?.currency,
         );
@@ -162,7 +162,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
       null => null,
       AsyncValue(isLoading: true) => const CupertinoActivityIndicator(radius: 8,),
       AsyncData(:final value) => Text(
-        '余额: $value ${coin!.currency}',
+        '${t.exchange.balance}: $value ${coin!.currency}',
         style: const TextStyle(color: AppColors.grey8F),
       ),
       AsyncValue() => IconButton(
@@ -176,7 +176,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
       alignment: Alignment.topRight,
       children: [
         SelectorView(
-          title: '付款币种',
+          title: t.exchange.fromCoin,
           leading: assetName != null
             ? SizedBox(height: 25, child: Image.asset(assetName),)
             : null,
@@ -223,11 +223,11 @@ class _AmountInput extends ConsumerWidget with _Providers {
       final max = coinPair.inAmountBase(coinPair.range[1]);
       final real = Decimal.parse(text); 
       if (real > Decimal.parse(toBalance)) {
-        ref.read(errorProvider.notifier).set('付款币种余额不足');
+        ref.read(errorProvider.notifier).set(t.exchange.lessBalance);
       } else if (Decimal.parse(text) < Decimal.parse(min)) {
-        ref.read(errorProvider.notifier).set('最低限额 $min ${inCoin?.currency}');
+        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${coinPair.limitAmount()} ${inCoin?.currency}');
       } else if (Decimal.parse(text) > Decimal.parse(max)) {
-        ref.read(errorProvider.notifier).set('最大限额 $max ${inCoin?.currency}');
+        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${coinPair.limitAmount()} ${inCoin?.currency}');
       } else {
         ref.read(errorProvider.notifier).set('');
       }
@@ -235,11 +235,11 @@ class _AmountInput extends ConsumerWidget with _Providers {
 
     final error = ref.watch(errorProvider);
     return TextInputView(
-      title: '购入金额',
+      title: t.exchange.receivedAmount,
       errorText: error.isEmpty ? null : error,
       placeholder: coinPair != null
         ? coinPair.limitAmount()
-        : '输入金额',
+        : t.exchange.pAmount,
       trailing: inCoin != null
         ? Padding(
             padding: const EdgeInsets.only(right: 10),
@@ -285,20 +285,20 @@ class _Summary extends ConsumerWidget with _Providers {
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('摘要', style: textTheme.bodyLarge,),
+        Text(t.common.summary, style: textTheme.bodyLarge,),
         _SummaryTile(
           isPrimary: false, 
-          title: 'Amount to Receive:', 
+          title: t.exchange.receivedAmount, 
           subtitle: receiveAmount
         ),
         _SummaryTile(
           isPrimary: false, 
-          title: 'Transfer Amount:', 
+          title: t.exchange.transferAmount, 
           subtitle: lossAmount
         ),
         _SummaryTile(
           isPrimary: false, 
-          title: '汇率: ', 
+          title: '${t.exchange.rate}: ', 
           subtitle: coinPair?.exchangeRateDisplay ?? '--',
         ),
         // const _SummaryTile(
@@ -308,7 +308,7 @@ class _Summary extends ConsumerWidget with _Providers {
         // ),
         _SummaryTile(
           isPrimary: true, 
-          title: 'Debit Amount:', 
+          title: t.exchange.debitAmount, 
           subtitle: lossAmount
         ),
       ],

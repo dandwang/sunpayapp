@@ -3,6 +3,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:sunpay/extensions/text_style.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/order.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -248,12 +249,12 @@ class ExchangePaymentResult extends PaymentResult {
 
   @override
   List<LabelValue> listTiles() => [
-    LabelValue('交易ID', orderId),
-    LabelValue('交易日期', DateFormat().format(dateTime ?? DateTime.now())),
-    LabelValue('账单号', billNo!),
-    LabelValue('购入金额', '$inAmount $inCoin'),
-    LabelValue('付款金额', '$outAmount $outCoin'),
-    LabelValue('汇率', rate!),
+    LabelValue(t.exchange.orderId, orderId),
+    LabelValue(t.exchange.transactionDate, DateFormat().format(dateTime ?? DateTime.now())),
+    LabelValue(t.exchange.taskId, billNo!),
+    LabelValue(t.exchange.receivedAmount, '$inAmount $inCoin'),
+    LabelValue(t.exchange.transferAmount, '$outAmount $outCoin'),
+    LabelValue(t.exchange.rate, rate!),
   ];
 
   @override
