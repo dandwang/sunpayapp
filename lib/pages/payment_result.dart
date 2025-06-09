@@ -10,7 +10,7 @@ import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/widgets/album.dart';
+import 'package:sunpay/widgets/saved_to_album.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/overlays.dart';
 

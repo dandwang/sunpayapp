@@ -54,7 +54,7 @@ class DailyBillTile extends StatelessWidget {
       List.generate(
         dailyBill.items.length,
         (i) => _tile(context, dailyBill.items[i]),
-      ).superJoin(const AppDivider()).toList();
+      ).joinAny(const AppDivider()).toList();
 
   Widget _tile(BuildContext context, BillItem bill) {
     final amountColor = switch (bill.direction) {

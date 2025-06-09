@@ -26,7 +26,7 @@ import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/coin.dart';
 import '../providers/me.dart';
-import 'album.dart';
+import 'saved_to_album.dart';
 import 'cupertino_keyboard.dart';
 import 'images.dart';
 import 'user.dart';
@@ -657,7 +657,7 @@ class PinCodeSheet extends ConsumerWidget {
             },
           ),
         )
-        .superJoin(_divider())
+        .joinAny(_divider())
         .toList();
   }
 

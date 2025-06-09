@@ -1,5 +1,5 @@
 extension IterableExtension<T> on Iterable<T> {
-  Iterable<T> superJoin(T separator) {
+  Iterable<T> joinAny(T separator) {
     final it = iterator;
     if (!it.moveNext()) return [];
 
