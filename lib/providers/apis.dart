@@ -13,6 +13,7 @@ import '../models/advertisement.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
 import '../models/paginations.dart';
+import '../models/receive_qrcode.dart';
 import '../models/user.dart';
 import 'dio.dart';
 
@@ -172,6 +173,26 @@ Future<String> apiGetBalance(Ref ref, String coin) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post('/user/balance', data: {'symbol': coin});
   return response.apiData['balance'];
+}
+
+/// 生成收款码
+@riverpod
+Future<String> apiGenerateReceiveQrcode(
+  Ref ref, {
+  required ReceiveQrcode qrcode,
+  String? amount,
+  String? symbol,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/user/create',
+    data: {
+      'codeType': qrcode.type,
+      if (amount != null) 'amount': amount,
+      if (symbol != null) 'currency': symbol,
+    },
+  );
+  return response.data['data'];
 }
 
 /// 查询用户是否存在

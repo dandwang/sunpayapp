@@ -34,7 +34,7 @@ enum AppRoute {
   exchangeConfirm,
   scanToPay,
   recharge,
-  khqr,
+  receiveQrcode,
 }
 
 enum AppRoutePathParameter { id, symbol }

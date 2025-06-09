@@ -5,7 +5,7 @@ import '../utils/logger.dart';
 
 part 'coin.g.dart';
 
-enum SelectedCoinClan { general, khqrReceive }
+enum SelectedCoinClan { general, receiveQrcode }
 
 @riverpod
 class SelectedCoin extends _$SelectedCoin {
@@ -13,7 +13,7 @@ class SelectedCoin extends _$SelectedCoin {
   Coin? build(SelectedCoinClan clan) {
     logRef(ref, 'SelectedCoinProvider $clan');
     return switch (clan) {
-      SelectedCoinClan.khqrReceive => Coin.usd,
+      SelectedCoinClan.receiveQrcode => Coin.usd,
       _ => null,
     };
   }

@@ -188,7 +188,7 @@ class _MainButtons extends ConsumerWidget {
             labelString: 'KHQR',
             spacing: spacing,
             onPressed: () {
-              context.goNamed(AppRoute.khqr.name);
+              context.goNamed(AppRoute.receiveQrcode.name);
             },
           ),
           ColumnButton(

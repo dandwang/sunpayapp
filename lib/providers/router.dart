@@ -31,7 +31,7 @@ import '../pages/change_avatar.dart';
 import '../pages/change_nickname.dart';
 import '../pages/phone_number.dart';
 import '../pages/home.dart';
-import '../pages/khqr.dart';
+import '../pages/receive_qrcode.dart';
 import '../pages/language_settings.dart';
 import '../pages/me.dart';
 import '../pages/profile_settings.dart';
@@ -186,7 +186,7 @@ List<BottomTabBar> _bottomTabBars = [
           path: '/${AppRoute.home.name}',
           builder: (context, state) => const HomePage(),
           routes: [
-            _khqrRoute,
+            _receiveQrcodeRoute,
             _transferRoute,
             _exchangeRoute,
             _rechargeRoute,
@@ -356,11 +356,11 @@ GoRoute _signRoute = GoRoute(
   ],
 );
 
-GoRoute _khqrRoute = GoRoute(
-  path: AppRoute.khqr.name,
-  name: AppRoute.khqr.name,
+GoRoute _receiveQrcodeRoute = GoRoute(
+  path: AppRoute.receiveQrcode.name,
+  name: AppRoute.receiveQrcode.name,
   parentNavigatorKey: rootNavigatorKey,
-  builder: (context, state) => const KhqrPage(),
+  builder: (context, state) => const ReceiveQrcodePage(),
 );
 
 GoRoute _transferRoute = GoRoute(

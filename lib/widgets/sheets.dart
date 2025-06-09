@@ -394,7 +394,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
   @override
   Widget build(BuildContext context) {
     final selectedCoin =
-        ref.watch(selectedCoinProvider(SelectedCoinClan.khqrReceive))!;
+        ref.watch(selectedCoinProvider(SelectedCoinClan.receiveQrcode))!;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [

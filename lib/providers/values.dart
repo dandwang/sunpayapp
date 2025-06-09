@@ -39,7 +39,7 @@ enum StringValueClan {
   pinCodeError,
   exchangeInCoin,
   exchangeOutCoin,
-  khqrReceiveAmount,
+  receiveQrcodeAmount,
   rechargeError,
   transferUser,
   transferAccountError,
