@@ -16,6 +16,7 @@ import 'package:sunpay/pages/transfer2bakong_wallet.dart';
 import 'package:sunpay/pages/transfer2sunpay.dart';
 import 'package:sunpay/pages/transfer_confirm.dart';
 import 'package:sunpay/pages/transfer_entry.dart';
+import 'package:sunpay/providers/values.dart';
 
 import '../common/utils/text.dart';
 import '../models/assets.dart';
@@ -51,6 +52,8 @@ import '../widgets/buttons.dart';
 import 'access_token.dart';
 
 part 'router.g.dart';
+
+var _homeCount = 0;
 
 @riverpod
 GoRouter router(Ref ref) {
@@ -108,6 +111,19 @@ GoRouter router(Ref ref) {
         branches: _bottomTabBars.map((e) => e.branch).toList(),
       ),
     ],
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+      if (location == '/${AppRoute.home.name}') {
+        if (_homeCount != 0) {
+          // refresh home
+          ref
+              .read(intValueProvider(IntValueClan.refreshHome).notifier)
+              .increase();
+        }
+        _homeCount++;
+      }
+      return null;
+    },
   );
 }
 

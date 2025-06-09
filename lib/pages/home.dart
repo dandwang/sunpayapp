@@ -68,6 +68,7 @@ class _Asset extends ConsumerWidget {
     final assetVisibleProvider = boolValueProvider(BoolValueClan.assetVisible);
     final assetVisible = ref.watch(assetVisibleProvider);
     final assetsInfo = ref.watch(apiGetAssetsInfoProvider).valueOrNull;
+    ref.watch(intValueProvider(IntValueClan.refreshHome));
     final titleColor = Colors.white.withAlpha(102);
     final usdTextColor = Colors.white.withAlpha(204);
     return Container(
@@ -154,7 +155,9 @@ class _Asset extends ConsumerWidget {
                     ],
                   ),
                   makeText(
-                    assetVisible ? '\$${assetsInfo?.displayedBalance ?? "--"}' : '******',
+                    assetVisible
+                        ? '\$${assetsInfo?.displayedBalance ?? "--"}'
+                        : '******',
                     color: Colors.white,
                     fontSize: 24,
                     weight: AppFontWeight.semiBold,
@@ -267,6 +270,7 @@ class _Banner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
+    ref.watch(intValueProvider(IntValueClan.refreshHome));
     return Container(
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),

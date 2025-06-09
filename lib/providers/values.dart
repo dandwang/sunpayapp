@@ -53,7 +53,7 @@ enum StringValueClan {
   passwordError,
 }
 
-enum IntValueClan { general, cardType }
+enum IntValueClan { general, cardType, refreshHome }
 
 enum BoolValueClan {
   general,

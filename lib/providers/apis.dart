@@ -83,6 +83,32 @@ Future<void> apiUpdateMyAvatar(Ref ref, {required String avatarUrl}) async {
 }
 
 @riverpod
+Future<void> apiUpdateMyPhoneNumber(
+  Ref ref, {
+  required String countryCode,
+  required String phoneNumber,
+}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post(
+    '/user/center/change/mobile',
+    data: {'mobileArea': countryCode, 'mobileNo': phoneNumber},
+  );
+}
+
+@riverpod
+Future<void> apiCheckPhoneNumber(
+  Ref ref, {
+  required String countryCode,
+  required String phoneNumber,
+}) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/user/center/check/phone',
+    data: {'mobileArea': countryCode, 'mobileNo': phoneNumber},
+  );
+}
+
+@riverpod
 Future<List<BillAsset>> apiGetAssetList(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/currency/assetInfoList');

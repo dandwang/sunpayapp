@@ -5,9 +5,11 @@ import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
 import '../common/utils/text.dart';
+import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/inputs.dart';
 import 'pin_code_verify.dart';
@@ -29,6 +31,12 @@ enum VerifyPhoneNumberReason {
     VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => '当前手机号',
     VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => '新手机号',
     VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => '手机号',
+  };
+
+  bool get readOnly => switch (this) {
+    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => true,
+    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => false,
+    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => true,
   };
 
   InputProvider get phoneNumberProvider => switch (this) {
@@ -53,7 +61,7 @@ enum VerifyPhoneNumberReason {
 
 class VerifyPhoneNumberPage extends ConsumerWidget {
   final VerifyPhoneNumberReason reason;
-  
+
   const VerifyPhoneNumberPage({super.key, required this.reason});
 
   @override
@@ -94,6 +102,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                               .changePhoneNumberVerifyNewPhoneNumber
                       ? ''
                       : me?.phoneNumber ?? '',
+              readOnly: reason.readOnly,
             ),
             Align(
               alignment: Alignment.centerRight,
@@ -106,6 +115,16 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
             ActionButton(
               text: '下一步',
               onPressed: () async {
+                if (reason ==
+                    VerifyPhoneNumberReason
+                        .changePhoneNumberVerifyNewPhoneNumber) {
+                  final passed = await _checkNewPhoneNumber(
+                    ref,
+                    countryCode,
+                    phoneNumber,
+                  );
+                  if (!passed) return;
+                }
                 final verificationCode = await showVerificationCodePage(
                   context,
                   telCode: countryCode,
@@ -127,6 +146,12 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                     // changePhoneNumber step 3: verify PIN code
                     final pinCode = await showPinCodeVerify(context);
                     if (pinCode == null) return;
+                    final succeeded = await _updatePhoneNumber(
+                      ref,
+                      countryCode,
+                      phoneNumber,
+                    );
+                    if (!succeeded) return;
                     final confirmed = await showAppDialog(
                       dissmissible: false,
                       closable: false,
@@ -150,5 +175,50 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<bool> _checkNewPhoneNumber(
+    WidgetRef ref,
+    String countryCode,
+    String phoneNumber,
+  ) async {
+    try {
+      showLoading();
+      await ref.read(
+        apiCheckPhoneNumberProvider(
+          countryCode: countryCode,
+          phoneNumber: phoneNumber,
+        ).future,
+      );
+      return true;
+    } catch (e) {
+      showErrorToast(e);
+      return false;
+    } finally {
+      hideLoading();
+    }
+  }
+
+  Future<bool> _updatePhoneNumber(
+    WidgetRef ref,
+    String countryCode,
+    String phoneNumber,
+  ) async {
+    try {
+      showLoading();
+      await ref.read(
+        apiUpdateMyPhoneNumberProvider(
+          countryCode: countryCode,
+          phoneNumber: phoneNumber,
+        ).future,
+      );
+      ref.read(meProvider.notifier).reload();
+      return true;
+    } catch (e) {
+      showErrorToast(e);
+      return false;
+    } finally {
+      hideLoading();
+    }
   }
 }

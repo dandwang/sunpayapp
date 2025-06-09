@@ -6,6 +6,7 @@ import 'package:sunpay/utils/overlays.dart';
 
 import '../common/utils/text.dart';
 import '../models/coin.dart';
+import '../models/user.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
@@ -15,19 +16,14 @@ import '../widgets/sheets.dart';
 import '../widgets/tiles.dart';
 
 final _coinProvider = selectedCoinProvider(SelectedCoinClan.khqrReceive);
-final _amountProvider = stringValueProvider(
-  StringValueClan.khqrReceiveAmount,
-);
-final _viewHiddenProvider = boolValueProvider(
-  BoolValueClan.receiveViewHidden,
-);
+final _amountProvider = stringValueProvider(StringValueClan.khqrReceiveAmount);
+final _viewHiddenProvider = boolValueProvider(BoolValueClan.receiveViewHidden);
 
 class KhqrPage extends ConsumerWidget {
   const KhqrPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
     final hidden = ref.watch(_viewHiddenProvider);
     return Scaffold(
       appBar: AppBar(title: Image.asset('assets/khqr_title.png')),
@@ -60,6 +56,7 @@ class _QrCode extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
     final selectedCoin = ref.watch(_coinProvider)!;
     final amount = ref.watch(_amountProvider);
     const alignment = Alignment.centerLeft;
@@ -91,28 +88,39 @@ class _QrCode extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(32, 16, 32, 4),
                   alignment: alignment,
-                  child: const Text('昵称'),
+                  child: Text(me?.nickname ?? ''),
                 ),
-                Container(
-                  padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
-                  alignment: alignment,
-                  child: Text.rich(
-                    TextSpan(
-                      text: amount.isEmpty ? '0' : amount,
-                      style: makeTextStyle(
-                        fontSize: 24,
-                        weight: AppFontWeight.bold,
-                      ),
-                      children: [
-                        const WidgetSpan(child:SizedBox(width: 4)),
-                        TextSpan(
-                          text: selectedCoin.symbol,
-                          style: makeTextStyle(
-                            size: AppFontSize.medium,
-                            weight: AppFontWeight.normal,
-                          ),
+                GestureDetector(
+                  onTap: () async {
+                    final amount = await showAppSheet<String>(
+                      context,
+                      builder: (_) => const InputNumberSheet(),
+                    );
+                    if (amount != null) {
+                      ref.read(_amountProvider.notifier).set(amount);
+                    }
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
+                    alignment: alignment,
+                    child: Text.rich(
+                      TextSpan(
+                        text: amount.isEmpty ? '0' : amount,
+                        style: makeTextStyle(
+                          fontSize: 24,
+                          weight: AppFontWeight.bold,
                         ),
-                      ],
+                        children: [
+                          const WidgetSpan(child: SizedBox(width: 4)),
+                          TextSpan(
+                            text: selectedCoin.symbol,
+                            style: makeTextStyle(
+                              size: AppFontSize.medium,
+                              weight: AppFontWeight.normal,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -156,6 +164,7 @@ class _ReceiveTo extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
     return Text.rich(
       textAlign: TextAlign.center,
       TextSpan(
@@ -165,9 +174,9 @@ class _ReceiveTo extends ConsumerWidget {
           weight: AppFontWeight.medium,
         ),
         children: [
-          const WidgetSpan(child:SizedBox(width: 4)),
+          const WidgetSpan(child: SizedBox(width: 4)),
           TextSpan(
-            text: '123 456 789',
+            text: me?.account ?? User.noAccount,
             style: makeTextStyle(color: AppColors.primary),
           ),
         ],
@@ -177,7 +186,7 @@ class _ReceiveTo extends ConsumerWidget {
 }
 
 class _CoinAmountButtons extends ConsumerWidget {
-  const _CoinAmountButtons({super.key});
+  const _CoinAmountButtons();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -209,7 +218,6 @@ class _CoinAmountButtons extends ConsumerWidget {
             onPressed: () async {
               final amount = await showAppSheet<String>(
                 context,
-                backgroundColor: Colors.white,
                 builder: (_) => const InputNumberSheet(),
               );
               if (amount != null) {

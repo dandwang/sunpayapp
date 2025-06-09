@@ -423,6 +423,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: CupertinoNumberKeyboard2(
+            showDot: true,
             onInput: (value) {
               _inputNumberNotifier.value =
                   '${_inputNumberNotifier.value}$value';

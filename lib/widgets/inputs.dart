@@ -148,6 +148,8 @@ class _InputWidgetState extends ConsumerState<InputText> {
           suffixIcon:
               _textEditingController.text.isEmpty
                   ? widget.suffixIcon
+                  : widget.readOnly
+                  ? null
                   : IconButton(
                     icon: const Icon(Icons.cancel_outlined),
                     color: Colors.grey[400],
@@ -190,11 +192,13 @@ class InputPhoneNumber extends ConsumerWidget {
   final StringValueProvider countryCodeProvider;
   final InputProvider phoneNumberProvider;
   final String initialPhoneNumber;
+  final bool readOnly;
   const InputPhoneNumber({
     super.key,
     required this.countryCodeProvider,
     required this.phoneNumberProvider,
     this.initialPhoneNumber = '',
+    this.readOnly = false,
   });
 
   @override
@@ -206,25 +210,28 @@ class InputPhoneNumber extends ConsumerWidget {
       backgroundColor: AppColors.backgroundInput,
       child: Row(
         children: [
-          GestureDetector(
-            onTap: () async {
-              final country = await showCountryPicker(
-                context: ref.context,
-                selectedCountry: countryCode,
-              );
-              if (country != null) {
-                ref.read(countryCodeProvider.notifier).set(country.code);
-              }
-            },
-            child: Row(
-              children: [
-                makeText('+$countryCode', size: AppFontSize.medium),
-                const Icon(
-                  Icons.keyboard_arrow_down,
-                  size: 18,
-                  color: AppColors.text,
-                ),
-              ],
+          AbsorbPointer(
+            absorbing: readOnly,
+            child: GestureDetector(
+              onTap: () async {
+                final country = await showCountryPicker(
+                  context: ref.context,
+                  selectedCountry: countryCode,
+                );
+                if (country != null) {
+                  ref.read(countryCodeProvider.notifier).set(country.code);
+                }
+              },
+              child: Row(
+                children: [
+                  makeText('+$countryCode', size: AppFontSize.medium),
+                  const Icon(
+                    Icons.keyboard_arrow_down,
+                    size: 18,
+                    color: AppColors.text,
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(width: 4),
@@ -234,6 +241,7 @@ class InputPhoneNumber extends ConsumerWidget {
               inputProvider: phoneNumberProvider,
               initialText: initialPhoneNumber,
               isDense: true,
+              readOnly: readOnly,
             ),
           ),
         ],
