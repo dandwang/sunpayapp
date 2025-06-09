@@ -1,10 +1,12 @@
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/coin.dart';
 import 'package:sunpay/utils/overlays.dart';
 
+import '../common/utils/file.dart';
 import '../common/utils/text.dart';
 import '../models/coin.dart';
 import '../models/receive_qrcode.dart';
@@ -14,6 +16,7 @@ import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
+import '../widgets/saved_to_album.dart';
 import '../widgets/sheets.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
@@ -40,7 +43,7 @@ class ReceiveQrcodePage extends ConsumerWidget {
             children: [
               const Text('使用此二维码收款', textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              const _QrCode(margin: EdgeInsets.symmetric(horizontal: 44)),
+              const _Qrcode(margin: EdgeInsets.symmetric(horizontal: 44)),
               const SizedBox(height: 16),
               const _ReceiveTo(),
               const SizedBox(height: 16),
@@ -55,23 +58,22 @@ class ReceiveQrcodePage extends ConsumerWidget {
   }
 }
 
-class _QrCode extends ConsumerWidget {
+class _Qrcode extends ConsumerWidget {
   final EdgeInsets? margin;
-  const _QrCode({this.margin});
+  const _Qrcode({this.margin});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     final coin = ref.watch(_coinProvider)!;
     final amount = ref.watch(_amountProvider);
-    final asyncValue = ref.watch(
+    final asyncQrcode = ref.watch(
       apiGenerateReceiveQrcodeProvider(
         qrcodeType: ReceiveQrcode.personal,
         amount: amount,
         symbol: coin.symbol,
       ),
     );
-    const alignment = Alignment.centerLeft;
     return Container(
       margin: margin,
       clipBehavior: Clip.hardEdge,
@@ -88,10 +90,7 @@ class _QrCode extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          SizedBox(
-            height: 50,
-            child: Image.asset('assets/receive_qr_title.png'),
-          ),
+          SizedBox(height: 50, child: SvgPicture.asset('assets/khqr.svg')),
           Material(
             color: Colors.white,
             clipBehavior: Clip.hardEdge,
@@ -102,7 +101,7 @@ class _QrCode extends ConsumerWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.fromLTRB(32, 16, 32, 4),
-                  alignment: alignment,
+                  alignment: Alignment.center,
                   child: Text(me?.nickname ?? ''),
                 ),
                 GestureDetector(
@@ -117,7 +116,7 @@ class _QrCode extends ConsumerWidget {
                   },
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
-                    alignment: alignment,
+                    alignment: Alignment.center,
                     child: Text.rich(
                       TextSpan(
                         text: amount.isEmpty ? '0' : amount,
@@ -144,8 +143,8 @@ class _QrCode extends ConsumerWidget {
                 const SizedBox(height: 40),
                 Stack(
                   children: [
-                    _qrcode(ref, asyncValue),
-                    if (!asyncValue.hasError && asyncValue.hasValue)
+                    _qrcodeSquare(ref, asyncQrcode),
+                    if (!asyncQrcode.hasError && asyncQrcode.hasValue)
                       Positioned.fill(
                         child: Center(
                           child: CircleAvatar(
@@ -169,30 +168,27 @@ class _QrCode extends ConsumerWidget {
       ),
     );
   }
+}
 
-  Widget _qrcode(WidgetRef ref, AsyncValue<String> asyncValue) {
-    const height = 210.0;
-    return switch (asyncValue) {
-      AsyncValue(isLoading: true) => const SizedBox(
-        height: height,
-        child: LoadingView(),
+Widget _qrcodeSquare(WidgetRef ref, AsyncValue<String> asyncQrcode) {
+  const height = 210.0;
+  return switch (asyncQrcode) {
+    AsyncLoading() => const SizedBox(height: height, child: LoadingView()),
+    AsyncData(value: final data) => BarcodeWidget(
+      barcode: Barcode.qrCode(),
+      data: data,
+      height: height,
+    ),
+    _ => SizedBox(
+      height: height,
+      child: ErrorView(
+        error: '网络错误',
+        onPressed: () {
+          ref.invalidate(apiGenerateReceiveQrcodeProvider);
+        },
       ),
-      AsyncData(value: final data) => BarcodeWidget(
-        barcode: Barcode.qrCode(),
-        data: data,
-        height: height,
-      ),
-      AsyncValue(:final error) => SizedBox(
-        height: height,
-        child: ErrorView(
-          error: error,
-          onPressed: () {
-            ref.invalidate(apiGenerateReceiveQrcodeProvider);
-          },
-        ),
-      ),
-    };
-  }
+    ),
+  };
 }
 
 class _ReceiveTo extends ConsumerWidget {
@@ -285,50 +281,86 @@ class _DownloadShareButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
+    final coin = ref.watch(_coinProvider)!;
+    final amount = ref.watch(_amountProvider);
+    final asyncValue = ref.watch(
+      apiGenerateReceiveQrcodeProvider(
+        qrcodeType: ReceiveQrcode.personal,
+        amount: amount,
+        symbol: coin.symbol,
+      ),
+    );
+    final enabled = me != null && !asyncValue.hasError && asyncValue.hasValue;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _button(
-            iconString: 'assets/receive_screenshot.png',
-            labelString: '截图',
-            onPressed: () async {
-              ref.read(_viewHiddenProvider.notifier).set(true);
-              showOverlay(
-                Center(
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 16),
-                    padding: const EdgeInsets.all(16),
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(
-                          'assets/receive_screenshot_focus.png',
-                        ),
-                        fit: BoxFit.fill,
-                      ),
-                    ),
-                    child: const Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [_QrCode()],
-                    ),
-                  ),
-                ),
-              );
-              await Future.delayed(const Duration(milliseconds: 3000));
-              hideOverlay();
-              ref.read(_viewHiddenProvider.notifier).set(false);
-            },
-          ),
+          // _button(
+          //   iconString: 'assets/receive_screenshot.png',
+          //   labelString: '截图',
+          //   onPressed:
+          //       enabled
+          //           ? () async {
+          //             ref.read(_viewHiddenProvider.notifier).set(true);
+          //             showOverlay(
+          //               Center(
+          //                 child: Container(
+          //                   margin: const EdgeInsets.symmetric(horizontal: 16),
+          //                   padding: const EdgeInsets.all(16),
+          //                   decoration: const BoxDecoration(
+          //                     image: DecorationImage(
+          //                       image: AssetImage(
+          //                         'assets/receive_screenshot_focus.png',
+          //                       ),
+          //                       fit: BoxFit.fill,
+          //                     ),
+          //                   ),
+          //                   child: const Column(
+          //                     mainAxisSize: MainAxisSize.min,
+          //                     children: [_Qrcode()],
+          //                   ),
+          //                 ),
+          //               ),
+          //             );
+          //             await Future.delayed(const Duration(milliseconds: 3000));
+          //             hideOverlay();
+          //             ref.read(_viewHiddenProvider.notifier).set(false);
+          //           }
+          //           : null,
+          // ),
           _button(
             iconString: 'assets/receive_download.png',
             labelString: '下载',
-            onPressed: () {},
+            onPressed:
+                enabled
+                    ? () async {
+                      await _download(
+                        context,
+                        me: me,
+                        symbol: coin.symbol,
+                        amount: amount,
+                        uri: asyncValue.requireValue,
+                      );
+                    }
+                    : null,
           ),
           _button(
             iconString: 'assets/receive_share.png',
             labelString: '分享',
-            onPressed: () {},
+            onPressed:
+                enabled
+                    ? () async {
+                      await _share(
+                        context,
+                        me: me,
+                        symbol: coin.symbol,
+                        amount: amount,
+                        uri: asyncValue.requireValue,
+                      );
+                    }
+                    : null,
           ),
         ],
       ),
@@ -347,4 +379,68 @@ class _DownloadShareButtons extends ConsumerWidget {
       label: makeText(labelString, color: AppColors.text2),
     ),
   );
+
+  Future<void> _download(
+    BuildContext context, {
+    required User me,
+    required String symbol,
+    required String amount,
+    required String uri,
+  }) async {
+    try {
+      // show widget
+      final widget = AlbumReceiveQrcode(
+        me: me,
+        symbol: symbol,
+        amount: amount,
+        uri: uri,
+      );
+      showOverlay(
+        Container(
+          padding: const EdgeInsets.all(44),
+          alignment: Alignment.center,
+          child: widget,
+        ),
+      );
+      await Future.delayed(const Duration(milliseconds: 3000));
+      hideOverlay();
+      // save widget to album
+      showLoading();
+      await saveWidgeteToFile(
+        context,
+        widget,
+        'qrcode_download',
+        saveToAlbum: true,
+      );
+      hideLoading();
+      showToast('已保存至相册');
+    } catch (e) {
+      showErrorToast(e);
+    } finally {
+      hideLoading();
+    }
+  }
+
+  Future<void> _share(
+    BuildContext context, {
+    required User me,
+    required String symbol,
+    required String amount,
+    required String uri,
+  }) async {
+    try {
+      showLoading();
+      final file = await saveWidgeteToFile(
+        context,
+        AlbumReceiveQrcode(me: me, symbol: symbol, amount: amount, uri: uri),
+        'qrcode_download',
+      );
+      hideLoading();
+      await shareFile(file);
+    } catch (e) {
+      showErrorToast(e);
+    } finally {
+      hideLoading();
+    }
+  }
 }
