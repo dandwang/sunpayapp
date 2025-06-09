@@ -14,6 +14,7 @@ import '../models/user.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/saved_to_album.dart';
@@ -397,13 +398,16 @@ class _DownloadShareButtons extends ConsumerWidget {
       );
       showOverlay(
         Container(
-          padding: const EdgeInsets.all(44),
           alignment: Alignment.center,
+          transformAlignment: Alignment.center,
+          transform: Matrix4.identity().scaled(0.8, 0.8),
           child: widget,
         ),
       );
-      await Future.delayed(const Duration(milliseconds: 3000));
+      await Future.delayed(overlayAnimationWaitingDuration);
+      await Future.delayed(const Duration(milliseconds: 500));
       hideOverlay();
+      await Future.delayed(overlayAnimationWaitingDuration);
       // save widget to album
       showLoading();
       await saveWidgeteToFile(

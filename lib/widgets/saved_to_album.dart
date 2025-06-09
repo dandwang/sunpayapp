@@ -92,7 +92,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                 const SizedBox(height: 56),
                 SvgPicture.asset('assets/sunpay.svg'),
                 const SizedBox(height: 36),
-                const Text('Scan. Pay. Done'),
+                makeText('扫码. 支付. 完成', size: AppFontSize.medium),
                 const SizedBox(height: 16),
                 FractionallySizedBox(
                   widthFactor: 0.5,
@@ -102,7 +102,9 @@ class AlbumReceiveQrcode extends StatelessWidget {
                       padding: const EdgeInsets.all(16),
                       decoration: const BoxDecoration(
                         image: DecorationImage(
-                          image: AssetImage('assets/receive_download_focus.png'),
+                          image: AssetImage(
+                            'assets/receive_download_focus.png',
+                          ),
                           fit: BoxFit.fill,
                         ),
                       ),

@@ -101,9 +101,9 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
 Widget _overlay({required Widget child}) => GlobalLoaderOverlay(
   overlayWidgetBuilder: (_) => const LoadingOverlay(),
-  overlayColor: Colors.black26,
-  duration: const Duration(milliseconds: 300),
-  reverseDuration: const Duration(milliseconds: 300),
+  overlayColor: Colors.black38,
+  duration: overlayAnimationDuration,
+  reverseDuration: overlayAnimationDuration,
   child: child,
 );
 
