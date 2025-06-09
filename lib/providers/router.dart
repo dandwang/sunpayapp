@@ -19,6 +19,7 @@ import 'package:sunpay/pages/transfer_entry.dart';
 import 'package:sunpay/providers/values.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/web.dart';
 import '../pages/change_password.dart';
@@ -108,7 +109,7 @@ GoRouter router(Ref ref) {
               floatingActionButtonLocation:
                   FloatingActionButtonLocation.centerDocked,
             ),
-        branches: _bottomTabBars.map((e) => e.branch).toList(),
+        branches: _branches,
       ),
     ],
     redirect: (context, state) {
@@ -133,7 +134,10 @@ class _BottomAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bars = List.generate(_bottomTabBars.length, (int i) => _bar(i));
+    final bars = List.generate(
+      _barItems(context).length,
+      (int i) => _bar(context, i),
+    );
     bars.insert(bars.length >> 1, centerPlaceholder());
     return BottomAppBar(
       height: 56,
@@ -147,15 +151,15 @@ class _BottomAppBar extends StatelessWidget {
   Widget centerPlaceholder() =>
       const Expanded(flex: 1, child: SizedBox.expand());
 
-  Widget _bar(int index) {
-    final bar = _bottomTabBars[index];
+  Widget _bar(BuildContext context, int index) {
+    final barItem = _barItems(context)[index];
     final selected = index == navigationShell.currentIndex;
     return Expanded(
       flex: 2,
       child: ColumnButton(
-        icon: selected ? bar.item.activeIcon : bar.item.icon,
+        icon: selected ? barItem.activeIcon : barItem.icon,
         label: makeText(
-          bar.item.label!,
+          barItem.label!,
           color: selected ? AppColors.primary : AppColors.text2,
           fontSize: 10,
         ),
@@ -169,171 +173,163 @@ class _BottomAppBar extends StatelessWidget {
   }
 }
 
-typedef BottomTabBar =
-    ({BottomNavigationBarItem item, StatefulShellBranch branch});
+List<BottomNavigationBarItem> _barItems(BuildContext context) => [
+  BottomNavigationBarItem(
+    icon: Image.asset('assets/nav_home.png'),
+    activeIcon: Image.asset('assets/nav_home_selected.png'),
+    label: context.t.navigationBar.home,
+  ),
+  BottomNavigationBarItem(
+    icon: Image.asset('assets/nav_card.png'),
+    activeIcon: Image.asset('assets/nav_card_selected.png'),
+    label: context.t.navigationBar.card,
+  ),
+  BottomNavigationBarItem(
+    icon: Image.asset('assets/nav_bill.png'),
+    activeIcon: Image.asset('assets/nav_bill_selected.png'),
+    label: context.t.navigationBar.bill,
+  ),
+  BottomNavigationBarItem(
+    icon: Image.asset('assets/nav_me.png'),
+    activeIcon: Image.asset('assets/nav_me_selected.png'),
+    label: context.t.navigationBar.me,
+  ),
+];
 
-List<BottomTabBar> _bottomTabBars = [
-  (
-    item: BottomNavigationBarItem(
-      icon: Image.asset('assets/nav_home.png'),
-      activeIcon: Image.asset('assets/nav_home_selected.png'),
-      label: '首页',
-    ),
-    branch: StatefulShellBranch(
-      routes: [
-        GoRoute(
-          name: AppRoute.home.name,
-          path: '/${AppRoute.home.name}',
-          builder: (context, state) => const HomePage(),
-          routes: [
-            _receiveQrcodeRoute,
-            _transferRoute,
-            _exchangeRoute,
-            _rechargeRoute,
-            GoRoute(
-              path: AppRoute.paymentResult.name,
-              name: AppRoute.paymentResult.name,
-              parentNavigatorKey: rootNavigatorKey,
-              builder:
-                  (_, state) =>
-                      PaymentResultPage(data: state.extra as PaymentResult),
-            ),
-            GoRoute(
-              path: AppRoute.assetList.name,
-              name: AppRoute.assetList.name,
-              parentNavigatorKey: rootNavigatorKey,
-              builder: (_, state) => const AssetListPage(),
-            ),
-          ],
-        ),
-      ],
-    ),
+List<StatefulShellBranch> _branches = [
+  StatefulShellBranch(
+    routes: [
+      GoRoute(
+        name: AppRoute.home.name,
+        path: '/${AppRoute.home.name}',
+        builder: (context, state) => const HomePage(),
+        routes: [
+          _receiveQrcodeRoute,
+          _transferRoute,
+          _exchangeRoute,
+          _rechargeRoute,
+          GoRoute(
+            path: AppRoute.paymentResult.name,
+            name: AppRoute.paymentResult.name,
+            parentNavigatorKey: rootNavigatorKey,
+            builder:
+                (_, state) =>
+                    PaymentResultPage(data: state.extra as PaymentResult),
+          ),
+          GoRoute(
+            path: AppRoute.assetList.name,
+            name: AppRoute.assetList.name,
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (_, state) => const AssetListPage(),
+          ),
+        ],
+      ),
+    ],
   ),
-  (
-    item: BottomNavigationBarItem(
-      icon: Image.asset('assets/nav_card.png'),
-      activeIcon: Image.asset('assets/nav_card_selected.png'),
-      label: '卡片',
-    ),
-    branch: StatefulShellBranch(
-      routes: [
-        GoRoute(
-          name: AppRoute.cards.name,
-          path: '/${AppRoute.cards.name}',
-          builder: (context, state) => const CardsPage(),
-        ),
-      ],
-    ),
+  StatefulShellBranch(
+    routes: [
+      GoRoute(
+        name: AppRoute.cards.name,
+        path: '/${AppRoute.cards.name}',
+        builder: (context, state) => const CardsPage(),
+      ),
+    ],
   ),
-  (
-    item: BottomNavigationBarItem(
-      icon: Image.asset('assets/nav_bill.png'),
-      activeIcon: Image.asset('assets/nav_bill_selected.png'),
-      label: '账单',
-    ),
-    branch: StatefulShellBranch(
-      routes: [
-        GoRoute(
-          name: AppRoute.billList.name,
-          path: '/${AppRoute.billList.name}',
-          builder: (context, state) => const BillListPage(),
-        ),
-      ],
-    ),
+  StatefulShellBranch(
+    routes: [
+      GoRoute(
+        name: AppRoute.billList.name,
+        path: '/${AppRoute.billList.name}',
+        builder: (context, state) => const BillListPage(),
+      ),
+    ],
   ),
-  (
-    item: BottomNavigationBarItem(
-      icon: Image.asset('assets/nav_me.png'),
-      activeIcon: Image.asset('assets/nav_me_selected.png'),
-      label: '我的',
-    ),
-    branch: StatefulShellBranch(
-      routes: [
-        GoRoute(
-          name: AppRoute.me.name,
-          path: '/${AppRoute.me.name}',
-          builder: (context, state) => const MePage(),
-          routes: [
-            GoRoute(
-              parentNavigatorKey: rootNavigatorKey,
-              name: AppRoute.profileSettings.name,
-              path: '/${AppRoute.profileSettings.name}',
-              builder: (context, state) => const ProfileSettingsPage(),
-              routes: [
-                GoRoute(
-                  parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.changeAvatar.name,
-                  path: '/${AppRoute.changeAvatar.name}',
-                  builder: (context, state) => const ChangeAvatarPage(),
-                ),
-                GoRoute(
-                  parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.changeNickname.name,
-                  path: '/${AppRoute.changeNickname.name}',
-                  builder: (context, state) => const ChangeNicknamePage(),
-                ),
-                GoRoute(
-                  parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.phoneNumber.name,
-                  path: '/${AppRoute.phoneNumber.name}',
-                  builder: (context, state) => PhoneNumberPage(),
-                  routes: [
-                    GoRoute(
-                      parentNavigatorKey: rootNavigatorKey,
-                      name: AppRoute.verifyPhoneNumber.name,
-                      path: '/${AppRoute.verifyPhoneNumber.name}',
-                      builder:
-                          (context, state) => VerifyPhoneNumberPage(
-                            reason: state.extra as VerifyPhoneNumberReason,
-                          ),
+  StatefulShellBranch(
+    routes: [
+      GoRoute(
+        name: AppRoute.me.name,
+        path: '/${AppRoute.me.name}',
+        builder: (context, state) => const MePage(),
+        routes: [
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.profileSettings.name,
+            path: '/${AppRoute.profileSettings.name}',
+            builder: (context, state) => const ProfileSettingsPage(),
+            routes: [
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                name: AppRoute.changeAvatar.name,
+                path: '/${AppRoute.changeAvatar.name}',
+                builder: (context, state) => const ChangeAvatarPage(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                name: AppRoute.changeNickname.name,
+                path: '/${AppRoute.changeNickname.name}',
+                builder: (context, state) => const ChangeNicknamePage(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                name: AppRoute.phoneNumber.name,
+                path: '/${AppRoute.phoneNumber.name}',
+                builder: (context, state) => PhoneNumberPage(),
+                routes: [
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    name: AppRoute.verifyPhoneNumber.name,
+                    path: '/${AppRoute.verifyPhoneNumber.name}',
+                    builder:
+                        (context, state) => VerifyPhoneNumberPage(
+                          reason: state.extra as VerifyPhoneNumberReason,
+                        ),
+                  ),
+                ],
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                name: AppRoute.verifyPassword.name,
+                path: '/${AppRoute.verifyPassword.name}',
+                builder:
+                    (context, state) => VerifyPasswordPage(
+                      reason: state.extra as VerifyPasswordReason,
                     ),
-                  ],
-                ),
-                GoRoute(
-                  parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.verifyPassword.name,
-                  path: '/${AppRoute.verifyPassword.name}',
-                  builder:
-                      (context, state) => VerifyPasswordPage(
-                        reason: state.extra as VerifyPasswordReason,
-                      ),
-                ),
-                GoRoute(
-                  parentNavigatorKey: rootNavigatorKey,
-                  name: AppRoute.setPassword.name,
-                  path: '/${AppRoute.setPassword.name}',
-                  builder: (context, state) => SetPasswordPage(),
-                ),
-              ],
-            ),
-            GoRoute(
-              parentNavigatorKey: rootNavigatorKey,
-              name: AppRoute.securitySettings.name,
-              path: '/${AppRoute.securitySettings.name}',
-              builder: (context, state) => const SecuritySettingsPage(),
-            ),
-            GoRoute(
-              parentNavigatorKey: rootNavigatorKey,
-              name: AppRoute.languageSettings.name,
-              path: '/${AppRoute.languageSettings.name}',
-              builder: (context, state) => const LanguageSettingsPage(),
-            ),
-            GoRoute(
-              parentNavigatorKey: rootNavigatorKey,
-              name: AppRoute.contactUs.name,
-              path: '/${AppRoute.contactUs.name}',
-              builder: (context, state) => const ContactUsPage(),
-            ),
-            GoRoute(
-              parentNavigatorKey: rootNavigatorKey,
-              name: AppRoute.settings.name,
-              path: '/${AppRoute.settings.name}',
-              builder: (context, state) => const SettingsPage(),
-            ),
-          ],
-        ),
-      ],
-    ),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                name: AppRoute.setPassword.name,
+                path: '/${AppRoute.setPassword.name}',
+                builder: (context, state) => SetPasswordPage(),
+              ),
+            ],
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.securitySettings.name,
+            path: '/${AppRoute.securitySettings.name}',
+            builder: (context, state) => const SecuritySettingsPage(),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.languageSettings.name,
+            path: '/${AppRoute.languageSettings.name}',
+            builder: (context, state) => const LanguageSettingsPage(),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.contactUs.name,
+            path: '/${AppRoute.contactUs.name}',
+            builder: (context, state) => const ContactUsPage(),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.settings.name,
+            path: '/${AppRoute.settings.name}',
+            builder: (context, state) => const SettingsPage(),
+          ),
+        ],
+      ),
+    ],
   ),
 ];
 

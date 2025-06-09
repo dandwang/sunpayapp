@@ -70,6 +70,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     // The following providers should be alive through the app lifecycle
     ref.listen(localeProvider, (_, asyncLocale) {
       if (asyncLocale.valueOrNull case final locale?) {
+        logger.i('locale => $locale');
         Jiffy.setLocale(locale.languageCode);
         // Jiffy.setLocale('en_US');
       }

@@ -7,6 +7,7 @@ import 'package:sunpay/models/order.dart';
 import 'package:sunpay/utils/colors.dart';
 
 import '../common/json_converters.dart';
+import '../i18n/strings.g.dart';
 
 part 'bill.freezed.dart';
 part 'bill.g.dart';
@@ -52,13 +53,7 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
   factory BillItem.fromJson(Map<String, dynamic> json) =>
       _$BillItemFromJson(json);
 
-  String get title => switch (subType) {
-    'MOBILE_RECHARGE' => '充值',
-    'TRANSFER_IN' => '转入',
-    'TRANSFER_OUT' => '转出',
-    'EXCHANGE_SUB' => '兑汇',
-    _ => '',
-  };
+  String get title => t.bill.types[subType]!;
 
   // 0 in, 1 out, 2 inout
   TxDirection get direction => switch (subType) {

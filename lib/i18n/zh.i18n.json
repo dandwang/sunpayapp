@@ -1,5 +1,6 @@
 {
   "bill": {
+    "self": "",
     "status(map)": {
       "bill_ap_recharge_exception": "充值失败",
       "bill_ap_recharge_failed": "充值失败",
