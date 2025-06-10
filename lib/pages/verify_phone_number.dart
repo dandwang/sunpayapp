@@ -25,15 +25,15 @@ enum VerifyPhoneNumberReason {
   changePinCodeVerifyPhoneNumber;
 
   String get title => switch (this) {
-    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => '修改手机号',
-    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => '修改手机号',
-    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => '修改PIN码',
+    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => t.phone.change,
+    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => t.phone.change,
+    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => t.pin.change,
   };
 
   String get description => switch (this) {
-    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => '当前手机号',
-    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => '新手机号',
-    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => '手机号',
+    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => t.phone.current,
+    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => t.phone.anew,
+    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => t.phone.self,
   };
 
   bool get readOnly => switch (this) {
@@ -80,7 +80,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 62),
-            makeText('验证手机号', fontSize: 28, weight: AppFontWeight.medium),
+            makeText(t.phone.verify, fontSize: 28, weight: AppFontWeight.medium),
             const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerLeft,
@@ -118,7 +118,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
             ),
             const SizedBox(height: 36),
             ActionButton(
-              text: '下一步',
+              text: t.common.next,
               onPressed: () async {
                 if (reason ==
                     VerifyPhoneNumberReason
@@ -161,8 +161,8 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                       dissmissible: false,
                       closable: false,
                       isFilledButton: false,
-                      titleText: '提示',
-                      contentText: '成功修改手机号，请使用新的手机号登录',
+                      titleText: t.common.tips,
+                      contentText: t.phone.changeSucceeded,
                     );
                     if (confirmed ?? false) {
                       ref.read(meProvider.notifier).logout();

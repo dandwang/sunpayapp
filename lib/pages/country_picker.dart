@@ -204,7 +204,7 @@ class _FailedWidget extends ConsumerWidget {
         Image.asset('assets/empty_box.png'),
         const SizedBox(height: 5),
         Text(
-          t.common.networkError,
+          t.error.common.network,
           style: const TextStyle(color: AppColors.grey8F),
         ),
         FilledButton(

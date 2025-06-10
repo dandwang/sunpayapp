@@ -7,6 +7,7 @@ import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/sheets.dart';
 
+import '../i18n/strings.g.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'pin_code_verify.dart';
@@ -19,7 +20,7 @@ class SecuritySettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authType = ref.watch(pinCodeAuthTypeProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('安全')),
+      appBar: AppBar(title: Text(t.me.security)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
@@ -30,7 +31,7 @@ class SecuritySettingsPage extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    titleText: '更改登录密码',
+                    titleText: t.password.change,
                     hasDetail: true,
                     onTap: () async {
                       final pinCode = await showPinCodeVerify(context);
@@ -43,7 +44,7 @@ class SecuritySettingsPage extends ConsumerWidget {
                   ),
                   _divider,
                   AppListTile(
-                    titleText: '修改PIN码',
+                    titleText: t.pin.change,
                     hasDetail: true,
                     onTap: () async {
                       context.pushNamed(
@@ -56,7 +57,7 @@ class SecuritySettingsPage extends ConsumerWidget {
                   ),
                   _divider,
                   AppListTile(
-                    titleText: 'PIN过期时间',
+                    titleText: t.pin.authTime.self,
                     trailingText: authType.description,
                     hasDetail: true,
                     onTap: () {

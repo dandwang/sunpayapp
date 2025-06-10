@@ -177,22 +177,22 @@ List<BottomNavigationBarItem> _barItems(BuildContext context) => [
   BottomNavigationBarItem(
     icon: Image.asset('assets/nav_home.png'),
     activeIcon: Image.asset('assets/nav_home_selected.png'),
-    label: context.t.navigationBar.home,
+    label: context.t.home.self,
   ),
   BottomNavigationBarItem(
     icon: Image.asset('assets/nav_card.png'),
     activeIcon: Image.asset('assets/nav_card_selected.png'),
-    label: context.t.navigationBar.card,
+    label: context.t.card.self,
   ),
   BottomNavigationBarItem(
     icon: Image.asset('assets/nav_bill.png'),
     activeIcon: Image.asset('assets/nav_bill_selected.png'),
-    label: context.t.navigationBar.bill,
+    label: context.t.bill.self,
   ),
   BottomNavigationBarItem(
     icon: Image.asset('assets/nav_me.png'),
     activeIcon: Image.asset('assets/nav_me_selected.png'),
-    label: context.t.navigationBar.me,
+    label: context.t.me.self,
   ),
 ];
 

@@ -9,9 +9,12 @@ import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
+import '../utils/sheets.dart';
 import '../widgets/inputs.dart';
+import '../widgets/sheets.dart';
 import 'set_pin_code.dart';
 
 enum VerifyPasswordReason {
@@ -19,8 +22,8 @@ enum VerifyPasswordReason {
   changePinCode;
 
   String get title => switch (this) {
-    VerifyPasswordReason.changePassword => '修改密码',
-    VerifyPasswordReason.changePinCode => '修改PIN码',
+    VerifyPasswordReason.changePassword => t.password.change,
+    VerifyPasswordReason.changePinCode => t.pin.change,
   };
 
   InputProvider get passwordProvider => switch (this) {
@@ -57,7 +60,11 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 62),
-            makeText('验证登录密码', fontSize: 28, weight: AppFontWeight.medium),
+            makeText(
+              t.password.verify,
+              fontSize: 28,
+              weight: AppFontWeight.medium,
+            ),
             const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerLeft,
@@ -71,7 +78,7 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
               ),
             ),
             const SizedBox(height: 36),
-            makeText('当前密码', size: AppFontSize.mediumLarge),
+            makeText(t.password.current, size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             BoxWrapper(
               backgroundColor: AppColors.backgroundInput,
@@ -108,13 +115,15 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
-                child: makeText('忘记密码?', color: AppColors.blue),
-                onPressed: () {},
+                child: makeText(t.password.forget, color: AppColors.blue),
+                onPressed: () {
+                  showAppSheet(context, builder: (_) => const ContactUsSheet());
+                },
               ),
             ),
             const SizedBox(height: 48),
             ActionButton(
-              text: '下一步',
+              text: t.common.next,
               onPressed: () async {
                 final passed = await _checkPassword(ref, password);
                 if (!passed) return;
@@ -124,7 +133,7 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
                   case VerifyPasswordReason.changePinCode:
                     final succeeded = await showPinCodeSetting(context);
                     if (succeeded ?? false) {
-                      showToast('修改PIN码成功');
+                      showToast(t.common.xxxSucceeded(xxx: t.pin.change));
                       ref.context.goNamed(AppRoute.home.name);
                     }
                 }

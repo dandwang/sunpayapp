@@ -1,4 +1,8 @@
 {
+  "asset": {
+    "convertedBalance": "",
+    "self": ""
+  },
   "bill": {
     "self": "Bills",
     "status(map)": {
@@ -256,11 +260,13 @@
       "WATER": "Water Bill - Payment"
     }
   },
+  "card": {
+    "self": ""
+  },
   "common": {
     "confirm": "Confirm",
     "contactUs": "Contact Us",
     "done": "Done",
-    "networkError": "Network error",
     "next": "Next",
     "ok": "OK",
     "option": "Option",
@@ -268,12 +274,24 @@
     "search": "Search",
     "select": "Select",
     "submit": "Submit",
-    "summary": "Summary"
+    "summary": "Summary",
+    "tips": "",
+    "xxxFailed": "$xxx Failed",
+    "xxxSucceeded": "$xxx Succeeded"
   },
   "customerService": {
     "call": "Call Us",
     "chat": "Support Chat",
     "self": ""
+  },
+  "error": {
+    "common": {
+      "network": ""
+    },
+    "password": {
+      "length": "",
+      "mismatch": ""
+    }
   },
   "exchange": {
     "balance": "",
@@ -295,10 +313,19 @@
     "transactionDate": "",
     "transferAmount": ""
   },
+  "favorite": {
+    "self": ""
+  },
   "forgetPassword": {
     "pPhoneNumber": "Enter phone number",
     "phoneNumber": "Phone Number",
     "title": "Input your phone number"
+  },
+  "home": {
+    "mobileRecharge": "",
+    "recharge": "",
+    "self": "",
+    "service": ""
   },
   "kyc": {
     "benefit": "",
@@ -352,11 +379,43 @@
     "vi": "Vietnamese",
     "zh": "Simplified Chinese"
   },
-  "navigationBar": {
-    "bill": "Bills",
-    "card": "Cards",
-    "home": "Home",
-    "me": "Me"
+  "me": {
+    "contactUs": "",
+    "kyc": "",
+    "language": "",
+    "security": "",
+    "self": "",
+    "settings": ""
+  },
+  "password": {
+    "anew": "",
+    "change": "",
+    "changeSucceeded": "",
+    "confirm": "",
+    "current": "",
+    "forget": "",
+    "newHint": "",
+    "verify": ""
+  },
+  "phone": {
+    "anew": "",
+    "change": "",
+    "changeHint": "",
+    "changeSucceeded": "",
+    "current": "",
+    "self": "",
+    "verify": ""
+  },
+  "pin": {
+    "authTime": {
+      "first": "",
+      "second": "",
+      "self": "",
+      "set": "",
+      "third": ""
+    },
+    "change": "",
+    "verify": ""
   },
   "pinCodeTwice": {
     "confirmTitle": "Confirm PIN Code",

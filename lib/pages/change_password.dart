@@ -8,6 +8,7 @@ import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
@@ -31,7 +32,11 @@ class SetPasswordPage extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 62),
-            makeText('修改密码', fontSize: 28, weight: AppFontWeight.medium),
+            makeText(
+              t.password.change,
+              fontSize: 28,
+              weight: AppFontWeight.medium,
+            ),
             const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerLeft,
@@ -45,9 +50,9 @@ class SetPasswordPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            makeText('请设置新的登录密码，长度必须大于等于8位', size: AppFontSize.mediumLarge),
+            makeText(t.password.newHint, size: AppFontSize.mediumLarge),
             const SizedBox(height: 36),
-            makeText('新的登录密码', size: AppFontSize.mediumLarge),
+            makeText(t.password.anew, size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             BoxWrapper(
               backgroundColor: AppColors.backgroundInput,
@@ -59,11 +64,9 @@ class SetPasswordPage extends ConsumerWidget {
                       Expanded(
                         child: InputText(
                           inputProvider: _passwordProvider,
-                          isDense: true,
+                          isDense: _isDense,
                           obscureText: !showPlainPassword,
-                          suffixIconConstraints: const BoxConstraints.tightFor(
-                            width: 32,
-                          ),
+                          suffixIconConstraints: _suffixIconConstraints,
                         ),
                       ),
                       IconButton(
@@ -82,7 +85,7 @@ class SetPasswordPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 24),
-            makeText('再次确认密码', size: AppFontSize.mediumLarge),
+            makeText(t.password.confirm, size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             BoxWrapper(
               backgroundColor: AppColors.backgroundInput,
@@ -94,11 +97,9 @@ class SetPasswordPage extends ConsumerWidget {
                       Expanded(
                         child: InputText(
                           inputProvider: _confirmedPasswordProvider,
-                          isDense: true,
+                          isDense: _isDense,
                           obscureText: !showPlainPassword,
-                          suffixIconConstraints: const BoxConstraints.tightFor(
-                            width: 32,
-                          ),
+                          suffixIconConstraints: _suffixIconConstraints,
                         ),
                       ),
                       IconButton(
@@ -119,20 +120,16 @@ class SetPasswordPage extends ConsumerWidget {
             ),
             const SizedBox(height: 48),
             ActionButton(
-              text: '下一步',
+              text: t.common.next,
               onPressed: () async {
-                bool ok = await _setPassword(
-                  ref,
-                  password,
-                  confirmedPassword,
-                );
+                bool ok = await _setPassword(ref, password, confirmedPassword);
                 if (!ok) return;
                 final confirmed = await showAppDialog(
                   dissmissible: false,
                   closable: false,
                   isFilledButton: false,
-                  titleText: '提示',
-                  contentText: '您已成功修改登录密码，请使用新的密码重新登录',
+                  titleText: t.common.tips,
+                  contentText: t.password.changeSucceeded,
                 );
                 if (confirmed ?? false) {
                   ref.read(meProvider.notifier).logout();
@@ -145,6 +142,10 @@ class SetPasswordPage extends ConsumerWidget {
     );
   }
 
+  bool get _isDense => true;
+  BoxConstraints get _suffixIconConstraints =>
+      const BoxConstraints.tightFor(width: 32);
+
   Future<bool> _setPassword(
     WidgetRef ref,
     String password,
@@ -152,7 +153,11 @@ class SetPasswordPage extends ConsumerWidget {
   ) async {
     try {
       if (password != confirmedPassword) {
-        showToast('两次输入的密码不一致');
+        showToast(t.error.password.mismatch);
+        return false;
+      }
+      if (password.length < 8) {
+        showToast(t.error.password.length);
         return false;
       }
       showLoading();

@@ -116,7 +116,7 @@ class _Asset extends ConsumerWidget {
                   child: Row(
                     children: [
                       makeText(
-                        '资产',
+                        t.asset.self,
                         color: titleColor,
                         size: AppFontSize.small,
                       ),
@@ -138,7 +138,7 @@ class _Asset extends ConsumerWidget {
                   Row(
                     children: [
                       makeText(
-                        '余额折合（USD）',
+                        t.asset.convertedBalance,
                         color: titleColor,
                         size: AppFontSize.small,
                       ),
@@ -197,15 +197,15 @@ class _MainButtons extends ConsumerWidget {
           ),
           ColumnButton(
             iconString: 'assets/home_transfer.png',
-            labelString: 'Transfer',
+            labelString: t.transfer.self,
             spacing: spacing,
             onPressed: () {
               context.goNamed(AppRoute.transfer.name);
             },
           ),
           ColumnButton(
-            iconString: 'assets/home_account.png',
-            labelString: 'Accounts',
+            iconString: 'assets/home_exchange.png',
+            labelString: t.exchange.self,
             spacing: spacing,
             onPressed: () {
               context.goNamed(AppRoute.exchange.name);
@@ -213,7 +213,7 @@ class _MainButtons extends ConsumerWidget {
           ),
           ColumnButton(
             iconString: 'assets/home_favorite.png',
-            labelString: 'Favorites',
+            labelString: t.favorite.self,
             spacing: spacing,
             onPressed: () {},
           ),
@@ -235,7 +235,7 @@ class _PayService extends ConsumerWidget {
           Row(
             children: [
               makeText(
-                'Pay Services',
+                t.home.service,
                 size: AppFontSize.mediumLarge,
                 weight: AppFontWeight.semiBold,
               ),
@@ -254,8 +254,8 @@ class _PayService extends ConsumerWidget {
                 padding: const EdgeInsets.only(left: 16),
                 child: Image.asset('assets/phone.png'),
               ),
-              title: const Text('手机'),
-              subtitle: const Text('手机充值'),
+              title: Text(t.phone.self),
+              subtitle:  Text(t.home.recharge),
               trailing: const TileTrailingArrow(),
               onTap: () {
                 context.goNamed(AppRoute.recharge.name);

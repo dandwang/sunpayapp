@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../i18n/strings.g.dart';
 import '../utils/lock_screen_authentication.dart';
 import '../utils/logger.dart';
 import 'shared_preferences.dart';
@@ -32,9 +33,9 @@ enum PinCodeAuth {
   };
 
   String get description => switch (this) {
-    PinCodeAuth.oneMinute => '1分钟',
-    PinCodeAuth.twoMinutes => '2分钟',
-    PinCodeAuth.threeMinutes => '3分钟',
+    PinCodeAuth.oneMinute => t.pin.authTime.first,
+    PinCodeAuth.twoMinutes => t.pin.authTime.second,
+    PinCodeAuth.threeMinutes => t.pin.authTime.third,
   };
 }
 

@@ -355,8 +355,9 @@ class ContactUsSheet extends StatelessWidget {
         ),
         const SizedBox(height: 15),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
-        Consumer(builder: (_, ref, child) {
-          final telNo = ref.watch(apiGetCustomerServiceTelNoProvider);
+        Consumer(
+          builder: (_, ref, child) {
+            final telNo = ref.watch(apiGetCustomerServiceTelNoProvider);
             final child = switch (telNo) {
               AsyncValue(isLoading: true) => const CupertinoActivityIndicator(
                 radius: 8,
@@ -367,22 +368,19 @@ class ContactUsSheet extends StatelessWidget {
               ),
               _ => const SizedBox(),
             };
-          return CupertinoButton(
-            onPressed: telNo.value != null 
-              ? () => onCall(telNo.value!)
-              : null,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                makeText(
-                  t.customerService.call,
-                  color: Colors.blue[600],
-                ),
-                child
-              ],
-            ),
-          );
-        }),
+            return CupertinoButton(
+              onPressed:
+                  telNo.value != null ? () => onCall(telNo.value!) : null,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  makeText(t.customerService.call, color: Colors.blue[600]),
+                  child,
+                ],
+              ),
+            );
+          },
+        ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
           child: makeText(t.customerService.chat, color: Colors.blue[600]),
@@ -661,7 +659,7 @@ class PinCodeSheet extends ConsumerWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SheetTitle('锁屏时间'),
+        SheetTitle(t.pin.authTime.set),
         ..._tiles(context, ref),
         const SheetBottom(),
       ],

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sunpay/pages/kyc.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../providers/me.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
@@ -19,7 +20,7 @@ class MePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     return Scaffold(
-      appBar: AppBar(title: const Text('我的')),
+      appBar: AppBar(title: Text(t.me.self)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
@@ -52,7 +53,7 @@ class MePage extends ConsumerWidget {
                 children: [
                   AppListTile(
                     leadingImage: 'assets/me_security.png',
-                    titleText: '安全中心',
+                    titleText: t.me.security,
                     hasDetail: true,
                     onTap: () {
                       context.pushNamed(AppRoute.securitySettings.name);
@@ -61,7 +62,7 @@ class MePage extends ConsumerWidget {
                   _divider,
                   AppListTile(
                     leadingImage: 'assets/me_kyc.png',
-                    titleText: '实名认证',
+                    titleText: t.me.kyc,
                     hasDetail: true,
                     onTap: () {
                       showKycAuth(context);
@@ -78,7 +79,7 @@ class MePage extends ConsumerWidget {
                 children: [
                   AppListTile(
                     leadingImage: 'assets/me_language.png',
-                    titleText: '语言',
+                    titleText: t.me.language,
                     hasDetail: true,
                     onTap: () {
                       context.pushNamed(AppRoute.languageSettings.name);
@@ -87,7 +88,7 @@ class MePage extends ConsumerWidget {
                   _divider,
                   AppListTile(
                     leadingImage: 'assets/me_contact_us.png',
-                    titleText: '联系我们',
+                    titleText: t.me.contactUs,
                     hasDetail: true,
                     onTap: () {
                       showAppSheet(
@@ -107,7 +108,7 @@ class MePage extends ConsumerWidget {
                 children: [
                   AppListTile(
                     leadingImage: 'assets/me_settings.png',
-                    titleText: '设置',
+                    titleText: t.me.settings,
                     hasDetail: true,
                     onTap: () {
                       context.pushNamed(AppRoute.settings.name);

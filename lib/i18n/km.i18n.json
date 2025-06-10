@@ -1,4 +1,8 @@
 {
+  "asset": {
+    "convertedBalance": "",
+    "self": ""
+  },
   "bill": {
     "self": "វិក័្កយប័ត្រ",
     "status(map)": {
@@ -256,11 +260,13 @@
       "WATER": "ថ្លៃទឹក - បង់ប្រាក់"
     }
   },
+  "card": {
+    "self": ""
+  },
   "common": {
     "confirm": "",
     "contactUs": "",
     "done": "",
-    "networkError": "",
     "next": "",
     "ok": "kmOK",
     "option": "",
@@ -268,12 +274,24 @@
     "search": "",
     "select": "",
     "submit": "",
-    "summary": ""
+    "summary": "",
+    "tips": "",
+    "xxxFailed": "$xxx",
+    "xxxSucceeded": "$xxx"
   },
   "customerService": {
     "call": "",
     "chat": "",
     "self": ""
+  },
+  "error": {
+    "common": {
+      "network": ""
+    },
+    "password": {
+      "length": "",
+      "mismatch": ""
+    }
   },
   "exchange": {
     "balance": "",
@@ -295,10 +313,19 @@
     "transactionDate": "",
     "transferAmount": ""
   },
+  "favorite": {
+    "self": ""
+  },
   "forgetPassword": {
     "pPhoneNumber": "",
     "phoneNumber": "",
     "title": ""
+  },
+  "home": {
+    "mobileRecharge": "",
+    "recharge": "",
+    "self": "",
+    "service": ""
   },
   "kyc": {
     "benefit": "",
@@ -352,11 +379,43 @@
     "vi": "វៀតណាម",
     "zh": "ភាសាចិន"
   },
-  "navigationBar": {
-    "bill": "",
-    "card": "",
-    "home": "",
-    "me": ""
+  "me": {
+    "contactUs": "",
+    "kyc": "",
+    "language": "",
+    "security": "",
+    "self": "",
+    "settings": ""
+  },
+  "password": {
+    "anew": "",
+    "change": "",
+    "changeSucceeded": "",
+    "confirm": "",
+    "current": "",
+    "forget": "",
+    "newHint": "",
+    "verify": ""
+  },
+  "phone": {
+    "anew": "",
+    "change": "",
+    "changeHint": "",
+    "changeSucceeded": "",
+    "current": "",
+    "self": "",
+    "verify": ""
+  },
+  "pin": {
+    "authTime": {
+      "first": "",
+      "second": "",
+      "self": "",
+      "set": "",
+      "third": ""
+    },
+    "change": "",
+    "verify": ""
   },
   "pinCodeTwice": {
     "confirmTitle": "",
