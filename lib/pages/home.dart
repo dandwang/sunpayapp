@@ -250,7 +250,7 @@ class _PayService extends ConsumerWidget {
           Row(
             children: [
               makeText(
-                t.home.service,
+                context.t.home.service,
                 size: AppFontSize.mediumLarge,
                 weight: AppFontWeight.semiBold,
               ),

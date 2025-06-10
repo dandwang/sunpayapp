@@ -113,7 +113,7 @@ class AssetTile extends ConsumerWidget {
                 return ListTile(
                   title: Text.rich(
                     TextSpan(
-                      text: '${t.finance.balance}:',
+                      text: '${t.finance.balance}: ',
                       style: makeTextStyle(
                         size: AppFontSize.medium,
                         weight: AppFontWeight.medium,
