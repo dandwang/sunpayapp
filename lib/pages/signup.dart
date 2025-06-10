@@ -12,6 +12,8 @@ import 'package:sunpay/pages/set_pin_code.dart';
 import 'package:sunpay/pages/verification_code.dart';
 import 'package:sunpay/providers/access_token.dart';
 import 'package:sunpay/providers/apis.dart';
+import 'package:sunpay/providers/dio.dart';
+import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';
@@ -165,11 +167,13 @@ class _Agreement extends ConsumerWidget with _Providers {
             style: textStyle?.copyWith(color: AppColors.primary),
           ), 
           onPressed: () {
+            final lang = ref.read(dioProvider).options.headers['lang'];
+            final uri = 'https://dev-sunpay-h5-docs.paiops.com/setting/doc?type=2&lang=$lang';
             context.pushNamed(
               AppRoute.web.name, 
               extra: Web(
                 title: context.t.sign.userAgreement, 
-                url: 'https://cn.bing.com/',
+                url: uri.replaceAll('//', '/'),
               ),
             );
           },

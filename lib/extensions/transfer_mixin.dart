@@ -132,7 +132,7 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
         ref.read(accountLoadingProvider.notifier).set(true);
         final user = await ref.read(checkTransferExistProvider(accountId).future);
         ref.read(accountLoadingProvider.notifier).set(false);
-        ref.read(accountProvider(widget.initValue).notifier).set(accountId, user.name);
+        ref.read(accountProvider(widget.initValue).notifier).setUser(user.copyWith(id: accountId));
       } catch (e) {
         ref.read(accountErrorProvider.notifier).set('用户不存在');
         ref.read(accountLoadingProvider.notifier).set(false);

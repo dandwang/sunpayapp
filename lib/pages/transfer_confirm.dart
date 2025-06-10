@@ -131,7 +131,17 @@ class _BottomView extends _Widget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    var safeName = data.user.name;
+    if (safeName != null && data.user.isKyced) {
+      if (safeName.length < 2) {
+        safeName = safeName.replaceRange(1, safeName.length, '*');
+      } else {
+        final count = safeName.length - 2;
+        safeName = safeName.replaceRange(1, safeName.length - 1, '*' * count);
+      }
+    }
     return Column(
+      spacing: 10,
       children: [
         if (data.bank?.name != null)
           Text(
@@ -140,28 +150,34 @@ class _BottomView extends _Widget {
               color: AppColors.grey8F,
             ),
           ),
-        if (data.user.name != null)
+        if (safeName != null)
           Text(
-            data.user.name!, 
+            safeName, 
             style: const TextStyle().size(24).w500(),
           ),
         if (!data.user.isKyced)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.4)
-              ),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Center(
-              child: Text(
-                'Not Verified',
-                style: textTheme.bodySmall?.copyWith(
-                  color: AppColors.primary,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.4)
+                  ),
+                  borderRadius: BorderRadius.circular(6),
                 ),
-              ),
-            ),
+                child: Center(
+                  child: Text(
+                    'Not Verified',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+              )
+            ],
           ),
         Text(
           data.user.id, 

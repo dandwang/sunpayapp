@@ -51,7 +51,6 @@ dependencies:
   loader_overlay: ^5.0.0
   loadmore_listview: ^1.0.7
   toastification: ^3.0.2
-  webview_flutter: ^4.13.0
   flutter_spinkit: ^5.2.1
   country_code_picker: ^3.3.0
   slang_flutter: ^4.7.0
@@ -80,6 +79,7 @@ dependencies:
   flutter_native_splash: ^2.4.6
   jiffy: ^6.3.2
   collection: ^1.19.1
+  flutter_inappwebview: ^6.1.5
 
 dev_dependencies:
   flutter_test:

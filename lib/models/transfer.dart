@@ -17,14 +17,27 @@ class TransferUser {
   TransferUser({
     required this.id,
     this.name,
-    this.isKyced = true
+    required this.isKyced
   });
 
   factory TransferUser.from(Map object) {
     return TransferUser(
       id: object['bizNo'],
-      name: object['nickName'] ?? object['userName'],
+      name: object['kyc'] == 0 
+        ? (object['nickName'] ?? object['userName'])
+        : (object['userName'] ?? object['nickName']),
       isKyced: object['kyc'] == 1
+    );
+  }
+
+  TransferUser copyWith({
+    String? id,
+    String? name,
+  }) {
+    return TransferUser(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      isKyced: isKyced
     );
   }
 

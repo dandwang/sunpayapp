@@ -16,7 +16,7 @@ part 'dio.g.dart';
 
 // const _baseURL = '$server/app/wallet-app';
 
-final _baseURL = switch (const String.fromEnvironment('ENV')) {
+final baseURL = switch (const String.fromEnvironment('ENV')) {
   'prod' => '',
   'uat' => '',
   'dev' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
@@ -36,7 +36,7 @@ Dio dio(Ref ref) {
       // Jiffy.setLocale(LocaleSettings.currentLocale.languageCode);
 
   }, fireImmediately: true);
-  dio.options.baseUrl = _baseURL;
+  dio.options.baseUrl = baseURL;
   dio.options.contentType = Headers.jsonContentType;
   dio.options.headers['equipmentId'] = '1';
   dio.interceptors.add(
@@ -74,7 +74,7 @@ Dio dio(Ref ref) {
 Dio unauthedDio(Ref ref) {
   logRef(ref, 'UnauthedDioProvider');
   final dio = Dio();
-  dio.options.baseUrl = _baseURL;
+  dio.options.baseUrl = baseURL;
   dio.options.contentType = Headers.jsonContentType;
   dio.interceptors.add(
     QueuedInterceptorsWrapper(

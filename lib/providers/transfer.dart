@@ -65,13 +65,9 @@ class TransferAccount extends _$TransferAccount {
   @override
   TransferUser? build(String? initialId) {
     if (initialId != null) {
-      return TransferUser(id: initialId);
+      return TransferUser(id: initialId, isKyced: false);
     }
     return null;
-  }
-
-  void set(String id, [String? name]) {
-    state = TransferUser(id: id, name: name ?? state?.name);
   }
 
   void setUser(TransferUser user) {
