@@ -260,19 +260,28 @@
       "WATER": "水费-缴费"
     }
   },
+  "camera": {
+    "savedToAlbum": "已保存至相册"
+  },
   "card": {
     "self": "卡片"
   },
   "common": {
+    "balance": "余额",
+    "cancel": "取消",
     "confirm": "确认",
     "contactUs": "联系我们",
     "done": "完成",
+    "download": "下载",
     "next": "下一步",
     "ok": "确定",
     "option": "可选",
     "reload": "重新加载",
+    "save": "保存",
+    "scan": "扫码",
     "search": "搜索",
     "select": "选择",
+    "share": "分享",
     "submit": "提交",
     "summary": "摘要",
     "tips": "提示",
@@ -315,6 +324,10 @@
   },
   "favorite": {
     "self": "收藏"
+  },
+  "finance": {
+    "setAmount": "设置金额",
+    "setCoin": "设置币种"
   },
   "forgetPassword": {
     "pPhoneNumber": "输入手机号",
@@ -399,6 +412,7 @@
   },
   "phone": {
     "anew": "新的手机号",
+    "bound": "绑定的手机号",
     "change": "修改手机号",
     "changeHint": "请设置新的登录密码，密码长度必须大于等于8位",
     "changeSucceeded": "您已成功修改手机号，请使用新的手机号重新登录",
@@ -428,6 +442,10 @@
   "pinCoderVerify": {
     "hintText": "请输入6位PIN码",
     "title": "PIN码"
+  },
+  "receiveQrcode": {
+    "hint": "使用次二维码收款",
+    "payeeAccount": "收款人账号"
   },
   "setName": {
     "limitHintText": "请输入2～16位字符的名称",
@@ -500,7 +518,10 @@
     "toSunpayHintText": "向其他 Sunpay 账号转账"
   },
   "user": {
-    "account": "账户ID"
+    "account": "账户ID",
+    "avatar": "头像",
+    "nickname": "昵称",
+    "profile": "个人资料"
   },
   "verificationCode": {
     "countDown": "$seconds秒后重新发送",

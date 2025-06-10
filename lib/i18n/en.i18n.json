@@ -260,19 +260,28 @@
       "WATER": "Water Bill - Payment"
     }
   },
+  "camera": {
+    "savedToAlbum": ""
+  },
   "card": {
     "self": ""
   },
   "common": {
+    "balance": "",
+    "cancel": "",
     "confirm": "Confirm",
     "contactUs": "Contact Us",
     "done": "Done",
+    "download": "",
     "next": "Next",
     "ok": "OK",
     "option": "Option",
     "reload": "Reload",
+    "save": "",
+    "scan": "",
     "search": "Search",
     "select": "Select",
+    "share": "",
     "submit": "Submit",
     "summary": "Summary",
     "tips": "",
@@ -315,6 +324,10 @@
   },
   "favorite": {
     "self": ""
+  },
+  "finance": {
+    "setAmount": "",
+    "setCoin": ""
   },
   "forgetPassword": {
     "pPhoneNumber": "Enter phone number",
@@ -399,6 +412,7 @@
   },
   "phone": {
     "anew": "",
+    "bound": "",
     "change": "",
     "changeHint": "",
     "changeSucceeded": "",
@@ -428,6 +442,10 @@
   "pinCoderVerify": {
     "hintText": "Please enter a 6-digit PIN code",
     "title": "PIN Code"
+  },
+  "receiveQrcode": {
+    "hint": "",
+    "payeeAccount": ""
   },
   "setName": {
     "limitHintText": "Please set a name the range of 2~16 characters",
@@ -500,7 +518,10 @@
     "toSunpayHintText": "Transfer to other Sunpay Account"
   },
   "user": {
-    "account": "Account ID"
+    "account": "Account ID",
+    "avatar": "",
+    "nickname": "",
+    "profile": ""
   },
   "verificationCode": {
     "countDown": "Resend in $seconds",

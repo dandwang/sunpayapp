@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../i18n/strings.g.dart';
 import '../providers/me.dart';
 import '../utils/routes.dart';
 import '../widgets/tiles.dart';
@@ -15,7 +16,7 @@ class ProfileSettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     return Scaffold(
-      appBar: AppBar(title: const Text('个人资料')),
+      appBar: AppBar(title: Text(t.user.profile)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
@@ -26,7 +27,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    titleText: '头像',
+                    titleText: t.user.avatar,
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -40,7 +41,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                   ),
                   _divider,
                   AppListTile(
-                    titleText: '昵称',
+                    titleText: t.user.nickname,
                     trailingText: me?.nickname,
                     hasDetail: true,
                     onTap: () {
@@ -49,7 +50,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                   ),
                   _divider,
                   AppListTile(
-                    titleText: '手机',
+                    titleText: t.phone.self,
                     trailingText: me?.desensitizedPhoneNumber,
                     hasDetail: true,
                     onTap: () {

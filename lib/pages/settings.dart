@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../i18n/strings.g.dart';
 import '../providers/app_info.dart';
 import '../providers/me.dart';
 import '../widgets/buttons.dart';
@@ -12,7 +13,7 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final packageInfo = ref.watch(appPackageInfoProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('设置')),
+      appBar: AppBar(title: Text(t.me.settings)),
       body: SafeArea(
         child: Center(
           child: ListView(

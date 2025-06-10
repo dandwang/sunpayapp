@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../i18n/strings.g.dart';
 import '../widgets/views.dart';
 
 class BillListPage extends ConsumerWidget {
@@ -9,7 +10,7 @@ class BillListPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: const Text('账单')),
+      appBar: AppBar(title: Text(t.bill.self)),
       body: const SafeArea(child: BillListView()),
     );
   }

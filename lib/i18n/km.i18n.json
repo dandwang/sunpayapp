@@ -260,19 +260,28 @@
       "WATER": "ថ្លៃទឹក - បង់ប្រាក់"
     }
   },
+  "camera": {
+    "savedToAlbum": ""
+  },
   "card": {
     "self": ""
   },
   "common": {
+    "balance": "",
+    "cancel": "",
     "confirm": "",
     "contactUs": "",
     "done": "",
+    "download": "",
     "next": "",
     "ok": "kmOK",
     "option": "",
     "reload": "",
+    "save": "",
+    "scan": "",
     "search": "",
     "select": "",
+    "share": "",
     "submit": "",
     "summary": "",
     "tips": "",
@@ -315,6 +324,10 @@
   },
   "favorite": {
     "self": ""
+  },
+  "finance": {
+    "setAmount": "",
+    "setCoin": ""
   },
   "forgetPassword": {
     "pPhoneNumber": "",
@@ -399,6 +412,7 @@
   },
   "phone": {
     "anew": "",
+    "bound": "",
     "change": "",
     "changeHint": "",
     "changeSucceeded": "",
@@ -428,6 +442,10 @@
   "pinCoderVerify": {
     "hintText": "",
     "title": ""
+  },
+  "receiveQrcode": {
+    "hint": "",
+    "payeeAccount": ""
   },
   "setName": {
     "limitHintText": "",
@@ -500,7 +518,10 @@
     "toSunpayHintText": ""
   },
   "user": {
-    "account": ""
+    "account": "",
+    "avatar": "",
+    "nickname": "",
+    "profile": ""
   },
   "verificationCode": {
     "countDown": "xxx $seconds",

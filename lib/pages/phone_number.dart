@@ -6,6 +6,8 @@ import 'package:sunpay/pages/verify_phone_number.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
+import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
 
@@ -18,15 +20,15 @@ class PhoneNumberPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     return Scaffold(
-      appBar: AppBar(title: const Text('手机号')),
+      appBar: AppBar(title: Text(t.phone.self)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
           children: [
             const SizedBox(height: 60),
-            const Text(
-              '绑定的手机号',
-              style: TextStyle(color: AppColors.text2),
+            Text(
+              t.phone.bound,
+              style: makeTextStyle(color: AppColors.text2),
               textAlign: TextAlign.center,
             ),
             ValueListenableBuilder(
@@ -57,12 +59,14 @@ class PhoneNumberPage extends ConsumerWidget {
             ),
             const SizedBox(height: 100),
             ActionButton(
-              text: '修改手机号',
+              text: t.phone.change,
               margin: const EdgeInsets.symmetric(horizontal: 16),
               onPressed: () {
                 context.pushNamed(
                   AppRoute.verifyPhoneNumber.name,
-                  extra: VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber
+                  extra:
+                      VerifyPhoneNumberReason
+                          .changePhoneNumberVerifyOldPhoneNumber,
                 );
               },
             ),

@@ -8,6 +8,7 @@ import 'package:sunpay/utils/overlays.dart';
 
 import '../common/utils/file.dart';
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../models/coin.dart';
 import '../models/receive_qrcode.dart';
 import '../models/user.dart';
@@ -42,7 +43,7 @@ class ReceiveQrcodePage extends ConsumerWidget {
           child: ListView(
             shrinkWrap: true,
             children: [
-              const Text('使用此二维码收款', textAlign: TextAlign.center),
+              Text(t.receiveQrcode.hint, textAlign: TextAlign.center),
               const SizedBox(height: 16),
               const _Qrcode(margin: EdgeInsets.symmetric(horizontal: 44)),
               const SizedBox(height: 16),
@@ -183,7 +184,7 @@ Widget _qrcodeSquare(WidgetRef ref, AsyncValue<String> asyncQrcode) {
     _ => SizedBox(
       height: height,
       child: ErrorView(
-        error: '网络错误',
+        error: t.error.common.network,
         onPressed: () {
           ref.invalidate(apiGenerateReceiveQrcodeProvider);
         },
@@ -201,7 +202,7 @@ class _ReceiveTo extends ConsumerWidget {
     return Text.rich(
       textAlign: TextAlign.center,
       TextSpan(
-        text: 'Receive to:',
+        text: t.receiveQrcode.payeeAccount,
         style: makeTextStyle(
           size: AppFontSize.medium,
           weight: AppFontWeight.medium,
@@ -231,7 +232,7 @@ class _CoinAmountButtons extends ConsumerWidget {
         spacing: 20,
         children: [
           _button(
-            text: '设置币种',
+            text: t.finance.setCoin,
             onPressed: () async {
               final coin = await showAppSheet(
                 context,
@@ -247,7 +248,7 @@ class _CoinAmountButtons extends ConsumerWidget {
             },
           ),
           _button(
-            text: '设置金额',
+            text: t.finance.setAmount,
             onPressed: () async {
               final amount = await showAppSheet<String>(
                 context,
@@ -298,42 +299,9 @@ class _DownloadShareButtons extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // _button(
-          //   iconString: 'assets/receive_screenshot.png',
-          //   labelString: '截图',
-          //   onPressed:
-          //       enabled
-          //           ? () async {
-          //             ref.read(_viewHiddenProvider.notifier).set(true);
-          //             showOverlay(
-          //               Center(
-          //                 child: Container(
-          //                   margin: const EdgeInsets.symmetric(horizontal: 16),
-          //                   padding: const EdgeInsets.all(16),
-          //                   decoration: const BoxDecoration(
-          //                     image: DecorationImage(
-          //                       image: AssetImage(
-          //                         'assets/receive_screenshot_focus.png',
-          //                       ),
-          //                       fit: BoxFit.fill,
-          //                     ),
-          //                   ),
-          //                   child: const Column(
-          //                     mainAxisSize: MainAxisSize.min,
-          //                     children: [_Qrcode()],
-          //                   ),
-          //                 ),
-          //               ),
-          //             );
-          //             await Future.delayed(const Duration(milliseconds: 3000));
-          //             hideOverlay();
-          //             ref.read(_viewHiddenProvider.notifier).set(false);
-          //           }
-          //           : null,
-          // ),
           _button(
             iconString: 'assets/receive_download.png',
-            labelString: '下载',
+            labelString: t.common.download,
             onPressed:
                 enabled
                     ? () async {
@@ -349,7 +317,7 @@ class _DownloadShareButtons extends ConsumerWidget {
           ),
           _button(
             iconString: 'assets/receive_share.png',
-            labelString: '分享',
+            labelString: t.common.share,
             onPressed:
                 enabled
                     ? () async {
@@ -417,7 +385,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         saveToAlbum: true,
       );
       hideLoading();
-      showToast('已保存至相册');
+      showToast(t.camera.savedToAlbum);
     } catch (e) {
       showErrorToast(e);
     } finally {

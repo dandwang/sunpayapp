@@ -4,6 +4,8 @@ import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/sheets.dart';
 
+import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../widgets/user.dart';
 
 class ChangeAvatarPage extends ConsumerWidget {
@@ -17,14 +19,11 @@ class ChangeAvatarPage extends ConsumerWidget {
       appBar: AppBar(
         iconTheme: const IconThemeData(color: Colors.white),
         backgroundColor: Colors.black,
-        title: const Text('头像', style: TextStyle(color: Colors.white)),
+        title: Text(t.user.avatar, style: makeTextStyle(color: Colors.white)),
         actions: [
           IconButton(
             onPressed: () {
-              showAppSheet(
-                context,
-                builder: (_) => EditAvatarSheet(ref),
-              );
+              showAppSheet(context, builder: (_) => EditAvatarSheet(ref));
             },
             icon: const Icon(Icons.more_horiz),
           ),

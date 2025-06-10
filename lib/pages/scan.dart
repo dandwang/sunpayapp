@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../utils/logger.dart';
 import '../widgets/buttons.dart';
 
@@ -39,7 +40,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       appBar: AppBar(
         foregroundColor: Colors.white,
         backgroundColor: Colors.transparent,
-        title: makeText('扫码', color: Colors.white),
+        title: makeText(t.common.scan, color: Colors.white),
       ),
       body: MobileScanner(
         controller: _controller,

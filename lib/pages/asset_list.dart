@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/apis.dart';
 
+import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
@@ -12,7 +13,7 @@ class AssetListPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: const Text('资产列表')),
+      appBar: AppBar(title: Text(t.asset.self)),
       body: const SafeArea(child: _AssetList()),
     );
   }

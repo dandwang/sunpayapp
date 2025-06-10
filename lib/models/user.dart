@@ -26,7 +26,7 @@ abstract class User with _$User {
     xoneId: '',
     countryCode: '',
     phoneNumber: '',
-    nickname: '匿名用户',
+    nickname: '',
     avatar: '',
   );
   

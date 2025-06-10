@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/widgets/inputs.dart';
 
+import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../utils/overlays.dart';
@@ -22,16 +23,16 @@ class ChangeNicknamePage extends ConsumerWidget {
           onPressed: () async {
             Navigator.of(context).pop();
           },
-          child: const Text('取消'),
+          child: Text(t.common.cancel),
         ),
-        title: const Text('昵称'),
+        title: Text(t.user.nickname),
         actions: [
           TextButton(
             onPressed: () async {
               await _updateNickname(ref, nickname);
               Navigator.of(context).pop();
             },
-            child: const Text('保存'),
+            child: Text(t.common.save),
           ),
         ],
       ),
