@@ -26,8 +26,8 @@ enum PinCodeAuth {
   }
 
   Duration get duration => switch (this) {
-    PinCodeAuth.oneMinute => const Duration(seconds: 1),
-    PinCodeAuth.twoMinutes => const Duration(minutes: 1),
+    PinCodeAuth.oneMinute => const Duration(minutes: 1),
+    PinCodeAuth.twoMinutes => const Duration(minutes: 2),
     PinCodeAuth.threeMinutes => const Duration(minutes: 3),
   };
 

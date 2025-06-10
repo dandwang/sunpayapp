@@ -5,13 +5,16 @@ import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/widgets/buttons.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
+import '../utils/sheets.dart';
 import '../widgets/inputs.dart';
+import '../widgets/sheets.dart';
 import 'pin_code_verify.dart';
 import 'verification_code.dart';
 import 'verify_password.dart';
@@ -107,8 +110,10 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                child: makeText('不能接收短信?', color: AppColors.blue),
-                onPressed: () {},
+                child: makeText(t.sms.cannotReceive, color: AppColors.blue),
+                onPressed: () {
+                  showAppSheet(context, builder: (_) => const ContactUsSheet());
+                },
               ),
             ),
             const SizedBox(height: 36),

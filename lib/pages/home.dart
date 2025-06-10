@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
@@ -46,13 +47,12 @@ class _Logo extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       alignment: Alignment.centerLeft,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Image.asset('assets/home_logo.png'),
-          IconButton(
-            onPressed: () {},
-            icon: Image.asset('assets/notification.png'),
-          ),
+          // IconButton(
+          //   onPressed: () {},
+          //   icon: Image.asset('assets/notification.png'),
+          // ),
         ],
       ),
     );
@@ -89,7 +89,11 @@ class _Asset extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 16),
-                  makeText('USD账户', color: titleColor, size: AppFontSize.small),
+                  makeText(
+                    t.user.account,
+                    color: titleColor,
+                    size: AppFontSize.small,
+                  ),
                   Row(
                     children: [
                       makeText(

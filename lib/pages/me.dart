@@ -91,7 +91,7 @@ class MePage extends ConsumerWidget {
                     hasDetail: true,
                     onTap: () {
                       showAppSheet(
-                        ref.context,
+                        context,
                         builder: (_) => const ContactUsSheet(),
                       );
                     },

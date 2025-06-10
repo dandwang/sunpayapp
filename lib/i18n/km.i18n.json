@@ -400,6 +400,9 @@
     "signup": "",
     "userAgreement": ""
   },
+  "sms": {
+    "cannotReceive": ""
+  },
   "transfer": {
     "account": "",
     "addToFavorite": "",
@@ -436,6 +439,9 @@
     "toBakongWallet": "",
     "toSunpay": "",
     "toSunpayHintText": ""
+  },
+  "user": {
+    "account": ""
   },
   "verificationCode": {
     "countDown": "xxx $seconds",

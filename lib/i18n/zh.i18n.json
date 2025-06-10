@@ -400,6 +400,9 @@
     "signup": "注册",
     "userAgreement": "用户协议"
   },
+  "sms": {
+    "cannotReceive": "不能接收短信？"
+  },
   "transfer": {
     "account": "账户",
     "addToFavorite": "添加到收藏",
@@ -436,6 +439,9 @@
     "toBakongWallet": "向任意 Bakong 账户转账",
     "toSunpay": "向其他 Sunpay 客户转账",
     "toSunpayHintText": "向其他 Sunpay 账号转账"
+  },
+  "user": {
+    "account": "账户ID"
   },
   "verificationCode": {
     "countDown": "$seconds秒后重新发送",
