@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
@@ -8,10 +7,9 @@ import 'dialogs.dart';
 
 Future<bool> checkKycPermission(
   BuildContext context,
-  WidgetRef ref,
+  Permissions permission,
   User me,
   UserOperation operation,
-  UserPermission permission,
 ) async {
   if (me.canOperate(operation, permission)) {
     return true;

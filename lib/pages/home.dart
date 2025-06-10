@@ -10,6 +10,8 @@ import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/dialogs.dart';
+import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
@@ -196,7 +198,9 @@ class _MainButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    const spacing = 6.0;
+    final me = ref.watch(meProvider).valueOrNull;
+    final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    final enabled = me != null && permissions != null;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
@@ -205,37 +209,70 @@ class _MainButtons extends ConsumerWidget {
           ColumnButton(
             iconString: 'assets/home_khqr.png',
             labelString: 'KHQR',
-            spacing: spacing,
-            onPressed: () {
-              context.goNamed(AppRoute.receiveQrcode.name);
-            },
+            spacing: _spacing,
+            onPressed:
+                enabled
+                    ? () async {
+                      if (!permissions.receive) {
+                        showAppDialog(
+                          context: context,
+                          titleText: t.common.tips,
+                          contentText: t.finance.unavailableFunction,
+                        );
+                        return;
+                      }
+                      context.goNamed(AppRoute.receiveQrcode.name);
+                    }
+                    : null,
           ),
           ColumnButton(
             iconString: 'assets/home_transfer.png',
             labelString: t.transfer.self,
-            spacing: spacing,
-            onPressed: () {
-              context.goNamed(AppRoute.transfer.name);
-            },
+            spacing: _spacing,
+            onPressed:
+                enabled
+                    ? () async {
+                      final passed = await checkKycPermission(
+                        context,
+                        permissions,
+                        me,
+                        UserOperation.transfer,
+                      );
+                      if (!passed) return;
+                      context.goNamed(AppRoute.transfer.name);
+                    }
+                    : null,
           ),
           ColumnButton(
             iconString: 'assets/home_exchange.png',
             labelString: t.exchange.self,
-            spacing: spacing,
-            onPressed: () {
-              context.goNamed(AppRoute.exchange.name);
-            },
+            spacing: _spacing,
+            onPressed:
+                enabled
+                    ? () async {
+                      final passed = await checkKycPermission(
+                        context,
+                        permissions,
+                        me,
+                        UserOperation.exchange,
+                      );
+                      if (!passed) return;
+                      context.goNamed(AppRoute.exchange.name);
+                    }
+                    : null,
           ),
           ColumnButton(
             iconString: 'assets/home_favorite.png',
             labelString: t.favorite.self,
-            spacing: spacing,
+            spacing: _spacing,
             onPressed: () {},
           ),
         ],
       ),
     );
   }
+
+  double get _spacing => 6.0;
 }
 
 class _PayService extends ConsumerWidget {

@@ -4,7 +4,7 @@ import 'package:sunpay/extensions/string.dart';
 part 'user.freezed.dart';
 part 'user.g.dart';
 
-enum UserOperation { deposit, withdraw, transfer, exchange, batchTransfer }
+enum UserOperation { exchange, transfer, transferBank, transferWallet }
 
 @freezed
 abstract class User with _$User {
@@ -45,13 +45,12 @@ abstract class User with _$User {
     return '+$countryCode ${phoneNumber.desensitizedPhoneNumber}';
   }
 
-  bool canOperate(UserOperation operation, UserPermission permission) {
-    return _canOperate(operation, permission.kycPermissions[kycLevel]);
-  }
+  bool canOperate(UserOperation operation, Permissions permission) =>
+      _canOperate(operation, permission.kycPermissions[kycLevel]);
 
   bool canOperateIfUpgradingKycLevel(
     UserOperation operation,
-    UserPermission permission,
+    Permissions permission,
   ) {
     for (var i = kycLevel + 1; i < permission.kycPermissions.length; i++) {
       if (_canOperate(operation, permission.kycPermissions[i])) {
@@ -63,28 +62,26 @@ abstract class User with _$User {
 
   bool _canOperate(UserOperation operation, KycPermission kycPermission) =>
       switch (operation) {
-        UserOperation.deposit => kycPermission.deposit,
-        UserOperation.withdraw => kycPermission.withdraw,
-        UserOperation.transfer => kycPermission.transfer,
         UserOperation.exchange => kycPermission.exchange,
-        UserOperation.batchTransfer => kycPermission.batchTransfer,
+        UserOperation.transfer => kycPermission.transfer,
+        UserOperation.transferBank => kycPermission.transferBank,
+        UserOperation.transferWallet => kycPermission.transferWallet,
       };
 }
 
 @freezed
-abstract class UserPermission with _$UserPermission {
-  const UserPermission._();
+abstract class Permissions with _$Permissions {
+  const Permissions._();
 
-  factory UserPermission({
-    required bool account,
+  factory Permissions({
     @JsonKey(name: 'productUserBakongRecieveOn') required bool bakongIngress,
     @JsonKey(name: 'bakongPaySwitch') required bool bakongEgress,
     @JsonKey(name: 'collection') required bool receive,
     @JsonKey(name: 'funcSwitches') required List<KycPermission> kycPermissions,
-  }) = _UserPermission;
+  }) = _Permissions;
 
-  factory UserPermission.fromJson(Map<String, dynamic> json) =>
-      _$UserPermissionFromJson(json);
+  factory Permissions.fromJson(Map<String, dynamic> json) =>
+      _$PermissionsFromJson(json);
 }
 
 @freezed
@@ -93,11 +90,10 @@ abstract class KycPermission with _$KycPermission {
 
   factory KycPermission({
     @JsonKey(name: 'kyc') required int kycLevel,
-    @JsonKey(name: 'depositChain') required bool deposit,
-    @JsonKey(name: 'withdrawChain') required bool withdraw,
-    required bool transfer,
     required bool exchange,
-    @JsonKey(name: 'transferBatch') required bool batchTransfer,
+    required bool transfer,
+    required bool transferBank,
+    required bool transferWallet,
   }) = _KycPermission;
 
   factory KycPermission.fromJson(Map<String, dynamic> json) =>

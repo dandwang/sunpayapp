@@ -8,7 +8,7 @@ final logger = Logger(
     // lineLength: stdout.terminalColumns,
     // colors: stdout.supportsAnsiEscapes,
   ),
-  level: Level.info,
+  // level: Level.info,
 );
 
 const _len = 20;

@@ -72,6 +72,13 @@ Future<User> apiGetMe(Ref ref) async {
 }
 
 @riverpod
+Future<Permissions> apiGetPermissions(Ref ref) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/user/appStyle/v2');
+  return Permissions.fromJson(response.apiData);
+}
+
+@riverpod
 Future<void> apiUpdateMyNickname(Ref ref, {required String nickname}) async {
   final dio = ref.watch(dioProvider);
   await dio.post('/user/center/change/userName', data: {'userName': nickname});
