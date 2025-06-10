@@ -1,9 +1,13 @@
 {
+  "app": {
+    "version": ""
+  },
   "asset": {
     "convertedBalance": "",
     "self": ""
   },
   "bill": {
+    "detail": "",
     "self": "វិក័្កយប័ត្រ",
     "status(map)": {
       "bill_ap_recharge_exception": "បញ្ចូលប្រាក់បរាជ័យ",
@@ -260,23 +264,22 @@
       "WATER": "ថ្លៃទឹក - បង់ប្រាក់"
     }
   },
-  "camera": {
-    "savedToAlbum": ""
-  },
   "card": {
     "self": ""
   },
   "common": {
-    "balance": "",
+    "blankContent": "",
     "cancel": "",
     "confirm": "",
     "contactUs": "",
     "done": "",
     "download": "",
     "next": "",
-    "ok": "kmOK",
+    "ok": "",
     "option": "",
     "reload": "",
+    "repeat": "",
+    "retry": "",
     "save": "",
     "scan": "",
     "search": "",
@@ -326,6 +329,13 @@
     "self": ""
   },
   "finance": {
+    "asset": {
+      "convertedBalance": "",
+      "self": ""
+    },
+    "balance": "",
+    "inputAmount": "",
+    "selectCoin": "",
     "setAmount": "",
     "setCoin": ""
   },
@@ -478,7 +488,14 @@
     "userAgreement": ""
   },
   "sms": {
-    "cannotReceive": ""
+    "cannotReceive": "",
+    "send": ""
+  },
+  "system": {
+    "copiedToClipboard": "",
+    "savedToAlbum": "",
+    "selectFromAlbum": "",
+    "takePhoto": ""
   },
   "transfer": {
     "account": "",
@@ -520,6 +537,7 @@
   "user": {
     "account": "",
     "avatar": "",
+    "logout": "",
     "nickname": "",
     "profile": ""
   },

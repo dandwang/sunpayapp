@@ -9,6 +9,7 @@ import 'package:sunpay/widgets/images.dart';
 
 import '../common/extensions/duration.dart';
 import '../common/providers/countdown.dart';
+import '../i18n/strings.g.dart';
 import '../utils/overlays.dart';
 
 class ActionButton extends StatelessWidget {
@@ -59,7 +60,7 @@ class VerificationCodeButton extends ConsumerWidget {
                 .start(const Duration(seconds: 60));
           }
         },
-        child: const Text('获取验证码'),
+        child: Text(t.sms.send),
       ),
     ),
   };
@@ -212,7 +213,7 @@ class CopyToClipboardButton extends ConsumerWidget {
     return GestureDetector(
       onTap: () {
         Clipboard.setData(ClipboardData(text: text));
-        showToast('已经拷贝至剪贴板');
+        showToast(t.system.copiedToClipboard);
       },
       child: Container(
         padding: padding,

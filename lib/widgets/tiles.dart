@@ -8,6 +8,7 @@ import 'package:sunpay/widgets/images.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
 import '../utils/colors.dart';
@@ -112,7 +113,7 @@ class AssetTile extends ConsumerWidget {
                 return ListTile(
                   title: Text.rich(
                     TextSpan(
-                      text: '余额：',
+                      text: '${t.finance.balance}:',
                       style: makeTextStyle(
                         size: AppFontSize.medium,
                         weight: AppFontWeight.medium,

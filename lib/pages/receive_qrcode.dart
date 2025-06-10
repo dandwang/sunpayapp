@@ -385,7 +385,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         saveToAlbum: true,
       );
       hideLoading();
-      showToast(t.camera.savedToAlbum);
+      showToast(t.system.savedToAlbum);
     } catch (e) {
       showErrorToast(e);
     } finally {

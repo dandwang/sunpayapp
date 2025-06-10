@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loadmore_listview/loadmore_listview.dart';
 import 'package:sunpay/utils/colors.dart';
 
+import '../i18n/strings.g.dart';
 import '../models/bill.dart';
 import '../models/paginations.dart';
 import '../providers/paginations.dart';
@@ -30,7 +31,10 @@ class BlankView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
-        children: [Image.asset('assets/blank_view.png'), const Text('内容为空')],
+        children: [
+          Image.asset('assets/blank_view.png'),
+          Text(t.common.blankContent),
+        ],
       ),
     );
   }
@@ -51,8 +55,8 @@ class ErrorView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          Text(error?.toString() ?? '网络错误'),
-          FilledButton(onPressed: onPressed, child: const Text('重试')),
+          Text(error?.toString() ?? t.error.common.network),
+          FilledButton(onPressed: onPressed, child: Text(t.common.retry)),
         ],
       ),
     );

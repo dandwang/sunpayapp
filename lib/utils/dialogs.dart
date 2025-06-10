@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sunpay/widgets/dialogs.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import 'colors.dart';
 import 'globals.dart';
 
@@ -56,12 +57,12 @@ Future<bool?> showAppDialog({
               isFilledButton
                   ? FilledButton(
                     onPressed: onPressed,
-                    child: Text(confirmButtonText ?? '确定'),
+                    child: Text(confirmButtonText ?? t.common.ok),
                   )
                   : TextButton(
                     onPressed: onPressed,
                     child: makeText(
-                      confirmButtonText ?? '确定',
+                      confirmButtonText ?? t.common.ok,
                       color: AppColors.primary,
                     ),
                   ),

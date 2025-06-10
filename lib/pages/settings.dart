@@ -20,10 +20,13 @@ class SettingsPage extends ConsumerWidget {
             shrinkWrap: true,
             children: [
               const SizedBox(height: 60),
-              Text('当前版本 V${packageInfo.version}', textAlign: TextAlign.center),
+              Text(
+                '${t.app.version} V${packageInfo.version}',
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 20),
               ActionButton(
-                text: '退出登录',
+                text: t.user.logout,
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 onPressed: () {
                   ref.read(meProvider.notifier).logout();

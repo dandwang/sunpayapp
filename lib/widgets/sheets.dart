@@ -97,7 +97,7 @@ class EditAvatarSheet extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _tile(
-          title: '拍照',
+          title: t.system.takePhoto,
           onTap: () async {
             Navigator.of(context).pop();
             final image = await ImagePicker().pickImage(
@@ -108,7 +108,7 @@ class EditAvatarSheet extends StatelessWidget {
         ),
         _divider(),
         _tile(
-          title: '从相册选择',
+          title: t.system.selectFromAlbum,
           onTap: () async {
             Navigator.of(context).pop();
             final image = await ImagePicker().pickImage(
@@ -119,7 +119,7 @@ class EditAvatarSheet extends StatelessWidget {
         ),
         _divider(),
         _tile(
-          title: '保存',
+          title: t.common.save,
           onTap: () async {
             Navigator.of(context).pop();
             _saveAvatar(context, me);
@@ -127,7 +127,7 @@ class EditAvatarSheet extends StatelessWidget {
         ),
         _divider(),
         _tile(
-          title: '取消',
+          title: t.common.cancel,
           onTap: () {
             Navigator.of(context).pop();
           },
@@ -162,7 +162,7 @@ class EditAvatarSheet extends StatelessWidget {
         'avatar',
         saveToAlbum: true,
       );
-      showToast('已保存至相册');
+      showToast(t.system.savedToAlbum);
     } catch (e) {
       showErrorToast(e);
     } finally {
@@ -206,7 +206,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SheetTitle('选择币种'),
+         SheetTitle(t.finance.selectCoin),
         _listView(widget.coins),
         const SheetBottom(),
       ],
@@ -423,7 +423,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SheetTitle('输入金额'),
+         SheetTitle(t.finance.inputAmount),
         ValueListenableBuilder<String>(
           valueListenable: _inputNumberNotifier,
           builder: (context, value, _) {
@@ -466,7 +466,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
           width: double.infinity,
           margin: const EdgeInsets.symmetric(horizontal: 16),
           child: ActionButton(
-            text: '确定',
+            text: t.common.ok,
             onPressed: () {
               Navigator.of(context).pop(_inputNumberNotifier.value);
             },
@@ -497,7 +497,7 @@ class BillDetailSheet extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SheetTitle('账单详情', showBar: showBar),
+        SheetTitle(t.bill.detail, showBar: showBar),
         header,
         const SizedBox(height: 16),
         const AppDivider(),
@@ -536,23 +536,23 @@ class BillDetailSheet extends StatelessWidget {
         children: [
           _button(
             iconString: 'assets/bill_repeat.png',
-            labelString: '重复',
+            labelString: t.common.repeat,
             onPressed: () async {},
           ),
           _button(
             iconString: 'assets/bill_download.png',
-            labelString: '下载',
+            labelString: t.common.download,
             onPressed: () async {
               showLoading();
               await _saveToAlbum(context);
               hideLoading();
-              showToast('已保存至相册');
+              showToast(t.system.savedToAlbum);
               Navigator.of(context).pop();
             },
           ),
           _button(
             iconString: 'assets/bill_share.png',
-            labelString: '分享',
+            labelString: t.common.share,
             onPressed: () async {
               showLoading();
               final file = await _saveToAlbum(context);

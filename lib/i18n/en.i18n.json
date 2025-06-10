@@ -1,9 +1,13 @@
 {
+  "app": {
+    "version": ""
+  },
   "asset": {
     "convertedBalance": "",
     "self": ""
   },
   "bill": {
+    "detail": "",
     "self": "Bills",
     "status(map)": {
       "bill_ap_recharge_exception": "Recharge failed",
@@ -260,14 +264,11 @@
       "WATER": "Water Bill - Payment"
     }
   },
-  "camera": {
-    "savedToAlbum": ""
-  },
   "card": {
     "self": ""
   },
   "common": {
-    "balance": "",
+    "blankContent": "",
     "cancel": "",
     "confirm": "Confirm",
     "contactUs": "Contact Us",
@@ -277,6 +278,8 @@
     "ok": "OK",
     "option": "Option",
     "reload": "Reload",
+    "repeat": "",
+    "retry": "",
     "save": "",
     "scan": "",
     "search": "Search",
@@ -326,6 +329,13 @@
     "self": ""
   },
   "finance": {
+    "asset": {
+      "convertedBalance": "",
+      "self": ""
+    },
+    "balance": "",
+    "inputAmount": "",
+    "selectCoin": "",
     "setAmount": "",
     "setCoin": ""
   },
@@ -478,7 +488,14 @@
     "userAgreement": "User Agreement"
   },
   "sms": {
-    "cannotReceive": ""
+    "cannotReceive": "",
+    "send": ""
+  },
+  "system": {
+    "copiedToClipboard": "",
+    "savedToAlbum": "",
+    "selectFromAlbum": "",
+    "takePhoto": ""
   },
   "transfer": {
     "account": "Account",
@@ -520,6 +537,7 @@
   "user": {
     "account": "Account ID",
     "avatar": "",
+    "logout": "",
     "nickname": "",
     "profile": ""
   },
