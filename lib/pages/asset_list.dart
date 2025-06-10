@@ -13,7 +13,7 @@ class AssetListPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: Text(t.asset.self)),
+      appBar: AppBar(title: Text(t.finance.asset.self)),
       body: const SafeArea(child: _AssetList()),
     );
   }

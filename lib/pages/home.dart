@@ -9,6 +9,7 @@ import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
+import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
@@ -20,18 +21,33 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // ref.listen(intValueProvider(IntValueClan.refreshHome), (_, __) {
+    //   ref
+    //     ..invalidate(apiGetAssetsInfoProvider)
+    //     ..invalidate(apiGetAdvertisementProvider);
+    // });
     return Scaffold(
       body: SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            const _Logo(),
-            const _Asset(),
-            const _MainButtons(),
-            const SizedBox(height: 4),
-            const _PayService(),
-            const _Banner(),
-          ],
+        child: RefreshIndicator(
+          color: AppColors.primary,
+          triggerMode: RefreshIndicatorTriggerMode.anywhere,
+          onRefresh: () async {
+            ref
+              ..invalidate(meProvider)
+              ..invalidate(apiGetAssetsInfoProvider)
+              ..invalidate(apiGetAdvertisementProvider);
+          },
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              const _Logo(),
+              const _Asset(),
+              const _MainButtons(),
+              const SizedBox(height: 4),
+              const _PayService(),
+              const _Banner(),
+            ],
+          ),
         ),
       ),
     );
@@ -68,9 +84,6 @@ class _Asset extends ConsumerWidget {
     final assetVisibleProvider = boolValueProvider(BoolValueClan.assetVisible);
     final assetVisible = ref.watch(assetVisibleProvider);
     final assetsInfo = ref.watch(apiGetAssetsInfoProvider).valueOrNull;
-    ref.watch(intValueProvider(IntValueClan.refreshHome));
-    final titleColor = Colors.white.withAlpha(102);
-    final usdTextColor = Colors.white.withAlpha(204);
     return Container(
       height: 192,
       padding: const EdgeInsets.symmetric(horizontal: 36),
@@ -91,14 +104,14 @@ class _Asset extends ConsumerWidget {
                   const SizedBox(height: 16),
                   makeText(
                     t.user.account,
-                    color: titleColor,
+                    color: _titleColor,
                     size: AppFontSize.small,
                   ),
                   Row(
                     children: [
                       makeText(
                         me?.account ?? User.noAccount,
-                        color: usdTextColor,
+                        color: Colors.white.withAlpha(204),
                         size: AppFontSize.medium,
                         weight: AppFontWeight.semiBold,
                       ),
@@ -116,11 +129,11 @@ class _Asset extends ConsumerWidget {
                   child: Row(
                     children: [
                       makeText(
-                        t.asset.self,
-                        color: titleColor,
+                        t.finance.asset.self,
+                        color: _titleColor,
                         size: AppFontSize.small,
                       ),
-                      Icon(Icons.keyboard_arrow_right, color: titleColor),
+                      Icon(Icons.keyboard_arrow_right, color: _titleColor),
                     ],
                   ),
                 ),
@@ -138,8 +151,8 @@ class _Asset extends ConsumerWidget {
                   Row(
                     children: [
                       makeText(
-                        t.asset.convertedBalance,
-                        color: titleColor,
+                        t.finance.asset.convertedBalance,
+                        color: _titleColor,
                         size: AppFontSize.small,
                       ),
                       GestureDetector(
@@ -174,6 +187,8 @@ class _Asset extends ConsumerWidget {
       ),
     );
   }
+
+  Color get _titleColor => Colors.white.withAlpha(102);
 }
 
 class _MainButtons extends ConsumerWidget {
@@ -255,7 +270,7 @@ class _PayService extends ConsumerWidget {
                 child: Image.asset('assets/phone.png'),
               ),
               title: Text(t.phone.self),
-              subtitle:  Text(t.home.recharge),
+              subtitle: Text(t.home.recharge),
               trailing: const TileTrailingArrow(),
               onTap: () {
                 context.goNamed(AppRoute.recharge.name);
@@ -274,7 +289,6 @@ class _Banner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
-    ref.watch(intValueProvider(IntValueClan.refreshHome));
     return Container(
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),

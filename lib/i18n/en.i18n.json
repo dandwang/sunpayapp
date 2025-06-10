@@ -2,10 +2,6 @@
   "app": {
     "version": ""
   },
-  "asset": {
-    "convertedBalance": "",
-    "self": ""
-  },
   "bill": {
     "detail": "",
     "self": "Bills",
@@ -337,7 +333,8 @@
     "inputAmount": "",
     "selectCoin": "",
     "setAmount": "",
-    "setCoin": ""
+    "setCoin": "",
+    "unavailableFunction": ""
   },
   "forgetPassword": {
     "pPhoneNumber": "Enter phone number",

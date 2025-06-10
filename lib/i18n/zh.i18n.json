@@ -2,10 +2,6 @@
   "app": {
     "version": "当前版本"
   },
-  "asset": {
-    "convertedBalance": "",
-    "self": ""
-  },
   "bill": {
     "detail": "账单详情",
     "self": "账单",
@@ -337,7 +333,8 @@
     "inputAmount": "输入金额",
     "selectCoin": "选择币种",
     "setAmount": "设置金额",
-    "setCoin": "设置币种"
+    "setCoin": "设置币种",
+    "unavailableFunction": "此功能未开放"
   },
   "forgetPassword": {
     "pPhoneNumber": "输入手机号",

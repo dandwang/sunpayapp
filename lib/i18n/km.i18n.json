@@ -2,10 +2,6 @@
   "app": {
     "version": ""
   },
-  "asset": {
-    "convertedBalance": "",
-    "self": ""
-  },
   "bill": {
     "detail": "",
     "self": "វិក័្កយប័ត្រ",
@@ -337,7 +333,8 @@
     "inputAmount": "",
     "selectCoin": "",
     "setAmount": "",
-    "setCoin": ""
+    "setCoin": "",
+    "unavailableFunction": ""
   },
   "forgetPassword": {
     "pPhoneNumber": "",
