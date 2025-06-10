@@ -48,7 +48,7 @@ class CoinedBillListPage extends ConsumerWidget {
                 ),
               ),
               Text(
-                t.common.balance,
+                t.finance.balance,
                 style: makeTextStyle(color: Colors.white),
                 textAlign: TextAlign.center,
               ),
