@@ -23,11 +23,10 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // ref.listen(intValueProvider(IntValueClan.refreshHome), (_, __) {
-    //   ref
-    //     ..invalidate(apiGetAssetsInfoProvider)
-    //     ..invalidate(apiGetAdvertisementProvider);
-    // });
+    ref.listen(intValueProvider(IntValueClan.refreshHome), (_, __) {
+      // refresh assets only when switchign to home page
+      ref.invalidate(apiGetAssetsInfoProvider);
+    });
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
@@ -37,6 +36,7 @@ class HomePage extends ConsumerWidget {
             ref
               ..invalidate(meProvider)
               ..invalidate(apiGetAssetsInfoProvider)
+              ..invalidate(apiGetPermissionsProvider)
               ..invalidate(apiGetAdvertisementProvider);
           },
           child: ListView(
@@ -175,7 +175,7 @@ class _Asset extends ConsumerWidget {
                   ),
                   makeText(
                     assetVisible
-                        ? '\$${assetsInfo?.displayedBalance ?? "--"}'
+                        ? '\$${assetsInfo?.totalBalance ?? "--"}'
                         : '******',
                     color: Colors.white,
                     fontSize: 24,

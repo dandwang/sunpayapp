@@ -1,4 +1,3 @@
-import 'package:decimal/decimal.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'assets.freezed.dart';
@@ -30,7 +29,7 @@ abstract class AssetsInfo with _$AssetsInfo {
   factory AssetsInfo.fromJson(Map<String, dynamic> json) =>
       _$AssetsInfoFromJson(json);
 
-  String get displayedBalance {
-    return Decimal.parse(totalBalance).toStringAsFixed(displayDecimals);
-  }
+  // String get displayedBalance {
+  //   return Decimal.parse(totalBalance).toStringAsFixed(displayDecimals);
+  // }
 }
