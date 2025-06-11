@@ -145,7 +145,7 @@ class ExchangeCoinPair {
     }
     return (inAmount / Decimal.parse(rawData['outRate']))
       .toDecimal(scaleOnInfinitePrecision: max(from.display, from.calculate) + 1)
-      .ceil(scale: from.display)
+      .truncate(scale: from.display)
       .toString();
   }
 

@@ -133,7 +133,7 @@ class _BottomView extends _Widget {
     final textTheme = Theme.of(context).textTheme;
     var safeName = data.user.name;
     if (safeName != null && data.user.isKyced) {
-      if (safeName.length < 2) {
+      if (safeName.length <= 2) {
         safeName = safeName.replaceRange(1, safeName.length, '*');
       } else {
         final count = safeName.length - 2;

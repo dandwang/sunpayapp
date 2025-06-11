@@ -165,11 +165,13 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
         '${t.exchange.balance}: $value ${coin!.currency}',
         style: const TextStyle(color: AppColors.grey8F),
       ),
-      AsyncValue() => IconButton(
+      AsyncValue() => CupertinoButton(
+        padding: EdgeInsets.zero,
+        sizeStyle: CupertinoButtonSize.small,
         onPressed: () {
           ref.invalidate(apiGetBalanceProvider);
         }, 
-        icon: const Icon(Icons.refresh, size: 18,),
+        child: const Icon(Icons.refresh, size: 18, color: AppColors.grey8F,),
       ),
     };
     return Stack(
@@ -219,14 +221,14 @@ class _AmountInput extends ConsumerWidget with _Providers {
         return;
       }
       final toBalance = coinPair.inAmountBase(Decimal.parse(balance));
-      final min = coinPair.inAmountBase(coinPair.range[0]);
-      final max = coinPair.inAmountBase(coinPair.range[1]);
+      final min = coinPair.range[0];
+      final max = coinPair.range[1];
       final real = Decimal.parse(text); 
       if (real > Decimal.parse(toBalance)) {
         ref.read(errorProvider.notifier).set(t.exchange.lessBalance);
-      } else if (Decimal.parse(text) < Decimal.parse(min)) {
+      } else if (Decimal.parse(text) < min) {
         ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${coinPair.limitAmount()} ${inCoin?.currency}');
-      } else if (Decimal.parse(text) > Decimal.parse(max)) {
+      } else if (Decimal.parse(text) > max) {
         ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${coinPair.limitAmount()} ${inCoin?.currency}');
       } else {
         ref.read(errorProvider.notifier).set('');
