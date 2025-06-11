@@ -183,8 +183,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       }
       Navigator.of(ref.context).pop(true);
     } catch (e) {
-      ref.read(loadingProvider.notifier).set(false);
       showErrorToast(e);
+      _reset(ref);
     }
   }
 
@@ -206,6 +206,14 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       margin: const EdgeInsets.symmetric(horizontal: 67),
       onPressed: () => onSubmit(ref),
     );
+  }
+
+  void _reset(WidgetRef ref) {
+    ref.read(loadingProvider.notifier).set(false);
+    ref.read(firstInputProvider.notifier).set('');
+    ref.read(secondInputProvider.notifier).set('');
+    ref.read(isSecondInputProvider.notifier).set(false);
+    ref.read(errorProvider.notifier).set('');
   }
 }
 
