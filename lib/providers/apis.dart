@@ -12,6 +12,7 @@ import 'package:sunpay/providers/access_token.dart';
 import '../models/advertisement.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
+import '../models/coin.dart';
 import '../models/paginations.dart';
 import '../models/receive_qrcode.dart';
 import '../models/user.dart';
@@ -114,6 +115,14 @@ Future<void> apiCheckPhoneNumber(
     '/user/center/check/phone',
     data: {'mobileArea': countryCode, 'mobileNo': phoneNumber},
   );
+}
+
+@riverpod
+Future<List<Coin>> apiGetCoinList(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/currency/list');
+  final list = response.apiData as List;
+  return list.map((e) => Coin.fromJson(e)).toList();
 }
 
 @riverpod

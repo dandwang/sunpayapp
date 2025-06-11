@@ -297,6 +297,7 @@
       "network": "网络错误"
     },
     "missing": {
+      "coinList": "缺少币种列表数据",
       "permission": "缺少权限信息",
       "qrcode": "缺少二维码信息",
       "user": "缺少用户信息"

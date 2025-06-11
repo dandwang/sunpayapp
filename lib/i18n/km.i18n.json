@@ -297,6 +297,7 @@
       "network": ""
     },
     "missing": {
+      "coinList": "",
       "permission": "",
       "qrcode": "",
       "user": ""

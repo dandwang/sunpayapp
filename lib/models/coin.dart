@@ -9,14 +9,23 @@ abstract class Coin with _$Coin {
 
   factory Coin({
     @JsonKey(name: 'currency') required String symbol,
+    String? liveRate,
+    int? calculateDecimals,
+    int? displayDecimals,
     @JsonKey(name: 'pic') String? icon,
   }) = _Coin;
 
   factory Coin.fromJson(Map<String, dynamic> json) => _$CoinFromJson(json);
 
-  static final usd = Coin(symbol: 'USD', icon: 'assets/coin_usd.png');
-
-  static final khr = Coin(symbol: 'KHR', icon: 'assets/coin_khr.png');
-
-  static final allCoins = [Coin.usd, Coin.khr];
+  static final usd = Coin(
+    symbol: 'USD',
+    displayDecimals: 2,
+    icon: 'assets/coin_usd.png',
+  );
+  static final khr = Coin(
+    symbol: 'KHR',
+    displayDecimals: 0,
+    icon: 'assets/coin_khr.png',
+  );
+  static final receivableCoins = [Coin.usd, Coin.khr];
 }

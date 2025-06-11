@@ -26,9 +26,9 @@ import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/coin.dart';
 import '../providers/me.dart';
-import 'saved_to_album.dart';
 import 'cupertino_keyboard.dart';
 import 'images.dart';
+import 'saved_to_album.dart';
 import 'user.dart';
 
 class SheetTitle extends StatelessWidget {
@@ -206,7 +206,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-         SheetTitle(t.finance.selectCoin),
+        SheetTitle(t.finance.selectCoin),
         _listView(widget.coins),
         const SheetBottom(),
       ],
@@ -402,7 +402,9 @@ class ContactUsSheet extends StatelessWidget {
 }
 
 class InputNumberSheet extends ConsumerStatefulWidget {
-  const InputNumberSheet({super.key});
+  final RegExp? regExp;
+  final bool showDot;
+  const InputNumberSheet({super.key, this.regExp, this.showDot = false});
 
   @override
   ConsumerState<InputNumberSheet> createState() => _InputNumberSheetState();
@@ -420,16 +422,16 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
   Widget build(BuildContext context) {
     final selectedCoin =
         ref.watch(selectedCoinProvider(SelectedCoinClan.receiveQrcode))!;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-         SheetTitle(t.finance.inputAmount),
-        ValueListenableBuilder<String>(
-          valueListenable: _inputNumberNotifier,
-          builder: (context, value, _) {
-            return Text.rich(
+    return ValueListenableBuilder(
+      valueListenable: _inputNumberNotifier,
+      builder: (context, inputText, _) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SheetTitle(t.finance.inputAmount),
+            Text.rich(
               TextSpan(
-                text: value.isEmpty ? '0' : value,
+                text: inputText.isEmpty ? '0' : inputText,
                 style: makeTextStyle(fontSize: 24, weight: AppFontWeight.bold),
                 children: [
                   const WidgetSpan(child: SizedBox(width: 4)),
@@ -442,39 +444,47 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                   ),
                 ],
               ),
-            );
-          },
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: CupertinoNumberKeyboard2(
-            showDot: true,
-            onInput: (value) {
-              _inputNumberNotifier.value =
-                  '${_inputNumberNotifier.value}$value';
-            },
-            onBackspace: () {
-              final current = _inputNumberNotifier.value;
-              _inputNumberNotifier.value =
-                  current.isEmpty
-                      ? ''
-                      : current.substring(0, current.length - 1);
-            },
-          ),
-        ),
-        Container(
-          width: double.infinity,
-          margin: const EdgeInsets.symmetric(horizontal: 16),
-          child: ActionButton(
-            text: t.common.ok,
-            onPressed: () {
-              Navigator.of(context).pop(_inputNumberNotifier.value);
-            },
-          ),
-        ),
-        const SheetBottom(),
-      ],
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: CupertinoNumberKeyboard2(
+                showDot: widget.showDot,
+                onInput: (value) {
+                  final target = '$inputText$value';
+                  if (_canEnterText(target)) {
+                    _inputNumberNotifier.value = target;
+                  }
+                },
+                onBackspace: () {
+                  if (inputText.isNotEmpty) {
+                    _inputNumberNotifier.value = inputText.substring(
+                      0,
+                      inputText.length - 1,
+                    );
+                  }
+                },
+              ),
+            ),
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              child: ActionButton(
+                text: t.common.ok,
+                onPressed: () {
+                  Navigator.of(context).pop(_inputNumberNotifier.value);
+                },
+              ),
+            ),
+            const SheetBottom(),
+          ],
+        );
+      },
     );
+  }
+
+  bool _canEnterText(String text) {
+    if (widget.regExp == null) return true;
+    return widget.regExp!.stringMatch(text) != null;
   }
 }
 

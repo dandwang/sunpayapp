@@ -186,13 +186,7 @@ class AppLeftRightRow extends StatelessWidget {
         ],
       ),
     );
-    return onTap != null
-        ? GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: content,
-        )
-        : content;
+    return onTap != null ? InkWell(onTap: onTap, child: content) : content;
   }
 }
 

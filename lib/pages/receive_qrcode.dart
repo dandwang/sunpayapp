@@ -6,6 +6,7 @@ import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/coin.dart';
 import 'package:sunpay/utils/overlays.dart';
 
+import '../common/regular_expressions.dart';
 import '../common/utils/file.dart';
 import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
@@ -110,15 +111,9 @@ class _Qrcode extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                GestureDetector(
+                InkWell(
                   onTap: () async {
-                    final amount = await showAppSheet<String>(
-                      context,
-                      builder: (_) => const InputNumberSheet(),
-                    );
-                    if (amount != null) {
-                      ref.read(_amountProvider.notifier).set(amount);
-                    }
+                    await _handleEnterAmount(context, ref, coin);
                   },
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
@@ -228,7 +223,7 @@ class _CoinAmountButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedCoin = ref.watch(_coinProvider)!;
+    final coin = ref.watch(_coinProvider)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 48),
       child: Row(
@@ -238,29 +233,24 @@ class _CoinAmountButtons extends ConsumerWidget {
           _button(
             text: t.finance.setCoin,
             onPressed: () async {
-              final coin = await showAppSheet(
+              final selectedCoin = await showAppSheet(
                 context,
                 builder:
                     (_) => SelectCoinSheet(
-                      coins: Coin.allCoins,
-                      initialSelectedCoin: selectedCoin,
+                      coins: Coin.receivableCoins,
+                      initialSelectedCoin: coin,
                     ),
               );
-              if (coin != null) {
-                ref.read(_coinProvider.notifier).set(coin);
+              if (selectedCoin != null) {
+                ref.read(_coinProvider.notifier).set(selectedCoin);
+                ref.read(_amountProvider.notifier).set('');
               }
             },
           ),
           _button(
             text: t.finance.setAmount,
             onPressed: () async {
-              final amount = await showAppSheet<String>(
-                context,
-                builder: (_) => const InputNumberSheet(),
-              );
-              if (amount != null) {
-                ref.read(_amountProvider.notifier).set(amount);
-              }
+              await _handleEnterAmount(context, ref, coin);
             },
           ),
         ],
@@ -306,8 +296,8 @@ class _DownloadShareButtons extends ConsumerWidget {
             iconString: 'assets/receive_download.png',
             labelString: t.common.download,
             onPressed: () async {
-              final passed = _checkData(me, asyncValue);
-              if (!passed) return;
+              final isReady = _isReady(me, asyncValue);
+              if (!isReady) return;
               await _download(
                 context,
                 me: me!,
@@ -321,7 +311,7 @@ class _DownloadShareButtons extends ConsumerWidget {
             iconString: 'assets/receive_share.png',
             labelString: t.common.share,
             onPressed: () async {
-              final passed = _checkData(me, asyncValue);
+              final passed = _isReady(me, asyncValue);
               if (!passed) return;
               await _share(
                 context,
@@ -417,7 +407,7 @@ class _DownloadShareButtons extends ConsumerWidget {
     }
   }
 
-  bool _checkData(User? me, AsyncValue<String> asyncValue) {
+  bool _isReady(User? me, AsyncValue<String> asyncValue) {
     if (me == null) {
       showToast(t.error.missing.user);
       return false;
@@ -427,5 +417,27 @@ class _DownloadShareButtons extends ConsumerWidget {
       return false;
     }
     return true;
+  }
+}
+
+Future<void> _handleEnterAmount(
+  BuildContext context,
+  WidgetRef ref,
+  Coin coin,
+) async {
+  final fractionDigits = coin.displayDecimals;
+  final amount = await showAppSheet<String>(
+    context,
+    builder:
+        (_) => InputNumberSheet(
+          showDot: fractionDigits == null || fractionDigits > 0,
+          regExp:
+              fractionDigits != null
+                  ? regxDecimal(fractionDigits: fractionDigits)
+                  : null,
+        ),
+  );
+  if (amount != null) {
+    ref.read(_amountProvider.notifier).set(amount);
   }
 }
