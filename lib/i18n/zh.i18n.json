@@ -296,6 +296,11 @@
     "common": {
       "network": "网络错误"
     },
+    "missing": {
+      "permission": "缺少权限信息",
+      "qrcode": "缺少二维码信息",
+      "user": "缺少用户信息"
+    },
     "password": {
       "length": "密码长度必须大于等于8位",
       "mismatch": "两次输入的密码不一致"

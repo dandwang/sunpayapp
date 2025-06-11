@@ -293,7 +293,6 @@ class _DownloadShareButtons extends ConsumerWidget {
         symbol: coin.symbol,
       ),
     );
-    final enabled = me != null && !asyncValue.hasError && asyncValue.hasValue;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -302,34 +301,32 @@ class _DownloadShareButtons extends ConsumerWidget {
           _button(
             iconString: 'assets/receive_download.png',
             labelString: t.common.download,
-            onPressed:
-                enabled
-                    ? () async {
-                      await _download(
-                        context,
-                        me: me,
-                        symbol: coin.symbol,
-                        amount: amount,
-                        uri: asyncValue.requireValue,
-                      );
-                    }
-                    : null,
+            onPressed: () async {
+              final passed = _checkData(me, asyncValue);
+              if (!passed) return;
+              await _download(
+                context,
+                me: me!,
+                symbol: coin.symbol,
+                amount: amount,
+                uri: asyncValue.requireValue,
+              );
+            },
           ),
           _button(
             iconString: 'assets/receive_share.png',
             labelString: t.common.share,
-            onPressed:
-                enabled
-                    ? () async {
-                      await _share(
-                        context,
-                        me: me,
-                        symbol: coin.symbol,
-                        amount: amount,
-                        uri: asyncValue.requireValue,
-                      );
-                    }
-                    : null,
+            onPressed: () async {
+              final passed = _checkData(me, asyncValue);
+              if (!passed) return;
+              await _share(
+                context,
+                me: me!,
+                symbol: coin.symbol,
+                amount: amount,
+                uri: asyncValue.requireValue,
+              );
+            },
           ),
         ],
       ),
@@ -414,5 +411,17 @@ class _DownloadShareButtons extends ConsumerWidget {
     } finally {
       hideLoading();
     }
+  }
+
+  bool _checkData(User? me, AsyncValue<String> asyncValue) {
+    if (me == null) {
+      showToast(t.error.missing.user);
+      return false;
+    }
+    if (asyncValue.hasError || !asyncValue.hasValue) {
+      showToast(t.error.missing.qrcode);
+      return false;
+    }
+    return true;
   }
 }

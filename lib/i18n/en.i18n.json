@@ -296,6 +296,11 @@
     "common": {
       "network": ""
     },
+    "missing": {
+      "permission": "",
+      "qrcode": "",
+      "user": ""
+    },
     "password": {
       "length": "",
       "mismatch": ""
