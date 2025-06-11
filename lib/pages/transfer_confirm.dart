@@ -249,7 +249,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final loading = ref.watch(loadingProvider);
     final state = loading ? ButtonState.loading : ButtonState.enabled;
     return StateButton(
-      label: 'Confirm', 
+      label: t.common.confirm, 
       state: state,
       onPressed: () => onSubmit(ref),
     );

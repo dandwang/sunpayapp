@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/providers/transfer.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/routes.dart';
@@ -73,7 +74,7 @@ class TransferEntryPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.greyF5,
       appBar: AppBar(
-        title: const Text('Transfers'),
+        title: Text(t.transfer.self),
         backgroundColor: AppColors.greyF5,
       ),
       body: child

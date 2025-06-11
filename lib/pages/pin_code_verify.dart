@@ -84,7 +84,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
       children: [
         Image.asset('assets/transfer_trans.png'),
         Text(
-          'You are about to transfer',
+          t.transfer.hintText,
           style: textTheme.bodyMedium?.copyWith(
             color: AppColors.text
           ),

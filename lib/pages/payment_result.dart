@@ -162,7 +162,7 @@ class _ExtraButtons extends StatelessWidget {
             spacing: 5,
             children: [
               Image.asset('assets/payment_download.png'),
-              const Text('Download', style: textStyle,),
+              Text(t.common.download, style: textStyle,),
             ],
           ), 
           onPressed: () => onAction(context, isDownload: true)
@@ -172,7 +172,7 @@ class _ExtraButtons extends StatelessWidget {
             spacing: 5,
             children: [
               Image.asset('assets/payment_share.png'),
-              const Text('Share to', style: textStyle,),
+              Text(t.common.share, style: textStyle,),
             ],
           ), 
           onPressed: () => onAction(context, isDownload: false)
@@ -291,7 +291,7 @@ class _AnimatorViewState extends State<_AnimatorView> with TickerProviderStateMi
     final file = await widget.file;
     final fileName = file.path.substring(file.path.lastIndexOf('/') + 1);
     if (widget.forDownload) {
-      showToast('已保存到相册');
+      showToast(t.system.savedToAlbum);
       saveFileToAlbum(file);
       if (mounted) {
         Navigator.of(context).pop();
