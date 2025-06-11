@@ -6,6 +6,7 @@ import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/widgets/sheets.dart';
 
 import '../common/utils/text.dart';
+import '../i18n/strings.g.dart';
 import '../models/user.dart';
 import '../utils/colors.dart';
 
@@ -92,7 +93,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                 const SizedBox(height: 56),
                 SvgPicture.asset('assets/sunpay.svg'),
                 const SizedBox(height: 36),
-                makeText('扫码. 支付. 完成', size: AppFontSize.medium),
+                makeText(t.receiveQrcode.slogon, size: AppFontSize.medium),
                 const SizedBox(height: 16),
                 FractionallySizedBox(
                   widthFactor: 0.5,
@@ -129,10 +130,14 @@ class AlbumReceiveQrcode extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                makeText(
+                Text(
                   me.nickname,
-                  size: AppFontSize.large,
-                  weight: AppFontWeight.bold,
+                  style: makeTextStyle(
+                    size: AppFontSize.large,
+                    weight: AppFontWeight.bold,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
                 makeText(

@@ -456,7 +456,8 @@
   },
   "receiveQrcode": {
     "hint": "",
-    "payeeAccount": ""
+    "payeeAccount": "",
+    "slogon": ""
   },
   "setName": {
     "limitHintText": "",

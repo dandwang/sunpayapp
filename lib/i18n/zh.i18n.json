@@ -455,8 +455,9 @@
     "title": "PIN码"
   },
   "receiveQrcode": {
-    "hint": "使用次二维码收款",
-    "payeeAccount": "收款人账号"
+    "hint": "使用此二维码收款",
+    "payeeAccount": "收款人账号",
+    "slogon": "扫码.支付.完成"
   },
   "setName": {
     "limitHintText": "请输入2～16位字符的名称",

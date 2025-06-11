@@ -104,7 +104,11 @@ class _Qrcode extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(32, 16, 32, 4),
                   alignment: Alignment.center,
-                  child: Text(me?.nickname ?? ''),
+                  child: Text(
+                    me?.nickname ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 GestureDetector(
                   onTap: () async {
