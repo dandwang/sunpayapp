@@ -127,7 +127,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
     var coins = ref.read(getExchangeCoinsProvider).value!;
     final inCoin = ref.read(exchangeInCoinProvider);
     if (inCoin != null) {
-      coins = coins.where((e) => e.to.currency == inCoin.currency).toSet().toList();
+      coins = coins.where((e) => e.to.currency == inCoin.currency).toList();
     }
 
     final coin = await showAppSheet<String>(
@@ -135,7 +135,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
       builder: (_) {
         return ListTileSheet(
           title: t.exchange.selectCoin,
-          items: coins.map((e) => e.from.currency).toList(),
+          items: coins.map((e) => e.from.currency).toSet().toList(),
           selectedItem: selectedCoin?.currency,
         );
       },
