@@ -70,6 +70,18 @@ class _KysStatus extends ConsumerWidget {
             color: Colors.green
           ),
         ),
+        KycStatus.none => Row(
+          children: [
+            Text(
+              value.status!.label, 
+              style: textStyle?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: AppColors.primary
+              ),
+            ),
+            const Icon(Icons.arrow_forward_ios, color: AppColors.primary, size: 18,)
+          ],
+        ),
         _ => Text(
           value.status!.label, 
           style: textStyle?.copyWith(
@@ -319,8 +331,8 @@ class _KycAuthPage extends ConsumerWidget {
           const SizedBox(height: 15,),
           Column(
             children: [
-              _FirstNameInput(initValue: kycData?.firstName,),
               _LastNameInput(initValue: kycData?.lastName,),
+              _FirstNameInput(initValue: kycData?.firstName,),
               _CardTypeSelector(initValue: kycData?.cardType,),
               const SizedBox(height: 20,),
               _CardNoInput(initValue: kycData?.cardNunber,),
