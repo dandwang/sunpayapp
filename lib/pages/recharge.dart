@@ -75,7 +75,7 @@ class RechargePage extends ConsumerWidget {
     };
     return Scaffold(
       appBar: AppBar(
-        title: const Text('充值'),
+        title: Text(t.recharge.self),
         backgroundColor: Colors.white,
       ),
       backgroundColor: Colors.white,
@@ -93,7 +93,7 @@ class _Header extends StatelessWidget {
         ListTile(
           leading: Image.asset('assets/transfer_trans.png'),
           title: Text(
-            'Mobile Top-up',
+            t.recharge.fillLabel,
             style: const TextStyle().large().w500(),
           ),
         ),
@@ -113,8 +113,8 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final error = ref.watch(errorProvider);
     return TextInputView(
-      title: 'Mobile Number',
-      placeholder: 'Enter', 
+      title: t.recharge.telNo,
+      placeholder: t.recharge.pTelNo, 
       errorText: error.isEmpty ? null : error,
       maxLength: 10,
       onChanged: (text) {
@@ -144,8 +144,8 @@ class _CoinSelector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(rechargeCoinProvider);
     return SelectorView(
-      title: '选择付款币种',
-      placeholder: 'Select',
+      title: t.recharge.coin,
+      placeholder: t.recharge.pCoin,
       value: coin?.symbol,
       onTap: () => onCoinPick(ref),
     );
@@ -170,7 +170,7 @@ class _AmountSelector extends ConsumerWidget with _Providers {
       : '0${telNo.substring(0, 2)}';
     final products = data.findProducts(prefix);
     if (products == null || products.isEmpty) {
-      showToast('当前手机号无金额可选择');
+      showToast(t.recharge.toast.unsupport);
       return;
     }
     final product = await showAppSheet<RechargeProduct>(
@@ -214,8 +214,8 @@ class _AmountSelector extends ConsumerWidget with _Providers {
     });
     final product = ref.watch(selectedRechargeProductProvider);
     return SelectorView(
-      title: '充值金额',
-      placeholder: '选择金额',
+      title: t.recharge.amount,
+      placeholder: t.recharge.pAmount,
       value: product != null ? '${product.amount} ${product.coin}' : null,
       onTap: () => onProductPick(ref),
     );
@@ -241,13 +241,13 @@ class _AddToFavorite extends ConsumerWidget with _Providers {
             Expanded(
               child: TextInputView(
                 margin: const EdgeInsets.only(right: 15),
-                placeholder: 'Enter name', 
+                placeholder: t.recharge.pName, 
                 ignoreError: true,
                 onChanged: (text) {},
               ),
             )
           else
-            Text('Add to Favorites', style: textStyle,),
+            Text(t.recharge.addToFavorite, style: textStyle,),
           CupertinoSwitch(
             value: added, 
             onChanged: (_) {
@@ -283,10 +283,10 @@ class _Summary extends ConsumerWidget with _Providers {
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('摘要', style: textTheme.bodyLarge,),
+        Text(t.common.summary, style: textTheme.bodyLarge,),
         _SummaryTile(
           isPrimary: false, 
-          title: '充值金额: ', 
+          title: '${t.recharge.amount}: ', 
           subtitle: product != null 
             ? '${product.amount} ${product.coin}' 
             : '--',
@@ -297,19 +297,19 @@ class _Summary extends ConsumerWidget with _Providers {
             children: [
               _SummaryTile(
                 isPrimary: false, 
-                title: '付款金额: ', 
+                title: '${t.recharge.payAmount}: ', 
                 subtitle: billAmount
               ),
               _SummaryTile(
                 isPrimary: false, 
-                title: '汇率: ', 
+                title: '${t.recharge.rate}: ', 
                 subtitle: rate
               ),
             ],
           ),
         _SummaryTile(
           isPrimary: true, 
-          title: 'Debit Amount:', 
+          title: '${t.recharge.debitAmount}:', 
           subtitle: billAmount
         ),
       ],
@@ -336,7 +336,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           String? orderId;
           try {
             final data = {
-              'mobileArea': '+855',
+              'mobileArea': '855',
               'mobileNo': telNo,
               'payCurrency': coin?.symbol,
               'productId': product!.id
@@ -370,7 +370,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       state = ButtonState.disabled;
     }
     return StateButton(
-      label: 'Pay now', 
+      label: t.recharge.self, 
       state: state,
       onPressed: () => onSubmit(ref),
     );
@@ -437,7 +437,7 @@ class _ProductSheet extends ConsumerWidget {
         ),
         ListTile(
           title: Text(
-            'Select amount',
+            t.recharge.pAmount,
             style: const TextStyle().large(),
           ),
         ),

@@ -63,10 +63,15 @@ class _ContentView extends StatelessWidget {
       PaymentStatus.succeed => 'payment_succeed.png',
       PaymentStatus.failed => 'payment_failed.png',
     };
+    final typeText = switch (data.type) {
+      PaymentType.transfer => t.transfer.self,
+      PaymentType.exchange => t.exchange.self,
+      PaymentType.recharge => t.recharge.self,
+    };
     final statusText = switch (data.status) {
-      PaymentStatus.processing => 'Processing',
-      PaymentStatus.succeed => 'Success',
-      PaymentStatus.failed => 'Failed',
+      PaymentStatus.processing => t.paymentResult.processing,
+      PaymentStatus.succeed => t.paymentResult.succeed,
+      PaymentStatus.failed => t.paymentResult.failed,
     };
     Widget child = Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -74,7 +79,7 @@ class _ContentView extends StatelessWidget {
         Image.asset('assets/$assetName'),
         const SizedBox(height: 10,),
         Text(
-          statusText, 
+          '$typeText$statusText', 
           style: const TextStyle(fontSize: 20, color: AppColors.text,),
         ),
         const SizedBox(height: 15,),

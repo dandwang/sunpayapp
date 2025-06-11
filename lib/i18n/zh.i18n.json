@@ -421,6 +421,11 @@
     "newHint": "请设置新的登录密码，密码长度必须大于等于8位",
     "verify": "验证登录密码"
   },
+  "paymentResult": {
+    "failed": "失败",
+    "processing": "处理中",
+    "succeed": "成功"
+  },
   "phone": {
     "anew": "新的手机号",
     "bound": "绑定的手机号",
@@ -458,6 +463,25 @@
     "hint": "使用此二维码收款",
     "payeeAccount": "收款人账号",
     "slogon": "扫码.支付.完成"
+  },
+  "recharge": {
+    "addToFavorite": "添加到收藏",
+    "amount": "充值金额",
+    "coin": "选择付款币种",
+    "debitAmount": "借记金额",
+    "fillLabel": "手机充值",
+    "name": "名称",
+    "pAmount": "选择金额",
+    "pCoin": "请选择",
+    "pName": "请输入",
+    "pTelNo": "请输入",
+    "payAmount": "付款金额",
+    "rate": "汇率",
+    "self": "充值",
+    "telNo": "手机号",
+    "toast": {
+      "unsupport": "当前手机号无金额可选择"
+    }
   },
   "setName": {
     "limitHintText": "请输入2～16位字符的名称",

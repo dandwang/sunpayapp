@@ -421,6 +421,11 @@
     "newHint": "",
     "verify": ""
   },
+  "paymentResult": {
+    "failed": "",
+    "processing": "",
+    "succeed": ""
+  },
   "phone": {
     "anew": "",
     "bound": "",
@@ -458,6 +463,25 @@
     "hint": "",
     "payeeAccount": "",
     "slogon": ""
+  },
+  "recharge": {
+    "addToFavorite": "",
+    "amount": "",
+    "coin": "",
+    "debitAmount": "",
+    "fillLabel": "",
+    "name": "",
+    "pAmount": "",
+    "pCoin": "",
+    "pName": "",
+    "pTelNo": "",
+    "payAmount": "",
+    "rate": "",
+    "self": "",
+    "telNo": "",
+    "toast": {
+      "unsupport": ""
+    }
   },
   "setName": {
     "limitHintText": "Please set a name the range of 2~16 characters",
