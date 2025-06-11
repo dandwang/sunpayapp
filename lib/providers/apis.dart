@@ -191,7 +191,6 @@ Future<String> apiGetBalance(Ref ref, String coin) async {
   return response.apiData['balance'];
 }
 
-/// 生成收款码
 @riverpod
 Future<String> apiGenerateReceiveQrcode(
   Ref ref, {
@@ -201,7 +200,7 @@ Future<String> apiGenerateReceiveQrcode(
 }) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
-    '/user/create',
+    '/user/createQr',
     data: {
       'codeType': qrcodeType.type,
       if (amount != null) 'amount': amount,

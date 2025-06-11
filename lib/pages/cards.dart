@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/colors.dart';
 
+import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 
 class CardsPage extends ConsumerWidget {
@@ -8,6 +10,20 @@ class CardsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(appBar: AppBar(title: Text(t.card.self)));
+    return Scaffold(
+      appBar: AppBar(title: Text(t.card.self)),
+      body: SafeArea(
+        child: Container(
+          alignment: const Alignment(0, -0.2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset('assets/no_card.png'),
+              makeText(t.common.comingSoon, color: AppColors.text2),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

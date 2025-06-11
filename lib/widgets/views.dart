@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loadmore_listview/loadmore_listview.dart';
+import 'package:sunpay/extensions/object.dart';
 import 'package:sunpay/utils/colors.dart';
 
 import '../i18n/strings.g.dart';
@@ -41,10 +42,10 @@ class BlankView extends StatelessWidget {
 }
 
 class ErrorView extends StatelessWidget {
-  final Object? error;
+  final Object error;
   final VoidCallback? onPressed;
 
-  const ErrorView({super.key, this.error, this.onPressed});
+  const ErrorView({super.key, required this.error, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +56,7 @@ class ErrorView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          Text(error?.toString() ?? t.error.common.network),
+          Text(error.errorMessage),
           FilledButton(onPressed: onPressed, child: Text(t.common.retry)),
         ],
       ),
@@ -321,13 +322,13 @@ class BillListView extends ConsumerWidget {
         pagination.items.isEmpty
             ? const BlankView()
             : _listView(ref, pagination),
-      AsyncValue(isLoading: true) => const LoadingView(),
-      AsyncValue(:final error) => ErrorView(
+      AsyncError(:final error) => ErrorView(
         error: error,
         onPressed: () {
           ref.invalidate(_provider);
         },
       ),
+      _ => const LoadingView(),
     };
   }
 

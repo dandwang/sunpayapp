@@ -29,13 +29,13 @@ class _AssetList extends ConsumerWidget {
     return switch (asyncValue) {
       AsyncData(value: final assets) =>
         assets.isEmpty ? const BlankView() : _listView(ref, assets),
-      AsyncValue(isLoading: true) => const LoadingView(),
-      AsyncValue(:final error) => ErrorView(
+      AsyncError(:final error) => ErrorView(
         error: error,
         onPressed: () {
           ref.invalidate(assetListProvider);
         },
       ),
+      _ => const LoadingView(),
     };
   }
 

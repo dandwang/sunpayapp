@@ -7,22 +7,15 @@ import 'dialogs.dart';
 
 Future<bool> checkKycPermission(
   BuildContext context,
-  Permissions permission,
   User me,
   UserOperation operation,
+  Permissions permission,
 ) async {
   if (me.canOperate(operation, permission)) {
     return true;
   }
   if (me.canOperateIfUpgradingKycLevel(operation, permission)) {
-    final confirmed = await showAppDialog(
-      context: context,
-      titleText: t.common.tips,
-      contentText: t.kyc.hintText,
-    );
-    if (confirmed ?? false) {
-      showKycAuth(context);
-    }
+    showKycAuth(context);
   } else {
     await showAppDialog(
       context: context,

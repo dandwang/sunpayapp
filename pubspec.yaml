@@ -80,6 +80,7 @@ dependencies:
   jiffy: ^6.3.2
   collection: ^1.19.1
   flutter_inappwebview: ^6.1.5
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:
@@ -124,3 +125,14 @@ flutter_native_splash:
   image: assets/splash.png
   # don't generate for web
   web: false
+
+# To generate launcher icons for your application, run the following command:
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: assets/app_icon.png
+  ios: true
+  remove_alpha_ios: true
+  android: true
+  adaptive_icon_background: "#EB5E1B"
+  adaptive_icon_foreground: assets/app_icon.png
+

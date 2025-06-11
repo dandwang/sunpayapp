@@ -11,12 +11,14 @@ import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
+import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
+import 'kyc.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -200,7 +202,6 @@ class _MainButtons extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
-    final enabled = me != null && permissions != null;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
@@ -210,56 +211,53 @@ class _MainButtons extends ConsumerWidget {
             iconString: 'assets/home_khqr.png',
             labelString: 'KHQR',
             spacing: _spacing,
-            onPressed:
-                enabled
-                    ? () async {
-                      if (!permissions.receive) {
-                        showAppDialog(
-                          context: context,
-                          titleText: t.common.tips,
-                          contentText: t.finance.unavailableFunction,
-                        );
-                        return;
-                      }
-                      context.goNamed(AppRoute.receiveQrcode.name);
-                    }
-                    : null,
+            onPressed: () async {
+              final isReady = _isReady(me, permissions);
+              if (!isReady) return;
+              if (!permissions!.receive) {
+                showAppDialog(
+                  context: context,
+                  titleText: t.common.tips,
+                  contentText: t.finance.unavailableFunction,
+                );
+                return;
+              }
+              context.goNamed(AppRoute.receiveQrcode.name);
+            },
           ),
           ColumnButton(
             iconString: 'assets/home_transfer.png',
-            labelString: t.transfer.self,
+            labelString: context.t.transfer.self,
             spacing: _spacing,
-            onPressed:
-                enabled
-                    ? () async {
-                      final passed = await checkKycPermission(
-                        context,
-                        permissions,
-                        me,
-                        UserOperation.transfer,
-                      );
-                      if (!passed) return;
-                      context.goNamed(AppRoute.transfer.name);
-                    }
-                    : null,
+            onPressed: () async {
+              final isReady = _isReady(me, permissions);
+              if (!isReady) return;
+              final passed = await checkKycPermission(
+                context,
+                me!,
+                UserOperation.transfer,
+                permissions!,
+              );
+              if (!passed) return;
+              context.goNamed(AppRoute.transfer.name);
+            },
           ),
           ColumnButton(
             iconString: 'assets/home_exchange.png',
             labelString: t.exchange.self,
             spacing: _spacing,
-            onPressed:
-                enabled
-                    ? () async {
-                      final passed = await checkKycPermission(
-                        context,
-                        permissions,
-                        me,
-                        UserOperation.exchange,
-                      );
-                      if (!passed) return;
-                      context.goNamed(AppRoute.exchange.name);
-                    }
-                    : null,
+            onPressed: () async {
+              final isReady = _isReady(me, permissions);
+              if (!isReady) return;
+              final passed = await checkKycPermission(
+                context,
+                me!,
+                UserOperation.exchange,
+                permissions!,
+              );
+              if (!passed) return;
+              context.goNamed(AppRoute.exchange.name);
+            },
           ),
           ColumnButton(
             iconString: 'assets/home_favorite.png',
@@ -280,6 +278,7 @@ class _PayService extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -309,7 +308,15 @@ class _PayService extends ConsumerWidget {
               title: Text(t.phone.self),
               subtitle: Text(t.home.recharge),
               trailing: const TileTrailingArrow(),
-              onTap: () {
+              onTap: () async {
+                if (me == null) {
+                  showToast(t.error.missing.user);
+                  return;
+                }
+                if (!me.isKYCed) {
+                  showKycAuth(context);
+                  return;
+                }
                 context.goNamed(AppRoute.recharge.name);
               },
             ),
@@ -342,4 +349,16 @@ class _Banner extends ConsumerWidget {
       ),
     );
   }
+}
+
+bool _isReady(User? me, Permissions? permissions) {
+  if (me == null) {
+    showToast(t.error.missing.user);
+    return false;
+  }
+  if (permissions == null) {
+    showToast(t.error.missing.permission);
+    return false;
+  }
+  return true;
 }
