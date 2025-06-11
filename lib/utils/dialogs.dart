@@ -18,18 +18,17 @@ Future<bool?> showAppDialog({
   bool isFilledButton = true,
   VoidCallback? onConfirm,
 }) async {
-  final cxt = context ?? rootNavigatorKey.currentContext!;
-  onPressed() {
-    if (onConfirm != null) {
-      onConfirm.call();
-    } else {
-      Navigator.of(cxt).pop(true);
-    }
-  }
   return showDialog<bool>(
-    context: cxt,
+    context: context ?? rootNavigatorKey.currentContext!,
     barrierDismissible: dissmissible,
     builder: (BuildContext context) {
+      onPressed() {
+        if (onConfirm != null) {
+          onConfirm.call();
+        } else {
+          Navigator.of(context).pop(true);
+        }
+      }
       return AlertDialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

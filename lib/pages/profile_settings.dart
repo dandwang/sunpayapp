@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
-import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../widgets/tiles.dart';
 import '../widgets/user.dart';
