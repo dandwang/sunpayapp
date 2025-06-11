@@ -634,7 +634,7 @@ class _SubmitButton extends ConsumerWidget {
       Navigator.of(ref.context).pop();
       Navigator.of(ref.context).pop();
     } catch (e) {
-      showToast(e.toString());
+      showErrorToast(e);
     } finally {
       hideOverlay();
     }
@@ -772,7 +772,7 @@ mixin _ImagePicker {
         final provider = apiUploadFileProvider(file: File(image.path),);
         return await ref.read(provider.future);
       } catch (e) {
-        showToast('$e');
+        showErrorToast(e);
       } finally {
         hideOverlay();
       }

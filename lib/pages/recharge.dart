@@ -350,7 +350,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             await ref.read(payRechargeOrderProvider(order).future);
             return await ref.read(getRechargeOrderProvider(order['orderNo']).future);
           } catch (e) {
-            showToast('$e');
+            showErrorToast(e);
             return RechargeResult.failed(orderId ?? telNo,);
           }
         }

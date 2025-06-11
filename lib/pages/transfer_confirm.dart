@@ -233,13 +233,13 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             final result = await ref.read(getTransferOrderProvider(order['transferCode']).future);
             return result;
           } catch (e) {
-            showToast('$e');
+            showErrorToast(e);
             return TransferPaymentResult.failed(orderId ?? data.user.id);
           }
         }
       );
     } catch (e) {
-      showToast('$e');
+      showErrorToast(e);
       ref.read(loadingProvider.notifier).set(false);
     }
   }

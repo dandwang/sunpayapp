@@ -156,7 +156,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       showToast(t.setPassword.succeed);
       Navigator.of(ref.context).pop(true);
     } catch (e) {
-      showToast('$e');
+      showErrorToast(e);
       ref.read(loadingProvider.notifier).set(false);
     }
   }

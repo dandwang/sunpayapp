@@ -195,7 +195,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           ref.read(showPasswordProvider.notifier).set(true);
         }
       } catch (e) {
-        showToast('$e');
+        showErrorToast(e);
         ref.read(loadingProvider.notifier).set(false);
       }
       return;
@@ -267,7 +267,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         ref.context.goNamed(AppRoute.home.name);
       }
     } catch (e) {
-      showToast('$e');
+      showErrorToast(e);
       ref.read(loadingProvider.notifier).set(false);
     }
   }

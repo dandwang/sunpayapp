@@ -143,7 +143,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         ref.context.goNamed(AppRoute.login.name);
       }
     } catch (e) {
-      showToast('$e');
+      showErrorToast(e);
       ref.read(loadingProvider.notifier).set(false);
     }
   }

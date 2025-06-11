@@ -209,7 +209,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             showToast(ref.context.t.pinCodeTwice.signupSucceed);
             return true;
           } catch (e) {
-            showToast('$e');
+            showErrorToast(e);
             return false;
           }
         }
@@ -227,7 +227,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         ref.context.goNamed(AppRoute.home.name);
       }
     } catch (e) {
-      showToast('$e');
+      showErrorToast(e);
       ref.read(loadingProvider.notifier).set(false);
     }
   }
