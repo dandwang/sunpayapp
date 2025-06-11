@@ -73,6 +73,11 @@ ThemeData theme(Ref ref) {
         fontSize: 12,
         fontWeight: FontWeight.w400,
       ),
+      leadingAndTrailingTextStyle: TextStyle(
+        color: AppColors.text,
+        fontSize: 13,
+        fontWeight: FontWeight.w400,
+      ),
     ),
   );
 }

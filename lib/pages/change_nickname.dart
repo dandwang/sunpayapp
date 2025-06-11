@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/widgets/inputs.dart';
@@ -45,6 +46,7 @@ class ChangeNicknamePage extends ConsumerWidget {
               child: InputText(
                 inputProvider: nicknameProvider,
                 initialText: me?.nickname ?? '',
+                inputFormatters: [LengthLimitingTextInputFormatter(100)],
               ),
             ),
           ],

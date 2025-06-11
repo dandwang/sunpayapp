@@ -163,6 +163,7 @@ class AppLeftRightRow extends StatelessWidget {
   final Widget? right;
   final EdgeInsets? padding;
   final double spacing;
+  final VoidCallback? onTap;
 
   const AppLeftRightRow({
     super.key,
@@ -170,13 +171,13 @@ class AppLeftRightRow extends StatelessWidget {
     this.right,
     this.padding,
     this.spacing = 8,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding:
-          padding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+    final content = Padding(
+      padding: padding ?? const EdgeInsets.fromLTRB(16, 16, 24, 16),
       child: Row(
         children: [
           left,
@@ -185,6 +186,13 @@ class AppLeftRightRow extends StatelessWidget {
         ],
       ),
     );
+    return onTap != null
+        ? GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: content,
+        )
+        : content;
   }
 }
 

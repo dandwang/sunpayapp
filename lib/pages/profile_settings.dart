@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
+import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../widgets/tiles.dart';
 import '../widgets/user.dart';
@@ -40,13 +42,26 @@ class ProfileSettingsPage extends ConsumerWidget {
                     },
                   ),
                   _divider,
-                  AppListTile(
-                    titleText: t.user.nickname,
-                    trailingText: me?.nickname,
-                    hasDetail: true,
-                    onTap: () {
-                      context.pushNamed(AppRoute.changeNickname.name);
-                    },
+                  AppLeftRightRow(
+                    left: makeText(
+                      t.user.nickname,
+                      size: AppFontSize.mediumLarge,
+                    ),
+                    right: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            me?.nickname ?? '',
+                            style: makeTextStyle(fontSize: 13),
+                            textAlign: TextAlign.right,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const TileTrailingArrow(),
+                      ],
+                    ),
+                    onTap:
+                        () => context.pushNamed(AppRoute.changeNickname.name),
                   ),
                   _divider,
                   AppListTile(
