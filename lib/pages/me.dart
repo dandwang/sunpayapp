@@ -27,17 +27,21 @@ class MePage extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: GestureDetector(
+              child: InkWell(
                 onTap: () => context.pushNamed(AppRoute.profileSettings.name),
                 child: Row(
                   spacing: 10,
                   children: [
                     OvalAvatar(user: me, width: 60, height: 60),
                     Expanded(
-                      child: makeText(
+                      child: Text(
                         me?.nickname ?? '',
-                        fontSize: 20,
-                        weight: AppFontWeight.medium,
+                        style: makeTextStyle(
+                          fontSize: 20,
+                          weight: AppFontWeight.medium,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     const TileTrailingArrow(),
