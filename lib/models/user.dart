@@ -4,7 +4,7 @@ import 'package:sunpay/extensions/string.dart';
 part 'user.freezed.dart';
 part 'user.g.dart';
 
-enum UserOperation { exchange, transfer, transferToBank, transferToWallet }
+enum UserOperation { exchange, transfer, transferBakongBank, transferBakongWallet }
 
 @freezed
 abstract class User with _$User {
@@ -64,8 +64,8 @@ abstract class User with _$User {
       switch (operation) {
         UserOperation.exchange => kycPermission.exchange,
         UserOperation.transfer => kycPermission.transfer,
-        UserOperation.transferToBank => kycPermission.transferToBank,
-        UserOperation.transferToWallet => kycPermission.transferToWallet,
+        UserOperation.transferBakongBank => kycPermission.transferBakongBank,
+        UserOperation.transferBakongWallet => kycPermission.transferBakongWallet,
       };
 }
 
@@ -92,8 +92,8 @@ abstract class KycPermission with _$KycPermission {
     @JsonKey(name: 'kyc') required int kycLevel,
     required bool exchange,
     required bool transfer,
-    @JsonKey(name: 'transferBank') required bool transferToBank,
-    @JsonKey(name: 'transferWallet') required bool transferToWallet,
+    @JsonKey(name: 'transferBank') required bool transferBakongBank,
+    @JsonKey(name: 'transferWallet') required bool transferBakongWallet,
   }) = _KycPermission;
 
   factory KycPermission.fromJson(Map<String, dynamic> json) =>
