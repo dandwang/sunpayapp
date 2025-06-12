@@ -7,7 +7,8 @@ class AppColors {
   static const hintText = Color(0xFFC5C5C5);
   static const background = Color(0xFFF8F8F8);
   static const background2 = Color(0xFFF0F0F0);
-  static const backgroundInput = Color(0xFFE0E0E0);
+  static const backgroundInputReadOnly = Color(0xFFD5D5D5);
+  static const backgroundInput = Color(0xFFE5E5E5);
   static const divider = Color(0xFFDEDEDE);
   static const grey21 = Color(0xFF212121);
   static const grey8F = Color(0xFF8F8F8F);

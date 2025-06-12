@@ -331,7 +331,6 @@ class _Banner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
-    print('ad ${ad?.imageUrl}');
     return Container(
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),

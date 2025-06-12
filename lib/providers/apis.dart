@@ -147,13 +147,10 @@ Future<Advertisement> apiGetAdvertisement(Ref ref) async {
     '/advertisement/list',
     data: {'pageIndex': 1, 'pageSize': 10, 'type': 2},
   );
-  print('ad response: $response');
   final pagination = Pagination<Advertisement>.fromJson(
     response.apiData,
     (json) => Advertisement.fromJson(json as Map<String, dynamic>),
   );
-  print('ad response pagination: ${pagination.items.length}');
-
   return pagination.items[0];
 }
 
