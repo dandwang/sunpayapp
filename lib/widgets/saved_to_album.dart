@@ -130,14 +130,17 @@ class AlbumReceiveQrcode extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Text(
-                  me.nickname,
-                  style: makeTextStyle(
-                    size: AppFontSize.large,
-                    weight: AppFontWeight.bold,
+                FractionallySizedBox(
+                  widthFactor: 0.4,
+                  child: Text(
+                    me.nickname,
+                    style: makeTextStyle(
+                      size: AppFontSize.large,
+                      weight: AppFontWeight.bold,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
                 makeText(

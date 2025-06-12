@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/coin.dart';
+import 'package:sunpay/utils/misc.dart';
 import 'package:sunpay/utils/overlays.dart';
 
 import '../common/regular_expressions.dart';
@@ -303,7 +304,7 @@ class _DownloadShareButtons extends ConsumerWidget {
                 me: me!,
                 symbol: coin.symbol,
                 amount: amount,
-                uri: asyncValue.requireValue,
+                qrcode: asyncValue.requireValue,
               );
             },
           ),
@@ -318,7 +319,7 @@ class _DownloadShareButtons extends ConsumerWidget {
                 me: me!,
                 symbol: coin.symbol,
                 amount: amount,
-                uri: asyncValue.requireValue,
+                qrcode: asyncValue.requireValue,
               );
             },
           ),
@@ -345,7 +346,7 @@ class _DownloadShareButtons extends ConsumerWidget {
     required User me,
     required String symbol,
     required String amount,
-    required String uri,
+    required String qrcode,
   }) async {
     try {
       // show widget
@@ -353,7 +354,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         me: me,
         symbol: symbol,
         amount: amount,
-        uri: uri,
+        uri: makeReceiveQrcodeUri(qrcode, symbol, amount),
       );
       showOverlay(
         Container(
@@ -364,7 +365,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         ),
       );
       await Future.delayed(overlayAnimationWaitingDuration);
-      await Future.delayed(const Duration(milliseconds: 500));
+      await Future.delayed(const Duration(milliseconds: 5000));
       hideOverlay();
       await Future.delayed(overlayAnimationWaitingDuration);
       // save widget to album
@@ -389,13 +390,18 @@ class _DownloadShareButtons extends ConsumerWidget {
     required User me,
     required String symbol,
     required String amount,
-    required String uri,
+    required String qrcode,
   }) async {
     try {
       showLoading();
       final file = await saveWidgeteToFile(
         context,
-        AlbumReceiveQrcode(me: me, symbol: symbol, amount: amount, uri: uri),
+        AlbumReceiveQrcode(
+          me: me,
+          symbol: symbol,
+          amount: amount,
+          uri: makeReceiveQrcodeUri(qrcode, symbol, amount),
+        ),
         'qrcode_download',
       );
       hideLoading();
@@ -425,6 +431,7 @@ Future<void> _handleEnterAmount(
   WidgetRef ref,
   Coin coin,
 ) async {
+  const maxTotalDigits = 13;
   final fractionDigits = coin.displayDecimals;
   final amount = await showAppSheet<String>(
     context,
@@ -432,9 +439,7 @@ Future<void> _handleEnterAmount(
         (_) => InputNumberSheet(
           showDot: fractionDigits == null || fractionDigits > 0,
           regExp:
-              fractionDigits != null
-                  ? regxDecimal(fractionDigits: fractionDigits)
-                  : null,
+              fractionDigits != null ? regxDecimal(maxTotalDigits, fractionDigits) : null,
         ),
   );
   if (amount != null) {

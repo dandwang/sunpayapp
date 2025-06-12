@@ -11,6 +11,7 @@ import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
+import '../pages/pin_code_verify.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
@@ -95,7 +96,7 @@ class AssetTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         context.pushNamed(AppRoute.coinedBillList.name, extra: asset);
       },
@@ -139,7 +140,13 @@ class AssetTile extends ConsumerWidget {
                     ),
                   ),
                   trailing: IconButton(
-                    onPressed: () {
+                    onPressed: () async {
+                      if (!showBalance) {
+                        final pinCode = await showPinCodeVerify(context);
+                        if (pinCode == null) {
+                          return;
+                        }
+                      }
                       _showBalanceNotifier.value = !showBalance;
                     },
                     icon: SvgPicture.asset(

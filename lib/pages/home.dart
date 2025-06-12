@@ -19,6 +19,7 @@ import '../widgets/images.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'kyc.dart';
+import 'pin_code_verify.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -159,8 +160,14 @@ class _Asset extends ConsumerWidget {
                         color: _titleColor,
                         size: AppFontSize.small,
                       ),
-                      GestureDetector(
-                        onTap: () {
+                      InkWell(
+                        onTap: () async {
+                          if (!assetVisible) {
+                            final pinCode = await showPinCodeVerify(context);
+                            if (pinCode == null) {
+                              return;
+                            }
+                          }
                           ref.read(assetVisibleProvider.notifier).toggle();
                         },
                         child: SvgPicture.asset(
