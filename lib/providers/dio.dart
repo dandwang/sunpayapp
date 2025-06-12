@@ -63,7 +63,13 @@ Dio dio(Ref ref) {
           ref.read(routerProvider).goNamed(AppRoute.login.name);
           ref.read(accessTokenProvider.notifier).set(null);
         }
-        handler.next(error);
+        /// Always showing network error
+        handler.next(
+          DioException(
+            requestOptions: error.requestOptions,
+            message: t.error.common.network
+          ),
+        );
       },
     ),
   );
