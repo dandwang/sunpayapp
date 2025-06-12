@@ -1,0 +1,24 @@
+import 'package:intl/intl.dart';
+
+import '../i18n/strings.g.dart';
+
+extension DateTimeExtension on DateTime {
+  int get secondsSinceEpoch {
+    return (microsecondsSinceEpoch / 1000).round();
+  }
+
+  String formatted({String? twoLettersLangCode, bool week = true}) {
+    final localDateTime = toLocal();
+    final lang =
+        twoLettersLangCode ?? LocaleSettings.currentLocale.languageCode;
+    if (week) {
+      return DateFormat('yMMMMEEEEd', lang).format(localDateTime);
+    } else {
+      return DateFormat('yMMMMd', lang).format(localDateTime);
+    }
+  }
+
+  String get yearMonth {
+    return DateFormat('y-MM', 'zh').format(toLocal());
+  }
+}

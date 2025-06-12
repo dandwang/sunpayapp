@@ -261,7 +261,7 @@
     }
   },
   "card": {
-    "self": ""
+    "self": "Cards"
   },
   "common": {
     "blankContent": "",
@@ -325,14 +325,14 @@
     "rate": "",
     "receivedAmount": "",
     "selectCoin": "",
-    "self": "",
+    "self": "Exchange",
     "taskId": "",
     "toCoin": "",
     "transactionDate": "",
     "transferAmount": ""
   },
   "favorite": {
-    "self": ""
+    "self": "Favorites"
   },
   "finance": {
     "asset": {
@@ -354,7 +354,7 @@
   },
   "home": {
     "recharge": "",
-    "self": "",
+    "self": "Home",
     "service": ""
   },
   "kyc": {
@@ -410,12 +410,12 @@
     "zh": "Simplified Chinese"
   },
   "me": {
-    "contactUs": "",
-    "kyc": "",
-    "language": "",
-    "security": "",
-    "self": "",
-    "settings": ""
+    "contactUs": "Contact Us",
+    "kyc": "KYC",
+    "language": "Language",
+    "security": "Security",
+    "self": "Me",
+    "settings": "Settings"
   },
   "password": {
     "anew": "",

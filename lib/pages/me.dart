@@ -57,7 +57,7 @@ class MePage extends ConsumerWidget {
                 children: [
                   AppListTile(
                     leadingImage: 'assets/me_security.png',
-                    titleText: t.me.security,
+                    titleText: context.t.me.security,
                     hasDetail: true,
                     onTap: () {
                       context.pushNamed(AppRoute.securitySettings.name);

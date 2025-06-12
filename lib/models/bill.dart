@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:sunpay/common/utils/text.dart';
+import 'package:sunpay/extensions/date_time.dart';
 import 'package:sunpay/models/order.dart';
 import 'package:sunpay/utils/colors.dart';
 
@@ -24,7 +25,7 @@ abstract class DailyBill with _$DailyBill {
   factory DailyBill.fromJson(Map<String, dynamic> json) =>
       _$DailyBillFromJson(json);
 
-  String get dateDescription => Jiffy.parse(day).yMMMMEEEEd;
+  String get dateDescription => Jiffy.parse(day).dateTime.formatted();
 }
 
 @freezed
@@ -100,7 +101,7 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
     return [
       LabelValue('交易ID', txId),
       LabelValue('交易类型', title),
-      LabelValue('交易日期', Jiffy.parseFromDateTime(txDate).yMMMd),
+      LabelValue('交易日期', txDate.formatted(week: false)),
       LabelValue('金额', amount),
     ];
   }
