@@ -125,7 +125,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final password = ref.read(passwordProvider);
     final reg = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$');
     if (!reg.hasMatch(password)) {
-      ref.read(passwordErrorProvider.notifier).set('密码长度必须大于6位且包含数字和字母');
+      ref.read(passwordErrorProvider.notifier).set(t.setName.passwordCondition);
       return;
     }
     try {

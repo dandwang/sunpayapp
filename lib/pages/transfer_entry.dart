@@ -52,7 +52,7 @@ class TransferEntryPage extends ConsumerWidget {
                 _Tile(
                   assetName: 'transfer_sunpay.png',
                   title: 'Sunpay 账户',
-                  subtitle: 'Transfer money to other Sunpay customers',
+                  subtitle: t.transfer.toSunpay,
                   onTap: () async {
                     final isReady = isPermissionReady(me, permissions);
                     if (!isReady) return;
@@ -70,7 +70,7 @@ class TransferEntryPage extends ConsumerWidget {
                 _Tile(
                   assetName: 'transfer_bakong.png',
                   title: 'Bakong 银行',
-                  subtitle: 'Transfer to any bank in Bakong network',
+                  subtitle: t.transfer.toBakongBank,
                   onTap: () async {
                     final isReady = isPermissionReady(me, permissions);
                     if (!isReady) return;
@@ -88,7 +88,7 @@ class TransferEntryPage extends ConsumerWidget {
                 _Tile(
                   assetName: 'transfer_bakong.png',
                   title: 'Bakong 钱包',
-                  subtitle: 'Transfer money to any Bakong account',
+                  subtitle: t.transfer.toBakongWallet,
                   onTap: () async {
                     final isReady = isPermissionReady(me, permissions);
                     if (!isReady) return;

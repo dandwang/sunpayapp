@@ -170,7 +170,7 @@ class _BottomView extends _Widget {
                 ),
                 child: Center(
                   child: Text(
-                    'Not Verified',
+                    t.transfer.notVerified,
                     style: textTheme.bodySmall?.copyWith(
                       color: AppColors.primary,
                     ),

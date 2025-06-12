@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/pages/payment_result.dart';
 import 'package:sunpay/utils/routes.dart';
@@ -140,7 +141,7 @@ class _BackHomeButton extends ConsumerWidget {
       builder: (_, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           return StateButton(
-            label: '回到首页', 
+            label: t.paymentProcess.backHome, 
             state: ButtonState.enabled,
             onPressed: () {
               context.goNamed(AppRoute.home.name);

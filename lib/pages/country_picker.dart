@@ -52,7 +52,7 @@ class _CountryPickerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Select Area Code'),
+        title:  Text(t.countryPick.select),
         automaticallyImplyLeading: false,
         forceMaterialTransparency: false,
         surfaceTintColor: Colors.white,

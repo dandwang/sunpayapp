@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 import 'package:sunpay/extensions/text_style.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/order.dart';
 import 'package:sunpay/models/payment.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -83,18 +84,18 @@ class RechargeResult extends PaymentResult {
   List<LabelValue> listTiles() {
     return switch (status) {
       PaymentStatus.failed => [
-        LabelValue('订单号', orderId),
+        LabelValue(t.recharge.orderId, orderId),
       ],
       _ => [
-        LabelValue('业务单号', orderId),
-        LabelValue('账单号', billNo!),
-        LabelValue('充值日期', DateFormat().format(dateTime!)),
-        LabelValue('充值号码', tel!),
-        LabelValue('充值金额', '$amount $coin'),
-        LabelValue('支付金额', '$payAmount $payCoin'),
+        LabelValue(t.recharge.orderId, orderId),
+        LabelValue(t.recharge.taskId, billNo!),
+        LabelValue(t.recharge.date, DateFormat().format(dateTime!)),
+        LabelValue(t.recharge.telNo, tel!),
+        LabelValue(t.recharge.amount, '$amount $coin'),
+        LabelValue(t.recharge.payAmount, '$payAmount $payCoin'),
         if (rate != null)
-          LabelValue('汇率', rate!),
-        LabelValue('运营商', carrier!),
+          LabelValue(t.recharge.rate, rate!),
+        LabelValue(t.recharge.carrier, carrier!),
       ]
     };
   }

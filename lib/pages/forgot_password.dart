@@ -105,7 +105,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       ref.read(loadingProvider.notifier).set(true);
       await ref.read(apiCheckUserExistProvider(telCode: telCode, telNo: telNo).future);
       ref.read(loadingProvider.notifier).set(false);
-      showToast('手机号未注册');
+      showToast(t.forgetPassword.notExist);
       return;
     } catch (e) {
       /// Nothing todo

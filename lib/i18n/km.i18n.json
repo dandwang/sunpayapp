@@ -288,6 +288,9 @@
     "xxxFailed": "$xxx",
     "xxxSucceeded": "$xxx"
   },
+  "countryPick": {
+    "select": ""
+  },
   "customerService": {
     "call": "",
     "chat": "",
@@ -344,6 +347,7 @@
     "unavailableFunction": ""
   },
   "forgetPassword": {
+    "notExist": "",
     "pPhoneNumber": "",
     "phoneNumber": "",
     "title": ""
@@ -423,6 +427,9 @@
     "newHint": "",
     "verify": ""
   },
+  "paymentProcess": {
+    "backHome": ""
+  },
   "paymentResult": {
     "failed": "",
     "processing": "",
@@ -469,10 +476,13 @@
   "recharge": {
     "addToFavorite": "",
     "amount": "",
+    "carrier": "",
     "coin": "",
+    "date": "",
     "debitAmount": "",
     "fillLabel": "",
     "name": "",
+    "orderId": "",
     "pAmount": "",
     "pCoin": "",
     "pName": "",
@@ -480,6 +490,7 @@
     "payAmount": "",
     "rate": "",
     "self": "",
+    "taskId": "",
     "telNo": "",
     "toast": {
       "unsupport": ""
@@ -491,6 +502,7 @@
     "pName": "",
     "pPassword": "",
     "password": "",
+    "passwordCondition": "",
     "title": ""
   },
   "setPassword": {
@@ -519,6 +531,9 @@
     "cannotReceive": "",
     "send": ""
   },
+  "smsVerify": {
+    "slideToComplete": ""
+  },
   "system": {
     "copiedToClipboard": "",
     "savedToAlbum": "",
@@ -533,6 +548,10 @@
     "debitAmount": "",
     "fees": "",
     "hintText": "",
+    "maxAmount": "",
+    "minAmount": "",
+    "notExist": "",
+    "notVerified": "",
     "orderId": "",
     "pAccount": "",
     "pAmount": "",

@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/i18n/strings.g.dart';
 
 import '../providers/dio.dart';
 import '../providers/apis.dart';
@@ -187,12 +188,12 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
   @override
   Widget build(BuildContext context) {
 
-    const titleTextView = SizedBox(
+    final titleTextView = SizedBox(
       height: 50,
       child: Center(
         child: Text(
-          'Slide to complete the puzzle',
-          style: TextStyle(
+          t.smsVerify.slideToComplete,
+          style: const TextStyle(
             fontSize: 16,
           ),
         ),

@@ -288,6 +288,9 @@
     "xxxFailed": "$xxx Failed",
     "xxxSucceeded": "$xxx Succeeded"
   },
+  "countryPick": {
+    "select": "Select Area Code"
+  },
   "customerService": {
     "call": "Call Us",
     "chat": "Support Chat",
@@ -344,6 +347,7 @@
     "unavailableFunction": ""
   },
   "forgetPassword": {
+    "notExist": "",
     "pPhoneNumber": "Enter phone number",
     "phoneNumber": "Phone Number",
     "title": "Input your phone number"
@@ -423,6 +427,9 @@
     "newHint": "",
     "verify": ""
   },
+  "paymentProcess": {
+    "backHome": ""
+  },
   "paymentResult": {
     "failed": "",
     "processing": "",
@@ -469,10 +476,13 @@
   "recharge": {
     "addToFavorite": "",
     "amount": "",
+    "carrier": "",
     "coin": "",
+    "date": "",
     "debitAmount": "",
     "fillLabel": "",
     "name": "",
+    "orderId": "Transaction ID",
     "pAmount": "",
     "pCoin": "",
     "pName": "",
@@ -480,6 +490,7 @@
     "payAmount": "",
     "rate": "",
     "self": "",
+    "taskId": "",
     "telNo": "",
     "toast": {
       "unsupport": ""
@@ -491,6 +502,7 @@
     "pName": "Enter name",
     "pPassword": "Enter password",
     "password": "New Password",
+    "passwordCondition": "",
     "title": "Set Name and Password"
   },
   "setPassword": {
@@ -519,6 +531,9 @@
     "cannotReceive": "",
     "send": ""
   },
+  "smsVerify": {
+    "slideToComplete": "Slide to complete the puzzle"
+  },
   "system": {
     "copiedToClipboard": "",
     "savedToAlbum": "",
@@ -533,6 +548,10 @@
     "debitAmount": "Debit Amount",
     "fees": "Fee",
     "hintText": "You are about to transfer",
+    "maxAmount": "",
+    "minAmount": "",
+    "notExist": "",
+    "notVerified": "Not Verified",
     "orderId": "Transaction ID",
     "pAccount": "Enter",
     "pAmount": "Enter",

@@ -134,7 +134,7 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
         ref.read(accountLoadingProvider.notifier).set(false);
         ref.read(accountProvider(widget.initValue).notifier).setUser(user.copyWith(id: accountId));
       } catch (e) {
-        ref.read(accountErrorProvider.notifier).set('用户不存在');
+        ref.read(accountErrorProvider.notifier).set(t.transfer.notExist);
         ref.read(accountLoadingProvider.notifier).set(false);
       }
     });
@@ -313,11 +313,11 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         return;
       }
       if (coin.transferMin != null && decimalAmount < Decimal.parse(coin.transferMin!)) {
-        ref.read(amountErrorProvider.notifier).set('最低转账 ${coin.transferMin} ${coin.currencyCode}');
+        ref.read(amountErrorProvider.notifier).set('${t.transfer.minAmount} ${coin.transferMin} ${coin.currencyCode}');
         return;
       }
       if (coin.transferMax != null && decimalAmount > Decimal.parse(coin.transferMax!)) {
-        ref.read(amountErrorProvider.notifier).set('最大转账 ${coin.transferMax} ${coin.currencyCode}');
+        ref.read(amountErrorProvider.notifier).set('${t.transfer.maxAmount} ${coin.transferMax} ${coin.currencyCode}');
         return;
       }
     });

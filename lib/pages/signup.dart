@@ -13,7 +13,6 @@ import 'package:sunpay/pages/verification_code.dart';
 import 'package:sunpay/providers/access_token.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/dio.dart';
-import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';

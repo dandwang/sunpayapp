@@ -288,6 +288,9 @@
     "xxxFailed": "$xxx失败",
     "xxxSucceeded": "$xxx成功"
   },
+  "countryPick": {
+    "select": "选择区号"
+  },
   "customerService": {
     "call": "电话联系",
     "chat": "联系客服",
@@ -344,6 +347,7 @@
     "unavailableFunction": "此功能未开放"
   },
   "forgetPassword": {
+    "notExist": "手机号未注册",
     "pPhoneNumber": "输入手机号",
     "phoneNumber": "手机号",
     "title": "输入您的手机号"
@@ -423,6 +427,9 @@
     "newHint": "请设置新的登录密码，密码长度必须大于等于8位",
     "verify": "验证登录密码"
   },
+  "paymentProcess": {
+    "backHome": "回到首页"
+  },
   "paymentResult": {
     "failed": "失败",
     "processing": "处理中",
@@ -469,10 +476,13 @@
   "recharge": {
     "addToFavorite": "添加到收藏",
     "amount": "充值金额",
+    "carrier": "运营商",
     "coin": "选择付款币种",
+    "date": "充值日期",
     "debitAmount": "借记金额",
     "fillLabel": "手机充值",
     "name": "名称",
+    "orderId": "订单号",
     "pAmount": "选择金额",
     "pCoin": "请选择",
     "pName": "请输入",
@@ -480,6 +490,7 @@
     "payAmount": "付款金额",
     "rate": "汇率",
     "self": "充值",
+    "taskId": "业务单号",
     "telNo": "手机号",
     "toast": {
       "unsupport": "当前手机号无金额可选择"
@@ -491,6 +502,7 @@
     "pName": "输入名称",
     "pPassword": "输入密码",
     "password": "密码",
+    "passwordCondition": "密码长度必须大于6位且包含数字和字母",
     "title": "设置名称和密码"
   },
   "setPassword": {
@@ -519,6 +531,9 @@
     "cannotReceive": "不能接收短信？",
     "send": "获取验证码"
   },
+  "smsVerify": {
+    "slideToComplete": "滑动滑块完成验证"
+  },
   "system": {
     "copiedToClipboard": "已复制到剪贴板",
     "savedToAlbum": "已保存至相册",
@@ -533,6 +548,10 @@
     "debitAmount": "借记金额",
     "fees": "手续费",
     "hintText": "您即将转账",
+    "maxAmount": "最低转账",
+    "minAmount": "最大转账",
+    "notExist": "用户不存在",
+    "notVerified": "未认证",
     "orderId": "交易单号",
     "pAccount": "请输入",
     "pAmount": "请输入",
