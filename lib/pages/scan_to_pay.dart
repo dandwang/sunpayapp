@@ -1,32 +1,31 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/extensions/string.dart';
+import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/widgets/inputs.dart';
 import 'package:sunpay/widgets/tiles.dart';
 
+import '../i18n/strings.g.dart';
+import '../models/coin.dart';
+import '../models/user.dart';
 import '../utils/colors.dart';
 import '../common/utils/text.dart';
 import '../widgets/buttons.dart';
 import '../widgets/cupertino_keyboard.dart';
 import '../widgets/wrappers.dart';
 
-enum _Coin {
-  khr,
-  usd;
+final _amountProvider = stringValueProvider(StringValueClan.scanQrcodeAmount);
 
-  String get code => name.toUpperCase();
-
-  Widget get segment {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Text(code),
-    );
-  }
-
-  static Map<_Coin, Widget> get segments {
-    return {for (var e in values) e: e.segment};
-  }
+Map<Coin, Widget> makeSegments(List<Coin> coins) {
+  return {
+    for (var coin in coins)
+      coin: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(coin.symbol),
+      ),
+  };
 }
 
 class ScanToPayPage extends ConsumerStatefulWidget {
@@ -38,7 +37,7 @@ class ScanToPayPage extends ConsumerStatefulWidget {
 
 class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
   final _remarkProvider = inputProvider(InputClan.remark);
-  _Coin _selectedCoin = _Coin.khr;
+  Coin _selectedCoin = Coin.khr;
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +74,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
-      child: CupertinoSlidingSegmentedControl<_Coin>(
+      child: CupertinoSlidingSegmentedControl<Coin>(
         backgroundColor: AppColors.background2,
         thumbColor: Colors.white,
         padding: const EdgeInsets.all(4),
@@ -85,18 +84,23 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             _selectedCoin = coin!;
           });
         },
-        children: _Coin.segments,
+        children: makeSegments(Coin.paymentCoins),
       ),
     );
   }
 
   Widget _amount() {
+    final amount = ref.watch(_amountProvider);
     return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            makeText('100', fontSize: 54, weight: AppFontWeight.semiBold),
+            makeText(
+              amount.isEmpty ? '0' : amount,
+              fontSize: 54,
+              weight: AppFontWeight.semiBold,
+            ),
             const SizedBox(width: 4),
             Container(
               height: 24,
@@ -106,7 +110,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
                 borderRadius: BorderRadius.circular(14),
               ),
               child: makeText(
-                _selectedCoin.code,
+                _selectedCoin.symbol,
                 color: Colors.white,
                 size: AppFontSize.small,
                 weight: AppFontWeight.medium,
@@ -132,6 +136,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
   }
 
   Widget _payerInfo() {
+    final me = ref.watch(meProvider).valueOrNull;
     final remark = ref.watch(_remarkProvider);
     const iconSize = 16.0;
     const prefixSpacing = 16.0;
@@ -146,7 +151,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
               children: [
                 makeText('Pay from:', color: AppColors.hintText),
                 const SizedBox(width: 8),
-                const Text('230 123 888'),
+                Text(me?.account ?? User.noAccount),
                 const Spacer(),
                 SizedBox(
                   height: 24,
@@ -195,7 +200,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             prefixIconConstraints: BoxConstraints.tight(
               const Size(prefixSpacing + iconSize, iconSize),
             ),
-            hintText: 'Remark',
+            hintText: t.common.remark,
           ),
         ],
       ),
@@ -206,9 +211,20 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
     return Expanded(
       child: CupertinoNumberKeyboard2(
         onInput: (value) {
-          print('input $value');
+          final inputText = ref.read(_amountProvider);
+          final target = '$inputText$value';
+          if (target.isAllowedToEnter(null)) {
+            ref.read(_amountProvider.notifier).set(target);
+          }
         },
-        onBackspace: () {},
+        onBackspace: () {
+          final inputText = ref.read(_amountProvider);
+          if (inputText.isNotEmpty) {
+            ref
+                .read(_amountProvider.notifier)
+                .set(inputText.substring(0, inputText.length - 1));
+          }
+        },
       ),
     );
   }
@@ -217,7 +233,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      child: ActionButton(text: 'Pay Now', onPressed: () {}),
+      child: ActionButton(text: t.finance.payNow, onPressed: () {}),
     );
   }
 }

@@ -238,7 +238,7 @@ class _CoinAmountButtons extends ConsumerWidget {
                 context,
                 builder:
                     (_) => SelectCoinSheet(
-                      coins: Coin.receivableCoins,
+                      coins: Coin.receiveCoins,
                       initialSelectedCoin: coin,
                     ),
               );

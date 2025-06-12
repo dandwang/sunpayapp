@@ -210,6 +210,15 @@ Future<String> apiGenerateReceiveQrcode(
   return response.data['data'];
 }
 
+@riverpod
+Future<ParsedQrcode> apiParseQrcodeUri(Ref ref, String uri) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post('/user/get', data: {
+    'code': uri,
+  });
+  return ParsedQrcode.fromJson(response.data['data']);
+}
+
 /// 查询用户是否存在
 @riverpod
 Future<void> apiCheckUserExist(

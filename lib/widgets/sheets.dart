@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sunpay/common/extensions/iterable.dart';
 import 'package:sunpay/common/utils/file.dart';
+import 'package:sunpay/extensions/string.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/order.dart';
@@ -451,7 +452,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 showDot: widget.showDot,
                 onInput: (value) {
                   final target = '$inputText$value';
-                  if (_canEnterText(target)) {
+                  if (target.isAllowedToEnter(widget.regExp)) {
                     _inputNumberNotifier.value = target;
                   }
                 },
@@ -480,11 +481,6 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
         );
       },
     );
-  }
-
-  bool _canEnterText(String text) {
-    if (widget.regExp == null) return true;
-    return widget.regExp!.stringMatch(text) != null;
   }
 }
 

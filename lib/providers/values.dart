@@ -40,6 +40,7 @@ enum StringValueClan {
   exchangeInCoin,
   exchangeOutCoin,
   receiveQrcodeAmount,
+  scanQrcodeAmount,
   rechargeError,
   transferUser,
   transferAccountError,

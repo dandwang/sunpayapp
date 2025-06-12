@@ -2,9 +2,11 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:sunpay/utils/overlays.dart';
 
 import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
+import '../providers/apis.dart';
 import '../utils/logger.dart';
 import '../widgets/buttons.dart';
 
@@ -148,76 +150,37 @@ class _ScanPageState extends ConsumerState<ScanPage> {
     if (_processing) {
       return;
     }
-    // try {
-    //   _processing = true;
-    //   final List<Barcode> codes = capture.barcodes;
-    //   final rawCode = codes[0].rawValue!;
-    //   logger.d('Detected QrCode: $rawCode');
-    //   await _beep();
-    //   switch (widget.reason) {
-    //     case ScanCodeReason.fillWithdrawAddress:
-    //       bool recognized = false;
-    //       for (final code in rawCode.split(':')) {
-    //         if (code.isAddress) {
-    //           recognized = true;
-    //           ref
-    //             ..read(stringValueProvider(
-    //                         StringValueType.initialWithdrawAddress)
-    //                     .notifier)
-    //                 .set(code)
-    //             ..read(boolValueProvider(BoolValueType.withdrawAddressValueKey)
-    //                     .notifier)
-    //                 .toggle();
-    //           Navigator.of(context).pop();
-    //           break;
-    //         }
-    //       }
-    //       if (!recognized) {
-    //         showToast(t.barCodeScanner.unrecognizeAddr,
-    //             duration: const Duration(seconds: 2));
-    //       }
-    //     case ScanCodeReason.pay:
-    //       final uri = Uri.parse(rawCode);
-    //       /// 授权登录
-    //       if (uri.queryParameters.containsKey("loginCode")) {
-    //         final String loginCode = uri.queryParameters['loginCode']!;
-    //         context.pushReplacementNamed(AppRoute.webLoginAuth.name, extra: loginCode);
-    //         return;
-    //       }
-    //       /// 批量转账
-    //       if (uri.path.startsWith("/transfer/detail/")) {
-    //         context.pushReplacementNamed(
-    //           AppRoute.transferDetail.name,
-    //           pathParameters: { "id": uri.pathSegments[2] }
-    //         );
-    //         return;
-    //       }
-    //       final amount = uri.queryParameters['amount'];
-    //       final coinCode = uri.queryParameters['symbol'];
-    //       await handleAsyncOperation(shouldShowLoading: true, () async {
-    //         var parsedQrCode =
-    //             await ref.read(apiParseQrCodeProvider(rawCode).future);
-    //         if (coinCode?.isNotEmpty ?? false) {
-    //           parsedQrCode =
-    //               parsedQrCode.copyWith.transfer(coinCode: coinCode!);
-    //         }
-    //         if (amount?.isNotEmpty ?? false) {
-    //           parsedQrCode = parsedQrCode.copyWith.transfer(amount: amount);
-    //         }
-    //         final extra = TransferArgs(
-    //           payeeId: parsedQrCode.transfer.userId,
-    //           coin: parsedQrCode.transferCoin,
-    //           amount: parsedQrCode.transfer.amount,
-    //         );
-    //         context.pushReplacementNamed(AppRoute.transferP1.name,
-    //             extra: extra);
-    //       });
-    //   }
-    // } finally {
-    //   // wait for route transition to complete
-    //   await Future.delayed(const Duration(seconds: 2));
-    //   _processing = false;
-    // }
+    try {
+      _processing = true;
+      final List<Barcode> codes = capture.barcodes;
+      final rawCode = codes[0].rawValue!;
+      logger.d('Detected QrCode: $rawCode');
+      await _beep();
+      showLoading();
+      final uri = Uri.parse(rawCode);
+      final amount = uri.queryParameters['amount'];
+      final coinCode = uri.queryParameters['symbol'];
+      var parsedQrCode = await ref.read(
+        apiParseQrcodeUriProvider(uri.toString()).future,
+      );
+      if (coinCode?.isNotEmpty ?? false) {
+        parsedQrCode = parsedQrCode.copyWith.transfer(coinCode: coinCode!);
+      }
+      if (amount?.isNotEmpty ?? false) {
+        parsedQrCode = parsedQrCode.copyWith.transfer(amount: amount);
+      }
+      // final extra = TransferArgs(
+      //   payeeId: parsedQrCode.transfer.userId,
+      //   coin: parsedQrCode.transferCoin,
+      //   amount: parsedQrCode.transfer.amount,
+      // );
+      // context.pushReplacementNamed(AppRoute.transferP1.name, extra: extra);
+    } finally {
+      hideLoading();
+      // wait for route transition to complete
+      await Future.delayed(const Duration(seconds: 2));
+      _processing = false;
+    }
   }
 
   List<BarcodeFormat> get _detectingBarcodeFormats {

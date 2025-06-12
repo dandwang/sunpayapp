@@ -27,5 +27,6 @@ abstract class Coin with _$Coin {
     displayDecimals: 0,
     icon: 'assets/coin_khr.png',
   );
-  static final receivableCoins = [Coin.usd, Coin.khr];
+  static final receiveCoins = [Coin.usd, Coin.khr];
+  static final paymentCoins = [Coin.khr, Coin.usd];
 }
