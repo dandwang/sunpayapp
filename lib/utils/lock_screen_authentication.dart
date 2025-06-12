@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/pages/pin_code_verify.dart';
 import 'package:sunpay/utils/globals.dart';
 
@@ -17,6 +18,7 @@ class LockScreenAuth {
   Duration _duration = const Duration(seconds: 1);
   DateTime? _lastVerifiedDate;
   OverlayEntry? _overlay;
+  OverlayEntry? _customerServiceOverlay;
 
   void startListening() {
     _keepListen = true;
@@ -72,5 +74,19 @@ class LockScreenAuth {
       _lifecycleListener!.binding.removeObserver(_lifecycleListener!);
       _lifecycleListener = null;
     }
+  }
+
+  void showCustomerServicer() {
+    _customerServiceOverlay ??= OverlayEntry(
+      builder: (_) {
+        return const CustomerServicePage(attachedLockScreen: true,);
+      }
+    );
+    final overlayState = rootNavigatorKey.currentState!.overlay!;
+    overlayState.insert(_customerServiceOverlay!);
+  }
+
+  void removeCustomerService() {
+    _customerServiceOverlay?.remove();
   }
 }

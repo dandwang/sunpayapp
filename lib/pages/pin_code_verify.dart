@@ -1,9 +1,11 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:sunpay/extensions/object.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/transfer.dart';
+import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -174,7 +176,7 @@ class PinCodeVerifyView extends StatelessWidget {
           const SizedBox(height: 30,),
           contentView,
           const SizedBox(height: 30,),
-          _ErrorText(),
+          _ErrorText(forceVerify: force),
           const SizedBox(height: 10,),
           Flexible(
             child: _Inputs(
@@ -191,9 +193,47 @@ class PinCodeVerifyView extends StatelessWidget {
 }
 
 class _ErrorText extends ConsumerWidget with _Providers {
+  const _ErrorText({ required this.forceVerify });
+  final bool forceVerify;
+
+  onContact(WidgetRef ref) async {
+    if (forceVerify) {
+      LockScreenAuth.instance.showCustomerServicer();
+    } else {
+      showCustomerService(ref.context);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final error = ref.watch(errorProvider);
+    var error = ref.watch(errorProvider);
+    if (error.startsWith('[U1703]')) {
+      return Container(
+        height: 50,
+        padding: const EdgeInsets.symmetric(horizontal: 15),
+        child: Center(
+          child: Text.rich(
+            TextSpan(
+              text: t.pinCoderVerify.lockedHintText,
+              children: [
+                TextSpan(
+                  text: t.customerService.chat,
+                  style: const TextStyle(
+                    fontSize: 12, 
+                    color: AppColors.blue,
+                    fontWeight: FontWeight.bold
+                  ),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () => onContact(ref)
+                ),
+              ]
+            ),
+            style: const TextStyle(fontSize: 12, color: Colors.red,),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
     return Container(
       height: 50,
       padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -221,6 +261,7 @@ class _Inputs extends ConsumerWidget with _Providers {
   final VoidCallback? dismissWhenForceVerified;
 
   onSubmit(WidgetRef ref, String code) async {
+    ref.read(errorProvider.notifier).set('');
     ref.read(loadingProvider.notifier).set(true);
     try {
       final provider = apiPinCodeVerifyProvider(code: code, telCode: telCode, telNo: telNo);
@@ -233,6 +274,7 @@ class _Inputs extends ConsumerWidget with _Providers {
     } catch (e) {
       ref.read(errorProvider.notifier).set(e.errorMessage);
       ref.read(loadingProvider.notifier).set(false);
+      ref.read(inputProvider(InputClan.pinCode).notifier).set('');
     }
   }
 

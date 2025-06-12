@@ -3,25 +3,38 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/lock_screen_authentication.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../models/customer_service.dart';
 import '../i18n/strings.g.dart';
 
 showCustomerService(BuildContext context) {
-  final page = const _CustomerServicePage();
+  final page = const CustomerServicePage();
   final route = CupertinoPageRoute(builder: (_) => page,);
   Navigator.of(context).push(route);
 }
 
-class _CustomerServicePage extends StatelessWidget {
-  const _CustomerServicePage();
+class CustomerServicePage extends StatelessWidget {
+  const CustomerServicePage({ 
+    super.key,
+    this.attachedLockScreen = false,
+  });
+  final bool attachedLockScreen;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(t.customerService.self),
+        automaticallyImplyLeading: !attachedLockScreen,
+        leading: attachedLockScreen
+          ? BackButton(
+              onPressed: () {
+                LockScreenAuth.instance.removeCustomerService();
+              },
+            )
+          : null,
       ),
       body: SafeArea(
         child: Column(

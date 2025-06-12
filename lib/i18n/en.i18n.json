@@ -466,7 +466,8 @@
   },
   "pinCoderVerify": {
     "hintText": "Please enter a 6-digit PIN code",
-    "title": "PIN Code"
+    "title": "PIN Code",
+    "lockedHintText": ""
   },
   "receiveQrcode": {
     "hint": "",

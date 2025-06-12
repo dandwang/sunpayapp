@@ -464,9 +464,10 @@
     "title": "设置PIN码",
     "titleForUpdate": "新的PIN码"
   },
-  "pinCoderVerify": {
+  "pinCodeVerify": {
     "hintText": "请输入6位PIN码",
-    "title": "PIN码"
+    "title": "PIN码",
+    "lockedHintText": "已锁定PIN码, 请"
   },
   "receiveQrcode": {
     "hint": "使用此二维码收款",

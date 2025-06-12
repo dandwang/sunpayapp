@@ -464,9 +464,10 @@
     "title": "",
     "titleForUpdate": ""
   },
-  "pinCoderVerify": {
+  "pinCodeVerify": {
     "hintText": "",
-    "title": ""
+    "title": "",
+    "lockedHintText": ""
   },
   "receiveQrcode": {
     "hint": "",
