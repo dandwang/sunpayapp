@@ -361,7 +361,7 @@ List<StatefulShellBranch> _branches = [
 GoRoute _signRoute = GoRoute(
   name: AppRoute.login.name,
   path: '/${AppRoute.login.name}',
-  builder: (context, state) => const SigninPage(),
+  builder: (context, state) => SigninPage(reason: state.extra as String?),
   routes: [
     GoRoute(
       name: AppRoute.signup.name,

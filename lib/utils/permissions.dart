@@ -29,11 +29,11 @@ Future<bool> checkKycPermission(
 
 bool isUserPermissionReady(User? me, Permissions? permissions) {
   if (me == null) {
-    showToast(t.error.missing.user);
+    showToast(t.error.common.network);
     return false;
   }
   if (permissions == null) {
-    showToast(t.error.missing.permission);
+    showToast(t.error.common.network);
     return false;
   }
   return true;

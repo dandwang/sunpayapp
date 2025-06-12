@@ -415,11 +415,11 @@ class _DownloadShareButtons extends ConsumerWidget {
 
   bool _isReady(User? me, AsyncValue<String> asyncValue) {
     if (me == null) {
-      showToast(t.error.missing.user);
+      showToast(t.error.common.network);
       return false;
     }
     if (asyncValue.hasError || !asyncValue.hasValue) {
-      showToast(t.error.missing.qrcode);
+      showToast(t.error.common.network);
       return false;
     }
     return true;

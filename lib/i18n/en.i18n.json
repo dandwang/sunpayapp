@@ -300,12 +300,6 @@
     "common": {
       "network": ""
     },
-    "missing": {
-      "coinList": "",
-      "permission": "",
-      "qrcode": "",
-      "user": ""
-    },
     "password": {
       "length": "",
       "mismatch": ""
@@ -464,10 +458,15 @@
     "title": "Set PIN Code",
     "titleForUpdate": "New PIN Code"
   },
+  "pinCodeVerify": {
+    "hintText": "",
+    "lockedHintText": "",
+    "title": ""
+  },
   "pinCoderVerify": {
     "hintText": "Please enter a 6-digit PIN code",
-    "title": "PIN Code",
-    "lockedHintText": ""
+    "lockedHintText": "",
+    "title": "PIN Code"
   },
   "receiveQrcode": {
     "hint": "",
@@ -587,7 +586,8 @@
     "avatar": "",
     "logout": "",
     "nickname": "",
-    "profile": ""
+    "profile": "",
+    "tokenExpired": ""
   },
   "verificationCode": {
     "countDown": "Resend in $seconds",

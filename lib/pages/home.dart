@@ -308,7 +308,7 @@ class _PayService extends ConsumerWidget {
               trailing: const TileTrailingArrow(),
               onTap: () async {
                 if (me == null) {
-                  showToast(t.error.missing.user);
+                  showToast(t.error.common.network);
                   return;
                 }
                 if (!me.isKYCed) {

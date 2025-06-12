@@ -58,14 +58,17 @@ Dio dio(Ref ref) {
         if (kDebugMode) _printError(error);
         if (error.response?.statusCode == 401) {
           // access token expired, force user to login again
-          ref.read(routerProvider).goNamed(AppRoute.login.name);
+          ref
+              .read(routerProvider)
+              .goNamed(AppRoute.login.name, extra: t.user.tokenExpired);
           ref.read(accessTokenProvider.notifier).set(null);
         }
+
         /// Always showing network error
         handler.next(
           DioException(
             requestOptions: error.requestOptions,
-            message: t.error.common.network
+            message: t.error.common.network,
           ),
         );
       },

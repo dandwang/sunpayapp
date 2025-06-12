@@ -300,12 +300,6 @@
     "common": {
       "network": "网络错误"
     },
-    "missing": {
-      "coinList": "缺少币种列表数据",
-      "permission": "缺少权限信息",
-      "qrcode": "缺少二维码信息",
-      "user": "缺少用户信息"
-    },
     "password": {
       "length": "密码长度必须大于等于8位",
       "mismatch": "两次输入的密码不一致"
@@ -466,8 +460,13 @@
   },
   "pinCodeVerify": {
     "hintText": "请输入6位PIN码",
-    "title": "PIN码",
-    "lockedHintText": "已锁定PIN码, 请"
+    "lockedHintText": "已锁定PIN码, 请",
+    "title": "PIN码"
+  },
+  "pinCoderVerify": {
+    "hintText": "",
+    "lockedHintText": "",
+    "title": ""
   },
   "receiveQrcode": {
     "hint": "使用此二维码收款",
@@ -517,7 +516,7 @@
     "title": "设置新密码"
   },
   "sign": {
-    "agreeTo": "注册视为同意我们的",
+    "agreeTo": "阅读并同意",
     "forgetPassword": "忘记密码?",
     "newAccount": "新账户",
     "pPassword": "输入密码",
@@ -587,7 +586,8 @@
     "avatar": "头像",
     "logout": "退出登录",
     "nickname": "昵称",
-    "profile": "个人资料"
+    "profile": "个人资料",
+    "tokenExpired": "您的登录已过期，请重新登录"
   },
   "verificationCode": {
     "countDown": "$seconds秒后重新发送",

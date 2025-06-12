@@ -300,12 +300,6 @@
     "common": {
       "network": ""
     },
-    "missing": {
-      "coinList": "",
-      "permission": "",
-      "qrcode": "",
-      "user": ""
-    },
     "password": {
       "length": "",
       "mismatch": ""
@@ -466,8 +460,13 @@
   },
   "pinCodeVerify": {
     "hintText": "",
-    "title": "",
-    "lockedHintText": ""
+    "lockedHintText": "",
+    "title": ""
+  },
+  "pinCoderVerify": {
+    "hintText": "",
+    "lockedHintText": "",
+    "title": ""
   },
   "receiveQrcode": {
     "hint": "",
@@ -587,7 +586,8 @@
     "avatar": "",
     "logout": "",
     "nickname": "",
-    "profile": ""
+    "profile": "",
+    "tokenExpired": ""
   },
   "verificationCode": {
     "countDown": "xxx $seconds",

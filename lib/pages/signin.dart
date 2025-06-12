@@ -13,6 +13,7 @@ import 'package:sunpay/pages/verification_code.dart';
 import 'package:sunpay/providers/access_token.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/dialogs.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/utils/routes.dart';
 import 'package:sunpay/widgets/sms_verify.dart';
@@ -22,16 +23,40 @@ import '../providers/values.dart';
 import '../widgets/buttons.dart';
 
 mixin _Providers {
-  StringValueProvider get telCodeProvider => stringValueProvider(StringValueClan.countryCode);
+  StringValueProvider get telCodeProvider =>
+      stringValueProvider(StringValueClan.countryCode);
   InputProvider get telNoProvider => inputProvider(InputClan.loginPhoneNumber);
-  BoolValueProvider get showPasswordProvider => boolValueProvider(BoolValueClan.signinShowPassword);
+  BoolValueProvider get showPasswordProvider =>
+      boolValueProvider(BoolValueClan.signinShowPassword);
   InputProvider get passwordProvider => inputProvider(InputClan.loginPassword);
-  BoolValueProvider get passwordVisible => boolValueProvider(BoolValueClan.signinPasswordVisible);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.signinLoading);
+  BoolValueProvider get passwordVisible =>
+      boolValueProvider(BoolValueClan.signinPasswordVisible);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.signinLoading);
 }
 
-class SigninPage extends StatelessWidget with SignMixin {
-  const SigninPage({super.key});
+class SigninPage extends StatefulWidget {
+  final String? reason;
+  const SigninPage({super.key, this.reason});
+
+  @override
+  State<SigninPage> createState() => _SigninPageState();
+}
+
+class _SigninPageState extends State<SigninPage> with SignMixin {
+  @override
+  void initState() {
+    super.initState();
+    Future(() {
+      if (context.mounted && widget.reason != null) {
+        showAppDialog(
+          context: context,
+          titleText: t.common.tips,
+          contentText: widget.reason,
+        );
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +67,7 @@ class SigninPage extends StatelessWidget with SignMixin {
         leadingWidth: 200,
         backgroundColor: Colors.transparent,
         leading: contactUsButton,
-        actions: [languageButton,],
+        actions: [languageButton],
       ),
       backgroundColor: Colors.white,
       body: GestureDetector(
@@ -65,18 +90,67 @@ class SigninPage extends StatelessWidget with SignMixin {
                 const SizedBox(height: 30),
                 _PhoneNumberInput(),
                 _PasswordInput(),
-                const SizedBox(height: 20,),
+                const SizedBox(height: 20),
                 _SubmitButton(),
-                const SizedBox(height: 20,),
-                _SignUp()
+                const SizedBox(height: 20),
+                _SignUp(),
               ],
             ),
           ),
         ),
-      )
+      ),
     );
   }
 }
+
+// class SigninPage extends StatelessWidget with SignMixin {
+//   final String? reason;
+//   const SigninPage({super.key, this.reason});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       extendBodyBehindAppBar: true,
+//       resizeToAvoidBottomInset: false,
+//       appBar: AppBar(
+//         leadingWidth: 200,
+//         backgroundColor: Colors.transparent,
+//         leading: contactUsButton,
+//         actions: [languageButton],
+//       ),
+//       backgroundColor: Colors.white,
+//       body: GestureDetector(
+//         onTap: () {
+//           FocusManager.instance.primaryFocus?.unfocus();
+//         },
+//         child: Container(
+//           decoration: const BoxDecoration(
+//             image: DecorationImage(
+//               alignment: Alignment.topCenter,
+//               fit: BoxFit.fitWidth,
+//               image: AssetImage('assets/sign_bg.png'),
+//             ),
+//           ),
+//           child: SafeArea(
+//             child: Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               children: [
+//                 _SigninLogo(),
+//                 const SizedBox(height: 30),
+//                 _PhoneNumberInput(),
+//                 _PasswordInput(),
+//                 const SizedBox(height: 20),
+//                 _SubmitButton(),
+//                 const SizedBox(height: 20),
+//                 _SignUp(),
+//               ],
+//             ),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 class _SigninLogo extends StatelessWidget {
   @override
@@ -99,7 +173,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
     final countryCode = ref.read(telCodeProvider);
     final country = await showCountryPicker(
       context: ref.context,
-      selectedCountry: countryCode
+      selectedCountry: countryCode,
     );
     if (country != null) {
       ref.read(telCodeProvider.notifier).set(country.code);
@@ -115,21 +189,28 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
     final countryCode = ref.watch(telCodeProvider);
     return TextInputView(
       title: context.t.sign.phoneNumber,
-      placeholder: context.t.sign.pPhoneNumber, 
+      placeholder: context.t.sign.pPhoneNumber,
       keyboardType: TextInputType.phone,
       readOnly: readOnly,
       leading: TextButton(
-        onPressed: () => onCountryPick(ref), 
+        onPressed: () => onCountryPick(ref),
         child: Row(
           children: [
-            Text('+$countryCode', style: Theme.of(context).textTheme.bodyMedium,),
-            const Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
+            Text(
+              '+$countryCode',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const Icon(
+              Icons.keyboard_arrow_down,
+              size: 18,
+              color: AppColors.text,
+            ),
           ],
         ),
       ),
       onChanged: (text) {
         ref.read(telNoProvider.notifier).set(text);
-      }
+      },
     );
   }
 }
@@ -162,7 +243,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
               ref.read(passwordProvider.notifier).set(text);
             },
           ),
-          _ForgotPassword(enabled: showPassword,),
+          _ForgotPassword(enabled: showPassword),
         ],
       ),
     );
@@ -170,9 +251,8 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-
   /// 验证手机号是否设置PIN码
-  /// 
+  ///
   /// case1: 未设置, 走验证码登录逻辑
   /// case2: 已设置, 走密码登录逻辑
   onSubmit(WidgetRef ref) async {
@@ -181,13 +261,18 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     telCode = telCode.replaceAll('+', '');
     final telNo = ref.read(telNoProvider);
     final showPassword = ref.read(showPasswordProvider);
+
     /// 还没有检测密码
     if (!showPassword) {
       try {
         ref.read(loadingProvider.notifier).set(true);
-        final provider = apiCheckUserSecurityProvider(telCode: telCode, telNo: telNo);
+        final provider = apiCheckUserSecurityProvider(
+          telCode: telCode,
+          telNo: telNo,
+        );
         final userSecurity = await ref.read(provider.future);
         ref.read(loadingProvider.notifier).set(false);
+
         /// case1
         if (!userSecurity.existPayPassword) {
           goVerifyRoutes(ref, telCode, telNo, userSecurity);
@@ -200,12 +285,18 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       }
       return;
     }
+
     /// case2
     goPasswordRoutes(ref, telCode, telNo);
   }
 
   /// case1: 走验证码登录逻辑
-  goVerifyRoutes(WidgetRef ref, String telCode, String telNo, UserSecurity userSecurity) async {
+  goVerifyRoutes(
+    WidgetRef ref,
+    String telCode,
+    String telNo,
+    UserSecurity userSecurity,
+  ) async {
     final verified = await startSMSVerify(
       ref.context,
       telNo: telNo,
@@ -227,7 +318,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             token = await ref.read(apiLoginProvider(params).future);
             return true;
           } catch (e) {
-            return false; 
+            return false;
           }
         },
       );
@@ -252,15 +343,19 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   goPasswordRoutes(WidgetRef ref, String telCode, String telNo) async {
     final password = ref.read(passwordProvider);
     final params = SigninParams(
-      telCode: telCode.replaceAll('+', ''), 
-      telNo: telNo, 
-      password: password
+      telCode: telCode.replaceAll('+', ''),
+      telNo: telNo,
+      password: password,
     );
     String? token;
     try {
       ref.read(loadingProvider.notifier).set(true);
-      token = await ref.read(apiLoginProvider(params).future,);
-      final pinCode = await showPinCodeVerify(ref.context, telCode: telCode, telNo: telNo);
+      token = await ref.read(apiLoginProvider(params).future);
+      final pinCode = await showPinCodeVerify(
+        ref.context,
+        telCode: telCode,
+        telNo: telNo,
+      );
       ref.read(loadingProvider.notifier).set(false);
       if (pinCode != null) {
         ref.read(accessTokenProvider.notifier).set(token);
@@ -278,16 +373,16 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final phoneNumber = ref.watch(telNoProvider);
     final password = ref.watch(passwordProvider);
     final loading = ref.watch(loadingProvider);
-    final isEmpty = showPassword 
-      ? phoneNumber.isEmpty || password.isEmpty
-      : phoneNumber.isEmpty;
-    final state = loading
-      ? ButtonState.loading
-      : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
+    final isEmpty =
+        showPassword
+            ? phoneNumber.isEmpty || password.isEmpty
+            : phoneNumber.isEmpty;
+    final state =
+        loading
+            ? ButtonState.loading
+            : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
     return StateButton(
-      label: showPassword 
-        ? context.t.sign.signin
-        : context.t.common.next, 
+      label: showPassword ? context.t.sign.signin : context.t.common.next,
       state: state,
       onPressed: () => onSubmit(ref),
     );
@@ -295,7 +390,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 }
 
 class _ForgotPassword extends StatelessWidget {
-  const _ForgotPassword({ required this.enabled });
+  const _ForgotPassword({required this.enabled});
   final bool enabled;
 
   @override
@@ -311,16 +406,16 @@ class _ForgotPassword extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.primary,
               decoration: TextDecoration.underline,
-              decorationColor: AppColors.primary
+              decorationColor: AppColors.primary,
             ),
-          ), 
+          ),
           onPressed: () {
             if (!enabled) {
               return;
             }
             context.goNamed(AppRoute.forgotPassword.name);
           },
-        )
+        ),
       ],
     );
   }
@@ -336,15 +431,15 @@ class _SignUp extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            context.t.sign.signup, 
-            style: textStyle?.copyWith(color: AppColors.primary,),
+            context.t.sign.signup,
+            style: textStyle?.copyWith(color: AppColors.primary),
           ),
           Text(
-            context.t.sign.newAccount, 
-            style: textStyle?.copyWith(color: AppColors.grey8F,),
+            context.t.sign.newAccount,
+            style: textStyle?.copyWith(color: AppColors.grey8F),
           ),
         ],
-      ), 
+      ),
       onPressed: () {
         context.goNamed(AppRoute.signup.name);
       },
