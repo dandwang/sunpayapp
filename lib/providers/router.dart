@@ -99,33 +99,15 @@ GoRouter router(Ref ref) {
                 CoinedBillListPage(asset: state.extra as BillAsset),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          final me = ref.watch(meProvider).valueOrNull;
-          final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
-          return Scaffold(
-            body: navigationShell,
-            extendBody: true,
-            bottomNavigationBar: _BottomAppBar(navigationShell),
-            floatingActionButton: IconButton(
-              onPressed: () async {
-                final isReady = isPermissionReady(me, permissions);
-                if (!isReady) return;
-                if (!permissions!.bakongEgress) {
-                  showAppDialog(
-                    context: context,
-                    titleText: t.common.tips,
-                    contentText: t.finance.unavailableFunction,
-                  );
-                  return;
-                }
-                context.pushNamed(AppRoute.scan.name);
-              },
-              icon: Image.asset('assets/nav_scan.png'),
+        builder:
+            (context, state, navigationShell) => Scaffold(
+              body: navigationShell,
+              extendBody: true,
+              bottomNavigationBar: _BottomAppBar(navigationShell),
+              floatingActionButton: const _ScanButton(),
+              floatingActionButtonLocation:
+                  FloatingActionButtonLocation.centerDocked,
             ),
-            floatingActionButtonLocation:
-                FloatingActionButtonLocation.centerDocked,
-          );
-        },
         branches: _branches,
       ),
     ],
@@ -143,6 +125,32 @@ GoRouter router(Ref ref) {
       return null;
     },
   );
+}
+
+class _ScanButton extends ConsumerWidget {
+  const _ScanButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
+    final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    return IconButton(
+      onPressed: () async {
+        final isReady = isUserPermissionReady(me, permissions);
+        if (!isReady) return;
+        if (!permissions!.bakongEgress) {
+          showAppDialog(
+            context: context,
+            titleText: t.common.tips,
+            contentText: t.finance.unavailableFunction,
+          );
+          return;
+        }
+        context.pushNamed(AppRoute.scan.name);
+      },
+      icon: Image.asset('assets/nav_scan.png'),
+    );
+  }
 }
 
 class _BottomAppBar extends StatelessWidget {

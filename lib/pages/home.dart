@@ -219,7 +219,7 @@ class _MainButtons extends ConsumerWidget {
             labelString: 'KHQR',
             spacing: _spacing,
             onPressed: () async {
-              final isReady = isPermissionReady(me, permissions);
+              final isReady = isUserPermissionReady(me, permissions);
               if (!isReady) return;
               if (!permissions!.bakongIngress) {
                 showAppDialog(
@@ -245,7 +245,7 @@ class _MainButtons extends ConsumerWidget {
             labelString: t.exchange.self,
             spacing: _spacing,
             onPressed: () async {
-              final isReady = isPermissionReady(me, permissions);
+              final isReady = isUserPermissionReady(me, permissions);
               if (!isReady) return;
               final passed = await checkKycPermission(
                 context,

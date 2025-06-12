@@ -27,7 +27,7 @@ Future<bool> checkKycPermission(
   return false;
 }
 
-bool isPermissionReady(User? me, Permissions? permissions) {
+bool isUserPermissionReady(User? me, Permissions? permissions) {
   if (me == null) {
     showToast(t.error.missing.user);
     return false;

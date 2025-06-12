@@ -10,7 +10,6 @@ import 'package:sunpay/utils/routes.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
-import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 
 class TransferEntryPage extends ConsumerWidget {
@@ -54,7 +53,7 @@ class TransferEntryPage extends ConsumerWidget {
                   title: 'Sunpay 账户',
                   subtitle: t.transfer.toSunpay,
                   onTap: () async {
-                    final isReady = isPermissionReady(me, permissions);
+                    final isReady = isUserPermissionReady(me, permissions);
                     if (!isReady) return;
                     final passed = await checkKycPermission(
                       context,
@@ -72,7 +71,7 @@ class TransferEntryPage extends ConsumerWidget {
                   title: 'Bakong 银行',
                   subtitle: t.transfer.toBakongBank,
                   onTap: () async {
-                    final isReady = isPermissionReady(me, permissions);
+                    final isReady = isUserPermissionReady(me, permissions);
                     if (!isReady) return;
                     final passed = await checkKycPermission(
                       context,
@@ -90,7 +89,7 @@ class TransferEntryPage extends ConsumerWidget {
                   title: 'Bakong 钱包',
                   subtitle: t.transfer.toBakongWallet,
                   onTap: () async {
-                    final isReady = isPermissionReady(me, permissions);
+                    final isReady = isUserPermissionReady(me, permissions);
                     if (!isReady) return;
                     final passed = await checkKycPermission(
                       context,
