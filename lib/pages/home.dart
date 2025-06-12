@@ -219,9 +219,9 @@ class _MainButtons extends ConsumerWidget {
             labelString: 'KHQR',
             spacing: _spacing,
             onPressed: () async {
-              final isReady = _isReady(me, permissions);
+              final isReady = isPermissionReady(me, permissions);
               if (!isReady) return;
-              if (!permissions!.receive) {
+              if (!permissions!.bakongIngress) {
                 showAppDialog(
                   context: context,
                   titleText: t.common.tips,
@@ -237,15 +237,6 @@ class _MainButtons extends ConsumerWidget {
             labelString: context.t.transfer.self,
             spacing: _spacing,
             onPressed: () async {
-              final isReady = _isReady(me, permissions);
-              if (!isReady) return;
-              final passed = await checkKycPermission(
-                context,
-                me!,
-                UserOperation.transfer,
-                permissions!,
-              );
-              if (!passed) return;
               context.goNamed(AppRoute.transfer.name);
             },
           ),
@@ -254,7 +245,7 @@ class _MainButtons extends ConsumerWidget {
             labelString: t.exchange.self,
             spacing: _spacing,
             onPressed: () async {
-              final isReady = _isReady(me, permissions);
+              final isReady = isPermissionReady(me, permissions);
               if (!isReady) return;
               final passed = await checkKycPermission(
                 context,
@@ -356,16 +347,4 @@ class _Banner extends ConsumerWidget {
       ),
     );
   }
-}
-
-bool _isReady(User? me, Permissions? permissions) {
-  if (me == null) {
-    showToast(t.error.missing.user);
-    return false;
-  }
-  if (permissions == null) {
-    showToast(t.error.missing.permission);
-    return false;
-  }
-  return true;
 }

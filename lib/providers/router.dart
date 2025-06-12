@@ -46,11 +46,15 @@ import '../pages/verify_password.dart';
 import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
 import '../utils/colors.dart';
+import '../utils/dialogs.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
+import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import 'access_token.dart';
+import 'apis.dart';
+import 'me.dart';
 
 part 'router.g.dart';
 
@@ -95,20 +99,33 @@ GoRouter router(Ref ref) {
                 CoinedBillListPage(asset: state.extra as BillAsset),
       ),
       StatefulShellRoute.indexedStack(
-        builder:
-            (context, state, navigationShell) => Scaffold(
-              body: navigationShell,
-              extendBody: true,
-              bottomNavigationBar: _BottomAppBar(navigationShell),
-              floatingActionButton: IconButton(
-                onPressed: () {
-                  context.pushNamed(AppRoute.scan.name);
-                },
-                icon: Image.asset('assets/nav_scan.png'),
-              ),
-              floatingActionButtonLocation:
-                  FloatingActionButtonLocation.centerDocked,
+        builder: (context, state, navigationShell) {
+          final me = ref.watch(meProvider).valueOrNull;
+          final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+          return Scaffold(
+            body: navigationShell,
+            extendBody: true,
+            bottomNavigationBar: _BottomAppBar(navigationShell),
+            floatingActionButton: IconButton(
+              onPressed: () async {
+                final isReady = isPermissionReady(me, permissions);
+                if (!isReady) return;
+                if (!permissions!.bakongEgress) {
+                  showAppDialog(
+                    context: context,
+                    titleText: t.common.tips,
+                    contentText: t.finance.unavailableFunction,
+                  );
+                  return;
+                }
+                context.pushNamed(AppRoute.scan.name);
+              },
+              icon: Image.asset('assets/nav_scan.png'),
             ),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerDocked,
+          );
+        },
         branches: _branches,
       ),
     ],

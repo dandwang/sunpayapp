@@ -4,6 +4,7 @@ import '../i18n/strings.g.dart';
 import '../models/user.dart';
 import '../pages/kyc.dart';
 import 'dialogs.dart';
+import 'overlays.dart';
 
 Future<bool> checkKycPermission(
   BuildContext context,
@@ -24,4 +25,16 @@ Future<bool> checkKycPermission(
     );
   }
   return false;
+}
+
+bool isPermissionReady(User? me, Permissions? permissions) {
+  if (me == null) {
+    showToast(t.error.missing.user);
+    return false;
+  }
+  if (permissions == null) {
+    showToast(t.error.missing.permission);
+    return false;
+  }
+  return true;
 }
