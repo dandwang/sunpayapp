@@ -449,8 +449,8 @@
     "authTime": {
       "first": "1分钟",
       "second": "2分钟",
-      "self": "PIN码过期时间",
-      "set": "锁屏时间",
+      "self": "锁定间隔时间",
+      "set": "切入后台后锁定时间",
       "third": "3分钟"
     },
     "change": "修改PIN码",
