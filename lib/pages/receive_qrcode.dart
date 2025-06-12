@@ -431,7 +431,7 @@ Future<void> _handleEnterAmount(
   WidgetRef ref,
   Coin coin,
 ) async {
-  const maxTotalDigits = 13;
+  const maxIntegerDigits = 13;
   final fractionDigits = coin.displayDecimals;
   final amount = await showAppSheet<String>(
     context,
@@ -439,7 +439,12 @@ Future<void> _handleEnterAmount(
         (_) => InputNumberSheet(
           showDot: fractionDigits == null || fractionDigits > 0,
           regExp:
-              fractionDigits != null ? regxDecimal(maxTotalDigits, fractionDigits) : null,
+              fractionDigits != null
+                  ? regxDecimal(
+                    maxIntegerDigits + fractionDigits,
+                    fractionDigits,
+                  )
+                  : null,
         ),
   );
   if (amount != null) {

@@ -416,7 +416,6 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
   @override
   void initState() {
     super.initState();
-    print('InputNumberSheet ${widget.regExp?.pattern}');
   }
 
   @override
