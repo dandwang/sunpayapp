@@ -44,7 +44,7 @@ class RechargePage extends ConsumerWidget {
             const SizedBox(height: 20,),
             _AmountSelector(data: value,),
             const SizedBox(height: 20,),
-            _AddToFavorite(),
+            // _AddToFavorite(),
             const Divider(
               indent: 15,
               endIndent: 15,
@@ -128,11 +128,13 @@ class _CoinSelector extends ConsumerWidget {
 
   onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.watch(rechargeCoinProvider);
-    final coin = await showAppSheet<Coin>(
+    final config = ref.read(fetchRechargeConfigProvider).valueOrNull!;
+    final coin = await showAppSheet<String>(
       ref.context, 
-      builder: (_) => SelectCoinSheet(
-        coins: [Coin.usd, Coin.khr],
-        initialSelectedCoin: selectedCoin,
+      builder: (_) => ListTileSheet(
+        title: t.transfer.pickCoin,
+        items: config.availableCoins,
+        selectedItem: selectedCoin,
       )
     );
     if (coin != null) {
@@ -146,7 +148,7 @@ class _CoinSelector extends ConsumerWidget {
     return SelectorView(
       title: t.recharge.coin,
       placeholder: t.recharge.pCoin,
-      value: coin?.symbol,
+      value: coin,
       onTap: () => onCoinPick(ref),
     );
   }
@@ -273,12 +275,12 @@ class _Summary extends ConsumerWidget with _Providers {
     String billAmount = '--';
     String rate = '--';
     if (coin != null && product != null && currencies != null) {
-      final index = currencies.indexWhere((e) => e.currency == coin.symbol);
+      final index = currencies.indexWhere((e) => e.currency == coin);
       if (index >= 0) {
-        rate = '1 USD = ${currencies[index].liveRate} ${coin.symbol}';
+        rate = '1 USD = ${currencies[index].liveRate} $coin';
         final amount1 = Decimal.parse(product.amount);
         final amount2 = Decimal.parse(currencies[index].liveRate);
-        billAmount = '${(amount1 * amount2).toString()} ${coin.symbol}';
+        billAmount = '${(amount1 * amount2).toString()} $coin';
       }
     }
     Widget child = Column(
@@ -293,7 +295,7 @@ class _Summary extends ConsumerWidget with _Providers {
             ? '${product.amount} ${product.coin}' 
             : '--',
         ),
-        if (coin != null && coin.symbol != product?.coin)
+        if (coin != null && coin != product?.coin)
           Column(
             spacing: 10,
             children: [
@@ -329,35 +331,41 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final telNo = ref.read(telNoProvider);
     final coin = ref.read(rechargeCoinProvider);
     final product = ref.read(selectedRechargeProductProvider);
-    final pinCode = await showPinCodeVerify(ref.context);
-    if (pinCode != null) {
-      showPaymentProcess(
-        context: ref.context, 
-        accountId: telNo, 
-        asyncPayment: () async {
-          String? orderId;
-          try {
-            final data = {
-              'mobileArea': '855',
-              'mobileNo': telNo,
-              'payCurrency': coin?.symbol,
-              'productId': product!.id
-            };
-            var order = await ref.read(createRechargeOrderProvider(data).future);
-            orderId = order['orderNo'];
-            final cryptoObj = PayCrypto();
-            await ref.read(guardSafeProvider(cryptoObj).future);
-            order['clientSign'] = cryptoObj.sign(order['clientSign']);
-            order['payPassword'] = pinCode;
-            await ref.read(payRechargeOrderProvider(order).future);
-            final result = await ref.read(getRechargeOrderProvider(order['orderNo']).future);
-            return result;
-          } catch (e) {
-            showErrorToast(e);
-            return RechargeResult.failed(orderId ?? telNo,);
+    try {
+      final data = {
+        'mobileArea': '855',
+        'mobileNo': telNo,
+        'payCurrency': coin,
+        'productId': product!.id,
+      };
+      ref.read(loadingProvider.notifier).set(true);
+      var order = await ref.read(createRechargeOrderProvider(data).future);
+      ref.read(loadingProvider.notifier).set(false);
+      final pinCode = await showPinCodeVerify(ref.context);
+      if (pinCode != null) {
+        showPaymentProcess(
+          context: ref.context, 
+          accountId: telNo, 
+          asyncPayment: () async {
+            String orderId = order['orderNo'];
+            try {
+              final cryptoObj = PayCrypto();
+              await ref.read(guardSafeProvider(cryptoObj).future);
+              order['clientSign'] = cryptoObj.sign(order['clientSign']);
+              order['payPassword'] = pinCode;
+              await ref.read(payRechargeOrderProvider(order).future);
+              final result = await ref.read(getRechargeOrderProvider(order['orderNo']).future);
+              return result;
+            } catch (e) {
+              showErrorToast(e);
+              return RechargeResult.failed(orderId);
+            }
           }
-        }
-      );
+        );
+      }
+    } catch (e) {
+      showErrorToast(e);
+      ref.read(loadingProvider.notifier).set(false);
     }
   }
 
@@ -366,6 +374,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final telNo = ref.watch(telNoProvider);
     final coin = ref.watch(rechargeCoinProvider);
     final product = ref.watch(selectedRechargeProductProvider);
+    final loading = ref.watch(loadingProvider);
     var state = coin == null || product == null
       ? ButtonState.disabled
       : ButtonState.enabled;
@@ -374,7 +383,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     }
     return StateButton(
       label: t.recharge.self, 
-      state: state,
+      state: loading ? ButtonState.loading : state,
       onPressed: () => onSubmit(ref),
     );
   }
@@ -413,6 +422,7 @@ mixin _Providers {
   StringValueProvider get errorProvider => stringValueProvider(StringValueClan.rechargeError);
   InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
   BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.rechargeLoading);
 }
 
 class _ProductSheet extends ConsumerWidget {

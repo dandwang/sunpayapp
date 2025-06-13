@@ -56,6 +56,12 @@ class RechargeResult extends PaymentResult {
 
   @override
   Widget buildHeader() {
+    if (status == PaymentStatus.failed) {
+      return Text(
+        t.error.common.network,
+        style: const TextStyle().grey8F(),
+      );
+    }
     return SizedBox(
       height: 42,
       child: Row(

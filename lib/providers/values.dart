@@ -80,6 +80,7 @@ enum BoolValueClan {
   transferLoading,
   exchangeLoading,
   transferUserLoading,
+  rechargeLoading,
 }
 
 @riverpod

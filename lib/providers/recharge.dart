@@ -45,11 +45,11 @@ Future<RechargeResult> getRechargeOrder(Ref ref, String orderId) async {
 @riverpod
 class RechargeCoin extends _$RechargeCoin {
   @override
-  Coin? build() {
+  String? build() {
     return null;
   }
 
-  void set(Coin coin) {
+  void set(String coin) {
     state = coin;
   }
 }
