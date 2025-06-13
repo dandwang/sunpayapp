@@ -558,6 +558,15 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_app_lock:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: "feature/#31_-_use_overlay_instead_of_navigator"
+      resolved-ref: b4cd16473023a5d28dbd4f67e5e6b507de0082dc
+      url: "https://github.com/tomalabaster/flutter_app_lock.git"
+    source: git
+    version: "4.2.0+2"
   flutter_cache_manager:
     dependency: transitive
     description:

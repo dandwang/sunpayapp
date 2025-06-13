@@ -81,6 +81,10 @@ dependencies:
   collection: ^1.19.1
   flutter_inappwebview: ^6.1.5
   flutter_launcher_icons: ^0.14.4
+  flutter_app_lock:
+    git:
+      url: https://github.com/tomalabaster/flutter_app_lock.git
+      ref: feature/#31_-_use_overlay_instead_of_navigator
 
 dev_dependencies:
   flutter_test:

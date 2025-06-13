@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/lock_screen_authentication.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../models/customer_service.dart';
@@ -31,7 +30,7 @@ class CustomerServicePage extends StatelessWidget {
         leading: attachedLockScreen
           ? BackButton(
               onPressed: () {
-                LockScreenAuth.instance.removeCustomerService();
+                Navigator.of(context).pop();
               },
             )
           : null,

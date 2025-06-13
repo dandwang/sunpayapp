@@ -35,7 +35,6 @@ class _KycEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.bodyMedium;
     return Scaffold(
       appBar: AppBar(title: Text(t.kyc.title),),
       backgroundColor: AppColors.greyF6,
@@ -46,7 +45,6 @@ class _KycEntry extends StatelessWidget {
             spacing: 15,
             children: [
               _KysStatus(),
-              Text(t.kyc.hintText, style: textStyle,),
               _KycEquityComparison()
             ],
           ),
@@ -133,7 +131,7 @@ class _KysStatus extends ConsumerWidget {
         )
       ],
     );
-    return switch (kycData) {
+    final contentView = switch (kycData) {
       AsyncData(:final value) => GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => onTap(context, value),
@@ -141,6 +139,22 @@ class _KysStatus extends ConsumerWidget {
       ),
       _ => child,
     };
+
+    final hintText = switch (kycData) {
+      AsyncData(:final value) => switch (value.status ?? KycStatus.none) {
+        KycStatus.none => t.kyc.hintText1,
+        _ => t.kyc.hintText,
+      },
+      _ => null,
+    };
+    return Column(
+      spacing: 15,
+      children: [
+        contentView,
+        if (hintText != null)
+          Text(hintText, style: textStyle,),
+      ],
+    );
   }
 
   onTap(BuildContext context, KycData data) {
@@ -631,6 +645,12 @@ class _SubmitButton extends ConsumerWidget {
       ref.invalidate(kycDataProvider);
       ref.invalidate(kycImagesProvider(kycData?.images));
       ref.read(meProvider.notifier).reload();
+      await _showKycAuthStatus(
+        context: ref.context,
+        statusText: KycStatus.audit.label,
+        statusAssetName: 'kyc_audit.png',
+        buttonLabel: t.common.ok,
+      );
       Navigator.of(ref.context).pop();
       Navigator.of(ref.context).pop();
     } catch (e) {
@@ -788,7 +808,7 @@ _showKycAuthStatus({
   required String buttonLabel,
   VoidCallback? onPressedButton
 }) async {
-  showModalBottomSheet(
+  return showModalBottomSheet(
     context: context, 
     isDismissible: true,
     isScrollControlled: false,

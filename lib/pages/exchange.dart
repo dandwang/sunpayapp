@@ -1,6 +1,7 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/extensions/text_style.dart';
@@ -251,6 +252,9 @@ class _AmountInput extends ConsumerWidget with _Providers {
       onChanged: (text) {
         ref.read(amountProvider.notifier).set(text);
       },
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(r'[0-9.]+'))
+      ],
     );
   }
 }
@@ -290,12 +294,12 @@ class _Summary extends ConsumerWidget with _Providers {
         Text(t.common.summary, style: textTheme.bodyLarge,),
         _SummaryTile(
           isPrimary: false, 
-          title: t.exchange.receivedAmount, 
+          title: '${t.exchange.receivedAmount}: ', 
           subtitle: receiveAmount
         ),
         _SummaryTile(
           isPrimary: false, 
-          title: t.exchange.transferAmount, 
+          title: '${t.exchange.transferAmount}: ', 
           subtitle: lossAmount
         ),
         _SummaryTile(
@@ -310,7 +314,7 @@ class _Summary extends ConsumerWidget with _Providers {
         // ),
         _SummaryTile(
           isPrimary: true, 
-          title: t.exchange.debitAmount, 
+          title: '${t.exchange.debitAmount}: ', 
           subtitle: lossAmount
         ),
       ],

@@ -196,9 +196,11 @@ class _AmountSelector extends ConsumerWidget with _Providers {
         return;
       }
       if (!telNo.startsWith('0') && telNo.length < 2) {
+        ref.invalidate(selectedRechargeProductProvider);
         return;
       }
       if (telNo.startsWith('0') && telNo.length < 3) {
+        ref.invalidate(selectedRechargeProductProvider);
         return;
       }
       final prefix = telNo.startsWith('0')
@@ -348,7 +350,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             order['clientSign'] = cryptoObj.sign(order['clientSign']);
             order['payPassword'] = pinCode;
             await ref.read(payRechargeOrderProvider(order).future);
-            return await ref.read(getRechargeOrderProvider(order['orderNo']).future);
+            final result = await ref.read(getRechargeOrderProvider(order['orderNo']).future);
+            return result;
           } catch (e) {
             showErrorToast(e);
             return RechargeResult.failed(orderId ?? telNo,);

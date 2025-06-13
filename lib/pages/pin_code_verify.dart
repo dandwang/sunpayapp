@@ -9,7 +9,7 @@ import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/lock_screen_authentication.dart';
+import 'package:sunpay/utils/globals.dart';
 import 'package:sunpay/widgets/pin_code_input.dart';
 
 /// 验证PIN码
@@ -56,14 +56,14 @@ class DefaultPinCodeContentView extends PinCodeContentView {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Text(
-            context.t.pinCoderVerify.title, 
+            context.t.pinCodeVerify.title, 
             style: const TextStyle(fontSize: 28, color: AppColors.text,),
           ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 67),
           child: Text(
-            context.t.pinCoderVerify.hintText,
+            context.t.pinCodeVerify.hintText,
             style: const TextStyle(fontSize: 14, color: AppColors.grey8F,),
             textAlign: TextAlign.center,
           ),
@@ -81,6 +81,15 @@ class TransferPinCodeContentView extends PinCodeContentView {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    var safeName = data.user.name;
+    if (safeName != null && data.user.isKyced) {
+      if (safeName.length <= 2) {
+        safeName = safeName.replaceRange(1, safeName.length, '*');
+      } else {
+        final count = safeName.length - 2;
+        safeName = safeName.replaceRange(1, safeName.length - 1, '*' * count);
+      }
+    }
     return Column(
       spacing: 5,
       children: [
@@ -128,7 +137,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
                 ),
               ),
               Text(
-                data.user.name ?? data.user.id, 
+                safeName ?? data.user.id,
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.text,
                   fontSize: 18,
@@ -198,7 +207,7 @@ class _ErrorText extends ConsumerWidget with _Providers {
 
   onContact(WidgetRef ref) async {
     if (forceVerify) {
-      LockScreenAuth.instance.showCustomerServicer();
+      showCustomerService(patternLockPageKey.currentContext!);
     } else {
       showCustomerService(ref.context);
     }
@@ -214,7 +223,7 @@ class _ErrorText extends ConsumerWidget with _Providers {
         child: Center(
           child: Text.rich(
             TextSpan(
-              text: t.pinCoderVerify.lockedHintText,
+              text: t.pinCodeVerify.lockedHintText,
               children: [
                 TextSpan(
                   text: t.customerService.chat,
@@ -267,7 +276,7 @@ class _Inputs extends ConsumerWidget with _Providers {
       final provider = apiPinCodeVerifyProvider(code: code, telCode: telCode, telNo: telNo);
       await ref.read(provider.future);
       if (forceVerify) {
-        dismissWhenForceVerified?.call();
+        appLockKey.currentState?.didUnlock();
       } else {
         Navigator.of(ref.context, rootNavigator: true).pop(code);
       }

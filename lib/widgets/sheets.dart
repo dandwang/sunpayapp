@@ -251,7 +251,8 @@ class LanguageSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final language = ref.read(languageProvider);
+    final locale = ref.read(localeProvider);
+    final language = ref.read(languageProvider) ?? locale.asData?.value.languageCode;
     Widget child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
