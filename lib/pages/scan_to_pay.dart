@@ -19,16 +19,6 @@ import '../widgets/wrappers.dart';
 
 final _amountProvider = stringValueProvider(StringValueClan.scanQrcodeAmount);
 
-Map<Coin, Widget> makeSegments(List<Coin> coins) {
-  return {
-    for (var coin in coins)
-      coin: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text(coin.symbol),
-      ),
-  };
-}
-
 class ScanToPayPage extends ConsumerStatefulWidget {
   const ScanToPayPage({super.key});
 
@@ -85,8 +75,9 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             groupValue: selectedCoin,
             onValueChanged: (coin) {
               _selectedCoinNotifier.value = coin!;
+              ref.read(_amountProvider.notifier).set('');
             },
-            children: makeSegments(Coin.paymentCoins),
+            children: _coinSegments(Coin.paymentCoins),
           );
         },
       ),
@@ -234,7 +225,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             onInput: (value) {
               final inputText = ref.read(_amountProvider);
               final target = '$inputText$value';
-              if (target.canBeInputted(selectedCoin.regExpForInput)) {
+              if (target.canBeInput(selectedCoin.regExpForInput)) {
                 ref.read(_amountProvider.notifier).set(target);
               }
             },
@@ -255,4 +246,14 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
       child: ActionButton(text: t.finance.payNow, onPressed: () {}),
     );
   }
+}
+
+Map<Coin, Widget> _coinSegments(List<Coin> coins) {
+  return {
+    for (var coin in coins)
+      coin: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(coin.symbol),
+      ),
+  };
 }

@@ -37,7 +37,7 @@ abstract class Coin with _$Coin {
 
   RegExp? get regExpForInput =>
       displayDecimals != null
-          ? regxDecimal(maxIntegerDigits + displayDecimals!, displayDecimals!)
+          ? regxDecimal(maxIntegerDigits, displayDecimals!)
           : null;
   bool get allowInputDecimalPoint => displayDecimals == null || displayDecimals! > 0;
 }

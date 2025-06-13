@@ -5,7 +5,7 @@ extension StringExtension on String {
     return desensitized(2, 4);
   }
 
-  bool canBeInputted(RegExp? regExp) {
+  bool canBeInput(RegExp? regExp) {
     if (regExp == null) return true;
     return regExp.stringMatch(this) != null;
   }

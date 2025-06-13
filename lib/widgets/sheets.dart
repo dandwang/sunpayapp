@@ -452,7 +452,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 showDot: widget.showDot,
                 onInput: (value) {
                   final target = '$inputText$value';
-                  if (target.canBeInputted(widget.regExp)) {
+                  if (target.canBeInput(widget.regExp)) {
                     _inputNumberNotifier.value = target;
                   }
                 },
