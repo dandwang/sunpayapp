@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,12 +38,12 @@ class ScanToPayPage extends ConsumerStatefulWidget {
 
 class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
   final _remarkProvider = inputProvider(InputClan.remark);
-  Coin _selectedCoin = Coin.khr;
+  final _selectedCoinNotifier = ValueNotifier(Coin.khr);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('扫码支付')),
+      appBar: AppBar(title: Text(t.finance.scanToPay)),
       body: SafeArea(
         child: Column(
           children: [
@@ -74,17 +75,20 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
-      child: CupertinoSlidingSegmentedControl<Coin>(
-        backgroundColor: AppColors.background2,
-        thumbColor: Colors.white,
-        padding: const EdgeInsets.all(4),
-        groupValue: _selectedCoin,
-        onValueChanged: (coin) {
-          setState(() {
-            _selectedCoin = coin!;
-          });
+      child: ValueListenableBuilder(
+        valueListenable: _selectedCoinNotifier,
+        builder: (context, selectedCoin, _) {
+          return CupertinoSlidingSegmentedControl(
+            backgroundColor: AppColors.background2,
+            thumbColor: Colors.white,
+            padding: const EdgeInsets.all(4),
+            groupValue: selectedCoin,
+            onValueChanged: (coin) {
+              _selectedCoinNotifier.value = coin!;
+            },
+            children: makeSegments(Coin.paymentCoins),
+          );
         },
-        children: makeSegments(Coin.paymentCoins),
       ),
     );
   }
@@ -96,10 +100,18 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            makeText(
-              amount.isEmpty ? '0' : amount,
-              fontSize: 54,
-              weight: AppFontWeight.semiBold,
+            Container(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.of(context).size.width * 0.7,
+              ),
+              child: AutoSizeText(
+                amount.isEmpty ? '0' : amount,
+                style: makeTextStyle(
+                  fontSize: 54,
+                  weight: AppFontWeight.semiBold,
+                ),
+                maxLines: 1,
+              ),
             ),
             const SizedBox(width: 4),
             Container(
@@ -109,11 +121,16 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
                 color: AppColors.orange,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: makeText(
-                _selectedCoin.symbol,
-                color: Colors.white,
-                size: AppFontSize.small,
-                weight: AppFontWeight.medium,
+              child: ValueListenableBuilder(
+                valueListenable: _selectedCoinNotifier,
+                builder: (context, selectedCoin, _) {
+                  return makeText(
+                    selectedCoin.symbol,
+                    color: Colors.white,
+                    size: AppFontSize.small,
+                    weight: AppFontWeight.medium,
+                  );
+                }
               ),
             ),
           ],
@@ -149,7 +166,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
-                makeText('Pay from:', color: AppColors.hintText),
+                makeText(t.finance.payFrom, color: AppColors.hintText),
                 const SizedBox(width: 8),
                 Text(me?.account ?? User.noAccount),
                 const Spacer(),
@@ -209,22 +226,24 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
 
   Widget _keyboard() {
     return Expanded(
-      child: CupertinoNumberKeyboard2(
-        onInput: (value) {
-          final inputText = ref.read(_amountProvider);
-          final target = '$inputText$value';
-          if (target.isAllowedToEnter(null)) {
-            ref.read(_amountProvider.notifier).set(target);
-          }
-        },
-        onBackspace: () {
-          final inputText = ref.read(_amountProvider);
-          if (inputText.isNotEmpty) {
-            ref
-                .read(_amountProvider.notifier)
-                .set(inputText.substring(0, inputText.length - 1));
-          }
-        },
+      child: ValueListenableBuilder(
+        valueListenable: _selectedCoinNotifier,
+        builder: (context, selectedCoin, _) {
+          return CupertinoNumberKeyboard2(
+            showDot: selectedCoin.allowInputDecimalPoint,
+            onInput: (value) {
+              final inputText = ref.read(_amountProvider);
+              final target = '$inputText$value';
+              if (target.canBeInputted(selectedCoin.regExpForInput)) {
+                ref.read(_amountProvider.notifier).set(target);
+              }
+            },
+            onBackspace: () {
+              final inputText = ref.read(_amountProvider);
+              ref.read(_amountProvider.notifier).set(inputText.removeLast);
+            },
+          );
+        }
       ),
     );
   }

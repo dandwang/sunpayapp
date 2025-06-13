@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../common/regular_expressions.dart';
+
 part 'coin.freezed.dart';
 part 'coin.g.dart';
 
@@ -29,4 +31,13 @@ abstract class Coin with _$Coin {
   );
   static final receiveCoins = [Coin.usd, Coin.khr];
   static final paymentCoins = [Coin.khr, Coin.usd];
+
+  //limit by our server 
+  static const maxIntegerDigits = 13;
+
+  RegExp? get regExpForInput =>
+      displayDecimals != null
+          ? regxDecimal(maxIntegerDigits + displayDecimals!, displayDecimals!)
+          : null;
+  bool get allowInputDecimalPoint => displayDecimals == null || displayDecimals! > 0;
 }

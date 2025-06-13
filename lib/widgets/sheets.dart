@@ -452,17 +452,12 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 showDot: widget.showDot,
                 onInput: (value) {
                   final target = '$inputText$value';
-                  if (target.isAllowedToEnter(widget.regExp)) {
+                  if (target.canBeInputted(widget.regExp)) {
                     _inputNumberNotifier.value = target;
                   }
                 },
                 onBackspace: () {
-                  if (inputText.isNotEmpty) {
-                    _inputNumberNotifier.value = inputText.substring(
-                      0,
-                      inputText.length - 1,
-                    );
-                  }
+                  _inputNumberNotifier.value = inputText.removeLast;
                 },
               ),
             ),

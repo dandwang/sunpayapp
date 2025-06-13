@@ -7,7 +7,6 @@ import 'package:sunpay/providers/coin.dart';
 import 'package:sunpay/utils/misc.dart';
 import 'package:sunpay/utils/overlays.dart';
 
-import '../common/regular_expressions.dart';
 import '../common/utils/file.dart';
 import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
@@ -431,20 +430,12 @@ Future<void> _handleEnterAmount(
   WidgetRef ref,
   Coin coin,
 ) async {
-  const maxIntegerDigits = 13;
-  final fractionDigits = coin.displayDecimals;
   final amount = await showAppSheet<String>(
     context,
     builder:
         (_) => InputNumberSheet(
-          showDot: fractionDigits == null || fractionDigits > 0,
-          regExp:
-              fractionDigits != null
-                  ? regxDecimal(
-                    maxIntegerDigits + fractionDigits,
-                    fractionDigits,
-                  )
-                  : null,
+          showDot: coin.allowInputDecimalPoint,
+          regExp: coin.regExpForInput,
         ),
   );
   if (amount != null) {

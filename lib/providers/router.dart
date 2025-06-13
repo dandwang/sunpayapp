@@ -146,7 +146,7 @@ class _ScanButton extends ConsumerWidget {
           );
           return;
         }
-        context.pushNamed(AppRoute.scan.name);
+        context.pushNamed(AppRoute.scanToPay.name);
       },
       icon: Image.asset('assets/nav_scan.png'),
     );

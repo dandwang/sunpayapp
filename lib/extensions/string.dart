@@ -5,8 +5,10 @@ extension StringExtension on String {
     return desensitized(2, 4);
   }
 
-  bool isAllowedToEnter(RegExp? regExp) {
+  bool canBeInputted(RegExp? regExp) {
     if (regExp == null) return true;
     return regExp.stringMatch(this) != null;
   }
+
+  String get removeLast => isEmpty ? '' : substring(0, length - 1);
 }
