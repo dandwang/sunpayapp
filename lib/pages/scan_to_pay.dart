@@ -2,33 +2,35 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/extensions/string.dart';
-import 'package:sunpay/providers/me.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/widgets/inputs.dart';
-import 'package:sunpay/widgets/tiles.dart';
 
+import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
 import '../models/user.dart';
+import '../providers/apis.dart';
+import '../providers/me.dart';
+import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../widgets/buttons.dart';
 import '../widgets/cupertino_keyboard.dart';
+import '../widgets/inputs.dart';
 import '../widgets/text.dart';
+import '../widgets/tiles.dart';
+import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
 
-final _amountProvider = stringValueProvider(StringValueClan.scanQrcodeAmount);
-
 class ScanToPayPage extends ConsumerStatefulWidget {
-  const ScanToPayPage({super.key});
+  final String payeeId;
+  const ScanToPayPage({super.key, required this.payeeId});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _ScanToPayPageState();
 }
 
 class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
-  final _remarkProvider = inputProvider(InputClan.remark);
   final _selectedCoinNotifier = ValueNotifier(Coin.khr);
+  final _amountProvider = stringValueProvider(StringValueClan.scanQrcodeAmount);
+  final _remarkProvider = inputProvider(InputClan.remark);
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +40,10 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
         child: Column(
           children: [
             const SizedBox(height: 8),
-            _bank(),
+            _payee(),
             _coinSelection(),
             _amount(),
-            _payerInfo(),
+            _payer(),
             _keyboard(),
             _action(),
           ],
@@ -50,13 +52,19 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
     );
   }
 
-  Widget _bank() {
+  Widget _payee() {
+    final payee =
+        ref.watch(apiGetPayeeProvider(payeeId: widget.payeeId)).valueOrNull;
     return BoxWrapper(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ListTile(
-        leading: Image.asset('assets/scan_khqr.png'),
-        title: const Text('Lucy Fan'),
-        subtitle: const Text('ACLEDA Bank Plc'),
+        leading: OvalAvatar(
+          user: payee,
+          width: 48,
+          height: 48,
+        ), //UriImage(payee?.avatar), //Image.asset('assets/scan_khqr.png'),
+        title: Text(payee?.nickname ?? ''),
+        subtitle: const Text('Bakong Bank'),
       ),
     );
   }
@@ -121,29 +129,16 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
                     size: AppFontSize.small,
                     weight: AppFontWeight.medium,
                   );
-                }
+                },
               ),
             ),
           ],
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withAlpha(26),
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: const AppText(
-            'Debit Amount: 0.25 USD（0.72）',
-            color: AppColors.orange,
-            size: AppFontSize.small,
-            weight: AppFontWeight.medium,
-          ),
         ),
       ],
     );
   }
 
-  Widget _payerInfo() {
+  Widget _payer() {
     final me = ref.watch(meProvider).valueOrNull;
     final remark = ref.watch(_remarkProvider);
     const iconSize = 16.0;
@@ -160,34 +155,6 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
                 AppText(t.finance.payFrom, color: AppColors.hintText),
                 const SizedBox(width: 8),
                 Text(me?.account ?? User.noAccount),
-                const Spacer(),
-                SizedBox(
-                  height: 24,
-                  child: FilledButton(
-                    onPressed: () {},
-                    style: FilledButton.styleFrom(
-                      foregroundColor: AppColors.orange,
-                      backgroundColor: AppColors.orange.withAlpha(26),
-                      padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      textStyle: makeTextStyle(
-                        size: AppFontSize.small,
-                        weight: AppFontWeight.medium,
-                      ),
-                    ),
-                    child: const Row(
-                      children: [
-                        Text('USD'),
-                        Icon(
-                          Icons.keyboard_arrow_down,
-                          color: AppColors.orange,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
@@ -234,7 +201,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
               ref.read(_amountProvider.notifier).set(inputText.removeLast);
             },
           );
-        }
+        },
       ),
     );
   }

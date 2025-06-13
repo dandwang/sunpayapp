@@ -189,7 +189,7 @@ class _KeyButton2 extends StatelessWidget {
                 width: double.infinity,
                 height: double.infinity,
                 decoration: BoxDecoration(
-                  color: tapDown ? AppColors.greyBB : AppColors.greyF5,
+                  color: tapDown ? AppColors.greyBB : AppColors.background2,
                   borderRadius: BorderRadius.circular(c.maxHeight / 2),
                 ),
                 child: Center(child: child,),

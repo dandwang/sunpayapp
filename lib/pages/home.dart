@@ -333,16 +333,16 @@ class _Banner extends ConsumerWidget {
     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
     return Container(
       margin: const EdgeInsets.all(16),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(
+        color: AppColors.background2,
+        borderRadius: BorderRadius.circular(10),
+      ),
       clipBehavior: Clip.hardEdge,
       child: AspectRatio(
         aspectRatio: 3 / 1,
         child: FittedBox(
           fit: BoxFit.fill,
-          child:
-              ad != null
-                  ? UriImage(ad.imageUrl)
-                  : Image.asset('assets/asset_background.png'),
+          child: ad != null ? UriImage(ad.imageUrl) : null,
         ),
       ),
     );

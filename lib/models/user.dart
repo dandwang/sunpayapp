@@ -11,7 +11,6 @@ abstract class User with _$User {
   const User._();
 
   const factory User({
-    @JsonKey(name: 'userNo') required String id,
     required String xoneId,
     @JsonKey(name: 'accountNo') String? account,
     @JsonKey(name: 'mobileArea') required String countryCode,
@@ -25,7 +24,6 @@ abstract class User with _$User {
 
   static const noAccount = '000 000 000';
   static const dummy = User(
-    id: '',
     xoneId: '',
     countryCode: '',
     phoneNumber: '',
@@ -34,7 +32,7 @@ abstract class User with _$User {
     kycLevel: 0,
   );
 
-  bool get isRegistered => id.isNotEmpty;
+  bool get isRegistered => xoneId.isNotEmpty;
   bool get isKYCed => kycLevel > 0;
 
   String get countryPhoneNumber {

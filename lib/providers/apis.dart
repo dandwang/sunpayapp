@@ -207,16 +207,21 @@ Future<String> apiGenerateReceiveQrcode(
       if (symbol != null) 'currency': symbol,
     },
   );
-  return response.data['data'];
+  return response.apiData;
 }
 
 @riverpod
 Future<ParsedQrcode> apiParseQrcodeUri(Ref ref, String uri) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.post('/user/get', data: {
-    'code': uri,
-  });
-  return ParsedQrcode.fromJson(response.data['data']);
+  final response = await dio.post('/user/get', data: {'code': uri});
+  return ParsedQrcode.fromJson(response.apiData);
+}
+
+@riverpod
+Future<User> apiGetPayee(Ref ref, {required String payeeId}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post('/user/detail', data: {'bizNo': payeeId});
+  return User.fromJson(response.apiData);
 }
 
 /// 查询用户是否存在

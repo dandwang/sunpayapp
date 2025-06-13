@@ -86,8 +86,12 @@ GoRouter router(Ref ref) {
         routes: [
           GoRoute(
             name: AppRoute.scanToPay.name,
-            path: '/${AppRoute.scanToPay.name}',
-            builder: (context, state) => const ScanToPayPage(),
+            path:
+                '/${AppRoute.scanToPay.name}/:${AppRoutePathParameter.id.name}',
+            builder:
+                (context, state) => ScanToPayPage(
+                  payeeId: state.pathParameters[AppRoutePathParameter.id.name]!,
+                ),
           ),
         ],
       ),
@@ -115,7 +119,7 @@ GoRouter router(Ref ref) {
       final location = state.matchedLocation;
       if (location == '/${AppRoute.home.name}') {
         if (_homeCount != 0) {
-          // refresh home
+          // refresh home page
           ref
               .read(intValueProvider(IntValueClan.refreshHome).notifier)
               .increase();
@@ -146,7 +150,13 @@ class _ScanButton extends ConsumerWidget {
           );
           return;
         }
-        context.pushNamed(AppRoute.scanToPay.name);
+        // context.pushNamed(AppRoute.scan.name);
+        context.pushNamed(
+          AppRoute.scanToPay.name,
+          pathParameters: {
+            AppRoutePathParameter.id.name: '1834257249983500289',
+          },
+        );
       },
       icon: Image.asset('assets/nav_scan.png'),
     );
