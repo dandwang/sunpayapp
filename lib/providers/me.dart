@@ -1,14 +1,14 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/apis.dart';
-import 'package:sunpay/utils/globals.dart';
 
+import '../i18n/strings.g.dart';
+import '../models/apis.dart';
 import '../models/user.dart';
+import '../utils/lock_screen.dart';
 import '../utils/logger.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import 'access_token.dart';
-import 'apis.dart' show apiGetMeProvider, apiLoginProvider, apiSignupProvider;
+import 'apis.dart';
 import 'router.dart';
 
 part 'me.g.dart';
@@ -31,26 +31,24 @@ class Me extends _$Me {
   Future<void> signup(SignupParams params) async {
     try {
       state = const AsyncLoading();
-      final accessToken = await ref.read(apiSignupProvider(params).future,);
+      final accessToken = await ref.read(apiSignupProvider(params).future);
       showToast(t.pinCodeTwice.signupSucceed);
       ref.read(routerProvider).goNamed(AppRoute.home.name);
       ref.read(accessTokenProvider.notifier).set(accessToken);
     } catch (e) {
       rethrow;
-    } finally {
-    }
+    } finally {}
   }
 
   Future<void> login(SigninParams params) async {
     try {
       state = const AsyncLoading();
-      final accessToken = await ref.read(apiLoginProvider(params).future,);
+      final accessToken = await ref.read(apiLoginProvider(params).future);
       ref.read(routerProvider).goNamed(AppRoute.home.name);
       ref.read(accessTokenProvider.notifier).set(accessToken);
     } catch (e) {
       rethrow;
-    } finally {
-    }
+    } finally {}
   }
 
   Future<void> logout() async {
@@ -66,10 +64,10 @@ class Me extends _$Me {
     //   } catch (e) {
     //     // allow user to logout anyway
     //   }
-      // ref.read(equipmentIdProvider.notifier).clear();
-      ref.read(routerProvider).goNamed(AppRoute.login.name);
-      ref.read(accessTokenProvider.notifier).set(null);
-      unlockScreen();
+    // ref.read(equipmentIdProvider.notifier).clear();
+    ref.read(routerProvider).goNamed(AppRoute.login.name);
+    ref.read(accessTokenProvider.notifier).set(null);
+    unlockAppScreen();
     // }
   }
 

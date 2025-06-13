@@ -144,7 +144,7 @@ Future<AssetsInfo> apiGetAssetsInfo(Ref ref) async {
 Future<Advertisement> apiGetAdvertisement(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
-    '/advertisement/list',
+    '/advertisement/queryEnable',
     data: {'pageIndex': 1, 'pageSize': 10, 'type': 2},
   );
   final pagination = Pagination<Advertisement>.fromJson(

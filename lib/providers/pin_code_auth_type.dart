@@ -1,5 +1,4 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/utils/globals.dart';
 
 import '../i18n/strings.g.dart';
 import '../utils/logger.dart';
@@ -48,18 +47,15 @@ class PinCodeAuthType extends _$PinCodeAuthType {
     logger.d('PinCodeAuthTimeProvider init with: $duration');
     const defaultAuthType = PinCodeAuth.threeMinutes;
     if (duration == null) {
-      appLockKey.currentState?.setBackgroundLockLatency(defaultAuthType.duration);
       return defaultAuthType;
     }
     final matchedAuthType = PinCodeAuth.matched(duration);
     final authType = matchedAuthType ?? defaultAuthType;
-    appLockKey.currentState?.setBackgroundLockLatency(authType.duration);
     return authType;
   }
 
   void set(PinCodeAuth value) {
     state = value;
-    appLockKey.currentState?.setBackgroundLockLatency(value.duration);
     ref.read(sharedPrefsProvider).savePinCodeAuthTime(value.duration);
   }
 }

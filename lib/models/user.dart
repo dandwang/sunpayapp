@@ -32,7 +32,7 @@ abstract class User with _$User {
     kycLevel: 0,
   );
 
-  bool get isRegistered => xoneId.isNotEmpty;
+  bool get isRegisteredUser => xoneId.isNotEmpty;
   bool get isKYCed => kycLevel > 0;
 
   String get countryPhoneNumber {

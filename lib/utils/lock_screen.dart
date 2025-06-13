@@ -1,0 +1,18 @@
+import 'globals.dart';
+
+bool get isLockScreenPageShowing =>
+    lockScreenPageKey.currentContext?.mounted ?? false;
+
+void setAppLockEnabled(bool enabled) =>
+    appLockKey.currentState?.setEnabled(enabled);
+
+void setAppLockBackgroundLockLatency(Duration duration) =>
+    appLockKey.currentState?.setBackgroundLockLatency(duration);
+
+void unlockAppScreen() {
+  try {
+    if (isLockScreenPageShowing) {
+      appLockKey.currentState?.didUnlock();
+    }
+  } catch (_) {}
+}

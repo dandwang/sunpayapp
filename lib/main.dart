@@ -10,11 +10,11 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
-import 'package:sunpay/providers/pin_code_auth_type.dart';
-import 'package:sunpay/utils/globals.dart';
 import 'package:toastification/toastification.dart';
 
+import '../pages/pin_code_verify.dart';
+import '../providers/pin_code_auth_type.dart';
+import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
 import 'providers/app_info.dart';
 import 'providers/locale.dart';
@@ -23,22 +23,29 @@ import 'providers/router.dart';
 import 'providers/shared_preferences.dart';
 import 'providers/theme.dart';
 import 'utils/constants.dart';
+import 'utils/lock_screen.dart';
 import 'utils/logger.dart';
 import 'utils/overlays.dart';
 import 'widgets/overlays.dart';
 
 void main() {
-  runZonedGuarded(() async {
-    WidgetsFlutterBinding.ensureInitialized();
-    runApp(
-      ProviderScope(
-        overrides: await _overrides(),
-        child: TranslationProvider(
-          child: _overlay(child: const ToastificationWrapper(child: _App())),
+  runZonedGuarded(
+    () async {
+      WidgetsFlutterBinding.ensureInitialized();
+      runApp(
+        ProviderScope(
+          overrides: await _overrides(),
+          child: TranslationProvider(
+            child: _overlay(child: const ToastificationWrapper(child: _App())),
+          ),
         ),
-      ),
-    );
-  }, (e, _) => showErrorToast(e));
+      );
+    },
+    (e, _) {
+      logger.e(e);
+      showErrorToast(e);
+    },
+  );
 }
 
 class _App extends ConsumerStatefulWidget {
@@ -53,6 +60,27 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+
+    ref.listenManual(localeProvider, (_, asyncLocale) {
+      if (asyncLocale.valueOrNull case final locale?) {
+        logger.i('locale = * = * = * = * = * = >>> $locale');
+      }
+    }, fireImmediately: true);
+
+    ref.listenManual(meProvider, (_, asyncMe) {
+      final me = asyncMe.valueOrNull;
+      logger.i('me = * = * = * = * = * = >>> $me');
+      final isUserLoggedIn = me?.isRegisteredUser ?? false;
+      setAppLockEnabled(isUserLoggedIn);
+      if (!isUserLoggedIn) {
+        unlockAppScreen();
+      }
+    }, fireImmediately: true);
+
+    ref.listenManual(pinCodeAuthTypeProvider, (_, pinCodeAuth) {
+      logger.i('pinCodeAuth = * = * = * = * = * = >>> $pinCodeAuth');
+      setAppLockBackgroundLockLatency(pinCodeAuth.duration);
+    }, fireImmediately: true);
   }
 
   @override
@@ -68,24 +96,6 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    // The following providers should be alive through the app lifecycle
-    ref.listen(localeProvider, (_, asyncLocale) {
-      if (asyncLocale.valueOrNull case final locale?) {
-        logger.i('locale => $locale');
-        // Jiffy.setLocale(locale.languageCode);
-        // Jiffy.setLocale('en_US');
-      }
-    });
-    ref.listen(meProvider, (_, userFuture) async {
-      final user = userFuture.valueOrNull;
-      final isRegisted = user?.isRegistered ?? false;
-      appLockKey.currentState?.setEnabled(isRegisted);
-      if (!isRegisted) {
-        unlockScreen();
-      }
-    });
-    ref.watch(pinCodeAuthTypeProvider);
-
     return MaterialApp.router(
       title: appName,
       locale: TranslationProvider.of(context).flutterLocale,
@@ -104,7 +114,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
           lockScreenBuilder: (context) {
             return MaterialApp(
               home: PinCodeVerifyView(
-                key: patternLockPageKey,
+                key: lockScreenPageKey,
                 contentView: const DefaultPinCodeContentView(),
                 force: true,
               ),
@@ -112,7 +122,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
             );
           },
           initiallyEnabled: false,
-          initialBackgroundLockLatency: const Duration(minutes: 1),
+          initialBackgroundLockLatency: const Duration(minutes: 3),
         );
       },
     );

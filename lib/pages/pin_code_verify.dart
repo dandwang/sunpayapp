@@ -12,6 +12,8 @@ import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/globals.dart';
 import 'package:sunpay/widgets/pin_code_input.dart';
 
+import '../utils/lock_screen.dart';
+
 /// 验证PIN码
 /// 
 /// 该页面不做任何多余的事, 仅验证PIN码, 成功返回PIN码, 退出返回null
@@ -207,7 +209,7 @@ class _ErrorText extends ConsumerWidget with _Providers {
 
   onContact(WidgetRef ref) async {
     if (forceVerify) {
-      showCustomerService(patternLockPageKey.currentContext!);
+      showCustomerService(lockScreenPageKey.currentContext!);
     } else {
       showCustomerService(ref.context);
     }
@@ -276,7 +278,7 @@ class _Inputs extends ConsumerWidget with _Providers {
       final provider = apiPinCodeVerifyProvider(code: code, telCode: telCode, telNo: telNo);
       await ref.read(provider.future);
       if (forceVerify) {
-        appLockKey.currentState?.didUnlock();
+        unlockAppScreen();
       } else {
         Navigator.of(ref.context, rootNavigator: true).pop(code);
       }
