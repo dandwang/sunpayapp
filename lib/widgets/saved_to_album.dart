@@ -65,14 +65,14 @@ class AlbumReceiveQrcode extends StatelessWidget {
   final User me;
   final String symbol;
   final String amount;
-  final String uri;
+  final String qrcode;
 
   const AlbumReceiveQrcode({
     super.key,
     required this.me,
     required this.symbol,
     required this.amount,
-    required this.uri,
+    required this.qrcode,
   });
 
   @override
@@ -111,7 +111,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                       ),
                       child: BarcodeWidget(
                         barcode: Barcode.qrCode(),
-                        data: 'data',
+                        data: qrcode,
                       ),
                     ),
                   ),

@@ -10,7 +10,3 @@ Future<void> delayThrowingException<T>(Future<void> Function() future) async {
     Future(() => throw (e));
   }
 }
-
-String makeReceiveQrcodeUri(String qrcode, String symbol, String amount) {
-  return 'pai://receive?code=$qrcode&symbol=$symbol&amount=$amount';
-}

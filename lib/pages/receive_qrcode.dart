@@ -14,7 +14,6 @@ import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
-import '../utils/misc.dart';
 import '../utils/overlays.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
@@ -353,7 +352,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         me: me,
         symbol: symbol,
         amount: amount,
-        uri: makeReceiveQrcodeUri(qrcode, symbol, amount),
+        qrcode: qrcode,
       );
       showOverlay(
         Container(
@@ -399,7 +398,7 @@ class _DownloadShareButtons extends ConsumerWidget {
           me: me,
           symbol: symbol,
           amount: amount,
-          uri: makeReceiveQrcodeUri(qrcode, symbol, amount),
+          qrcode: qrcode,
         ),
         'qrcode_download',
       );
