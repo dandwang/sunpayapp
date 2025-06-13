@@ -1,12 +1,14 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/payment.dart';
-import 'package:sunpay/pages/payment_result.dart';
-import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/widgets/buttons.dart';
+
+import '../i18n/strings.g.dart';
+import '../models/payment.dart';
+import '../pages/payment_result.dart';
+import '../utils/routes.dart';
+import '../widgets/buttons.dart';
 
 /// 显示支付过程动画
 /// 

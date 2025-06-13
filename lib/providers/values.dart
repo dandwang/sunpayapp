@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../utils/logger.dart' show logRef;
+import '../utils/logger.dart';
 
 part 'values.g.dart';
 

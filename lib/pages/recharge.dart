@@ -1,24 +1,24 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/extensions/text_style.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/coin.dart';
-import 'package:sunpay/models/recharge.dart';
-import 'package:sunpay/pages/payment_process.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/pay_crypto.dart';
-import 'package:sunpay/providers/recharge.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/pay_crypto.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/sheets.dart';
-import 'package:sunpay/widgets/views.dart';
-import 'package:decimal/decimal.dart';
+
+import '../extensions/text_style.dart';
+import '../i18n/strings.g.dart';
+import '../models/recharge.dart';
+import '../pages/payment_process.dart';
+import '../pages/pin_code_verify.dart';
+import '../providers/apis.dart';
+import '../providers/pay_crypto.dart';
+import '../providers/recharge.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/overlays.dart';
+import '../utils/pay_crypto.dart';
+import '../utils/sheets.dart';
+import '../widgets/buttons.dart';
+import '../widgets/sheets.dart';
+import '../widgets/views.dart';
 
 // mixin _Providers {
 //   InputProvider get telNoProvider => inputProvider(InputClan.rechargePhoneNumber);

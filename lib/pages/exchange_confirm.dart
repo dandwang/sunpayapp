@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/exchange.dart';
-import 'package:sunpay/pages/payment_process.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
-import 'package:sunpay/providers/exchange.dart';
-import 'package:sunpay/providers/pay_crypto.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/pay_crypto.dart';
-import 'package:sunpay/widgets/buttons.dart';
+
+import '../i18n/strings.g.dart';
+import '../models/exchange.dart';
+import '../pages/payment_process.dart';
+import '../pages/pin_code_verify.dart';
+import '../providers/exchange.dart';
+import '../providers/pay_crypto.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/overlays.dart';
+import '../utils/pay_crypto.dart';
+import '../widgets/buttons.dart';
 
 class ExchangeConfirmPage extends StatelessWidget {
   const ExchangeConfirmPage({ super.key, required this.data, });

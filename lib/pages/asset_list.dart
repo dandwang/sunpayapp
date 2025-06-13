@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/providers/apis.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
+import '../providers/apis.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 

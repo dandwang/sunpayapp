@@ -2,17 +2,17 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loading_indicator/loading_indicator.dart';
-import 'package:sunpay/extensions/object.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/transfer.dart';
-import 'package:sunpay/pages/customer_service.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/globals.dart';
-import 'package:sunpay/widgets/pin_code_input.dart';
 
+import '../extensions/object.dart';
+import '../i18n/strings.g.dart';
+import '../models/transfer.dart';
+import '../pages/customer_service.dart';
+import '../providers/apis.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/globals.dart';
 import '../utils/lock_screen.dart';
+import '../widgets/pin_code_input.dart';
 
 /// 验证PIN码
 /// 

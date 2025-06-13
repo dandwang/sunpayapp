@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/utils/colors.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../models/customer_service.dart';
 import '../i18n/strings.g.dart';
+import '../models/customer_service.dart';
+import '../providers/apis.dart';
+import '../utils/colors.dart';
 
 showCustomerService(BuildContext context) {
   final page = const CustomerServicePage();

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/models/kyc.dart';
-import 'package:sunpay/providers/dio.dart';
+
+import '../models/kyc.dart';
+import '../providers/dio.dart';
 
 part 'kyc.g.dart';
 

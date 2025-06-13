@@ -2,9 +2,10 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/models/coin.dart';
-import 'package:sunpay/models/transfer.dart';
-import 'package:sunpay/providers/dio.dart';
+
+import '../models/coin.dart';
+import '../models/transfer.dart';
+import '../providers/dio.dart';
 
 part 'transfer.g.dart';
 

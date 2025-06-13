@@ -2,15 +2,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quiver/async.dart';
-import 'package:sunpay/common/extensions/duration.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/widgets/cupertino_keyboard.dart';
-import 'package:sunpay/widgets/sms_verify.dart';
-import 'package:sunpay/widgets/views.dart';
+
+import '../common/extensions/duration.dart';
+import '../i18n/strings.g.dart';
+import '../providers/apis.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/overlays.dart';
+import '../widgets/cupertino_keyboard.dart';
+import '../widgets/sms_verify.dart';
+import '../widgets/views.dart';
 
 mixin _Providers {
   InputProvider get codeProvider => inputProvider(InputClan.verificationCode);

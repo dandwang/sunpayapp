@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/extensions/text_style.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/transfer.dart';
-import 'package:sunpay/pages/payment_process.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
-import 'package:sunpay/providers/pay_crypto.dart';
-import 'package:sunpay/providers/transfer.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/pay_crypto.dart';
-import 'package:sunpay/widgets/buttons.dart';
+
+import '../extensions/text_style.dart';
+import '../i18n/strings.g.dart';
+import '../models/transfer.dart';
+import '../pages/payment_process.dart';
+import '../pages/pin_code_verify.dart';
+import '../providers/pay_crypto.dart';
+import '../providers/transfer.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/overlays.dart';
+import '../utils/pay_crypto.dart';
+import '../widgets/buttons.dart';
 
 /// 转账确认
 class TransferConfirmPage extends StatelessWidget {

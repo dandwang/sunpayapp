@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/pages/country_picker.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
-import 'package:sunpay/pages/set_password.dart';
-import 'package:sunpay/pages/verification_code.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/sms_verify.dart';
-import 'package:sunpay/widgets/views.dart';
+
+import '../i18n/strings.g.dart';
+import '../pages/country_picker.dart';
+import '../pages/pin_code_verify.dart';
+import '../pages/set_password.dart';
+import '../pages/verification_code.dart';
+import '../providers/apis.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/overlays.dart';
+import '../utils/routes.dart';
+import '../widgets/buttons.dart';
+import '../widgets/sms_verify.dart';
+import '../widgets/views.dart';
 
 mixin _Providers {
   StringValueProvider get telCodeProvider => stringValueProvider(StringValueClan.countryCode);

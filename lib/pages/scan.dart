@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:sunpay/utils/overlays.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../utils/logger.dart';
+import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
 

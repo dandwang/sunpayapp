@@ -3,19 +3,19 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/models/apis.dart';
-import 'package:sunpay/models/currency.dart';
-import 'package:sunpay/models/customer_service.dart';
-import 'package:sunpay/pages/country_picker.dart';
-import 'package:sunpay/providers/access_token.dart';
 
 import '../models/advertisement.dart';
+import '../models/apis.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
 import '../models/coin.dart';
+import '../models/currency.dart';
+import '../models/customer_service.dart';
 import '../models/paginations.dart';
 import '../models/receive_qrcode.dart';
 import '../models/user.dart';
+import '../pages/country_picker.dart';
+import '../providers/access_token.dart';
 import 'dio.dart';
 
 part 'apis.g.dart';

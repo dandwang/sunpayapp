@@ -1,18 +1,20 @@
 import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:sunpay/common/utils/file.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/payment.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/widgets/saved_to_album.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/overlays.dart';
+
+import '../common/utils/file.dart';
+import '../i18n/strings.g.dart';
+import '../models/payment.dart';
+import '../utils/colors.dart';
+import '../utils/overlays.dart';
+import '../widgets/buttons.dart';
+import '../widgets/overlays.dart';
+import '../widgets/saved_to_album.dart';
 
 class PaymentResultPage extends StatelessWidget {
   const PaymentResultPage({

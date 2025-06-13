@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:loading_indicator/loading_indicator.dart';
-import 'package:sunpay/extensions/text_style.dart';
-import 'package:sunpay/utils/colors.dart';
+
+import '../extensions/text_style.dart';
+import '../utils/colors.dart';
 
 class LoadingOverlay extends StatelessWidget {
   const LoadingOverlay({super.key});
@@ -30,11 +31,7 @@ class SquareOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       alignment: const Alignment(0, -0.2),
-      child: Container(
-        width: 96,
-        height: 96,
-        color: Colors.amber,
-      ),
+      child: Container(width: 96, height: 96, color: Colors.amber),
     );
   }
 }
@@ -43,7 +40,7 @@ class LoadingIndicatorOverlay extends StatelessWidget {
   const LoadingIndicatorOverlay({
     super.key,
     required this.indicator,
-    this.text
+    this.text,
   });
   final Indicator indicator;
   final String? text;
@@ -67,9 +64,9 @@ class LoadingIndicatorOverlay extends StatelessWidget {
               colors: [AppColors.primary],
             ),
             if (text != null)
-              Text(text!, style: const TextStyle().small().grey8F(),)
+              Text(text!, style: const TextStyle().small().grey8F()),
           ],
-        )
+        ),
       ),
     );
   }

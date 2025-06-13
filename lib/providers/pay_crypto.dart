@@ -1,7 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/providers/dio.dart';
-import 'package:sunpay/utils/pay_crypto.dart';
+
+import '../providers/dio.dart';
+import '../utils/pay_crypto.dart';
 
 part 'pay_crypto.g.dart';
 

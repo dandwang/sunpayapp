@@ -2,11 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/apis.dart';
-import 'package:sunpay/providers/locale.dart';
 
-// import '../models/apis.dart' show APIException, APIResponse;
+import '../i18n/strings.g.dart';
+import '../models/apis.dart';
+import '../providers/locale.dart';
 import '../utils/logger.dart';
 import '../utils/routes.dart';
 import 'access_token.dart';

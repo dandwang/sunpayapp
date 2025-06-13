@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import 'package:sunpay/extensions/object.dart';
 import 'package:toastification/toastification.dart';
 
+import '../extensions/object.dart';
 import 'globals.dart';
 
 enum ToastType {

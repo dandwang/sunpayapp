@@ -1,13 +1,14 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/i18n/strings.g.dart';
 
-import '../providers/dio.dart';
+import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/dio.dart';
 
 /// 图片验证成功后, 自动发送验证码
 /// 

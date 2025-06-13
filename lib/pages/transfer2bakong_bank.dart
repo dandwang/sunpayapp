@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/extensions/transfer_mixin.dart';
-import 'package:sunpay/models/transfer.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/views.dart';
+
+import '../extensions/transfer_mixin.dart';
+import '../models/transfer.dart';
+import '../utils/colors.dart';
+import '../utils/routes.dart';
+import '../utils/sheets.dart';
+import '../widgets/buttons.dart';
+import '../widgets/views.dart';
 
 class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
   const Transfer2BakongBankPage({ super.key, });

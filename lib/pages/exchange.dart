@@ -4,18 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/extensions/text_style.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/exchange.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/exchange.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/sheets.dart';
-import 'package:sunpay/widgets/views.dart';
+
+import '../extensions/text_style.dart';
+import '../i18n/strings.g.dart';
+import '../models/exchange.dart';
+import '../providers/apis.dart';
+import '../providers/exchange.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/routes.dart';
+import '../utils/sheets.dart';
+import '../widgets/buttons.dart';
+import '../widgets/sheets.dart';
+import '../widgets/views.dart';
 
 class ExchangePage extends ConsumerWidget {
   const ExchangePage({ super.key });

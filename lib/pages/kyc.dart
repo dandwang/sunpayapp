@@ -1,22 +1,23 @@
 import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loading_indicator/loading_indicator.dart';
-import 'package:sunpay/models/kyc.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/kyc.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/overlays.dart';
-import 'package:sunpay/widgets/views.dart';
 
-import '../utils/colors.dart';
-import '../providers/me.dart';
 import '../i18n/strings.g.dart';
+import '../models/kyc.dart';
+import '../providers/apis.dart';
+import '../providers/kyc.dart';
+import '../providers/me.dart';
+import '../utils/colors.dart';
+import '../utils/overlays.dart';
+import '../utils/sheets.dart';
+import '../widgets/buttons.dart';
+import '../widgets/overlays.dart';
+import '../widgets/views.dart';
 
 /// 图片大小限制
 const _kb = 1024;

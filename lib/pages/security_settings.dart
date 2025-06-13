@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/pages/verify_password.dart';
-import 'package:sunpay/providers/pin_code_auth_type.dart';
-import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/sheets.dart';
 
 import '../i18n/strings.g.dart';
+import '../pages/verify_password.dart';
+import '../providers/pin_code_auth_type.dart';
+import '../utils/routes.dart';
+import '../utils/sheets.dart';
+import '../widgets/sheets.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'pin_code_verify.dart';

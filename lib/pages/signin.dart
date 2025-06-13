@@ -2,25 +2,25 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/extensions/sign_mixin.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/apis.dart';
-import 'package:sunpay/pages/country_picker.dart';
-import 'package:sunpay/pages/pin_code_verify.dart';
-import 'package:sunpay/pages/set_name.dart';
-import 'package:sunpay/pages/set_pin_code.dart';
-import 'package:sunpay/pages/verification_code.dart';
-import 'package:sunpay/providers/access_token.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/dialogs.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/widgets/sms_verify.dart';
-import 'package:sunpay/widgets/views.dart';
 
+import '../extensions/sign_mixin.dart';
+import '../i18n/strings.g.dart';
+import '../models/apis.dart';
+import '../pages/country_picker.dart';
+import '../pages/pin_code_verify.dart';
+import '../pages/set_name.dart';
+import '../pages/set_pin_code.dart';
+import '../pages/verification_code.dart';
+import '../providers/access_token.dart';
+import '../providers/apis.dart';
 import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/dialogs.dart';
+import '../utils/overlays.dart';
+import '../utils/routes.dart';
 import '../widgets/buttons.dart';
+import '../widgets/sms_verify.dart';
+import '../widgets/views.dart';
 
 mixin _Providers {
   StringValueProvider get telCodeProvider =>

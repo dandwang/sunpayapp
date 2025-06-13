@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/widgets/cupertino_keyboard.dart';
+
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../widgets/cupertino_keyboard.dart';
 
 /// PIN 码输入框与键盘
-/// 
+///
 /// ```
 /// +--------------------------------+
 /// |             6-Boxs             |
@@ -13,15 +14,15 @@ import 'package:sunpay/widgets/cupertino_keyboard.dart';
 /// |            Keyboard            |
 /// +--------------------------------+
 /// ```
-/// 
+///
 /// [threshold] 触发[onSubmitted]的阈值, 默认6个字符
-/// 
+///
 /// [locked] 表示输入框锁定, 整个输入框显示红色
-/// 
+///
 /// [onSubmitted] 当输入的字符
-/// 
+///
 /// notes: 可以使用Provider来操作
-/// 
+///
 /// ```
 /// final codeProvider = inputProvider(InputClan.pinCode);
 /// ```
@@ -30,7 +31,7 @@ class PinCodeInput extends StatelessWidget {
     super.key,
     this.threshold = 6,
     this.locked = false,
-    required this.onSubmitted
+    required this.onSubmitted,
   });
   final int threshold;
   final bool locked;
@@ -40,23 +41,19 @@ class PinCodeInput extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _Inputs(
-          count: threshold, 
-          locked: locked,
-          onSubmitted: onSubmitted,
-        ),
-        const SizedBox(height: 40,),
-        Flexible(child: _Keyboard(locked: locked,),),
+        _Inputs(count: threshold, locked: locked, onSubmitted: onSubmitted),
+        const SizedBox(height: 40),
+        Flexible(child: _Keyboard(locked: locked)),
       ],
     );
   }
 }
 
 class _Inputs extends ConsumerWidget {
-  const _Inputs({ 
+  const _Inputs({
     required this.count,
     required this.locked,
-    required this.onSubmitted
+    required this.onSubmitted,
   });
   final int count;
   final bool locked;
@@ -79,9 +76,7 @@ class _Inputs extends ConsumerWidget {
         children: List.generate(count, (index) {
           return Expanded(
             child: _InputTile(
-              char: text.isEmpty 
-                ? null
-                : (index < text.length ? '*' : null),
+              char: text.isEmpty ? null : (index < text.length ? '*' : null),
               hasFocus: text.length == index,
               locked: locked,
             ),
@@ -93,7 +88,7 @@ class _Inputs extends ConsumerWidget {
 }
 
 class _Keyboard extends ConsumerWidget {
-  const _Keyboard({ required this.locked });
+  const _Keyboard({required this.locked});
   final bool locked;
 
   @override
@@ -109,7 +104,7 @@ class _Keyboard extends ConsumerWidget {
           return;
         }
         ref.read(codeProvider.notifier).set(text + char);
-      }, 
+      },
       onBackspace: () {
         if (locked) {
           return;
@@ -119,17 +114,13 @@ class _Keyboard extends ConsumerWidget {
           return;
         }
         ref.read(codeProvider.notifier).set(text.substring(0, text.length - 1));
-      }
+      },
     );
   }
 }
 
 class _InputTile extends StatelessWidget {
-  const _InputTile({ 
-    this.char, 
-    this.hasFocus = false,
-    this.locked = false
-  });
+  const _InputTile({this.char, this.hasFocus = false, this.locked = false});
   final String? char;
   final bool hasFocus;
   final bool locked;
@@ -138,17 +129,17 @@ class _InputTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final bgColor = switch (locked) {
       true => AppColors.greyC5,
-      _ => switch(hasFocus) {
+      _ => switch (hasFocus) {
         true => AppColors.primary.withValues(alpha: 0.1),
-        _ => AppColors.greyF6
-      }
+        _ => AppColors.greyF6,
+      },
     };
     final borderColor = switch (locked) {
       true => const Color(0xFFD70000),
-      _ => switch(hasFocus) {
+      _ => switch (hasFocus) {
         true => AppColors.primary,
-        _ => null
-      }
+        _ => null,
+      },
     };
     return AspectRatio(
       aspectRatio: 1,
@@ -156,13 +147,14 @@ class _InputTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(6),
-          border: borderColor != null 
-            ? Border.all(color: borderColor)
-            : null,
+          border: borderColor != null ? Border.all(color: borderColor) : null,
         ),
-        child: char != null
-          ? Center(child: Text(char!, style: const TextStyle(fontSize: 22),),)
-          : null,
+        child:
+            char != null
+                ? Center(
+                  child: Text(char!, style: const TextStyle(fontSize: 22)),
+                )
+                : null,
       ),
     );
   }
