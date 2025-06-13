@@ -286,6 +286,7 @@
     "submit": "提交",
     "summary": "摘要",
     "tips": "提示",
+    "upload": "上传",
     "xxxFailed": "$xxx失败",
     "xxxSucceeded": "$xxx成功"
   },
@@ -499,6 +500,11 @@
     "toast": {
       "unsupport": "当前手机号无金额可选择"
     }
+  },
+  "scanQrcode": {
+    "cannotRecognize": "无法识别",
+    "torch": "手电筒",
+    "uploadQR": "上传QR"
   },
   "setName": {
     "limitHintText": "请输入2～16位字符的名称",

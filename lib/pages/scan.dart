@@ -1,6 +1,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:sunpay/utils/overlays.dart';
 
@@ -95,7 +96,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                 _torchOn
                     ? 'assets/camera_flash_on.png'
                     : 'assets/camera_flash.png',
-            text: 'Flash',
+            text: t.scanQrcode.torch,
             textColor: _torchOn ? Colors.black : textColor,
             backgroundColor: _torchOn ? Colors.white : backgroundColor,
             onPressed: () {
@@ -107,10 +108,12 @@ class _ScanPageState extends ConsumerState<ScanPage> {
           ),
           _cameraButton(
             icon: 'assets/camera_qrcode.png',
-            text: 'Upload QR',
+            text: t.scanQrcode.uploadQR,
             textColor: textColor,
             backgroundColor: backgroundColor,
-            onPressed: () {},
+            onPressed: () async {
+              await _pickQrcodeFromAlbum();
+            },
           ),
         ],
       ),
@@ -143,6 +146,26 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         Image.asset('assets/camera_khqr.png'),
       ],
     );
+  }
+
+  Future<void> _pickQrcodeFromAlbum() async {
+    final imageFile = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 600,
+      maxHeight: 800,
+    );
+    if (imageFile == null) {
+      return;
+    }
+    final capture = await _controller.analyzeImage(
+      imageFile.path,
+      formats: _detectingBarcodeFormats,
+    );
+    if (capture == null) {
+      showToast(t.scanQrcode.cannotRecognize);
+      return;
+    }
+    await _handleBarcodeCapture(capture);
   }
 
   Future<void> _handleBarcodeCapture(BarcodeCapture capture) async {

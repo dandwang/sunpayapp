@@ -286,6 +286,7 @@
     "submit": "",
     "summary": "",
     "tips": "",
+    "upload": "",
     "xxxFailed": "$xxx",
     "xxxSucceeded": "$xxx"
   },
@@ -499,6 +500,11 @@
     "toast": {
       "unsupport": ""
     }
+  },
+  "scanQrcode": {
+    "cannotRecognize": "",
+    "torch": "",
+    "uploadQR": ""
   },
   "setName": {
     "limitHintText": "",
