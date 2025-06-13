@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
@@ -16,6 +15,7 @@ import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
+import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'kyc.dart';
@@ -107,14 +107,14 @@ class _Asset extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 16),
-                  makeText(
+                  AppText(
                     t.user.account,
                     color: _titleColor,
                     size: AppFontSize.small,
                   ),
                   Row(
                     children: [
-                      makeText(
+                      AppText(
                         me?.account ?? User.noAccount,
                         color: Colors.white.withAlpha(204),
                         size: AppFontSize.medium,
@@ -133,7 +133,7 @@ class _Asset extends ConsumerWidget {
                   },
                   child: Row(
                     children: [
-                      makeText(
+                      AppText(
                         t.finance.asset.self,
                         color: _titleColor,
                         size: AppFontSize.small,
@@ -155,7 +155,7 @@ class _Asset extends ConsumerWidget {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      makeText(
+                      AppText(
                         t.finance.asset.convertedBalance,
                         color: _titleColor,
                         size: AppFontSize.small,
@@ -182,7 +182,7 @@ class _Asset extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  makeText(
+                  AppText(
                     assetVisible
                         ? '\$${assetsInfo?.totalBalance ?? "--"}'
                         : '******',
@@ -283,7 +283,7 @@ class _PayService extends ConsumerWidget {
         children: [
           Row(
             children: [
-              makeText(
+              AppText(
                 context.t.home.service,
                 size: AppFontSize.mediumLarge,
                 weight: AppFontWeight.semiBold,

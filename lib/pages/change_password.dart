@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/wrappers.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
+import '../providers/apis.dart';
 import '../providers/me.dart';
+import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
+import '../utils/overlays.dart';
+import '../widgets/buttons.dart';
 import '../widgets/inputs.dart';
+import '../widgets/text.dart';
+import '../widgets/wrappers.dart';
 
 class SetPasswordPage extends ConsumerWidget {
   final _showPlainPasswordNotifier = ValueNotifier(false);
@@ -32,7 +32,7 @@ class SetPasswordPage extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 62),
-            makeText(
+            AppText(
               t.password.change,
               fontSize: 28,
               weight: AppFontWeight.medium,
@@ -50,9 +50,9 @@ class SetPasswordPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            makeText(t.password.newHint, size: AppFontSize.mediumLarge),
+            AppText(t.password.newHint, size: AppFontSize.mediumLarge),
             const SizedBox(height: 36),
-            makeText(t.password.anew, size: AppFontSize.mediumLarge),
+            AppText(t.password.anew, size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             BoxWrapper(
               backgroundColor: AppColors.backgroundInput,
@@ -85,7 +85,7 @@ class SetPasswordPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 24),
-            makeText(t.password.confirm, size: AppFontSize.mediumLarge),
+            AppText(t.password.confirm, size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             BoxWrapper(
               backgroundColor: AppColors.backgroundInput,

@@ -12,9 +12,9 @@ import '../i18n/strings.g.dart';
 import '../models/coin.dart';
 import '../models/user.dart';
 import '../utils/colors.dart';
-import '../common/utils/text.dart';
 import '../widgets/buttons.dart';
 import '../widgets/cupertino_keyboard.dart';
+import '../widgets/text.dart';
 import '../widgets/wrappers.dart';
 
 final _amountProvider = stringValueProvider(StringValueClan.scanQrcodeAmount);
@@ -124,7 +124,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
               child: ValueListenableBuilder(
                 valueListenable: _selectedCoinNotifier,
                 builder: (context, selectedCoin, _) {
-                  return makeText(
+                  return AppText(
                     selectedCoin.symbol,
                     color: Colors.white,
                     size: AppFontSize.small,
@@ -141,7 +141,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             color: AppColors.primary.withAlpha(26),
             borderRadius: BorderRadius.circular(6),
           ),
-          child: makeText(
+          child: const AppText(
             'Debit Amount: 0.25 USD（0.72）',
             color: AppColors.orange,
             size: AppFontSize.small,
@@ -166,7 +166,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
-                makeText(t.finance.payFrom, color: AppColors.hintText),
+                AppText(t.finance.payFrom, color: AppColors.hintText),
                 const SizedBox(width: 8),
                 Text(me?.account ?? User.noAccount),
                 const Spacer(),

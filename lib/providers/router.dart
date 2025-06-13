@@ -3,48 +3,47 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/models/exchange.dart';
-import 'package:sunpay/models/payment.dart';
-import 'package:sunpay/models/transfer.dart';
-import 'package:sunpay/pages/exchange.dart';
-import 'package:sunpay/pages/exchange_confirm.dart';
-import 'package:sunpay/pages/forgot_password.dart';
-import 'package:sunpay/pages/payment_result.dart';
-import 'package:sunpay/pages/recharge.dart';
-import 'package:sunpay/pages/transfer2bakong_bank.dart';
-import 'package:sunpay/pages/transfer2bakong_wallet.dart';
-import 'package:sunpay/pages/transfer2sunpay.dart';
-import 'package:sunpay/pages/transfer_confirm.dart';
-import 'package:sunpay/pages/transfer_entry.dart';
-import 'package:sunpay/providers/values.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
+import '../models/exchange.dart';
+import '../models/payment.dart';
+import '../models/transfer.dart';
 import '../models/web.dart';
-import '../pages/change_password.dart';
-import '../pages/coined_bill_list.dart';
 import '../pages/asset_list.dart';
 import '../pages/bill_list.dart';
 import '../pages/cards.dart';
-import '../pages/contact_us.dart';
 import '../pages/change_avatar.dart';
 import '../pages/change_nickname.dart';
-import '../pages/phone_number.dart';
+import '../pages/change_password.dart';
+import '../pages/coined_bill_list.dart';
+import '../pages/contact_us.dart';
+import '../pages/exchange.dart';
+import '../pages/exchange_confirm.dart';
+import '../pages/forgot_password.dart';
 import '../pages/home.dart';
-import '../pages/receive_qrcode.dart';
 import '../pages/language_settings.dart';
 import '../pages/me.dart';
+import '../pages/payment_result.dart';
+import '../pages/phone_number.dart';
 import '../pages/profile_settings.dart';
+import '../pages/receive_qrcode.dart';
+import '../pages/recharge.dart';
 import '../pages/scan.dart';
 import '../pages/scan_to_pay.dart';
 import '../pages/security_settings.dart';
 import '../pages/settings.dart';
 import '../pages/signin.dart';
 import '../pages/signup.dart';
+import '../pages/transfer2bakong_bank.dart';
+import '../pages/transfer2bakong_wallet.dart';
+import '../pages/transfer2sunpay.dart';
+import '../pages/transfer_confirm.dart';
+import '../pages/transfer_entry.dart';
 import '../pages/verify_password.dart';
 import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
+import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/globals.dart';
@@ -52,6 +51,7 @@ import '../utils/logger.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
+import '../widgets/text.dart';
 import 'access_token.dart';
 import 'apis.dart';
 import 'me.dart';
@@ -183,7 +183,7 @@ class _BottomAppBar extends StatelessWidget {
       flex: 2,
       child: ColumnButton(
         icon: selected ? barItem.activeIcon : barItem.icon,
-        label: makeText(
+        label: AppText(
           barItem.label!,
           color: selected ? AppColors.primary : AppColors.text2,
           fontSize: 10,

@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:sunpay/utils/overlays.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../utils/logger.dart';
 import '../widgets/buttons.dart';
+import '../widgets/text.dart';
 
 class ScanPage extends ConsumerStatefulWidget {
   const ScanPage({super.key});
@@ -42,7 +42,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       appBar: AppBar(
         foregroundColor: Colors.white,
         backgroundColor: Colors.transparent,
-        title: makeText(t.common.scan, color: Colors.white),
+        title: AppText(t.common.scan, color: Colors.white),
       ),
       body: MobileScanner(
         controller: _controller,
@@ -126,7 +126,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
   }) => Expanded(
     child: RowButton(
       iconString: icon,
-      label: makeText(text, color: textColor, size: AppFontSize.small),
+      label: AppText(text, color: textColor, size: AppFontSize.small),
       spacing: 4,
       backgroundColor: backgroundColor,
       alignment: Alignment.center,

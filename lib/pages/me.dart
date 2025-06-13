@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/pages/kyc.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
+import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
+import 'kyc.dart';
 
 class MePage extends ConsumerWidget {
   const MePage({super.key});

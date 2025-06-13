@@ -5,10 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../common/utils/text.dart';
 import '../pages/country_picker.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import 'text.dart';
 import 'wrappers.dart';
 
 class InputText extends ConsumerStatefulWidget {
@@ -227,7 +227,7 @@ class InputPhoneNumber extends ConsumerWidget {
               },
               child: Row(
                 children: [
-                  makeText('+$countryCode', size: AppFontSize.medium),
+                  AppText('+$countryCode', size: AppFontSize.medium),
                   const Icon(
                     Icons.keyboard_arrow_down,
                     size: 18,

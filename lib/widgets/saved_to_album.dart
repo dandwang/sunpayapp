@@ -1,14 +1,14 @@
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sunpay/models/order.dart';
-import 'package:sunpay/utils/constants.dart';
-import 'package:sunpay/widgets/sheets.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
+import '../models/order.dart';
 import '../models/user.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
+import 'sheets.dart';
+import 'text.dart';
 
 class AlbumBillDetail extends StatelessWidget {
   final OrderDetailInterface bill;
@@ -34,7 +34,7 @@ class AlbumBillDetail extends StatelessWidget {
                   ),
                 ),
               ),
-              makeText(
+              const AppText(
                 appName,
                 color: Colors.white,
                 size: AppFontSize.large,
@@ -93,7 +93,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                 const SizedBox(height: 56),
                 SvgPicture.asset('assets/sunpay.svg'),
                 const SizedBox(height: 36),
-                makeText(t.receiveQrcode.slogon, size: AppFontSize.medium),
+                AppText(t.receiveQrcode.slogon, size: AppFontSize.medium),
                 const SizedBox(height: 16),
                 FractionallySizedBox(
                   widthFactor: 0.5,
@@ -123,7 +123,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                     color: AppColors.greyEE,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: makeText(
+                  child: AppText(
                     amount.isNotEmpty ? '$amount $symbol' : symbol,
                     size: AppFontSize.large,
                     weight: AppFontWeight.bold,
@@ -143,7 +143,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                makeText(
+                AppText(
                   me.account ?? User.noAccount,
                   color: AppColors.text2,
                   fontSize: 10,
@@ -159,7 +159,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              makeText('Member of', fontSize: 9),
+              const AppText('Member of', fontSize: 9),
               const SizedBox(height: 6),
               SvgPicture.asset(
                 'assets/khqr.svg',

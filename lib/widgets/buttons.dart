@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sunpay/common/utils/text.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/widgets/images.dart';
 
 import '../common/extensions/duration.dart';
 import '../common/providers/countdown.dart';
 import '../i18n/strings.g.dart';
+import '../utils/colors.dart';
 import '../utils/overlays.dart';
+import 'images.dart';
+import 'text.dart';
 
 class ActionButton extends StatelessWidget {
   final EdgeInsets? margin;

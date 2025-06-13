@@ -21,7 +21,6 @@ import 'package:sunpay/widgets/tiles.dart';
 import 'package:sunpay/widgets/wrappers.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../common/utils/text.dart';
 import '../models/coin.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
@@ -30,6 +29,7 @@ import '../providers/me.dart';
 import 'cupertino_keyboard.dart';
 import 'images.dart';
 import 'saved_to_album.dart';
+import 'text.dart';
 import 'user.dart';
 
 class SheetTitle extends StatelessWidget {
@@ -59,7 +59,7 @@ class SheetTitle extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 8),
-              makeText(title, color: AppColors.text2, size: AppFontSize.large),
+              AppText(title, color: AppColors.text2, size: AppFontSize.large),
             ],
           ),
           const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
@@ -265,7 +265,7 @@ class LanguageSheet extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 15),
-        makeText(
+        AppText(
           context.t.languageSettings.self,
           size: AppFontSize.large,
           weight: AppFontWeight.medium,
@@ -349,7 +349,7 @@ class ContactUsSheet extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 15),
-        makeText(
+        AppText(
           context.t.common.select,
           size: AppFontSize.large,
           weight: AppFontWeight.medium,
@@ -375,7 +375,7 @@ class ContactUsSheet extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  makeText(t.customerService.call, color: Colors.blue[600]),
+                  AppText(t.customerService.call, color: Colors.blue[600]),
                   child,
                 ],
               ),
@@ -384,7 +384,7 @@ class ContactUsSheet extends StatelessWidget {
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         CupertinoButton(
-          child: makeText(t.customerService.chat, color: Colors.blue[600]),
+          child: AppText(t.customerService.chat, color: Colors.blue[600]),
           onPressed: () => showCustomerService(context),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
@@ -517,7 +517,7 @@ class BillDetailSheet extends StatelessWidget {
 
   Widget _listTile(String left, String? right) {
     return AppLeftRightRow(
-      left: makeText(
+      left: AppText(
         left,
         color: AppColors.text2,
         size: AppFontSize.mediumLarge,
@@ -576,7 +576,7 @@ class BillDetailSheet extends StatelessWidget {
       onPressed: onPressed,
       iconString: iconString,
       spacing: 4,
-      label: makeText(labelString, color: AppColors.text2),
+      label: AppText(labelString, color: AppColors.text2),
     ),
   );
 

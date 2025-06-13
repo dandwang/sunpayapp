@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sunpay/widgets/dialogs.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
+import '../widgets/dialogs.dart';
+import '../widgets/text.dart';
 import 'colors.dart';
 import 'globals.dart';
 
@@ -60,7 +60,7 @@ Future<bool?> showAppDialog({
                   )
                   : TextButton(
                     onPressed: onPressed,
-                    child: makeText(
+                    child: AppText(
                       confirmButtonText ?? t.common.ok,
                       color: AppColors.primary,
                     ),

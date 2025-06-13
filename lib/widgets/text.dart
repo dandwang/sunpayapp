@@ -30,21 +30,35 @@ enum AppFontWeight {
   };
 }
 
-Widget makeText(
-  String text, {
-  Color? color,
-  AppFontSize? size,
-  double? fontSize,
-  AppFontWeight? weight,
-}) => Text(
-  text,
-  style: makeTextStyle(
-    color: color,
-    size: size,
-    fontSize: fontSize,
-    weight: weight,
-  ),
-);
+class AppText extends StatelessWidget {
+  final String text;
+  final Color? color;
+  final AppFontSize? size;
+  final double? fontSize;
+  final AppFontWeight? weight;
+
+  const AppText(
+    this.text, {
+    super.key,
+    this.color,
+    this.size,
+    this.fontSize,
+    this.weight,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: makeTextStyle(
+        color: color,
+        size: size,
+        fontSize: fontSize,
+        weight: weight,
+      ),
+    );
+  }
+}
 
 TextStyle makeTextStyle({
   Color? color,

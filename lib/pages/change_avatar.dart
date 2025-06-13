@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/providers/me.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/sheets.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
+import '../providers/me.dart';
+import '../utils/sheets.dart';
+import '../widgets/sheets.dart';
+import '../widgets/text.dart';
 import '../widgets/user.dart';
 
 class ChangeAvatarPage extends ConsumerWidget {

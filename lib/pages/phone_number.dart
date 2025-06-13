@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/pages/verify_phone_number.dart';
-import 'package:sunpay/utils/routes.dart';
-import 'package:sunpay/widgets/buttons.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
+import '../utils/routes.dart';
+import '../widgets/buttons.dart';
+import '../widgets/text.dart';
+import 'verify_phone_number.dart';
 
 class PhoneNumberPage extends ConsumerWidget {
   final _showPlainPhoneNumberNotifier = ValueNotifier(false);

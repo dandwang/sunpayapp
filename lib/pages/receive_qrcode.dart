@@ -2,25 +2,25 @@ import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/coin.dart';
-import 'package:sunpay/utils/misc.dart';
-import 'package:sunpay/utils/overlays.dart';
 
 import '../common/utils/file.dart';
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
 import '../models/receive_qrcode.dart';
 import '../models/user.dart';
+import '../providers/apis.dart';
+import '../providers/coin.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
+import '../utils/misc.dart';
+import '../utils/overlays.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/saved_to_album.dart';
 import '../widgets/sheets.dart';
+import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 
@@ -336,7 +336,7 @@ class _DownloadShareButtons extends ConsumerWidget {
       onPressed: onPressed,
       iconString: iconString,
       spacing: 4,
-      label: makeText(labelString, color: AppColors.text2),
+      label: AppText(labelString, color: AppColors.text2),
     ),
   );
 

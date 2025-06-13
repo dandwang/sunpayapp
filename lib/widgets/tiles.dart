@@ -3,11 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/common/extensions/iterable.dart';
-import 'package:sunpay/widgets/images.dart';
-import 'package:sunpay/widgets/wrappers.dart';
 
-import '../common/utils/text.dart';
+import '../common/extensions/iterable.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
@@ -15,7 +12,10 @@ import '../pages/pin_code_verify.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
+import 'images.dart';
 import 'sheets.dart';
+import 'text.dart';
+import 'wrappers.dart';
 
 class LoadMoreTile extends StatelessWidget {
   const LoadMoreTile({super.key});
@@ -69,7 +69,7 @@ class DailyBillTile extends StatelessWidget {
     };
     return ListTile(
       title: Text(bill.title),
-      trailing: makeText(
+      trailing: AppText(
         '$amountPrefix\$${bill.amount}',
         color: amountColor,
         size: AppFontSize.large,
@@ -238,7 +238,7 @@ class AppListTile extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (hasTrailingText)
-                    makeText(trailingText!, size: AppFontSize.mediumSmall),
+                    AppText(trailingText!, size: AppFontSize.mediumSmall),
                   if (hasTrailingDetail) const TileTrailingArrow(),
                 ],
               )

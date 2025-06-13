@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/utils/colors.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
+import '../widgets/text.dart';
 
 class CardsPage extends ConsumerWidget {
   const CardsPage({super.key});
@@ -19,7 +19,7 @@ class CardsPage extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset('assets/no_card.png'),
-              makeText(t.common.comingSoon, color: AppColors.text2),
+              AppText(t.common.comingSoon, color: AppColors.text2),
             ],
           ),
         ),

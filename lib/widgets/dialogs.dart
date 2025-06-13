@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../common/utils/text.dart';
+import 'text.dart';
 
 class DialogTitle extends StatelessWidget {
   final String title;
@@ -14,11 +14,7 @@ class DialogTitle extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
         const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
-        makeText(
-          title,
-          size: AppFontSize.large,
-          weight: AppFontWeight.semiBold,
-        ),
+        AppText(title, size: AppFontSize.large, weight: AppFontWeight.semiBold),
         if (closable)
           IconButton(
             onPressed: () {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sunpay/common/utils/text.dart';
-import 'package:sunpay/utils/colors.dart';
+
+import '../utils/colors.dart';
+import '../widgets/text.dart';
 
 extension RxTextStyle on TextStyle {
   TextStyle size(double fontSize) {

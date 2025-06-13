@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/widgets/buttons.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
+import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
+import '../widgets/buttons.dart';
 import '../widgets/inputs.dart';
 import '../widgets/sheets.dart';
+import '../widgets/text.dart';
 import 'pin_code_verify.dart';
 import 'verification_code.dart';
 import 'verify_password.dart';
@@ -80,7 +80,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 62),
-            makeText(t.phone.verify, fontSize: 28, weight: AppFontWeight.medium),
+            AppText(t.phone.verify, fontSize: 28, weight: AppFontWeight.medium),
             const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerLeft,
@@ -94,7 +94,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 36),
-            makeText(reason.description, size: AppFontSize.mediumLarge),
+            AppText(reason.description, size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             InputPhoneNumber(
               countryCodeProvider: reason.countryCodeProvider,
@@ -110,7 +110,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                child: makeText(t.sms.cannotReceive, color: AppColors.blue),
+                child: AppText(t.sms.cannotReceive, color: AppColors.blue),
                 onPressed: () {
                   showAppSheet(context, builder: (_) => const ContactUsSheet());
                 },

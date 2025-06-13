@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/wrappers.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
+import '../providers/apis.dart';
+import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
+import '../widgets/buttons.dart';
 import '../widgets/inputs.dart';
 import '../widgets/sheets.dart';
+import '../widgets/text.dart';
+import '../widgets/wrappers.dart';
 import 'set_pin_code.dart';
 
 enum VerifyPasswordReason {
@@ -60,7 +60,7 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 62),
-            makeText(
+            AppText(
               t.password.verify,
               fontSize: 28,
               weight: AppFontWeight.medium,
@@ -78,7 +78,7 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
               ),
             ),
             const SizedBox(height: 36),
-            makeText(t.password.current, size: AppFontSize.mediumLarge),
+            AppText(t.password.current, size: AppFontSize.mediumLarge),
             const SizedBox(height: 8),
             BoxWrapper(
               backgroundColor: AppColors.backgroundInput,
@@ -115,7 +115,7 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
-                child: makeText(t.password.forget, color: AppColors.blue),
+                child: AppText(t.password.forget, color: AppColors.blue),
                 onPressed: () {
                   showAppSheet(context, builder: (_) => const ContactUsSheet());
                 },

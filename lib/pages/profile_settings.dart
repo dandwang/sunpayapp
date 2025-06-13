@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
 import '../utils/routes.dart';
+import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
@@ -42,7 +42,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                   ),
                   _divider,
                   AppLeftRightRow(
-                    left: makeText(
+                    left: AppText(
                       t.user.nickname,
                       size: AppFontSize.mediumLarge,
                     ),

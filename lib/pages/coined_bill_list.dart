@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/providers/me.dart';
 
-import '../common/utils/text.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/user.dart';
+import '../providers/me.dart';
+import '../widgets/text.dart';
 import '../widgets/views.dart';
 
 class CoinedBillListPage extends ConsumerWidget {
@@ -20,7 +20,7 @@ class CoinedBillListPage extends ConsumerWidget {
       appBar: AppBar(
         foregroundColor: Colors.white,
         backgroundColor: Colors.transparent,
-        title: makeText('${asset.symbol} ${t.bill.self}', color: Colors.white),
+        title: AppText('${asset.symbol} ${t.bill.self}', color: Colors.white),
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -37,12 +37,12 @@ class CoinedBillListPage extends ConsumerWidget {
               Container(
                 alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: makeText(t.user.account, color: Colors.white),
+                child: AppText(t.user.account, color: Colors.white),
               ),
               Container(
                 alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: makeText(
+                child: AppText(
                   me?.account ?? User.noAccount,
                   color: Colors.white,
                 ),
