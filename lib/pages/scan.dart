@@ -1,6 +1,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -8,6 +9,7 @@ import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../utils/logger.dart';
 import '../utils/overlays.dart';
+import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
 
@@ -176,28 +178,14 @@ class _ScanPageState extends ConsumerState<ScanPage> {
     try {
       _processing = true;
       final List<Barcode> codes = capture.barcodes;
-      final rawCode = codes[0].rawValue!;
-      logger.d('Detected QrCode: $rawCode');
+      final qrcode = codes[0].rawValue!;
+      logger.d('Detected Qrcode: $qrcode');
       await _beep();
       showLoading();
-      final uri = Uri.parse(rawCode);
-      final amount = uri.queryParameters['amount'];
-      final coinCode = uri.queryParameters['symbol'];
-      var parsedQrCode = await ref.read(
-        apiParseQrcodeUriProvider(uri.toString()).future,
+      final payee = await ref.read(
+        apiParseQrcodeProvider(qrcode: qrcode).future,
       );
-      if (coinCode?.isNotEmpty ?? false) {
-        parsedQrCode = parsedQrCode.copyWith.transfer(coinCode: coinCode!);
-      }
-      if (amount?.isNotEmpty ?? false) {
-        parsedQrCode = parsedQrCode.copyWith.transfer(amount: amount);
-      }
-      // final extra = TransferArgs(
-      //   payeeId: parsedQrCode.transfer.userId,
-      //   coin: parsedQrCode.transferCoin,
-      //   amount: parsedQrCode.transfer.amount,
-      // );
-      // context.pushReplacementNamed(AppRoute.transferP1.name, extra: extra);
+      context.pushReplacementNamed(AppRoute.scanToPay.name, extra: payee);
     } finally {
       hideLoading();
       // wait for route transition to complete

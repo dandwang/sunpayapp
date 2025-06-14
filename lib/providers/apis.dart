@@ -12,6 +12,7 @@ import '../models/coin.dart';
 import '../models/currency.dart';
 import '../models/customer_service.dart';
 import '../models/paginations.dart';
+import '../models/payee.dart';
 import '../models/receive_qrcode.dart';
 import '../models/user.dart';
 import '../pages/country_picker.dart';
@@ -194,7 +195,7 @@ Future<String> apiGetBalance(Ref ref, String coin) async {
 @riverpod
 Future<String> apiGenerateReceiveQrcode(
   Ref ref, {
-  required ReceiveQrcode qrcodeType,
+  required ReceiveQrcode receiveQrcode,
   String? amount,
   String? symbol,
 }) async {
@@ -202,7 +203,7 @@ Future<String> apiGenerateReceiveQrcode(
   final response = await dio.post(
     '/user/createQr',
     data: {
-      'codeType': qrcodeType.type,
+      'codeType': receiveQrcode.type,
       if (amount != null) 'amount': amount,
       if (symbol != null) 'currency': symbol,
     },
@@ -211,16 +212,16 @@ Future<String> apiGenerateReceiveQrcode(
 }
 
 @riverpod
-Future<ParsedQrcode> apiParseQrcodeUri(Ref ref, String uri) async {
+Future<Payee> apiParseQrcode(Ref ref, {required String qrcode}) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.post('/user/get', data: {'code': uri});
-  return ParsedQrcode.fromJson(response.apiData);
+  final response = await dio.post('/user/get', data: {'code': qrcode});
+  return Payee.fromJson(response.apiData['dataObj']);
 }
 
 @riverpod
-Future<User> apiGetPayee(Ref ref, {required String payeeId}) async {
+Future<User> apiGetUserInfo(Ref ref, {required String userId}) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.post('/user/detail', data: {'bizNo': payeeId});
+  final response = await dio.post('/user/detail', data: {'bizNo': userId});
   return User.fromJson(response.apiData);
 }
 

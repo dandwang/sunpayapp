@@ -6,31 +6,49 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
+import '../models/payee.dart';
+import '../models/transfer.dart';
 import '../models/user.dart';
-import '../providers/apis.dart';
 import '../providers/me.dart';
+import '../providers/pay_crypto.dart';
+import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/overlays.dart';
+import '../utils/pay_crypto.dart';
 import '../widgets/buttons.dart';
 import '../widgets/cupertino_keyboard.dart';
+import '../widgets/images.dart';
 import '../widgets/inputs.dart';
 import '../widgets/text.dart';
 import '../widgets/tiles.dart';
-import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
+import 'payment_process.dart';
 
 class ScanToPayPage extends ConsumerStatefulWidget {
-  final String payeeId;
-  const ScanToPayPage({super.key, required this.payeeId});
+  final Payee payee;
+  const ScanToPayPage({super.key, required this.payee});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _ScanToPayPageState();
 }
 
 class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
-  final _selectedCoinNotifier = ValueNotifier(Coin.khr);
+  final _selectedCoinNotifier = ValueNotifier<Coin>(Coin.usd);
   final _amountProvider = stringValueProvider(StringValueClan.scanQrcodeAmount);
   final _remarkProvider = inputProvider(InputClan.remark);
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (widget.payee.coin case final coin?) {
+      _selectedCoinNotifier.value = coin;
+    }
+    Future(() {
+      ref.read(_amountProvider.notifier).set(widget.payee.amount ?? '');
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,18 +71,12 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
   }
 
   Widget _payee() {
-    final payee =
-        ref.watch(apiGetPayeeProvider(payeeId: widget.payeeId)).valueOrNull;
     return BoxWrapper(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ListTile(
-        leading: OvalAvatar(
-          user: payee,
-          width: 48,
-          height: 48,
-        ), //UriImage(payee?.avatar), //Image.asset('assets/scan_khqr.png'),
-        title: Text(payee?.nickname ?? ''),
-        subtitle: const Text('Bakong Bank'),
+        leading: UriImage(widget.payee.bankIcon, size: 48),
+        title: Text(widget.payee.bakongAccount),
+        subtitle: Text(widget.payee.bank),
       ),
     );
   }
@@ -82,6 +94,10 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
             padding: const EdgeInsets.all(4),
             groupValue: selectedCoin,
             onValueChanged: (coin) {
+              if (widget.payee.symbol != null) {
+                // can't select coin
+                return;
+              }
               _selectedCoinNotifier.value = coin!;
               ref.read(_amountProvider.notifier).set('');
             },
@@ -140,7 +156,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
 
   Widget _payer() {
     final me = ref.watch(meProvider).valueOrNull;
-    final remark = ref.watch(_remarkProvider);
+    ref.watch(_remarkProvider);
     const iconSize = 16.0;
     const prefixSpacing = 16.0;
     return BoxWrapper(
@@ -210,7 +226,54 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      child: ActionButton(text: t.finance.payNow, onPressed: () {}),
+      child: ActionButton(
+        text: t.finance.payNow,
+        onPressed: () async {
+          final symbol = _selectedCoinNotifier.value.symbol;
+          final amount = ref.read(_amountProvider);
+          final remark = ref.read(_remarkProvider);
+          final account = widget.payee.account;
+          print(
+            'symbol $symbol amount $amount account $account remark $remark',
+          );
+          // final options = {
+          //   'amount': amount,
+          //   'bizType': 'TRANSFER',
+          //   // 'fee': data.fees,
+          //   'payeeId': account,
+          //   'remark': remark,
+          //   'symbol': symbol,
+          // };
+          // var order = await ref.read(
+          //   createTransferOrderProvider(options).future,
+          // );
+          // showPaymentProcess(
+          //   context: context,
+          //   accountId: account,
+          //   asyncPayment: () async {
+          //     String? orderId = order['transferCode'];
+          //     try {
+          //       order = {
+          //         'clientSign': order['clientSign'],
+          //         'payPassword': '123456',
+          //         'transferCode': order['transferCode'],
+          //       };
+          //       final cryptoObj = PayCrypto();
+          //       await ref.read(guardSafeProvider(cryptoObj).future);
+          //       order['clientSign'] = cryptoObj.sign(order['clientSign']);
+          //       await ref.read(payTransferOrderProvider(order).future);
+          //       final result = await ref.read(
+          //         getTransferOrderProvider(order['transferCode']).future,
+          //       );
+          //       return result;
+          //     } catch (e) {
+          //       showErrorToast(e);
+          //       return TransferPaymentResult.failed(orderId ?? account);
+          //     }
+          //   },
+          // );
+        },
+      ),
     );
   }
 }

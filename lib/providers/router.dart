@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/exchange.dart';
+import '../models/payee.dart';
 import '../models/payment.dart';
 import '../models/transfer.dart';
 import '../models/web.dart';
@@ -80,22 +81,6 @@ GoRouter router(Ref ref) {
         builder: (context, state) => WebPage(state.extra as Web),
       ),
       GoRoute(
-        name: AppRoute.scan.name,
-        path: '/${AppRoute.scan.name}',
-        builder: (context, state) => const ScanPage(),
-        routes: [
-          GoRoute(
-            name: AppRoute.scanToPay.name,
-            path:
-                '/${AppRoute.scanToPay.name}/:${AppRoutePathParameter.id.name}',
-            builder:
-                (context, state) => ScanToPayPage(
-                  payeeId: state.pathParameters[AppRoutePathParameter.id.name]!,
-                ),
-          ),
-        ],
-      ),
-      GoRoute(
         name: AppRoute.coinedBillList.name,
         path: '/${AppRoute.coinedBillList.name}',
         builder:
@@ -150,13 +135,7 @@ class _ScanButton extends ConsumerWidget {
           );
           return;
         }
-        // context.pushNamed(AppRoute.scan.name);
-        context.pushNamed(
-          AppRoute.scanToPay.name,
-          pathParameters: {
-            AppRoutePathParameter.id.name: '1834257249983500289',
-          },
-        );
+        context.goNamed(AppRoute.scan.name);
       },
       icon: Image.asset('assets/nav_scan.png'),
     );
@@ -256,6 +235,19 @@ List<StatefulShellBranch> _branches = [
             name: AppRoute.assetList.name,
             parentNavigatorKey: rootNavigatorKey,
             builder: (_, state) => const AssetListPage(),
+          ),
+          GoRoute(
+            name: AppRoute.scan.name,
+            path: '/${AppRoute.scan.name}',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) => const ScanPage(),
+          ),
+          GoRoute(
+            name: AppRoute.scanToPay.name,
+            path: '/${AppRoute.scanToPay.name}',
+            parentNavigatorKey: rootNavigatorKey,
+            builder:
+                (context, state) => ScanToPayPage(payee: state.extra as Payee),
           ),
         ],
       ),

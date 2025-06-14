@@ -138,6 +138,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                       size: AppFontSize.large,
                       weight: AppFontWeight.bold,
                     ),
+                    textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

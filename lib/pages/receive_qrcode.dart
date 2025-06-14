@@ -23,6 +23,7 @@ import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 
+const _receiveQrcode = ReceiveQrcode.bakong;
 final _coinProvider = selectedCoinProvider(SelectedCoinClan.receiveQrcode);
 final _amountProvider = stringValueProvider(
   StringValueClan.receiveQrcodeAmount,
@@ -71,7 +72,7 @@ class _Qrcode extends ConsumerWidget {
     final amount = ref.watch(_amountProvider);
     final asyncQrcode = ref.watch(
       apiGenerateReceiveQrcodeProvider(
-        qrcodeType: ReceiveQrcode.personal,
+        receiveQrcode: _receiveQrcode,
         amount: amount,
         symbol: coin.symbol,
       ),
@@ -281,7 +282,7 @@ class _DownloadShareButtons extends ConsumerWidget {
     final amount = ref.watch(_amountProvider);
     final asyncValue = ref.watch(
       apiGenerateReceiveQrcodeProvider(
-        qrcodeType: ReceiveQrcode.personal,
+        receiveQrcode: _receiveQrcode,
         amount: amount,
         symbol: coin.symbol,
       ),
