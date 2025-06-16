@@ -22,7 +22,7 @@ class InputText extends ConsumerStatefulWidget {
   final String initialText;
 
   /// update the state of inputProvider when text changes
-  final bool updateProviderOnChanged;
+  final bool updateInputProviderOnChanged;
 
   /// scroll the text to the end when init
   final bool scrollToEndOnInit;
@@ -37,6 +37,7 @@ class InputText extends ConsumerStatefulWidget {
   final String? hintText;
   final Widget? error;
   final String? errorText;
+  final int? maxLength;
   final Color? fillColor;
   final Color? cursorColor;
   final EdgeInsets? contentPadding;
@@ -51,7 +52,7 @@ class InputText extends ConsumerStatefulWidget {
     required this.inputProvider,
     this.resetProvider,
     this.initialText = '',
-    this.updateProviderOnChanged = false,
+    this.updateInputProviderOnChanged = false,
     this.scrollToEndOnInit = false,
     this.isDense = false,
     this.readOnly = false,
@@ -62,6 +63,7 @@ class InputText extends ConsumerStatefulWidget {
     this.hintText,
     this.error,
     this.errorText,
+    this.maxLength,
     this.fillColor,
     this.cursorColor,
     this.contentPadding,
@@ -88,12 +90,6 @@ class _InputWidgetState extends ConsumerState<InputText> {
       ref.exists(widget.inputProvider),
       'InputProvider must be watched before passed to InputWidget',
     );
-    if (widget.resetProvider != null) {
-      assert(
-        ref.exists(widget.resetProvider!),
-        'ResetProvider must be watched before passed to InputWidget',
-      );
-    }
     _textEditingController = TextEditingController(text: widget.initialText);
     final keyboardVisibilityController = KeyboardVisibilityController();
     _keyboardSubscription = keyboardVisibilityController.onChange.listen((
@@ -164,10 +160,11 @@ class _InputWidgetState extends ConsumerState<InputText> {
         ),
         readOnly: widget.readOnly,
         cursorColor: widget.cursorColor,
+        maxLength: widget.maxLength,
         inputFormatters: widget.inputFormatters,
         keyboardType: widget.keyboardType,
         onChanged: (value) {
-          if (widget.updateProviderOnChanged) {
+          if (widget.updateInputProviderOnChanged) {
             ref.read(widget.inputProvider.notifier).set(value);
           }
           setState(() {});
