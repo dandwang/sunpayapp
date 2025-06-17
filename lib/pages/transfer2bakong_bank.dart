@@ -127,7 +127,7 @@ class _BankSheetView extends ConsumerWidget {
         child: Center(child: CupertinoActivityIndicator(),),
       ),
       AsyncData(:final value) => Builder(builder: (_) {
-        final banks = value.where((e) => e.name.contains(keyword)).toList();
+        final banks = value.where((e) => e.name.toLowerCase().contains(keyword.toLowerCase())).toList();
         return SingleChildScrollView(
           child: Column(
             children: List.generate(banks.length, (index) {
