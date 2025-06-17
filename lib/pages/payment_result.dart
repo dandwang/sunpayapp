@@ -17,29 +17,21 @@ import '../widgets/overlays.dart';
 import '../widgets/saved_to_album.dart';
 
 class PaymentResultPage extends StatelessWidget {
-  const PaymentResultPage({
-    super.key,
-    required this.data,
-  });
+  const PaymentResultPage({super.key, required this.data});
   final PaymentResult data;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.greyF8,
-      ),
+      appBar: AppBar(backgroundColor: AppColors.greyF8),
       backgroundColor: AppColors.greyF8,
       body: Column(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              child: _ContentView(data: data,),
-            ),
+            child: SingleChildScrollView(child: _ContentView(data: data)),
           ),
-          if (data.status == PaymentStatus.succeed)
-            _ExtraButtons(data: data,),
-          const SizedBox(height: 15,),
+          if (data.status == PaymentStatus.succeed) _ExtraButtons(data: data),
+          const SizedBox(height: 15),
           StateButton(
             label: t.common.done,
             state: ButtonState.enabled,
@@ -47,15 +39,15 @@ class PaymentResultPage extends StatelessWidget {
               context.pop();
             },
           ),
-          const SizedBox(height: 24,),
+          const SizedBox(height: 24),
         ],
-      )
+      ),
     );
   }
 }
 
 class _ContentView extends StatelessWidget {
-  const _ContentView({ required this.data });
+  const _ContentView({required this.data});
   final PaymentResult data;
 
   @override
@@ -75,16 +67,21 @@ class _ContentView extends StatelessWidget {
       PaymentStatus.succeed => t.paymentResult.succeed,
       PaymentStatus.failed => t.paymentResult.failed,
     };
+    final title = data.buildTitle();
     Widget child = Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        Image.asset('assets/$assetName'),
-        const SizedBox(height: 10,),
-        Text(
-          '$typeText$statusText', 
-          style: const TextStyle(fontSize: 20, color: AppColors.text,),
-        ),
-        const SizedBox(height: 15,),
+        if (title != null)
+          title
+        else ...[
+          Image.asset('assets/$assetName'),
+          const SizedBox(height: 10),
+          Text(
+            '$typeText$statusText',
+            style: const TextStyle(fontSize: 20, color: AppColors.text),
+          ),
+          const SizedBox(height: 15),
+        ],
         data.buildHeader(),
       ],
     );
@@ -121,16 +118,16 @@ class _DetailView extends ConsumerWidget {
       children: List.generate(labelValues.length, (index) {
         final labelValue = labelValues[index];
         return _Tile(title: labelValue.label, subtitle: labelValue.value);
-      })
+      }),
     );
   }
 }
 
 class _ExtraButtons extends StatelessWidget {
-  const _ExtraButtons({ required this.data });
+  const _ExtraButtons({required this.data});
   final PaymentResult data;
 
-  onAction(BuildContext context, { bool isDownload = true }) async {
+  onAction(BuildContext context, {bool isDownload = true}) async {
     final name = switch (data.type) {
       PaymentType.exchange => 'EXCHANGE',
       PaymentType.transfer => 'TRANSFER',
@@ -138,23 +135,20 @@ class _ExtraButtons extends StatelessWidget {
     };
     final widget = AlbumBillDetail(bill: data);
     _showAnimator(
-      context, 
-      child: widget, 
+      context,
+      child: widget,
       forDownload: isDownload,
       file: saveWidgeteToFile(
-        context, 
-        widget, 
-        'SUNPAY-$name-${DateTime.now().toString()}'
-      )
+        context,
+        widget,
+        'SUNPAY-$name-${DateTime.now().toString()}',
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    const textStyle = TextStyle(
-      fontSize: 12,
-      color: AppColors.grey8F
-    );
+    const textStyle = TextStyle(fontSize: 12, color: AppColors.grey8F);
     return Row(
       spacing: 40,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -164,31 +158,28 @@ class _ExtraButtons extends StatelessWidget {
             spacing: 5,
             children: [
               Image.asset('assets/payment_download.png'),
-              Text(t.common.download, style: textStyle,),
+              Text(t.common.download, style: textStyle),
             ],
-          ), 
-          onPressed: () => onAction(context, isDownload: true)
+          ),
+          onPressed: () => onAction(context, isDownload: true),
         ),
         CupertinoButton(
           child: Column(
             spacing: 5,
             children: [
               Image.asset('assets/payment_share.png'),
-              Text(t.common.share, style: textStyle,),
+              Text(t.common.share, style: textStyle),
             ],
-          ), 
-          onPressed: () => onAction(context, isDownload: false)
-        )
+          ),
+          onPressed: () => onAction(context, isDownload: false),
+        ),
       ],
     );
   }
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({
-    required this.title,
-    required this.subtitle
-  });
+  const _Tile({required this.title, required this.subtitle});
   final String title;
   final String subtitle;
 
@@ -216,29 +207,26 @@ class _Tile extends StatelessWidget {
   }
 }
 
-_showAnimator(BuildContext context, {
+_showAnimator(
+  BuildContext context, {
   required Widget child,
   required bool forDownload,
   required Future<File> file,
 }) async {
   await showGeneralDialog(
-    context: context, 
+    context: context,
     barrierDismissible: true,
     barrierLabel: 'Dismiss',
     pageBuilder: (_, ani1, ani2) {
-      return _AnimatorView(
-        forDownload: forDownload,
-        file: file,
-        child: child,
-      );
+      return _AnimatorView(forDownload: forDownload, file: file, child: child);
     },
     transitionDuration: const Duration(milliseconds: 250),
     transitionBuilder: (_, ani1, ani2, child) {
       if (ani1.status == AnimationStatus.reverse) {
         return ScaleTransition(
-          scale: Tween<double>(begin: 0.75, end: 0.75,).animate(ani1),
+          scale: Tween<double>(begin: 0.75, end: 0.75).animate(ani1),
           child: FadeTransition(
-            opacity: Tween<double>(begin: 1, end: 0.35,).animate(ani1),
+            opacity: Tween<double>(begin: 1, end: 0.35).animate(ani1),
             child: SlideTransition(
               position: Tween<Offset>(
                 begin: const Offset(0, 1),
@@ -246,7 +234,7 @@ _showAnimator(BuildContext context, {
               ).animate(ani1),
               child: child,
             ),
-          )
+          ),
         );
       }
       return FadeTransition(
@@ -256,16 +244,16 @@ _showAnimator(BuildContext context, {
           child: child,
         ),
       );
-    }
+    },
   );
   hideOverlay();
 }
 
 class _AnimatorView extends StatefulWidget {
-  const _AnimatorView({ 
-    required this.child, 
+  const _AnimatorView({
+    required this.child,
     required this.forDownload,
-    required this.file
+    required this.file,
   });
   final Widget child;
   final bool forDownload;
@@ -275,7 +263,8 @@ class _AnimatorView extends StatefulWidget {
   State<StatefulWidget> createState() => _AnimatorViewState();
 }
 
-class _AnimatorViewState extends State<_AnimatorView> with TickerProviderStateMixin {
+class _AnimatorViewState extends State<_AnimatorView>
+    with TickerProviderStateMixin {
   late AnimationController animator;
 
   @override
@@ -283,9 +272,11 @@ class _AnimatorViewState extends State<_AnimatorView> with TickerProviderStateMi
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       runNextAction();
-      showOverlay(const LoadingIndicatorOverlay(
-        indicator: Indicator.ballClipRotateMultiple,
-      ));
+      showOverlay(
+        const LoadingIndicatorOverlay(
+          indicator: Indicator.ballClipRotateMultiple,
+        ),
+      );
     });
   }
 

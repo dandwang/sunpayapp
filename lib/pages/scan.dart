@@ -185,7 +185,10 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final payee = await ref.read(
         apiParseQrcodeProvider(qrcode: qrcode).future,
       );
-      context.pushReplacementNamed(AppRoute.scanToPay.name, extra: payee);
+      context.pushReplacementNamed(
+        AppRoute.scanToPay.name,
+        extra: (qrcode, payee),
+      );
     } finally {
       hideLoading();
       // wait for route transition to complete

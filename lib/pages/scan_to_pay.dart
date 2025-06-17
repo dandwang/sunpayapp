@@ -6,16 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
+import '../models/order.dart';
 import '../models/payee.dart';
-import '../models/transfer.dart';
+import '../models/payment.dart';
+import '../models/qrcode.dart';
 import '../models/user.dart';
+import '../providers/apis.dart';
 import '../providers/me.dart';
-import '../providers/pay_crypto.dart';
-import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
-import '../utils/pay_crypto.dart';
 import '../widgets/buttons.dart';
 import '../widgets/cupertino_keyboard.dart';
 import '../widgets/images.dart';
@@ -24,10 +24,12 @@ import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'payment_process.dart';
+import 'pin_code_verify.dart';
 
 class ScanToPayPage extends ConsumerStatefulWidget {
+  final String qrcode;
   final Payee payee;
-  const ScanToPayPage({super.key, required this.payee});
+  const ScanToPayPage({super.key, required this.qrcode, required this.payee});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _ScanToPayPageState();
@@ -229,49 +231,62 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
       child: ActionButton(
         text: t.finance.payNow,
         onPressed: () async {
+          final pinCode = await showPinCodeVerify(ref.context);
+          if (pinCode == null) return;
           final symbol = _selectedCoinNotifier.value.symbol;
           final amount = ref.read(_amountProvider);
           final remark = ref.read(_remarkProvider);
           final account = widget.payee.account;
-          print(
-            'symbol $symbol amount $amount account $account remark $remark',
+          BakongOrder order;
+          try {
+            // create order
+            showLoading();
+            order = await ref.read(
+              apiCreateBakongQrcodeOrderProvider(
+                symbol: symbol,
+                amount: amount,
+                qrcode: widget.qrcode,
+              ).future,
+            );
+          } catch (e) {
+            showErrorToast(e);
+            return;
+          } finally {
+            hideLoading();
+          }
+          await showPaymentProcess(
+            context: context,
+            accountId: account,
+            asyncPayment: () async {
+              try {
+                // sign order
+                final signature = await ref.read(
+                  apiClientSignProvider(clientSign: order.clientSign).future,
+                );
+                // pay order
+                await ref.read(
+                  apiPayBakongQrcodeOrderProvider(
+                    bakongNo: order.bakongNo,
+                    password: pinCode,
+                    clientSign: signature,
+                  ).future,
+                );
+                // payment succeeded
+                return QrcodePaymentResult(
+                  orderId: order.bakongNo,
+                  status: PaymentStatus.succeed,
+                  symbol: order.symbol,
+                  amount: order.amount,
+                  remark: remark,
+                  icon: widget.payee.bankIcon,
+                  merchantName: widget.payee.merchantName,
+                );
+              } catch (e) {
+                showErrorToast(e);
+                return QrcodePaymentResult.failed(order.bakongNo);
+              }
+            },
           );
-          // final options = {
-          //   'amount': amount,
-          //   'bizType': 'TRANSFER',
-          //   // 'fee': data.fees,
-          //   'payeeId': account,
-          //   'remark': remark,
-          //   'symbol': symbol,
-          // };
-          // var order = await ref.read(
-          //   createTransferOrderProvider(options).future,
-          // );
-          // showPaymentProcess(
-          //   context: context,
-          //   accountId: account,
-          //   asyncPayment: () async {
-          //     String? orderId = order['transferCode'];
-          //     try {
-          //       order = {
-          //         'clientSign': order['clientSign'],
-          //         'payPassword': '123456',
-          //         'transferCode': order['transferCode'],
-          //       };
-          //       final cryptoObj = PayCrypto();
-          //       await ref.read(guardSafeProvider(cryptoObj).future);
-          //       order['clientSign'] = cryptoObj.sign(order['clientSign']);
-          //       await ref.read(payTransferOrderProvider(order).future);
-          //       final result = await ref.read(
-          //         getTransferOrderProvider(order['transferCode']).future,
-          //       );
-          //       return result;
-          //     } catch (e) {
-          //       showErrorToast(e);
-          //       return TransferPaymentResult.failed(orderId ?? account);
-          //     }
-          //   },
-          // );
         },
       ),
     );

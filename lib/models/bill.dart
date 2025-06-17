@@ -64,6 +64,9 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
   };
 
   @override
+  Widget? buildTitle() => null;
+  
+  @override
   Widget buildHeader() {
     final amountColor = switch (direction) {
       TxDirection.out => AppColors.primary,

@@ -12,7 +12,7 @@ enum PaymentType {
   /// 兑汇
   exchange,
   /// 充值
-  recharge
+  recharge,
 }
 
 abstract class PaymentResult extends OrderDetailInterface {

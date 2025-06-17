@@ -11,12 +11,14 @@ import '../models/bill.dart';
 import '../models/coin.dart';
 import '../models/currency.dart';
 import '../models/customer_service.dart';
+import '../models/order.dart';
 import '../models/paginations.dart';
 import '../models/payee.dart';
-import '../models/receive_qrcode.dart';
+import '../models/qrcode.dart';
 import '../models/user.dart';
 import '../pages/country_picker.dart';
 import '../providers/access_token.dart';
+import '../utils/pay_crypto.dart';
 import 'dio.dart';
 
 part 'apis.g.dart';
@@ -219,10 +221,87 @@ Future<Payee> apiParseQrcode(Ref ref, {required String qrcode}) async {
 }
 
 @riverpod
+Future<BakongOrder> apiCreateBakongQrcodeOrder(
+  Ref ref, {
+  required String symbol,
+  required String amount,
+  required String qrcode,
+  String? remark,
+}) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/mini/bakong/create',
+    data: {
+      'currency': symbol,
+      'amount': amount,
+      'qrCode': qrcode,
+      if (remark != null) 'remark': remark,
+    },
+  );
+  return BakongOrder.fromJson(response.apiData);
+}
+
+@riverpod
+Future<void> apiPayBakongQrcodeOrder(
+  Ref ref, {
+  required String bakongNo,
+  required String password,
+  required String clientSign,
+  String? remark,
+}) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/mini/bakong/pay',
+    data: {
+      'bakongNo': bakongNo,
+      'payPassword': password,
+      'clientSign': clientSign,
+    },
+  );
+}
+
+@riverpod
 Future<User> apiGetUserInfo(Ref ref, {required String userId}) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/user/detail', data: {'bizNo': userId});
   return User.fromJson(response.apiData);
+}
+
+@riverpod
+Future<String> apiClientSign(Ref ref, {required String clientSign}) async {
+  void checkResponse(Response response) {
+    final apiResponse = APIResponse<()>.fromJson(response.data, (_) => ());
+    if (!apiResponse.success) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        message: apiResponse.msg,
+      );
+    }
+  }
+
+  final crypto = PayCrypto();
+  final dio = ref.watch(dioProvider);
+  var response = await dio.post(
+    '/user/risk/secretExchange',
+    data: {'publicKey': crypto.publicKeyText},
+  );
+  checkResponse(response);
+
+  final remotePublicKey = response.data['data']['pubKeyStr'];
+  crypto.encrypt(remotePublicKey);
+  response = await dio.post(
+    '/user/risk/pushPubKeyStr',
+    data: {'publicKey': crypto.safePublicKeyText},
+  );
+  checkResponse(response);
+
+  response = await dio.post(
+    '/user/risk/verify',
+    data: {'publicKey': crypto.publicKeyText},
+  );
+  checkResponse(response);
+
+  return crypto.sign(clientSign);
 }
 
 /// 查询用户是否存在

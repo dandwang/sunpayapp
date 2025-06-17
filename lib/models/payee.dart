@@ -17,6 +17,7 @@ abstract class Payee with _$Payee {
     required String userId,
     @JsonKey(name: 'transactionCurrency') String? symbol,
     @JsonKey(name: 'transactionAmount') String? amount,
+    required String merchantName,
   }) = _Payee;
 
   factory Payee.fromJson(Map<String, dynamic> json) => _$PayeeFromJson(json);

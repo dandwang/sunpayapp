@@ -93,7 +93,7 @@ GoRouter router(Ref ref) {
               body: navigationShell,
               extendBody: true,
               bottomNavigationBar: _BottomAppBar(navigationShell),
-              floatingActionButton: const _ScanButton(),
+              floatingActionButton: const _CenterButton(),
               floatingActionButtonLocation:
                   FloatingActionButtonLocation.centerDocked,
             ),
@@ -116,8 +116,8 @@ GoRouter router(Ref ref) {
   );
 }
 
-class _ScanButton extends ConsumerWidget {
-  const _ScanButton();
+class _CenterButton extends ConsumerWidget {
+  const _CenterButton();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -246,8 +246,10 @@ List<StatefulShellBranch> _branches = [
             name: AppRoute.scanToPay.name,
             path: '/${AppRoute.scanToPay.name}',
             parentNavigatorKey: rootNavigatorKey,
-            builder:
-                (context, state) => ScanToPayPage(payee: state.extra as Payee),
+            builder: (context, state) {
+              final (qrcode, payee) = state.extra as (String, Payee);
+              return ScanToPayPage(qrcode: qrcode, payee: payee);
+            },
           ),
         ],
       ),

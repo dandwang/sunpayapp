@@ -6,7 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import '../common/utils/file.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
-import '../models/receive_qrcode.dart';
+import '../models/qrcode.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/coin.dart';
