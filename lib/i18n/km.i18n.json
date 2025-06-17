@@ -1,9 +1,9 @@
 {
   "app": {
-    "version": ""
+    "version": "វឺហ្សិនបច្ចុប្បន្ន"
   },
   "bill": {
-    "detail": "",
+    "detail": "វិក័្កយប័ត្រលំអិត",
     "self": "វិក័្កយប័ត្រ",
     "status(map)": {
       "bill_ap_recharge_exception": "បញ្ចូលប្រាក់បរាជ័យ",
@@ -89,13 +89,13 @@
       "bill_fiat_withdraw_withdrawing": "កំពុងដកប្រាក់",
       "bill_fin_current_interest_init": "កំពុងរៀបចំទិន្នន័យ",
       "bill_fin_current_interest_init_success": "ការចាប់ផ្ដើមបានបញ្ចប់",
-      "bill_fin_current_interest_transfer_fail": "ផ្ទេរប្រាក់បរាជ័យ",
+      "bill_fin_current_interest_transfer_fail": "ផ្ទេរបរាជ័យ",
       "bill_fin_current_interest_transfer_pending": "កំពុងផ្ទេរ",
       "bill_fin_current_interest_transfer_success": "ផ្ទេរជោគជ័យ",
       "bill_fin_current_pay_fail": "បរាជ័យ",
       "bill_fin_current_pay_timeout": "ទូទាត់ហួសពេល",
       "bill_fin_current_paying": "បរាជ័យ",
-      "bill_fin_current_position": "កំពុងកានកាប់",
+      "bill_fin_current_position": "កំពុងកាន់កាប់",
       "bill_fin_current_ransom_check_pass": "បានត្រួតពិនិត្យ",
       "bill_fin_current_ransom_check_refuse": "ត្រួតពិនិត្យបរាជ័យ",
       "bill_fin_current_ransom_checking": "កំពុងផ្ទៀងផ្ទាត់ការដក",
@@ -116,7 +116,7 @@
       "bill_fin_term_pay_fail": "បរាជ័យ",
       "bill_fin_term_pay_timeout": "ទូទាត់ហួសពេល",
       "bill_fin_term_paying": "បរាជ័យ",
-      "bill_fin_term_position": "កំពុងកានកាប់",
+      "bill_fin_term_position": "កំពុងកាន់កាប់",
       "bill_fin_term_ransom_check_pass": "បានត្រួតពិនិត្យ",
       "bill_fin_term_ransom_check_refuse": "ត្រួតពិនិត្យបរាជ័យ",
       "bill_fin_term_ransom_checking": "កំពុងផ្ទៀងផ្ទាត់ការដក",
@@ -261,145 +261,144 @@
     }
   },
   "card": {
-    "self": ""
+    "self": "កាត"
   },
   "common": {
-    "blankContent": "",
-    "cancel": "",
-    "comingSoon": "",
-    "confirm": "",
-    "contactUs": "",
-    "done": "",
-    "download": "",
-    "next": "",
-    "ok": "",
-    "option": "",
-    "reload": "",
-    "remark": "",
-    "repeat": "",
-    "retry": "",
-    "save": "",
-    "scan": "",
-    "search": "",
-    "select": "",
-    "share": "",
-    "submit": "",
-    "summary": "",
-    "tips": "",
-    "upload": "",
-    "xxxFailed": "$xxx",
-    "xxxSucceeded": "$xxx"
+    "blankContent": "មាតិកាទទេ",
+    "cancel": "បោះបង់",
+    "comingSoon": "នឹងមកដល់ឆាប់ៗនេះ",
+    "confirm": "យល់ព្រម",
+    "contactUs": "ទំនាក់ទំនងមកពួកយើង",
+    "done": "បានបញ្ចប់",
+    "download": "ទាញយក",
+    "next": "ជំហានបន្ទាប់",
+    "ok": "បញ្ជាក់",
+    "option": "ជម្រើស",
+    "reload": "ផ្ទុកឡើងវិញ",
+    "remark": "កំណត់ចំណាំ",
+    "repeat": "ធ្វើម្តងទៀត",
+    "retry": "សាកល្បងម្តងទៀត",
+    "save": "រក្សាទុក",
+    "scan": "ស្កេនQR",
+    "search": "ស្វែងរក",
+    "select": "ជ្រើសរើស",
+    "share": "ចែករំលែក",
+    "submit": "បញ្ជូន",
+    "summary": "សង្ខេប",
+    "tips": "ជូនដំណឹង",
+    "upload": "បញ្ជូន",
+    "xxxFailed": "$xxxបរាជ័យ",
+    "xxxSucceeded": "$xxxជោគជ័យ"
   },
   "countryPick": {
-    "select": ""
+    "select": "ជ្រើសរើសលេខតំបន់"
   },
   "customerService": {
-    "call": "",
-    "chat": "",
-    "self": ""
+    "call": "លេខទូរស័ព្ទទំនាក់ទំនង",
+    "chat": "ទាក់ទងផ្នែកសេវាកម្មអតិថិជន",
+    "self": "ផ្នែកសេវាកម្មអតិថិជន"
   },
   "error": {
     "common": {
-      "network": ""
+      "network": "បញ្ហាបណ្ដាញ"
     },
     "password": {
-      "length": "",
-      "mismatch": ""
+      "length": "លេខសម្ងាត់ចាប់ពី 8 តួអក្សរ",
+      "mismatch": "លេខសម្ងាត់មិនដូចគ្នា"
     }
   },
   "exchange": {
-    "balance": "",
-    "debitAmount": "",
-    "fromCoin": "",
-    "hintText": "",
-    "lessBalance": "",
-    "limitAmount": "",
-    "loss": "",
-    "obtain": "",
-    "orderId": "",
-    "pAmount": "",
-    "rate": "",
-    "receivedAmount": "",
-    "selectCoin": "",
-    "self": "",
-    "taskId": "",
-    "toCoin": "",
-    "transactionDate": "",
-    "transferAmount": ""
+    "balance": "សមតុល្យ",
+    "debitAmount": "ចំនួនប្រាក់ដកចេញ",
+    "fromCoin": "ប្រភេទរូបិយប័ណ្ណទូទាត់",
+    "hintText": "អ្នកកំពុងប្តូរប្រាក់",
+    "lessBalance": "ប្រភេទរូបិយប័ណ្ណទូទាត់សមតុល្យមិនគ្រប់គ្រាន់",
+    "limitAmount": "ចំនួនកំណត់",
+    "loss": "ទូទាត់",
+    "obtain": "ទទួលបាន",
+    "orderId": "លេខប្រតិបត្តិការ",
+    "pAmount": "បញ្ចូលចំនួនប្រាក់",
+    "rate": "អត្រាប្តូរប្រាក់",
+    "receivedAmount": "ចំនួនប្រាក់ប្ដូរ",
+    "selectCoin": "ជ្រើសរើសប្រភេទរូបិយប័ណ្ណ",
+    "self": "ប្ដូរប្រាក់",
+    "taskId": "លេខវិក័យប័ត្រ",
+    "toCoin": "ប្រភេទរូបិយប័ណ្ណដែលប្ដូរទៅ",
+    "transactionDate": "កាលបរិច្ឆេតប្រតិបត្តិការ",
+    "transferAmount": "ចំនួនប្រាក់ត្រូវបង់"
   },
   "favorite": {
-    "self": ""
+    "self": "រក្សាទុក"
   },
   "finance": {
     "asset": {
-      "convertedBalance": "",
-      "self": ""
+      "convertedBalance": "សមតុល្យបម្លែង (USD)",
+      "self": "ទ្រព្យសម្បត្តិ"
     },
-    "balance": "",
-    "inputAmount": "",
-    "payFrom": "",
-    "payNow": "",
-    "scanToPay": "",
-    "selectCoin": "",
-    "setAmount": "",
-    "setCoin": "",
-    "unavailableFunction": ""
+    "balance": "សមតុល្យ",
+    "inputAmount": "សូមបញ្ចូលចំនួនប្រាក់",
+    "payFrom": "គណនីបង់ប្រាក់",
+    "payNow": "ទូទាត់ឥឡូវនេះ",
+    "scanToPay": "ស្កេន QR ទូទាត់",
+    "selectCoin": "ជ្រើសរើសប្រភេទរូបិយប័ណ្ណ",
+    "setAmount": "កំណត់ចំនួនប្រាក់",
+    "setCoin": "កំណត់ប្រភេទរូបិយប័ណ្ណ",
+    "unavailableFunction": "មុខងារនេះមិនទាន់បើក"
   },
   "forgetPassword": {
-    "notExist": "",
-    "pPhoneNumber": "",
-    "phoneNumber": "",
-    "title": ""
+    "notExist": "លេខទូរស័ព្ទមិនទាន់បានបង្កើតគណនី",
+    "pPhoneNumber": "សូមបញ្ចូលលេខទូរស័ព្ទ",
+    "phoneNumber": "លេខទូរស័ព្ទ",
+    "title": "សូមបញ្ចូលលេខទូរស័ព្ទរបស់អ្នក"
   },
   "home": {
-    "recharge": "",
-    "self": "",
-    "service": ""
+    "recharge": "អាចបញ្ចូលប្រាក់ទៅទូរស័ព្ទរបស់អ្នកបាន",
+    "self": "ទំព័រដើម",
+    "service": "សេវាកម្ម"
   },
   "kyc": {
-    "benefit": "",
-    "benefitComparsion": "",
+    "benefit": "សិទ្ធិ",
+    "benefitComparsion": "ប្រៀបធៀបសិទ្ធិបន្ទាប់ពីផ្ទៀងផ្ទាត់",
     "benefits": {
-      "bkBank": "",
-      "bkWallet": "",
-      "charge": "",
-      "exchange": "",
-      "transfer": ""
+      "bkBank": "ផ្ទេរប្រាក់ទៅធនាគារសមាជិក Bakong",
+      "bkWallet": "ផ្ទេរប្រាក់ទៅកាបូប Bakong",
+      "charge": "បញ្ចូលលុយតាមទូរស័ព្ទ",
+      "exchange": "ប្ដូរប្រាក់",
+      "transfer": "ផ្ទេរប្រាក់ទៅ Sunpay"
     },
-    "cardNumber": "",
-    "cardType": "",
-    "completeSelf": "",
-    "completeSelfHintText": "",
-    "firstName": "",
-    "gallery": "",
-    "hintText": "ការបំពេញការផ្ទៀងផ្ទាត់សុវត្ថិភាព KYC គឺមានសារៈសំខាន់ចំពោះសុវត្ថិភាពគណនីរបស់អ្នក។ តាមរយៈ KYC អ្នកអាចផ្ទៀងផ្ទាត់អត្តសញ្ញាណរបស់អ្នក បង្កើននូវសុវត្ថិភាពនៃគណនីរបស់អ្នក និងទទួលបានសិទ្ធិចូលប្រើប្រាស់ផលិតផល និងសេវាកម្មកាបូប PA កាន់តែច្រើន។ ប្រសិនបើគណនី TELEGRAM របស់អ្នកត្រូវបានបាត់បង់ឬមានបញ្ហា ព័ត៌មានផ្ទៀងផ្ទាត់ KYC ក៏នឹងជួយអ្នកក្នុងការស្ដារការចូលប្រើ និងគណនីកាបូប PA របស់អ្នកបានយ៉ាងឆាប់រហ័ស វាត្រូវបានណែនាំឱ្យអ្នកបញ្ចប់ការផ្ទៀងផ្ទាត់ KYC ឱ្យបានឆាប់តាមដែលអាចធ្វើទៅបាន ដើម្បីរីករាយជាមួយបទពិសោធន៍ទូទាត់ដែលកាន់តែមានសុវត្ថិភាព និងងាយស្រួលជាងមុន",
-    "hintText1": "",
-    "idCard": "",
-    "lastName": "",
-    "limit": "",
-    "limitSize": "xxx $size",
-    "pCardNo": "",
-    "pCardType": "",
-    "pFirstName": "",
-    "pLastName": "",
-    "passport": "",
-    "reauth": "",
-    "safeTitle": "",
+    "cardNumber": "លេខឯកសារបញ្ជាក់អត្តសញ្ញាណ",
+    "cardType": "ប្រភេទឯកសារ",
+    "completeSelf": "បញ្ជាក់KYC",
+    "completeSelfHintText": "សូមបើកមុខងារទាំងអស់ ដើម្បីការពារព័ត៌មានគណនី",
+    "firstName": "នាមខ្លួន",
+    "gallery": "ជ្រើសរើសពីរូបភាព",
+    "hintText": "ការបញ្ជាក់ KYC មានសារៈសំខាន់ណាស់ចំពោះសុវត្ថិភាពគណនីរបស់អ្នក  អ្នកអាចផ្ទៀងផ្ទាត់អត្តសញ្ញាណ បង្កើននូវសុវត្ថិភាពគណនី និងទទួលបានសិទ្ធិប្រើប្រាស់សេវាកម្មកាន់តែច្រើនបន្ទាប់ពីបញ្ជាក់ KYC ។ ប្រសិនបើគណនី TELEGRAM របស់អ្នកត្រូវបានបាត់បង់ឬមានបញ្ហា ព័ត៌មានផ្ទៀងផ្ទាត់ KYC អាចជួយអ្នកក្នុងការស្ដាររកកាបូបឡើងវិញ  ដូច្នេះយើងខ្ញុំណែនាំឱ្យអ្នកធ្វើការបញ្ជាក់ KYC ដើម្បីរីករាយជាមួយបទពិសោធន៍ទូទាត់កាន់តែមានសុវត្ថិភាព និងងាយស្រួលជាងមុន។",
+    "idCard": "អត្តសញ្ញាណប័ណ្ណ",
+    "lastName": "នាមត្រកូល",
+    "limit": "1.ទំហំរូបថតមិនលើសពី10M\n2.គាំទ្ររូបថតជាប្រភេទJPG, JPEG, PNG, BMP, HEIC, WebP\n3.លេខឯកសារបញ្ជាក់អត្តសញ្ញាណត្រូវតែដូចលេខនៅក្នុងរូបថត\n4.រូបភាពឯកសារបញ្ជាក់អត្តសញ្ញាណត្រូវតែច្បាស់",
+    "limitSize": "ទំហំរូបថតមិនលើសពីxxx $size",
+    "pCardNo": "សូមបញ្ចូលអត្តសញ្ញាណប័ណ្ណ",
+    "pCardType": "សូមជ្រើសរើសប្រភេទឯកសារ",
+    "pFirstName": "សូមបំពេញនាមខ្លួន",
+    "pLastName": "សូមបំពេញនាមត្រកូល",
+    "passport": "លិខិតឆ្លងដែន",
+    "reauth": "បញ្ជាក់ឡើងវិញ",
+    "safeTitle": "បញ្ជាក់ KYC",
     "status": {
-      "audit": "",
-      "failed": "",
-      "granted": "",
-      "none": "",
-      "succeed": ""
+      "audit": "កំពុងត្រួតពិនិត្យ",
+      "failed": "បញ្ជាក់បរាជ័យ",
+      "granted": "បានបញ្ជាក់",
+      "none": "មិនទាន់បានបញ្ជាក់",
+      "succeed": "បញ្ជាក់ជោគជ័យ"
     },
-    "statusText": "",
-    "takePhoto": "",
-    "title": "",
-    "uploadIdFrontHintText": "",
-    "uploadIdRearHintText": "",
-    "uploadIdTitle": "",
-    "uploadPassportHintText": "",
-    "uploadPassportTitle": ""
+    "statusText": "ស្ថានភាពបញ្ជាក់",
+    "takePhoto": "ថតរូប",
+    "title": "បញ្ជាក់ KYC",
+    "uploadIdFrontHintText": "បញ្ចូល ឬថតអត្តសញ្ញាណប័ណ្ណផ្នែកខាងមុខ",
+    "uploadIdRearHintText": "បញ្ចូល ឬថតអត្តសញ្ញាណប័ណ្ណផ្នែកខាងក្រោយ",
+    "uploadIdTitle": "សូមបញ្ចូលរូបថតអត្តសញ្ញាណប័ណ្ណទាំងសងខាង",
+    "uploadPassportHintText": "បញ្ចូល ឬថតលិខិតឆ្លងដែនទំព័រព័ត៌មាន",
+    "uploadPassportTitle": "សូមបញ្ចូលរូបថតលិខិតឆ្លងដែន"
   },
   "languageSettings": {
     "en": "អង់គ្លេស",
@@ -410,166 +409,171 @@
     "zh": "ភាសាចិន"
   },
   "me": {
-    "contactUs": "",
-    "kyc": "",
-    "language": "",
-    "security": "",
-    "self": "",
-    "settings": ""
+    "contactUs": "ទំនាក់ទំនងមកពួកយើង",
+    "kyc": "បញ្ជាក់KYC",
+    "language": "ភាសា",
+    "security": "សុវត្ថិភាព",
+    "self": "អំពីខ្ញុំ",
+    "settings": "កំណត់"
   },
   "password": {
-    "anew": "",
-    "change": "",
-    "changeSucceeded": "",
-    "confirm": "",
-    "current": "",
-    "forget": "",
-    "newHint": "",
-    "verify": ""
+    "anew": "លេខសម្ងាត់ចូលគណនីថ្មី",
+    "change": "ផ្លាស់ប្តូរលេខសម្ងាត់ចូលគណនី",
+    "changeSucceeded": "អ្នកបានផ្លាស់ប្តូរលេខសម្ងាត់ចូលគណនីដោយជោគជ័យ សូមប្រើលេខសម្ងាត់ថ្មីដើម្បីចូលគណនីម្តងទៀត",
+    "confirm": "បញ្ជាក់លេខសម្ងាត់ម្ដងទៀត",
+    "current": "លេខសម្ងាត់ចូលគណនីបច្ចុប្បន្ន",
+    "forget": "ភ្លេចលេខសម្ងាត់?",
+    "newHint": "សូមកំណត់លេខសម្ងាត់ចូលគណនីថ្មី យ៉ាងហោច 8 តួអក្សរ",
+    "verify": "ផ្ទៀងផ្ទាត់លេខសម្ងាត់ចូលគណនី"
   },
   "paymentProcess": {
-    "backHome": ""
+    "backHome": "ត្រឡប់ទៅទំព័រដើម"
   },
   "paymentResult": {
-    "failed": "",
-    "processing": "",
-    "succeed": ""
+    "failed": "បរាជ័យ",
+    "processing": "កំពុងដំណើរការ",
+    "succeed": "ជោគជ័យ"
   },
   "phone": {
-    "anew": "",
-    "bound": "",
-    "change": "",
-    "changeHint": "",
-    "changeSucceeded": "",
-    "current": "",
-    "self": "",
-    "verify": ""
+    "anew": "លេខទូរស័ព្ទថ្មី",
+    "bound": "លេខទូរស័ព្ទដែលបានភ្ជាប់",
+    "change": "ផ្លាស់ប្តូរលេខទូរស័ព្ទ",
+    "changeHint": "សូមកំណត់លេខសម្ងាត់ចូលគណនីថ្មី យ៉ាងហោច 8 តួអក្សរ",
+    "changeSucceeded": "អ្នកបានផ្លាស់ប្តូរលេខទូរស័ព្ទដោយជោគជ័យ សូមប្រើលេខថ្មីដើម្បីចូលគណនីម្តងទៀត",
+    "current": "លេខទូរស័ព្ទបច្ចុប្បន្ន",
+    "self": "ទូរស័ព្ទ",
+    "verify": "ផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ"
   },
   "pin": {
     "authTime": {
-      "first": "",
-      "second": "",
-      "self": "",
-      "set": "",
-      "third": ""
+      "first": "១នាទី",
+      "second": "២នាទី",
+      "self": "រយៈពេលចាក់សោដោយស្វ័យប្រវត្តិ",
+      "set": "រយៈពេលចាក់សោបន្ទាប់ពីប្តូរទៅទំព័រផ្សេង",
+      "third": "៣នាទី"
     },
-    "change": "",
-    "verify": ""
+    "change": "ប្ដូរលេខ PIN",
+    "verify": "ផ្ទៀងផ្ទាត់លេខ PIN"
   },
   "pinCodeTwice": {
-    "confirmTitle": "",
-    "hintText": "",
-    "notEqual": "",
-    "signupSucceed": "",
-    "title": "",
-    "titleForUpdate": ""
+    "confirmTitle": "យល់ព្រម",
+    "hintText": "បញ្ចូលលេខសម្ងាត់ 6 ខ្ទង់ ដើម្បីសុវត្ថិភាពគណនី",
+    "notEqual": "លេខ PIN មិនដូចគ្នា",
+    "signupSucceed": "បង្កើតគណនីជោគជ័យ",
+    "title": "កំណត់លេខ PIN",
+    "titleForUpdate": "លេខ PIN ថ្មី"
   },
   "pinCodeVerify": {
+    "hintText": "សូមបញ្ចូលលេខ PIN ៦ខ្ទង់",
+    "lockedHintText": "លេខ PIN ត្រូវបានចាក់សោ",
+    "title": "លេខ PIN"
+  },
+  "pinCoderVerify": {
     "hintText": "",
     "lockedHintText": "",
     "title": ""
   },
   "receiveQrcode": {
-    "hint": "",
-    "payeeAccount": "",
-    "slogon": ""
+    "hint": "ទទួលប្រាក់ដោយកូដ QR នេះ",
+    "payeeAccount": "គណនីអ្នកទទួលប្រាក់",
+    "slogon": "ស្កេនកូដ · បង់ប្រាក់ · សម្រេច"
   },
   "recharge": {
-    "addToFavorite": "",
-    "amount": "",
-    "carrier": "",
-    "coin": "",
-    "date": "",
-    "debitAmount": "",
-    "fillLabel": "",
-    "name": "",
-    "orderId": "",
-    "pAmount": "",
-    "pCoin": "",
-    "pName": "",
-    "pTelNo": "",
-    "payAmount": "",
-    "rate": "",
-    "self": "",
-    "taskId": "",
-    "telNo": "",
+    "addToFavorite": "បញ្ចូលទៅក្នុងបញ្ជីសម្គាល់",
+    "amount": "ចំនួនប្រាក់បញ្ចូល",
+    "carrier": "ប្រតិបត្តិករ",
+    "coin": "ជ្រើសរើសប្រភេទរូបិយប័ណ្ណទូទាត់",
+    "date": "កាលបរិច្ឆេតបញ្ចូលប្រាក់",
+    "debitAmount": "ចំនួនប្រាក់ដកចេញ",
+    "fillLabel": "បញ្ចូលលុយតាមទូរស័ព្ទ",
+    "name": "ឈ្មោះ",
+    "orderId": "លេខប្រតិបត្តិការ",
+    "pAmount": "ជ្រើសរើសចំនួនប្រាក់",
+    "pCoin": "សូមជ្រើសរើស",
+    "pName": "សូមបំពេញ",
+    "pTelNo": "សូមបំពេញ",
+    "payAmount": "ចំនួនប្រាក់ត្រូវបង់",
+    "rate": "អត្រាប្តូរប្រាក់",
+    "self": "បញ្ចូលប្រាក់",
+    "taskId": "លេខកូដសេវាកម្ម",
+    "telNo": "លេខទូរស័ព្ទ",
     "toast": {
-      "unsupport": ""
+      "unsupport": "លេខទូរស័ព្ទបច្ចុប្បន្នមិនមានប្រាក់សម្រាប់ទូទាត់ទេ"
     }
   },
   "scanQrcode": {
-    "cannotRecognize": "",
-    "torch": "",
-    "uploadQR": ""
+    "cannotRecognize": "មិនស្គាល់",
+    "torch": "ពន្លឺ",
+    "uploadQR": "ជ្រើសរើស QR"
   },
   "setName": {
-    "limitHintText": "",
-    "name": "",
-    "pName": "",
-    "pPassword": "",
-    "password": "",
-    "passwordCondition": "",
-    "title": ""
+    "limitHintText": "សូមបញ្ចូលឈ្មោះមានតួអក្សរចាប់ពី 2 ដល់ 16 តួ",
+    "name": "ឈ្មោះ",
+    "pName": "បំពេញឈ្មោះ",
+    "pPassword": "បញ្ចូលលេខសម្ងាត់",
+    "password": "លេខសម្ងាត់",
+    "passwordCondition": "លេខសម្ងាត់ចាប់ពី 6 ខ្ទង់ រួមមានលេខ និងអក្សរ",
+    "title": "កំណត់ឈ្មោះ និងលេខសម្ងាត់"
   },
   "setPassword": {
-    "confirmPassword": "",
-    "hintText": "",
-    "notEqual": "",
-    "pConfirmPassword": "",
-    "pPassword": "",
-    "password": "",
-    "succeed": "",
-    "title": ""
+    "confirmPassword": "បញ្ជាក់លេខសម្ងាត់",
+    "hintText": "លេខសម្ងាត់ចូលគណនីចាប់ពី 6 ខ្ទង់រួមមានលេខ និងអក្សរ",
+    "notEqual": "លេខសម្ងាត់មិនដូចគ្នា",
+    "pConfirmPassword": "បញ្ចូលលេខសម្ងាត់បញ្ជាក់",
+    "pPassword": "បញ្ចូលលេខសម្ងាត់",
+    "password": "លេខសម្ងាត់ថ្មី",
+    "succeed": "ប្ដូរលេខសម្ងាត់ជោគជ័យ",
+    "title": "កំណត់លេខសម្ងាត់ថ្មី"
   },
   "sign": {
-    "agreeTo": "",
-    "forgetPassword": "",
-    "newAccount": "",
-    "pPassword": "",
-    "pPhoneNumber": "",
-    "password": "",
-    "phoneNumber": "",
-    "signin": "",
-    "signup": "",
-    "userAgreement": ""
+    "agreeTo": "បានអាន និងយល់ព្រម",
+    "forgetPassword": "ភ្លេចលេខសម្ងាត់ ?",
+    "newAccount": "គណនីថ្មី",
+    "pPassword": "បញ្ចូលលេខសម្ងាត់",
+    "pPhoneNumber": "បញ្ចូលលេខទូរស័ព្ទ",
+    "password": "លេខសម្ងាត់",
+    "phoneNumber": "លេខទូរស័ព្ទ",
+    "signin": "ចូលគណនី",
+    "signup": "បង្កើតគណនី",
+    "userAgreement": "កិច្ចព្រមព្រៀងអ្នកប្រើប្រាស់"
   },
   "sms": {
-    "cannotReceive": "",
-    "send": ""
+    "cannotReceive": "មិនអាចទទួលបានសារ?",
+    "send": "ទទួលកូដផ្ទៀងផ្ទាត់"
   },
   "smsVerify": {
-    "slideToComplete": ""
+    "slideToComplete": "អូសដើម្បីបញ្ចប់ការផ្ទៀងផ្ទាត់"
   },
   "system": {
-    "copiedToClipboard": "",
-    "savedToAlbum": "",
-    "selectFromAlbum": "",
-    "takePhoto": ""
+    "copiedToClipboard": "បានចម្លង",
+    "savedToAlbum": "បានរក្សាទុករូបភាព",
+    "selectFromAlbum": "ជ្រើសរើសពីរូបភាព",
+    "takePhoto": "ថតរូប"
   },
   "transfer": {
-    "account": "",
-    "addToFavorite": "",
-    "amount": "",
-    "dateTime": "",
-    "debitAmount": "",
-    "fees": "",
-    "hintText": "",
-    "maxAmount": "",
-    "minAmount": "",
-    "notExist": "",
-    "notVerified": "",
-    "orderId": "",
-    "pAccount": "",
-    "pAmount": "",
-    "pName": "",
-    "pRemark": "",
-    "paidAccount": "",
-    "pickCoin": "",
-    "receiveAccount": "",
-    "receivedAmount": "",
-    "referenceNo": "",
-    "remark": "",
-    "self": "",
+    "account": "គណនី",
+    "addToFavorite": "បញ្ចូលទៅក្នុងបញ្ជីសម្គាល់",
+    "amount": "ចំនួនផ្ទេរប្រាក់",
+    "dateTime": "ថ្ងៃប្រតិបត្តិការ",
+    "debitAmount": "ចំនួនប្រាក់ដកចេញ",
+    "fees": "កម្រៃសេវា",
+    "hintText": "អ្នកកំពុងត្រៀមផ្ទេរប្រាក់",
+    "maxAmount": "ផ្ទេរប្រាក់អប្បបរមា",
+    "minAmount": "ផ្ទេរប្រាក់អតិបរមា",
+    "notExist": "អ្នកប្រើប្រាស់មិនមានក្នុងប្រព័ន្ធ",
+    "notVerified": "មិនទាន់បានបញ្ជាក់",
+    "orderId": "លេខប្រតិបត្តិការ",
+    "pAccount": "សូមបំពេញ",
+    "pAmount": "សូមបំពេញ",
+    "pName": "សូមបំពេញស្លាក",
+    "pRemark": "ជម្រើស (២ទៅ៥០អក្សរ)",
+    "paidAccount": "គណនីបង់ប្រាក់",
+    "pickCoin": "ជ្រើសរើសប្រភេទរូបិយប័ណ្ណ",
+    "receiveAccount": "គណនីទទួលប្រាក់",
+    "receivedAmount": "ចំនួនប្រាក់ទទួល",
+    "referenceNo": "គណនីទទួលប្រាក់",
+    "remark": "កំណត់ចំណាំ",
+    "self": "ផ្ទេរប្រាក់",
     "state(map)": {
       "TRANSFER_PAYING": "កំពុងផ្ទេរ",
       "TRANSFER_PAY_CANCEL": "បោះបង់ទូទាត់",
@@ -581,24 +585,24 @@
       "TRANSFER_WAIT_INCOME": "កំពុងផ្ទេរ",
       "TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់"
     },
-    "status": "",
-    "toBakongBank": "",
-    "toBakongWallet": "",
-    "toSunpay": "",
-    "toSunpayHintText": ""
+    "status": "ស្ថានភាពប្រតិបត្តិការ",
+    "toBakongBank": "ផ្ទេរប្រាក់ទៅធនាគារសមាជិក Bakong",
+    "toBakongWallet": "ផ្ទេរប្រាក់ទៅគណនី Bakong",
+    "toSunpay": "ផ្ទេរប្រាក់ទៅអតិថិជន Sunpay",
+    "toSunpayHintText": "ផ្ទេរប្រាក់ទៅគណនី Sunpay"
   },
   "user": {
-    "account": "",
-    "avatar": "",
-    "logout": "",
-    "nickname": "",
-    "profile": "",
-    "tokenExpired": ""
+    "account": "ID គណនី",
+    "avatar": "រូបថតប្រូហ្វាល់",
+    "logout": "ចេញពីគណនី",
+    "nickname": "ឈ្មោះ",
+    "profile": "ប្រវត្តិរូបផ្ទាល់ខ្លួន",
+    "tokenExpired": "ការចូលគណនីរបស់អ្នកបានផុតកំណត់ សូមចូលគណនីម្ដងទៀត"
   },
   "verificationCode": {
-    "countDown": "xxx $seconds",
-    "hintText": "$number",
-    "resend": "",
-    "self": ""
+    "countDown": "$seconds វិនាទីក្រោយ បញ្ជូនម្តងទៀត",
+    "hintText": "សូមយកចិត្តទុកដាក់សារដែលបានផ្ញើទៅលេខទូរស័ព្ទ $number",
+    "resend": "បញ្ជូនម្តងទៀត",
+    "self": "កូដផ្ទៀងផ្ទាត់"
   }
 }

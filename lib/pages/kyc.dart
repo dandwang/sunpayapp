@@ -143,7 +143,7 @@ class _KysStatus extends ConsumerWidget {
 
     final hintText = switch (kycData) {
       AsyncData(:final value) => switch (value.status ?? KycStatus.none) {
-        KycStatus.none => t.kyc.hintText1,
+        KycStatus.none => t.kyc.hintText,
         _ => t.kyc.hintText,
       },
       _ => null,
