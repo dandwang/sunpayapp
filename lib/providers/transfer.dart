@@ -61,6 +61,42 @@ Future<List<TransferCoin>> getTransferConfig(Ref ref) async {
   return data.map<TransferCoin>((e) => TransferCoin.fromJson(e)).toList();
 }
 
+/// 获取Bakong银行信息
+@riverpod
+Future<List<TransferBank>> getBakongBanks(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/mini/bakong/institution');
+  return response.data['data'].map<TransferBank>((e) => TransferBank.bakong(e)).toList();
+}
+
+/// 创建转账到Bakong银行的订单
+@riverpod
+Future<Map> createTransfer2BakongBankOrder(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/mini/bakong/create/casa2casa', data: options);
+  return response.data['data'];
+}
+
+/// 支付Bakong银行订单
+@riverpod
+Future<Map> payTransfer2BakongBankOrder(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/mini/bakong/pay', data: options);
+  return response.data['data'];
+}
+
+@riverpod
+class TransferSelectedBank extends _$TransferSelectedBank {
+  @override
+  TransferBank? build() {
+    return null;
+  }
+
+  void set(TransferBank bank) {
+    state = bank;
+  }
+}
+
 @riverpod
 class TransferAccount extends _$TransferAccount {
   @override

@@ -60,7 +60,7 @@ class _ContentView extends StatelessWidget {
     final typeText = switch (data.type) {
       PaymentType.transfer => t.transfer.self,
       PaymentType.exchange => t.exchange.self,
-      PaymentType.recharge => t.recharge.self,
+      PaymentType.recharge => t.recharge.payment,
     };
     final statusText = switch (data.status) {
       PaymentStatus.processing => t.paymentResult.processing,

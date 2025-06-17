@@ -493,12 +493,13 @@
     "pName": "សូមបំពេញ",
     "pTelNo": "សូមបំពេញ",
     "payAmount": "ចំនួនប្រាក់ត្រូវបង់",
+    "payment": "",
     "rate": "អត្រាប្តូរប្រាក់",
     "self": "បញ្ចូលប្រាក់",
     "taskId": "លេខកូដសេវាកម្ម",
     "telNo": "លេខទូរស័ព្ទ",
     "toast": {
-      "unsupport": "លេខទូរស័ព្ទបច្ចុប្បន្នមិនមានប្រាក់សម្រាប់ទូទាត់ទេ"
+      "unsupport": ""
     }
   },
   "scanQrcode": {
@@ -554,6 +555,8 @@
     "account": "គណនី",
     "addToFavorite": "បញ្ចូលទៅក្នុងបញ្ជីសម្គាល់",
     "amount": "ចំនួនផ្ទេរប្រាក់",
+    "bankAccount": "",
+    "bankName": "",
     "dateTime": "ថ្ងៃប្រតិបត្តិការ",
     "debitAmount": "ចំនួនប្រាក់ដកចេញ",
     "fees": "កម្រៃសេវា",
@@ -565,6 +568,8 @@
     "orderId": "លេខប្រតិបត្តិការ",
     "pAccount": "សូមបំពេញ",
     "pAmount": "សូមបំពេញ",
+    "pBankAccount": "",
+    "pBankName": "",
     "pName": "សូមបំពេញស្លាក",
     "pRemark": "ជម្រើស (២ទៅ៥០អក្សរ)",
     "paidAccount": "គណនីបង់ប្រាក់",
@@ -585,11 +590,12 @@
       "TRANSFER_WAIT_INCOME": "កំពុងផ្ទេរ",
       "TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់"
     },
-    "status": "ស្ថានភាពប្រតិបត្តិការ",
-    "toBakongBank": "ផ្ទេរប្រាក់ទៅធនាគារសមាជិក Bakong",
-    "toBakongWallet": "ផ្ទេរប្រាក់ទៅគណនី Bakong",
-    "toSunpay": "ផ្ទេរប្រាក់ទៅអតិថិជន Sunpay",
-    "toSunpayHintText": "ផ្ទេរប្រាក់ទៅគណនី Sunpay"
+    "status": "",
+    "toBakongBank": "",
+    "toBakongBankHintText": "",
+    "toBakongWallet": "",
+    "toSunpay": "",
+    "toSunpayHintText": ""
   },
   "user": {
     "account": "ID គណនី",

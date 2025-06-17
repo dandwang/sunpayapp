@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
@@ -37,8 +38,13 @@ mixin TransferMixin {
 
   Widget buildAccount({
     required String title,
-    String? account
-  }) => _AccountInput(title: title, initValue: account,);
+    String? account,
+    bool? needValidate
+  }) => _AccountInput(
+    title: title, 
+    initValue: account,
+    needValidate: needValidate ?? true,
+  );
 
   Widget buildCoinSwitcher({
     String? coin
@@ -105,9 +111,11 @@ class _AccountInput extends ConsumerStatefulWidget {
   const _AccountInput({ 
     required this.title,
     this.initValue,
+    this.needValidate = true,
   });
   final String title;
   final String? initValue;
+  final bool needValidate;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _AccountInputState();
@@ -117,6 +125,11 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
   Timer? timer;
 
   onAccountFetch(String accountId) {
+    if (!widget.needValidate) {
+      final user = TransferUser(id: accountId, isKyced: true);
+      ref.read(accountProvider(widget.initValue).notifier).setUser(user);
+      return;
+    }
     if (accountId.length < 9) {
       ref.invalidate(accountProvider(widget.initValue));
       return;
@@ -159,7 +172,10 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
       onChanged: (text) {
         ref.read(accountErrorProvider.notifier).set('');
         onAccountFetch(text);
-      }
+      },
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]'))
+      ],
     );
   }
 
@@ -327,7 +343,11 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   Widget build(BuildContext context) {
     ref.listen(
       amountProvider(widget.initAmount), 
-      (_, __) => onAmountAvailable(ref),
+      (_, __) {
+        if (widget.showCoinPicker) {
+          onAmountAvailable(ref);
+        }
+      },
     );
     final error = ref.watch(amountErrorProvider);
     if (widget.showCoinPicker) {
@@ -363,7 +383,10 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         onChanged: (text) {
           ref.read(amountErrorProvider.notifier).set('');
           ref.read(amountProvider(widget.initAmount).notifier).set(text);
-        }
+        },
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+        ],
       );
     }
     return TextInputView(
@@ -373,6 +396,9 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       onChanged: (text) {
         ref.read(amountProvider(widget.initAmount).notifier).set(text);
       },
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+      ],
     );
   }
 
@@ -458,6 +484,10 @@ class _Summary extends ConsumerStatefulWidget {
 
 class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
   fetchFees() async {
+    if (!widget.isSunpay) {
+      ref.read(feeProvider.notifier).set('0');
+      return;
+    }
     final amount = ref.read(amountProvider(widget.initAmount));
     if (amount == null || amount.isEmpty) {
       ref.invalidate(feeProvider);
@@ -484,13 +514,15 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
     });
     if (widget.isSunpay) {
       ref.listen(sunpayCoinProvider(widget.initCoin), (_, __) => fetchFees());
+    } else {
+      ref.listen(bakongCoinProvider(widget.initCoin), (_, __) => fetchFees());
     }
 
     String? currency;
     if (widget.isSunpay) {
-      currency = ref.read(sunpayCoinProvider(widget.initCoin)).value?.currencyCode;
+      currency = ref.watch(sunpayCoinProvider(widget.initCoin)).value?.currencyCode;
     } else {
-      currency = ref.read(bakongCoinProvider(widget.initCoin)).symbol;
+      currency = ref.watch(bakongCoinProvider(widget.initCoin)).symbol;
     }
     ref.listen(amountProvider(widget.initAmount), (_, __) => fetchFees());
     final fees = ref.watch(feeProvider);

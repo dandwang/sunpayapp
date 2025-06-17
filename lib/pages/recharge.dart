@@ -1,7 +1,9 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/providers/me.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -39,7 +41,7 @@ class RechargePage extends ConsumerWidget {
         child: Column(
           children: [
             _Header(),
-            _PhoneNumberInput(),
+            _PhoneNumberInput(value),
             _CoinSelector(),
             const SizedBox(height: 20,),
             _AmountSelector(data: value,),
@@ -108,18 +110,69 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _PhoneNumberInput extends ConsumerWidget with _Providers {
+class _PhoneNumberInput extends ConsumerStatefulWidget {
+  const _PhoneNumberInput(this.data);
+  final RechargeModel data;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _PhoneNumberInputState();
+}
+
+class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput> with _Providers {
+  final controller = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+    Future(() {
+      final me = ref.read(meProvider).valueOrNull;
+      controller.text = me?.phoneNumber ?? '';
+      ref.read(telNoProvider.notifier).set(controller.text);
+      isValidate(controller.text);
+    });
+  }
+
+  isValidate(String telNo) {
+    if (telNo.isEmpty) {
+      ref.read(errorProvider.notifier).set('');
+      return;
+    }
+    if (!telNo.startsWith('0') && telNo.length < 2) {
+      return;
+    }
+    if (telNo.startsWith('0') && telNo.length < 3) {
+      return;
+    }
+    final prefix = telNo.startsWith('0')
+      ? telNo.substring(0, 3)
+      : '0${telNo.substring(0, 2)}';
+    final products = widget.data.findProducts(prefix);
+    if (products != null && products.isNotEmpty) {
+      ref.read(errorProvider.notifier).set('');
+    } else {
+      ref.read(errorProvider.notifier).set('无效的号码');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final error = ref.watch(errorProvider);
     return TextInputView(
+      controller: controller,
       title: t.recharge.telNo,
       placeholder: t.recharge.pTelNo, 
       errorText: error.isEmpty ? null : error,
       maxLength: 10,
+      leading: const Text(
+        '  +855  ',
+        style: TextStyle(fontSize: 15, color: AppColors.grey8F,),
+      ),
       onChanged: (text) {
         ref.read(telNoProvider.notifier).set(text);
+        isValidate(text);
       },
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+      ],
     );
   }
 }

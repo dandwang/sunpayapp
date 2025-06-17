@@ -3,6 +3,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:intl/intl.dart';
+import 'package:sunpay/extensions/date_time.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/order.dart';
@@ -50,15 +51,31 @@ class TransferBank {
   TransferBank({
     required this.id,
     required this.name,
+    this.icon
   });
 
   final String name;
   final String id;
+  final String? icon;
+
+  factory TransferBank.bakong(Map object) {
+    return TransferBank(
+      id: object['institutionAccountShortCode'], 
+      name: object['institutionName'],
+      icon: object['institutionIconUrl']
+    );
+  }
 }
 
 /// 转账信息
+enum TransferMode {
+  sunpay,
+  bakongBank,
+  bakongWallet,
+}
 class TransferPreview {
   TransferPreview({
+    this.mode = TransferMode.sunpay,
     required this.user,
     required this.amount,
     required this.coin,
@@ -67,6 +84,7 @@ class TransferPreview {
     this.remark
   });
 
+  final TransferMode mode;
   final TransferUser user;
   final String amount;
   final String coin;
@@ -90,6 +108,8 @@ class TransferPaymentResult extends PaymentResult {
     this.coin,
     this.fees,
     this.payUser,
+    this.receiveUser,
+    this.receiveBank,
     this.remark,
     this.dateTime,
     this.stateType,
@@ -102,7 +122,9 @@ class TransferPaymentResult extends PaymentResult {
       amount: object['amount'],
       coin: object['currencyCode'],
       fees: object['feeAmount'],
-      payUser: object['payerUserCodeNew'],
+      payUser: object['payerUserCodeNew'] ?? object['payerUserCode'],
+      receiveUser: object['receiverUser'],
+      receiveBank: object['receiverBankName'],
       remark: object['remark'],
       dateTime: DateTime.fromMillisecondsSinceEpoch(object['completeTime'] ?? object['createTime']),
       stateType: object['type'],
@@ -122,6 +144,8 @@ class TransferPaymentResult extends PaymentResult {
   final String? amount;
   final String? fees;
   final String? payUser;
+  final String? receiveUser;
+  final String? receiveBank;
   final String? remark;
   final DateTime? dateTime;
   final String? stateType;
@@ -133,6 +157,8 @@ class TransferPaymentResult extends PaymentResult {
     return t.transfer.state['${stateType}_$state'];
   }
 
+  bool get isBankong => stateType == 'BAKONG_TRANSFER';
+
   @override
   List<LabelValue> listTiles() {
     return switch (status) {
@@ -141,9 +167,11 @@ class TransferPaymentResult extends PaymentResult {
       ],
       _ => [
         LabelValue(t.transfer.orderId, orderId),
-        LabelValue(t.transfer.status, stateText ?? '--'),
-        LabelValue(t.transfer.dateTime, DateFormat().format(dateTime!)),
         LabelValue(t.transfer.paidAccount, payUser ?? '--'),
+        if (isBankong)
+          LabelValue(t.transfer.receiveAccount, receiveBank ?? '--'),
+        if (isBankong)
+          LabelValue(t.transfer.receiveAccount, receiveUser ?? '--'),
         if (fees != null)
           LabelValue(t.transfer.amount, '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin')
         else
@@ -151,6 +179,7 @@ class TransferPaymentResult extends PaymentResult {
         if (fees != null)
           LabelValue(t.transfer.fees, '$fees $coin'),
         LabelValue(t.transfer.debitAmount, '$amount $coin'),
+        LabelValue(t.transfer.dateTime, dateTime!.formatted(week: false)),
         LabelValue(t.transfer.remark, remark ?? '--'),
       ],
     };
@@ -158,6 +187,12 @@ class TransferPaymentResult extends PaymentResult {
 
   @override
   Widget buildHeader() {
+    if (status == PaymentStatus.failed) {
+      return Text(
+        t.error.common.network,
+        style: const TextStyle().grey8F(),
+      );
+    }
     return SizedBox(
       height: 42,
       child: Row(

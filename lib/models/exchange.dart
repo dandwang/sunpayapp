@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:sunpay/extensions/date_time.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/order.dart';
@@ -250,7 +251,7 @@ class ExchangePaymentResult extends PaymentResult {
   @override
   List<LabelValue> listTiles() => [
     LabelValue(t.exchange.orderId, orderId),
-    LabelValue(t.exchange.transactionDate, DateFormat().format(dateTime ?? DateTime.now())),
+    LabelValue(t.exchange.transactionDate, dateTime?.formatted(week: false) ?? ''),
     LabelValue(t.exchange.taskId, billNo!),
     LabelValue(t.exchange.receivedAmount, '$inAmount $inCoin'),
     LabelValue(t.exchange.transferAmount, '$outAmount $outCoin'),
@@ -259,6 +260,12 @@ class ExchangePaymentResult extends PaymentResult {
 
   @override
   Widget buildHeader() {
+    if (status == PaymentStatus.failed) {
+      return Text(
+        t.error.common.network,
+        style: const TextStyle().grey8F(),
+      );
+    }
     final outView = SizedBox(
       height: 42,
       child: Row(

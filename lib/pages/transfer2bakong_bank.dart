@@ -1,6 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/extensions/text_style.dart';
+import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/providers/transfer.dart';
+import 'package:sunpay/providers/values.dart';
 
 import '../extensions/transfer_mixin.dart';
 import '../models/transfer.dart';
@@ -18,7 +23,7 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: const Text('Transfers'),
+        title: Text(t.transfer.self),
       ),
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -27,17 +32,20 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
           children: [
             buildHeader(
               assetName: 'transfer_bakong.png', 
-              title: 'Bakong Send to Local Banks',
+              title: t.transfer.toBakongBankHintText,
             ),
             const SizedBox(height: 10,),
             _SelectBank(),
             const SizedBox(height: 20,),
-            buildAccount(title: '对方银行账号'),
+            buildAccount(
+              title: t.transfer.bankAccount, 
+              needValidate: false,
+            ),
             buildCoinSwitcher(),
             const SizedBox(height: 15,),
             buildAmount(),
             buildRemark(),
-            buildFavorite(),
+            // buildFavorite(),
             const Divider(
               indent: 15,
               endIndent: 15,
@@ -56,17 +64,24 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
 
 class _SelectBank extends ConsumerWidget {
   onBankPick(WidgetRef ref) async {
-    showAppSheet(
+    final bank = await showAppSheet<TransferBank>(
       ref.context, 
+      isScrollControlled: false,
       builder: (_) => _BankSheetView()
     );
+    if (bank != null) {
+      ref.read(transferSelectedBankProvider.notifier).set(bank);
+    }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(getBakongBanksProvider, (_, __) {});
+    final bank = ref.watch(transferSelectedBankProvider);
     return SelectorView(
-      title: '对方银行',
-      placeholder: 'Select',
+      title: t.transfer.bankName,
+      placeholder: t.transfer.pBankName,
+      value: bank?.name,
       onTap: () => onBankPick(ref),
     );
   }
@@ -75,19 +90,22 @@ class _SelectBank extends ConsumerWidget {
 class _SubmitButton extends ConsumerWidget with TransferMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final bank = ref.watch(transferSelectedBankProvider);
     final account = ref.watch(accountProvider(null));
     final amount = ref.watch(amountProvider(null));
     final coin = ref.watch(bakongCoinProvider(null));
-    final disabled = account == null || amount == null;
+    final disabled = bank == null || account == null || amount == null;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(
-      label: 'Transfer', 
+      label: t.transfer.self, 
       state: state,
       onPressed: () {
         final data = TransferPreview(
+          mode: TransferMode.bakongBank,
           user: account!, 
           amount: amount!, 
-          coin: coin.symbol
+          coin: coin.symbol,
+          bank: bank
         );
         context.pushNamed(
           AppRoute.transferConfirm.name, 
@@ -101,17 +119,48 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
 class _BankSheetView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    const count = 3;
-    Widget child = Column(
-      mainAxisSize: MainAxisSize.min,
-      children: List.generate(count, (index) {
-        return _BankTile(
-          name: 'ABC Bank',
-          onTap: () {},
+    final keyword = ref.watch(stringValueProvider(StringValueClan.transferBank));
+    final banks = ref.watch(getBakongBanksProvider);
+    final listView = switch (banks) {
+      AsyncValue(isLoading: true) => const SizedBox(
+        height: 220,
+        child: Center(child: CupertinoActivityIndicator(),),
+      ),
+      AsyncData(:final value) => Builder(builder: (_) {
+        final banks = value.where((e) => e.name.contains(keyword)).toList();
+        return SingleChildScrollView(
+          child: Column(
+            children: List.generate(banks.length, (index) {
+              return _BankTile(
+                icon: banks[index].icon,
+                name: banks[index].name,
+                onTap: () {
+                  Navigator.of(context).pop(banks[index]);
+                },
+              );
+            }),
+          ),
         );
       }),
-    );
-    child = Column(
+      AsyncValue(:final error) => SizedBox(
+        height: 220,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('$error', style: const TextStyle().grey8F(),),
+            FilledButton.icon(
+              onPressed: () {
+                ref.invalidate(getBakongBanksProvider);
+              }, 
+              label: Text(t.common.reload),
+              icon: const Icon(Icons.refresh),
+            )
+          ],
+        ),
+      )
+    };
+
+    final child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         const SizedBox(height: 5,),
@@ -125,18 +174,20 @@ class _BankSheetView extends ConsumerWidget {
         ),
         ListTile(
           leading: Image.asset('assets/bank_card.png'),
-          title: const Text('Bank Name'),
+          title: Text(t.transfer.bankName),
         ),
         TextInputView(
-          placeholder: 'Search', 
+          placeholder: t.common.search, 
           leading: const Padding(
             padding: EdgeInsets.symmetric(horizontal: 8),
             child: Icon(Icons.search, color: AppColors.grey8F,),
           ),
-          onChanged: (text) {}
+          onChanged: (text) {
+            ref.read(stringValueProvider(StringValueClan.transferBank).notifier).set(text);
+          }
         ),
         const SizedBox(height: 10,),
-        child
+        Expanded(child: listView)
       ],
     );
 
@@ -155,20 +206,29 @@ class _BankSheetView extends ConsumerWidget {
 
 class _BankTile extends StatelessWidget {
   const _BankTile({ 
+    this.icon,
     required this.name,
     required this.onTap
   });
+  final String? icon;
   final String name;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    Widget leading;
+    if (icon != null && icon!.startsWith('http')) {
+      leading = Image.network(icon!);
+    } else {
+      leading = Image.asset('assets/bakong_bank_logo.png');
+    }
+    leading = SizedBox(width: 40, child: leading,);
     return Column(
       children: [
         ListTile(
           minTileHeight: 35,
           contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-          leading: Image.asset('assets/bakong_bank_logo.png'),
+          leading: leading,
           title: Text(name),
           onTap: onTap,
         ),

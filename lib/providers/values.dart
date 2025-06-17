@@ -52,6 +52,7 @@ enum StringValueClan {
   countryCodeOnVerifyNewPhoneNumber,
   nameError,
   passwordError,
+  transferBank,
 }
 
 enum IntValueClan { general, cardType, refreshHome }

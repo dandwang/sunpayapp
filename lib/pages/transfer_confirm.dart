@@ -146,7 +146,7 @@ class _BottomView extends _Widget {
       children: [
         if (data.bank?.name != null)
           Text(
-            '银行名称-可能没有', 
+            data.bank!.name, 
             style: textTheme.bodyMedium?.copyWith(
               color: AppColors.grey8F,
             ),
@@ -197,6 +197,18 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   final TransferPreview data;
 
   onSubmit(WidgetRef ref) async {
+    switch (data.mode) {
+      case TransferMode.sunpay:
+        onSubmitSunpay(ref);
+        break;
+      case TransferMode.bakongBank:
+        onSumbitBakongBank(ref);
+        break;
+      default:
+    }
+  }
+
+  onSubmitSunpay(WidgetRef ref) async {
     try {
       final options = {
         'amount': data.amount,
@@ -232,6 +244,58 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             order['clientSign'] = cryptoObj.sign(order['clientSign']);
             await ref.read(payTransferOrderProvider(order).future);
             final result = await ref.read(getTransferOrderProvider(order['transferCode']).future);
+            return result;
+          } catch (e) {
+            showErrorToast(e);
+            return TransferPaymentResult.failed(orderId ?? data.user.id);
+          }
+        }
+      );
+    } catch (e) {
+      showErrorToast(e);
+      ref.read(loadingProvider.notifier).set(false);
+    }
+  }
+
+  onSumbitBakongBank(WidgetRef ref) async {
+    try {
+      final options = {
+        'amount': data.amount,
+        'fee': data.fees,
+        'currency': data.coin,
+        'receiverBankParticipantCode': data.bank!.id,
+        'receiverBankName': data.bank!.name,
+        'remark': data.remark,
+        'receiverAccountId': data.user.id,
+        'receiverAccountNo': data.user.id,
+        'receiverUser': data.user.id,
+      };
+      ref.read(loadingProvider.notifier).set(true);
+      var order = await ref.read(createTransfer2BakongBankOrderProvider(options).future);
+      ref.read(loadingProvider.notifier).set(false);
+      final pinCode = await showPinCodeVerify(
+        ref.context,
+        contentView: TransferPinCodeContentView(data: data),
+      );
+      if (pinCode == null) {
+        return;
+      }
+      showPaymentProcess(
+        context: ref.context, 
+        accountId: data.user.id, 
+        asyncPayment: () async {
+          String? orderId = order['bakongNo'];
+          try {
+            order = {
+              'clientSign': order['clientSign'],
+              'payPassword': pinCode,
+              'bakongNo': order['bakongNo']
+            };
+            final cryptoObj = PayCrypto();
+            await ref.read(guardSafeProvider(cryptoObj).future);
+            order['clientSign'] = cryptoObj.sign(order['clientSign']);
+            await ref.read(payTransfer2BakongBankOrderProvider(order).future);
+            final result = await ref.read(getTransferOrderProvider(order['bakongNo']).future);
             return result;
           } catch (e) {
             showErrorToast(e);

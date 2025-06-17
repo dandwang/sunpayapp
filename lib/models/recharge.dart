@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
+import 'package:sunpay/extensions/date_time.dart';
 import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/order.dart';
@@ -95,7 +96,7 @@ class RechargeResult extends PaymentResult {
       _ => [
         LabelValue(t.recharge.orderId, orderId),
         LabelValue(t.recharge.taskId, billNo!),
-        LabelValue(t.recharge.date, DateFormat().format(dateTime!)),
+        LabelValue(t.recharge.date, dateTime!.formatted(week: false)),
         LabelValue(t.recharge.telNo, tel!),
         LabelValue(t.recharge.amount, '$amount $coin'),
         LabelValue(t.recharge.payAmount, '$payAmount $payCoin'),
