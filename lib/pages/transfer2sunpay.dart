@@ -42,7 +42,7 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
               title: t.transfer.account, 
               account: account,
             ),
-            buildAmount(amount: amount, coin: coin, showCoinPicker: true),
+            buildAmount(amount: amount, coin: coin,),
             buildRemark(),
             buildSummary(
               initAccount: account, 

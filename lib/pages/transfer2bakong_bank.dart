@@ -1,7 +1,10 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/providers/apis.dart';
+import 'package:sunpay/utils/overlays.dart';
 
 import '../extensions/text_style.dart';
 import '../extensions/transfer_mixin.dart';
@@ -39,11 +42,11 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
             const SizedBox(height: 20,),
             buildAccount(
               title: t.transfer.bankAccount, 
-              needValidate: false,
+              mode: TransferMode.bakongBank,
             ),
             buildCoinSwitcher(),
             const SizedBox(height: 15,),
-            buildAmount(),
+            buildAmount(mode: TransferMode.bakongBank,),
             buildRemark(),
             // buildFavorite(),
             const Divider(
@@ -88,29 +91,51 @@ class _SelectBank extends ConsumerWidget {
 }
 
 class _SubmitButton extends ConsumerWidget with TransferMixin {
+
+  onSubmit(
+    WidgetRef ref,
+    String amount,
+    String coin,
+    TransferUser account,
+    TransferBank bank,
+  ) async {
+    try {
+      ref.read(loadingProvider.notifier).set(true);
+      final balance = await ref.read(apiGetBalanceProvider(coin).future);
+      ref.read(loadingProvider.notifier).set(false);
+      if (Decimal.parse(amount) > Decimal.parse(balance)) {
+        ref.read(amountErrorProvider.notifier).set(t.transfer.bankAccount);
+        return;
+      }
+
+      final data = TransferPreview(
+        mode: TransferMode.bakongBank,
+        user: account,
+        amount: amount,
+        coin: coin,
+        bank: bank,
+        remark: ref.read(remarkProvider),
+      );
+      ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
+    } catch (_) {
+      ref.read(loadingProvider.notifier).set(false);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bank = ref.watch(transferSelectedBankProvider);
     final account = ref.watch(accountProvider(null));
     final amount = ref.watch(amountProvider(null));
     final coin = ref.watch(bakongCoinProvider(null));
+    final loading = ref.watch(loadingProvider);
     final disabled = bank == null || account == null || amount == null;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(
       label: t.transfer.self, 
-      state: state,
+      state: loading ? ButtonState.loading : state,
       onPressed: () {
-        final data = TransferPreview(
-          mode: TransferMode.bakongBank,
-          user: account!, 
-          amount: amount!, 
-          coin: coin.symbol,
-          bank: bank
-        );
-        context.pushNamed(
-          AppRoute.transferConfirm.name, 
-          extra: data,
-        );
+        onSubmit(ref, amount!, coin.symbol, account!, bank!);
       },
     );
   }

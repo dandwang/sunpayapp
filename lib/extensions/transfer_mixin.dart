@@ -8,6 +8,7 @@ import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/coin.dart';
 import 'package:sunpay/models/transfer.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/transfer.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -29,6 +30,7 @@ mixin TransferMixin {
   InputProvider get remarkProvider => inputProvider(InputClan.remark);
   InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
   BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.transferLoading);
 
   /// Widgets
   Widget buildHeader({
@@ -39,11 +41,11 @@ mixin TransferMixin {
   Widget buildAccount({
     required String title,
     String? account,
-    bool? needValidate
+    TransferMode mode = TransferMode.sunpay,
   }) => _AccountInput(
     title: title, 
     initValue: account,
-    needValidate: needValidate ?? true,
+    mode: mode,
   );
 
   Widget buildCoinSwitcher({
@@ -53,8 +55,12 @@ mixin TransferMixin {
   Widget buildAmount({
     String? amount,
     String? coin,
-    bool showCoinPicker = false,
-  }) => _AmountInput(initAmount: amount, initCoin: coin, showCoinPicker: showCoinPicker,);
+    TransferMode mode = TransferMode.sunpay,
+  }) => _AmountInput(
+    initAmount: amount, 
+    initCoin: coin, 
+    mode: mode,
+  );
 
   Widget buildRemark() => _RemarkInput();
 
@@ -111,11 +117,11 @@ class _AccountInput extends ConsumerStatefulWidget {
   const _AccountInput({ 
     required this.title,
     this.initValue,
-    this.needValidate = true,
+    this.mode = TransferMode.sunpay,
   });
   final String title;
   final String? initValue;
-  final bool needValidate;
+  final TransferMode mode;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _AccountInputState();
@@ -125,7 +131,7 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
   Timer? timer;
 
   onAccountFetch(String accountId) {
-    if (!widget.needValidate) {
+    if (widget.mode == TransferMode.bakongBank) {
       final user = TransferUser(id: accountId, isKyced: true);
       ref.read(accountProvider(widget.initValue).notifier).setUser(user);
       return;
@@ -158,11 +164,20 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
     ref.listen(accountProvider(widget.initValue), (_, __) {});
     final error = ref.watch(accountErrorProvider);
     final loading = ref.watch(accountLoadingProvider);
+    final regExp = switch (widget.mode) {
+      TransferMode.sunpay => RegExp(r'[a-zA-Z0-9]'),
+      _ => RegExp(r'[0-9]'),
+    };
+    final maxLength = switch (widget.mode) {
+      TransferMode.sunpay => null,
+      _ => 24,
+    };
     return TextInputView(
       title: widget.title,
       placeholder: t.transfer.pAccount, 
       readOnly: widget.initValue != null && widget.initValue!.isNotEmpty,
       errorText: error.isEmpty ? null : error,
+      maxLength: maxLength,
       trailing: loading
         ? const Padding(
             padding: EdgeInsets.only(right: 15),
@@ -174,7 +189,7 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
         onAccountFetch(text);
       },
       inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]'))
+        FilteringTextInputFormatter.allow(regExp)
       ],
     );
   }
@@ -279,11 +294,11 @@ class _AmountInput extends ConsumerStatefulWidget {
   const _AmountInput({ 
     this.initAmount,
     this.initCoin,
-    this.showCoinPicker = false,
+    required this.mode,
   });
   final String? initAmount;
   final String? initCoin;
-  final bool showCoinPicker;
+  final TransferMode mode;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _AmountInputState();
@@ -324,17 +339,22 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       if (decimalAmount == null) {
         return;
       }
-      final coin = ref.read(sunpayCoinProvider(widget.initCoin)).value;
-      if (coin == null) {
-        return;
-      }
-      if (coin.transferMin != null && decimalAmount < Decimal.parse(coin.transferMin!)) {
-        ref.read(amountErrorProvider.notifier).set('${t.transfer.minAmount} ${coin.transferMin} ${coin.currencyCode}');
-        return;
-      }
-      if (coin.transferMax != null && decimalAmount > Decimal.parse(coin.transferMax!)) {
-        ref.read(amountErrorProvider.notifier).set('${t.transfer.maxAmount} ${coin.transferMax} ${coin.currencyCode}');
-        return;
+      switch (widget.mode) {
+        case TransferMode.sunpay:
+          final coinConfig = ref.read(sunpayCoinProvider(widget.initCoin)).value;
+          if (coinConfig == null) {
+            return;
+          }
+          if (coinConfig.transferMin != null && decimalAmount < Decimal.parse(coinConfig.transferMin!)) {
+            ref.read(amountErrorProvider.notifier).set('${t.transfer.minAmount} ${coinConfig.transferMin} ${coinConfig.currencyCode}');
+            return;
+          }
+          if (coinConfig.transferMax != null && decimalAmount > Decimal.parse(coinConfig.transferMax!)) {
+            ref.read(amountErrorProvider.notifier).set('${t.transfer.maxAmount} ${coinConfig.transferMax} ${coinConfig.currencyCode}');
+            return;
+          }
+          break;
+        default:
       }
     });
   }
@@ -343,22 +363,20 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   Widget build(BuildContext context) {
     ref.listen(
       amountProvider(widget.initAmount), 
-      (_, __) {
-        if (widget.showCoinPicker) {
-          onAmountAvailable(ref);
-        }
-      },
+      (_, __) => onAmountAvailable(ref),
     );
     final error = ref.watch(amountErrorProvider);
-    if (widget.showCoinPicker) {
-      final coin = ref.watch(sunpayCoinProvider(widget.initCoin));
-      final placeholder = switch (coin) {
+    final placeholder = switch (widget.mode) {
+      TransferMode.sunpay => switch(ref.watch(sunpayCoinProvider(widget.initCoin))) {
         AsyncData(:final value) => value.transferMin == null
           ? t.transfer.pAmount
           : '${value.transferMin} ~ ${value.transferMax}',
         _ => t.transfer.pAmount,
-      };
-      final trailing = switch (coin) {
+      },
+      _ => t.transfer.pAmount,
+    };
+    final trailingWidget = switch (widget.mode) {
+      TransferMode.sunpay => switch(ref.watch(sunpayCoinProvider(widget.initCoin))) {
         AsyncValue(isLoading: true) => const Padding(
           padding: EdgeInsets.only(right: 10),
           child: CupertinoActivityIndicator(radius: 8,),
@@ -373,32 +391,20 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           }, 
           icon: const Icon(Icons.refresh, color: AppColors.grey8F,),
         )
-      };
-      return TextInputView(
-        title: t.transfer.amount,
-        placeholder: placeholder, 
-        readOnly: widget.initAmount != null && widget.initAmount!.isNotEmpty,
-        errorText: error.isEmpty ? null : error,
-        trailing: trailing,
-        onChanged: (text) {
-          ref.read(amountErrorProvider.notifier).set('');
-          ref.read(amountProvider(widget.initAmount).notifier).set(text);
-        },
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-        ],
-      );
-    }
+      },
+      _ => null,
+    };
     return TextInputView(
       title: t.transfer.amount,
-      placeholder: t.transfer.pAmount,
+      placeholder: placeholder,
       readOnly: widget.initAmount != null && widget.initAmount!.isNotEmpty,
+      errorText: error.isEmpty ? null : error,
+      trailing: trailingWidget,
       onChanged: (text) {
+        ref.read(amountErrorProvider.notifier).set('');
         ref.read(amountProvider(widget.initAmount).notifier).set(text);
       },
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-      ],
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
     );
   }
 

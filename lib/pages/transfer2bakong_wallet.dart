@@ -31,7 +31,7 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
             buildAccount(title: 'Bakong账户'),
             buildCoinSwitcher(),
             const SizedBox(height: 15,),
-            buildAmount(),
+            buildAmount(mode: TransferMode.bakongWallet,),
             buildRemark(),
             buildFavorite(),
             const SizedBox(height: 10,),
