@@ -145,7 +145,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 AppText(
-                  me.account ?? User.noAccount,
+                  me.displayedAccount,
                   color: AppColors.text2,
                   fontSize: 10,
                   weight: AppFontWeight.bold,

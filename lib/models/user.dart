@@ -1,10 +1,16 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:sunpay/common/extensions/string.dart';
 import 'package:sunpay/extensions/string.dart';
 
 part 'user.freezed.dart';
 part 'user.g.dart';
 
-enum UserOperation { exchange, transfer, transferBakongBank, transferBakongWallet }
+enum UserOperation {
+  exchange,
+  transfer,
+  transferBakongBank,
+  transferBakongWallet,
+}
 
 @freezed
 abstract class User with _$User {
@@ -12,7 +18,7 @@ abstract class User with _$User {
 
   const factory User({
     required String xoneId,
-    @JsonKey(name: 'accountNo') String? account,
+    @JsonKey(name: 'accountNo') required String account,
     @JsonKey(name: 'mobileArea') required String countryCode,
     @JsonKey(name: 'mobileNo') required String phoneNumber,
     @JsonKey(name: 'userName') required String nickname,
@@ -25,6 +31,7 @@ abstract class User with _$User {
   static const noAccount = '000 000 000';
   static const dummy = User(
     xoneId: '',
+    account: '000000000',
     countryCode: '',
     phoneNumber: '',
     nickname: '',
@@ -34,6 +41,8 @@ abstract class User with _$User {
 
   bool get isRegisteredUser => xoneId.isNotEmpty;
   bool get isKYCed => kycLevel > 0;
+
+  String get displayedAccount => account.grouped(3).join(' ');
 
   String get countryPhoneNumber {
     return '+$countryCode $phoneNumber';
@@ -58,13 +67,15 @@ abstract class User with _$User {
     return false;
   }
 
-  bool _canOperate(UserOperation operation, KycPermission kycPermission) =>
-      switch (operation) {
-        UserOperation.exchange => kycPermission.exchange,
-        UserOperation.transfer => kycPermission.transfer,
-        UserOperation.transferBakongBank => kycPermission.transferBakongBank,
-        UserOperation.transferBakongWallet => kycPermission.transferBakongWallet,
-      };
+  bool _canOperate(
+    UserOperation operation,
+    KycPermission kycPermission,
+  ) => switch (operation) {
+    UserOperation.exchange => kycPermission.exchange,
+    UserOperation.transfer => kycPermission.transfer,
+    UserOperation.transferBakongBank => kycPermission.transferBakongBank,
+    UserOperation.transferBakongWallet => kycPermission.transferBakongWallet,
+  };
 }
 
 @freezed

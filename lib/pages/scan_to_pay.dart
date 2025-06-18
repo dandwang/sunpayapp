@@ -172,7 +172,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
               children: [
                 AppText(t.finance.payFrom, color: AppColors.hintText),
                 const SizedBox(width: 8),
-                Text(me?.account ?? User.noAccount),
+                Text(me?.displayedAccount ?? User.noAccount),
               ],
             ),
           ),

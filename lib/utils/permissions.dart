@@ -27,7 +27,7 @@ Future<bool> checkKycPermission(
   return false;
 }
 
-bool isUserPermissionReady(User? me, Permissions? permissions) {
+bool checkIfUserPermissionReady(User? me, Permissions? permissions) {
   if (me == null) {
     showToast(t.error.common.network);
     return false;

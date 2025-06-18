@@ -209,7 +209,7 @@ class _ReceiveTo extends ConsumerWidget {
         children: [
           const WidgetSpan(child: SizedBox(width: 4)),
           TextSpan(
-            text: me?.account ?? User.noAccount,
+            text: me?.displayedAccount ?? User.noAccount,
             style: makeTextStyle(color: AppColors.primary),
           ),
         ],

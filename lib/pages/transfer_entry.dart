@@ -31,7 +31,7 @@ class TransferEntryPage extends ConsumerWidget {
             title: 'Sunpay 账户',
             subtitle: t.transfer.toSunpay,
             onTap: () async {
-              final isReady = isUserPermissionReady(me, permissions);
+              final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
               final passed = await checkKycPermission(
                 context,
@@ -48,7 +48,7 @@ class TransferEntryPage extends ConsumerWidget {
             title: 'Bakong 银行',
             subtitle: t.transfer.toBakongBank,
             onTap: () async {
-              final isReady = isUserPermissionReady(me, permissions);
+              final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
               final passed = await checkKycPermission(
                 context,
@@ -65,7 +65,7 @@ class TransferEntryPage extends ConsumerWidget {
             title: 'Bakong 钱包',
             subtitle: t.transfer.toBakongWallet,
             onTap: () async {
-              final isReady = isUserPermissionReady(me, permissions);
+              final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
               final passed = await checkKycPermission(
                 context,

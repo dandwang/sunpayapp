@@ -125,7 +125,7 @@ class _CenterButton extends ConsumerWidget {
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
     return IconButton(
       onPressed: () async {
-        final isReady = isUserPermissionReady(me, permissions);
+        final isReady = checkIfUserPermissionReady(me, permissions);
         if (!isReady) return;
         if (!permissions!.bakongEgress) {
           showAppDialog(

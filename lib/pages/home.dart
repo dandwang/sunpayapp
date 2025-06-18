@@ -115,7 +115,7 @@ class _Asset extends ConsumerWidget {
                   Row(
                     children: [
                       AppText(
-                        me?.account ?? User.noAccount,
+                        me?.displayedAccount ?? User.noAccount,
                         color: Colors.white.withAlpha(204),
                         size: AppFontSize.medium,
                         weight: AppFontWeight.semiBold,
@@ -219,7 +219,7 @@ class _MainButtons extends ConsumerWidget {
             labelString: 'KHQR',
             spacing: _spacing,
             onPressed: () async {
-              final isReady = isUserPermissionReady(me, permissions);
+              final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
               if (!permissions!.bakongIngress) {
                 showAppDialog(
@@ -245,7 +245,7 @@ class _MainButtons extends ConsumerWidget {
             labelString: t.exchange.self,
             spacing: _spacing,
             onPressed: () async {
-              final isReady = isUserPermissionReady(me, permissions);
+              final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
               final passed = await checkKycPermission(
                 context,

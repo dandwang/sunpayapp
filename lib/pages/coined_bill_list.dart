@@ -43,7 +43,7 @@ class CoinedBillListPage extends ConsumerWidget {
                 alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: AppText(
-                  me?.account ?? User.noAccount,
+                  me?.displayedAccount ?? User.noAccount,
                   color: Colors.white,
                 ),
               ),
