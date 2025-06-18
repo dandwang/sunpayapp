@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/providers/me.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -11,6 +10,7 @@ import '../models/recharge.dart';
 import '../pages/payment_process.dart';
 import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
+import '../providers/me.dart';
 import '../providers/pay_crypto.dart';
 import '../providers/recharge.dart';
 import '../providers/values.dart';
