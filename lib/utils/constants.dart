@@ -1,6 +1,5 @@
 const appName = 'SunPay';
 const appPackageName = 'com.demo.app.sunpay';
-const appUriScheme = 'sunpay://';
 
 const isSunpay = String.fromEnvironment('APP') != 'LantonPay';
 
