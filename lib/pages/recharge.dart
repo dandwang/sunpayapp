@@ -280,42 +280,42 @@ class _AmountSelector extends ConsumerWidget with _Providers {
 }
 
 /// Favorite
-class _AddToFavorite extends ConsumerWidget with _Providers {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final textStyle = Theme.of(context).textTheme.bodyMedium;
-    final added = ref.watch(isFavoriteProvider);
-    if (added) {
-      ref.listen(favoriteRemarkProvider, (_, __) {});
-    }
-    return Container(
-      height: 44,
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          if (added)
-            Expanded(
-              child: TextInputView(
-                margin: const EdgeInsets.only(right: 15),
-                placeholder: t.recharge.pName, 
-                ignoreError: true,
-                onChanged: (text) {},
-              ),
-            )
-          else
-            Text(t.recharge.addToFavorite, style: textStyle,),
-          CupertinoSwitch(
-            value: added, 
-            onChanged: (_) {
-              ref.read(isFavoriteProvider.notifier).set(!added);
-            }
-          ),
-        ],
-      ),
-    );
-  }
-}
+// class _AddToFavorite extends ConsumerWidget with _Providers {
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) {
+//     final textStyle = Theme.of(context).textTheme.bodyMedium;
+//     final added = ref.watch(isFavoriteProvider);
+//     if (added) {
+//       ref.listen(favoriteRemarkProvider, (_, __) {});
+//     }
+//     return Container(
+//       height: 44,
+//       padding: const EdgeInsets.symmetric(horizontal: 15),
+//       child: Row(
+//         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//         children: [
+//           if (added)
+//             Expanded(
+//               child: TextInputView(
+//                 margin: const EdgeInsets.only(right: 15),
+//                 placeholder: t.recharge.pName, 
+//                 ignoreError: true,
+//                 onChanged: (text) {},
+//               ),
+//             )
+//           else
+//             Text(t.recharge.addToFavorite, style: textStyle,),
+//           CupertinoSwitch(
+//             value: added, 
+//             onChanged: (_) {
+//               ref.read(isFavoriteProvider.notifier).set(!added);
+//             }
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 
 /// Summary
 class _Summary extends ConsumerWidget with _Providers {
