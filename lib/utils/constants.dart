@@ -1,8 +1,6 @@
 const appName = 'SunPay';
-const appPackageName = 'com.sunpay.app';
-
-// const server = 'https://dev-7pay-h5-docs.paiops.com';
-const server = 'https://uat-7pay-h5-docs.paiops.com';
+const appPackageName = 'com.demo.app.sunpay';
+const appUriScheme = 'sunpay://';
 
 enum SupportedLanguageCode {
   zh,
