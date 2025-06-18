@@ -1,9 +1,9 @@
 {
   "app": {
-    "version": ""
+    "version": "Current Version"
   },
   "bill": {
-    "detail": "",
+    "detail": "Bill Details",
     "self": "Bills",
     "status(map)": {
       "bill_ap_recharge_exception": "Recharge failed",
@@ -264,29 +264,29 @@
     "self": "Cards"
   },
   "common": {
-    "blankContent": "",
-    "cancel": "",
-    "comingSoon": "",
+    "blankContent": "No Content",
+    "cancel": "Cancel",
+    "comingSoon": "Coming Soon",
     "confirm": "Confirm",
     "contactUs": "Contact Us",
     "done": "Done",
-    "download": "",
+    "download": "Download",
     "next": "Next",
     "ok": "OK",
     "option": "Option",
     "reload": "Reload",
-    "remark": "",
-    "repeat": "",
-    "retry": "",
-    "save": "",
-    "scan": "",
+    "remark": "Remark",
+    "repeat": "Repeat",
+    "retry": "Retry",
+    "save": "Save",
+    "scan": "Scan",
     "search": "Search",
     "select": "Select",
-    "share": "",
+    "share": "Share",
     "submit": "Submit",
     "summary": "Summary",
-    "tips": "",
-    "upload": "",
+    "tips": "Tips",
+    "upload": "Upload",
     "xxxFailed": "$xxx Failed",
     "xxxSucceeded": "$xxx Succeeded"
   },
@@ -296,109 +296,109 @@
   "customerService": {
     "call": "Call Us",
     "chat": "Support Chat",
-    "self": ""
+    "self": "Customer Service"
   },
   "error": {
     "common": {
-      "network": ""
+      "network": "Network Error"
     },
     "password": {
-      "length": "",
-      "mismatch": ""
+      "length": "Password must be at least 8 characters",
+      "mismatch": "Passwords do not match"
     }
   },
   "exchange": {
-    "balance": "",
-    "debitAmount": "",
-    "fromCoin": "",
-    "hintText": "",
-    "lessBalance": "",
-    "limitAmount": "",
-    "loss": "",
-    "obtain": "",
-    "orderId": "",
-    "pAmount": "",
-    "rate": "",
-    "receivedAmount": "",
-    "selectCoin": "",
+    "balance": "Balance",
+    "debitAmount": "Debit Amount",
+    "fromCoin": "Payment Currency",
+    "hintText": "You are making a currency exchange",
+    "lessBalance": "Insufficient balance in payment currency",
+    "limitAmount": "Limit",
+    "loss": "Payment",
+    "obtain": "Receive",
+    "orderId": "Transaction ID",
+    "pAmount": "Enter Amount",
+    "rate": "Exchange Rate",
+    "receivedAmount": "Purchase Amount",
+    "selectCoin": "Select Currency",
     "self": "Exchange",
-    "taskId": "",
-    "toCoin": "",
-    "transactionDate": "",
-    "transferAmount": ""
+    "taskId": "Bill No.",
+    "toCoin": "Purchase Currency",
+    "transactionDate": "Transaction Date",
+    "transferAmount": "Payment Amount"
   },
   "favorite": {
     "self": "Favorites"
   },
   "finance": {
     "asset": {
-      "convertedBalance": "",
-      "self": ""
+      "convertedBalance": "Equivalent Balance (USD)",
+      "self": "Assets"
     },
-    "balance": "",
-    "inputAmount": "",
-    "payFrom": "",
-    "payNow": "",
-    "scanToPay": "",
-    "selectCoin": "",
-    "setAmount": "",
-    "setCoin": "",
-    "unavailableFunction": ""
+    "balance": "Balance",
+    "inputAmount": "Enter Amount",
+    "payFrom": "Payment Account",
+    "payNow": "Pay Now",
+    "scanToPay": "Scan to Pay",
+    "selectCoin": "Select Currency",
+    "setAmount": "Set Amount",
+    "setCoin": "Select Coin",
+    "unavailableFunction": "This Function is Unavailable"
   },
   "forgetPassword": {
-    "notExist": "",
+    "notExist": "Phone Number Not Registered",
     "pPhoneNumber": "Enter phone number",
     "phoneNumber": "Phone Number",
     "title": "Input your phone number"
   },
   "home": {
-    "recharge": "",
+    "recharge": "You can top up your mobile.",
     "self": "Home",
-    "service": ""
+    "service": "Services"
   },
   "kyc": {
-    "benefit": "",
-    "benefitComparsion": "",
+    "benefit": "Benefits",
+    "benefitComparsion": "Verified Benefits Comparison",
     "benefits": {
-      "bkBank": "",
-      "bkWallet": "",
-      "charge": "",
-      "exchange": "",
-      "transfer": ""
+      "bkBank": "Bakong Bank Transfer",
+      "bkWallet": "Bakong Wallet Transfer",
+      "charge": "Mobile Top-up",
+      "exchange": "Currency Exchange",
+      "transfer": "Sunpay Transfer"
     },
-    "cardNumber": "",
-    "cardType": "",
-    "completeSelf": "",
-    "completeSelfHintText": "",
-    "firstName": "",
-    "gallery": "",
-    "hintText": "Completing KYC security verification is crucial for the security of your account. Through KYC verification, you can authenticate your identity, enhance the security of your account, and gain access to more services and features of the PAI wallet. If your TELEGRAM account is lost or encounters any issues, your KYC verification information will also assist you in quickly restoring access to your PA wallet account and funds. We recommend that you complete KYC verification as soon as possible to enjoy a safer and more convenient payment experience",
-    "idCard": "",
-    "lastName": "",
-    "limit": "",
-    "limitSize": "$size",
-    "pCardNo": "",
-    "pCardType": "",
-    "pFirstName": "",
-    "pLastName": "",
-    "passport": "",
-    "reauth": "",
-    "safeTitle": "",
+    "cardNumber": "ID Number",
+    "cardType": "ID Type",
+    "completeSelf": "Complete Identity Verification",
+    "completeSelfHintText": "Unlock Full Features & Secure Your Account",
+    "firstName": "Name",
+    "gallery": "Upload from Gallery",
+    "hintText": "Completing KYC security verification is crucial for the security of your account. Through KYC verification, you can authenticate your identity, enhance the security of your account, and gain access to more services and features of the PAI wallet. If your TELEGRAM account is lost or encounters any issues, your KYC verification information will also assist you in quickly restoring access to your PAI wallet account and funds. We recommend that you complete KYC verification as soon as possible to enjoy a safer and more convenient payment experience",
+    "idCard": "ID Card",
+    "lastName": "Surname",
+    "limit": "1. Image size must not exceed 10MB.  \n2. Supported formats: JPG, JPEG, PNG, BMP, HEIC, WebP.  \n3. The ID number must match the number shown in the ID photo.  \n4. The ID image must be complete and clearly visible.",
+    "limitSize": "Image size must not exceed $size",
+    "pCardNo": "Please enter your ID number",
+    "pCardType": "Please select an ID type",
+    "pFirstName": "Please enter your first name",
+    "pLastName": "Please enter your surname",
+    "passport": "Passport",
+    "reauth": "Reverify",
+    "safeTitle": "KYC Verification",
     "status": {
-      "audit": "",
-      "failed": "",
-      "granted": "",
-      "none": "",
-      "succeed": ""
+      "audit": "Under Review",
+      "failed": "Verification Failed",
+      "granted": "Verified",
+      "none": "Not Verified",
+      "succeed": "Verification Successful"
     },
-    "statusText": "",
-    "takePhoto": "",
+    "statusText": "Verification Status",
+    "takePhoto": "Take Photo",
     "title": "KYC Audit",
-    "uploadIdFrontHintText": "",
-    "uploadIdRearHintText": "",
-    "uploadIdTitle": "",
-    "uploadPassportHintText": "",
-    "uploadPassportTitle": ""
+    "uploadIdFrontHintText": "Upload or Take Front Side of ID Card",
+    "uploadIdRearHintText": "Upload or Take Back Side of ID Card",
+    "uploadIdTitle": "Please upload both sides of your ID card",
+    "uploadPassportHintText": "Upload or Take Passport Page",
+    "uploadPassportTitle": "Please upload your passport"
   },
   "languageSettings": {
     "en": "English",
@@ -417,43 +417,43 @@
     "settings": "Settings"
   },
   "password": {
-    "anew": "",
-    "change": "",
-    "changeSucceeded": "",
-    "confirm": "",
-    "current": "",
-    "forget": "",
-    "newHint": "",
-    "verify": ""
+    "anew": "New Login Password",
+    "change": "Change Login Password",
+    "changeSucceeded": "Password changed successfully. Please log in with your new password.",
+    "confirm": "Confirm Password Again",
+    "current": "Current Login Password",
+    "forget": "Forgot Password?",
+    "newHint": "Please set a new login password (min. 8 characters)",
+    "verify": "Verify Login Password"
   },
   "paymentProcess": {
-    "backHome": ""
+    "backHome": "Back to Home"
   },
   "paymentResult": {
-    "failed": "",
-    "processing": "",
-    "succeed": ""
+    "failed": "Failed",
+    "processing": "Processing",
+    "succeed": "Successful"
   },
   "phone": {
-    "anew": "",
-    "bound": "",
-    "change": "",
-    "changeHint": "",
-    "changeSucceeded": "",
-    "current": "",
-    "self": "",
-    "verify": ""
+    "anew": "New Phone Number",
+    "bound": "Linked Phone Number",
+    "change": "Change Phone Number",
+    "changeHint": "Please set a new login password (min. 8 characters).",
+    "changeSucceeded": "Phone number updated successfully. Please log in with the new number.",
+    "current": "Current Phone Number",
+    "self": "Phone",
+    "verify": "Verify Phone Number"
   },
   "pin": {
     "authTime": {
-      "first": "",
-      "second": "",
-      "self": "",
-      "set": "",
-      "third": ""
+      "first": "1 Minute",
+      "second": "2 Minutes",
+      "self": "Lock Interval",
+      "set": "Auto-Lock Time After Background",
+      "third": "3 Minutes"
     },
-    "change": "",
-    "verify": ""
+    "change": "Change PIN Code",
+    "verify": "Verify PIN Code"
   },
   "pinCodeTwice": {
     "confirmTitle": "Confirm PIN Code",
@@ -464,48 +464,48 @@
     "titleForUpdate": "New PIN Code"
   },
   "pinCodeVerify": {
-    "hintText": "",
-    "lockedHintText": "",
-    "title": ""
+    "hintText": "Please enter your 6-digit PIN code",
+    "lockedHintText": "PIN code is locked. Please...",
+    "title": "PIN Code"
   },
   "pinCoderVerify": {
     "hintText": "Please enter a 6-digit PIN code",
-    "lockedHintText": "",
+    "lockedHintText": "Your PIN code is locked. Please try again later.",
     "title": "PIN Code"
   },
   "receiveQrcode": {
-    "hint": "",
-    "payeeAccount": "",
-    "slogon": ""
+    "hint": "Use this QR code to receive payment",
+    "payeeAccount": "Recipient Account",
+    "slogon": "Scan · Pay · Done"
   },
   "recharge": {
-    "addToFavorite": "",
-    "amount": "",
-    "carrier": "",
-    "coin": "",
-    "date": "",
-    "debitAmount": "",
-    "fillLabel": "",
-    "name": "",
+    "addToFavorite": "Add to Favorites",
+    "amount": "Recharge Amount",
+    "carrier": "Mobile Operator",
+    "coin": "Select Payment Currency",
+    "date": "Recharge Date",
+    "debitAmount": "Debit Amount",
+    "fillLabel": "Mobile Top-up",
+    "name": "Name",
     "orderId": "Transaction ID",
-    "pAmount": "",
-    "pCoin": "",
-    "pName": "",
-    "pTelNo": "",
-    "payAmount": "",
+    "pAmount": "Select Amount",
+    "pCoin": "Please Select",
+    "pName": "Please Enter",
+    "pTelNo": "Please Enter",
+    "payAmount": "Payment Amount",
     "payment": "",
-    "rate": "",
-    "self": "",
-    "taskId": "",
-    "telNo": "",
+    "rate": "Exchange Rate",
+    "self": "Recharge",
+    "taskId": "Transaction ID",
+    "telNo": "Phone Number",
     "toast": {
-      "unsupport": ""
+      "unsupport": "No available amount for this number"
     }
   },
   "scanQrcode": {
-    "cannotRecognize": "",
-    "torch": "",
-    "uploadQR": ""
+    "cannotRecognize": "Unrecognized",
+    "torch": "Flashlight",
+    "uploadQR": "Upload QR Code"
   },
   "setName": {
     "limitHintText": "Please set a name the range of 2~16 characters",
@@ -513,17 +513,17 @@
     "pName": "Enter name",
     "pPassword": "Enter password",
     "password": "New Password",
-    "passwordCondition": "",
+    "passwordCondition": "Password must be longer than 6 characters and contain both letters and numbers.",
     "title": "Set Name and Password"
   },
   "setPassword": {
     "confirmPassword": "Confirm Password",
-    "hintText": "Please set a password of more than 8 characters",
+    "hintText": "Password must be more than 6 characters and include both numbers and letters.",
     "notEqual": "The two password entries are inconsistent",
     "pConfirmPassword": "Enter confirm password",
     "pPassword": "Enter password",
     "password": "New Password",
-    "succeed": "",
+    "succeed": "Password changed successfully.",
     "title": "Set new password"
   },
   "sign": {
@@ -539,42 +539,42 @@
     "userAgreement": "User Agreement"
   },
   "sms": {
-    "cannotReceive": "",
-    "send": ""
+    "cannotReceive": "Can't receive SMS?",
+    "send": "Get Verification Code"
   },
   "smsVerify": {
     "slideToComplete": "Slide to complete the puzzle"
   },
   "system": {
-    "copiedToClipboard": "",
-    "savedToAlbum": "",
-    "selectFromAlbum": "",
-    "takePhoto": ""
+    "copiedToClipboard": "Copied to Clipboard",
+    "savedToAlbum": "Saved to Album",
+    "selectFromAlbum": "Choose from Album",
+    "takePhoto": "Take Photo"
   },
   "transfer": {
     "account": "Account",
     "addToFavorite": "Add To Favorite",
     "amount": "Transfer Amount",
-    "bankAccount": "Bank Account",
-    "bankName": "Bank Name",
+    "bankAccount": "",
+    "bankName": "",
     "dateTime": "Transaction date",
     "debitAmount": "Debit Amount",
     "fees": "Fee",
     "hintText": "You are about to transfer",
-    "maxAmount": "",
-    "minAmount": "",
-    "notExist": "",
+    "maxAmount": "Minimum Transfer",
+    "minAmount": "Maximum Transfer",
+    "notExist": "User Not Found",
     "notVerified": "Not Verified",
     "orderId": "Transaction ID",
-    "pAccount": "Enter",
-    "pAmount": "Enter",
+    "pAccount": "Please Enter",
+    "pAmount": "Please Enter",
     "pBankAccount": "",
     "pBankName": "",
     "pName": "Enter name",
     "pRemark": "Option (2 ~ 50 chars)",
     "paidAccount": "Paid Account",
     "pickCoin": "Choose Transfer Currency",
-    "receiveAccount": "",
+    "receiveAccount": "Recipient Account",
     "receivedAmount": "Amount to Receive",
     "referenceNo": "Reference number",
     "remark": "Remark",
@@ -592,18 +592,18 @@
     },
     "status": "Transaction status",
     "toBakongBank": "Transfer to any bank in Bakong network",
-    "toBakongBankHintText": "Bakong Send to Local Banks",
+    "toBakongBankHintText": "",
     "toBakongWallet": "Transfer money to any Bakong account",
     "toSunpay": "Transfer money to other Sunpay customers",
     "toSunpayHintText": "Transfer to other Sunpay Account"
   },
   "user": {
     "account": "Account ID",
-    "avatar": "",
-    "logout": "",
-    "nickname": "",
-    "profile": "",
-    "tokenExpired": ""
+    "avatar": "Profile Picture",
+    "logout": "Log Out",
+    "nickname": "Nickname",
+    "profile": "Profile",
+    "tokenExpired": "Your session has expired. Please log in again."
   },
   "verificationCode": {
     "countDown": "Resend in $seconds",

@@ -1,13 +1,14 @@
 import 'dart:math';
+
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:sunpay/extensions/date_time.dart';
-import 'package:sunpay/extensions/text_style.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/order.dart';
-import 'package:sunpay/models/payment.dart';
-import 'package:sunpay/utils/colors.dart';
+
+import '../extensions/date_time.dart';
+import '../extensions/text_style.dart';
+import '../i18n/strings.g.dart';
+import '../models/order.dart';
+import '../models/payment.dart';
+import '../utils/colors.dart';
 
 class ExchangeCoinPair {
   ExchangeCoinPair({
