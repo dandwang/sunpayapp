@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/pages/home_lt.dart';
 import 'package:sunpay/utils/constants.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
@@ -51,6 +52,7 @@ import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
+import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
@@ -102,12 +104,14 @@ GoRouter router(Ref ref) {
         branches: _branches,
       ),
     ],
-    redirect: (context, state) {
+    redirect: (context, state) async {
       final location = state.matchedLocation;
-      logger.i('REDIRECT TO: ${state.uri}');
+      logger.i(
+        '********* *** ** * REDIRECT TO: * ** *** ******** ${state.uri}',
+      );
       logger.i('location: $location');
-      if (state.uri.scheme == 'sunpay') {
-        return '/login';
+      if (state.uri.scheme == appUriScheme) {
+        return await _handleIncomingCustomUri(ref, state.uri);
       }
       if (location == '/${AppRoute.home.name}') {
         if (_homeCount != 0) {
@@ -489,3 +493,36 @@ GoRoute _rechargeRoute = GoRoute(
     return const CupertinoPage(child: RechargePage());
   },
 );
+
+Future<String?> _handleIncomingCustomUri(Ref ref, Uri uri) async {
+  try {
+    if (uri.path == 'authorize') {
+      // request to authorize pai app
+      final appCode = uri.queryParameters['appCode']!;
+      final authAppId = uri.queryParameters['authAppId']!;
+      final authState = uri.queryParameters['authState']!;
+      final authSign = uri.queryParameters['authSign']!;
+      final authCode = await ref.read(
+        apiAuthorizeAppProvider(
+          authAppId: authAppId,
+          authState: authState,
+          authSign: authSign,
+        ).future,
+      );
+      final callbackUri = Uri(
+        scheme: paipayUrlScheme,
+        path: 'authorize',
+        queryParameters: {
+          'appCode': appCode,
+          'authState': authState,
+          'authCode': authCode,
+        },
+      );
+      await launchUrl(callbackUri);
+      return '/${AppRoute.home.name}';
+    }
+  } catch (e) {
+    showErrorToast(e);
+    return null;
+  }
+}

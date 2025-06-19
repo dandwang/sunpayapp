@@ -4,6 +4,10 @@ const assetPath = isSunpay ? 'assets' : 'assets/lanton';
 
 const appName = isSunpay ? 'SunPay' : 'LantonPay';
 const appPackageName = 'com.demo.app.sunpay';
+const appUriScheme = 'sunpay';
+
+const paipayPackageName = 'com.demo.app.paipay';
+const paipayUrlScheme = 'paipay';
 
 enum SupportedLanguageCode {
   zh,

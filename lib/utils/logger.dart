@@ -11,7 +11,7 @@ final logger = Logger(
   // level: Level.info,
 );
 
-const _len = 20;
+const _len = 3;
 void logRef(Ref ref, dynamic message) {
   ref.onDispose(() {
     logDispose(message);
@@ -20,6 +20,6 @@ void logRef(Ref ref, dynamic message) {
 }
 
 void logInit(dynamic message) =>
-    logger.i('${"+" * _len} $message ${"+" * _len}');
+    logger.d('${"+" * _len} $message ${"+" * _len}');
 void logDispose(dynamic message) =>
-    logger.i('${"-" * _len} $message ${"-" * _len}');
+    logger.d('${"-" * _len} $message ${"-" * _len}');

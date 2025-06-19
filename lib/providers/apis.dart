@@ -504,6 +504,21 @@ Future<String> apiGetCustomerServiceTelNo(Ref ref) async {
   return response.data['data'];
 }
 
+@riverpod
+Future<String> apiAuthorizeApp(
+  Ref ref, {
+  required String authAppId,
+  required String authState,
+  required String authSign,
+}) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/user/auth/create',
+    data: {'appId': authAppId, 'state': authState, 'sign': authSign},
+  );
+  return response.apiData['code'];
+}
+
 extension on Response {
   dynamic get apiData => data['data'];
 }
