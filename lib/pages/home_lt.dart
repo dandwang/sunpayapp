@@ -19,8 +19,6 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
 import '../widgets/text.dart';
-import '../widgets/tiles.dart';
-import '../widgets/wrappers.dart';
 import 'kyc.dart';
 import 'pin_code_verify.dart';
 
