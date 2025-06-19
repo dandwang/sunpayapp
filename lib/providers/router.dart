@@ -266,12 +266,14 @@ List<StatefulShellBranch> _branches = [
             GoRoute(
               name: AppRoute.cards.name,
               path: '/${AppRoute.cards.name}',
+              parentNavigatorKey: rootNavigatorKey,
               builder: (context, state) => const CardsPage(),
             ),
           if (!isSunpay)
             GoRoute(
               name: AppRoute.billList.name,
               path: '/${AppRoute.billList.name}',
+              parentNavigatorKey: rootNavigatorKey,
               builder: (context, state) => const BillListPage(),
             ),
         ],

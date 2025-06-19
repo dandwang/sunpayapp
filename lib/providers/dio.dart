@@ -16,6 +16,7 @@ part 'dio.g.dart';
 // const _baseURL = '$server/app/wallet-app';
 
 final baseURL = switch (const String.fromEnvironment('ENV')) {
+  'lanton' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
   'prod' => '',
   'uat' => '',
   'dev' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',

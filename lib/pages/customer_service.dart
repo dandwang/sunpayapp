@@ -12,7 +12,7 @@ import '../utils/colors.dart';
 showCustomerService(BuildContext context) {
   final page = const CustomerServicePage();
   final route = CupertinoPageRoute(builder: (_) => page,);
-  Navigator.of(context).push(route);
+  Navigator.of(context, rootNavigator: true).push(route);
 }
 
 class CustomerServicePage extends StatelessWidget {
@@ -31,7 +31,7 @@ class CustomerServicePage extends StatelessWidget {
         leading: attachedLockScreen
           ? BackButton(
               onPressed: () {
-                Navigator.of(context).pop();
+                Navigator.of(context, rootNavigator: true).pop();
               },
             )
           : null,

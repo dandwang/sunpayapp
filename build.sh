@@ -1,7 +1,5 @@
 #!/bin/zsh
 
-APP_NAME="Sunpay"
-
 # 参数校验框架
 TYPE=${1:-}
 ENV=${2:-dev}
@@ -9,15 +7,25 @@ ENV=${2:-dev}
 # 输入有效性验证
 if [[ $# -lt 1 || $# -gt 2 ]] || \
    ! [[ "$TYPE" =~ ^(ipa|apk)$ ]] || \
-   ! [[ "$ENV" =~ ^(dev|uat|prod|pai)$ ]]; then
+   ! [[ "$ENV" =~ ^(dev|uat|prod|pai|lanton)$ ]]; then
     echo "❌ 参数错误"
     echo "用法: $0 <类型> [环境]"
     echo "必选类型:"
     echo "  ipa - iOS应用包 | apk - Android应用包"
     echo "可选环境 (默认dev):"
-    echo "  dev | uat | prod | pai"
+    echo "  dev | uat | prod | pai | lt"
     exit 1
 fi
+
+APP_NAME=""
+case $ENV in
+    lanton)
+        APP_NAME="LantonPay"
+        ;;
+    *)
+        APP_NAME="Sunpay"
+        ;;
+esac
 
 # 构建信息展示
 echo "\n▨ 构建参数组合 ▨"
@@ -29,6 +37,17 @@ echo "\n▨ 生成 i18n 文件 ▨"
 dart run slang
 echo "\n▨ 生成 riverpod 文件 ▨"
 dart run build_runner build -d
+echo "\n▨ 生成 splash 文件 ▨"
+case $ENV in
+    lanton)
+        dart run flutter_native_splash:create --flavor lanton
+        dart run flutter_launcher_icons -f flutter_launcher_icons-lanton.yaml
+        ;;
+    *)
+        dart run flutter_native_splash:create
+        dart run flutter_launcher_icons
+        ;;
+esac
 
 # 分级处理逻辑
 case $TYPE in
