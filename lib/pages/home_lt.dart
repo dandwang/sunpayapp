@@ -329,7 +329,16 @@ class _MainButtons extends ConsumerWidget {
                 child: _GridButton(
                   label: t.exchange.self,
                   assetName: 'home_exchange',
-                  onPressed: () {
+                  onPressed: () async {
+                    final isReady = checkIfUserPermissionReady(me, permissions);
+                    if (!isReady) return;
+                    final passed = await checkKycPermission(
+                      context,
+                      me!,
+                      UserOperation.exchange,
+                      permissions!,
+                    );
+                    if (!passed) return;
                     context.pushNamed(AppRoute.exchange.name);
                   },
                 ),
@@ -357,6 +366,14 @@ class _MainButtons extends ConsumerWidget {
                   label: t.recharge.self,
                   assetName: 'home_recharge',
                   onPressed: () {
+                    if (me == null) {
+                      showToast(t.error.common.network);
+                      return;
+                    }
+                    if (!me.isKYCed) {
+                      showKycAuth(context);
+                      return;
+                    }
                     context.pushNamed(AppRoute.recharge.name);
                   },
                 ),
