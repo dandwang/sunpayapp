@@ -144,7 +144,7 @@ class _CenterButton extends ConsumerWidget {
         }
         context.goNamed(AppRoute.scan.name);
       },
-      icon: Image.asset('assets/nav_scan.png'),
+      icon: Image.asset('$assetPath/nav_scan.png'),
     );
   }
 }
@@ -196,25 +196,25 @@ class _BottomAppBar extends StatelessWidget {
 
 List<BottomNavigationBarItem> _barItems(BuildContext context) => [
   BottomNavigationBarItem(
-    icon: Image.asset('assets/nav_home.png'),
-    activeIcon: Image.asset('assets/nav_home_selected.png'),
+    icon: Image.asset('$assetPath/nav_home.png'),
+    activeIcon: Image.asset('$assetPath/nav_home_selected.png'),
     label: context.t.home.self,
   ),
   if (isSunpay)
     BottomNavigationBarItem(
-      icon: Image.asset('assets/nav_card.png'),
-      activeIcon: Image.asset('assets/nav_card_selected.png'),
+      icon: Image.asset('$assetPath/nav_card.png'),
+      activeIcon: Image.asset('$assetPath/nav_card_selected.png'),
       label: context.t.card.self,
     ),
   if (isSunpay)
     BottomNavigationBarItem(
-      icon: Image.asset('assets/nav_bill.png'),
-      activeIcon: Image.asset('assets/nav_bill_selected.png'),
+      icon: Image.asset('$assetPath/nav_bill.png'),
+      activeIcon: Image.asset('$assetPath/nav_bill_selected.png'),
       label: context.t.bill.self,
     ),
   BottomNavigationBarItem(
-    icon: Image.asset('assets/nav_me.png'),
-    activeIcon: Image.asset('assets/nav_me_selected.png'),
+    icon: Image.asset('$assetPath/nav_me.png'),
+    activeIcon: Image.asset('$assetPath/nav_me_selected.png'),
     label: context.t.me.self,
   ),
 ];

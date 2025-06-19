@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
@@ -101,7 +102,7 @@ class _Tile extends StatelessWidget {
     Widget child = ListTile(
       contentPadding: EdgeInsets.zero,
       minTileHeight: 72,
-      leading: Image.asset('assets/$assetName'),
+      leading: Image.asset('$assetPath/$assetName'),
       title: Text(title, style: textTheme.bodyLarge),
       subtitle: Text(
         subtitle,

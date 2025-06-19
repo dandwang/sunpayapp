@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../i18n/strings.g.dart';
@@ -39,7 +40,7 @@ class CustomerServicePage extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 24, width: double.infinity,),
-            Image.asset('assets/sign_logo.png'),
+            Image.asset('$assetPath/sign_logo.png'),
             const SizedBox(height: 34,),
             Expanded(child: _ServicesListView(),),
           ],
@@ -102,7 +103,7 @@ class _ServicerTile extends StatelessWidget {
       child: Row(
         spacing: 10,
         children: [
-          Image.asset('assets/contact_us.png'),
+          Image.asset('$assetPath/contact_us.png'),
           Expanded(
             child: Text(
               data.name, 

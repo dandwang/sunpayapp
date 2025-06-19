@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
@@ -49,8 +50,8 @@ class PhoneNumberPage extends ConsumerWidget {
                       },
                       icon: SvgPicture.asset(
                         showPlainPhoneNumber
-                            ? 'assets/eye_opened.svg'
-                            : 'assets/eye_closed.svg',
+                            ? '$assetPath/eye_opened.svg'
+                            : '$assetPath/eye_closed.svg',
                       ),
                     ),
                   ],

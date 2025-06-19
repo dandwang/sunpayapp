@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../providers/locale.dart';
 import '../utils/colors.dart';
@@ -28,7 +29,7 @@ class LanguageSettingsPage extends ConsumerWidget {
               titleText: t.languageSettings.system,
               trailing:
                   language == null
-                      ? Image.asset('assets/checked.png')
+                      ? Image.asset('$assetPath/checked.png')
                       : const SizedBox.shrink(),
               onTap: () {
                 ref.read(languageProvider.notifier).set(null);
@@ -49,7 +50,7 @@ class LanguageSettingsPage extends ConsumerWidget {
                   ),
                   trailing:
                       language == 'zh'
-                          ? Image.asset('assets/checked.png')
+                          ? Image.asset('$assetPath/checked.png')
                           : const SizedBox.shrink(),
                   onTap: () {
                     ref.read(languageProvider.notifier).set('zh');
@@ -66,7 +67,7 @@ class LanguageSettingsPage extends ConsumerWidget {
                   ),
                   trailing:
                       language == 'en'
-                          ? Image.asset('assets/checked.png')
+                          ? Image.asset('$assetPath/checked.png')
                           : const SizedBox.shrink(),
                   onTap: () {
                     ref.read(languageProvider.notifier).set('en');
@@ -83,7 +84,7 @@ class LanguageSettingsPage extends ConsumerWidget {
                   ),
                   trailing:
                       language == 'km'
-                          ? Image.asset('assets/checked.png')
+                          ? Image.asset('$assetPath/checked.png')
                           : const SizedBox.shrink(),
                   onTap: () {
                     ref.read(languageProvider.notifier).set('km');

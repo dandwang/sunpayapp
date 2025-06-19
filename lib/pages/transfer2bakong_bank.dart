@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/providers/apis.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/text_style.dart';
 import '../extensions/transfer_mixin.dart';
@@ -197,7 +198,7 @@ class _BankSheetView extends ConsumerWidget {
           ),
         ),
         ListTile(
-          leading: Image.asset('assets/bank_card.png'),
+          leading: Image.asset('$assetPath/bank_card.png'),
           title: Text(t.transfer.bankName),
         ),
         TextInputView(
@@ -244,7 +245,7 @@ class _BankTile extends StatelessWidget {
     if (icon != null && icon!.startsWith('http')) {
       leading = Image.network(icon!);
     } else {
-      leading = Image.asset('assets/bakong_bank_logo.png');
+      leading = Image.asset('$assetPath/bakong_bank_logo.png');
     }
     leading = SizedBox(width: 40, child: leading,);
     return Column(

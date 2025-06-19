@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -50,7 +51,7 @@ class _TopView extends _Widget {
     return Column(
       spacing: 5,
       children: [
-        Image.asset('assets/transfer_trans.png'),
+        Image.asset('$assetPath/transfer_trans.png'),
         Text(
           t.transfer.hintText,
           style: textTheme.bodyMedium?.copyWith(

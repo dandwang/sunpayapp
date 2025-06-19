@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../models/user.dart';
 
@@ -27,7 +28,7 @@ class Avatar extends ConsumerWidget {
           fit: fit,
         )
         : Image.asset(
-          'assets/avatar_placeholder.png',
+          '$assetPath/avatar_placeholder.png',
           width: width,
           height: height,
           fit: fit,

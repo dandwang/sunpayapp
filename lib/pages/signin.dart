@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/sign_mixin.dart';
 import '../i18n/strings.g.dart';
@@ -79,7 +80,7 @@ class _SigninPageState extends State<SigninPage> with SignMixin {
             image: DecorationImage(
               alignment: Alignment.topCenter,
               fit: BoxFit.fitWidth,
-              image: AssetImage('assets/sign_bg.png'),
+              image: AssetImage('$assetPath/sign_bg.png'),
             ),
           ),
           child: SafeArea(
@@ -103,62 +104,13 @@ class _SigninPageState extends State<SigninPage> with SignMixin {
   }
 }
 
-// class SigninPage extends StatelessWidget with SignMixin {
-//   final String? reason;
-//   const SigninPage({super.key, this.reason});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       extendBodyBehindAppBar: true,
-//       resizeToAvoidBottomInset: false,
-//       appBar: AppBar(
-//         leadingWidth: 200,
-//         backgroundColor: Colors.transparent,
-//         leading: contactUsButton,
-//         actions: [languageButton],
-//       ),
-//       backgroundColor: Colors.white,
-//       body: GestureDetector(
-//         onTap: () {
-//           FocusManager.instance.primaryFocus?.unfocus();
-//         },
-//         child: Container(
-//           decoration: const BoxDecoration(
-//             image: DecorationImage(
-//               alignment: Alignment.topCenter,
-//               fit: BoxFit.fitWidth,
-//               image: AssetImage('assets/sign_bg.png'),
-//             ),
-//           ),
-//           child: SafeArea(
-//             child: Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 _SigninLogo(),
-//                 const SizedBox(height: 30),
-//                 _PhoneNumberInput(),
-//                 _PasswordInput(),
-//                 const SizedBox(height: 20),
-//                 _SubmitButton(),
-//                 const SizedBox(height: 20),
-//                 _SignUp(),
-//               ],
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 class _SigninLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset('assets/sign_logo.png'),
+        Image.asset('$assetPath/sign_logo.png'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: TitleTile(context.t.sign.signin),

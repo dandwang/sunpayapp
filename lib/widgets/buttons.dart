@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../common/extensions/duration.dart';
 import '../common/providers/countdown.dart';
@@ -218,7 +219,7 @@ class CopyToClipboardButton extends ConsumerWidget {
       child: Container(
         padding: padding,
         child: SvgPicture.asset(
-          'assets/copy_to_clipboard.svg',
+          '$assetPath/copy_to_clipboard.svg',
           colorFilter:
               color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
         ),

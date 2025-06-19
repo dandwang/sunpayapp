@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
@@ -56,7 +57,7 @@ class MePage extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    leadingImage: 'assets/me_security.png',
+                    leadingImage: '$assetPath/me_security.png',
                     titleText: context.t.me.security,
                     hasDetail: true,
                     onTap: () {
@@ -65,7 +66,7 @@ class MePage extends ConsumerWidget {
                   ),
                   _divider,
                   AppListTile(
-                    leadingImage: 'assets/me_kyc.png',
+                    leadingImage: '$assetPath/me_kyc.png',
                     titleText: t.me.kyc,
                     hasDetail: true,
                     onTap: () {
@@ -82,7 +83,7 @@ class MePage extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    leadingImage: 'assets/me_language.png',
+                    leadingImage: '$assetPath/me_language.png',
                     titleText: t.me.language,
                     hasDetail: true,
                     onTap: () {
@@ -91,7 +92,7 @@ class MePage extends ConsumerWidget {
                   ),
                   _divider,
                   AppListTile(
-                    leadingImage: 'assets/me_contact_us.png',
+                    leadingImage: '$assetPath/me_contact_us.png',
                     titleText: t.me.contactUs,
                     hasDetail: true,
                     onTap: () {
@@ -111,7 +112,7 @@ class MePage extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    leadingImage: 'assets/me_settings.png',
+                    leadingImage: '$assetPath/me_settings.png',
                     titleText: t.me.settings,
                     hasDetail: true,
                     onTap: () {

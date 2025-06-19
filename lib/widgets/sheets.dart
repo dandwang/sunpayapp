@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sunpay/utils/constants.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/extensions/iterable.dart';
@@ -240,7 +241,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
       leading: UriImage(coin.icon, size: 36),
       title: Text(coin.symbol),
       trailing: Image.asset(
-        isSelected ? 'assets/checked.png' : 'assets/unchecked.png',
+        isSelected ? '$assetPath/checked.png' : '$assetPath/unchecked.png',
       ),
     ),
   );
@@ -275,12 +276,12 @@ class LanguageSheet extends ConsumerWidget {
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         const SizedBox(height: 10),
         ListTile(
-          leading: Image.asset('assets/lang_en.png'),
+          leading: Image.asset('$assetPath/lang_en.png'),
           title: Text(context.t.languageSettings.en),
           subtitle: const Text('English'),
           trailing:
               language == 'en' || language == null
-                  ? Image.asset('assets/checked.png', color: AppColors.primary)
+                  ? Image.asset('$assetPath/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('en');
@@ -288,12 +289,12 @@ class LanguageSheet extends ConsumerWidget {
           },
         ),
         ListTile(
-          leading: Image.asset('assets/lang_km.png'),
+          leading: Image.asset('$assetPath/lang_km.png'),
           title: Text(context.t.languageSettings.km),
           subtitle: const Text('ខ្មែរ'),
           trailing:
               language == 'km'
-                  ? Image.asset('assets/checked.png', color: AppColors.primary)
+                  ? Image.asset('$assetPath/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('km');
@@ -301,12 +302,12 @@ class LanguageSheet extends ConsumerWidget {
           },
         ),
         ListTile(
-          leading: Image.asset('assets/lang_zh.png'),
+          leading: Image.asset('$assetPath/lang_zh.png'),
           title: Text(context.t.languageSettings.zh),
           subtitle: const Text('简体中文'),
           trailing:
               language == 'zh'
-                  ? Image.asset('assets/checked.png', color: AppColors.primary)
+                  ? Image.asset('$assetPath/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('zh');
@@ -537,12 +538,12 @@ class BillDetailSheet extends StatelessWidget {
       child: Row(
         children: [
           _button(
-            iconString: 'assets/bill_repeat.png',
+            iconString: '$assetPath/bill_repeat.png',
             labelString: t.common.repeat,
             onPressed: () async {},
           ),
           _button(
-            iconString: 'assets/bill_download.png',
+            iconString: '$assetPath/bill_download.png',
             labelString: t.common.download,
             onPressed: () async {
               showLoading();
@@ -553,7 +554,7 @@ class BillDetailSheet extends StatelessWidget {
             },
           ),
           _button(
-            iconString: 'assets/bill_share.png',
+            iconString: '$assetPath/bill_share.png',
             labelString: t.common.share,
             onPressed: () async {
               showLoading();
@@ -629,7 +630,7 @@ class ListTileSheet extends StatelessWidget {
                   title: Text(items[index]),
                   trailing:
                       items[index] == selectedItem
-                          ? Image.asset('assets/checked.png')
+                          ? Image.asset('$assetPath/checked.png')
                           : null,
                   onTap: () {
                     Navigator.of(context).pop(items[index]);

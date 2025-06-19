@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loadmore_listview/loadmore_listview.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
@@ -33,7 +34,7 @@ class BlankView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          Image.asset('assets/blank_view.png'),
+          Image.asset('$assetPath/blank_view.png'),
           Text(t.common.blankContent),
         ],
       ),

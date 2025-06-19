@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
@@ -86,7 +87,7 @@ class _SearchBar extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 17),
       leading: Padding(
         padding: const EdgeInsets.only(left: 10),
-        child: Image.asset('assets/search.png'),
+        child: Image.asset('$assetPath/search.png'),
       ),
       placeholder: t.common.search,
       onChanged: (text) {
@@ -187,7 +188,7 @@ class _CountryTile extends ConsumerWidget {
         style: textTheme.bodyMedium,
       ),
       trailing: selected
-        ? Image.asset('assets/checked.png', color: AppColors.primary,)
+        ? Image.asset('$assetPath/checked.png', color: AppColors.primary,)
         : null,
       onTap: () {
         Navigator.of(context).pop(country);
@@ -202,7 +203,7 @@ class _FailedWidget extends ConsumerWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset('assets/empty_box.png'),
+        Image.asset('$assetPath/empty_box.png'),
         const SizedBox(height: 5),
         Text(
           t.error.common.network,

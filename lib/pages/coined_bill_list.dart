@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
@@ -25,7 +26,7 @@ class CoinedBillListPage extends ConsumerWidget {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/bill_background.png'),
+            image: AssetImage('$assetPath/bill_background.png'),
             fit: BoxFit.fill,
           ),
         ),

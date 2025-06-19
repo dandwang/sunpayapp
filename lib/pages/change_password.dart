@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
@@ -75,8 +76,8 @@ class SetPasswordPage extends ConsumerWidget {
                         },
                         icon: SvgPicture.asset(
                           showPlainPassword
-                              ? 'assets/eye_opened.svg'
-                              : 'assets/eye_closed.svg',
+                              ? '$assetPath/eye_opened.svg'
+                              : '$assetPath/eye_closed.svg',
                         ),
                       ),
                     ],
@@ -109,8 +110,8 @@ class SetPasswordPage extends ConsumerWidget {
                         },
                         icon: SvgPicture.asset(
                           showPlainPassword
-                              ? 'assets/eye_opened.svg'
-                              : 'assets/eye_closed.svg',
+                              ? '$assetPath/eye_opened.svg'
+                              : '$assetPath/eye_closed.svg',
                         ),
                       ),
                     ],

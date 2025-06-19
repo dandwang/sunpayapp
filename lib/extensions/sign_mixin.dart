@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/sheets.dart';
 
@@ -33,7 +34,7 @@ class _ContactUsButton extends ConsumerWidget {
       child: Row(
         spacing: 5,
         children: [
-          Image.asset('assets/contact_us.png'),
+          Image.asset('$assetPath/contact_us.png'),
           Text(context.t.common.contactUs, style: textStyle),
         ],
       ),
@@ -66,7 +67,7 @@ class _LanguageButton extends ConsumerWidget {
       onPressed: () => onLanguagePick(context),
       child: Row(
         children: [
-          Image.asset('assets/earth.png'),
+          Image.asset('$assetPath/earth.png'),
           const SizedBox(width: 5,),
           Text(
             languageText,
@@ -92,7 +93,7 @@ class _VisibleButton extends StatelessWidget {
     final assetName = visible ? 'eye_opened.svg' : 'eye_closed.svg';
     return IconButton(
       onPressed: onPressed,
-      icon: SvgPicture.asset('assets/$assetName')
+      icon: SvgPicture.asset('$assetPath/$assetName')
     );
   }
 }

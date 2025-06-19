@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loading_indicator/loading_indicator.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
@@ -95,7 +96,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
     return Column(
       spacing: 5,
       children: [
-        Image.asset('assets/transfer_trans.png'),
+        Image.asset('$assetPath/transfer_trans.png'),
         Text(
           t.transfer.hintText,
           style: textTheme.bodyMedium?.copyWith(
@@ -307,7 +308,7 @@ class _Inputs extends ConsumerWidget with _Providers {
                 spacing: 20,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset('assets/transfer_sunpay.png'),
+                  Image.asset('$assetPath/transfer_sunpay.png'),
                   const SizedBox(
                     width: 80,
                     height: 60,

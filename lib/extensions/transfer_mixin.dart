@@ -12,6 +12,7 @@ import 'package:sunpay/models/transfer.dart';
 import 'package:sunpay/providers/transfer.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
+import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/utils/sheets.dart';
 import 'package:sunpay/widgets/sheets.dart';
 import 'package:sunpay/widgets/views.dart';
@@ -92,7 +93,7 @@ class _Header extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          leading: Image.asset('assets/$assetName'),
+          leading: Image.asset('$assetPath/$assetName'),
           title: Text(
             title,
             style: const TextStyle(
@@ -220,7 +221,7 @@ class _CoinSwitcher extends ConsumerWidget with TransferMixin {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const SizedBox(height: double.infinity,),
-        Image.asset('assets/$assetName', color: color,), 
+        Image.asset('$assetPath/$assetName', color: color,), 
         Text(coinName, style: textStyle,)
       ],
     );
@@ -591,8 +592,8 @@ class _CoinPickButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final assetName = switch (coin.currencyCode) {
-      'USD' => 'assets/coin_usd.png',
-      'KHR' => 'assets/coin_khr.png',
+      'USD' => '$assetPath/coin_usd.png',
+      'KHR' => '$assetPath/coin_khr.png',
       _ => null
     };
     return CupertinoButton(

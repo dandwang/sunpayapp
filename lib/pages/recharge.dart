@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -93,7 +94,7 @@ class _Header extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          leading: Image.asset('assets/transfer_trans.png'),
+          leading: Image.asset('$assetPath/transfer_trans.png'),
           title: Text(
             t.recharge.fillLabel,
             style: const TextStyle().large().w500(),

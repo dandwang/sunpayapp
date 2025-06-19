@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/exchange.dart';
@@ -46,7 +47,7 @@ class _TopView extends StatelessWidget {
     return Column(
       spacing: 5,
       children: [
-        Image.asset('assets/exchange_confirm.png'),
+        Image.asset('$assetPath/exchange_confirm.png'),
         Text(
           t.exchange.hintText,
           style: textTheme.bodyMedium?.copyWith(

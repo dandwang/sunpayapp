@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../common/utils/file.dart';
 import '../i18n/strings.g.dart';
@@ -74,7 +75,7 @@ class _ContentView extends StatelessWidget {
         if (title != null)
           title
         else ...[
-          Image.asset('assets/$assetName'),
+          Image.asset('$assetPath/$assetName'),
           const SizedBox(height: 10),
           Text(
             '$typeText$statusText',
@@ -89,7 +90,7 @@ class _ContentView extends StatelessWidget {
       spacing: 20,
       children: [
         child,
-        Image.asset('assets/payment_dotted_line.png'),
+        Image.asset('$assetPath/payment_dotted_line.png'),
         _DetailView(data),
       ],
     );
@@ -157,7 +158,7 @@ class _ExtraButtons extends StatelessWidget {
           child: Column(
             spacing: 5,
             children: [
-              Image.asset('assets/payment_download.png'),
+              Image.asset('$assetPath/payment_download.png'),
               Text(t.common.download, style: textStyle),
             ],
           ),
@@ -167,7 +168,7 @@ class _ExtraButtons extends StatelessWidget {
           child: Column(
             spacing: 5,
             children: [
-              Image.asset('assets/payment_share.png'),
+              Image.asset('$assetPath/payment_share.png'),
               Text(t.common.share, style: textStyle),
             ],
           ),

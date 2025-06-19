@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/payment.dart';
@@ -67,13 +68,13 @@ class _PaymentProcessPageState extends State<_PaymentProcessPage> {
         body: Column(
           children: [
             const SizedBox(width: double.infinity, height: kToolbarHeight,),
-            Image.asset('assets/transfer_trans.png'),
+            Image.asset('$assetPath/transfer_trans.png'),
             const SizedBox(height: 5),
             Text(widget.accountId, style: const TextStyle(fontSize: 16),),
             const Spacer(),
             _AnimationWidget(),
             const Spacer(),
-            Image.asset('assets/dollar_filled.png'),
+            Image.asset('$assetPath/dollar_filled.png'),
             const Spacer(),
             _BackHomeButton(),
             const SizedBox(height: 40,)
@@ -122,7 +123,7 @@ class _AnimationWidgetState extends State<_AnimationWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: List.generate(assetNames.length, (index) {
-        return Image.asset('assets/${assetNames[index]}');
+        return Image.asset('$assetPath/${assetNames[index]}');
       })
     );
   }

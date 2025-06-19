@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../common/regular_expressions.dart';
 
@@ -22,12 +23,12 @@ abstract class Coin with _$Coin {
   static final usd = Coin(
     symbol: 'USD',
     displayDecimals: 2,
-    icon: 'assets/coin_usd.png',
+    icon: '$assetPath/coin_usd.png',
   );
   static final khr = Coin(
     symbol: 'KHR',
     displayDecimals: 0,
-    icon: 'assets/coin_khr.png',
+    icon: '$assetPath/coin_khr.png',
   );
   static final receiveCoins = [Coin.usd, Coin.khr];
   static final paymentCoins = [Coin.khr, Coin.usd];

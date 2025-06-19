@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:sunpay/utils/constants.dart';
 
 class AppColors {
-  static const primary = Color(0xFFEB5E1B);
+  static const primary = isSunpay ? Color(0xFFEB5E1B) : Color(0xFF8DC666);
   static const text = Colors.black;
   static const text2 = Color(0xFF797979);
   static const hintText = Color(0xFFC5C5C5);

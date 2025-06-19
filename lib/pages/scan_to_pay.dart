@@ -2,6 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
@@ -184,7 +185,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
               children: [
                 const SizedBox(width: prefixSpacing),
                 Image.asset(
-                  'assets/edit.png',
+                  '$assetPath/edit.png',
                   width: iconSize,
                   height: iconSize,
                 ),

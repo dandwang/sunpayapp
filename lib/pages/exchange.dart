@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -104,8 +105,8 @@ class _SelectInCoin extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(exchangeInCoinProvider);
     final assetName = switch (coin?.currency) {
-      'USD' => 'assets/coin_usd.png',
-      'KHR' => 'assets/coin_khr.png',
+      'USD' => '$assetPath/coin_usd.png',
+      'KHR' => '$assetPath/coin_khr.png',
       _ => null,
     };
     return SelectorView(
@@ -152,8 +153,8 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(exchangeOutCoinProvider);
     final assetName = switch (coin?.currency) {
-      'USD' => 'assets/coin_usd.png',
-      'KHR' => 'assets/coin_khr.png',
+      'USD' => '$assetPath/coin_usd.png',
+      'KHR' => '$assetPath/coin_khr.png',
       _ => null,
     };
     final balance = switch (coin) {

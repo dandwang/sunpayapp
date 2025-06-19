@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
@@ -58,12 +59,12 @@ class _ScanPageState extends ConsumerState<ScanPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: Image.asset('assets/camera_focus.png')),
+                Expanded(child: Image.asset('$assetPath/camera_focus.png')),
                 FittedBox(
                   fit: BoxFit.fill,
                   child: Stack(
                     children: [
-                      Image.asset('assets/camera_mask.png'),
+                      Image.asset('$assetPath/camera_mask.png'),
                       Positioned.fill(
                         child: Column(
                           children: [
@@ -96,8 +97,8 @@ class _ScanPageState extends ConsumerState<ScanPage> {
           _cameraButton(
             icon:
                 _torchOn
-                    ? 'assets/camera_flash_on.png'
-                    : 'assets/camera_flash.png',
+                    ? '$assetPath/camera_flash_on.png'
+                    : '$assetPath/camera_flash.png',
             text: t.scanQrcode.torch,
             textColor: _torchOn ? Colors.black : textColor,
             backgroundColor: _torchOn ? Colors.white : backgroundColor,
@@ -109,7 +110,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
             },
           ),
           _cameraButton(
-            icon: 'assets/camera_qrcode.png',
+            icon: '$assetPath/camera_qrcode.png',
             text: t.scanQrcode.uploadQR,
             textColor: textColor,
             backgroundColor: backgroundColor,
@@ -144,8 +145,8 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 20,
       children: [
-        Image.asset('assets/camera_sunpay.png'),
-        Image.asset('assets/camera_khqr.png'),
+        Image.asset('$assetPath/camera_sunpay.png'),
+        Image.asset('$assetPath/camera_khqr.png'),
       ],
     );
   }

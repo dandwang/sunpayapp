@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/sign_mixin.dart';
 import '../i18n/strings.g.dart';
@@ -51,7 +52,7 @@ class SignupPage extends StatelessWidget with SignMixin {
             image: DecorationImage(
               alignment: Alignment.topCenter,
               fit: BoxFit.fitWidth,
-              image: AssetImage('assets/sign_bg.png'),
+              image: AssetImage('$assetPath/sign_bg.png'),
             ),
           ),
           child: SafeArea(
@@ -79,7 +80,7 @@ class _SignupLogo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset('assets/sign_logo.png'),
+        Image.asset('$assetPath/sign_logo.png'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: TitleTile(context.t.sign.signup),
