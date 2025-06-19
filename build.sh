@@ -40,8 +40,9 @@ dart run build_runner build -d
 echo "\n▨ 生成 splash 文件 ▨"
 case $ENV in
     lanton)
-        dart run flutter_native_splash:create --flavor lanton
-        dart run flutter_launcher_icons -f flutter_launcher_icons-lanton.yaml
+        dart run flutter_native_splash:create --path=flutter_native_splash_lanton.yaml
+        echo "\n▨ 生成 icon_launcher 文件 ▨"
+        dart run flutter_launcher_icons --file flutter_launcher_icons_lanton.yaml
         ;;
     *)
         dart run flutter_native_splash:create

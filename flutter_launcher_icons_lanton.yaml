@@ -1,9 +1,9 @@
 # To generate launcher icons for your application, run the following command:
-# dart run flutter_launcher_icons -f flutter_launcher_icons-lanton.yaml
+# dart run flutter_launcher_icons
 flutter_launcher_icons:
   image_path: assets/lanton/app_icon.png
   ios: true
   remove_alpha_ios: true
   android: true
-  adaptive_icon_background: "#8DC666"
+  adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: assets/lanton/app_icon.png
