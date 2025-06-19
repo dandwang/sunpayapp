@@ -435,60 +435,6 @@ class _GridButton extends StatelessWidget {
   }
 }
 
-class _PayService extends ConsumerWidget {
-  const _PayService();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              AppText(
-                context.t.home.service,
-                size: AppFontSize.mediumLarge,
-                weight: AppFontWeight.semiBold,
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          BoxWrapper(
-            backgroundColor: const Color(0xFFF1F1F1),
-            borderRadius: 12,
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 6,
-              ),
-              leading: Padding(
-                padding: const EdgeInsets.only(left: 16),
-                child: Image.asset('assets/phone.png'),
-              ),
-              title: Text(t.phone.self),
-              subtitle: Text(t.home.recharge),
-              trailing: const TileTrailingArrow(),
-              onTap: () async {
-                if (me == null) {
-                  showToast(t.error.common.network);
-                  return;
-                }
-                if (!me.isKYCed) {
-                  showKycAuth(context);
-                  return;
-                }
-                context.goNamed(AppRoute.recharge.name);
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _Banner extends ConsumerWidget {
   const _Banner();
 
