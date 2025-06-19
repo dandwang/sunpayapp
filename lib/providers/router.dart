@@ -104,6 +104,11 @@ GoRouter router(Ref ref) {
     ],
     redirect: (context, state) {
       final location = state.matchedLocation;
+      logger.i('REDIRECT TO: ${state.uri}');
+      logger.i('location: $location');
+      if (state.uri.scheme == 'sunpay') {
+        return '/login';
+      }
       if (location == '/${AppRoute.home.name}') {
         if (_homeCount != 0) {
           // refresh home page
@@ -220,7 +225,9 @@ List<StatefulShellBranch> _branches = [
       GoRoute(
         name: AppRoute.home.name,
         path: '/${AppRoute.home.name}',
-        builder: (context, state) => isSunpay ? const HomePage() : const HomeLtPage(),
+        builder:
+            (context, state) =>
+                isSunpay ? const HomePage() : const HomeLtPage(),
         routes: [
           _receiveQrcodeRoute,
           _transferRoute,

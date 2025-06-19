@@ -150,11 +150,7 @@ Future<Advertisement> apiGetAdvertisement(Ref ref) async {
     '/advertisement/queryEnable',
     data: {'pageIndex': 1, 'pageSize': 10, 'type': 2},
   );
-  final pagination = Pagination<Advertisement>.fromJson(
-    response.apiData,
-    (json) => Advertisement.fromJson(json as Map<String, dynamic>),
-  );
-  return pagination.items[0];
+  return Advertisement.fromJson(response.apiData);
 }
 
 @riverpod

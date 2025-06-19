@@ -14,12 +14,21 @@
             ],
         },
         {
-            "name": "iPhone13",
+            "name": "iPhone",
             "request": "launch",
             "type": "dart",
             "args": [
                 "-d",
                 "00008110-001A00E63A86801E",
+            ],
+        },
+        {
+            "name": "Emulator",
+            "request": "launch",
+            "type": "dart",
+            "args": [
+                "-d",
+                "emulator-5554",
             ],
         },
     ]
