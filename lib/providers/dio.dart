@@ -60,7 +60,12 @@ Dio dio(Ref ref) {
           // access token expired, force user to login again
           ref
               .read(routerProvider)
-              .goNamed(AppRoute.login.name, extra: t.user.tokenExpired);
+              .goNamed(
+                AppRoute.login.name,
+                queryParameters: {
+                  AppRouteQueryParameter.reason.name: t.user.tokenExpired,
+                },
+              );
           ref.read(accessTokenProvider.notifier).set(null);
         } else {
           /// Always showing network error

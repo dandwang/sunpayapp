@@ -614,6 +614,7 @@
   },
   "user": {
     "account": "Account ID",
+    "authorizeAfterLogin": "",
     "avatar": "Profile Picture",
     "logout": "Log Out",
     "nickname": "Nickname",

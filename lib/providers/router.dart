@@ -417,7 +417,11 @@ List<StatefulShellBranch> _branches = [
 GoRoute _signRoute = GoRoute(
   name: AppRoute.login.name,
   path: '/${AppRoute.login.name}',
-  builder: (context, state) => SigninPage(reason: state.extra as String?),
+  builder: (context, state) {
+    final reason =
+        state.uri.queryParameters[AppRouteQueryParameter.reason.name];
+    return SigninPage(reason: reason);
+  },
   routes: [
     GoRoute(
       name: AppRoute.signup.name,
@@ -517,6 +521,17 @@ GoRoute _rechargeRoute = GoRoute(
 
 Future<String?> _handleIncomingCustomUri(Ref ref, Uri uri) async {
   if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
+    final accessToken = ref.read(accessTokenProvider);
+    if (accessToken == null) {
+      // wait LocaleSettings init
+      await Future.delayed(const Duration(seconds: 1));
+      return Uri(
+        path: '/${AppRoute.login.name}',
+        queryParameters: {
+          AppRouteQueryParameter.reason.name: t.user.authorizeAfterLogin,
+        },
+      ).toString();
+    }
     final redirectUri = Uri(
       path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
       queryParameters: uri.queryParameters,

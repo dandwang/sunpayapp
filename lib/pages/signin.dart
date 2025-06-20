@@ -45,11 +45,18 @@ class SigninPage extends StatefulWidget {
 }
 
 class _SigninPageState extends State<SigninPage> with SignMixin {
+  var _didShowReason = false;
+
   @override
   void initState() {
     super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     Future(() {
-      if (context.mounted && widget.reason != null) {
+      if (!_didShowReason && context.mounted && widget.reason != null) {
+        _didShowReason = true;
         showAppDialog(
           context: context,
           titleText: t.common.tips,
@@ -57,10 +64,6 @@ class _SigninPageState extends State<SigninPage> with SignMixin {
         );
       }
     });
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,

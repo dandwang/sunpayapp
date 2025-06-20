@@ -614,6 +614,7 @@
   },
   "user": {
     "account": "ID គណនី",
+    "authorizeAfterLogin": "",
     "avatar": "រូបថតប្រូហ្វាល់",
     "logout": "ចេញពីគណនី",
     "nickname": "ឈ្មោះ",

@@ -614,6 +614,7 @@
   },
   "user": {
     "account": "账户ID",
+    "authorizeAfterLogin": "请登录后重新发起",
     "avatar": "头像",
     "logout": "退出登录",
     "nickname": "昵称",
