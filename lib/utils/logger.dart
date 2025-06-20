@@ -2,16 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:logger/logger.dart';
 
 final logger = Logger(
+  level: Level.info,
   printer: PrettyPrinter(
     methodCount: 0,
     noBoxingByDefault: true,
     // lineLength: stdout.terminalColumns,
     // colors: stdout.supportsAnsiEscapes,
   ),
-  // level: Level.info,
 );
 
-const _len = 3;
+const _len = 1;
 void logRef(Ref ref, dynamic message) {
   ref.onDispose(() {
     logDispose(message);

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
@@ -70,10 +72,13 @@ class _Logo extends ConsumerWidget {
       child: Row(
         children: [
           Image.asset('assets/home_logo.png'),
-          // IconButton(
-          //   onPressed: () {},
-          //   icon: Image.asset('assets/notification.png'),
-          // ),
+          IconButton(
+            onPressed: () {
+              final uri = Uri(scheme: paipayUrlScheme, path: 'respAuth');
+              launchUrl(uri);
+            },
+            icon: Image.asset('assets/notification.png'),
+          ),
         ],
       ),
     );

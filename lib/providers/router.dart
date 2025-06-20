@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/pages/home_lt.dart';
 import 'package:sunpay/utils/constants.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
@@ -15,6 +14,7 @@ import '../models/payment.dart';
 import '../models/transfer.dart';
 import '../models/web.dart';
 import '../pages/asset_list.dart';
+import '../pages/authorization.dart';
 import '../pages/bill_list.dart';
 import '../pages/cards.dart';
 import '../pages/change_avatar.dart';
@@ -47,12 +47,10 @@ import '../pages/transfer_entry.dart';
 import '../pages/verify_password.dart';
 import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
-import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
-import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
@@ -60,6 +58,7 @@ import '../widgets/text.dart';
 import 'access_token.dart';
 import 'apis.dart';
 import 'me.dart';
+import 'values.dart';
 
 part 'router.g.dart';
 
@@ -72,6 +71,7 @@ GoRouter router(Ref ref) {
   // because we need the state only on app launching
   final accessToken = ref.read(accessTokenProvider);
   return GoRouter(
+    debugLogDiagnostics: true,
     navigatorKey: rootNavigatorKey,
     initialLocation:
         accessToken == null
@@ -105,14 +105,12 @@ GoRouter router(Ref ref) {
       ),
     ],
     redirect: (context, state) async {
-      final location = state.matchedLocation;
-      logger.i(
-        '********* *** ** * REDIRECT TO: * ** *** ******** ${state.uri}',
-      );
-      logger.i('location: $location');
+      logger.i('SunPay redirect to: ${state.uri}');
+      // logger.i('location: $location');
       if (state.uri.scheme == appUriScheme) {
-        return await _handleIncomingCustomUri(ref, state.uri);
+        return _handleIncomingCustomUri(ref, state.uri);
       }
+      final location = state.matchedLocation;
       if (location == '/${AppRoute.home.name}') {
         if (_homeCount != 0) {
           // refresh home page
@@ -233,6 +231,29 @@ List<StatefulShellBranch> _branches = [
             (context, state) =>
                 isSunpay ? const HomePage() : const HomeLtPage(),
         routes: [
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            path: AppRoute.authorization.name,
+            builder: (context, state) {
+              final parameters = state.uri.queryParameters;
+              final appCode = parameters[AppRouteQueryParameter.appCode.name]!;
+              final authAppId =
+                  parameters[AppRouteQueryParameter.authAppId.name]!;
+              final authState =
+                  parameters[AppRouteQueryParameter.authState.name]!;
+              final authSign =
+                  parameters[AppRouteQueryParameter.authSign.name]!;
+              final callbackRoute =
+                  parameters[AppRouteQueryParameter.callbackRoute.name]!;
+              return AuthorizationPage(
+                appCode: appCode,
+                authAppId: authAppId,
+                authState: authState,
+                authSign: authSign,
+                callbackRoute: callbackRoute,
+              );
+            },
+          ),
           _receiveQrcodeRoute,
           _transferRoute,
           _exchangeRoute,
@@ -495,34 +516,13 @@ GoRoute _rechargeRoute = GoRoute(
 );
 
 Future<String?> _handleIncomingCustomUri(Ref ref, Uri uri) async {
-  try {
-    if (uri.path == 'authorize') {
-      // request to authorize pai app
-      final appCode = uri.queryParameters['appCode']!;
-      final authAppId = uri.queryParameters['authAppId']!;
-      final authState = uri.queryParameters['authState']!;
-      final authSign = uri.queryParameters['authSign']!;
-      final authCode = await ref.read(
-        apiAuthorizeAppProvider(
-          authAppId: authAppId,
-          authState: authState,
-          authSign: authSign,
-        ).future,
-      );
-      final callbackUri = Uri(
-        scheme: paipayUrlScheme,
-        path: 'authorize',
-        queryParameters: {
-          'appCode': appCode,
-          'authState': authState,
-          'authCode': authCode,
-        },
-      );
-      await launchUrl(callbackUri);
-      return '/${AppRoute.home.name}';
-    }
-  } catch (e) {
-    showErrorToast(e);
-    return null;
+  if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
+    final redirectUri = Uri(
+      path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
+      queryParameters: uri.queryParameters,
+    );
+    logger.i('redirect to authorize page $redirectUri');
+    return redirectUri.toString();
   }
+  return null;
 }

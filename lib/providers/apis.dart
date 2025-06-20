@@ -148,7 +148,7 @@ Future<Advertisement> apiGetAdvertisement(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
     '/advertisement/queryEnable',
-    data: {'pageIndex': 1, 'pageSize': 10, 'type': 2},
+    data: {'type': 2},
   );
   return Advertisement.fromJson(response.apiData);
 }

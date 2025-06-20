@@ -35,8 +35,19 @@ enum AppRoute {
   scanToPay,
   recharge,
   receiveQrcode,
+  blank,
+  authorization,
 }
 
-enum AppRoutePathParameter { id, symbol }
+enum AppRoutePathParameter { id, symbol, requestAuthorize, responseAuthorize }
 
-enum AppRouteQueryParameter { reason, isNew }
+enum AppRouteQueryParameter {
+  reason,
+  isNew,
+  appCode,
+  authAppId,
+  authState,
+  authSign,
+  authCode,
+  callbackRoute,
+}

@@ -63,13 +63,13 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
     ref.listenManual(localeProvider, (_, asyncLocale) {
       if (asyncLocale.valueOrNull case final locale?) {
-        logger.i('locale = * = * = * = * = * = >>> $locale');
+        logger.i('locale --- >>> $locale');
       }
     }, fireImmediately: true);
 
     ref.listenManual(meProvider, (_, asyncMe) {
       final me = asyncMe.valueOrNull;
-      logger.i('me = * = * = * = * = * = >>> $me');
+      logger.d('me --- >>> $me');
       final isUserLoggedIn = me?.isRegisteredUser ?? false;
       setAppLockEnabled(isUserLoggedIn);
       if (!isUserLoggedIn) {
@@ -78,7 +78,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     }, fireImmediately: true);
 
     ref.listenManual(pinCodeAuthTypeProvider, (_, pinCodeAuth) {
-      logger.i('pinCodeAuth = * = * = * = * = * = >>> $pinCodeAuth');
+      logger.i('pinCodeAuth --- >>> $pinCodeAuth');
       setAppLockBackgroundLockLatency(pinCodeAuth.duration);
     }, fireImmediately: true);
   }
