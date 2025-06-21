@@ -37,13 +37,19 @@ enum AppRoute {
   receiveQrcode,
   blank,
   authorization,
+  payment,
 }
 
-enum AppRoutePathParameter { id, symbol, requestAuthorize, responseAuthorize }
+enum AppRoutePathParameter {
+  id,
+  requestAuthorize,
+  responseAuthorize,
+  requestPay,
+  responsePay,
+}
 
 enum AppRouteQueryParameter {
   reason,
-  isNew,
   appCode,
   authAppId,
   authState,

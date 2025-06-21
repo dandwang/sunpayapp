@@ -130,9 +130,12 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                       const SizedBox(height: 12),
                       SizedBox(
                         width: double.infinity,
-                        child: ActionButton(onPressed: () {
-                          _submit();
-                        }, text: '同意'),
+                        child: ActionButton(
+                          onPressed: () async {
+                            await _submit();
+                          },
+                          text: '同意',
+                        ),
                       ),
                       SizedBox(
                         width: double.infinity,
@@ -154,7 +157,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
     );
   }
 
-  Future _submit() async {
+  Future<void> _submit() async {
     try {
       showLoading();
       final authCode = await ref.read(

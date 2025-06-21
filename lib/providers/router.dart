@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,6 +29,7 @@ import '../pages/forgot_password.dart';
 import '../pages/home.dart';
 import '../pages/language_settings.dart';
 import '../pages/me.dart';
+import '../pages/payment.dart';
 import '../pages/payment_result.dart';
 import '../pages/phone_number.dart';
 import '../pages/profile_settings.dart';
@@ -71,6 +73,7 @@ GoRouter router(Ref ref) {
   // because we need the state only on app launching
   final accessToken = ref.read(accessTokenProvider);
   return GoRouter(
+    debugLogDiagnostics: kDebugMode,
     navigatorKey: rootNavigatorKey,
     initialLocation:
         accessToken == null
@@ -250,6 +253,28 @@ List<StatefulShellBranch> _branches = [
                 authState: authState,
                 authSign: authSign,
                 callbackRoute: callbackRoute,
+              );
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            path: AppRoute.payment.name,
+            builder: (context, state) {
+              // final parameters = state.uri.queryParameters;
+              // final appCode = parameters[AppRouteQueryParameter.appCode.name]!;
+              // final authAppId =
+              //     parameters[AppRouteQueryParameter.authAppId.name]!;
+              // final authState =
+              //     parameters[AppRouteQueryParameter.authState.name]!;
+              // final authSign =
+              //     parameters[AppRouteQueryParameter.authSign.name]!;
+              // final callbackRoute =
+              //     parameters[AppRouteQueryParameter.callbackRoute.name]!;
+              return PaymentPage(
+                orderId: 'appCode',
+                bizType: 'authAppId',
+                paymentMethod: 'authState',
+                callbackRoute: 'callbackRoute',
               );
             },
           ),
@@ -519,23 +544,29 @@ GoRoute _rechargeRoute = GoRoute(
 );
 
 Future<String?> _handleIncomingCustomUri(Ref ref, Uri uri) async {
+  final accessToken = ref.read(accessTokenProvider);
+  if (accessToken == null) {
+    // user is not logged in, redirect to login page with reason
+    final redirectUri = Uri(
+      path: '/${AppRoute.login.name}',
+      queryParameters: {
+        AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
+      },
+    );
+    return redirectUri.toString();
+  }
   if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
-    final accessToken = ref.read(accessTokenProvider);
-    if (accessToken == null) {
-      // user is not logged in, redirect to login page with reason
-      return Uri(
-        path: '/${AppRoute.login.name}',
-        queryParameters: {
-          AppRouteQueryParameter.reason.name: t.user.authorizeAfterLogin,
-        },
-      ).toString();
-    }
-    // user is logged in, redirect to authorization page
     final redirectUri = Uri(
       path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
       queryParameters: uri.queryParameters,
     );
-    logger.i('redirect to authorize page $redirectUri');
+    return redirectUri.toString();
+  }
+  if (uri.path == AppRoutePathParameter.requestPay.name) {
+    final redirectUri = Uri(
+      path: '/${AppRoute.home.name}/${AppRoute.payment.name}',
+      queryParameters: uri.queryParameters,
+    );
     return redirectUri.toString();
   }
   return null;
