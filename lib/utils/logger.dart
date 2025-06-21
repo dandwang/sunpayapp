@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:logger/logger.dart';
 
 final logger = Logger(
-  level: Level.info,
+  // level: Level.info,
   printer: PrettyPrinter(
     methodCount: 0,
     noBoxingByDefault: true,
