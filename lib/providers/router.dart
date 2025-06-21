@@ -71,7 +71,6 @@ GoRouter router(Ref ref) {
   // because we need the state only on app launching
   final accessToken = ref.read(accessTokenProvider);
   return GoRouter(
-    debugLogDiagnostics: true,
     navigatorKey: rootNavigatorKey,
     initialLocation:
         accessToken == null
