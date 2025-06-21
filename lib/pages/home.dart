@@ -6,6 +6,8 @@ import 'package:sunpay/utils/constants.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/otc.dart';
+import '../models/payment.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
@@ -21,6 +23,7 @@ import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'kyc.dart';
+import 'payment_process.dart';
 import 'pin_code_verify.dart';
 
 class HomePage extends ConsumerWidget {
@@ -73,9 +76,32 @@ class _Logo extends ConsumerWidget {
         children: [
           Image.asset('assets/home_logo.png'),
           IconButton(
-            onPressed: () {
-              final uri = Uri(scheme: paipayUrlScheme, path: 'respAuth');
-              launchUrl(uri);
+            onPressed: () async {
+              final code = await showPinCodeVerify(
+                context,
+                contentView: const OtcPinCodeContentView(),
+              );
+              print('code $code');
+              // await showPaymentProcess(
+              //   context: context,
+              //   accountId: 'account',
+              //   asyncPayment: () async {
+              //     try {
+              //       // sign order
+              //       await Future.delayed(const Duration(seconds: 3));
+              //       // payment succeeded
+              //       return OtcPaymentResult(
+              //         orderId: '12955934036',
+              //         status: PaymentStatus.succeed,
+              //         symbol: 'USD',
+              //         amount: '666',
+              //       );
+              //     } catch (e) {
+              //       showErrorToast(e);
+              //       return OtcPaymentResult.failed('order.bakongNo');
+              //     }
+              //   },
+              // );
             },
             icon: Image.asset('assets/notification.png'),
           ),

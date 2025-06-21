@@ -257,6 +257,28 @@ Future<void> apiPayBakongQrcodeOrder(
 }
 
 @riverpod
+Future<void> apiPayOrder(
+  Ref ref, {
+  required String orderId,
+  required String bizType,
+  required String paymentMethod,
+  required String password,
+  required String clientSign,
+}) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/pay',
+    data: {
+      'orderNo': orderId,
+      'bizType': bizType,
+      'payWay': paymentMethod,
+      'payPassword': password,
+      'clientSign': clientSign,
+    },
+  );
+}
+
+@riverpod
 Future<User> apiGetUserInfo(Ref ref, {required String userId}) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/user/detail', data: {'bizNo': userId});

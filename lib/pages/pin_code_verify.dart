@@ -154,6 +154,26 @@ class TransferPinCodeContentView extends PinCodeContentView {
   }
 }
 
+class OtcPinCodeContentView extends PinCodeContentView {
+  const OtcPinCodeContentView({ super.key });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: 5,
+      children: [
+        Image.asset('$assetPath/transfer_trans.png'),
+        Text(
+          t.transfer.hintText,
+        ),
+        Text(
+          'OTC',
+        ),
+      ],
+    );
+  }
+}
+
 mixin _Providers {
   InputProvider get codeProvider => inputProvider(InputClan.pinCode);
   StringValueProvider get errorProvider => stringValueProvider(StringValueClan.pinCodeError);

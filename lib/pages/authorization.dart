@@ -1,9 +1,13 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/utils/overlays.dart';
+import 'package:sunpay/widgets/buttons.dart';
+import 'package:sunpay/widgets/tiles.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../providers/apis.dart';
+import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/logger.dart';
 import '../utils/routes.dart';
@@ -35,48 +39,148 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('授权')),
       body: SafeArea(
-        child: Container(
-          alignment: const Alignment(0, -0.2),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
-              FilledButton(
-                onPressed: () async {
-                  try {
-                    showLoading();
-                    final authCode = await ref.read(
-                      apiAuthorizeAppProvider(
-                        authAppId: widget.authAppId,
-                        authState: widget.authState,
-                        authSign: widget.authSign,
-                      ).future,
-                    );
-                    logger.i('authCode $authCode');
-                    final callbackUri = Uri(
-                      scheme: paipayUrlScheme,
-                      path: AppRoutePathParameter.responseAuthorize.name,
-                      queryParameters: {
-                        AppRouteQueryParameter.appCode.name: widget.appCode,
-                        AppRouteQueryParameter.authState.name: widget.authState,
-                        AppRouteQueryParameter.authCode.name: authCode,
-                        AppRouteQueryParameter.callbackRoute.name:
-                            widget.callbackRoute,
-                      },
-                    );
-                    logger.i('SunPay launch: $callbackUri');
-                    launchUrl(callbackUri);
-                  } catch (e) {
-                    showErrorToast(e);
-                  } finally {
-                    hideLoading();
-                  }
-                },
-                child: const Text('授权'),
+              Row(
+                children: [
+                  Image.asset('assets/pai_logo.png'),
+                  const SizedBox(width: 8),
+                  const Text(
+                    'Pai App申请',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const AppDivider(),
+              const SizedBox(height: 16),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '获取以下权限',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '将用于为您提供本应用当前服务',
+                  style: TextStyle(
+                    color: AppColors.text2,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '• 获取你的账户ID',
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '• 获取你的昵称和手机号码',
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+              ),
+              Expanded(
+                child: Container(
+                  alignment: Alignment.bottomCenter,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text.rich(
+                          TextSpan(
+                            text: '同意',
+                            style: const TextStyle(
+                              color: AppColors.text,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: '《用户授权协议》',
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  color: AppColors.orange,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                recognizer:
+                                    TapGestureRecognizer()..onTap = () {},
+                              ),
+                            ],
+                          ),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.red,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ActionButton(onPressed: () {
+                          _submit();
+                        }, text: '同意'),
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Text('拒绝'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  Future _submit() async {
+    try {
+      showLoading();
+      final authCode = await ref.read(
+        apiAuthorizeAppProvider(
+          authAppId: widget.authAppId,
+          authState: widget.authState,
+          authSign: widget.authSign,
+        ).future,
+      );
+      logger.i('authCode $authCode');
+      final callbackUri = Uri(
+        scheme: paipayUrlScheme,
+        path: AppRoutePathParameter.responseAuthorize.name,
+        queryParameters: {
+          AppRouteQueryParameter.appCode.name: widget.appCode,
+          AppRouteQueryParameter.authState.name: widget.authState,
+          AppRouteQueryParameter.authCode.name: authCode,
+          AppRouteQueryParameter.callbackRoute.name: widget.callbackRoute,
+        },
+      );
+      logger.i('SunPay launch: $callbackUri');
+      launchUrl(callbackUri);
+    } catch (e) {
+      showErrorToast(e);
+    } finally {
+      hideLoading();
+    }
   }
 }
