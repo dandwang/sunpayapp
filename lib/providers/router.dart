@@ -523,8 +523,7 @@ Future<String?> _handleIncomingCustomUri(Ref ref, Uri uri) async {
   if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
     final accessToken = ref.read(accessTokenProvider);
     if (accessToken == null) {
-      // wait LocaleSettings init
-      await Future.delayed(const Duration(seconds: 1));
+      // user is not logged in, redirect to login page with reason
       return Uri(
         path: '/${AppRoute.login.name}',
         queryParameters: {
@@ -532,6 +531,7 @@ Future<String?> _handleIncomingCustomUri(Ref ref, Uri uri) async {
         },
       ).toString();
     }
+    // user is logged in, redirect to authorization page
     final redirectUri = Uri(
       path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
       queryParameters: uri.queryParameters,

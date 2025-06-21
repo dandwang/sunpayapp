@@ -163,5 +163,8 @@ Future<List<Override>> _overrides() async {
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 
+  // set locale as early as possible
+  await initLocaleSettings(sharedPrefs.language);
+
   return overrides;
 }
