@@ -16,23 +16,22 @@ import '../utils/lock_screen.dart';
 import '../widgets/pin_code_input.dart';
 
 /// 验证PIN码
-/// 
+///
 /// 该页面不做任何多余的事, 仅验证PIN码, 成功返回PIN码, 退出返回null
-/// 
+///
 /// [contentView] 用于显示在PIN码输入框顶部的视图
-/// 
+///
 /// [telCode] 手机区号
-/// 
+///
 /// [telNo] 手机号
 ///
 /// 强制验证不要使用该控件, 查看[LockScreenAuth]
 Future<String?> showPinCodeVerify(
-  BuildContext context, { 
-    PinCodeContentView contentView = const DefaultPinCodeContentView(), 
-    String? telCode,
-    String? telNo
-  }
-) async {
+  BuildContext context, {
+  PinCodeContentView contentView = const DefaultPinCodeContentView(),
+  String? telCode,
+  String? telNo,
+}) async {
   final page = PinCodeVerifyView(
     contentView: contentView,
     force: false,
@@ -49,7 +48,7 @@ abstract class PinCodeContentView extends StatelessWidget {
 
 /// 默认内容视图, 不包括PIN码输入框和键盘
 class DefaultPinCodeContentView extends PinCodeContentView {
-  const DefaultPinCodeContentView({ super.key });
+  const DefaultPinCodeContentView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -59,15 +58,15 @@ class DefaultPinCodeContentView extends PinCodeContentView {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Text(
-            context.t.pinCodeVerify.title, 
-            style: const TextStyle(fontSize: 28, color: AppColors.text,),
+            context.t.pinCodeVerify.title,
+            style: const TextStyle(fontSize: 28, color: AppColors.text),
           ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 67),
           child: Text(
             context.t.pinCodeVerify.hintText,
-            style: const TextStyle(fontSize: 14, color: AppColors.grey8F,),
+            style: const TextStyle(fontSize: 14, color: AppColors.grey8F),
             textAlign: TextAlign.center,
           ),
         ),
@@ -78,7 +77,7 @@ class DefaultPinCodeContentView extends PinCodeContentView {
 
 /// 转账验证PIN码时的内容视图, 不包括PIN码输入框和键盘
 class TransferPinCodeContentView extends PinCodeContentView {
-  const TransferPinCodeContentView({ super.key, required this.data });
+  const TransferPinCodeContentView({super.key, required this.data});
   final TransferPreview data;
 
   @override
@@ -99,9 +98,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
         Image.asset('$assetPath/transfer_trans.png'),
         Text(
           t.transfer.hintText,
-          style: textTheme.bodyMedium?.copyWith(
-            color: AppColors.text
-          ),
+          style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
         ),
         SizedBox(
           height: 25,
@@ -111,7 +108,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                data.amount, 
+                data.amount,
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.text,
                   fontSize: 20,
@@ -119,9 +116,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
               ),
               Text(
                 data.coin,
-                style: textTheme.bodyMedium?.copyWith(
-                  color: AppColors.grey8F,
-                ),
+                style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
               ),
             ],
           ),
@@ -135,9 +130,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
             children: [
               Text(
                 'to',
-                style: textTheme.bodyMedium?.copyWith(
-                  color: AppColors.grey8F,
-                ),
+                style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
               ),
               Text(
                 safeName ?? data.user.id,
@@ -155,7 +148,16 @@ class TransferPinCodeContentView extends PinCodeContentView {
 }
 
 class OtcPinCodeContentView extends PinCodeContentView {
-  const OtcPinCodeContentView({ super.key });
+  final String symbol;
+  final String amount;
+  final String to;
+
+  const OtcPinCodeContentView({
+    super.key,
+    required this.symbol,
+    required this.amount,
+    required this.to,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -163,11 +165,45 @@ class OtcPinCodeContentView extends PinCodeContentView {
       spacing: 5,
       children: [
         Image.asset('$assetPath/transfer_trans.png'),
-        Text(
-          t.transfer.hintText,
+        const SizedBox(height: 4),
+        Text(t.transfer.hintText),
+        Text.rich(
+          TextSpan(
+            text: amount,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+            children: [
+              const WidgetSpan(child: SizedBox(width: 4)),
+              TextSpan(
+                text: symbol,
+                style: const TextStyle(
+                  color: AppColors.text2,
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
         ),
-        Text(
-          'OTC',
+        Text.rich(
+          TextSpan(
+            text: 'to',
+            style: const TextStyle(
+              color: AppColors.text2,
+              fontSize: 14,
+              fontWeight: FontWeight.normal,
+            ),
+            children: [
+              const WidgetSpan(child: SizedBox(width: 4)),
+              TextSpan(
+                text: to,
+                style: const TextStyle(
+                  color: AppColors.text,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -176,19 +212,22 @@ class OtcPinCodeContentView extends PinCodeContentView {
 
 mixin _Providers {
   InputProvider get codeProvider => inputProvider(InputClan.pinCode);
-  StringValueProvider get errorProvider => stringValueProvider(StringValueClan.pinCodeError);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.pinCodeVerifying);
-  BoolValueProvider get lockProvider => boolValueProvider(BoolValueClan.pinCodeLocked);
+  StringValueProvider get errorProvider =>
+      stringValueProvider(StringValueClan.pinCodeError);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.pinCodeVerifying);
+  BoolValueProvider get lockProvider =>
+      boolValueProvider(BoolValueClan.pinCodeLocked);
 }
 
 class PinCodeVerifyView extends StatelessWidget {
-  const PinCodeVerifyView({ 
+  const PinCodeVerifyView({
     super.key,
     required this.contentView,
     required this.force,
     this.dismissWhenForceVerified,
     this.telCode,
-    this.telNo
+    this.telNo,
   });
   final Widget contentView;
   final bool force;
@@ -199,17 +238,16 @@ class PinCodeVerifyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: force ? null : AppBar(backgroundColor: Colors.white,),
+      appBar: force ? null : AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          if (force)
-            const SizedBox(height: kToolbarHeight,),
-          const SizedBox(height: 30,),
+          if (force) const SizedBox(height: kToolbarHeight),
+          const SizedBox(height: 30),
           contentView,
-          const SizedBox(height: 30,),
+          const SizedBox(height: 4),
           _ErrorText(forceVerify: force),
-          const SizedBox(height: 10,),
+          const SizedBox(height: 10),
           Flexible(
             child: _Inputs(
               telCode: telCode,
@@ -225,7 +263,7 @@ class PinCodeVerifyView extends StatelessWidget {
 }
 
 class _ErrorText extends ConsumerWidget with _Providers {
-  const _ErrorText({ required this.forceVerify });
+  const _ErrorText({required this.forceVerify});
   final bool forceVerify;
 
   onContact(WidgetRef ref) async {
@@ -251,16 +289,16 @@ class _ErrorText extends ConsumerWidget with _Providers {
                 TextSpan(
                   text: t.customerService.chat,
                   style: const TextStyle(
-                    fontSize: 12, 
+                    fontSize: 12,
                     color: AppColors.blue,
-                    fontWeight: FontWeight.bold
+                    fontWeight: FontWeight.bold,
                   ),
-                  recognizer: TapGestureRecognizer()
-                    ..onTap = () => onContact(ref)
+                  recognizer:
+                      TapGestureRecognizer()..onTap = () => onContact(ref),
                 ),
-              ]
+              ],
             ),
-            style: const TextStyle(fontSize: 12, color: Colors.red,),
+            style: const TextStyle(fontSize: 12, color: Colors.red),
             textAlign: TextAlign.center,
           ),
         ),
@@ -272,7 +310,7 @@ class _ErrorText extends ConsumerWidget with _Providers {
       child: Center(
         child: Text(
           error,
-          style: const TextStyle(fontSize: 12, color: Colors.red,),
+          style: const TextStyle(fontSize: 12, color: Colors.red),
           textAlign: TextAlign.center,
         ),
       ),
@@ -285,7 +323,7 @@ class _Inputs extends ConsumerWidget with _Providers {
     this.telCode,
     this.telNo,
     required this.forceVerify,
-    this.dismissWhenForceVerified
+    this.dismissWhenForceVerified,
   });
   final String? telCode;
   final String? telNo;
@@ -296,7 +334,11 @@ class _Inputs extends ConsumerWidget with _Providers {
     ref.read(errorProvider.notifier).set('');
     ref.read(loadingProvider.notifier).set(true);
     try {
-      final provider = apiPinCodeVerifyProvider(code: code, telCode: telCode, telNo: telNo);
+      final provider = apiPinCodeVerifyProvider(
+        code: code,
+        telCode: telCode,
+        telNo: telNo,
+      );
       await ref.read(provider.future);
       if (forceVerify) {
         unlockAppScreen();
@@ -323,7 +365,7 @@ class _Inputs extends ConsumerWidget with _Providers {
         if (loading)
           Positioned.fill(
             child: Container(
-              decoration: const BoxDecoration(color: Colors.white,),
+              decoration: const BoxDecoration(color: Colors.white),
               child: Column(
                 spacing: 20,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -336,10 +378,10 @@ class _Inputs extends ConsumerWidget with _Providers {
                       indicatorType: Indicator.ballPulse,
                       colors: [AppColors.primary],
                     ),
-                  )
+                  ),
                 ],
               ),
-            )
+            ),
           ),
       ],
     );

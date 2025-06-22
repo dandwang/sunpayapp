@@ -79,7 +79,11 @@ class _Logo extends ConsumerWidget {
             onPressed: () async {
               final code = await showPinCodeVerify(
                 context,
-                contentView: const OtcPinCodeContentView(),
+                contentView: const OtcPinCodeContentView(
+                  symbol: 'KHR',
+                  amount: '263',
+                  to: 'Dong'
+                ),
               );
               print('code $code');
               // await showPaymentProcess(

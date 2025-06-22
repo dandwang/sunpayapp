@@ -56,4 +56,9 @@ enum AppRouteQueryParameter {
   authSign,
   authCode,
   callbackRoute,
+  orderId,
+  symbol,
+  amount,
+  from,
+  to,
 }

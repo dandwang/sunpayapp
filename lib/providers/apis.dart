@@ -257,11 +257,20 @@ Future<void> apiPayBakongQrcodeOrder(
 }
 
 @riverpod
-Future<void> apiPayOrder(
+Future<OtcOrder> apiConfirmOtcOrder(Ref ref, {required String orderId}) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/merchant/collection/confirmOrder',
+    data: {'bizNo': orderId},
+  );
+  return OtcOrder.fromJson(response.apiData);
+}
+
+@riverpod
+Future<void> apiPayOtcOrder(
   Ref ref, {
   required String orderId,
   required String bizType,
-  required String paymentMethod,
   required String password,
   required String clientSign,
 }) async {
@@ -271,8 +280,8 @@ Future<void> apiPayOrder(
     data: {
       'orderNo': orderId,
       'bizType': bizType,
-      'payWay': paymentMethod,
-      'payPassword': password,
+      'payWay': 'BALANCE',
+      'pwd': password,
       'clientSign': clientSign,
     },
   );

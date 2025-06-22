@@ -260,21 +260,19 @@ List<StatefulShellBranch> _branches = [
             parentNavigatorKey: rootNavigatorKey,
             path: AppRoute.payment.name,
             builder: (context, state) {
-              // final parameters = state.uri.queryParameters;
-              // final appCode = parameters[AppRouteQueryParameter.appCode.name]!;
-              // final authAppId =
-              //     parameters[AppRouteQueryParameter.authAppId.name]!;
-              // final authState =
-              //     parameters[AppRouteQueryParameter.authState.name]!;
-              // final authSign =
-              //     parameters[AppRouteQueryParameter.authSign.name]!;
-              // final callbackRoute =
-              //     parameters[AppRouteQueryParameter.callbackRoute.name]!;
+              final parameters = state.uri.queryParameters;
+              final orderId = parameters[AppRouteQueryParameter.orderId.name]!;
+              final symbol = parameters[AppRouteQueryParameter.symbol.name]!;
+              final amount = parameters[AppRouteQueryParameter.amount.name]!;
+              final to = parameters[AppRouteQueryParameter.to.name]!;
+              final callbackRoute =
+                  parameters[AppRouteQueryParameter.callbackRoute.name]!;
               return PaymentPage(
-                orderId: 'appCode',
-                bizType: 'authAppId',
-                paymentMethod: 'authState',
-                callbackRoute: 'callbackRoute',
+                orderId: orderId,
+                symbol: symbol,
+                amount: amount,
+                to: to,
+                callbackRoute: callbackRoute,
               );
             },
           ),

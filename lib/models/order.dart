@@ -46,3 +46,20 @@ abstract class BakongOrder with _$BakongOrder {
   factory BakongOrder.fromJson(Map<String, dynamic> json) =>
       _$BakongOrderFromJson(json);
 }
+
+@freezed
+abstract class OtcOrder with _$OtcOrder {
+  const OtcOrder._();
+
+  const factory OtcOrder({
+    @JsonKey(name: 'bizNo') required String id,
+    required String appId,
+    required String appName,
+    required String bizType,
+    @JsonKey(name: 'currency') required String symbol,
+    required String amount,
+    required String clientSign,
+  }) = _OtcOrder;
+  factory OtcOrder.fromJson(Map<String, dynamic> json) =>
+      _$OtcOrderFromJson(json);
+}
