@@ -4,7 +4,6 @@ import 'package:sunpay/models/otc.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/tiles.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';

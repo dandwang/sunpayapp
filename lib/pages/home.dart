@@ -2,12 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/utils/constants.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
-import '../models/otc.dart';
-import '../models/payment.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
@@ -23,7 +19,6 @@ import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'kyc.dart';
-import 'payment_process.dart';
 import 'pin_code_verify.dart';
 
 class HomePage extends ConsumerWidget {
