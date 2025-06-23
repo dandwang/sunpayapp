@@ -10,8 +10,6 @@ import '../i18n/strings.g.dart';
 import '../models/payment.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
-import '../utils/logger.dart';
-import '../utils/routes.dart';
 import 'payment_process.dart';
 import 'pin_code_verify.dart';
 
@@ -20,7 +18,6 @@ class PaymentPage extends ConsumerStatefulWidget {
   final String symbol;
   final String amount;
   final String to;
-  final String callbackRoute;
 
   const PaymentPage({
     super.key,
@@ -28,7 +25,6 @@ class PaymentPage extends ConsumerStatefulWidget {
     required this.symbol,
     required this.amount,
     required this.to,
-    required this.callbackRoute,
   });
 
   @override
@@ -145,16 +141,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
                 clientSign: signature,
               ).future,
             );
-            final callbackUri = Uri(
-              scheme: paipayUrlScheme,
-              path: AppRoutePathParameter.responsePay.name,
-              queryParameters: {
-                AppRouteQueryParameter.orderId.name: order.id,
-                AppRouteQueryParameter.callbackRoute.name: widget.callbackRoute,
-              },
-            );
-            logger.i('SunPay launch: $callbackUri');
-            launchUrl(callbackUri);
+            launchUrl(Uri(scheme: paipayUrlScheme));
             // payment succeeded
             return OtcPaymentResult(
               orderId: widget.orderId,

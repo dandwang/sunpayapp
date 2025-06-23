@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +18,6 @@ class AuthorizationPage extends ConsumerStatefulWidget {
   final String authAppId;
   final String authState;
   final String authSign;
-  final String callbackRoute;
 
   const AuthorizationPage({
     super.key,
@@ -27,7 +25,6 @@ class AuthorizationPage extends ConsumerStatefulWidget {
     required this.authAppId,
     required this.authState,
     required this.authSign,
-    required this.callbackRoute,
   });
 
   @override
@@ -143,7 +140,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                         width: double.infinity,
                         child: TextButton(
                           onPressed: () {
-                            exit(0);
+                            launchUrl(Uri(scheme: paipayUrlScheme));
                           },
                           child: const Text('拒绝'),
                         ),
@@ -177,12 +174,10 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
           AppRouteQueryParameter.appCode.name: widget.appCode,
           AppRouteQueryParameter.authState.name: widget.authState,
           AppRouteQueryParameter.authCode.name: authCode,
-          AppRouteQueryParameter.callbackRoute.name: widget.callbackRoute,
         },
       );
       logger.i('SunPay launch: $callbackUri');
       await launchUrl(callbackUri);
-      exit(0);
     } catch (e) {
       showErrorToast(e);
     } finally {

@@ -89,14 +89,11 @@ GoRouter router(Ref ref) {
           final authAppId = parameters[AppRouteQueryParameter.authAppId.name]!;
           final authState = parameters[AppRouteQueryParameter.authState.name]!;
           final authSign = parameters[AppRouteQueryParameter.authSign.name]!;
-          final callbackRoute =
-              parameters[AppRouteQueryParameter.callbackRoute.name]!;
           return AuthorizationPage(
             appCode: appCode,
             authAppId: authAppId,
             authState: authState,
             authSign: authSign,
-            callbackRoute: callbackRoute,
           );
         },
       ),
@@ -108,14 +105,11 @@ GoRouter router(Ref ref) {
           final symbol = parameters[AppRouteQueryParameter.symbol.name]!;
           final amount = parameters[AppRouteQueryParameter.amount.name]!;
           final to = parameters[AppRouteQueryParameter.to.name]!;
-          final callbackRoute =
-              parameters[AppRouteQueryParameter.callbackRoute.name]!;
           return PaymentPage(
             orderId: orderId,
             symbol: symbol,
             amount: amount,
             to: to,
-            callbackRoute: callbackRoute,
           );
         },
       ),
