@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -141,7 +143,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                         width: double.infinity,
                         child: TextButton(
                           onPressed: () {
-                            Navigator.of(context).pop();
+                            exit(0);
                           },
                           child: const Text('拒绝'),
                         ),
@@ -179,7 +181,8 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
         },
       );
       logger.i('SunPay launch: $callbackUri');
-      launchUrl(callbackUri);
+      await launchUrl(callbackUri);
+      exit(0);
     } catch (e) {
       showErrorToast(e);
     } finally {

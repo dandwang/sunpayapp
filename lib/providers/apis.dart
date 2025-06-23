@@ -270,6 +270,8 @@ Future<OtcOrder> apiConfirmOtcOrder(Ref ref, {required String orderId}) async {
 Future<void> apiPayOtcOrder(
   Ref ref, {
   required String orderId,
+  required String symbol,
+  required String amount,
   required String bizType,
   required String password,
   required String clientSign,
@@ -279,6 +281,8 @@ Future<void> apiPayOtcOrder(
     '/pay',
     data: {
       'orderNo': orderId,
+      'currency': symbol,
+      'amount': amount,
       'bizType': bizType,
       'payWay': 'BALANCE',
       'pwd': password,

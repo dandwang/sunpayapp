@@ -82,6 +82,45 @@ GoRouter router(Ref ref) {
     routes: [
       _signRoute,
       GoRoute(
+        path: '/${AppRoute.authorization.name}',
+        builder: (context, state) {
+          final parameters = state.uri.queryParameters;
+          logger.i('authorization page paramters $parameters');
+          final appCode = parameters[AppRouteQueryParameter.appCode.name]!;
+          final authAppId = parameters[AppRouteQueryParameter.authAppId.name]!;
+          final authState = parameters[AppRouteQueryParameter.authState.name]!;
+          final authSign = parameters[AppRouteQueryParameter.authSign.name]!;
+          final callbackRoute =
+              parameters[AppRouteQueryParameter.callbackRoute.name]!;
+          return AuthorizationPage(
+            appCode: appCode,
+            authAppId: authAppId,
+            authState: authState,
+            authSign: authSign,
+            callbackRoute: callbackRoute,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/${AppRoute.payment.name}',
+        builder: (context, state) {
+          final parameters = state.uri.queryParameters;
+          final orderId = parameters[AppRouteQueryParameter.orderId.name]!;
+          final symbol = parameters[AppRouteQueryParameter.symbol.name]!;
+          final amount = parameters[AppRouteQueryParameter.amount.name]!;
+          final to = parameters[AppRouteQueryParameter.to.name]!;
+          final callbackRoute =
+              parameters[AppRouteQueryParameter.callbackRoute.name]!;
+          return PaymentPage(
+            orderId: orderId,
+            symbol: symbol,
+            amount: amount,
+            to: to,
+            callbackRoute: callbackRoute,
+          );
+        },
+      ),
+      GoRoute(
         name: AppRoute.web.name,
         path: '/${AppRoute.web.name}',
         builder: (context, state) => WebPage(state.extra as Web),
@@ -233,49 +272,6 @@ List<StatefulShellBranch> _branches = [
             (context, state) =>
                 isSunpay ? const HomePage() : const HomeLtPage(),
         routes: [
-          GoRoute(
-            parentNavigatorKey: rootNavigatorKey,
-            path: AppRoute.authorization.name,
-            builder: (context, state) {
-              final parameters = state.uri.queryParameters;
-              final appCode = parameters[AppRouteQueryParameter.appCode.name]!;
-              final authAppId =
-                  parameters[AppRouteQueryParameter.authAppId.name]!;
-              final authState =
-                  parameters[AppRouteQueryParameter.authState.name]!;
-              final authSign =
-                  parameters[AppRouteQueryParameter.authSign.name]!;
-              final callbackRoute =
-                  parameters[AppRouteQueryParameter.callbackRoute.name]!;
-              return AuthorizationPage(
-                appCode: appCode,
-                authAppId: authAppId,
-                authState: authState,
-                authSign: authSign,
-                callbackRoute: callbackRoute,
-              );
-            },
-          ),
-          GoRoute(
-            parentNavigatorKey: rootNavigatorKey,
-            path: AppRoute.payment.name,
-            builder: (context, state) {
-              final parameters = state.uri.queryParameters;
-              final orderId = parameters[AppRouteQueryParameter.orderId.name]!;
-              final symbol = parameters[AppRouteQueryParameter.symbol.name]!;
-              final amount = parameters[AppRouteQueryParameter.amount.name]!;
-              final to = parameters[AppRouteQueryParameter.to.name]!;
-              final callbackRoute =
-                  parameters[AppRouteQueryParameter.callbackRoute.name]!;
-              return PaymentPage(
-                orderId: orderId,
-                symbol: symbol,
-                amount: amount,
-                to: to,
-                callbackRoute: callbackRoute,
-              );
-            },
-          ),
           _receiveQrcodeRoute,
           _transferRoute,
           _exchangeRoute,
@@ -555,14 +551,14 @@ Future<String?> _handleIncomingCustomUri(Ref ref, Uri uri) async {
   }
   if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
     final redirectUri = Uri(
-      path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
+      path: '/${AppRoute.authorization.name}',
       queryParameters: uri.queryParameters,
     );
     return redirectUri.toString();
   }
   if (uri.path == AppRoutePathParameter.requestPay.name) {
     final redirectUri = Uri(
-      path: '/${AppRoute.home.name}/${AppRoute.payment.name}',
+      path: '/${AppRoute.payment.name}',
       queryParameters: uri.queryParameters,
     );
     return redirectUri.toString();

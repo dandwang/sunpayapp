@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:sunpay/models/otc.dart';
 import 'package:sunpay/utils/constants.dart';
 
 import '../common/utils/file.dart';
@@ -37,7 +38,11 @@ class PaymentResultPage extends StatelessWidget {
             label: t.common.done,
             state: ButtonState.enabled,
             onPressed: () {
+              // if (data is OtcPaymentResult) {
+              //   exit(0);
+              // } else {
               context.pop();
+              // }
             },
           ),
           const SizedBox(height: 24),

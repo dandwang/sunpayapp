@@ -116,7 +116,6 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
       final pinCode = await showPinCodeVerify(ref.context);
       if (pinCode == null) return;
       showLoading();
-
       await showPaymentProcess(
         context: context,
         accountId: widget.to,
@@ -133,32 +132,39 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
             // pay order
             await ref.read(
               apiPayOtcOrderProvider(
-                orderId: order.id,
+                orderId: widget.orderId,
+                symbol: order.symbol,
+                amount: order.amount,
                 bizType: order.bizType,
                 password: pinCode,
                 clientSign: signature,
               ).future,
             );
-            // final callbackUri = Uri(
-            //   scheme: paipayUrlScheme,
-            //   path: AppRoutePathParameter.responsePay.name,
-            //   queryParameters: {
-            //     AppRouteQueryParameter.orderId.name: order.id,
-            //     AppRouteQueryParameter.callbackRoute.name: widget.callbackRoute,
-            //   },
-            // );
-            // logger.i('SunPay launch: $callbackUri');
-            // launchUrl(callbackUri);
+            final callbackUri = Uri(
+              scheme: paipayUrlScheme,
+              path: AppRoutePathParameter.responsePay.name,
+              queryParameters: {
+                AppRouteQueryParameter.orderId.name: order.id,
+                AppRouteQueryParameter.callbackRoute.name: widget.callbackRoute,
+              },
+            );
+            logger.i('SunPay launch: $callbackUri');
+            launchUrl(callbackUri);
             // payment succeeded
             return OtcPaymentResult(
               orderId: widget.orderId,
               status: PaymentStatus.succeed,
-              symbol: order.symbol,
-              amount: order.amount,
+              symbol: widget.symbol,
+              amount: widget.amount,
             );
           } catch (e) {
             showErrorToast(e);
-            return OtcPaymentResult.failed(widget.orderId);
+            return OtcPaymentResult(
+              orderId: widget.orderId,
+              status: PaymentStatus.failed,
+              symbol: widget.symbol,
+              amount: widget.amount,
+            );
           }
         },
       );
