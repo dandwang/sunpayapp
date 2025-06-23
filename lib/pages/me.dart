@@ -121,37 +121,6 @@ class MePage extends ConsumerWidget {
                       context.pushNamed(AppRoute.settings.name);
                     },
                   ),
-                  if (kDebugMode)
-                    AppListTile(
-                      titleText: 'test launch uri',
-                      onTap: () {
-                        final uri = Uri(
-                          scheme: appUriScheme,
-                          path: AppRoutePathParameter.requestPay.name,
-                          queryParameters: {
-                            AppRouteQueryParameter.orderId.name: 'D19394885222',
-                            AppRouteQueryParameter.symbol.name: 'USD',
-                            AppRouteQueryParameter.amount.name: '3.38',
-                            AppRouteQueryParameter.to.name: 'Dong',
-                            AppRouteQueryParameter.callbackRoute.name:
-                                'callbackRoute',
-                          },
-                        );
-                        // final uri = Uri(
-                        //   scheme: appUriScheme,
-                        //   path: AppRoutePathParameter.requestAuthorize.name,
-                        //   queryParameters: {
-                        //     AppRouteQueryParameter.appCode.name: 'appCode',
-                        //     AppRouteQueryParameter.authAppId.name: 'authAppId',
-                        //     AppRouteQueryParameter.authState.name: 'authState',
-                        //     AppRouteQueryParameter.authSign.name: 'sauthSigns',
-                        //     AppRouteQueryParameter.callbackRoute.name:
-                        //         'callbackRoute',
-                        //   },
-                        // );
-                        launchUrl(uri);
-                      },
-                    ),
                 ],
               ),
             ),
