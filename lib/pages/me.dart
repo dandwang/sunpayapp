@@ -1,9 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sunpay/utils/constants.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';

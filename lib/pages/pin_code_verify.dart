@@ -150,13 +150,13 @@ class TransferPinCodeContentView extends PinCodeContentView {
 class OtcPinCodeContentView extends PinCodeContentView {
   final String symbol;
   final String amount;
-  final String to;
+  final String? to;
 
   const OtcPinCodeContentView({
     super.key,
     required this.symbol,
     required this.amount,
-    required this.to,
+    this.to,
   });
 
   @override
@@ -184,27 +184,28 @@ class OtcPinCodeContentView extends PinCodeContentView {
             ],
           ),
         ),
-        Text.rich(
-          TextSpan(
-            text: 'to',
-            style: const TextStyle(
-              color: AppColors.text2,
-              fontSize: 14,
-              fontWeight: FontWeight.normal,
-            ),
-            children: [
-              const WidgetSpan(child: SizedBox(width: 4)),
-              TextSpan(
-                text: to,
-                style: const TextStyle(
-                  color: AppColors.text,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                ),
+        if (to != null)
+          Text.rich(
+            TextSpan(
+              text: 'to',
+              style: const TextStyle(
+                color: AppColors.text2,
+                fontSize: 14,
+                fontWeight: FontWeight.normal,
               ),
-            ],
+              children: [
+                const WidgetSpan(child: SizedBox(width: 4)),
+                TextSpan(
+                  text: to,
+                  style: const TextStyle(
+                    color: AppColors.text,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
       ],
     );
   }

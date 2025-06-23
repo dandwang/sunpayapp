@@ -7,18 +7,37 @@ import 'shared_preferences.dart';
 
 part 'locale.g.dart';
 
+enum SupportedLanguageCode {
+  zh,
+  en,
+  km;
+
+  static SupportedLanguageCode named(String name) =>
+      SupportedLanguageCode.values.byName(name);
+
+  String get languageRegionCode => switch (this) {
+    SupportedLanguageCode.zh => 'zh-CN',
+    SupportedLanguageCode.en => 'en-US',
+    SupportedLanguageCode.km => 'km-KH',
+  };
+}
+
 // language is two letters code set by our app
-@riverpod 
+@riverpod
 class Language extends _$Language {
   @override
   String? build() {
     logRef(ref, 'LanguageProvider');
-    return ref.watch(sharedPrefsProvider).language;
+    final langCode = ref.watch(sharedPrefsProvider).language;
+    logger.d('langCode $langCode');
+    setLocaleSettings(langCode);
+    return langCode;
   }
 
-  void set(String? language) {
-    state = language;
-    ref.read(sharedPrefsProvider).saveLanguage(language);
+  void set(String? langCode) {
+    state = langCode;
+    ref.read(sharedPrefsProvider).saveLanguage(langCode);
+    setLocaleSettings(langCode);
   }
 }
 
@@ -29,15 +48,11 @@ Stream<AppLocale> locale(Ref ref) {
 }
 
 extension AppLocaleExtension on AppLocale {
-  String get languageRegionCode => switch (languageCode) {
-    'en' => 'en-US',
-    'km' => 'km-KH',
-    'vi' => 'vi-VN',
-    _ => 'zh-CN',
-  };
+  String get languageRegionCode =>
+      SupportedLanguageCode.named(languageCode).languageRegionCode;
 }
 
-Future<void> initLocaleSettings(String? twoLettersLangCode) async {
+Future<void> setLocaleSettings(String? twoLettersLangCode) async {
   if (twoLettersLangCode == null) {
     await LocaleSettings.useDeviceLocale();
   } else {

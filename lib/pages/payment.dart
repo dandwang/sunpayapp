@@ -112,7 +112,13 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
 
   Future<void> _submit() async {
     try {
-      final pinCode = await showPinCodeVerify(ref.context);
+      final pinCode = await showPinCodeVerify(
+        context,
+        contentView: OtcPinCodeContentView(
+          symbol: widget.symbol,
+          amount: widget.amount,
+        ),
+      );
       if (pinCode == null) return;
       showLoading();
       await showPaymentProcess(

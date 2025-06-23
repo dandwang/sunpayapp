@@ -23,7 +23,7 @@ case $ENV in
         APP_NAME="LantonPay"
         ;;
     *)
-        APP_NAME="Sunpay"
+        APP_NAME="SunPay"
         ;;
 esac
 

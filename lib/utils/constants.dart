@@ -9,11 +9,5 @@ const appUriScheme = 'sunpay';
 const paipayPackageName = 'com.demo.app.paipay';
 const paipayUrlScheme = 'paipay';
 
-enum SupportedLanguageCode {
-  zh,
-  en,
-  km,
-}
-
 const overlayAnimationDuration = Duration(milliseconds: 300);
 const overlayAnimationWaitingDuration = Duration(milliseconds: 500);

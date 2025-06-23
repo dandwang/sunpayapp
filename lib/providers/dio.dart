@@ -28,14 +28,19 @@ Dio dio(Ref ref) {
   logRef(ref, 'DioProvider');
   final dio = Dio();
   ref.listen(accessTokenProvider, (_, accessToken) {
-    logger.d('DioProvider accessToken -> $accessToken');
+    logger.d('DioProvider listen accessToken -> $accessToken');
     dio.setAccessToken(accessToken);
   }, fireImmediately: true);
-  ref.listen(localeProvider, (_, locale) {
-    dio.setLanguage(locale.valueOrNull);
+  ref.listen(localeProvider, (_, asyncLocale) {
+    logger.d('DioProvider listen locale -> $asyncLocale');
+    final locale = asyncLocale.valueOrNull;
+    if (locale != null) {
+      dio.setLanguage(locale.languageRegionCode);
+    }
   }, fireImmediately: true);
   dio.options.baseUrl = baseURL;
   dio.options.contentType = Headers.jsonContentType;
+  dio.setLanguage(LocaleSettings.currentLocale.languageRegionCode);
   dio.options.headers['equipmentId'] = '1';
   dio.interceptors.add(
     QueuedInterceptorsWrapper(
@@ -82,39 +87,6 @@ Dio dio(Ref ref) {
   return dio;
 }
 
-@riverpod
-Dio unauthedDio(Ref ref) {
-  logRef(ref, 'UnauthedDioProvider');
-  final dio = Dio();
-  dio.options.baseUrl = baseURL;
-  dio.options.contentType = Headers.jsonContentType;
-  dio.interceptors.add(
-    QueuedInterceptorsWrapper(
-      onResponse: (response, handler) {
-        if (kDebugMode) _printResponse(response);
-        // ignore response type, check if it is successful only
-        // final apiResponse = APIResponse<()>.fromJson(response.data, (_) => ());
-        // if (apiResponse.success) {
-        //   handler.next(response);
-        // } else {
-        //   handler.reject(
-        //     DioException(
-        //       requestOptions: response.requestOptions,
-        //       message: apiResponse.msg,
-        //     ),
-        //   );
-        // }
-        handler.next(response);
-      },
-      onError: (error, handler) {
-        if (kDebugMode) _printError(error);
-        handler.next(error);
-      },
-    ),
-  );
-  return dio;
-}
-
 extension on Dio {
   static const accessTokenKey = 'app-token';
 
@@ -130,10 +102,8 @@ extension on Dio {
     }
   }
 
-  void setLanguage(AppLocale? language) {
-    if (language != null) {
-      options.headers['lang'] = language.languageRegionCode;
-    }
+  void setLanguage(String languageRegionCode) {
+    options.headers['lang'] = languageRegionCode;
   }
 }
 

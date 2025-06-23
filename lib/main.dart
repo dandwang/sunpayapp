@@ -61,15 +61,14 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
 
-    ref.listenManual(localeProvider, (_, asyncLocale) {
-      if (asyncLocale.valueOrNull case final locale?) {
-        logger.i('locale --- >>> $locale');
-      }
-    }, fireImmediately: true);
+    // ref.listenManual(localeProvider, (_, asyncLocale) {
+      // logger.d('APP LISTEN LOCALE --- >>> $asyncLocale');
+      // if (asyncLocale.valueOrNull case final locale?) {}
+    // }, fireImmediately: true);
 
     ref.listenManual(meProvider, (_, asyncMe) {
       final me = asyncMe.valueOrNull;
-      logger.d('me --- >>> $me');
+      // logger.d('APP LISTEN ME --- >>> $me');
       final isUserLoggedIn = me?.isRegisteredUser ?? false;
       setAppLockEnabled(isUserLoggedIn);
       if (!isUserLoggedIn) {
@@ -78,7 +77,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     }, fireImmediately: true);
 
     ref.listenManual(pinCodeAuthTypeProvider, (_, pinCodeAuth) {
-      logger.i('pinCodeAuth --- >>> $pinCodeAuth');
+      // logger.i('APP LISTEN PINCODEAUTH --- >>> $pinCodeAuth');
       setAppLockBackgroundLockLatency(pinCodeAuth.duration);
     }, fireImmediately: true);
   }
@@ -164,7 +163,7 @@ Future<List<Override>> _overrides() async {
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 
   // set locale as early as possible
-  await initLocaleSettings(sharedPrefs.language);
+  await setLocaleSettings(sharedPrefs.language);
 
   return overrides;
 }

@@ -70,40 +70,10 @@ class _Logo extends ConsumerWidget {
       child: Row(
         children: [
           Image.asset('assets/home_logo.png'),
-          IconButton(
-            onPressed: () async {
-              final code = await showPinCodeVerify(
-                context,
-                contentView: const OtcPinCodeContentView(
-                  symbol: 'KHR',
-                  amount: '263',
-                  to: 'Dong'
-                ),
-              );
-              print('code $code');
-              // await showPaymentProcess(
-              //   context: context,
-              //   accountId: 'account',
-              //   asyncPayment: () async {
-              //     try {
-              //       // sign order
-              //       await Future.delayed(const Duration(seconds: 3));
-              //       // payment succeeded
-              //       return OtcPaymentResult(
-              //         orderId: '12955934036',
-              //         status: PaymentStatus.succeed,
-              //         symbol: 'USD',
-              //         amount: '666',
-              //       );
-              //     } catch (e) {
-              //       showErrorToast(e);
-              //       return OtcPaymentResult.failed('order.bakongNo');
-              //     }
-              //   },
-              // );
-            },
-            icon: Image.asset('assets/notification.png'),
-          ),
+          // IconButton(
+          //   onPressed: () async {},
+          //   icon: Image.asset('assets/notification.png'),
+          // ),
         ],
       ),
     );
