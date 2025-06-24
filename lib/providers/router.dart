@@ -189,7 +189,7 @@ Uri? _handleDeepLink(Ref ref, Uri uri) {
       queryParameters: uri.queryParameters,
     );
   }
-  // stay in current page (actually the last page)
+  // no extra process, just stay in current page (actually the last page)
   return _lastState?.uri;
 }
 
