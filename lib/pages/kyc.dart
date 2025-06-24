@@ -644,6 +644,7 @@ class _SubmitButton extends ConsumerWidget {
       showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman,));
       final userData = data.toJson();
       await ref.read(submitKycAuthProvider(userData).future);
+      hideOverlay();
       ref.invalidate(kycDataProvider);
       ref.invalidate(kycImagesProvider(kycData?.images));
       ref.read(meProvider.notifier).reload();
