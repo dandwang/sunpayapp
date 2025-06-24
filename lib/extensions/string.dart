@@ -11,4 +11,6 @@ extension StringExtension on String {
   }
 
   String get removeLast => isEmpty ? '' : substring(0, length - 1);
+
+  String get displayedAccount => grouped(3).join(' ');
 }

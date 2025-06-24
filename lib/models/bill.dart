@@ -2,6 +2,9 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:jiffy/jiffy.dart';
+import 'package:sunpay/common/extensions/string.dart';
+import 'package:sunpay/extensions/string.dart';
+import 'package:sunpay/utils/coins.dart';
 
 import '../common/json_converters.dart';
 import '../extensions/date_time.dart';
@@ -12,8 +15,6 @@ import 'order.dart';
 
 part 'bill.freezed.dart';
 part 'bill.g.dart';
-
-enum TxDirection { ingress, out, inout }
 
 @freezed
 abstract class DailyBill with _$DailyBill {
@@ -40,8 +41,10 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
     required String amount,
     String? outAmount,
     @JsonKey(name: 'currencyCode') required String symbol,
+    @JsonKey(name: 'bakongAccount') String? reciprocalAccount,
     @JsonKey(name: 'outCurrencyCode') String? outSymbol,
     @JsonKey(name: 'outSideAccount') String? outAccount,
+    @JsonKey(name: 'outSideBankOrCompany') String? outBankOrCompany,
     required String groupTime,
     @JsonKey(name: 'transTime')
     @EpochDateTimeConverter()
@@ -54,31 +57,20 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
   factory BillItem.fromJson(Map<String, dynamic> json) =>
       _$BillItemFromJson(json);
 
-  String get title => t.bill.types[subType]!;
-
-  // 0 in, 1 out, 2 inout
-  TxDirection get direction => switch (subType) {
-    'MOBILE_RECHARGE' || 'TRANSFER_IN' => TxDirection.ingress,
-    'TRANSFER_OUT' => TxDirection.out,
-    _ => TxDirection.inout,
-  };
+  BillType get billType => BillType.fromId(subType);
+  BillStatus get billStatus => BillStatus.fromId(status);
 
   @override
   Widget? buildTitle() => null;
 
   @override
   Widget buildHeader() {
-    final amountColor = switch (direction) {
-      TxDirection.out => AppColors.primary,
-      _ => AppColors.text,
-    };
-    final amountPrefix = switch (direction) {
-      TxDirection.out => '-',
-      _ => '',
-    };
+    final amountColor = billType.amountColor;
+    final amountPrefix = billType.amountPrefix;
+    final symbolLetter = getSymbolLetter(symbol);
     return Text.rich(
       TextSpan(
-        text: '$amountPrefix\$$amount',
+        text: '$amountPrefix$symbolLetter$amount',
         style: makeTextStyle(
           color: amountColor,
           fontSize: 32,
@@ -102,10 +94,17 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
   @override
   List<LabelValue> listTiles() {
     return [
-      LabelValue('交易ID', txId),
-      LabelValue('交易类型', title),
+      LabelValue('交易类型', billType.localizedName),
+      LabelValue('状态', billStatus.localizedName),
+      LabelValue('业务单号', id),
+      LabelValue('交易单号', txId),
       LabelValue('交易日期', txDate.formatted(week: false)),
-      LabelValue('金额', amount),
+      LabelValue('付款币种',  symbol),
+      LabelValue('付款金额', amount),
+      LabelValue('对方账户', reciprocalAccount?.displayedAccount ?? ''),
+      LabelValue('对方银行/公司', outBankOrCompany ?? ''),
+
+      // LabelValue('金额', amount),
     ];
   }
 }
@@ -153,8 +152,49 @@ enum BillType {
   final String id;
 
   const BillType(this.id);
+  factory BillType.fromId(String id) {
+    return values.firstWhere((e) => e.id == id);
+  }
 
   String get localizedName => t.bill.types[id]!;
+  Color get amountColor => switch (this) {
+    batchTransfer ||
+    chainHuioneWithdraw ||
+    chainWithdraw ||
+    electric ||
+    exchangeSub ||
+    fiatWithdraw ||
+    finCurrent ||
+    finTerm ||
+    merchantPayment ||
+    merchantTransfer ||
+    merchantUpPay ||
+    passwordTransferOut ||
+    pay ||
+    redPacketSend ||
+    transferOut ||
+    water => AppColors.primary,
+    _ => AppColors.text,
+  };
+  String get amountPrefix => switch (this) {
+    batchTransfer ||
+    chainHuioneWithdraw ||
+    chainWithdraw ||
+    electric ||
+    exchangeSub ||
+    fiatWithdraw ||
+    finCurrent ||
+    finTerm ||
+    merchantPayment ||
+    merchantTransfer ||
+    merchantUpPay ||
+    passwordTransferOut ||
+    pay ||
+    redPacketSend ||
+    transferOut ||
+    water => '-',
+    _ => '',
+  };
 }
 
 enum BillStatus {
@@ -429,6 +469,9 @@ enum BillStatus {
   final String id;
 
   const BillStatus(this.id);
+  factory BillStatus.fromId(String id) {
+    return values.firstWhere((e) => e.id == id);
+  }
 
   String get localizedName => t.bill.status[id]!;
 }

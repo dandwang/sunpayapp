@@ -42,7 +42,7 @@ abstract class User with _$User {
   bool get isRegisteredUser => xoneId.isNotEmpty;
   bool get isKYCed => kycLevel > 0;
 
-  String get displayedAccount => account.grouped(3).join(' ');
+  String get displayedAccount => account.displayedAccount;
 
   String get countryPhoneNumber {
     return '+$countryCode $phoneNumber';

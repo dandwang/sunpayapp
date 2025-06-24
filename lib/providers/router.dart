@@ -172,7 +172,6 @@ GoRouter router(Ref ref) {
 
       _lastState = state;
       return redirectedUri?.toString();
-      ;
     },
   );
 }

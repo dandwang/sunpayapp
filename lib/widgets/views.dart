@@ -8,6 +8,7 @@ import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
+import '../models/assets.dart';
 import '../models/bill.dart';
 import '../models/paginations.dart';
 import '../providers/paginations.dart';
@@ -312,28 +313,28 @@ class SelectorView extends StatelessWidget {
 }
 
 class BillListView extends ConsumerWidget {
-  final String? symbol;
-  const BillListView({super.key, this.symbol});
+  final BillAsset? asset;
+  const BillListView({super.key, this.asset});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncPagination = ref.watch(_provider);
     return switch (asyncPagination) {
+      AsyncValue(isLoading: true) => const LoadingView(),
       AsyncData(value: final pagination) =>
         pagination.items.isEmpty
             ? const BlankView()
             : _listView(ref, pagination),
-      AsyncError(:final error) => ErrorView(
-        error: error,
+      _ => ErrorView(
+        error: t.error.common.network,
         onPressed: () {
           ref.invalidate(_provider);
         },
       ),
-      _ => const LoadingView(),
     };
   }
 
-  BillPaginationProvider get _provider => billPaginationProvider(symbol);
+  BillPaginationProvider get _provider => billPaginationProvider(asset?.symbol);
 
   Widget _listView(WidgetRef ref, Pagination<BillItem> pagination) {
     final dailyBills = makeDailyBillList(pagination.items);

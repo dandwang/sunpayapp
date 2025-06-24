@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/coins.dart';
 import 'package:sunpay/utils/constants.dart';
 
 import '../common/extensions/iterable.dart';
@@ -60,18 +61,14 @@ class DailyBillTile extends StatelessWidget {
       ).joinAny(const AppDivider()).toList();
 
   Widget _tile(BuildContext context, BillItem bill) {
-    final amountColor = switch (bill.direction) {
-      TxDirection.out => AppColors.primary,
-      _ => AppColors.text,
-    };
-    final amountPrefix = switch (bill.direction) {
-      TxDirection.out => '-',
-      _ => '',
-    };
+    final amountColor = bill.billType.amountColor;
+    final amountPrefix = bill.billType.amountPrefix;
+    final symbolLetter = getSymbolLetter(bill.symbol);
     return ListTile(
-      title: Text(bill.title),
+      title: Text(bill.billType.localizedName),
+      subtitle: Text(bill.billStatus.localizedName),
       trailing: AppText(
-        '$amountPrefix\$${bill.amount}',
+        '$amountPrefix$symbolLetter${bill.amount}',
         color: amountColor,
         size: AppFontSize.large,
         weight: AppFontWeight.semiBold,
@@ -185,7 +182,7 @@ class AppLeftRightRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Padding(
-      padding: padding ?? const EdgeInsets.fromLTRB(16, 16, 24, 16),
+      padding: padding ?? const EdgeInsets.fromLTRB(16, 8, 24, 8),
       child: Row(
         children: [
           left,

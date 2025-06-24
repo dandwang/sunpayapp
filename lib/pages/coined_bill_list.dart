@@ -75,7 +75,7 @@ class CoinedBillListPage extends ConsumerWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: BillListView(symbol: asset.symbol),
+                  child: BillListView(asset: asset),
                 ),
               ),
             ],
