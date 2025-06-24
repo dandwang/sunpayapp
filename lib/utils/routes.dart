@@ -38,6 +38,7 @@ enum AppRoute {
   blank,
   authorization,
   payment,
+  
 }
 
 enum AppRoutePathParameter {

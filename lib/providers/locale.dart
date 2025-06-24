@@ -10,6 +10,7 @@ part 'locale.g.dart';
 enum SupportedLanguageCode {
   zh,
   en,
+  // vi,
   km;
 
   static SupportedLanguageCode named(String name) =>
@@ -18,6 +19,7 @@ enum SupportedLanguageCode {
   String get languageRegionCode => switch (this) {
     SupportedLanguageCode.zh => 'zh-CN',
     SupportedLanguageCode.en => 'en-US',
+    // SupportedLanguageCode.vi => 'vi-VN',
     SupportedLanguageCode.km => 'km-KH',
   };
 }
@@ -29,7 +31,7 @@ class Language extends _$Language {
   String? build() {
     logRef(ref, 'LanguageProvider');
     final langCode = ref.watch(sharedPrefsProvider).language;
-    logger.d('langCode $langCode');
+    logger.d('LanguageProvider init $langCode');
     setLocaleSettings(langCode);
     return langCode;
   }

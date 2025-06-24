@@ -42,6 +42,7 @@ Dio dio(Ref ref) {
   dio.options.contentType = Headers.jsonContentType;
   dio.setLanguage(LocaleSettings.currentLocale.languageRegionCode);
   dio.options.headers['equipmentId'] = '1';
+  
   dio.interceptors.add(
     QueuedInterceptorsWrapper(
       onResponse: (response, handler) {

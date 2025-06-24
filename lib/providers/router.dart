@@ -31,6 +31,7 @@ import '../pages/me.dart';
 import '../pages/payment.dart';
 import '../pages/payment_result.dart';
 import '../pages/phone_number.dart';
+import '../pages/pin_code_verify.dart';
 import '../pages/profile_settings.dart';
 import '../pages/receive_qrcode.dart';
 import '../pages/recharge.dart';
@@ -113,6 +114,16 @@ GoRouter router(Ref ref) {
             symbol: symbol,
             amount: amount,
             to: to,
+          );
+        },
+      ),
+      GoRoute(
+        name: AppRoute.pinCodeVerify.name,
+        path: '/${AppRoute.pinCodeVerify.name}',
+        builder: (context, state) {
+          return PinCodeVerifyView(
+            contentView: state.extra as Widget,
+            force: false,
           );
         },
       ),
