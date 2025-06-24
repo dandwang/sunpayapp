@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:sunpay/models/otc.dart';
 import 'package:sunpay/utils/constants.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../common/utils/file.dart';
 import '../i18n/strings.g.dart';
@@ -26,22 +28,34 @@ class PaymentResultPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(backgroundColor: AppColors.greyF8),
       backgroundColor: AppColors.greyF8,
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(child: _ContentView(data: data)),
-          ),
-          if (data.status == PaymentStatus.succeed) _ExtraButtons(data: data),
-          const SizedBox(height: 15),
-          StateButton(
-            label: t.common.done,
-            state: ButtonState.enabled,
-            onPressed: () {
-              context.pop();
-            },
-          ),
-          const SizedBox(height: 24),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(child: _ContentView(data: data)),
+            ),
+            if (data.status == PaymentStatus.succeed) _ExtraButtons(data: data),
+            const SizedBox(height: 15),
+            StateButton(
+              label: t.common.done,
+              state: ButtonState.enabled,
+              onPressed: () {
+                context.pop();
+              },
+            ),
+            if (data is OtcPaymentResult)
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: AppColors.primary),
+                onPressed: () {
+                  launchUrl(Uri(scheme: paipayUrlScheme));
+                },
+                child: const Text(
+                  '返回商户',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

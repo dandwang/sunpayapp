@@ -63,6 +63,9 @@ import 'values.dart';
 
 part 'router.g.dart';
 
+// Remember the last go router state to implement "stay in current page"
+GoRouterState? _lastState;
+
 var _homeCount = 0;
 
 @riverpod
@@ -140,10 +143,11 @@ GoRouter router(Ref ref) {
     ],
     redirect: (context, state) async {
       logger.i('SunPay redirect to: ${state.uri}');
-      // logger.i('location: $location');
+      Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
-        return _handleIncomingCustomUri(ref, state.uri);
+        redirectedUri = _handleDeepLink(ref, state.uri);
       }
+
       final location = state.matchedLocation;
       if (location == '/${AppRoute.home.name}') {
         if (_homeCount != 0) {
@@ -154,9 +158,39 @@ GoRouter router(Ref ref) {
         }
         _homeCount++;
       }
-      return null;
+
+      _lastState = state;
+      return redirectedUri?.toString();
+      ;
     },
   );
+}
+
+Uri? _handleDeepLink(Ref ref, Uri uri) {
+  final accessToken = ref.read(accessTokenProvider);
+  if (accessToken == null) {
+    // user is not logged in, redirect to login page with reason
+    return Uri(
+      path: '/${AppRoute.login.name}',
+      queryParameters: {
+        AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
+      },
+    );
+  }
+
+  if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
+    return Uri(
+      path: '/${AppRoute.authorization.name}',
+      queryParameters: uri.queryParameters,
+    );
+  } else if (uri.path == AppRoutePathParameter.requestPay.name) {
+    return Uri(
+      path: '/${AppRoute.payment.name}',
+      queryParameters: uri.queryParameters,
+    );
+  }
+  // stay in current page (actually the last page)
+  return _lastState?.uri;
 }
 
 class _CenterButton extends ConsumerWidget {
@@ -529,32 +563,3 @@ GoRoute _rechargeRoute = GoRoute(
     return const CupertinoPage(child: RechargePage());
   },
 );
-
-Future<String?> _handleIncomingCustomUri(Ref ref, Uri uri) async {
-  final accessToken = ref.read(accessTokenProvider);
-  if (accessToken == null) {
-    // user is not logged in, redirect to login page with reason
-    final redirectUri = Uri(
-      path: '/${AppRoute.login.name}',
-      queryParameters: {
-        AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
-      },
-    );
-    return redirectUri.toString();
-  }
-  if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
-    final redirectUri = Uri(
-      path: '/${AppRoute.authorization.name}',
-      queryParameters: uri.queryParameters,
-    );
-    return redirectUri.toString();
-  }
-  if (uri.path == AppRoutePathParameter.requestPay.name) {
-    final redirectUri = Uri(
-      path: '/${AppRoute.payment.name}',
-      queryParameters: uri.queryParameters,
-    );
-    return redirectUri.toString();
-  }
-  return null;
-}

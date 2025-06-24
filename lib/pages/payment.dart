@@ -141,7 +141,6 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
                 clientSign: signature,
               ).future,
             );
-            launchUrl(Uri(scheme: paipayUrlScheme));
             // payment succeeded
             return OtcPaymentResult(
               orderId: widget.orderId,
