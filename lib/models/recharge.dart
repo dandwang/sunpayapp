@@ -88,21 +88,21 @@ class RechargeResult extends PaymentResult {
   }
 
   @override
-  List<LabelValue> listTiles() {
+  List<OrderDetailItem> detailItems() {
     return switch (status) {
       PaymentStatus.failed => [
-        LabelValue(t.recharge.orderId, orderId),
+        OrderDetailItem(t.recharge.orderId, orderId),
       ],
       _ => [
-        LabelValue(t.recharge.orderId, orderId),
-        LabelValue(t.recharge.taskId, billNo!),
-        LabelValue(t.recharge.date, dateTime!.formatted(week: false)),
-        LabelValue(t.recharge.telNo, tel!),
-        LabelValue(t.recharge.amount, '$amount $coin'),
-        LabelValue(t.recharge.payAmount, '$payAmount $payCoin'),
+        OrderDetailItem(t.recharge.orderId, orderId),
+        OrderDetailItem(t.recharge.taskId, billNo!),
+        OrderDetailItem(t.recharge.date, dateTime!.formatted(week: false)),
+        OrderDetailItem(t.recharge.telNo, tel!),
+        OrderDetailItem(t.recharge.amount, '$amount $coin'),
+        OrderDetailItem(t.recharge.payAmount, '$payAmount $payCoin'),
         if (rate != null)
-          LabelValue(t.recharge.rate, rate!),
-        LabelValue(t.recharge.carrier, carrier!),
+          OrderDetailItem(t.recharge.rate, rate!),
+        OrderDetailItem(t.recharge.carrier, carrier!),
       ]
     };
   }

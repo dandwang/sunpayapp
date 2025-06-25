@@ -1,5 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:sunpay/common/extensions/string.dart';
 import 'package:sunpay/extensions/string.dart';
 
 part 'user.freezed.dart';

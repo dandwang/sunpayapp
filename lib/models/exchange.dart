@@ -250,13 +250,13 @@ class ExchangePaymentResult extends PaymentResult {
   final int? state;
 
   @override
-  List<LabelValue> listTiles() => [
-    LabelValue(t.exchange.orderId, orderId),
-    LabelValue(t.exchange.transactionDate, dateTime?.formatted(week: false) ?? ''),
-    LabelValue(t.exchange.taskId, billNo!),
-    LabelValue(t.exchange.receivedAmount, '$inAmount $inCoin'),
-    LabelValue(t.exchange.transferAmount, '$outAmount $outCoin'),
-    LabelValue(t.exchange.rate, rate!),
+  List<OrderDetailItem> detailItems() => [
+    OrderDetailItem(t.exchange.orderId, orderId),
+    OrderDetailItem(t.exchange.transactionDate, dateTime?.formatted(week: false) ?? ''),
+    OrderDetailItem(t.exchange.taskId, billNo!),
+    OrderDetailItem(t.exchange.receivedAmount, '$inAmount $inCoin'),
+    OrderDetailItem(t.exchange.transferAmount, '$outAmount $outCoin'),
+    OrderDetailItem(t.exchange.rate, rate!),
   ];
 
   @override

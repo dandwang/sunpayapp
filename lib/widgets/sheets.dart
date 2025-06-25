@@ -253,7 +253,8 @@ class LanguageSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.read(localeProvider);
-    final language = ref.read(languageProvider) ?? locale.asData?.value.languageCode;
+    final language =
+        ref.read(languageProvider) ?? locale.asData?.value.languageCode;
     Widget child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -281,7 +282,10 @@ class LanguageSheet extends ConsumerWidget {
           subtitle: const Text('English'),
           trailing:
               language == 'en' || language == null
-                  ? Image.asset('$assetPath/checked.png', color: AppColors.primary)
+                  ? Image.asset(
+                    '$assetPath/checked.png',
+                    color: AppColors.primary,
+                  )
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('en');
@@ -294,7 +298,10 @@ class LanguageSheet extends ConsumerWidget {
           subtitle: const Text('ខ្មែរ'),
           trailing:
               language == 'km'
-                  ? Image.asset('$assetPath/checked.png', color: AppColors.primary)
+                  ? Image.asset(
+                    '$assetPath/checked.png',
+                    color: AppColors.primary,
+                  )
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('km');
@@ -307,7 +314,10 @@ class LanguageSheet extends ConsumerWidget {
           subtitle: const Text('简体中文'),
           trailing:
               language == 'zh'
-                  ? Image.asset('$assetPath/checked.png', color: AppColors.primary)
+                  ? Image.asset(
+                    '$assetPath/checked.png',
+                    color: AppColors.primary,
+                  )
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('zh');
@@ -482,7 +492,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
 }
 
 class BillDetailSheet extends StatelessWidget {
-  final OrderDetailInterface bill;
+  final IOrderDetail bill;
   final bool showBar;
   final bool showButtons;
 
@@ -496,7 +506,8 @@ class BillDetailSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final header = bill.buildHeader();
-    final tiles = bill.listTiles();
+    final tiles = bill.buildDetailItemTiles();
+    final items = bill.detailItems();
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -505,9 +516,10 @@ class BillDetailSheet extends StatelessWidget {
         const SizedBox(height: 16),
         const AppDivider(),
         const SizedBox(height: 8),
-        ...List.generate(tiles.length, (index) {
-          return _listTile(tiles[index].label, tiles[index].value);
-        }),
+        if (tiles != null)
+          ...tiles
+        else
+          ...items!.map((item) => _detailItemTile(item)),
         const SizedBox(height: 8),
         const AppDivider(),
         const SizedBox(height: 16),
@@ -517,18 +529,31 @@ class BillDetailSheet extends StatelessWidget {
     );
   }
 
-  Widget _listTile(String left, String? right) {
+  Widget _detailItemTile(OrderDetailItem item) {
+    final rightText = Text(
+      item.rightText,
+      style: makeTextStyle(size: AppFontSize.mediumLarge),
+      textAlign: TextAlign.end,
+    );
     return AppLeftRightRow(
+      padding: const EdgeInsets.fromLTRB(16, 10, 24, 10),
       left: AppText(
-        left,
+        item.leftText,
         color: AppColors.text2,
         size: AppFontSize.mediumLarge,
       ),
-      right: Text(
-        right ?? '',
-        style: makeTextStyle(size: AppFontSize.mediumLarge),
-        textAlign: TextAlign.end,
-      ),
+      right:
+          item.copyText == null
+              ? rightText
+              : Row(
+                children: [
+                  Expanded(child: rightText),
+                  CopyToClipboardButton(
+                    item.copyText!,
+                    color: AppColors.orange,
+                  ),
+                ],
+              ),
     );
   }
 

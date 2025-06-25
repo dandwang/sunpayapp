@@ -160,27 +160,27 @@ class TransferPaymentResult extends PaymentResult {
   bool get isBankong => stateType == 'BAKONG_TRANSFER';
 
   @override
-  List<LabelValue> listTiles() {
+  List<OrderDetailItem> detailItems() {
     return switch (status) {
       PaymentStatus.failed => [
-        LabelValue(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.orderId, orderId),
       ],
       _ => [
-        LabelValue(t.transfer.orderId, orderId),
-        LabelValue(t.transfer.paidAccount, payUser ?? '--'),
+        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
         if (isBankong)
-          LabelValue(t.transfer.receiveAccount, receiveBank ?? '--'),
+          OrderDetailItem(t.transfer.receiveAccount, receiveBank ?? '--'),
         if (isBankong)
-          LabelValue(t.transfer.receiveAccount, receiveUser ?? '--'),
+          OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),
         if (fees != null)
-          LabelValue(t.transfer.amount, '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin')
+          OrderDetailItem(t.transfer.amount, '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin')
         else
-          LabelValue(t.transfer.amount, '$amount $coin'),
+          OrderDetailItem(t.transfer.amount, '$amount $coin'),
         if (fees != null)
-          LabelValue(t.transfer.fees, '$fees $coin'),
-        LabelValue(t.transfer.debitAmount, '$amount $coin'),
-        LabelValue(t.transfer.dateTime, dateTime!.formatted(week: false)),
-        LabelValue(t.transfer.remark, remark ?? '--'),
+          OrderDetailItem(t.transfer.fees, '$fees $coin'),
+        OrderDetailItem(t.transfer.debitAmount, '$amount $coin'),
+        OrderDetailItem(t.transfer.dateTime, dateTime!.formatted(week: false)),
+        OrderDetailItem(t.transfer.remark, remark ?? '--'),
       ],
     };
   }

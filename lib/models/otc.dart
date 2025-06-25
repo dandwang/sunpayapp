@@ -22,13 +22,13 @@ class OtcPaymentResult extends PaymentResult {
   }
 
   @override
-  List<LabelValue> listTiles() {
+  List<OrderDetailItem> detailItems() {
     return switch (status) {
-      PaymentStatus.failed => [LabelValue(t.transfer.orderId, orderId)],
+      PaymentStatus.failed => [OrderDetailItem(t.transfer.orderId, orderId)],
       _ => [
-        LabelValue(t.transfer.orderId, orderId),
-        LabelValue(t.transfer.status, '成功'),
-        LabelValue(t.transfer.amount, '$amount $symbol'),
+        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.status, '成功'),
+        OrderDetailItem(t.transfer.amount, '$amount $symbol'),
       ],
     };
   }

@@ -15,7 +15,7 @@ enum PaymentType {
   recharge,
 }
 
-abstract class PaymentResult extends OrderDetailInterface {
+abstract class PaymentResult extends IOrderDetail {
   PaymentResult({
     required this.orderId,
     required this.status,

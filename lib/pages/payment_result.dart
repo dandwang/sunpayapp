@@ -128,11 +128,15 @@ class _DetailView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final labelValues = data.listTiles();
+    final tiles = data.buildDetailItemTiles();
+    if (tiles != null) {
+      return Column(children: tiles);
+    }
+    final items = data.detailItems()!;
     return Column(
-      children: List.generate(labelValues.length, (index) {
-        final labelValue = labelValues[index];
-        return _Tile(title: labelValue.label, subtitle: labelValue.value);
+      children: List.generate(items.length, (index) {
+        final labelValue = items[index];
+        return _Tile(title: labelValue.leftText, subtitle: labelValue.rightText);
       }),
     );
   }

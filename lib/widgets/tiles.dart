@@ -182,7 +182,7 @@ class AppLeftRightRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Padding(
-      padding: padding ?? const EdgeInsets.fromLTRB(16, 8, 24, 8),
+      padding: padding ?? const EdgeInsets.fromLTRB(16, 16, 24, 16),
       child: Row(
         children: [
           left,

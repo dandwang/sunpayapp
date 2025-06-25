@@ -16,16 +16,18 @@ abstract class Order with _$Order {
   factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
 }
 
-class LabelValue {
-  LabelValue(this.label, this.value);
-  final String label;
-  final String value;
+class OrderDetailItem {
+  OrderDetailItem(this.leftText, this.rightText, {this.copyText});
+  final String leftText;
+  final String rightText;
+  final String? copyText;
 }
 
-abstract class OrderDetailInterface {
+abstract class IOrderDetail {
   Widget? buildTitle() => null;
   Widget buildHeader();
-  List<LabelValue> listTiles();
+  List<OrderDetailItem>? detailItems() => null;
+  List<Widget>? buildDetailItemTiles() => null;
 }
 
 @freezed

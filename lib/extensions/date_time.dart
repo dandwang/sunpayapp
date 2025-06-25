@@ -21,4 +21,8 @@ extension DateTimeExtension on DateTime {
   String get yearMonth {
     return DateFormat('y-MM', 'zh').format(toLocal());
   }
+
+  String get ymdhm {
+    return DateFormat.yMd('zh').add_Hm().format(toLocal());
+  }
 }

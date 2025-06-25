@@ -2,9 +2,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:jiffy/jiffy.dart';
-import 'package:sunpay/common/extensions/string.dart';
 import 'package:sunpay/extensions/string.dart';
-import 'package:sunpay/utils/coins.dart';
 
 import '../common/json_converters.dart';
 import '../extensions/date_time.dart';
@@ -30,7 +28,7 @@ abstract class DailyBill with _$DailyBill {
 }
 
 @freezed
-abstract class BillItem with _$BillItem implements OrderDetailInterface {
+abstract class BillItem with _$BillItem implements IOrderDetail {
   const BillItem._();
 
   factory BillItem({
@@ -67,10 +65,9 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
   Widget buildHeader() {
     final amountColor = billType.amountColor;
     final amountPrefix = billType.amountPrefix;
-    final symbolLetter = getSymbolLetter(symbol);
     return Text.rich(
       TextSpan(
-        text: '$amountPrefix$symbolLetter$amount',
+        text: '$amountPrefix$amount',
         style: makeTextStyle(
           color: amountColor,
           fontSize: 32,
@@ -92,21 +89,33 @@ abstract class BillItem with _$BillItem implements OrderDetailInterface {
   }
 
   @override
-  List<LabelValue> listTiles() {
+  List<OrderDetailItem> detailItems() {
     return [
-      LabelValue('交易类型', billType.localizedName),
-      LabelValue('状态', billStatus.localizedName),
-      LabelValue('业务单号', id),
-      LabelValue('交易单号', txId),
-      LabelValue('交易日期', txDate.formatted(week: false)),
-      LabelValue('付款币种',  symbol),
-      LabelValue('付款金额', amount),
-      LabelValue('对方账户', reciprocalAccount?.displayedAccount ?? ''),
-      LabelValue('对方银行/公司', outBankOrCompany ?? ''),
-
-      // LabelValue('金额', amount),
+      OrderDetailItem('交易类型', billType.localizedName),
+      OrderDetailItem('状态', billStatus.localizedName),
+      OrderDetailItem('业务单号', id, copyText: id),
+      OrderDetailItem('交易单号', txId, copyText: txId),
+      OrderDetailItem(switch (billType) {
+        BillType.transferIn => '收款币种',
+        _ => '付款币种',
+      }, symbol),
+      OrderDetailItem(switch (billType) {
+        BillType.transferIn => '收款金额',
+        _ => '付款金额',
+      }, amount),
+      OrderDetailItem(
+        '对方账户',
+        reciprocalAccount?.displayedAccount ?? '',
+        copyText: reciprocalAccount,
+      ),
+      OrderDetailItem('对方银行/公司', outBankOrCompany ?? ''),
+      OrderDetailItem('下单时间', txDate.ymdhm),
+      OrderDetailItem('完成时间', txCompletedDate?.ymdhm ?? ''),
     ];
   }
+
+  @override
+  List<Widget>? buildDetailItemTiles() => null;
 }
 
 List<DailyBill> makeDailyBillList(List<BillItem> billItems) {
