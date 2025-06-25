@@ -505,7 +505,8 @@
   "scanQrcode": {
     "cannotRecognize": "无法识别",
     "torch": "手电筒",
-    "uploadQR": "上传QR"
+    "uploadQR": "上传QR",
+    "dontPayForMyself": "不能给自己转账"
   },
   "setName": {
     "limitHintText": "请输入2～16位字符的名称",

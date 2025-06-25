@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
@@ -178,6 +179,11 @@ class _ScanPageState extends ConsumerState<ScanPage> {
     }
     try {
       _processing = true;
+      final permission = ref.read(apiGetPermissionsProvider).valueOrNull;
+      if (permission != null && !permission.bakongEgress) {
+        showToast(t.finance.unavailableFunction);
+        return;
+      }
       final List<Barcode> codes = capture.barcodes;
       final qrcode = codes[0].rawValue!;
       logger.d('Detected Qrcode: $qrcode');
@@ -186,6 +192,11 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final payee = await ref.read(
         apiParseQrcodeProvider(qrcode: qrcode).future,
       );
+      final me = ref.read(meProvider).valueOrNull;
+      if (me?.account == payee.account) {
+        showToast(t.scanQrcode.dontPayForMyself);
+        return;
+      }
       context.pushReplacementNamed(
         AppRoute.scanToPay.name,
         extra: (qrcode, payee),

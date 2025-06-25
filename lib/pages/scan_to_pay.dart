@@ -1,7 +1,10 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/models/transfer.dart';
+import 'package:sunpay/providers/transfer.dart';
 import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/string.dart';
@@ -9,8 +12,6 @@ import '../i18n/strings.g.dart';
 import '../models/coin.dart';
 import '../models/order.dart';
 import '../models/payee.dart';
-import '../models/payment.dart';
-import '../models/qrcode.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
@@ -36,10 +37,13 @@ class ScanToPayPage extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _ScanToPayPageState();
 }
 
-class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
+mixin _Providers {
+  StringValueProvider get amountProvider => stringValueProvider(StringValueClan.scanQrcodeAmount);
+  InputProvider get remarkProvider => inputProvider(InputClan.remark);
+}
+
+class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
   final _selectedCoinNotifier = ValueNotifier<Coin>(Coin.usd);
-  final _amountProvider = stringValueProvider(StringValueClan.scanQrcodeAmount);
-  final _remarkProvider = inputProvider(InputClan.remark);
 
   @override
   void initState() {
@@ -49,26 +53,37 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
       _selectedCoinNotifier.value = coin;
     }
     Future(() {
-      ref.read(_amountProvider.notifier).set(widget.payee.amount ?? '');
+      ref.read(amountProvider.notifier).set(widget.payee.amount ?? '');
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final disabled = widget.payee.amount == null || widget.payee.amount!.isEmpty;
     return Scaffold(
-      appBar: AppBar(title: Text(t.finance.scanToPay)),
+      appBar: AppBar(
+        title: Image.asset('$assetPath/scan2pay_title.png'),
+      ),
       body: SafeArea(
         child: Column(
           children: [
             const SizedBox(height: 8),
             _payee(),
-            _coinSelection(),
+            // if (disabled)
+            //   _coinSelection(),
+            const SizedBox(height: 20,),
             _amount(),
+            const SizedBox(height: 20,),
             _payer(),
-            _keyboard(),
-            _action(),
+            if (disabled)
+              _keyboard(),
           ],
         ),
+      ),
+      bottomNavigationBar: _SubmitButton(
+        coin: _selectedCoinNotifier,
+        account: widget.payee.account,
+        qrCode: widget.qrcode,
       ),
     );
   }
@@ -102,7 +117,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
                 return;
               }
               _selectedCoinNotifier.value = coin!;
-              ref.read(_amountProvider.notifier).set('');
+              ref.read(amountProvider.notifier).set('');
             },
             children: _coinSegments(Coin.paymentCoins),
           );
@@ -112,7 +127,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
   }
 
   Widget _amount() {
-    final amount = ref.watch(_amountProvider);
+    final amount = ref.watch(amountProvider);
     return Column(
       children: [
         Row(
@@ -159,7 +174,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
 
   Widget _payer() {
     final me = ref.watch(meProvider).valueOrNull;
-    ref.watch(_remarkProvider);
+    ref.watch(remarkProvider);
     const iconSize = 16.0;
     const prefixSpacing = 16.0;
     return BoxWrapper(
@@ -179,7 +194,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
           ),
           const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16)),
           InputText(
-            inputProvider: _remarkProvider,
+            inputProvider: remarkProvider,
             isDense: true,
             prefixIcon: Row(
               children: [
@@ -209,15 +224,17 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
           return CupertinoNumberKeyboard2(
             showDot: selectedCoin.allowInputDecimalPoint,
             onInput: (value) {
-              final inputText = ref.read(_amountProvider);
+              final inputText = ref.read(amountProvider);
               final target = '$inputText$value';
               if (target.canBeInput(selectedCoin.regExpForInput)) {
-                ref.read(_amountProvider.notifier).set(target);
+                ref.read(amountProvider.notifier).set(target);
+                availableAmount(target);
               }
             },
             onBackspace: () {
-              final inputText = ref.read(_amountProvider);
-              ref.read(_amountProvider.notifier).set(inputText.removeLast);
+              final inputText = ref.read(amountProvider);
+              ref.read(amountProvider.notifier).set(inputText.removeLast);
+              availableAmount(inputText);
             },
           );
         },
@@ -225,66 +242,98 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> {
     );
   }
 
-  Widget _action() {
+  void availableAmount(String amount) {
+    if (amount.isEmpty) {
+      return;
+    }
+    final provider = apiBakongQrcodeAmountLimitProvider(
+      coin: _selectedCoinNotifier.value.symbol,
+    );
+    final maxAmount = ref.read(provider).valueOrNull;
+    if (maxAmount != null) {
+      final decimalAmount = Decimal.parse(amount);
+      if (Decimal.parse(maxAmount) < decimalAmount) {
+        showToast('${t.exchange.limitAmount}: $maxAmount');
+      }
+    }
+  }
+}
+
+class _SubmitButton extends ConsumerWidget with _Providers {
+  _SubmitButton({
+    required this.coin,
+    required this.account,
+    required this.qrCode
+  });
+  final ValueNotifier<Coin> coin;
+  final String account;
+  final String qrCode;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final maxAmount = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.value.symbol));
+    var buttonState = switch (maxAmount) {
+      AsyncData() => ButtonState.enabled,
+      AsyncLoading() => ButtonState.disabled,
+      _ => ButtonState.enabled,
+    };
+    final amount = ref.watch(amountProvider);
+    if (amount.isEmpty || amount == '0') {
+      buttonState = ButtonState.disabled;
+    } else {
+      final decimalAmount = Decimal.parse(amount);
+      buttonState = switch (maxAmount) {
+        AsyncData(:final value) =>
+          Decimal.parse(value) < decimalAmount
+              ? ButtonState.disabled
+              : ButtonState.enabled,
+        AsyncLoading() => ButtonState.disabled,
+        _ => ButtonState.enabled,
+      };
+    }
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      child: ActionButton(
-        text: t.finance.payNow,
+      margin: const EdgeInsets.only(bottom: 10),
+      child: StateButton(
+        label: t.finance.payNow,
+        state: buttonState,
         onPressed: () async {
           final pinCode = await showPinCodeVerify(ref.context);
           if (pinCode == null) return;
-          final symbol = _selectedCoinNotifier.value.symbol;
-          final amount = ref.read(_amountProvider);
-          final remark = ref.read(_remarkProvider);
-          final account = widget.payee.account;
-          BakongOrder order;
-          try {
-            // create order
-            showLoading();
-            order = await ref.read(
-              apiCreateBakongQrcodeOrderProvider(
-                symbol: symbol,
-                amount: amount,
-                qrcode: widget.qrcode,
-              ).future,
-            );
-          } catch (e) {
-            showErrorToast(e);
-            return;
-          } finally {
-            hideLoading();
-          }
+          final symbol = coin.value.symbol;
+          final amount = ref.read(amountProvider);
+          final remark = ref.read(remarkProvider);
+          BakongOrder? order;
           await showPaymentProcess(
             context: context,
             accountId: account,
             asyncPayment: () async {
               try {
+                order = await ref.read(
+                  apiCreateBakongQrcodeOrderProvider(
+                    symbol: symbol,
+                    amount: amount,
+                    qrcode: qrCode,
+                    remark: remark
+                  ).future,
+                );
                 // sign order
                 final signature = await ref.read(
-                  apiClientSignProvider(clientSign: order.clientSign).future,
+                  apiClientSignProvider(clientSign: order!.clientSign).future,
                 );
                 // pay order
                 await ref.read(
                   apiPayBakongQrcodeOrderProvider(
-                    bakongNo: order.bakongNo,
+                    bakongNo: order!.bakongNo,
                     password: pinCode,
                     clientSign: signature,
                   ).future,
                 );
-                // payment succeeded
-                return QrcodePaymentResult(
-                  orderId: order.bakongNo,
-                  status: PaymentStatus.succeed,
-                  symbol: order.symbol,
-                  amount: order.amount,
-                  remark: remark,
-                  icon: widget.payee.bankIcon,
-                  merchantName: widget.payee.merchantName,
-                );
+                final result = await ref.read(getTransferOrderProvider(order!.bakongNo).future);
+                return result;
               } catch (e) {
                 showErrorToast(e);
-                return QrcodePaymentResult.failed(order.bakongNo);
+                return TransferPaymentResult.failed(order?.bakongNo ?? account);
               }
             },
           );

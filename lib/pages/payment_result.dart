@@ -43,6 +43,7 @@ class PaymentResultPage extends StatelessWidget {
                 context.pop();
               },
             ),
+            const SizedBox(height: 24),
             if (data is OtcPaymentResult)
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: AppColors.primary),

@@ -101,10 +101,10 @@ class _Qrcode extends ConsumerWidget {
               borderRadius: BorderRadius.only(topRight: Radius.circular(20.0)),
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
                   padding: const EdgeInsets.fromLTRB(32, 16, 32, 4),
-                  alignment: Alignment.center,
                   child: Text(
                     me?.nickname ?? '',
                     maxLines: 1,
@@ -117,7 +117,6 @@ class _Qrcode extends ConsumerWidget {
                   },
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
-                    alignment: Alignment.center,
                     child: Text.rich(
                       TextSpan(
                         text: amount.isEmpty ? '0' : amount,
@@ -136,6 +135,7 @@ class _Qrcode extends ConsumerWidget {
                           ),
                         ],
                       ),
+                      textAlign: TextAlign.left,
                     ),
                   ),
                 ),
