@@ -109,9 +109,26 @@ class AlbumReceiveQrcode extends StatelessWidget {
                           fit: BoxFit.fill,
                         ),
                       ),
-                      child: BarcodeWidget(
-                        barcode: Barcode.qrCode(),
-                        data: qrcode,
+                      child: Stack(
+                        children: [
+                          BarcodeWidget(
+                            barcode: Barcode.qrCode(),
+                            data: qrcode,
+                          ),
+                          Positioned.fill(
+                            child: Center(
+                              child: CircleAvatar(
+                                backgroundColor: Colors.white,
+                                radius: 20,
+                                child: Image.asset(
+                                  '$assetPath/receive_bakong_logo.png',
+                                  width: 34,
+                                  height: 34,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),

@@ -141,22 +141,40 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
 
   @override
   List<OrderDetailItem> detailItems() {
-    final type = OrderDetailItem('交易类型', billType.localizedName);
+    final type = OrderDetailItem('业务类型', billType.localizedName);
     final status = OrderDetailItem('状态', billStatus.localizedName);
     final bizNo = OrderDetailItem('业务单号', id, copyText: id);
     final txNo = OrderDetailItem('交易单号', txId, copyText: txId);
-    final account = OrderDetailItem(
+    final reciprocalAccount = OrderDetailItem(
       '对方账户',
-      bakongAccount?.displayedAccount ?? '',
+      bakongAccount?.displayedAccount ?? '--',
       copyText: bakongAccount,
     );
-    final bank = OrderDetailItem('对方银行/公司', outBankOrCompany ?? '--');
+    final reciprocalCompany = OrderDetailItem(
+      '对方银行/公司',
+      outBankOrCompany ?? '--',
+    );
     final createdDate = OrderDetailItem('下单时间', txDate.ymdhm);
     final completedDate = OrderDetailItem(
       '完成时间',
       txCompletedDate?.ymdhm ?? '--',
     );
+    final remark = OrderDetailItem('备注', transferRemark ?? '--');
+
     return switch (billType) {
+      BillType.mobileRecharge => [
+        type,
+        status,
+        bizNo,
+        txNo,
+        OrderDetailItem('充值号码', outAccount!),
+        OrderDetailItem('运营商', outBankOrCompany!),
+        OrderDetailItem('付款币种', symbol),
+        OrderDetailItem('付款金额', amount),
+        OrderDetailItem('缴费金额', '$outAmount $outSymbol'),
+        createdDate,
+        completedDate,
+      ],
       BillType.exchangeSub => [
         type,
         status,
@@ -165,8 +183,22 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
         OrderDetailItem('兑出币种', outSymbol!),
         OrderDetailItem('兑入币种', symbol),
         OrderDetailItem('兑出数量', outAmount!),
+        OrderDetailItem('汇率', exchangeRate!),
         createdDate,
         completedDate,
+      ],
+      BillType.transferIn || BillType.transferOut => [
+        type,
+        status,
+        bizNo,
+        txNo,
+        OrderDetailItem('付款币种', symbol),
+        OrderDetailItem('付款金额', amount),
+        reciprocalAccount,
+        reciprocalCompany,
+        createdDate,
+        completedDate,
+        remark,
       ],
       _ => [
         type,
@@ -181,8 +213,6 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
           BillType.transferIn => '收款金额',
           _ => '付款金额',
         }, amount),
-        account,
-        bank,
         createdDate,
         completedDate,
       ],
@@ -252,6 +282,7 @@ enum BillType {
     merchantPayment ||
     merchantTransfer ||
     merchantUpPay ||
+    mobileRecharge ||
     passwordTransferOut ||
     pay ||
     redPacketSend ||
@@ -270,6 +301,7 @@ enum BillType {
     merchantPayment ||
     merchantTransfer ||
     merchantUpPay ||
+    mobileRecharge ||
     passwordTransferOut ||
     pay ||
     redPacketSend ||

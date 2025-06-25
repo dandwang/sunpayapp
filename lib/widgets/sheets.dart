@@ -573,14 +573,9 @@ class BillDetailSheet extends StatelessWidget {
 
   Widget _buttonsRow(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          _button(
-            iconString: '$assetPath/bill_repeat.png',
-            labelString: t.common.repeat,
-            onPressed: () async {},
-          ),
           _button(
             iconString: '$assetPath/bill_download.png',
             labelString: t.common.download,
