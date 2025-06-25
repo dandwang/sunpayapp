@@ -61,11 +61,6 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
 
-    // ref.listenManual(localeProvider, (_, asyncLocale) {
-      // logger.d('APP LISTEN LOCALE --- >>> $asyncLocale');
-      // if (asyncLocale.valueOrNull case final locale?) {}
-    // }, fireImmediately: true);
-
     ref.listenManual(meProvider, (_, asyncMe) {
       final me = asyncMe.valueOrNull;
       // logger.d('APP LISTEN ME --- >>> $me');
@@ -162,7 +157,7 @@ Future<List<Override>> _overrides() async {
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 
-  // set locale as early as possible
+  // set locale before any ui
   await setLocaleSettings(sharedPrefs.language);
 
   return overrides;

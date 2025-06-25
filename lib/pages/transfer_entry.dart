@@ -11,11 +11,25 @@ import '../utils/colors.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 
-class TransferEntryPage extends ConsumerWidget {
+class TransferEntryPage extends ConsumerStatefulWidget {
   const TransferEntryPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _TransferEntryPageState();
+}
+
+class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
+  @override
+  void initState() {
+    super.initState();
+    Future(() {
+      ref.invalidate(apiGetPermissionsProvider);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final me = ref.watch(meProvider).valueOrNull;
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
     return Scaffold(

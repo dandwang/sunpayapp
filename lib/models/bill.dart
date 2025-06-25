@@ -8,6 +8,7 @@ import '../common/json_converters.dart';
 import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../widgets/text.dart';
 import 'order.dart';
 
@@ -39,10 +40,11 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
     required String amount,
     String? outAmount,
     @JsonKey(name: 'currencyCode') required String symbol,
-    @JsonKey(name: 'bakongAccount') String? reciprocalAccount,
     @JsonKey(name: 'outCurrencyCode') String? outSymbol,
     @JsonKey(name: 'outSideAccount') String? outAccount,
     @JsonKey(name: 'outSideBankOrCompany') String? outBankOrCompany,
+    String? bakongAccount,
+    String? bakongHash,
     required String groupTime,
     @JsonKey(name: 'transTime')
     @EpochDateTimeConverter()
@@ -50,6 +52,9 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
     @JsonKey(name: 'transCompleteTime')
     @EpochDateTimeConverter()
     DateTime? txCompletedDate,
+    // bill type specific fields
+    @JsonKey(name: 'remark') String? transferRemark,
+    @JsonKey(name: 'rate') String? exchangeRate,
   }) = _BillItem;
 
   factory BillItem.fromJson(Map<String, dynamic> json) =>
@@ -59,13 +64,29 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
   BillStatus get billStatus => BillStatus.fromId(status);
 
   @override
-  Widget? buildTitle() => null;
+  Widget? buildTitle() => switch (billType) {
+    BillType.exchangeSub => Column(
+      children: [
+        Image.asset('$assetPath/exchange_confirm.png', width: 40, height: 40),
+        const SizedBox(height: 4),
+        Text(billType.localizedName),
+      ],
+    ),
+    BillType.mobileRecharge => Column(
+      children: [
+        Image.asset('$assetPath/mobile.png', width: 40, height: 40),
+        const SizedBox(height: 4),
+        Text(billType.localizedName),
+      ],
+    ),
+    _ => null,
+  };
 
   @override
   Widget buildHeader() {
     final amountColor = billType.amountColor;
     final amountPrefix = billType.amountPrefix;
-    return Text.rich(
+    final amountWidget = Text.rich(
       TextSpan(
         text: '$amountPrefix$amount',
         style: makeTextStyle(
@@ -86,32 +107,86 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
         ],
       ),
     );
+    if (billType == BillType.exchangeSub) {
+      return Column(
+        children: [
+          amountWidget,
+          Text.rich(
+            TextSpan(
+              text: '-$outAmount',
+              style: makeTextStyle(
+                color: AppColors.primary,
+                fontSize: 16,
+                weight: AppFontWeight.semiBold,
+              ),
+              children: [
+                const WidgetSpan(child: SizedBox(width: 4)),
+                TextSpan(
+                  text: outSymbol,
+                  style: makeTextStyle(
+                    color: AppColors.text2,
+                    fontSize: 10,
+                    weight: AppFontWeight.normal,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    } else {
+      return amountWidget;
+    }
   }
 
   @override
   List<OrderDetailItem> detailItems() {
-    return [
-      OrderDetailItem('交易类型', billType.localizedName),
-      OrderDetailItem('状态', billStatus.localizedName),
-      OrderDetailItem('业务单号', id, copyText: id),
-      OrderDetailItem('交易单号', txId, copyText: txId),
-      OrderDetailItem(switch (billType) {
-        BillType.transferIn => '收款币种',
-        _ => '付款币种',
-      }, symbol),
-      OrderDetailItem(switch (billType) {
-        BillType.transferIn => '收款金额',
-        _ => '付款金额',
-      }, amount),
-      OrderDetailItem(
-        '对方账户',
-        reciprocalAccount?.displayedAccount ?? '',
-        copyText: reciprocalAccount,
-      ),
-      OrderDetailItem('对方银行/公司', outBankOrCompany ?? ''),
-      OrderDetailItem('下单时间', txDate.ymdhm),
-      OrderDetailItem('完成时间', txCompletedDate?.ymdhm ?? ''),
-    ];
+    final type = OrderDetailItem('交易类型', billType.localizedName);
+    final status = OrderDetailItem('状态', billStatus.localizedName);
+    final bizNo = OrderDetailItem('业务单号', id, copyText: id);
+    final txNo = OrderDetailItem('交易单号', txId, copyText: txId);
+    final account = OrderDetailItem(
+      '对方账户',
+      bakongAccount?.displayedAccount ?? '',
+      copyText: bakongAccount,
+    );
+    final bank = OrderDetailItem('对方银行/公司', outBankOrCompany ?? '--');
+    final createdDate = OrderDetailItem('下单时间', txDate.ymdhm);
+    final completedDate = OrderDetailItem(
+      '完成时间',
+      txCompletedDate?.ymdhm ?? '--',
+    );
+    return switch (billType) {
+      BillType.exchangeSub => [
+        type,
+        status,
+        bizNo,
+        txNo,
+        OrderDetailItem('兑出币种', outSymbol!),
+        OrderDetailItem('兑入币种', symbol),
+        OrderDetailItem('兑出数量', outAmount!),
+        createdDate,
+        completedDate,
+      ],
+      _ => [
+        type,
+        status,
+        bizNo,
+        txNo,
+        OrderDetailItem(switch (billType) {
+          BillType.transferIn => '收款币种',
+          _ => '付款币种',
+        }, symbol),
+        OrderDetailItem(switch (billType) {
+          BillType.transferIn => '收款金额',
+          _ => '付款金额',
+        }, amount),
+        account,
+        bank,
+        createdDate,
+        completedDate,
+      ],
+    };
   }
 
   @override
@@ -171,7 +246,6 @@ enum BillType {
     chainHuioneWithdraw ||
     chainWithdraw ||
     electric ||
-    exchangeSub ||
     fiatWithdraw ||
     finCurrent ||
     finTerm ||
@@ -190,7 +264,6 @@ enum BillType {
     chainHuioneWithdraw ||
     chainWithdraw ||
     electric ||
-    exchangeSub ||
     fiatWithdraw ||
     finCurrent ||
     finTerm ||

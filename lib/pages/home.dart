@@ -331,6 +331,7 @@ class _Banner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
+    if (ad == null || ad.images.isEmpty) return const SizedBox.shrink();
     return Container(
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -340,10 +341,7 @@ class _Banner extends ConsumerWidget {
       clipBehavior: Clip.hardEdge,
       child: AspectRatio(
         aspectRatio: 3 / 1,
-        child: FittedBox(
-          fit: BoxFit.fill,
-          child: ad != null ? UriImage(ad.imageUrl) : null,
-        ),
+        child: FittedBox(fit: BoxFit.fill, child: UriImage(ad.imageUrl)),
       ),
     );
   }

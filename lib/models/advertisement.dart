@@ -10,7 +10,7 @@ abstract class Advertisement with _$Advertisement {
   factory Advertisement({
     required int id,
     required int type,
-    List<String>? images,
+    required List<String> images,
   }) = _Advertisement;
 
   factory Advertisement.fromJson(Map<String, dynamic> json) =>

@@ -33,8 +33,7 @@ Dio dio(Ref ref) {
   }, fireImmediately: true);
   ref.listen(localeProvider, (_, asyncLocale) {
     logger.d('DioProvider listen locale -> $asyncLocale');
-    final locale = asyncLocale.valueOrNull;
-    if (locale != null) {
+    if (asyncLocale.valueOrNull case final locale?) {
       dio.setLanguage(locale.languageRegionCode);
     }
   }, fireImmediately: true);
@@ -42,7 +41,7 @@ Dio dio(Ref ref) {
   dio.options.contentType = Headers.jsonContentType;
   dio.setLanguage(LocaleSettings.currentLocale.languageRegionCode);
   dio.options.headers['equipmentId'] = '1';
-  
+
   dio.interceptors.add(
     QueuedInterceptorsWrapper(
       onResponse: (response, handler) {

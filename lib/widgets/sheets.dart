@@ -34,9 +34,15 @@ import 'text.dart';
 import 'user.dart';
 
 class SheetTitle extends StatelessWidget {
-  final String title;
+  final Widget? title;
+  final String? titleText;
   final bool showBar;
-  const SheetTitle(this.title, {super.key, this.showBar = true});
+  const SheetTitle({
+    super.key,
+    this.title,
+    this.titleText,
+    this.showBar = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +66,14 @@ class SheetTitle extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 8),
-              AppText(title, color: AppColors.text2, size: AppFontSize.large),
+              if (title != null)
+                title!
+              else if (titleText != null)
+                AppText(
+                  titleText!,
+                  color: AppColors.text2,
+                  size: AppFontSize.large,
+                ),
             ],
           ),
           const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
@@ -208,7 +221,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SheetTitle(t.finance.selectCoin),
+        SheetTitle(titleText: t.finance.selectCoin),
         _listView(widget.coins),
         const SheetBottom(),
       ],
@@ -441,7 +454,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SheetTitle(t.finance.inputAmount),
+            SheetTitle(titleText: t.finance.inputAmount),
             Text.rich(
               TextSpan(
                 text: inputText.isEmpty ? '0' : inputText,
@@ -505,13 +518,14 @@ class BillDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = bill.buildTitle();
     final header = bill.buildHeader();
     final tiles = bill.buildDetailItemTiles();
     final items = bill.detailItems();
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SheetTitle(t.bill.detail, showBar: showBar),
+        SheetTitle(title: title, titleText: t.bill.detail, showBar: showBar),
         header,
         const SizedBox(height: 16),
         const AppDivider(),
@@ -687,7 +701,7 @@ class PinCodeSheet extends ConsumerWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SheetTitle(t.pin.authTime.set),
+        SheetTitle(titleText: t.pin.authTime.set),
         ..._tiles(context, ref),
         const SheetBottom(),
       ],

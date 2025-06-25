@@ -67,12 +67,31 @@ class DailyBillTile extends StatelessWidget {
     return ListTile(
       title: Text(bill.billType.localizedName),
       subtitle: Text(bill.billStatus.localizedName),
-      trailing: AppText(
-        '$amountPrefix$symbolLetter${bill.amount}',
-        color: amountColor,
-        size: AppFontSize.large,
-        weight: AppFontWeight.semiBold,
-      ),
+      trailing:
+          bill.billType == BillType.exchangeSub
+              ? Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  AppText(
+                    '$symbolLetter${bill.amount}',
+                    color: AppColors.text,
+                    size: AppFontSize.large,
+                    weight: AppFontWeight.semiBold,
+                  ),
+                  AppText(
+                    '-${getSymbolLetter(bill.outSymbol!)}${bill.outAmount}',
+                    color: AppColors.primary,
+                    size: AppFontSize.large,
+                    weight: AppFontWeight.semiBold,
+                  ),
+                ],
+              )
+              : AppText(
+                '$amountPrefix$symbolLetter${bill.amount}',
+                color: amountColor,
+                size: AppFontSize.large,
+                weight: AppFontWeight.semiBold,
+              ),
       onTap: () {
         showAppSheet(context, builder: (_) => BillDetailSheet(bill: bill));
         // Navigator.push(
