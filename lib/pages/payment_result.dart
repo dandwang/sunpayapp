@@ -50,8 +50,8 @@ class PaymentResultPage extends StatelessWidget {
                 onPressed: () {
                   launchUrl(Uri(scheme: paipayUrlScheme));
                 },
-                child: const Text(
-                  '返回商户',
+                child:  Text(
+                  t.finance.returnToMerchant,
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),

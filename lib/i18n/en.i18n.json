@@ -2,10 +2,36 @@
   "app": {
     "version": "Current Version"
   },
+  "authorization": {
+    "agreement": "",
+    "purpose": "",
+    "requireAccount": "",
+    "requireMobile": "",
+    "requirePermissions": ""
+  },
   "bill": {
+    "bizNo": "",
+    "bizType": "",
+    "completedDate": "",
     "detail": "Bill Details",
+    "exchangeInSymbol": "",
+    "exchangeOutAmount": "",
+    "exchangeOutSymbol": "",
+    "exchangeRate": "",
+    "needToPay": "",
+    "operator": "",
+    "orderedDate": "",
+    "paymentAmount": "",
+    "paymentSymbol": "",
+    "receiveAmount": "",
+    "receiveSymbol": "",
+    "rechargeNumber": "",
+    "reciprocalAccount": "",
+    "reciprocalCompany": "",
+    "remark": "",
     "self": "Bills",
-    "status(map)": {
+    "status": "",
+    "statuses(map)": {
       "bill_ap_recharge_exception": "Recharge failed",
       "bill_ap_recharge_failed": "Recharge failed",
       "bill_ap_recharge_income_balance": "Recharge successful",
@@ -226,6 +252,7 @@
       "bill_water_refunded": "Refunded",
       "bill_water_refunding": "Refund Processing"
     },
+    "txNo": "",
     "types(map)": {
       "BATCH_TRANSFER": "Batch Transfer",
       "CHAIN_HUIONE_WITHDRAW": "Huione - Withdrawal",
@@ -264,6 +291,8 @@
     "self": "Cards"
   },
   "common": {
+    "agree": "",
+    "authorize": "",
     "blankContent": "No Content",
     "cancel": "Cancel",
     "comingSoon": "Coming Soon",
@@ -271,9 +300,12 @@
     "contactUs": "Contact Us",
     "done": "Done",
     "download": "Download",
+    "failure": "",
     "next": "Next",
     "ok": "OK",
     "option": "Option",
+    "pay": "",
+    "reject": "",
     "reload": "Reload",
     "remark": "Remark",
     "repeat": "Repeat",
@@ -284,9 +316,11 @@
     "select": "Select",
     "share": "Share",
     "submit": "Submit",
+    "success": "",
     "summary": "Summary",
     "tips": "Tips",
     "upload": "Upload",
+    "xxxApplyFor": "$xxx",
     "xxxFailed": "$xxx Failed",
     "xxxSucceeded": "$xxx Succeeded"
   },
@@ -300,11 +334,15 @@
   },
   "error": {
     "common": {
+      "empty": "",
       "network": "Network Error"
     },
     "password": {
       "length": "Password must be at least 8 characters",
       "mismatch": "Passwords do not match"
+    },
+    "phoneNumber": {
+      "invalid": ""
     }
   },
   "exchange": {
@@ -336,9 +374,11 @@
       "self": "Assets"
     },
     "balance": "Balance",
+    "card": "",
     "inputAmount": "Enter Amount",
     "payFrom": "Payment Account",
     "payNow": "Pay Now",
+    "returnToMerchant": "",
     "scanToPay": "Scan to Pay",
     "selectCoin": "Select Currency",
     "setAmount": "Set Amount",
@@ -556,6 +596,9 @@
     "account": "Account",
     "addToFavorite": "Add To Favorite",
     "amount": "Transfer Amount",
+    "bakongAccount": "",
+    "bakongBank": "",
+    "bakongWallet": "",
     "bankAccount": "",
     "bankName": "",
     "dateTime": "Transaction date",
@@ -607,6 +650,7 @@
       "TRANSFER_WAIT_PAY": "Pending Payment"
     },
     "status": "Transaction status",
+    "sunpayAccount": "",
     "toBakongBank": "Transfer to any bank in Bakong network",
     "toBakongBankHintText": "",
     "toBakongWallet": "Transfer money to any Bakong account",

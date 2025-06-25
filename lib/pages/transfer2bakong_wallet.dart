@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../extensions/transfer_mixin.dart';
+import '../i18n/strings.g.dart';
 import '../models/transfer.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 
 class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
-  const Transfer2BakongWalletPage({ super.key, });
+  const Transfer2BakongWalletPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +25,17 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
         child: Column(
           children: [
             buildHeader(
-              assetName: 'transfer_bakong.png', 
+              assetName: 'transfer_bakong.png',
               title: 'Bakong Send to Local Banks',
             ),
-            const SizedBox(height: 10,),
-            buildAccount(title: 'Bakong账户'),
+            const SizedBox(height: 10),
+            buildAccount(title: t.transfer.bakongAccount),
             buildCoinSwitcher(),
-            const SizedBox(height: 15,),
-            buildAmount(mode: TransferMode.bakongWallet,),
+            const SizedBox(height: 15),
+            buildAmount(mode: TransferMode.bakongWallet),
             buildRemark(),
             buildFavorite(),
-            const SizedBox(height: 10,),
+            const SizedBox(height: 10),
             const Divider(
               indent: 15,
               endIndent: 15,
@@ -42,7 +43,7 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
               thickness: 0.5,
             ),
             buildSummary(isSunpay: false),
-            const SizedBox(height: 30,),
+            const SizedBox(height: 30),
             _SubmitButton(),
           ],
         ),
@@ -60,18 +61,15 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     final disabled = account == null || amount == null;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(
-      label: 'Transfer', 
+      label: 'Transfer',
       state: state,
       onPressed: () {
         final data = TransferPreview(
-          user: account!, 
-          amount: amount!, 
-          coin: coin.symbol
+          user: account!,
+          amount: amount!,
+          coin: coin.symbol,
         );
-        context.pushNamed(
-          AppRoute.transferConfirm.name, 
-          extra: data,
-        );
+        context.pushNamed(AppRoute.transferConfirm.name, extra: data);
       },
     );
   }

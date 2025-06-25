@@ -150,7 +150,7 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput> with _Prov
     if (products != null && products.isNotEmpty) {
       ref.read(errorProvider.notifier).set('');
     } else {
-      ref.read(errorProvider.notifier).set('无效的号码');
+      ref.read(errorProvider.notifier).set(t.error.phoneNumber.invalid);
     }
   }
 

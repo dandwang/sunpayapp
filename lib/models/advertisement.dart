@@ -16,5 +16,5 @@ abstract class Advertisement with _$Advertisement {
   factory Advertisement.fromJson(Map<String, dynamic> json) =>
       _$AdvertisementFromJson(json);
 
-  String? get imageUrl => images?[0];
+  String? get imageUrl => images[0];
 }

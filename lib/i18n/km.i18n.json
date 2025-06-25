@@ -2,10 +2,36 @@
   "app": {
     "version": "វឺហ្សិនបច្ចុប្បន្ន"
   },
+  "authorization": {
+    "agreement": "",
+    "purpose": "",
+    "requireAccount": "",
+    "requireMobile": "",
+    "requirePermissions": ""
+  },
   "bill": {
+    "bizNo": "",
+    "bizType": "",
+    "completedDate": "",
     "detail": "វិក័្កយប័ត្រលំអិត",
+    "exchangeInSymbol": "",
+    "exchangeOutAmount": "",
+    "exchangeOutSymbol": "",
+    "exchangeRate": "",
+    "needToPay": "",
+    "operator": "",
+    "orderedDate": "",
+    "paymentAmount": "",
+    "paymentSymbol": "",
+    "receiveAmount": "",
+    "receiveSymbol": "",
+    "rechargeNumber": "",
+    "reciprocalAccount": "",
+    "reciprocalCompany": "",
+    "remark": "",
     "self": "វិក័្កយប័ត្រ",
-    "status(map)": {
+    "status": "",
+    "statuses(map)": {
       "bill_ap_recharge_exception": "បញ្ចូលប្រាក់បរាជ័យ",
       "bill_ap_recharge_failed": "បញ្ចូលប្រាក់បរាជ័យ",
       "bill_ap_recharge_income_balance": "បញ្ចូលប្រាក់ជោគជ័យ",
@@ -226,6 +252,7 @@
       "bill_water_refunded": "បានបង្វិលប្រាក់",
       "bill_water_refunding": "កំពុងបង្វិលប្រាក់"
     },
+    "txNo": "",
     "types(map)": {
       "BATCH_TRANSFER": "ផ្ទេរជាបាច់",
       "CHAIN_HUIONE_WITHDRAW": "ដកប្រាក់ទៅ Huione",
@@ -264,6 +291,8 @@
     "self": "កាត"
   },
   "common": {
+    "agree": "",
+    "authorize": "",
     "blankContent": "មាតិកាទទេ",
     "cancel": "បោះបង់",
     "comingSoon": "នឹងមកដល់ឆាប់ៗនេះ",
@@ -271,9 +300,12 @@
     "contactUs": "ទំនាក់ទំនងមកពួកយើង",
     "done": "បានបញ្ចប់",
     "download": "ទាញយក",
+    "failure": "",
     "next": "ជំហានបន្ទាប់",
     "ok": "បញ្ជាក់",
     "option": "ជម្រើស",
+    "pay": "",
+    "reject": "",
     "reload": "ផ្ទុកឡើងវិញ",
     "remark": "កំណត់ចំណាំ",
     "repeat": "ធ្វើម្តងទៀត",
@@ -284,9 +316,11 @@
     "select": "ជ្រើសរើស",
     "share": "ចែករំលែក",
     "submit": "បញ្ជូន",
+    "success": "",
     "summary": "សង្ខេប",
     "tips": "ជូនដំណឹង",
     "upload": "បញ្ជូន",
+    "xxxApplyFor": "$xxx",
     "xxxFailed": "$xxxបរាជ័យ",
     "xxxSucceeded": "$xxxជោគជ័យ"
   },
@@ -300,11 +334,15 @@
   },
   "error": {
     "common": {
+      "empty": "",
       "network": "បញ្ហាបណ្ដាញ"
     },
     "password": {
       "length": "លេខសម្ងាត់ចាប់ពី 8 តួអក្សរ",
       "mismatch": "លេខសម្ងាត់មិនដូចគ្នា"
+    },
+    "phoneNumber": {
+      "invalid": ""
     }
   },
   "exchange": {
@@ -336,9 +374,11 @@
       "self": "ទ្រព្យសម្បត្តិ"
     },
     "balance": "សមតុល្យ",
+    "card": "",
     "inputAmount": "សូមបញ្ចូលចំនួនប្រាក់",
     "payFrom": "គណនីបង់ប្រាក់",
     "payNow": "ទូទាត់ឥឡូវនេះ",
+    "returnToMerchant": "",
     "scanToPay": "ស្កេន QR ទូទាត់",
     "selectCoin": "ជ្រើសរើសប្រភេទរូបិយប័ណ្ណ",
     "setAmount": "កំណត់ចំនួនប្រាក់",
@@ -556,6 +596,9 @@
     "account": "គណនី",
     "addToFavorite": "បញ្ចូលទៅក្នុងបញ្ជីសម្គាល់",
     "amount": "ចំនួនផ្ទេរប្រាក់",
+    "bakongAccount": "",
+    "bakongBank": "",
+    "bakongWallet": "",
     "bankAccount": "",
     "bankName": "",
     "dateTime": "ថ្ងៃប្រតិបត្តិការ",
@@ -607,6 +650,7 @@
       "TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់"
     },
     "status": "",
+    "sunpayAccount": "",
     "toBakongBank": "",
     "toBakongBankHintText": "",
     "toBakongWallet": "",

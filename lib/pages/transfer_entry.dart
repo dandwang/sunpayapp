@@ -43,7 +43,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
         children: [
           _Tile(
             assetName: 'transfer_sunpay.png',
-            title: 'Sunpay 账户',
+            title: t.transfer.sunpayAccount,
             subtitle: t.transfer.toSunpay,
             onTap: () async {
               final isReady = checkIfUserPermissionReady(me, permissions);
@@ -60,7 +60,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
           ),
           _Tile(
             assetName: 'transfer_bakong.png',
-            title: 'Bakong 银行',
+            title: t.transfer.bakongBank,
             subtitle: t.transfer.toBakongBank,
             onTap: () async {
               final isReady = checkIfUserPermissionReady(me, permissions);
@@ -77,7 +77,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
           ),
           _Tile(
             assetName: 'transfer_bakong.png',
-            title: 'Bakong 钱包',
+            title: t.transfer.bakongWallet,
             subtitle: t.transfer.toBakongWallet,
             onTap: () async {
               final isReady = checkIfUserPermissionReady(me, permissions);

@@ -1,4 +1,3 @@
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +6,7 @@ import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/tiles.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
@@ -36,7 +36,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('授权')),
+      appBar: AppBar(title: Text(t.common.authorize)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -46,28 +46,34 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                 children: [
                   Image.asset('$assetPath/pai_logo.png'),
                   const SizedBox(width: 8),
-                  const Text(
-                    'Pai App申请',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  Text(
+                    t.common.xxxApplyFor(xxx: paipayAppName),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
               const AppDivider(),
               const SizedBox(height: 16),
-              const Align(
+              Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '获取以下权限',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                  t.authorization.requirePermissions,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
-              const Align(
+              Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '将用于为您提供本应用当前服务',
-                  style: TextStyle(
+                  t.authorization.purpose,
+                  style: const TextStyle(
                     color: AppColors.text2,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -75,19 +81,19 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                 ),
               ),
               const SizedBox(height: 16),
-              const Align(
+              Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '• 获取你的账户ID',
-                  style: TextStyle(fontWeight: FontWeight.w500),
+                  '• ${t.authorization.requireAccount}',
+                  style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),
               const SizedBox(height: 8),
-              const Align(
+              Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '• 获取你的昵称和手机号码',
-                  style: TextStyle(fontWeight: FontWeight.w500),
+                  '• ${t.authorization.requireMobile}',
+                  style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),
               Expanded(
@@ -100,7 +106,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                         alignment: Alignment.centerLeft,
                         child: Text.rich(
                           TextSpan(
-                            text: '同意',
+                            text: t.common.agree,
                             style: const TextStyle(
                               color: AppColors.text,
                               fontSize: 14,
@@ -108,7 +114,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                             ),
                             children: [
                               TextSpan(
-                                text: '《用户授权协议》',
+                                text: t.authorization.agreement,
                                 style: const TextStyle(
                                   fontSize: 14,
                                   color: AppColors.orange,
@@ -133,7 +139,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                           onPressed: () async {
                             await _submit();
                           },
-                          text: '同意',
+                          text: t.common.agree,
                         ),
                       ),
                       SizedBox(
@@ -142,7 +148,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                           onPressed: () {
                             launchUrl(Uri(scheme: paipayUrlScheme));
                           },
-                          child: const Text('拒绝'),
+                          child: Text(t.common.reject),
                         ),
                       ),
                     ],

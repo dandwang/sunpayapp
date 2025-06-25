@@ -141,25 +141,25 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
 
   @override
   List<OrderDetailItem> detailItems() {
-    final type = OrderDetailItem('业务类型', billType.localizedName);
-    final status = OrderDetailItem('状态', billStatus.localizedName);
-    final bizNo = OrderDetailItem('业务单号', id, copyText: id);
-    final txNo = OrderDetailItem('交易单号', txId, copyText: txId);
+    final type = OrderDetailItem(t.bill.bizType, billType.localizedName);
+    final status = OrderDetailItem(t.bill.status, billStatus.localizedName);
+    final bizNo = OrderDetailItem(t.bill.bizNo, id, copyText: id);
+    final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
     final reciprocalAccount = OrderDetailItem(
-      '对方账户',
+      t.bill.reciprocalAccount,
       bakongAccount?.displayedAccount ?? '--',
       copyText: bakongAccount,
     );
     final reciprocalCompany = OrderDetailItem(
-      '对方银行/公司',
+      t.bill.reciprocalCompany,
       outBankOrCompany ?? '--',
     );
-    final createdDate = OrderDetailItem('下单时间', txDate.ymdhm);
+    final createdDate = OrderDetailItem(t.bill.orderedDate, txDate.ymdhm);
     final completedDate = OrderDetailItem(
-      '完成时间',
+      t.bill.completedDate,
       txCompletedDate?.ymdhm ?? '--',
     );
-    final remark = OrderDetailItem('备注', transferRemark ?? '--');
+    final remark = OrderDetailItem(t.bill.remark, transferRemark ?? '--');
 
     return switch (billType) {
       BillType.mobileRecharge => [
@@ -167,11 +167,11 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
         status,
         bizNo,
         txNo,
-        OrderDetailItem('充值号码', outAccount!),
-        OrderDetailItem('运营商', outBankOrCompany!),
-        OrderDetailItem('付款币种', symbol),
-        OrderDetailItem('付款金额', amount),
-        OrderDetailItem('缴费金额', '$outAmount $outSymbol'),
+        OrderDetailItem(t.bill.rechargeNumber, outAccount!),
+        OrderDetailItem(t.bill.operator, outBankOrCompany!),
+        OrderDetailItem(t.bill.paymentSymbol, symbol),
+        OrderDetailItem(t.bill.paymentAmount, amount),
+        OrderDetailItem(t.bill.needToPay, '$outAmount $outSymbol'),
         createdDate,
         completedDate,
       ],
@@ -180,10 +180,10 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
         status,
         bizNo,
         txNo,
-        OrderDetailItem('兑出币种', outSymbol!),
-        OrderDetailItem('兑入币种', symbol),
-        OrderDetailItem('兑出数量', outAmount!),
-        OrderDetailItem('汇率', exchangeRate!),
+        OrderDetailItem(t.bill.exchangeOutSymbol, outSymbol!),
+        OrderDetailItem(t.bill.exchangeInSymbol, symbol),
+        OrderDetailItem(t.bill.exchangeOutAmount, outAmount!),
+        OrderDetailItem(t.bill.exchangeRate, exchangeRate!),
         createdDate,
         completedDate,
       ],
@@ -192,8 +192,8 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
         status,
         bizNo,
         txNo,
-        OrderDetailItem('付款币种', symbol),
-        OrderDetailItem('付款金额', amount),
+        OrderDetailItem(t.bill.paymentSymbol, symbol),
+        OrderDetailItem(t.bill.paymentAmount, amount),
         reciprocalAccount,
         reciprocalCompany,
         createdDate,
@@ -206,12 +206,12 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
         bizNo,
         txNo,
         OrderDetailItem(switch (billType) {
-          BillType.transferIn => '收款币种',
-          _ => '付款币种',
+          BillType.transferIn => t.bill.receiveSymbol,
+          _ => t.bill.paymentSymbol,
         }, symbol),
         OrderDetailItem(switch (billType) {
-          BillType.transferIn => '收款金额',
-          _ => '付款金额',
+          BillType.transferIn => t.bill.receiveAmount,
+          _ => t.bill.paymentAmount,
         }, amount),
         createdDate,
         completedDate,
@@ -587,5 +587,5 @@ enum BillStatus {
     return values.firstWhere((e) => e.id == id);
   }
 
-  String get localizedName => t.bill.status[id]!;
+  String get localizedName => t.bill.statuses[id]!;
 }

@@ -6,6 +6,8 @@ import 'package:encrypt/encrypt.dart';
 import 'package:elliptic/ecdh.dart';
 import 'package:elliptic/elliptic.dart';
 
+import '../i18n/strings.g.dart';
+
 class KeyPair {
   KeyPair({ required this.privateKey });
 
@@ -71,7 +73,7 @@ class PayCrypto {
   /// Sign message
   String sign(String msg) {
     if (msg.isEmpty) {
-      throw Exception('加密数据不能为空');
+      throw Exception(t.error.common.empty);
     }
     final hash = sha1.convert(utf8.encode(msg));
     final signer = signature(_keyPair2!.privateKey, hash.bytes);

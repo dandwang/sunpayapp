@@ -36,7 +36,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('支付')),
+      appBar: AppBar(title: Text(t.common.pay)),
       body: SafeArea(
         child: Container(
           width: double.infinity,

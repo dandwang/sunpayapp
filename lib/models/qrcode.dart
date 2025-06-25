@@ -63,7 +63,7 @@ class QrcodePaymentResult extends PaymentResult {
       PaymentStatus.failed => [OrderDetailItem(t.transfer.orderId, orderId)],
       _ => [
         OrderDetailItem(t.transfer.orderId, orderId),
-        OrderDetailItem(t.transfer.status, '成功'),
+        OrderDetailItem(t.transfer.status, t.common.success),
         OrderDetailItem(t.transfer.amount, '$amount $symbol'),
         OrderDetailItem(t.transfer.remark, remark ?? '--'),
       ],

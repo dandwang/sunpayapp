@@ -210,14 +210,9 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
     );
     return Stack(
       children: [
-        const SizedBox(height: 237,),
+        const SizedBox(height: 237),
         assetView,
-        const Positioned(
-          left: 0,
-          bottom: 15,
-          right: 0,
-          child: _BakongQrCode(),
-        ),
+        const Positioned(left: 0, bottom: 15, right: 0, child: _BakongQrCode()),
       ],
     );
   }
@@ -240,9 +235,7 @@ class _BakongQrCode extends ConsumerWidget {
           image: AssetImage('assets/lanton/home_bk_bg.png'),
           fit: BoxFit.fill,
         ),
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(12)
-        )
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(12)),
       ),
       child: Column(
         children: [
@@ -259,14 +252,14 @@ class _BakongQrCode extends ConsumerWidget {
                   weight: AppFontWeight.bold,
                 ),
               ],
-            )
+            ),
           ),
         ],
-      )
+      ),
     );
     return CupertinoButton(
       padding: EdgeInsets.zero,
-      child: child, 
+      child: child,
       onPressed: () {
         final isReady = checkIfUserPermissionReady(me, permissions);
         if (!isReady) return;
@@ -344,7 +337,7 @@ class _MainButtons extends ConsumerWidget {
               verticalLine,
               Expanded(
                 child: _GridButton(
-                  label: '银行卡',
+                  label: t.finance.card,
                   assetName: 'home_cards',
                   onPressed: () {
                     context.pushNamed(AppRoute.cards.name);
@@ -425,10 +418,10 @@ class _GridButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Image.asset('assets/lanton/$assetName.png'),
-            AppText(label, size: AppFontSize.medium, color: AppColors.grey21,),
+            AppText(label, size: AppFontSize.medium, color: AppColors.grey21),
           ],
         ),
-      ), 
+      ),
     );
   }
 }
