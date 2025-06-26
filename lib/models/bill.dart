@@ -16,6 +16,8 @@ import 'order.dart';
 part 'bill.freezed.dart';
 part 'bill.g.dart';
 
+enum TransferDirection { iin, out, inout }
+
 enum ExtraTransferType {
   sunpay,
   bakong,
@@ -74,11 +76,12 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     String? bankIcon,
     // sunpay transfer
     String? userAvatar,
+    String? nickname,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
 
-  BillType get billType => BillType.fromId(subType);
+  BizType get bizType => BizType.fromId(subType);
   BillStatus get billStatus => BillStatus.fromId(status);
   ExtraTransferType get extraTransferType => switch (bankIcon) {
     'QRCODE' => ExtraTransferType.khqr,
@@ -86,26 +89,36 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     _ => ExtraTransferType.sunpay,
   };
 
-  String get localizedType => switch (billType) {
-    BillType.transferOut || BillType.merchantUpPay =>
+  String get localizedBizType => switch (bizType) {
+    BizType.transferOut || BizType.merchantUpPay =>
       '${t.transfer.self} - ${t.extraTransferType.sunpayOut}',
-    BillType.transferIn || BillType.merchantDownReceive =>
+    BizType.transferIn || BizType.merchantDownReceive =>
       '${t.transfer.self} - ${t.extraTransferType.sunpayIn}',
-    BillType.pay =>
+    BizType.pay =>
       '${t.transfer.self} - ${extraTransferType.localizedName(true)}',
-    BillType.receive =>
+    BizType.receive =>
       '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
-    _ => billType.localizedName,
+    _ => bizType.localizedName,
   };
 
-  String get localizedStatus {
-    return billStatus.localizedName;
-  }
+  String get localizedStatus => billStatus.localizedName;
+
+  String get title => switch (bizType) {
+    BizType.transferOut ||
+    BizType.merchantUpPay ||
+    BizType.transferIn ||
+    BizType.merchantDownReceive => nickname ?? '--',
+    BizType.pay =>
+      '${t.transfer.self} - ${extraTransferType.localizedName(true)}',
+    BizType.receive =>
+      '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
+    _ => bizType.localizedName,
+  };
 
   Widget? titleImage() {
     const size = 40.0;
-    return switch (billType) {
-      BillType.pay || BillType.receive => switch (extraTransferType) {
+    final image = switch (bizType) {
+      BizType.pay || BizType.receive => switch (extraTransferType) {
         ExtraTransferType.bakong => Image.asset(
           '$assetPath/transfer_extra_bakong.png',
           width: size,
@@ -118,26 +131,43 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         ),
         _ => OvalAvatar(avatar: userAvatar, width: size, height: size),
       },
-      BillType.transferIn ||
-      BillType.transferOut ||
-      BillType.merchantUpPay ||
-      BillType.merchantDownReceive => OvalAvatar(
+      BizType.transferIn ||
+      BizType.transferOut ||
+      BizType.merchantUpPay ||
+      BizType.merchantDownReceive => OvalAvatar(
         avatar: userAvatar,
         width: size,
         height: size,
       ),
-      BillType.exchangeSub => Image.asset(
+      BizType.exchangeSub => Image.asset(
         '$assetPath/exchange_confirm.png',
         width: size,
         height: size,
       ),
-      BillType.mobileRecharge => Image.asset(
+      BizType.mobileRecharge => Image.asset(
         '$assetPath/mobile.png',
         width: size,
         height: size,
       ),
       _ => null,
     };
+    if (image == null) return null;
+    final direction = bizType.transferDirection;
+    if (direction == TransferDirection.inout) return image;
+    return Stack(
+      children: [
+        image,
+        Positioned(
+          bottom: 0,
+          right: 0,
+          child: Image.asset(
+            direction == TransferDirection.iin
+                ? '$assetPath/transfer_direction_in.png'
+                : '$assetPath/transfer_direction_out.png',
+          ),
+        ),
+      ],
+    );
   }
 
   @override
@@ -145,15 +175,15 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     final image = titleImage();
     return image != null
         ? Column(
-          children: [image, const SizedBox(height: 4), Text(localizedType)],
+          children: [image, const SizedBox(height: 4), Text(localizedBizType)],
         )
-        : Text(localizedType);
+        : Text(localizedBizType);
   }
 
   @override
   Widget buildHeader() {
-    final amountColor = billType.amountColor;
-    final amountPrefix = billType.amountPrefix;
+    final amountColor = bizType.amountColor;
+    final amountPrefix = bizType.amountPrefix;
     final amountWidget = Text.rich(
       TextSpan(
         text: '$amountPrefix$amount',
@@ -175,7 +205,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         ],
       ),
     );
-    if (billType == BillType.exchangeSub) {
+    if (bizType == BizType.exchangeSub) {
       return Column(
         children: [
           amountWidget,
@@ -209,7 +239,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   @override
   List<OrderDetailItem> detailItems() {
-    final type = OrderDetailItem(t.bill.bizType, localizedType);
+    final type = OrderDetailItem(t.bill.bizType, localizedBizType);
     final status = OrderDetailItem(t.bill.status, localizedStatus);
     final bizNo = OrderDetailItem(t.bill.bizNo, id, copyText: id);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
@@ -229,8 +259,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     );
     final remark = OrderDetailItem(t.bill.remark, transferRemark ?? '--');
 
-    return switch (billType) {
-      BillType.mobileRecharge => [
+    return switch (bizType) {
+      BizType.mobileRecharge => [
         type,
         status,
         bizNo,
@@ -243,7 +273,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         createdDate,
         completedDate,
       ],
-      BillType.exchangeSub => [
+      BizType.exchangeSub => [
         type,
         status,
         bizNo,
@@ -255,9 +285,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         createdDate,
         completedDate,
       ],
-      BillType.transferIn ||
-      BillType.merchantDownReceive ||
-      BillType.receive => [
+      BizType.transferIn || BizType.merchantDownReceive || BizType.receive => [
         type,
         status,
         bizNo,
@@ -270,7 +298,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         completedDate,
         remark,
       ],
-      BillType.transferOut || BillType.merchantUpPay || BillType.pay => [
+      BizType.transferOut || BizType.merchantUpPay || BizType.pay => [
         type,
         status,
         bizNo,
@@ -307,7 +335,7 @@ List<DailyBill> makeDailyBillList(List<Bill> billItems) {
   ).entries.map((e) => DailyBill(day: e.key, items: e.value)).toList();
 }
 
-enum BillType {
+enum BizType {
   batchTransfer('BATCH_TRANSFER'),
   chainHuioneWithdraw('CHAIN_HUIONE_WITHDRAW'),
   chainWithdraw('CHAIN_WITHDRAW'),
@@ -342,14 +370,35 @@ enum BillType {
 
   final String id;
 
-  const BillType(this.id);
-  factory BillType.fromId(String id) {
+  const BizType(this.id);
+  factory BizType.fromId(String id) {
     return values.firstWhere((e) => e.id == id);
   }
 
   String get localizedName {
     return t.bill.types[id]!;
   }
+
+  TransferDirection get transferDirection => switch (this) {
+    batchTransfer ||
+    chainHuioneWithdraw ||
+    chainWithdraw ||
+    electric ||
+    fiatWithdraw ||
+    finCurrent ||
+    finTerm ||
+    merchantPayment ||
+    merchantTransfer ||
+    merchantUpPay ||
+    mobileRecharge ||
+    passwordTransferOut ||
+    pay ||
+    redPacketSend ||
+    transferOut ||
+    water => TransferDirection.out,
+    exchangeSub => TransferDirection.inout,
+    _ => TransferDirection.iin,
+  };
 
   Color get amountColor => switch (this) {
     batchTransfer ||
@@ -370,6 +419,7 @@ enum BillType {
     water => AppColors.primary,
     _ => AppColors.text,
   };
+
   String get amountPrefix => switch (this) {
     batchTransfer ||
     chainHuioneWithdraw ||

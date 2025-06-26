@@ -2,6 +2,7 @@ import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:sunpay/extensions/object.dart';
 
 import '../common/utils/file.dart';
 import '../i18n/strings.g.dart';
@@ -174,21 +175,22 @@ class _Qrcode extends ConsumerWidget {
 Widget _qrcodeSquare(WidgetRef ref, AsyncValue<String> asyncQrcode) {
   const height = 210.0;
   return switch (asyncQrcode) {
-    AsyncLoading() => const SizedBox(height: height, child: LoadingView()),
     AsyncData(value: final data) => BarcodeWidget(
       barcode: Barcode.qrCode(),
       data: data,
       height: height,
     ),
-    _ => SizedBox(
+    AsyncError(:final error) => Container(
+      padding: const EdgeInsets.all(16),
       height: height,
       child: ErrorView(
-        error: t.error.common.network,
+        error: error.errorMessage,
         onPressed: () {
           ref.invalidate(apiGenerateReceiveQrcodeProvider);
         },
       ),
     ),
+    _ => const SizedBox(height: height, child: LoadingView()),
   };
 }
 

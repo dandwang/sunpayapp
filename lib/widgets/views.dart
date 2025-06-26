@@ -30,6 +30,7 @@ class BlankView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      color: Colors.green,
       alignment: const Alignment(0, -0.2),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -323,13 +324,14 @@ class BillListView extends ConsumerWidget {
       AsyncValue(isLoading: true) => const LoadingView(),
       AsyncData(value: final pagination) =>
         pagination.items.isEmpty
-            ? const BlankView()
+            ? RefreshIndicator(
+              onRefresh: () => ref.refresh(_provider.future),
+              child: Stack(children: [ListView(), const BlankView()]),
+            )
             : _listView(ref, pagination),
       _ => ErrorView(
         error: t.error.common.network,
-        onPressed: () {
-          ref.invalidate(_provider);
-        },
+        onPressed: () => ref.invalidate(_provider),
       ),
     };
   }

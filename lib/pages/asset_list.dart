@@ -27,15 +27,18 @@ class _AssetList extends ConsumerWidget {
     final assetListProvider = apiGetAssetListProvider;
     final asyncValue = ref.watch(assetListProvider);
     return switch (asyncValue) {
+      AsyncValue(isLoading: true) => const LoadingView(),
       AsyncData(value: final assets) =>
-        assets.isEmpty ? const BlankView() : _listView(ref, assets),
-      AsyncError(:final error) => ErrorView(
-        error: error,
-        onPressed: () {
-          ref.invalidate(assetListProvider);
-        },
+        assets.isEmpty
+            ? RefreshIndicator(
+              onRefresh: () => ref.refresh(assetListProvider.future),
+              child: Stack(children: [ListView(), const BlankView()]),
+            )
+            : _listView(ref, assets),
+      _ => ErrorView(
+        error: t.error.common.network,
+        onPressed: () => ref.invalidate(assetListProvider),
       ),
-      _ => const LoadingView(),
     };
   }
 

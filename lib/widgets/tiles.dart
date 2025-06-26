@@ -61,15 +61,15 @@ class DailyBillTile extends StatelessWidget {
       ).joinAny(const AppDivider()).toList();
 
   Widget _tile(BuildContext context, Bill bill) {
-    final amountColor = bill.billType.amountColor;
-    final amountPrefix = bill.billType.amountPrefix;
+    final amountColor = bill.bizType.amountColor;
+    final amountPrefix = bill.bizType.amountPrefix;
     final symbolLetter = getSymbolLetter(bill.symbol);
     return ListTile(
       leading: bill.titleImage(),
-      title: Text(bill.localizedType),
+      title: Text(bill.title),
       subtitle: Text(bill.localizedStatus),
       trailing:
-          bill.billType == BillType.exchangeSub
+          bill.bizType == BizType.exchangeSub
               ? Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,

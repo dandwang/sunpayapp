@@ -21,7 +21,7 @@ void showToast(
   String description, {
   String? title,
   ToastType type = ToastType.none,
-  Duration? duration = const Duration(seconds: 3),
+  Duration? duration = const Duration(seconds: 2),
 }) async {
   // toastification.show(
   //   description: Text(description),
