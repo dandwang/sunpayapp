@@ -3,16 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/utils/constants.dart';
 
-import '../models/user.dart';
-
 class Avatar extends ConsumerWidget {
-  final User? user;
+  final String? avatar;
   final BoxFit fit;
   final double? width;
   final double? height;
   const Avatar({
     super.key,
-    this.user,
+    this.avatar,
     this.width,
     this.height,
     this.fit = BoxFit.cover,
@@ -20,9 +18,9 @@ class Avatar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return user?.avatar?.isNotEmpty ?? false
+    return avatar?.isNotEmpty ?? false
         ? CachedNetworkImage(
-          imageUrl: user!.avatar!,
+          imageUrl: avatar!,
           width: width,
           height: height,
           fit: fit,
@@ -37,13 +35,13 @@ class Avatar extends ConsumerWidget {
 }
 
 class OvalAvatar extends StatelessWidget {
-  final User? user;
+  final String? avatar;
   final BoxFit fit;
   final double? width;
   final double? height;
   const OvalAvatar({
     super.key,
-    this.user,
+    this.avatar,
     this.width,
     this.height,
     this.fit = BoxFit.cover,
@@ -51,6 +49,6 @@ class OvalAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipOval(
-    child: Avatar(user: user, width: width, height: height, fit: fit),
+    child: Avatar(avatar: avatar, width: width, height: height, fit: fit),
   );
 }

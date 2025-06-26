@@ -10,6 +10,7 @@
     "requirePermissions": "获取以下权限"
   },
   "bill": {
+    "amount": "金额",
     "bizNo": "业务单号",
     "bizType": "业务类型",
     "completedDate": "完成时间",
@@ -252,6 +253,7 @@
       "bill_water_refunded": "已退款",
       "bill_water_refunding": "退款中"
     },
+    "symbol": "币种",
     "txNo": "交易单号",
     "types(map)": {
       "BATCH_TRANSFER": "批量转账",
@@ -364,6 +366,14 @@
     "toCoin": "购入币种",
     "transactionDate": "交易日期",
     "transferAmount": "支付金额"
+  },
+  "extraTransferType": {
+    "bakongIn": "Bakong收款",
+    "bakongOut": "Bakong付款",
+    "khqrIn": "KHQR收款",
+    "khqrOut": "KHQR支付",
+    "sunpayIn": "SunPay转入",
+    "sunpayOut": "SunPay转出"
   },
   "favorite": {
     "self": "收藏"

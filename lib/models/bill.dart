@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:sunpay/extensions/string.dart';
+import 'package:sunpay/widgets/user.dart';
 
 import '../common/json_converters.dart';
 import '../extensions/date_time.dart';
@@ -14,6 +15,20 @@ import 'order.dart';
 
 part 'bill.freezed.dart';
 part 'bill.g.dart';
+
+enum ExtraTransferType {
+  sunpay,
+  bakong,
+  khqr;
+
+  String localizedName(bool out) => switch (this) {
+    sunpay =>
+      out ? t.extraTransferType.sunpayOut : t.extraTransferType.sunpayIn,
+    bakong =>
+      out ? t.extraTransferType.bakongOut : t.extraTransferType.bakongIn,
+    khqr => out ? t.extraTransferType.khqrOut : t.extraTransferType.khqrIn,
+  };
+}
 
 @freezed
 abstract class DailyBill with _$DailyBill {
@@ -55,32 +70,85 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     // bill type specific fields
     @JsonKey(name: 'remark') String? transferRemark,
     @JsonKey(name: 'rate') String? exchangeRate,
+    // extra transfer type
+    String? bankIcon,
+    // sunpay transfer
+    String? userAvatar,
   }) = _Bill;
 
-  factory Bill.fromJson(Map<String, dynamic> json) =>
-      _$BillFromJson(json);
+  factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
 
   BillType get billType => BillType.fromId(subType);
   BillStatus get billStatus => BillStatus.fromId(status);
+  ExtraTransferType get extraTransferType => switch (bankIcon) {
+    'QRCODE' => ExtraTransferType.khqr,
+    'BANK' => ExtraTransferType.bakong,
+    _ => ExtraTransferType.sunpay,
+  };
+
+  String get localizedType => switch (billType) {
+    BillType.transferOut || BillType.merchantUpPay =>
+      '${t.transfer.self} - ${t.extraTransferType.sunpayOut}',
+    BillType.transferIn || BillType.merchantDownReceive =>
+      '${t.transfer.self} - ${t.extraTransferType.sunpayIn}',
+    BillType.pay =>
+      '${t.transfer.self} - ${extraTransferType.localizedName(true)}',
+    BillType.receive =>
+      '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
+    _ => billType.localizedName,
+  };
+
+  String get localizedStatus {
+    return billStatus.localizedName;
+  }
+
+  Widget? titleImage() {
+    const size = 40.0;
+    return switch (billType) {
+      BillType.pay || BillType.receive => switch (extraTransferType) {
+        ExtraTransferType.bakong => Image.asset(
+          '$assetPath/transfer_extra_bakong.png',
+          width: size,
+          height: size,
+        ),
+        ExtraTransferType.khqr => Image.asset(
+          '$assetPath/transfer_extra_khqr.png',
+          width: size,
+          height: size,
+        ),
+        _ => OvalAvatar(avatar: userAvatar, width: size, height: size),
+      },
+      BillType.transferIn ||
+      BillType.transferOut ||
+      BillType.merchantUpPay ||
+      BillType.merchantDownReceive => OvalAvatar(
+        avatar: userAvatar,
+        width: size,
+        height: size,
+      ),
+      BillType.exchangeSub => Image.asset(
+        '$assetPath/exchange_confirm.png',
+        width: size,
+        height: size,
+      ),
+      BillType.mobileRecharge => Image.asset(
+        '$assetPath/mobile.png',
+        width: size,
+        height: size,
+      ),
+      _ => null,
+    };
+  }
 
   @override
-  Widget? buildTitle() => switch (billType) {
-    BillType.exchangeSub => Column(
-      children: [
-        Image.asset('$assetPath/exchange_confirm.png', width: 40, height: 40),
-        const SizedBox(height: 4),
-        Text(billType.localizedName),
-      ],
-    ),
-    BillType.mobileRecharge => Column(
-      children: [
-        Image.asset('$assetPath/mobile.png', width: 40, height: 40),
-        const SizedBox(height: 4),
-        Text(billType.localizedName),
-      ],
-    ),
-    _ => null,
-  };
+  Widget? buildTitle() {
+    final image = titleImage();
+    return image != null
+        ? Column(
+          children: [image, const SizedBox(height: 4), Text(localizedType)],
+        )
+        : Text(localizedType);
+  }
 
   @override
   Widget buildHeader() {
@@ -141,8 +209,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   @override
   List<OrderDetailItem> detailItems() {
-    final type = OrderDetailItem(t.bill.bizType, billType.localizedName);
-    final status = OrderDetailItem(t.bill.status, billStatus.localizedName);
+    final type = OrderDetailItem(t.bill.bizType, localizedType);
+    final status = OrderDetailItem(t.bill.status, localizedStatus);
     final bizNo = OrderDetailItem(t.bill.bizNo, id, copyText: id);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
     final reciprocalAccount = OrderDetailItem(
@@ -187,7 +255,22 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         createdDate,
         completedDate,
       ],
-      BillType.transferIn || BillType.transferOut => [
+      BillType.transferIn ||
+      BillType.merchantDownReceive ||
+      BillType.receive => [
+        type,
+        status,
+        bizNo,
+        txNo,
+        OrderDetailItem(t.bill.receiveSymbol, symbol),
+        OrderDetailItem(t.bill.receiveAmount, amount),
+        reciprocalAccount,
+        reciprocalCompany,
+        createdDate,
+        completedDate,
+        remark,
+      ],
+      BillType.transferOut || BillType.merchantUpPay || BillType.pay => [
         type,
         status,
         bizNo,
@@ -205,14 +288,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         status,
         bizNo,
         txNo,
-        OrderDetailItem(switch (billType) {
-          BillType.transferIn => t.bill.receiveSymbol,
-          _ => t.bill.paymentSymbol,
-        }, symbol),
-        OrderDetailItem(switch (billType) {
-          BillType.transferIn => t.bill.receiveAmount,
-          _ => t.bill.paymentAmount,
-        }, amount),
+        OrderDetailItem(t.bill.symbol, symbol),
+        OrderDetailItem(t.bill.amount, amount),
         createdDate,
         completedDate,
       ],
@@ -270,7 +347,10 @@ enum BillType {
     return values.firstWhere((e) => e.id == id);
   }
 
-  String get localizedName => t.bill.types[id]!;
+  String get localizedName {
+    return t.bill.types[id]!;
+  }
+
   Color get amountColor => switch (this) {
     batchTransfer ||
     chainHuioneWithdraw ||

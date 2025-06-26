@@ -173,7 +173,7 @@ class EditAvatarSheet extends StatelessWidget {
       showLoading();
       await saveWidgeteToFile(
         context,
-        Avatar(user: me),
+        Avatar(avatar: me?.avatar),
         'avatar',
         saveToAlbum: true,
       );

@@ -10,6 +10,7 @@
     "requirePermissions": ""
   },
   "bill": {
+    "amount": "",
     "bizNo": "",
     "bizType": "",
     "completedDate": "",
@@ -252,6 +253,7 @@
       "bill_water_refunded": "Refunded",
       "bill_water_refunding": "Refund Processing"
     },
+    "symbol": "",
     "txNo": "",
     "types(map)": {
       "BATCH_TRANSFER": "Batch Transfer",
@@ -364,6 +366,14 @@
     "toCoin": "Purchase Currency",
     "transactionDate": "Transaction Date",
     "transferAmount": "Payment Amount"
+  },
+  "extraTransferType": {
+    "bakongIn": "",
+    "bakongOut": "",
+    "khqrIn": "",
+    "khqrOut": "",
+    "sunpayIn": "",
+    "sunpayOut": ""
   },
   "favorite": {
     "self": "Favorites"

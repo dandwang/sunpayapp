@@ -34,7 +34,7 @@ class ChangeAvatarPage extends ConsumerWidget {
           child: Container(
             width: double.infinity,
             color: Colors.white,
-            child: FittedBox(child: Avatar(user: me)),
+            child: FittedBox(child: Avatar(avatar: me?.avatar)),
           ),
         ),
       ),

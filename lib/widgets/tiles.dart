@@ -65,11 +65,13 @@ class DailyBillTile extends StatelessWidget {
     final amountPrefix = bill.billType.amountPrefix;
     final symbolLetter = getSymbolLetter(bill.symbol);
     return ListTile(
-      title: Text(bill.billType.localizedName),
-      subtitle: Text(bill.billStatus.localizedName),
+      leading: bill.titleImage(),
+      title: Text(bill.localizedType),
+      subtitle: Text(bill.localizedStatus),
       trailing:
           bill.billType == BillType.exchangeSub
               ? Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   AppText(

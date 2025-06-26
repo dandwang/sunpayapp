@@ -33,7 +33,7 @@ class MePage extends ConsumerWidget {
                 child: Row(
                   spacing: 10,
                   children: [
-                    OvalAvatar(user: me, width: 60, height: 60),
+                    OvalAvatar(avatar: me?.avatar, width: 60, height: 60),
                     Expanded(
                       child: Text(
                         me?.nickname ?? '',
