@@ -60,7 +60,7 @@ class TransferBank {
 
   factory TransferBank.bakong(Map object) {
     return TransferBank(
-      id: object['institutionAccountShortCode'], 
+      id: object['institutionAccountId'], 
       name: object['institutionName'],
       icon: object['institutionIconUrl']
     );

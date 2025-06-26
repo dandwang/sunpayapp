@@ -104,7 +104,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
       final balance = await ref.read(apiGetBalanceProvider(coin).future);
       ref.read(loadingProvider.notifier).set(false);
       if (Decimal.parse(amount) > Decimal.parse(balance)) {
-        ref.read(amountErrorProvider.notifier).set(t.transfer.bankAccount);
+        ref.read(amountErrorProvider.notifier).set(t.transfer.lessBalance);
         return;
       }
 
