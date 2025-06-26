@@ -544,9 +544,9 @@
   },
   "scanQrcode": {
     "cannotRecognize": "Unrecognized",
+    "dontPayForMyself": "",
     "torch": "Flashlight",
-    "uploadQR": "Upload QR Code",
-    "dontPayForMyself": ""
+    "uploadQR": "Upload QR Code"
   },
   "setName": {
     "limitHintText": "Please set a name the range of 2~16 characters",

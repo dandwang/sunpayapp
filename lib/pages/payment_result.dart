@@ -50,9 +50,9 @@ class PaymentResultPage extends StatelessWidget {
                 onPressed: () {
                   launchUrl(Uri(scheme: paipayUrlScheme));
                 },
-                child:  Text(
+                child: Text(
                   t.finance.returnToMerchant,
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
           ],
@@ -137,7 +137,10 @@ class _DetailView extends ConsumerWidget {
     return Column(
       children: List.generate(items.length, (index) {
         final labelValue = items[index];
-        return _Tile(title: labelValue.leftText, subtitle: labelValue.rightText);
+        return _Tile(
+          title: labelValue.leftText,
+          subtitle: labelValue.rightText,
+        );
       }),
     );
   }

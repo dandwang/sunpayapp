@@ -544,9 +544,9 @@
   },
   "scanQrcode": {
     "cannotRecognize": "无法识别",
+    "dontPayForMyself": "不能给自己转账",
     "torch": "手电筒",
-    "uploadQR": "上传QR",
-    "dontPayForMyself": "不能给自己转账"
+    "uploadQR": "上传QR"
   },
   "setName": {
     "limitHintText": "请输入2～16位字符的名称",
