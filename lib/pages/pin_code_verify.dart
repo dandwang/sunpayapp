@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:sunpay/utils/constants.dart';
 
@@ -13,6 +14,7 @@ import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/globals.dart';
 import '../utils/lock_screen.dart';
+import '../utils/routes.dart';
 import '../widgets/pin_code_input.dart';
 
 /// 验证PIN码
@@ -32,14 +34,23 @@ Future<String?> showPinCodeVerify(
   String? telCode,
   String? telNo,
 }) async {
-  final page = PinCodeVerifyView(
-    contentView: contentView,
-    force: false,
-    telCode: telCode,
-    telNo: telNo,
+  // final page = PinCodeVerifyView(
+  //   contentView: contentView,
+  //   force: false,
+  //   telCode: telCode,
+  //   telNo: telNo,
+  // );
+  // final route = MaterialPageRoute<String>(builder: (_) => page);
+  // return Navigator.of(context, rootNavigator: true).push(route);
+  final pinCode = await context.pushNamed<String>(
+    AppRoute.pinCodeVerify.name,
+    extra: contentView,
+    queryParameters: {
+      AppRouteQueryParameter.countryCode.name: telCode,
+      AppRouteQueryParameter.phoneNumber.name: telNo,
+    }
   );
-  final route = MaterialPageRoute<String>(builder: (_) => page);
-  return Navigator.of(context, rootNavigator: true).push(route);
+  return pinCode;
 }
 
 abstract class PinCodeContentView extends StatelessWidget {
@@ -225,7 +236,7 @@ class PinCodeVerifyView extends StatelessWidget {
   const PinCodeVerifyView({
     super.key,
     required this.contentView,
-    required this.force,
+    this.force = false,
     this.dismissWhenForceVerified,
     this.telCode,
     this.telNo,

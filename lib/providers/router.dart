@@ -121,9 +121,13 @@ GoRouter router(Ref ref) {
         name: AppRoute.pinCodeVerify.name,
         path: '/${AppRoute.pinCodeVerify.name}',
         builder: (context, state) {
+          final parameters = state.uri.queryParameters;
+          final countryCode = parameters[AppRouteQueryParameter.countryCode.name]!;
+          final phoneNumber = parameters[AppRouteQueryParameter.phoneNumber.name]!;
           return PinCodeVerifyView(
             contentView: state.extra as Widget,
-            force: false,
+            telCode: countryCode,
+            telNo: phoneNumber,
           );
         },
       ),

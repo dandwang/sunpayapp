@@ -61,4 +61,6 @@ enum AppRouteQueryParameter {
   amount,
   from,
   to,
+  countryCode,
+  phoneNumber,
 }
