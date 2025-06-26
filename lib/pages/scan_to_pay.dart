@@ -298,7 +298,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         label: t.finance.payNow,
         state: buttonState,
         onPressed: () async {
-          final pinCode = await showPinCodeVerify(ref.context);
+          final pinCode = await showPinCodeVerify(ref);
           if (pinCode == null) return;
           final symbol = coin.value.symbol;
           final amount = ref.read(amountProvider);

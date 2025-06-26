@@ -124,7 +124,7 @@ GoRouter router(Ref ref) {
           final parameters = state.uri.queryParameters;
           final countryCode = parameters[AppRouteQueryParameter.countryCode.name]!;
           final phoneNumber = parameters[AppRouteQueryParameter.phoneNumber.name]!;
-          return PinCodeVerifyView(
+          return PinCodeVerifyPage(
             contentView: state.extra as Widget,
             telCode: countryCode,
             telNo: phoneNumber,

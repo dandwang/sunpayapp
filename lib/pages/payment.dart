@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sunpay/models/otc.dart';
 import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/utils/overlays.dart';
@@ -10,7 +9,6 @@ import '../i18n/strings.g.dart';
 import '../models/payment.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
-import '../utils/routes.dart';
 import 'payment_process.dart';
 import 'pin_code_verify.dart';
 
@@ -113,9 +111,9 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
         symbol: widget.symbol,
         amount: widget.amount,
       );
-      final pinCode = await context.pushNamed<String>(
-        AppRoute.pinCodeVerify.name,
-        extra: contentView,
+      final pinCode = await showPinCodeVerify(
+        ref,
+        contentView: contentView,
       );
       if (pinCode == null) return;
       showLoading();

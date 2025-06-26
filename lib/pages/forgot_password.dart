@@ -127,7 +127,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         return;
       }
       code = await showPinCodeVerify(
-        ref.context,
+        ref,
         telCode: telCode,
         telNo: telNo,
       );

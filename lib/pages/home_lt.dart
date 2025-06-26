@@ -174,7 +174,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                       InkWell(
                         onTap: () async {
                           if (!assetVisible) {
-                            final pinCode = await showPinCodeVerify(context);
+                            final pinCode = await showPinCodeVerify(ref);
                             if (pinCode == null) {
                               return;
                             }

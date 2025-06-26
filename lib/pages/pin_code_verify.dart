@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_keychain/flutter_keychain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
@@ -10,6 +11,7 @@ import '../i18n/strings.g.dart';
 import '../models/transfer.dart';
 import '../pages/customer_service.dart';
 import '../providers/apis.dart';
+import '../providers/pin_code_auth_type.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/globals.dart';
@@ -29,28 +31,21 @@ import '../widgets/pin_code_input.dart';
 ///
 /// 强制验证不要使用该控件, 查看[LockScreenAuth]
 Future<String?> showPinCodeVerify(
-  BuildContext context, {
+  WidgetRef ref, {
   PinCodeContentView contentView = const DefaultPinCodeContentView(),
   String? telCode,
   String? telNo,
 }) async {
-  // final page = PinCodeVerifyView(
-  //   contentView: contentView,
-  //   force: false,
-  //   telCode: telCode,
-  //   telNo: telNo,
-  // );
-  // final route = MaterialPageRoute<String>(builder: (_) => page);
-  // return Navigator.of(context, rootNavigator: true).push(route);
-  final pinCode = await context.pushNamed<String>(
+  final pinCode = await _readPinCode(ref);
+  if (pinCode != null) return pinCode;
+  return ref.context.pushNamed<String>(
     AppRoute.pinCodeVerify.name,
     extra: contentView,
     queryParameters: {
       AppRouteQueryParameter.countryCode.name: telCode,
       AppRouteQueryParameter.phoneNumber.name: telNo,
-    }
+    },
   );
-  return pinCode;
 }
 
 abstract class PinCodeContentView extends StatelessWidget {
@@ -232,8 +227,14 @@ mixin _Providers {
       boolValueProvider(BoolValueClan.pinCodeLocked);
 }
 
-class PinCodeVerifyView extends StatelessWidget {
-  const PinCodeVerifyView({
+class PinCodeVerifyPage extends ConsumerStatefulWidget {
+  final Widget contentView;
+  final bool force;
+  final VoidCallback? dismissWhenForceVerified;
+  final String? telCode;
+  final String? telNo;
+
+  const PinCodeVerifyPage({
     super.key,
     required this.contentView,
     this.force = false,
@@ -241,31 +242,32 @@ class PinCodeVerifyView extends StatelessWidget {
     this.telCode,
     this.telNo,
   });
-  final Widget contentView;
-  final bool force;
-  final VoidCallback? dismissWhenForceVerified;
-  final String? telCode;
-  final String? telNo;
 
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _PinCodeVerifyPageState();
+}
+
+class _PinCodeVerifyPageState extends ConsumerState<PinCodeVerifyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: force ? null : AppBar(backgroundColor: Colors.white),
+      appBar: widget.force ? null : AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          if (force) const SizedBox(height: kToolbarHeight),
+          if (widget.force) const SizedBox(height: kToolbarHeight),
           const SizedBox(height: 30),
-          contentView,
+          widget.contentView,
           const SizedBox(height: 4),
-          _ErrorText(forceVerify: force),
+          _ErrorText(forceVerify: widget.force),
           const SizedBox(height: 10),
           Flexible(
             child: _Inputs(
-              telCode: telCode,
-              telNo: telNo,
-              forceVerify: force,
-              dismissWhenForceVerified: dismissWhenForceVerified,
+              telCode: widget.telCode,
+              telNo: widget.telNo,
+              forceVerify: widget.force,
+              dismissWhenForceVerified: widget.dismissWhenForceVerified,
             ),
           ),
         ],
@@ -352,6 +354,7 @@ class _Inputs extends ConsumerWidget with _Providers {
         telNo: telNo,
       );
       await ref.read(provider.future);
+      _savePinCode(code);
       if (forceVerify) {
         unlockAppScreen();
       } else {
@@ -398,4 +401,29 @@ class _Inputs extends ConsumerWidget with _Providers {
       ],
     );
   }
+}
+
+const _pinCodeKey = 'pinCode';
+const _pinCodeLastSeenDateKey = 'pinCodeLastSeenDate';
+
+Future<void> _savePinCode(String pinCode) async {
+  await FlutterKeychain.put(key: _pinCodeKey, value: pinCode);
+  await FlutterKeychain.put(
+    key: _pinCodeLastSeenDateKey,
+    value: DateTime.now().toIso8601String(),
+  );
+}
+
+Future<String?> _readPinCode(WidgetRef ref) async {
+  final lastSeenDateString = await FlutterKeychain.get(
+    key: _pinCodeLastSeenDateKey,
+  );
+  if (lastSeenDateString == null) return null;
+  final lastSeenDate = DateTime.parse(lastSeenDateString);
+  final duration = DateTime.now().difference(lastSeenDate);
+  final threshold = ref.read(pinCodeAuthTypeProvider).duration;
+  if (duration > threshold) {
+    return null;
+  }
+  return await FlutterKeychain.get(key: _pinCodeKey);
 }

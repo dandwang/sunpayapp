@@ -161,7 +161,7 @@ class AssetTile extends ConsumerWidget {
                   trailing: IconButton(
                     onPressed: () async {
                       if (!showBalance) {
-                        final pinCode = await showPinCodeVerify(context);
+                        final pinCode = await showPinCodeVerify(ref);
                         if (pinCode == null) {
                           return;
                         }

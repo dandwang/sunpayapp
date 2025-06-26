@@ -107,7 +107,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
           builder: (_, __) => child!,
           lockScreenBuilder: (context) {
             return MaterialApp(
-              home: PinCodeVerifyView(
+              home: PinCodeVerifyPage(
                 key: lockScreenPageKey,
                 contentView: const DefaultPinCodeContentView(),
                 force: true,

@@ -149,7 +149,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                   case VerifyPhoneNumberReason
                       .changePhoneNumberVerifyNewPhoneNumber:
                     // changePhoneNumber step 3: verify PIN code
-                    final pinCode = await showPinCodeVerify(context);
+                    final pinCode = await showPinCodeVerify(ref);
                     if (pinCode == null) return;
                     final succeeded = await _updatePhoneNumber(
                       ref,

@@ -223,7 +223,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       var order = await ref.read(createTransferOrderProvider(options).future);
       ref.read(loadingProvider.notifier).set(false);
       final pinCode = await showPinCodeVerify(
-        ref.context,
+        ref,
         contentView: TransferPinCodeContentView(data: data),
       );
       if (pinCode == null) {
@@ -275,7 +275,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       var order = await ref.read(createTransfer2BakongBankOrderProvider(options).future);
       ref.read(loadingProvider.notifier).set(false);
       final pinCode = await showPinCodeVerify(
-        ref.context,
+        ref,
         contentView: TransferPinCodeContentView(data: data),
       );
       if (pinCode == null) {

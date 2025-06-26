@@ -34,7 +34,7 @@ class SecuritySettingsPage extends ConsumerWidget {
                     titleText: t.password.change,
                     hasDetail: true,
                     onTap: () async {
-                      final pinCode = await showPinCodeVerify(context);
+                      final pinCode = await showPinCodeVerify(ref);
                       if (pinCode == null) return;
                       context.pushNamed(
                         AppRoute.verifyPassword.name,

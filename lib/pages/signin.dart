@@ -307,7 +307,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       ref.read(loadingProvider.notifier).set(true);
       token = await ref.read(apiLoginProvider(params).future);
       final pinCode = await showPinCodeVerify(
-        ref.context,
+        ref,
         telCode: telCode,
         telNo: telNo,
       );

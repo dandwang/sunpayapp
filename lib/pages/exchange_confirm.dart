@@ -125,7 +125,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createExchangeOrderProvider(options).future);
       ref.read(loadingProvider.notifier).set(false);
-      final pinCode = await showPinCodeVerify(ref.context,);
+      final pinCode = await showPinCodeVerify(ref);
       if (pinCode == null) {
         return;
       }
