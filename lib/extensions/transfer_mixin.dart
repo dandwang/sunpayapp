@@ -63,7 +63,7 @@ mixin TransferMixin {
     mode: mode,
   );
 
-  Widget buildRemark() => _RemarkInput();
+  Widget buildRemark({ bool isRequired = false, }) => _RemarkInput(isRequired: isRequired,);
 
   Widget buildFavorite() => _AddToFavorite();
 
@@ -418,12 +418,15 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
 
 /// Remark
 class _RemarkInput extends ConsumerWidget with TransferMixin {
+  _RemarkInput({ required this.isRequired, });
+  final bool isRequired;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(remarkProvider, (_, __) {});
     return TextInputView(
       title: t.transfer.remark,
-      placeholder: t.transfer.pRemark, 
+      placeholder: isRequired ? t.transfer.pRequiredRemark : t.transfer.pRemark, 
       maxLength: 50,
       onChanged: (text) {
         ref.read(remarkProvider.notifier).set(text);

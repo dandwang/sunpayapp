@@ -627,6 +627,7 @@
     "pBankName": "",
     "pName": "Enter name",
     "pRemark": "Option (2 ~ 50 chars)",
+    "pRequiredRemark": "Required (1 ~ 255 chars)",
     "paidAccount": "Paid Account",
     "pickCoin": "Choose Transfer Currency",
     "receiveAccount": "Recipient Account",

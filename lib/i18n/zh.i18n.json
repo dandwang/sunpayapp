@@ -627,6 +627,7 @@
     "pBankName": "请选择",
     "pName": "输入标签",
     "pRemark": "可选(2 ~ 50字)",
+    "pRequiredRemark": "必填(2 ~ 255字)",
     "paidAccount": "付款账户",
     "pickCoin": "选择币种",
     "receiveAccount": "收款账号",
