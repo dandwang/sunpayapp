@@ -11,7 +11,7 @@ import 'sheets.dart';
 import 'text.dart';
 
 class AlbumBillDetail extends StatelessWidget {
-  final IOrderDetail bill;
+  final IOrderDetailView bill;
 
   const AlbumBillDetail({super.key, required this.bill});
 

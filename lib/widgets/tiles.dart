@@ -60,7 +60,7 @@ class DailyBillTile extends StatelessWidget {
         (i) => _tile(context, dailyBill.items[i]),
       ).joinAny(const AppDivider()).toList();
 
-  Widget _tile(BuildContext context, BillItem bill) {
+  Widget _tile(BuildContext context, Bill bill) {
     final amountColor = bill.billType.amountColor;
     final amountPrefix = bill.billType.amountPrefix;
     final symbolLetter = getSymbolLetter(bill.symbol);

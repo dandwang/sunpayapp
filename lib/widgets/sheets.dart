@@ -505,7 +505,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
 }
 
 class BillDetailSheet extends StatelessWidget {
-  final IOrderDetail bill;
+  final IOrderDetailView bill;
   final bool showBar;
   final bool showButtons;
 

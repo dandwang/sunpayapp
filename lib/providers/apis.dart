@@ -154,7 +154,7 @@ Future<Advertisement> apiGetAdvertisement(Ref ref) async {
 }
 
 @riverpod
-Future<Pagination<BillItem>> apiGetBillPagination(
+Future<Pagination<Bill>> apiGetBillPagination(
   Ref ref, {
   required int pageNumber,
   required int pageSize,
@@ -169,9 +169,9 @@ Future<Pagination<BillItem>> apiGetBillPagination(
       if (symbol != null) 'currency': symbol,
     },
   );
-  return Pagination<BillItem>.fromJson(
+  return Pagination<Bill>.fromJson(
     response.apiData,
-    (json) => BillItem.fromJson(json as Map<String, dynamic>),
+    (json) => Bill.fromJson(json as Map<String, dynamic>),
   );
 }
 

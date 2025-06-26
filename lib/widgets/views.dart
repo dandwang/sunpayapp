@@ -336,7 +336,7 @@ class BillListView extends ConsumerWidget {
 
   BillPaginationProvider get _provider => billPaginationProvider(asset?.symbol);
 
-  Widget _listView(WidgetRef ref, Pagination<BillItem> pagination) {
+  Widget _listView(WidgetRef ref, Pagination<Bill> pagination) {
     final dailyBills = makeDailyBillList(pagination.items);
     return LoadMoreListView.separated(
       itemBuilder:

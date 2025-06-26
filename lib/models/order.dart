@@ -23,7 +23,7 @@ class OrderDetailItem {
   final String? copyText;
 }
 
-abstract class IOrderDetail {
+abstract class IOrderDetailView {
   Widget? buildTitle() => null;
   Widget buildHeader();
   List<OrderDetailItem>? detailItems() => null;

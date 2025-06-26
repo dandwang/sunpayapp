@@ -19,7 +19,7 @@ part 'bill.g.dart';
 abstract class DailyBill with _$DailyBill {
   const DailyBill._();
 
-  factory DailyBill({required String day, required List<BillItem> items}) =
+  factory DailyBill({required String day, required List<Bill> items}) =
       _DailyBill;
 
   factory DailyBill.fromJson(Map<String, dynamic> json) =>
@@ -29,10 +29,10 @@ abstract class DailyBill with _$DailyBill {
 }
 
 @freezed
-abstract class BillItem with _$BillItem implements IOrderDetail {
-  const BillItem._();
+abstract class Bill with _$Bill implements IOrderDetailView {
+  const Bill._();
 
-  factory BillItem({
+  factory Bill({
     @JsonKey(name: 'bizNo') required String id,
     @JsonKey(name: 'transNo') required String txId,
     @JsonKey(name: 'billStatus') required String status,
@@ -55,10 +55,10 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
     // bill type specific fields
     @JsonKey(name: 'remark') String? transferRemark,
     @JsonKey(name: 'rate') String? exchangeRate,
-  }) = _BillItem;
+  }) = _Bill;
 
-  factory BillItem.fromJson(Map<String, dynamic> json) =>
-      _$BillItemFromJson(json);
+  factory Bill.fromJson(Map<String, dynamic> json) =>
+      _$BillFromJson(json);
 
   BillType get billType => BillType.fromId(subType);
   BillStatus get billStatus => BillStatus.fromId(status);
@@ -223,7 +223,7 @@ abstract class BillItem with _$BillItem implements IOrderDetail {
   List<Widget>? buildDetailItemTiles() => null;
 }
 
-List<DailyBill> makeDailyBillList(List<BillItem> billItems) {
+List<DailyBill> makeDailyBillList(List<Bill> billItems) {
   return groupBy(
     billItems,
     (billItem) => billItem.groupTime,

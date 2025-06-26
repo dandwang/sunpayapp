@@ -14,7 +14,7 @@ class BillPagination extends _$BillPagination {
   final _paginationProvider = apiGetBillPaginationProvider;
 
   @override
-  Future<Pagination<BillItem>> build(String? symbol) async {
+  Future<Pagination<Bill>> build(String? symbol) async {
     final pagination = await ref.read(
       _paginationProvider(
         pageNumber: 1,
