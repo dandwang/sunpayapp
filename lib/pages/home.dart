@@ -261,7 +261,9 @@ class _MainButtons extends ConsumerWidget {
             iconString: 'assets/home_favorite.png',
             labelString: t.favorite.self,
             spacing: _spacing,
-            onPressed: () {},
+            onPressed: () {
+              showToast(t.common.comingSoon);
+            },
           ),
         ],
       ),

@@ -28,7 +28,7 @@ import '../widgets/views.dart';
 // }
 
 class RechargePage extends ConsumerWidget {
-  const RechargePage({ super.key });
+  const RechargePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,9 +44,9 @@ class RechargePage extends ConsumerWidget {
             _Header(),
             _PhoneNumberInput(value),
             _CoinSelector(),
-            const SizedBox(height: 20,),
-            _AmountSelector(data: value,),
-            const SizedBox(height: 20,),
+            const SizedBox(height: 20),
+            _AmountSelector(data: value),
+            const SizedBox(height: 20),
             // _AddToFavorite(),
             const Divider(
               indent: 15,
@@ -55,7 +55,7 @@ class RechargePage extends ConsumerWidget {
               thickness: 0.5,
             ),
             _Summary(),
-            const SizedBox(height: 30,),
+            const SizedBox(height: 30),
             _SubmitButton(),
           ],
         ),
@@ -64,17 +64,17 @@ class RechargePage extends ConsumerWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('$error', style: const TextStyle().small().grey8F(),),
+            Text('$error', style: const TextStyle().small().grey8F()),
             FilledButton.icon(
               onPressed: () {
                 ref.invalidate(fetchRechargeConfigProvider);
               },
-              label: Text(t.common.reload), 
+              label: Text(t.common.reload),
               icon: const Icon(Icons.refresh),
-            )
+            ),
           ],
         ),
-      )
+      ),
     };
     return Scaffold(
       appBar: AppBar(
@@ -94,7 +94,7 @@ class _Header extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          leading: Image.asset('$assetPath/transfer_trans.png'),
+          leading: Image.asset('$assetPath/mobile.png'),
           title: Text(
             t.recharge.fillLabel,
             style: const TextStyle().large().w500(),
@@ -105,7 +105,7 @@ class _Header extends StatelessWidget {
           endIndent: 15,
           color: AppColors.greyEE,
           thickness: 0.5,
-        )
+        ),
       ],
     );
   }
@@ -116,10 +116,12 @@ class _PhoneNumberInput extends ConsumerStatefulWidget {
   final RechargeModel data;
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _PhoneNumberInputState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _PhoneNumberInputState();
 }
 
-class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput> with _Providers {
+class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
+    with _Providers {
   final controller = TextEditingController();
   @override
   void initState() {
@@ -143,9 +145,10 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput> with _Prov
     if (telNo.startsWith('0') && telNo.length < 3) {
       return;
     }
-    final prefix = telNo.startsWith('0')
-      ? telNo.substring(0, 3)
-      : '0${telNo.substring(0, 2)}';
+    final prefix =
+        telNo.startsWith('0')
+            ? telNo.substring(0, 3)
+            : '0${telNo.substring(0, 2)}';
     final products = widget.data.findProducts(prefix);
     if (products != null && products.isNotEmpty) {
       ref.read(errorProvider.notifier).set('');
@@ -160,36 +163,34 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput> with _Prov
     return TextInputView(
       controller: controller,
       title: t.recharge.telNo,
-      placeholder: t.recharge.pTelNo, 
+      placeholder: t.recharge.pTelNo,
       errorText: error.isEmpty ? null : error,
       maxLength: 10,
       leading: const Text(
         '  +855  ',
-        style: TextStyle(fontSize: 15, color: AppColors.grey8F,),
+        style: TextStyle(fontSize: 15, color: AppColors.grey8F),
       ),
       onChanged: (text) {
         ref.read(telNoProvider.notifier).set(text);
         isValidate(text);
       },
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-      ],
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
     );
   }
 }
 
 class _CoinSelector extends ConsumerWidget {
-
   onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.watch(rechargeCoinProvider);
     final config = ref.read(fetchRechargeConfigProvider).valueOrNull!;
     final coin = await showAppSheet<String>(
-      ref.context, 
-      builder: (_) => ListTileSheet(
-        title: t.transfer.pickCoin,
-        items: config.availableCoins,
-        selectedItem: selectedCoin,
-      )
+      ref.context,
+      builder:
+          (_) => ListTileSheet(
+            title: t.transfer.pickCoin,
+            items: config.availableCoins,
+            selectedItem: selectedCoin,
+          ),
     );
     if (coin != null) {
       ref.read(rechargeCoinProvider.notifier).set(coin);
@@ -209,7 +210,7 @@ class _CoinSelector extends ConsumerWidget {
 }
 
 class _AmountSelector extends ConsumerWidget with _Providers {
-  const _AmountSelector({ required this.data });
+  const _AmountSelector({required this.data});
   final RechargeModel data;
 
   onProductPick(WidgetRef ref) async {
@@ -221,21 +222,19 @@ class _AmountSelector extends ConsumerWidget with _Providers {
     if (telNo.startsWith('0') && telNo.length < 3) {
       return;
     }
-    final prefix = telNo.startsWith('0')
-      ? telNo.substring(0, 3)
-      : '0${telNo.substring(0, 2)}';
+    final prefix =
+        telNo.startsWith('0')
+            ? telNo.substring(0, 3)
+            : '0${telNo.substring(0, 2)}';
     final products = data.findProducts(prefix);
     if (products == null || products.isEmpty) {
       showToast(t.recharge.toast.unsupport);
       return;
     }
     final product = await showAppSheet<RechargeProduct>(
-      ref.context, 
+      ref.context,
       builder: (_) {
-        return _ProductSheet(
-          products: products, 
-          selected: selectedProduct,
-        );
+        return _ProductSheet(products: products, selected: selectedProduct);
       },
     );
     if (product != null) {
@@ -259,9 +258,10 @@ class _AmountSelector extends ConsumerWidget with _Providers {
         ref.invalidate(selectedRechargeProductProvider);
         return;
       }
-      final prefix = telNo.startsWith('0')
-        ? telNo.substring(0, 3)
-        : '0${telNo.substring(0, 2)}';
+      final prefix =
+          telNo.startsWith('0')
+              ? telNo.substring(0, 3)
+              : '0${telNo.substring(0, 2)}';
       final products = data.findProducts(prefix);
       if (products != null && products.isNotEmpty) {
         final index = products.indexWhere((e) => e.id == selectedProduct.id);
@@ -299,7 +299,7 @@ class _AmountSelector extends ConsumerWidget with _Providers {
 //             Expanded(
 //               child: TextInputView(
 //                 margin: const EdgeInsets.only(right: 15),
-//                 placeholder: t.recharge.pName, 
+//                 placeholder: t.recharge.pName,
 //                 ignoreError: true,
 //                 onChanged: (text) {},
 //               ),
@@ -307,7 +307,7 @@ class _AmountSelector extends ConsumerWidget with _Providers {
 //           else
 //             Text(t.recharge.addToFavorite, style: textStyle,),
 //           CupertinoSwitch(
-//             value: added, 
+//             value: added,
 //             onChanged: (_) {
 //               ref.read(isFavoriteProvider.notifier).set(!added);
 //             }
@@ -341,34 +341,33 @@ class _Summary extends ConsumerWidget with _Providers {
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(t.common.summary, style: textTheme.bodyLarge,),
+        Text(t.common.summary, style: textTheme.bodyLarge),
         _SummaryTile(
-          isPrimary: false, 
-          title: '${t.recharge.amount}: ', 
-          subtitle: product != null 
-            ? '${product.amount} ${product.coin}' 
-            : '--',
+          isPrimary: false,
+          title: '${t.recharge.amount}: ',
+          subtitle:
+              product != null ? '${product.amount} ${product.coin}' : '--',
         ),
         if (coin != null && coin != product?.coin)
           Column(
             spacing: 10,
             children: [
               _SummaryTile(
-                isPrimary: false, 
-                title: '${t.recharge.payAmount}: ', 
-                subtitle: billAmount
+                isPrimary: false,
+                title: '${t.recharge.payAmount}: ',
+                subtitle: billAmount,
               ),
               _SummaryTile(
-                isPrimary: false, 
-                title: '${t.recharge.rate}: ', 
-                subtitle: rate
+                isPrimary: false,
+                title: '${t.recharge.rate}: ',
+                subtitle: rate,
               ),
             ],
           ),
         _SummaryTile(
-          isPrimary: true, 
-          title: '${t.recharge.debitAmount}:', 
-          subtitle: billAmount
+          isPrimary: true,
+          title: '${t.recharge.debitAmount}:',
+          subtitle: billAmount,
         ),
       ],
     );
@@ -380,7 +379,6 @@ class _Summary extends ConsumerWidget with _Providers {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-
   onSubmit(WidgetRef ref) async {
     final telNo = ref.read(telNoProvider);
     final coin = ref.read(rechargeCoinProvider);
@@ -398,8 +396,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       final pinCode = await showPinCodeVerify(ref);
       if (pinCode != null) {
         showPaymentProcess(
-          context: ref.context, 
-          accountId: telNo, 
+          context: ref.context,
+          accountId: telNo,
           asyncPayment: () async {
             String orderId = order['orderNo'];
             try {
@@ -408,13 +406,15 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               order['clientSign'] = cryptoObj.sign(order['clientSign']);
               order['payPassword'] = pinCode;
               await ref.read(payRechargeOrderProvider(order).future);
-              final result = await ref.read(getRechargeOrderProvider(order['orderNo']).future);
+              final result = await ref.read(
+                getRechargeOrderProvider(order['orderNo']).future,
+              );
               return result;
             } catch (e) {
               showErrorToast(e);
               return RechargeResult.failed(orderId);
             }
-          }
+          },
         );
       }
     } catch (e) {
@@ -429,14 +429,15 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final coin = ref.watch(rechargeCoinProvider);
     final product = ref.watch(selectedRechargeProductProvider);
     final loading = ref.watch(loadingProvider);
-    var state = coin == null || product == null
-      ? ButtonState.disabled
-      : ButtonState.enabled;
+    var state =
+        coin == null || product == null
+            ? ButtonState.disabled
+            : ButtonState.enabled;
     if (telNo.length < 6) {
       state = ButtonState.disabled;
     }
     return StateButton(
-      label: t.recharge.self, 
+      label: t.recharge.self,
       state: loading ? ButtonState.loading : state,
       onPressed: () => onSubmit(ref),
     );
@@ -444,7 +445,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 }
 
 class _SummaryTile extends StatelessWidget {
-  const _SummaryTile({ 
+  const _SummaryTile({
     required this.isPrimary,
     required this.title,
     required this.subtitle,
@@ -455,32 +456,37 @@ class _SummaryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var textStyle = isPrimary 
-      ? Theme.of(context).textTheme.bodyMedium
-      : Theme.of(context).textTheme.bodySmall;
+    var textStyle =
+        isPrimary
+            ? Theme.of(context).textTheme.bodyMedium
+            : Theme.of(context).textTheme.bodySmall;
     textStyle = textStyle?.copyWith(
       color: isPrimary ? AppColors.primary : AppColors.grey8F,
     );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title, style: textStyle,),
-        Text(subtitle, style: textStyle,),
+        Text(title, style: textStyle),
+        Text(subtitle, style: textStyle),
       ],
     );
   }
 }
 
 mixin _Providers {
-  InputProvider get telNoProvider => inputProvider(InputClan.rechargePhoneNumber);
-  StringValueProvider get errorProvider => stringValueProvider(StringValueClan.rechargeError);
+  InputProvider get telNoProvider =>
+      inputProvider(InputClan.rechargePhoneNumber);
+  StringValueProvider get errorProvider =>
+      stringValueProvider(StringValueClan.rechargeError);
   InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
-  BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.rechargeLoading);
+  BoolValueProvider get isFavoriteProvider =>
+      boolValueProvider(BoolValueClan.addFavorite);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.rechargeLoading);
 }
 
 class _ProductSheet extends ConsumerWidget {
-  const _ProductSheet({ required this.products, this.selected });
+  const _ProductSheet({required this.products, this.selected});
   final List<RechargeProduct> products;
   final RechargeProduct? selected;
 
@@ -493,20 +499,17 @@ class _ProductSheet extends ConsumerWidget {
     Widget child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SizedBox(height: 5,),
+        const SizedBox(height: 5),
         Container(
           width: 60,
           height: 4,
           decoration: BoxDecoration(
             color: AppColors.greyC5,
-            borderRadius: BorderRadius.circular(2)
+            borderRadius: BorderRadius.circular(2),
           ),
         ),
         ListTile(
-          title: Text(
-            t.recharge.pAmount,
-            style: const TextStyle().large(),
-          ),
+          title: Text(t.recharge.pAmount, style: const TextStyle().large()),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -515,17 +518,20 @@ class _ProductSheet extends ConsumerWidget {
             runSpacing: 10,
             children: List.generate(products.length, (index) {
               return _ProductTile(
-                products[index], 
+                products[index],
                 selected: selected,
                 width: itemWidth,
                 onTap: () {
-                  Navigator.of(context, rootNavigator: true).pop(products[index]);
+                  Navigator.of(
+                    context,
+                    rootNavigator: true,
+                  ).pop(products[index]);
                 },
               );
             }),
           ),
         ),
-        const SizedBox(height: 24,)
+        const SizedBox(height: 24),
       ],
     );
 
@@ -533,9 +539,7 @@ class _ProductSheet extends ConsumerWidget {
       clipBehavior: Clip.antiAlias,
       decoration: const BoxDecoration(
         color: AppColors.greyF6,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16)
-        )
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: child,
     );
@@ -543,10 +547,11 @@ class _ProductSheet extends ConsumerWidget {
 }
 
 class _ProductTile extends StatelessWidget {
-  const _ProductTile(this.product, { 
+  const _ProductTile(
+    this.product, {
     this.selected,
     required this.width,
-    required this.onTap
+    required this.onTap,
   });
   final RechargeProduct product;
   final RechargeProduct? selected;
@@ -562,14 +567,12 @@ class _ProductTile extends StatelessWidget {
         aspectRatio: 1.2,
         child: Container(
           decoration: BoxDecoration(
-            color: isSelected 
-              ? AppColors.primary
-              : Colors.white,
-            borderRadius: BorderRadius.circular(6)
+            color: isSelected ? AppColors.primary : Colors.white,
+            borderRadius: BorderRadius.circular(6),
           ),
           child: Center(
             child: Text(
-              '\$ ${product.amount}', 
+              '\$ ${product.amount}',
               style: const TextStyle().medium().colored(
                 isSelected ? Colors.white : Colors.black,
               ),
@@ -581,7 +584,7 @@ class _ProductTile extends StatelessWidget {
     return CupertinoButton(
       padding: EdgeInsets.zero,
       onPressed: onTap,
-      child: child, 
+      child: child,
     );
   }
 }
