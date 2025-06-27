@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/sign_mixin.dart';
@@ -14,7 +15,6 @@ import '../pages/set_pin_code.dart';
 import '../pages/verification_code.dart';
 import '../providers/access_token.dart';
 import '../providers/apis.dart';
-import '../providers/dio.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -167,8 +167,8 @@ class _Agreement extends ConsumerWidget with _Providers {
             style: textStyle?.copyWith(color: AppColors.primary),
           ), 
           onPressed: () {
-            final lang = ref.read(dioProvider).options.headers['lang'];
-            final uri = '$documentUrl/setting/doc?type=2&lang=$lang';
+            final lang = LocaleSettings.currentLocale.languageRegionCode;
+            final uri = '$documentUrl/setting/doc?type=3&lang=$lang';
             context.pushNamed(
               AppRoute.web.name, 
               extra: Web(
