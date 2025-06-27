@@ -168,12 +168,12 @@ class _Agreement extends ConsumerWidget with _Providers {
           ), 
           onPressed: () {
             final lang = LocaleSettings.currentLocale.languageRegionCode;
-            final uri = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
+            final url = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
             context.pushNamed(
               AppRoute.web.name, 
               extra: Web(
                 title: context.t.sign.policyPrivacy, 
-                url: uri.replaceAll('//', '/'),
+                url: url,
               ),
             );
           },

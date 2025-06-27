@@ -55,10 +55,8 @@ class _LanguageButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
-    /// Use ref.read, because this widget will be rebuilt while language changed.
-    final locale = ref.read(localeProvider);
-    final language = ref.read(languageProvider) ?? locale.asData?.value.languageCode;
-    final languageText = switch (language) {
+    final langCode = LocaleSettings.currentLocale.languageCode;
+    final languageText = switch (langCode) {
       'zh' => t.languageSettings.zh,
       'km' => t.languageSettings.km,
       _ => t.languageSettings.en,

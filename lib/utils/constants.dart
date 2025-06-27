@@ -18,6 +18,6 @@ final h5DocBaseURL = switch (const String.fromEnvironment('ENV')) {
   'lantonuat' => '',
   'lantondev' => '',
   'prod' => '',
-  'uat' => 'https://sunpay-h5-docs.nppuat.com/',
-  _ => 'https://dev-sunpay-h5-docs.paiops.com/',
+  'uat' => 'https://sunpay-h5-docs.nppuat.com',
+  _ => 'https://dev-sunpay-h5-docs.paiops.com',
 };

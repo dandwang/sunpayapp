@@ -265,9 +265,7 @@ class LanguageSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final locale = ref.read(localeProvider);
-    final language =
-        ref.read(languageProvider) ?? locale.asData?.value.languageCode;
+    final langCode = LocaleSettings.currentLocale.languageCode;
     Widget child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -294,7 +292,7 @@ class LanguageSheet extends ConsumerWidget {
           title: Text(context.t.languageSettings.en),
           subtitle: const Text('English'),
           trailing:
-              language == 'en' || language == null
+              langCode == 'en'
                   ? Image.asset(
                     '$assetPath/checked.png',
                     color: AppColors.primary,
@@ -310,7 +308,7 @@ class LanguageSheet extends ConsumerWidget {
           title: Text(context.t.languageSettings.km),
           subtitle: const Text('ខ្មែរ'),
           trailing:
-              language == 'km'
+              langCode == 'km'
                   ? Image.asset(
                     '$assetPath/checked.png',
                     color: AppColors.primary,
@@ -326,7 +324,7 @@ class LanguageSheet extends ConsumerWidget {
           title: Text(context.t.languageSettings.zh),
           subtitle: const Text('简体中文'),
           trailing:
-              language == 'zh'
+              langCode == 'zh'
                   ? Image.asset(
                     '$assetPath/checked.png',
                     color: AppColors.primary,
