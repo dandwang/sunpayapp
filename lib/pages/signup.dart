@@ -163,16 +163,16 @@ class _Agreement extends ConsumerWidget with _Providers {
           padding: EdgeInsets.zero,
           sizeStyle: CupertinoButtonSize.small,
           child: Text(
-            '《${context.t.sign.userAgreement}》', 
+            '《${context.t.sign.policyPrivacy}》', 
             style: textStyle?.copyWith(color: AppColors.primary),
           ), 
           onPressed: () {
             final lang = ref.read(dioProvider).options.headers['lang'];
-            final uri = 'https://dev-sunpay-h5-docs.paiops.com/setting/doc?type=2&lang=$lang';
+            final uri = '$documentUrl/setting/doc?type=2&lang=$lang';
             context.pushNamed(
               AppRoute.web.name, 
               extra: Web(
-                title: context.t.sign.userAgreement, 
+                title: context.t.sign.policyPrivacy, 
                 url: uri.replaceAll('//', '/'),
               ),
             );

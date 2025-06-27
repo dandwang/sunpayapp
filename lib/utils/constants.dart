@@ -12,3 +12,7 @@ const paipayAppName = 'PaiPay';
 
 const overlayAnimationDuration = Duration(milliseconds: 300);
 const overlayAnimationWaitingDuration = Duration(milliseconds: 500);
+
+const documentUrl = isSunpay 
+  ? 'https://sunpay-h5-docs.nppuat.com'
+  : '';
