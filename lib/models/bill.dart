@@ -77,6 +77,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     // sunpay transfer
     String? userAvatar,
     String? nickname,
+    String? fee,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
