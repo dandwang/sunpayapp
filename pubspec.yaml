@@ -50,7 +50,6 @@ dependencies:
   quiver: ^3.2.2
   loader_overlay: ^5.0.0
   loadmore_listview: ^1.0.7
-  toastification: ^3.0.2
   flutter_spinkit: ^5.2.1
   country_code_picker: ^3.3.0
   slang_flutter: ^4.7.0
@@ -85,6 +84,7 @@ dependencies:
     git:
       url: https://github.com/tomalabaster/flutter_app_lock.git
       ref: feature/#31_-_use_overlay_instead_of_navigator
+  fluttertoast: ^8.2.12
 
 dev_dependencies:
   flutter_test:
