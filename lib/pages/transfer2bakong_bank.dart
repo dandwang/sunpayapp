@@ -55,7 +55,7 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
               color: AppColors.greyEE,
               thickness: 0.5,
             ),
-            buildSummary(isSunpay: false),
+            buildSummary(mode: TransferMode.bakongBank,),
             const SizedBox(height: 20,),
             _SubmitButton(),
           ],
@@ -129,8 +129,9 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     final amount = ref.watch(amountProvider(null));
     final coin = ref.watch(bakongCoinProvider(null));
     final remark = ref.watch(remarkProvider);
+    final error = ref.watch(amountErrorProvider);
     final loading = ref.watch(loadingProvider);
-    final disabled = bank == null || account == null || amount == null || remark.length < 2;
+    final disabled = bank == null || account == null || amount == null || amount.isEmpty || remark.length < 2 || error.isNotEmpty;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(
       label: t.transfer.self, 

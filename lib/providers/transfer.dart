@@ -61,6 +61,15 @@ Future<List<TransferCoin>> getTransferConfig(Ref ref) async {
   return data.map<TransferCoin>((e) => TransferCoin.fromJson(e)).toList();
 }
 
+/// 获取bakong转账配置详情
+@riverpod
+Future<List<TransferCoin>> getBakongTransferConfig(Ref ref) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/mini/transfer/getConfigDetail?bizType=TRANSFER_WALLET');
+  final data = response.data['data']['configDetails'];
+  return data.map<TransferCoin>((e) => TransferCoin.fromJson(e)).toList();
+}
+
 /// 获取Bakong银行信息
 @riverpod
 Future<List<TransferBank>> getBakongBanks(Ref ref) async {

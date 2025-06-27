@@ -42,7 +42,7 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
               color: AppColors.greyEE,
               thickness: 0.5,
             ),
-            buildSummary(isSunpay: false),
+            buildSummary(mode: TransferMode.bakongWallet,),
             const SizedBox(height: 30),
             _SubmitButton(),
           ],

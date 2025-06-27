@@ -68,12 +68,12 @@ mixin TransferMixin {
   Widget buildFavorite() => _AddToFavorite();
 
   Widget buildSummary({ 
-    bool isSunpay = true,
+    TransferMode mode = TransferMode.sunpay,
     String? initAmount,
     String? initCoin,
     String? initAccount,
   }) => _Summary(
-    isSunpay: isSunpay, 
+    mode: mode, 
     initAmount: initAmount, 
     initCoin: initCoin,
     initAccount: initAccount,
@@ -355,6 +355,21 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
             return;
           }
           break;
+        case TransferMode.bakongBank:
+          final coin = ref.read(bakongCoinProvider(widget.initCoin)).symbol;
+          final coinConfig = ref.read(getBakongTransferConfigProvider).valueOrNull;
+          if (coinConfig == null) {
+            return;
+          }
+          final config = coinConfig.where((e) => e.currencyCode == coin).first;
+          if (config.transferMin != null && decimalAmount < Decimal.parse(config.transferMin!)) {
+            ref.read(amountErrorProvider.notifier).set('${t.transfer.minAmount} ${config.transferMin} ${config.currencyCode}');
+            return;
+          }
+          if (config.transferMax != null && decimalAmount > Decimal.parse(config.transferMax!)) {
+            ref.read(amountErrorProvider.notifier).set('${t.transfer.maxAmount} ${config.transferMax} ${config.currencyCode}');
+            return;
+          }
         default:
       }
     });
@@ -367,15 +382,35 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       (_, __) => onAmountAvailable(ref),
     );
     final error = ref.watch(amountErrorProvider);
-    final placeholder = switch (widget.mode) {
-      TransferMode.sunpay => switch(ref.watch(sunpayCoinProvider(widget.initCoin))) {
-        AsyncData(:final value) => value.transferMin == null
-          ? t.transfer.pAmount
-          : '${value.transferMin} ~ ${value.transferMax}',
-        _ => t.transfer.pAmount,
-      },
-      _ => t.transfer.pAmount,
-    };
+    String placeholder;
+    switch (widget.mode) {
+      case TransferMode.sunpay:
+        placeholder = switch(ref.watch(sunpayCoinProvider(widget.initCoin))) {
+          AsyncData(:final value) => value.transferMin == null
+            ? t.transfer.pAmount
+            : '${value.transferMin} ~ ${value.transferMax}',
+          _ => t.transfer.pAmount,
+        };
+        break;
+      case TransferMode.bakongBank:
+        final coin = ref.watch(bakongCoinProvider(widget.initCoin)).symbol;
+        final config = ref.watch(getBakongTransferConfigProvider);
+        switch (config) {
+          case AsyncData(:final value):
+            final index = value.indexWhere((e) => e.currencyCode == coin);
+            if (index >= 0) {
+              placeholder = '${value[index].transferMin} ~ ${value[index].transferMax} $coin';
+            } else {
+              placeholder = t.transfer.pAmount;
+            }
+            break;
+          default:
+            placeholder = t.transfer.pAmount;
+        }
+        break;
+      default:
+        placeholder = t.transfer.pAmount;
+    }
     final trailingWidget = switch (widget.mode) {
       TransferMode.sunpay => switch(ref.watch(sunpayCoinProvider(widget.initCoin))) {
         AsyncValue(isLoading: true) => const Padding(
@@ -427,7 +462,7 @@ class _RemarkInput extends ConsumerWidget with TransferMixin {
     return TextInputView(
       title: t.transfer.remark,
       placeholder: isRequired ? t.transfer.pRequiredRemark : t.transfer.pRemark, 
-      maxLength: 50,
+      maxLength: isRequired ? 255 : 50,
       onChanged: (text) {
         ref.read(remarkProvider.notifier).set(text);
       }
@@ -478,12 +513,12 @@ class _AddToFavorite extends ConsumerWidget with TransferMixin {
 /// Summary
 class _Summary extends ConsumerStatefulWidget {
   const _Summary({ 
-    required this.isSunpay,
+    required this.mode,
     this.initAccount,
     this.initAmount,
     this.initCoin,
   });
-  final bool isSunpay;
+  final TransferMode mode;
   final String? initAccount;
   final String? initAmount;
   final String? initCoin;
@@ -494,10 +529,6 @@ class _Summary extends ConsumerStatefulWidget {
 
 class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
   fetchFees() async {
-    if (!widget.isSunpay) {
-      ref.read(feeProvider.notifier).set('0');
-      return;
-    }
     final amount = ref.read(amountProvider(widget.initAmount));
     if (amount == null || amount.isEmpty) {
       ref.invalidate(feeProvider);
@@ -507,7 +538,21 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
       ref.invalidate(feeProvider);
       return;
     }
-    final coin = ref.read(sunpayCoinProvider(widget.initCoin)).value;
+    TransferCoin? coin;
+    switch (widget.mode) {
+      case TransferMode.sunpay:
+        coin = ref.read(sunpayCoinProvider(widget.initCoin)).valueOrNull;
+        break;
+      case TransferMode.bakongBank:
+        final bkCoin = ref.read(bakongCoinProvider(widget.initCoin)).symbol;
+        final config = ref.read(getBakongTransferConfigProvider).valueOrNull;
+        if (config != null) {
+          coin = config.where((e) => e.currencyCode == bkCoin).first;
+        }
+        break;
+      default:
+        break;
+    }
     if (coin == null) {
       return;
     }
@@ -522,14 +567,14 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
       ref.read(accountErrorProvider.notifier).set('');
       fetchFees();
     });
-    if (widget.isSunpay) {
+    if (widget.mode == TransferMode.sunpay) {
       ref.listen(sunpayCoinProvider(widget.initCoin), (_, __) => fetchFees());
     } else {
       ref.listen(bakongCoinProvider(widget.initCoin), (_, __) => fetchFees());
     }
 
     String? currency;
-    if (widget.isSunpay) {
+    if (widget.mode == TransferMode.sunpay) {
       currency = ref.watch(sunpayCoinProvider(widget.initCoin)).value?.currencyCode;
     } else {
       currency = ref.watch(bakongCoinProvider(widget.initCoin)).symbol;
@@ -545,7 +590,7 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
       ? '$fees $currency'
       : '--';
     var billAmountText = '--';
-    if (amount != null && fees.isNotEmpty) {
+    if (amount != null && amount.isNotEmpty && fees.isNotEmpty) {
       final billAmount = Decimal.parse(amount) + Decimal.parse(fees);
       billAmountText = '$billAmount $currency';
     }
