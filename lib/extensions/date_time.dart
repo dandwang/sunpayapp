@@ -7,10 +7,10 @@ extension DateTimeExtension on DateTime {
     return (microsecondsSinceEpoch / 1000).round();
   }
 
-  String formatted({String? twoLettersLangCode, bool week = true}) {
+  String formatted({String? languageCode, bool week = true}) {
     final localDateTime = toLocal();
     final lang =
-        twoLettersLangCode ?? LocaleSettings.currentLocale.languageCode;
+        languageCode ?? LocaleSettings.currentLocale.languageCode;
     if (week) {
       return DateFormat('yMMMMEEEEd', lang).format(localDateTime);
     } else {

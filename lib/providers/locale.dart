@@ -32,20 +32,20 @@ class Language extends _$Language {
     logRef(ref, 'LanguageProvider');
     final langCode = ref.watch(sharedPrefsProvider).language;
     logger.d('LanguageProvider init $langCode');
-    setLocaleSettings(langCode);
     return langCode;
   }
 
   void set(String? langCode) {
     state = langCode;
     ref.read(sharedPrefsProvider).saveLanguage(langCode);
-    setLocaleSettings(langCode);
   }
 }
 
 @riverpod
 Stream<AppLocale> locale(Ref ref) {
   logRef(ref, 'LocaleProvider');
+  final langCode = ref.watch(languageProvider);
+  setLocaleSettings(langCode);
   return LocaleSettings.getLocaleStream();
 }
 
@@ -54,10 +54,10 @@ extension AppLocaleExtension on AppLocale {
       SupportedLanguageCode.named(languageCode).languageRegionCode;
 }
 
-Future<void> setLocaleSettings(String? twoLettersLangCode) async {
-  if (twoLettersLangCode == null) {
-    await LocaleSettings.useDeviceLocale();
+Future<void> setLocaleSettings(String? languageCode) async {
+  if (languageCode != null) {
+    await LocaleSettings.setLocaleRaw(languageCode);
   } else {
-    await LocaleSettings.setLocaleRaw(twoLettersLangCode);
+    await LocaleSettings.useDeviceLocale();
   }
 }
