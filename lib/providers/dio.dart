@@ -18,7 +18,7 @@ final _apiBaseURL = switch (const String.fromEnvironment('ENV')) {
   'lantonuat' => '',
   'lantondev' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
   'prod' => '',
-  'uat' => '',
+  'uat' => 'https://sunpay-api.nppuat.com/',
   _ => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
 };
 
