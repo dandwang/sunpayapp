@@ -19,6 +19,7 @@
     "exchangeOutAmount": "兑出数量",
     "exchangeOutSymbol": "兑出币种",
     "exchangeRate": "汇率",
+    "fee": "手续费",
     "needToPay": "缴费金额",
     "operator": "运营商",
     "orderedDate": "下单时间",
@@ -520,9 +521,9 @@
     "title": "PIN码"
   },
   "pinCoderVerify": {
-    "hintText": "",
-    "lockedHintText": "",
-    "title": ""
+    "hintText": "请输入一个 6 位数的PIN码",
+    "lockedHintText": "您的PIN码已锁定。请稍后再试。",
+    "title": "PIN码"
   },
   "receiveQrcode": {
     "hint": "使用此二维码收款",

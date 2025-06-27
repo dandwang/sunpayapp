@@ -3,36 +3,37 @@
     "version": "វឺហ្សិនបច្ចុប្បន្ន"
   },
   "authorization": {
-    "agreement": "",
-    "purpose": "",
-    "requireAccount": "",
-    "requireMobile": "",
-    "requirePermissions": ""
+    "agreement": "កិច្ចព្រមព្រៀងះអនុញ្ញាត",
+    "purpose": "ប្រើដើម្បីផ្តល់សេវាកម្មបច្ចុប្បន្នឱ្យអ្នក",
+    "requireAccount": "ទាញយក ID គណនីរបស់អ្នក",
+    "requireMobile": "ទាញយកឈ្មោះហៅក្រៅ និងលេខទូរស័ព្ទរបស់អ្នក",
+    "requirePermissions": "ទាញយកសិទ្ធិដូចខាងក្រោម"
   },
   "bill": {
     "amount": "",
-    "bizNo": "",
-    "bizType": "",
-    "completedDate": "",
+    "bizNo": "លេខប្រតិបត្តិការ",
+    "bizType": "ប្រភេទសេវាកម្ម",
+    "completedDate": "ពេលវេលាបញ្ចប់",
     "detail": "វិក័្កយប័ត្រលំអិត",
-    "exchangeInSymbol": "",
-    "exchangeOutAmount": "",
-    "exchangeOutSymbol": "",
-    "exchangeRate": "",
-    "needToPay": "",
-    "operator": "",
-    "orderedDate": "",
-    "paymentAmount": "",
-    "paymentSymbol": "",
-    "receiveAmount": "",
-    "receiveSymbol": "",
-    "rechargeNumber": "",
-    "reciprocalAccount": "",
-    "reciprocalCompany": "",
+    "exchangeInSymbol": "រូបិយប័ណ្ណដែលត្រូវលក់",
+    "exchangeOutAmount": "ចំនួនប្តូរប្រាក់",
+    "exchangeOutSymbol": "រូបិយប័ណ្ណដែលត្រូវទិញ",
+    "exchangeRate": "អត្រាប្តូរប្រាក់",
+    "fee": "",
+    "needToPay": "ចំនួនបង់ប្រាក់",
+    "operator": "ប្រតិបត្តិករ",
+    "orderedDate": "ពេលវេលាបញ្ជាទិញ",
+    "paymentAmount": "ចំនួនប្រាក់បង់",
+    "paymentSymbol": "ប្រភេទរូបិយប័ណ្ណទូទាត់ប្រាក់",
+    "receiveAmount": "ចំនួនប្រាក់ទទួល",
+    "receiveSymbol": "ប្រភេទរូបិយប័ណ្ណទទួលប្រាក់",
+    "rechargeNumber": "លេខទូរស័ព្ទបញ្ចូល",
+    "reciprocalAccount": "គណនីភាគីម្ខាងទៀត",
+    "reciprocalCompany": "ក្រុមហ៊ុន/ធនាគារភាគីម្ខាងទៀត",
     "reciprocalNickname": "",
-    "remark": "",
+    "remark": "កំណត់ចំណាំ",
     "self": "វិក័្កយប័ត្រ",
-    "status": "",
+    "status": "ស្ថានភាព",
     "statuses(map)": {
       "bill_ap_recharge_exception": "បញ្ចូលប្រាក់បរាជ័យ",
       "bill_ap_recharge_failed": "បញ្ចូលប្រាក់បរាជ័យ",
@@ -255,7 +256,7 @@
       "bill_water_refunding": "កំពុងបង្វិលប្រាក់"
     },
     "symbol": "",
-    "txNo": "",
+    "txNo": "លេខប្រតិបត្តិការ",
     "types(map)": {
       "BATCH_TRANSFER": "ផ្ទេរជាបាច់",
       "CHAIN_HUIONE_WITHDRAW": "ដកប្រាក់ទៅ Huione",
@@ -294,8 +295,8 @@
     "self": "កាត"
   },
   "common": {
-    "agree": "",
-    "authorize": "",
+    "agree": "យល់ព្រម",
+    "authorize": "អនុញ្ញាត",
     "blankContent": "មាតិកាទទេ",
     "cancel": "បោះបង់",
     "comingSoon": "នឹងមកដល់ឆាប់ៗនេះ",
@@ -303,29 +304,29 @@
     "contactUs": "ទំនាក់ទំនងមកពួកយើង",
     "done": "បានបញ្ចប់",
     "download": "ទាញយក",
-    "failure": "",
+    "failure": "បរាជ័យ",
     "next": "ជំហានបន្ទាប់",
     "ok": "បញ្ជាក់",
     "option": "ជម្រើស",
-    "pay": "",
-    "reject": "",
+    "pay": "ទូទាត់",
+    "reject": "បដិសេធ",
     "reload": "ផ្ទុកឡើងវិញ",
     "remark": "កំណត់ចំណាំ",
     "repeat": "ធ្វើម្តងទៀត",
     "retry": "សាកល្បងម្តងទៀត",
     "save": "រក្សាទុក",
-    "scan": "ស្កេនQR",
+    "scan": "ស្កេន QR",
     "search": "ស្វែងរក",
     "select": "ជ្រើសរើស",
     "share": "ចែករំលែក",
     "submit": "បញ្ជូន",
-    "success": "",
+    "success": "ជោគជ័យ",
     "summary": "សង្ខេប",
     "tips": "ជូនដំណឹង",
     "upload": "បញ្ជូន",
-    "xxxApplyFor": "$xxx",
-    "xxxFailed": "$xxxបរាជ័យ",
-    "xxxSucceeded": "$xxxជោគជ័យ"
+    "xxxApplyFor": "$xxx ស្នើសុំ",
+    "xxxFailed": "$xxx បរាជ័យ",
+    "xxxSucceeded": "$xxx ជោគជ័យ"
   },
   "countryPick": {
     "select": "ជ្រើសរើសលេខតំបន់"
@@ -337,7 +338,7 @@
   },
   "error": {
     "common": {
-      "empty": "",
+      "empty": "ទិន្នន័យមិនអាចទទេរ",
       "network": "បញ្ហាបណ្ដាញ"
     },
     "password": {
@@ -345,7 +346,7 @@
       "mismatch": "លេខសម្ងាត់មិនដូចគ្នា"
     },
     "phoneNumber": {
-      "invalid": ""
+      "invalid": "លេខគ្មានសុពលភាព"
     }
   },
   "exchange": {
@@ -369,27 +370,27 @@
     "transferAmount": "ចំនួនប្រាក់ត្រូវបង់"
   },
   "extraTransferType": {
-    "bakongIn": "",
-    "bakongOut": "",
-    "khqrIn": "",
-    "khqrOut": "",
-    "sunpayIn": "",
-    "sunpayOut": ""
+    "bakongIn": "ទទួលប្រាក់តាមបាគង",
+    "bakongOut": "បង់ប្រាក់តាមបាគង",
+    "khqrIn": "ទទួលប្រាក់តាម KHQR",
+    "khqrOut": "បង់ប្រាក់តាម KHQR",
+    "sunpayIn": "SunPay ផ្ទេរចូល",
+    "sunpayOut": "SunPay ផ្ទេរចេញ"
   },
   "favorite": {
     "self": "រក្សាទុក"
   },
   "finance": {
     "asset": {
-      "convertedBalance": "សមតុល្យបម្លែង (USD)",
+      "convertedBalance": "សមតុល្យ (បម្លែងជាUSD)",
       "self": "ទ្រព្យសម្បត្តិ"
     },
     "balance": "សមតុល្យ",
-    "card": "",
+    "card": "កាតធនាគារ",
     "inputAmount": "សូមបញ្ចូលចំនួនប្រាក់",
     "payFrom": "គណនីបង់ប្រាក់",
     "payNow": "ទូទាត់ឥឡូវនេះ",
-    "returnToMerchant": "",
+    "returnToMerchant": "ត្រឡប់ទៅអាជីវករ",
     "scanToPay": "ស្កេន QR ទូទាត់",
     "selectCoin": "ជ្រើសរើសប្រភេទរូបិយប័ណ្ណ",
     "setAmount": "កំណត់ចំនួនប្រាក់",
@@ -411,19 +412,19 @@
     "benefit": "សិទ្ធិ",
     "benefitComparsion": "ប្រៀបធៀបសិទ្ធិបន្ទាប់ពីផ្ទៀងផ្ទាត់",
     "benefits": {
-      "bkBank": "ផ្ទេរប្រាក់ទៅធនាគារសមាជិក Bakong",
-      "bkWallet": "ផ្ទេរប្រាក់ទៅកាបូប Bakong",
+      "bkBank": "ផ្ទេរប្រាក់ទៅធនាគារសមាជិកបាគង",
+      "bkWallet": "ផ្ទេរប្រាក់ទៅបាគងវ៉ាឡេត",
       "charge": "បញ្ចូលលុយតាមទូរស័ព្ទ",
       "exchange": "ប្ដូរប្រាក់",
       "transfer": "ផ្ទេរប្រាក់ទៅ Sunpay"
     },
     "cardNumber": "លេខឯកសារបញ្ជាក់អត្តសញ្ញាណ",
     "cardType": "ប្រភេទឯកសារ",
-    "completeSelf": "បញ្ជាក់KYC",
+    "completeSelf": "បញ្ជាក់ KYC",
     "completeSelfHintText": "សូមបើកមុខងារទាំងអស់ ដើម្បីការពារព័ត៌មានគណនី",
     "firstName": "នាមខ្លួន",
     "gallery": "ជ្រើសរើសពីរូបភាព",
-    "hintText": "ការបញ្ជាក់ KYC មានសារៈសំខាន់ណាស់ចំពោះសុវត្ថិភាពគណនីរបស់អ្នក  អ្នកអាចផ្ទៀងផ្ទាត់អត្តសញ្ញាណ បង្កើននូវសុវត្ថិភាពគណនី និងទទួលបានសិទ្ធិប្រើប្រាស់សេវាកម្មកាន់តែច្រើនបន្ទាប់ពីបញ្ជាក់ KYC ។ ប្រសិនបើគណនី TELEGRAM របស់អ្នកត្រូវបានបាត់បង់ឬមានបញ្ហា ព័ត៌មានផ្ទៀងផ្ទាត់ KYC អាចជួយអ្នកក្នុងការស្ដាររកកាបូបឡើងវិញ  ដូច្នេះយើងខ្ញុំណែនាំឱ្យអ្នកធ្វើការបញ្ជាក់ KYC ដើម្បីរីករាយជាមួយបទពិសោធន៍ទូទាត់កាន់តែមានសុវត្ថិភាព និងងាយស្រួលជាងមុន។",
+    "hintText": "ការបញ្ជាក់ KYC មានសារៈសំខាន់ណាស់ចំពោះសុវត្ថិភាពគណនីរបស់អ្នក  អ្នកអាចផ្ទៀងផ្ទាត់អត្តសញ្ញាណ បង្កើននូវសុវត្ថិភាពគណនី និងទទួលបានសិទ្ធិប្រើប្រាស់សេវាកម្មកាន់តែច្រើនបន្ទាប់ពីបញ្ជាក់ KYC ។ ប្រសិនបើគណនី TELEGRAM របស់អ្នកត្រូវបានបាត់បង់ឬមានបញ្ហា ព័ត៌មានផ្ទៀងផ្ទាត់ KYC អាចជួយអ្នកក្នុងការស្ដាររកវ៉ាឡេតឡើងវិញ  ដូច្នេះយើងខ្ញុំណែនាំឱ្យអ្នកធ្វើការបញ្ជាក់ KYC ដើម្បីរីករាយជាមួយបទពិសោធន៍ទូទាត់កាន់តែមានសុវត្ថិភាព និងងាយស្រួលជាងមុន។",
     "idCard": "អត្តសញ្ញាណប័ណ្ណ",
     "lastName": "នាមត្រកូល",
     "limit": "1.ទំហំរូបថតមិនលើសពី10M\n2.គាំទ្ររូបថតជាប្រភេទJPG, JPEG, PNG, BMP, HEIC, WebP\n3.លេខឯកសារបញ្ជាក់អត្តសញ្ញាណត្រូវតែដូចលេខនៅក្នុងរូបថត\n4.រូបភាពឯកសារបញ្ជាក់អត្តសញ្ញាណត្រូវតែច្បាស់",
@@ -461,7 +462,7 @@
   },
   "me": {
     "contactUs": "ទំនាក់ទំនងមកពួកយើង",
-    "kyc": "បញ្ជាក់KYC",
+    "kyc": "បញ្ជាក់ KYC",
     "language": "ភាសា",
     "security": "សុវត្ថិភាព",
     "self": "អំពីខ្ញុំ",
@@ -473,7 +474,7 @@
     "changeSucceeded": "អ្នកបានផ្លាស់ប្តូរលេខសម្ងាត់ចូលគណនីដោយជោគជ័យ សូមប្រើលេខសម្ងាត់ថ្មីដើម្បីចូលគណនីម្តងទៀត",
     "confirm": "បញ្ជាក់លេខសម្ងាត់ម្ដងទៀត",
     "current": "លេខសម្ងាត់ចូលគណនីបច្ចុប្បន្ន",
-    "forget": "ភ្លេចលេខសម្ងាត់?",
+    "forget": "តើអ្នកភ្លេចលេខសម្ងាត់មែនឬទេ?",
     "newHint": "សូមកំណត់លេខសម្ងាត់ចូលគណនីថ្មី យ៉ាងហោច 8 តួអក្សរ",
     "verify": "ផ្ទៀងផ្ទាត់លេខសម្ងាត់ចូលគណនី"
   },
@@ -520,9 +521,9 @@
     "title": "លេខ PIN"
   },
   "pinCoderVerify": {
-    "hintText": "",
-    "lockedHintText": "",
-    "title": ""
+    "hintText": "សូមបញ្ចូលលេខ PIN ៦ខ្ទង់",
+    "lockedHintText": "លេខ PIN របស់អ្នកត្រូវបានចាក់សោ សូមព្យាយាមម្តងទៀតពេលក្រោយ",
+    "title": "លេខ PIN"
   },
   "receiveQrcode": {
     "hint": "ទទួលប្រាក់ដោយកូដ QR នេះ",
@@ -544,18 +545,18 @@
     "pName": "សូមបំពេញ",
     "pTelNo": "សូមបំពេញ",
     "payAmount": "ចំនួនប្រាក់ត្រូវបង់",
-    "payment": "",
+    "payment": "ទូទាត់",
     "rate": "អត្រាប្តូរប្រាក់",
     "self": "បញ្ចូលប្រាក់",
     "taskId": "លេខកូដសេវាកម្ម",
     "telNo": "លេខទូរស័ព្ទ",
     "toast": {
-      "unsupport": ""
+      "unsupport": "លេខទូរស័ព្ទនេះ មិនមានចំនួនទឹកប្រាក់គ្រប់គ្រាន់"
     }
   },
   "scanQrcode": {
     "cannotRecognize": "មិនស្គាល់",
-    "dontPayForMyself": "",
+    "dontPayForMyself": "មិនអាចផ្ទេរប្រាក់ទៅខ្លួនឯងបានទេ",
     "torch": "ពន្លឺ",
     "uploadQR": "ជ្រើសរើស QR"
   },
@@ -580,7 +581,7 @@
   },
   "sign": {
     "agreeTo": "បានអាន និងយល់ព្រម",
-    "forgetPassword": "ភ្លេចលេខសម្ងាត់ ?",
+    "forgetPassword": "តើអ្នកភ្លេចលេខសម្ងាត់មែនឬទេ?",
     "newAccount": "គណនីថ្មី",
     "pPassword": "បញ្ចូលលេខសម្ងាត់",
     "pPhoneNumber": "បញ្ចូលលេខទូរស័ព្ទ",
@@ -592,7 +593,7 @@
     "userAgreement": "កិច្ចព្រមព្រៀងអ្នកប្រើប្រាស់"
   },
   "sms": {
-    "cannotReceive": "មិនអាចទទួលបានសារ?",
+    "cannotReceive": "តើអ្នកមិនអាចទទួលបានសារមែនឬទេ?",
     "send": "ទទួលកូដផ្ទៀងផ្ទាត់"
   },
   "smsVerify": {
@@ -608,16 +609,16 @@
     "account": "គណនី",
     "addToFavorite": "បញ្ចូលទៅក្នុងបញ្ជីសម្គាល់",
     "amount": "ចំនួនផ្ទេរប្រាក់",
-    "bakongAccount": "",
-    "bakongBank": "",
-    "bakongWallet": "",
-    "bankAccount": "",
-    "bankName": "",
+    "bakongAccount": "គណនីបាគង",
+    "bakongBank": "ធនាគារសមាជិកបាគង",
+    "bakongWallet": "បាគងវ៉ាឡេត",
+    "bankAccount": "គណនីធនាគារ",
+    "bankName": "ឈ្មោះធនាគារ",
     "dateTime": "ថ្ងៃប្រតិបត្តិការ",
     "debitAmount": "ចំនួនប្រាក់ដកចេញ",
     "fees": "កម្រៃសេវា",
     "hintText": "អ្នកកំពុងត្រៀមផ្ទេរប្រាក់",
-    "lessBalance": "",
+    "lessBalance": "សមតុល្យមិនគ្រប់គ្រាន់",
     "maxAmount": "ផ្ទេរប្រាក់អប្បបរមា",
     "minAmount": "ផ្ទេរប្រាក់អតិបរមា",
     "notExist": "អ្នកប្រើប្រាស់មិនមានក្នុងប្រព័ន្ធ",
@@ -625,8 +626,8 @@
     "orderId": "លេខប្រតិបត្តិការ",
     "pAccount": "សូមបំពេញ",
     "pAmount": "សូមបំពេញ",
-    "pBankAccount": "",
-    "pBankName": "",
+    "pBankAccount": "សូមបំពេញ",
+    "pBankName": "សូមជ្រើសរើស",
     "pName": "សូមបំពេញស្លាក",
     "pRemark": "ជម្រើស (២ទៅ៥០អក្សរ)",
     "pRequiredRemark": "",
@@ -662,13 +663,13 @@
       "TRANSFER_WAIT_INCOME": "កំពុងផ្ទេរ",
       "TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់"
     },
-    "status": "",
-    "sunpayAccount": "",
-    "toBakongBank": "",
-    "toBakongBankHintText": "",
-    "toBakongWallet": "",
-    "toSunpay": "",
-    "toSunpayHintText": ""
+    "status": "ស្ថានភាពប្រតិបត្តិការ",
+    "sunpayAccount": "គណនី SunPay",
+    "toBakongBank": "ផ្ទេរប្រាក់ទៅធនាគារសមាជិកបាគង",
+    "toBakongBankHintText": "ផ្ញើប្រាក់ពីបាគងទៅធនាគារក្នុងស្រុក",
+    "toBakongWallet": "ផ្ទេរប្រាក់ទៅគណនីបាគងណាមួយ",
+    "toSunpay": "ផ្ទេរប្រាក់ទៅអ្នកប្រើប្រាស់ Sunpay",
+    "toSunpayHintText": "ផ្ទេរប្រាក់ទៅគណនី Sunpay"
   },
   "user": {
     "account": "ID គណនី",
@@ -676,7 +677,7 @@
     "logout": "ចេញពីគណនី",
     "nickname": "ឈ្មោះ",
     "profile": "ប្រវត្តិរូបផ្ទាល់ខ្លួន",
-    "requestAfterLogin": "",
+    "requestAfterLogin": "សូមចូលគណនី រួចព្យាយាមម្តងទៀត",
     "tokenExpired": "ការចូលគណនីរបស់អ្នកបានផុតកំណត់ សូមចូលគណនីម្ដងទៀត"
   },
   "verificationCode": {

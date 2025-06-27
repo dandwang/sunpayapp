@@ -296,6 +296,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         txNo,
         OrderDetailItem(t.bill.receiveSymbol, symbol),
         OrderDetailItem(t.bill.receiveAmount, amount),
+        if (bizType == BizType.transferOut)
+          OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
         reciprocalNickname,
         reciprocalCompany,
@@ -310,6 +312,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         txNo,
         OrderDetailItem(t.bill.paymentSymbol, symbol),
         OrderDetailItem(t.bill.paymentAmount, amount),
+        if (bizType == BizType.transferOut)
+          OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
         reciprocalNickname,
         reciprocalCompany,

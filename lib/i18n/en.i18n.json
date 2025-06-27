@@ -3,36 +3,37 @@
     "version": "Current Version"
   },
   "authorization": {
-    "agreement": "",
-    "purpose": "",
-    "requireAccount": "",
-    "requireMobile": "",
-    "requirePermissions": ""
+    "agreement": "User Authorization Agreement",
+    "purpose": "Used to provide you with current services of this app",
+    "requireAccount": "Access your account ID",
+    "requireMobile": "Access your nickname and phone number",
+    "requirePermissions": "Request the following permissions"
   },
   "bill": {
     "amount": "",
-    "bizNo": "",
-    "bizType": "",
-    "completedDate": "",
+    "bizNo": "Business Order Number",
+    "bizType": "Business Type",
+    "completedDate": "Completion Time",
     "detail": "Bill Details",
-    "exchangeInSymbol": "",
-    "exchangeOutAmount": "",
-    "exchangeOutSymbol": "",
-    "exchangeRate": "",
-    "needToPay": "",
-    "operator": "",
-    "orderedDate": "",
-    "paymentAmount": "",
-    "paymentSymbol": "",
-    "receiveAmount": "",
-    "receiveSymbol": "",
-    "rechargeNumber": "",
-    "reciprocalAccount": "",
-    "reciprocalCompany": "",
+    "exchangeInSymbol": "Currency Exchanged In",
+    "exchangeOutAmount": "Amount Exchanged Out",
+    "exchangeOutSymbol": "Currency Exchanged Out",
+    "exchangeRate": "Exchange Rate",
+    "fee": "",
+    "needToPay": "Payment Amount",
+    "operator": "Operator",
+    "orderedDate": "Order Time",
+    "paymentAmount": "Payment Amount",
+    "paymentSymbol": "Payment Currency",
+    "receiveAmount": "Received Amount",
+    "receiveSymbol": "Received Currency",
+    "rechargeNumber": "Top-up Number",
+    "reciprocalAccount": "Recipient Account",
+    "reciprocalCompany": "Recipient Bank/Company",
     "reciprocalNickname": "",
-    "remark": "",
+    "remark": "Remarks",
     "self": "Bills",
-    "status": "",
+    "status": "Status",
     "statuses(map)": {
       "bill_ap_recharge_exception": "Recharge failed",
       "bill_ap_recharge_failed": "Recharge failed",
@@ -255,7 +256,7 @@
       "bill_water_refunding": "Refund Processing"
     },
     "symbol": "",
-    "txNo": "",
+    "txNo": "Transaction ID",
     "types(map)": {
       "BATCH_TRANSFER": "Batch Transfer",
       "CHAIN_HUIONE_WITHDRAW": "Huione - Withdrawal",
@@ -294,8 +295,8 @@
     "self": "Cards"
   },
   "common": {
-    "agree": "",
-    "authorize": "",
+    "agree": "Agree",
+    "authorize": "Authorize",
     "blankContent": "No Content",
     "cancel": "Cancel",
     "comingSoon": "Coming Soon",
@@ -303,12 +304,12 @@
     "contactUs": "Contact Us",
     "done": "Done",
     "download": "Download",
-    "failure": "",
+    "failure": "Failed",
     "next": "Next",
     "ok": "OK",
     "option": "Option",
-    "pay": "",
-    "reject": "",
+    "pay": "Pay",
+    "reject": "Reject",
     "reload": "Reload",
     "remark": "Remark",
     "repeat": "Repeat",
@@ -319,11 +320,11 @@
     "select": "Select",
     "share": "Share",
     "submit": "Submit",
-    "success": "",
+    "success": "Success",
     "summary": "Summary",
     "tips": "Tips",
     "upload": "Upload",
-    "xxxApplyFor": "$xxx",
+    "xxxApplyFor": "$xxx Application",
     "xxxFailed": "$xxx Failed",
     "xxxSucceeded": "$xxx Succeeded"
   },
@@ -337,7 +338,7 @@
   },
   "error": {
     "common": {
-      "empty": "",
+      "empty": "Data cannot be empty",
       "network": "Network Error"
     },
     "password": {
@@ -345,7 +346,7 @@
       "mismatch": "Passwords do not match"
     },
     "phoneNumber": {
-      "invalid": ""
+      "invalid": "Invalid Number"
     }
   },
   "exchange": {
@@ -369,12 +370,12 @@
     "transferAmount": "Payment Amount"
   },
   "extraTransferType": {
-    "bakongIn": "",
-    "bakongOut": "",
-    "khqrIn": "",
-    "khqrOut": "",
-    "sunpayIn": "",
-    "sunpayOut": ""
+    "bakongIn": "Receive via Bakong",
+    "bakongOut": "Pay via Bakong",
+    "khqrIn": "Receive via KHQR",
+    "khqrOut": "Pay via KHQR",
+    "sunpayIn": "Transfer In via SunPay",
+    "sunpayOut": "Transfer Out via SunPay"
   },
   "favorite": {
     "self": "Favorites"
@@ -385,11 +386,11 @@
       "self": "Assets"
     },
     "balance": "Balance",
-    "card": "",
+    "card": "Bank Card",
     "inputAmount": "Enter Amount",
     "payFrom": "Payment Account",
     "payNow": "Pay Now",
-    "returnToMerchant": "",
+    "returnToMerchant": "Return to Merchant",
     "scanToPay": "Scan to Pay",
     "selectCoin": "Select Currency",
     "setAmount": "Set Amount",
@@ -544,7 +545,7 @@
     "pName": "Please Enter",
     "pTelNo": "Please Enter",
     "payAmount": "Payment Amount",
-    "payment": "",
+    "payment": "Payment",
     "rate": "Exchange Rate",
     "self": "Recharge",
     "taskId": "Transaction ID",
@@ -555,7 +556,7 @@
   },
   "scanQrcode": {
     "cannotRecognize": "Unrecognized",
-    "dontPayForMyself": "",
+    "dontPayForMyself": "You cannot transfer to yourself.",
     "torch": "Flashlight",
     "uploadQR": "Upload QR Code"
   },
@@ -608,16 +609,16 @@
     "account": "Account",
     "addToFavorite": "Add To Favorite",
     "amount": "Transfer Amount",
-    "bakongAccount": "",
-    "bakongBank": "",
-    "bakongWallet": "",
-    "bankAccount": "",
-    "bankName": "",
+    "bakongAccount": "Bakong Account",
+    "bakongBank": "Bakong Bank",
+    "bakongWallet": "Bakong Wallet",
+    "bankAccount": "Bank Account",
+    "bankName": "Bank Name",
     "dateTime": "Transaction date",
     "debitAmount": "Debit Amount",
     "fees": "Fee",
     "hintText": "You are about to transfer",
-    "lessBalance": "",
+    "lessBalance": "Insufficient Balance",
     "maxAmount": "Minimum Transfer",
     "minAmount": "Maximum Transfer",
     "notExist": "User Not Found",
@@ -625,11 +626,11 @@
     "orderId": "Transaction ID",
     "pAccount": "Please Enter",
     "pAmount": "Please Enter",
-    "pBankAccount": "",
-    "pBankName": "",
+    "pBankAccount": "Please Enter",
+    "pBankName": "Please Select",
     "pName": "Enter name",
     "pRemark": "Option (2 ~ 50 chars)",
-    "pRequiredRemark": "Required (1 ~ 255 chars)",
+    "pRequiredRemark": "Required (2 ~ 255 chars)",
     "paidAccount": "Paid Account",
     "pickCoin": "Choose Transfer Currency",
     "receiveAccount": "Recipient Account",
@@ -663,9 +664,9 @@
       "TRANSFER_WAIT_PAY": "Pending Payment"
     },
     "status": "Transaction status",
-    "sunpayAccount": "",
+    "sunpayAccount": "Sunpay Account",
     "toBakongBank": "Transfer to any bank in Bakong network",
-    "toBakongBankHintText": "",
+    "toBakongBankHintText": "Bakong Transfer to Local Bank",
     "toBakongWallet": "Transfer money to any Bakong account",
     "toSunpay": "Transfer money to other Sunpay customers",
     "toSunpayHintText": "Transfer to other Sunpay Account"
@@ -676,7 +677,7 @@
     "logout": "Log Out",
     "nickname": "Nickname",
     "profile": "Profile",
-    "requestAfterLogin": "",
+    "requestAfterLogin": "Please log in and try again.",
     "tokenExpired": "Your session has expired. Please log in again."
   },
   "verificationCode": {
