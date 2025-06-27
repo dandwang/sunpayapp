@@ -13,13 +13,12 @@ import 'router.dart';
 
 part 'dio.g.dart';
 
-// const _baseURL = '$server/app/wallet-app';
-
-final baseURL = switch (const String.fromEnvironment('ENV')) {
-  'lanton' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
+final _apiBaseURL = switch (const String.fromEnvironment('ENV')) {
+  'lantonprod' => '',
+  'lantonuat' => '',
+  'lantondev' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
   'prod' => '',
   'uat' => '',
-  'dev' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
   _ => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
 };
 
@@ -37,7 +36,7 @@ Dio dio(Ref ref) {
       dio.setLanguage(locale.languageRegionCode);
     }
   }, fireImmediately: true);
-  dio.options.baseUrl = baseURL;
+  dio.options.baseUrl = _apiBaseURL;
   dio.options.contentType = Headers.jsonContentType;
   dio.setLanguage(LocaleSettings.currentLocale.languageRegionCode);
   dio.options.headers['equipmentId'] = '1';
@@ -88,13 +87,8 @@ Dio dio(Ref ref) {
 }
 
 extension on Dio {
-  static const accessTokenKey = 'app-token';
-
-  // String? get accessToken {
-  //   return options.headers[accessTokenKey];
-  // }
-
   void setAccessToken(String? accessToken) {
+    const accessTokenKey = 'app-token';
     if (accessToken != null) {
       options.headers[accessTokenKey] = accessToken;
     } else {

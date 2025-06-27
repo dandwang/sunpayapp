@@ -13,6 +13,11 @@ const paipayAppName = 'PaiPay';
 const overlayAnimationDuration = Duration(milliseconds: 300);
 const overlayAnimationWaitingDuration = Duration(milliseconds: 500);
 
-const documentUrl = isSunpay 
-  ? 'https://sunpay-h5-docs.nppuat.com'
-  : '';
+final h5DocBaseURL = switch (const String.fromEnvironment('ENV')) {
+  'lantonprod' => '',
+  'lantonuat' => '',
+  'lantondev' => '',
+  'prod' => '',
+  'uat' => 'https://sunpay-h5-docs.nppuat.com/',
+  _ => 'https://dev-sunpay-h5-docs.paiops.com/',
+};

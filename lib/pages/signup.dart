@@ -168,7 +168,7 @@ class _Agreement extends ConsumerWidget with _Providers {
           ), 
           onPressed: () {
             final lang = LocaleSettings.currentLocale.languageRegionCode;
-            final uri = '$documentUrl/setting/doc?type=3&lang=$lang';
+            final uri = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
             context.pushNamed(
               AppRoute.web.name, 
               extra: Web(

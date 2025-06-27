@@ -7,13 +7,13 @@ ENV=${2:-dev}
 # 输入有效性验证
 if [[ $# -lt 1 || $# -gt 2 ]] || \
    ! [[ "$TYPE" =~ ^(ipa|apk)$ ]] || \
-   ! [[ "$ENV" =~ ^(dev|uat|prod|pai|lanton)$ ]]; then
+   ! [[ "$ENV" =~ ^(dev|uat|prod|pai|lantondev|lantonuat|lantonprod)$ ]]; then
     echo "❌ 参数错误"
     echo "用法: $0 <类型> [环境]"
     echo "必选类型:"
     echo "  ipa - iOS应用包 | apk - Android应用包"
     echo "可选环境 (默认dev):"
-    echo "  dev | uat | prod | pai | lt"
+    echo "  dev | uat | prod | pai | lantondev | lantonuat | lantonprod"
     exit 1
 fi
 
