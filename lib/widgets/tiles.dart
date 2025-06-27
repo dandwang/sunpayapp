@@ -32,10 +32,10 @@ class LoadMoreTile extends StatelessWidget {
   }
 }
 
-class DailyBillTile extends StatelessWidget {
-  final DailyBill dailyBill;
+class DailyBillsTile extends StatelessWidget {
+  final DailyBills dailyBills;
 
-  const DailyBillTile(this.dailyBill, {super.key});
+  const DailyBillsTile(this.dailyBills, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class DailyBillTile extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           alignment: Alignment.centerLeft,
-          child: Text(dailyBill.dateDescription),
+          child: Text(dailyBills.dateDescription),
         ),
         BoxWrapper(
           margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -56,8 +56,8 @@ class DailyBillTile extends StatelessWidget {
 
   List<Widget> _tiles(BuildContext context) =>
       List.generate(
-        dailyBill.items.length,
-        (i) => _tile(context, dailyBill.items[i]),
+        dailyBills.bills.length,
+        (i) => _tile(context, dailyBills.bills[i]),
       ).joinAny(const AppDivider()).toList();
 
   Widget _tile(BuildContext context, Bill bill) {

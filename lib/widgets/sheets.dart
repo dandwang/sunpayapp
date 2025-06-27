@@ -550,7 +550,7 @@ class BillDetailSheet extends StatelessWidget {
       textAlign: TextAlign.end,
     );
     return AppLeftRightRow(
-      padding: const EdgeInsets.fromLTRB(16, 10, 24, 10),
+      padding: const EdgeInsets.fromLTRB(16, 8, 24, 8),
       left: AppText(
         item.leftText,
         color: AppColors.text2,

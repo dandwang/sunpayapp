@@ -329,8 +329,8 @@ class BillListView extends ConsumerWidget {
               child: Stack(children: [ListView(), const BlankView()]),
             )
             : _listView(ref, pagination),
-      _ => ErrorView(
-        error: t.error.common.network,
+      AsyncValue(:final error) => ErrorView(
+        error: error?.errorMessage ?? t.error.common.network,
         onPressed: () => ref.invalidate(_provider),
       ),
     };
@@ -339,10 +339,10 @@ class BillListView extends ConsumerWidget {
   BillPaginationProvider get _provider => billPaginationProvider(asset?.symbol);
 
   Widget _listView(WidgetRef ref, Pagination<Bill> pagination) {
-    final dailyBills = makeDailyBillList(pagination.items);
+    final dailyBills = makeDailyBillsList(pagination.items);
     return LoadMoreListView.separated(
       itemBuilder:
-          (BuildContext context, int index) => DailyBillTile(dailyBills[index]),
+          (BuildContext context, int index) => DailyBillsTile(dailyBills[index]),
       separatorBuilder:
           (BuildContext context, int index) => const SizedBox(height: 16),
       itemCount: dailyBills.length,

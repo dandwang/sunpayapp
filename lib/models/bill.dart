@@ -33,14 +33,14 @@ enum ExtraTransferType {
 }
 
 @freezed
-abstract class DailyBill with _$DailyBill {
-  const DailyBill._();
+abstract class DailyBills with _$DailyBills {
+  const DailyBills._();
 
-  factory DailyBill({required String day, required List<Bill> items}) =
-      _DailyBill;
+  factory DailyBills({required String day, required List<Bill> bills}) =
+      _DailyBills;
 
-  factory DailyBill.fromJson(Map<String, dynamic> json) =>
-      _$DailyBillFromJson(json);
+  factory DailyBills.fromJson(Map<String, dynamic> json) =>
+      _$DailyBillsFromJson(json);
 
   String get dateDescription => Jiffy.parse(day).dateTime.formatted();
 }
@@ -243,6 +243,10 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     final status = OrderDetailItem(t.bill.status, localizedStatus);
     final bizNo = OrderDetailItem(t.bill.bizNo, id, copyText: id);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
+    final reciprocalNickname = OrderDetailItem(
+      t.bill.reciprocalNickname,
+      nickname ?? '--',
+    );
     final reciprocalAccount = OrderDetailItem(
       t.bill.reciprocalAccount,
       bakongAccount?.displayedAccount ?? '--',
@@ -293,6 +297,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         OrderDetailItem(t.bill.receiveSymbol, symbol),
         OrderDetailItem(t.bill.receiveAmount, amount),
         reciprocalAccount,
+        reciprocalNickname,
         reciprocalCompany,
         createdDate,
         completedDate,
@@ -306,6 +311,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         OrderDetailItem(t.bill.paymentSymbol, symbol),
         OrderDetailItem(t.bill.paymentAmount, amount),
         reciprocalAccount,
+        reciprocalNickname,
         reciprocalCompany,
         createdDate,
         completedDate,
@@ -328,11 +334,11 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   List<Widget>? buildDetailItemTiles() => null;
 }
 
-List<DailyBill> makeDailyBillList(List<Bill> billItems) {
+List<DailyBills> makeDailyBillsList(List<Bill> bills) {
   return groupBy(
-    billItems,
-    (billItem) => billItem.groupTime,
-  ).entries.map((e) => DailyBill(day: e.key, items: e.value)).toList();
+    bills,
+    (bill) => bill.groupTime,
+  ).entries.map((e) => DailyBills(day: e.key, bills: e.value)).toList();
 }
 
 enum BizType {

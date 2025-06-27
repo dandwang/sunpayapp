@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/extensions/object.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
@@ -35,8 +36,8 @@ class _AssetList extends ConsumerWidget {
               child: Stack(children: [ListView(), const BlankView()]),
             )
             : _listView(ref, assets),
-      _ => ErrorView(
-        error: t.error.common.network,
+      AsyncValue(:final error) => ErrorView(
+        error: error?.errorMessage ?? t.error.common.network,
         onPressed: () => ref.invalidate(assetListProvider),
       ),
     };
