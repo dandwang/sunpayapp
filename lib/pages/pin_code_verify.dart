@@ -1,10 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_keychain/flutter_keychain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
@@ -12,8 +10,10 @@ import '../models/transfer.dart';
 import '../pages/customer_service.dart';
 import '../providers/apis.dart';
 import '../providers/pin_code_auth_type.dart';
+import '../providers/shared_preferences.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/globals.dart';
 import '../utils/lock_screen.dart';
 import '../utils/routes.dart';
@@ -36,7 +36,7 @@ Future<String?> showPinCodeVerify(
   String? telCode,
   String? telNo,
 }) async {
-  final pinCode = await _readPinCode(ref);
+  final pinCode = _readPinCode(ref);
   if (pinCode != null) return pinCode;
   return ref.context.pushNamed<String>(
     AppRoute.pinCodeVerify.name,
@@ -354,7 +354,7 @@ class _Inputs extends ConsumerWidget with _Providers {
         telNo: telNo,
       );
       await ref.read(provider.future);
-      _savePinCode(code);
+      _savePinCode(ref, code);
       if (forceVerify) {
         unlockAppScreen();
       } else {
@@ -403,21 +403,15 @@ class _Inputs extends ConsumerWidget with _Providers {
   }
 }
 
-const _pinCodeKey = 'pinCode';
-const _pinCodeLastSeenDateKey = 'pinCodeLastSeenDate';
-
-Future<void> _savePinCode(String pinCode) async {
-  await FlutterKeychain.put(key: _pinCodeKey, value: pinCode);
-  await FlutterKeychain.put(
-    key: _pinCodeLastSeenDateKey,
-    value: DateTime.now().toIso8601String(),
-  );
+void _savePinCode(WidgetRef ref, String pinCode) {
+  final prefs = ref.read(sharedPrefsProvider);
+  prefs.savePinCode(pinCode);
+  prefs.savePinCodeLastSeenDate(DateTime.now().toIso8601String());
 }
 
-Future<String?> _readPinCode(WidgetRef ref) async {
-  final lastSeenDateString = await FlutterKeychain.get(
-    key: _pinCodeLastSeenDateKey,
-  );
+String? _readPinCode(WidgetRef ref) {
+  final prefs = ref.read(sharedPrefsProvider);
+  final lastSeenDateString = prefs.pinCodeLastSeenDate;
   if (lastSeenDateString == null) return null;
   final lastSeenDate = DateTime.parse(lastSeenDateString);
   final duration = DateTime.now().difference(lastSeenDate);
@@ -425,5 +419,5 @@ Future<String?> _readPinCode(WidgetRef ref) async {
   if (duration > threshold) {
     return null;
   }
-  return await FlutterKeychain.get(key: _pinCodeKey);
+  return prefs.pinCode;
 }

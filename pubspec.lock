@@ -687,14 +687,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.0"
-  flutter_keychain:
-    dependency: "direct main"
-    description:
-      name: flutter_keychain
-      sha256: "0d000c0e9b3c16fdec016df406b4e89e7195bf719ed0882157400f1e16323cf8"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "2.5.0"
   flutter_launcher_icons:
     dependency: "direct main"
     description:
