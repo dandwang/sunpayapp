@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app_lock/flutter_app_lock.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -88,7 +87,6 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final fToastBuilder = FToastBuilder();
     return MaterialApp.router(
       title: appName,
       locale: TranslationProvider.of(context).flutterLocale,
@@ -103,7 +101,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
       builder: (_, child) {
         return AppLock(
           key: appLockKey,
-          builder: (_, __) => fToastBuilder(context, child),
+          builder: (_, __) => child!,
           lockScreenBuilder: (context) {
             return MaterialApp(
               home: PinCodeVerifyPage(
@@ -111,6 +109,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
                 contentView: const DefaultPinCodeContentView(),
                 force: true,
               ),
+              navigatorKey: rootNavigatorKey,
               theme: ref.watch(themeProvider),
             );
           },
