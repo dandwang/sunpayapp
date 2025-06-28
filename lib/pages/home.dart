@@ -261,8 +261,31 @@ class _MainButtons extends ConsumerWidget {
             iconString: 'assets/home_favorite.png',
             labelString: t.favorite.self,
             spacing: _spacing,
-            onPressed: () {
+            onPressed: () async {
               showToast(t.common.comingSoon);
+              // final confirmed = await showAppDialog(
+              //   context: context,
+              //   dissmissible: false,
+              //   closable: false,
+              //   titleText: t.common.tips,
+              //   content: Column(
+              //     mainAxisSize: MainAxisSize.min,
+              //     children: [
+              //       Image.asset('$assetPath/kyc_none.png'),
+              //       const SizedBox(height: 4),
+              //       Text(
+              //         t.kyc.continueAfterKyc,
+              //         style: const TextStyle(fontWeight: FontWeight.w600),
+              //       ),
+              //       const SizedBox(height: 4),
+              //       Text(t.kyc.requestAfterKyc),
+              //     ],
+              //   ),
+              //   confirmButtonText: t.kyc.go,
+              // );
+              // if (confirmed ?? false) {
+              //   showKycAuth(context);
+              // }
             },
           ),
         ],
