@@ -339,7 +339,8 @@
   "error": {
     "common": {
       "empty": "数据不能为空",
-      "network": "网络错误"
+      "network": "网络错误",
+      "tryLater": "请稍后重试"
     },
     "password": {
       "length": "密码长度必须大于等于8位",
