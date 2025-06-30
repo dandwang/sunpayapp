@@ -19,7 +19,7 @@ fi
 
 APP_NAME=""
 case $ENV in
-    lanton)
+    lantondev|lantonuat|lantonprod)
         APP_NAME="LantonPay"
         ;;
     *)
@@ -39,7 +39,7 @@ echo "\n▨ 生成 riverpod 文件 ▨"
 dart run build_runner build -d
 echo "\n▨ 生成 splash 文件 ▨"
 case $ENV in
-    lanton)
+    lantondev|lantonuat|lantonprod)
         dart run flutter_native_splash:create --path=flutter_native_splash_lanton.yaml
         echo "\n▨ 生成 icon_launcher 文件 ▨"
         dart run flutter_launcher_icons --file flutter_launcher_icons_lanton.yaml

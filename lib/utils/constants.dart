@@ -1,5 +1,7 @@
 /// 全局配置
-const isSunpay = String.fromEnvironment('ENV') != 'lanton';
+const isSunpay = !(String.fromEnvironment('ENV') == 'lantondev' ||
+  String.fromEnvironment('ENV') == 'lantonuat' ||
+  String.fromEnvironment('ENV') == 'lantonprod');
 const assetPath = isSunpay ? 'assets' : 'assets/lanton';
 
 const appName = isSunpay ? 'SunPay' : 'LantonPay';
