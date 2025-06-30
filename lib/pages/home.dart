@@ -34,7 +34,6 @@ class HomePage extends ConsumerWidget {
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColors.primary,
-          triggerMode: RefreshIndicatorTriggerMode.anywhere,
           onRefresh: () async {
             ref
               ..invalidate(meProvider)

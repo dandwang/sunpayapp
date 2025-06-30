@@ -30,7 +30,6 @@ class BlankView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.green,
       alignment: const Alignment(0, -0.2),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -325,6 +324,7 @@ class BillListView extends ConsumerWidget {
       AsyncData(value: final pagination) =>
         pagination.items.isEmpty
             ? RefreshIndicator(
+              color: AppColors.primary,
               onRefresh: () => ref.refresh(_provider.future),
               child: Stack(children: [ListView(), const BlankView()]),
             )

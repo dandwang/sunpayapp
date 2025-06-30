@@ -5,6 +5,7 @@ import 'package:sunpay/extensions/object.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../providers/apis.dart';
+import '../utils/colors.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 
@@ -32,6 +33,7 @@ class _AssetList extends ConsumerWidget {
       AsyncData(value: final assets) =>
         assets.isEmpty
             ? RefreshIndicator(
+              color: AppColors.primary,
               onRefresh: () => ref.refresh(assetListProvider.future),
               child: Stack(children: [ListView(), const BlankView()]),
             )
