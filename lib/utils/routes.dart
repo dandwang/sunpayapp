@@ -38,7 +38,8 @@ enum AppRoute {
   blank,
   authorization,
   payment,
-  
+  kyc,
+  kycAuth,
 }
 
 enum AppRoutePathParameter {
@@ -50,6 +51,7 @@ enum AppRoutePathParameter {
 }
 
 enum AppRouteQueryParameter {
+  shouldDo,
   reason,
   appCode,
   authAppId,

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/pages/home_lt.dart';
 import 'package:sunpay/utils/constants.dart';
+import 'package:sunpay/utils/overlays.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
@@ -26,6 +27,7 @@ import '../pages/exchange.dart';
 import '../pages/exchange_confirm.dart';
 import '../pages/forgot_password.dart';
 import '../pages/home.dart';
+import '../pages/kyc.dart';
 import '../pages/language_settings.dart';
 import '../pages/me.dart';
 import '../pages/payment.dart';
@@ -85,45 +87,14 @@ GoRouter router(Ref ref) {
     routes: [
       _signRoute,
       GoRoute(
-        path: '/${AppRoute.authorization.name}',
-        builder: (context, state) {
-          final parameters = state.uri.queryParameters;
-          logger.i('authorization page paramters $parameters');
-          final appCode = parameters[AppRouteQueryParameter.appCode.name]!;
-          final authAppId = parameters[AppRouteQueryParameter.authAppId.name]!;
-          final authState = parameters[AppRouteQueryParameter.authState.name]!;
-          final authSign = parameters[AppRouteQueryParameter.authSign.name]!;
-          return AuthorizationPage(
-            appCode: appCode,
-            authAppId: authAppId,
-            authState: authState,
-            authSign: authSign,
-          );
-        },
-      ),
-      GoRoute(
-        path: '/${AppRoute.payment.name}',
-        builder: (context, state) {
-          final parameters = state.uri.queryParameters;
-          final orderId = parameters[AppRouteQueryParameter.orderId.name]!;
-          final symbol = parameters[AppRouteQueryParameter.symbol.name]!;
-          final amount = parameters[AppRouteQueryParameter.amount.name]!;
-          final to = parameters[AppRouteQueryParameter.to.name]!;
-          return PaymentPage(
-            orderId: orderId,
-            symbol: symbol,
-            amount: amount,
-            to: to,
-          );
-        },
-      ),
-      GoRoute(
         name: AppRoute.pinCodeVerify.name,
         path: '/${AppRoute.pinCodeVerify.name}',
         builder: (context, state) {
           final parameters = state.uri.queryParameters;
-          final countryCode = parameters[AppRouteQueryParameter.countryCode.name]!;
-          final phoneNumber = parameters[AppRouteQueryParameter.phoneNumber.name]!;
+          final countryCode =
+              parameters[AppRouteQueryParameter.countryCode.name]!;
+          final phoneNumber =
+              parameters[AppRouteQueryParameter.phoneNumber.name]!;
           return PinCodeVerifyPage(
             contentView: state.extra as Widget,
             telCode: countryCode,
@@ -191,15 +162,25 @@ Uri? _handleDeepLink(Ref ref, Uri uri) {
       },
     );
   }
-
+  final me = ref.read(meProvider).valueOrNull;
+  if (me == null) {
+    showToast(t.error.common.tryLater);
+    return _lastState?.uri;
+  }
+  if (!me.isKYCed) {
+    return Uri(
+      path: '/${AppRoute.home.name}/${AppRoute.kyc.name}',
+      queryParameters: {AppRouteQueryParameter.shouldDo.name: 'true'},
+    );
+  }
   if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
     return Uri(
-      path: '/${AppRoute.authorization.name}',
+      path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
       queryParameters: uri.queryParameters,
     );
   } else if (uri.path == AppRoutePathParameter.requestPay.name) {
     return Uri(
-      path: '/${AppRoute.payment.name}',
+      path: '/${AppRoute.home.name}/${AppRoute.payment.name}',
       queryParameters: uri.queryParameters,
     );
   }
@@ -313,6 +294,66 @@ List<StatefulShellBranch> _branches = [
             (context, state) =>
                 isSunpay ? const HomePage() : const HomeLtPage(),
         routes: [
+          GoRoute(
+            name: AppRoute.kyc.name,
+            path: '/${AppRoute.kyc.name}',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) {
+              final parameters = state.uri.queryParameters;
+              final shouldPopup =
+                  parameters[AppRouteQueryParameter.shouldDo.name];
+              return KycPage(
+                shouldPopup:
+                    shouldPopup != null ? bool.tryParse(shouldPopup) : false,
+              );
+            },
+            routes: [
+              GoRoute(
+                name: AppRoute.kycAuth.name,
+                path: '/${AppRoute.kycAuth.name}',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) => const KycAuthPage(),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/${AppRoute.authorization.name}',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) {
+              final parameters = state.uri.queryParameters;
+              logger.i('authorization page paramters $parameters');
+              final appCode = parameters[AppRouteQueryParameter.appCode.name]!;
+              final authAppId =
+                  parameters[AppRouteQueryParameter.authAppId.name]!;
+              final authState =
+                  parameters[AppRouteQueryParameter.authState.name]!;
+              final authSign =
+                  parameters[AppRouteQueryParameter.authSign.name]!;
+              return AuthorizationPage(
+                appCode: appCode,
+                authAppId: authAppId,
+                authState: authState,
+                authSign: authSign,
+              );
+            },
+          ),
+          GoRoute(
+            path: '/${AppRoute.payment.name}',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) {
+              final parameters = state.uri.queryParameters;
+              final orderId = parameters[AppRouteQueryParameter.orderId.name]!;
+              final symbol = parameters[AppRouteQueryParameter.symbol.name]!;
+              final amount = parameters[AppRouteQueryParameter.amount.name]!;
+              final to = parameters[AppRouteQueryParameter.to.name]!;
+              return PaymentPage(
+                orderId: orderId,
+                symbol: symbol,
+                amount: amount,
+                to: to,
+              );
+            },
+          ),
           _receiveQrcodeRoute,
           _transferRoute,
           _exchangeRoute,

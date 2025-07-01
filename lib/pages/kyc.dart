@@ -4,9 +4,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:sunpay/utils/constants.dart';
+import 'package:sunpay/utils/routes.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/kyc.dart';
@@ -14,6 +16,7 @@ import '../providers/apis.dart';
 import '../providers/kyc.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
+import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
@@ -25,34 +28,69 @@ const _kb = 1024;
 const _mb = 1024 * _kb;
 
 showKycAuth(BuildContext context) {
-  final route = CupertinoPageRoute(
-    builder: (context) => const _KycEntry(),
-  );
+  final route = CupertinoPageRoute(builder: (context) => const KycPage());
   Navigator.of(context, rootNavigator: true).push(route);
 }
 
 /// KYC认证入口
-class _KycEntry extends StatelessWidget {
-  const _KycEntry();
+class KycPage extends StatefulWidget {
+  final bool? shouldPopup;
+  const KycPage({super.key, this.shouldPopup});
+
+  @override
+  State<KycPage> createState() => _KycPageState();
+}
+
+class _KycPageState extends State<KycPage> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.shouldPopup ?? false) {
+      Future(() => _showPopup());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(t.kyc.title),),
+      appBar: AppBar(title: Text(t.kyc.title)),
       backgroundColor: AppColors.greyF6,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           child: Column(
             spacing: 15,
-            children: [
-              _KysStatus(),
-              _KycEquityComparison()
-            ],
+            children: [_KysStatus(), _KycEquityComparison()],
           ),
         ),
-      )
+      ),
     );
+  }
+
+  Future<void> _showPopup() async {
+    final confirmed = await showAppDialog(
+      context: context,
+      dissmissible: false,
+      closable: false,
+      titleText: t.common.tips,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset('$assetPath/kyc_none.png'),
+          const SizedBox(height: 4),
+          Text(
+            t.kyc.continueAfterKyc,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 4),
+          Text(t.kyc.requestAfterKyc),
+        ],
+      ),
+      confirmButtonText: t.kyc.go,
+    );
+    if (confirmed ?? false) {
+      context.pushNamed(AppRoute.kycAuth.name);
+    }
   }
 }
 
@@ -63,38 +101,38 @@ class _KysStatus extends ConsumerWidget {
     final kycData = ref.watch(kycDataProvider);
     final kycStatusText = switch (kycData) {
       AsyncValue(isLoading: true) => const CupertinoActivityIndicator(),
-      AsyncData(:final value) => switch(value.status!) {
+      AsyncData(:final value) => switch (value.status!) {
         KycStatus.succeed => Text(
-          value.status!.label, 
-          style: textStyle?.copyWith(
-            color: Colors.green
-          ),
+          value.status!.label,
+          style: textStyle?.copyWith(color: Colors.green),
         ),
         KycStatus.none => Row(
           children: [
             Text(
-              value.status!.label, 
+              value.status!.label,
               style: textStyle?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: AppColors.primary
+                color: AppColors.primary,
               ),
             ),
-            const Icon(Icons.arrow_forward_ios, color: AppColors.primary, size: 18,)
+            const Icon(
+              Icons.arrow_forward_ios,
+              color: AppColors.primary,
+              size: 18,
+            ),
           ],
         ),
         _ => Text(
-          value.status!.label, 
-          style: textStyle?.copyWith(
-            color: AppColors.primary
-          ),
+          value.status!.label,
+          style: textStyle?.copyWith(color: AppColors.primary),
         ),
       },
       _ => IconButton(
         onPressed: () {
           ref.invalidate(kycDataProvider);
-        }, 
-        icon: const Icon(Icons.refresh, size: 18,)
-      )
+        },
+        icon: const Icon(Icons.refresh, size: 18),
+      ),
     };
     final double paddingRight = switch (kycData) {
       AsyncValue(isLoading: true) => 16,
@@ -110,7 +148,7 @@ class _KysStatus extends ConsumerWidget {
           children: [
             Image.asset('$assetPath/kyc_safe.png'),
             Text(
-              t.kyc.safeTitle, 
+              t.kyc.safeTitle,
               style: textStyle?.copyWith(fontWeight: FontWeight.bold),
             ),
           ],
@@ -120,17 +158,14 @@ class _KysStatus extends ConsumerWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.greyEE)
+            border: Border.all(color: AppColors.greyEE),
           ),
           padding: EdgeInsets.only(left: 16, right: paddingRight),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(t.kyc.statusText, style: textStyle,),
-              kycStatusText,
-            ],
+            children: [Text(t.kyc.statusText, style: textStyle), kycStatusText],
           ),
-        )
+        ),
       ],
     );
     final contentView = switch (kycData) {
@@ -153,8 +188,7 @@ class _KysStatus extends ConsumerWidget {
       spacing: 15,
       children: [
         contentView,
-        if (hintText != null)
-          Text(hintText, style: textStyle,),
+        if (hintText != null) Text(hintText, style: textStyle),
       ],
     );
   }
@@ -177,14 +211,14 @@ class _KysStatus extends ConsumerWidget {
           buttonLabel: t.kyc.reauth,
           onPressedButton: () {
             final page = CupertinoPageRoute(
-              builder: (context) => _KycAuthPage(),
+              builder: (context) => const KycAuthPage(),
             );
             Navigator.of(context).push(page);
           },
         );
         break;
       case KycStatus.none:
-        final page = CupertinoPageRoute(builder: (context) => _KycAuthPage());
+        final page = CupertinoPageRoute(builder: (context) => const KycAuthPage());
         Navigator.of(context).push(page);
         break;
       default:
@@ -213,7 +247,7 @@ class _KycEquityComparison extends StatelessWidget {
             height: 57,
             child: Center(
               child: Text(
-                t.kyc.benefitComparsion, 
+                t.kyc.benefitComparsion,
                 style: textTheme.titleMedium?.copyWith(color: Colors.white),
               ),
             ),
@@ -226,43 +260,43 @@ class _KycEquityComparison extends StatelessWidget {
             child: Column(
               children: [
                 _ComparisonTile(
-                  leading: t.kyc.benefit, 
-                  middle: t.kyc.status.granted, 
+                  leading: t.kyc.benefit,
+                  middle: t.kyc.status.granted,
                   trailing: t.kyc.status.none,
                 ),
                 greyLine,
                 _ComparisonTile(
-                  leading: t.kyc.benefits.transfer, 
-                  middle: Image.asset('$assetPath/checked.png'), 
+                  leading: t.kyc.benefits.transfer,
+                  middle: Image.asset('$assetPath/checked.png'),
                   trailing: '--',
                 ),
                 greyLine,
                 _ComparisonTile(
-                  leading: t.kyc.benefits.bkBank, 
-                  middle: Image.asset('$assetPath/checked.png'), 
+                  leading: t.kyc.benefits.bkBank,
+                  middle: Image.asset('$assetPath/checked.png'),
                   trailing: '--',
                 ),
                 greyLine,
                 _ComparisonTile(
-                  leading: t.kyc.benefits.bkWallet, 
-                  middle: Image.asset('$assetPath/checked.png'), 
+                  leading: t.kyc.benefits.bkWallet,
+                  middle: Image.asset('$assetPath/checked.png'),
                   trailing: '--',
                 ),
                 greyLine,
                 _ComparisonTile(
-                  leading: t.kyc.benefits.exchange, 
-                  middle: Image.asset('$assetPath/checked.png'), 
+                  leading: t.kyc.benefits.exchange,
+                  middle: Image.asset('$assetPath/checked.png'),
                   trailing: '--',
                 ),
                 greyLine,
                 _ComparisonTile(
-                  leading: t.kyc.benefits.charge, 
-                  middle: Image.asset('$assetPath/checked.png'), 
+                  leading: t.kyc.benefits.charge,
+                  middle: Image.asset('$assetPath/checked.png'),
                   trailing: '--',
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
@@ -289,32 +323,24 @@ class _ComparisonTile extends StatelessWidget {
       children: [
         Expanded(
           child: Center(
-            child: Text(
-              leading, 
-              style: textStyle,
-              textAlign: TextAlign.center,
-            ),
+            child: Text(leading, style: textStyle, textAlign: TextAlign.center),
           ),
         ),
         Expanded(
           child: Center(
-            child: middle is Widget 
-            ? middle as Widget
-            : Text(
-                middle.toString(),
-                style: textStyle,
-              ),
-          )
+            child:
+                middle is Widget
+                    ? middle as Widget
+                    : Text(middle.toString(), style: textStyle),
+          ),
         ),
         Expanded(
           child: Center(
-            child: trailing is Widget 
-            ? trailing as Widget
-            : Text(
-                trailing.toString(),
-                style: textStyle,
-              ),
-          )
+            child:
+                trailing is Widget
+                    ? trailing as Widget
+                    : Text(trailing.toString(), style: textStyle),
+          ),
         ),
       ],
     );
@@ -326,7 +352,9 @@ class _ComparisonTile extends StatelessWidget {
   }
 }
 
-class _KycAuthPage extends ConsumerWidget {
+class KycAuthPage extends ConsumerWidget {
+  const KycAuthPage({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
@@ -338,23 +366,20 @@ class _KycAuthPage extends ConsumerWidget {
           Image.asset('$assetPath/kyc_none.png'),
           Text(
             t.kyc.completeSelf,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold,),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
-          Text(
-            t.kyc.completeSelfHintText,
-            style: textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 15,),
+          Text(t.kyc.completeSelfHintText, style: textTheme.bodyMedium),
+          const SizedBox(height: 15),
           Column(
             children: [
-              _LastNameInput(initValue: kycData?.lastName,),
-              _FirstNameInput(initValue: kycData?.firstName,),
-              _CardTypeSelector(initValue: kycData?.cardType,),
-              const SizedBox(height: 20,),
-              _CardNoInput(initValue: kycData?.cardNunber,),
-              const SizedBox(height: 20,),
+              _LastNameInput(initValue: kycData?.lastName),
+              _FirstNameInput(initValue: kycData?.firstName),
+              _CardTypeSelector(initValue: kycData?.cardType),
+              const SizedBox(height: 20),
+              _CardNoInput(initValue: kycData?.cardNunber),
+              const SizedBox(height: 20),
               const _NextStep(),
-              const SizedBox(height: 34,),
+              const SizedBox(height: 34),
             ],
           ),
         ],
@@ -378,24 +403,20 @@ class _KycAuthPage extends ConsumerWidget {
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
         },
-        child: SafeArea(
-          child: contentView
-        ),
-      )
+        child: SafeArea(child: contentView),
+      ),
     );
   }
 }
 
 class _FirstNameInput extends ConsumerWidget {
-  const _FirstNameInput({
-    this.initValue
-  });
+  const _FirstNameInput({this.initValue});
   final String? initValue;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return TextInputView(
-      title: t.kyc.firstName, 
+      title: t.kyc.firstName,
       placeholder: t.kyc.pFirstName,
       maxLength: 16,
       controller: ref.watch(kycFirstNameProvider(initValue)),
@@ -404,15 +425,13 @@ class _FirstNameInput extends ConsumerWidget {
 }
 
 class _LastNameInput extends ConsumerWidget {
-  const _LastNameInput({
-    this.initValue
-  });
+  const _LastNameInput({this.initValue});
   final String? initValue;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return TextInputView(
-      title: t.kyc.lastName, 
+      title: t.kyc.lastName,
       placeholder: t.kyc.pLastName,
       maxLength: 16,
       controller: ref.watch(kycLastNameProvider(initValue)),
@@ -421,9 +440,7 @@ class _LastNameInput extends ConsumerWidget {
 }
 
 class _CardTypeSelector extends ConsumerWidget {
-  const _CardTypeSelector({
-    this.initValue,
-  });
+  const _CardTypeSelector({this.initValue});
   final KycCardType? initValue;
 
   onSelect(WidgetRef ref) async {
@@ -431,14 +448,18 @@ class _CardTypeSelector extends ConsumerWidget {
       ref.context,
       builder: (_) {
         return _CardTypePickerView();
-      }
+      },
     );
     final kycData = ref.read(kycDataProvider).valueOrNull;
     final previous = ref.read(kycCardProvider(initValue));
     if (cardType != null && cardType != previous) {
       ref.read(kycCardNumberProvider(kycData?.cardNunber).notifier).set('');
-      ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 0);
-      ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 1);
+      ref
+          .read(kycImagesProvider(kycData?.images).notifier)
+          .setImage(null, at: 0);
+      ref
+          .read(kycImagesProvider(kycData?.images).notifier)
+          .setImage(null, at: 1);
       ref.read(kycCardProvider(initValue).notifier).set(cardType);
     }
   }
@@ -447,28 +468,26 @@ class _CardTypeSelector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cardType = ref.watch(kycCardProvider(initValue));
     return SelectorView(
-      title: t.kyc.cardType, 
+      title: t.kyc.cardType,
       placeholder: t.kyc.pCardType,
       value: cardType?.label,
-      onTap: () => onSelect(ref)
+      onTap: () => onSelect(ref),
     );
   }
 }
 
 class _CardNoInput extends ConsumerWidget {
-  const _CardNoInput({
-    this.initValue
-  });
+  const _CardNoInput({this.initValue});
   final String? initValue;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return TextInputView(
-      title: t.kyc.cardNumber, 
+      title: t.kyc.cardNumber,
       placeholder: t.kyc.pCardNo,
       controller: ref.read(kycCardNumberProvider(initValue)),
       inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]'))
+        FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]')),
       ],
     );
   }
@@ -476,7 +495,7 @@ class _CardNoInput extends ConsumerWidget {
 
 class _NextStep extends ConsumerWidget {
   const _NextStep();
-  
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final enabled = ref.watch(kycEnabledNextStepProvider);
@@ -502,25 +521,20 @@ class _KycCardImages extends ConsumerWidget {
       child: Column(
         children: [
           Image.asset('$assetPath/kyc_none.png'),
-          const SizedBox(height: 10,),
+          const SizedBox(height: 10),
           Text(
             cardType == KycCardType.id
-              ? t.kyc.uploadIdTitle
-              : t.kyc.uploadPassportTitle,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold
-            ),
+                ? t.kyc.uploadIdTitle
+                : t.kyc.uploadPassportTitle,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 15,),
+          const SizedBox(height: 15),
           Column(
             children: [
-              const SizedBox(height: 20,),
-              if (cardType == KycCardType.passport)
-                _UploadPassportImage(),
-              if (cardType == KycCardType.id)
-                _UploadIdImages(),
-              const SizedBox(height: 30,),
+              const SizedBox(height: 20),
+              if (cardType == KycCardType.passport) _UploadPassportImage(),
+              if (cardType == KycCardType.id) _UploadIdImages(),
+              const SizedBox(height: 30),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 34),
                 child: Text(
@@ -536,23 +550,22 @@ class _KycCardImages extends ConsumerWidget {
       ),
     );
     return Scaffold(
-      appBar: AppBar(
-        title: Text(t.kyc.title),
-      ),
+      appBar: AppBar(title: Text(t.kyc.title)),
       body: SafeArea(
         child: Column(
           children: [
             Expanded(child: contentView),
             _SubmitButton(),
-            const SizedBox(height: 34,)
+            const SizedBox(height: 34),
           ],
-        )
+        ),
       ),
     );
   }
 }
 
-class _UploadPassportImage extends ConsumerWidget with _ImagePickerBuilder, _ImagePicker {
+class _UploadPassportImage extends ConsumerWidget
+    with _ImagePickerBuilder, _ImagePicker {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final kycData = ref.read(kycDataProvider).valueOrNull;
@@ -562,7 +575,9 @@ class _UploadPassportImage extends ConsumerWidget with _ImagePickerBuilder, _Ima
       onTap: () async {
         final url = await pickImage(ref);
         if (url != null) {
-          ref.read(kycImagesProvider(kycData?.images).notifier).setImage(url, at: 0,);
+          ref
+              .read(kycImagesProvider(kycData?.images).notifier)
+              .setImage(url, at: 0);
         }
       },
       child: buildImageContainer(
@@ -570,14 +585,17 @@ class _UploadPassportImage extends ConsumerWidget with _ImagePickerBuilder, _Ima
         placeholder: t.kyc.uploadPassportHintText,
         url: images != null ? images[0] : null,
         onDelete: () {
-          ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 0,);
-        }
+          ref
+              .read(kycImagesProvider(kycData?.images).notifier)
+              .setImage(null, at: 0);
+        },
       ),
     );
   }
 }
 
-class _UploadIdImages extends ConsumerWidget with _ImagePickerBuilder, _ImagePicker {
+class _UploadIdImages extends ConsumerWidget
+    with _ImagePickerBuilder, _ImagePicker {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final kycData = ref.read(kycDataProvider).valueOrNull;
@@ -590,7 +608,9 @@ class _UploadIdImages extends ConsumerWidget with _ImagePickerBuilder, _ImagePic
           onTap: () async {
             final url = await pickImage(ref);
             if (url != null) {
-              ref.read(kycImagesProvider(kycData?.images).notifier).setImage(url, at: 0);
+              ref
+                  .read(kycImagesProvider(kycData?.images).notifier)
+                  .setImage(url, at: 0);
             }
           },
           child: buildImageContainer(
@@ -598,15 +618,19 @@ class _UploadIdImages extends ConsumerWidget with _ImagePickerBuilder, _ImagePic
             placeholder: t.kyc.uploadIdFrontHintText,
             url: images != null ? images[0] : null,
             onDelete: () {
-              ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 0);
-            }
+              ref
+                  .read(kycImagesProvider(kycData?.images).notifier)
+                  .setImage(null, at: 0);
+            },
           ),
         ),
         GestureDetector(
           onTap: () async {
             final url = await pickImage(ref);
             if (url != null) {
-              ref.read(kycImagesProvider(kycData?.images).notifier).setImage(url, at: 1);
+              ref
+                  .read(kycImagesProvider(kycData?.images).notifier)
+                  .setImage(url, at: 1);
             }
           },
           child: buildImageContainer(
@@ -614,8 +638,10 @@ class _UploadIdImages extends ConsumerWidget with _ImagePickerBuilder, _ImagePic
             placeholder: t.kyc.uploadIdRearHintText,
             url: images != null ? images[1] : null,
             onDelete: () {
-              ref.read(kycImagesProvider(kycData?.images).notifier).setImage(null, at: 1);
-            }
+              ref
+                  .read(kycImagesProvider(kycData?.images).notifier)
+                  .setImage(null, at: 1);
+            },
           ),
         ),
       ],
@@ -641,7 +667,7 @@ class _SubmitButton extends ConsumerWidget {
       rearImage: images[1],
     );
     try {
-      showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman,));
+      showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman));
       final userData = data.toJson();
       await ref.read(submitKycAuthProvider(userData).future);
       hideOverlay();
@@ -690,7 +716,7 @@ mixin _ImagePickerBuilder {
     required String assetName,
     required String placeholder,
     String? url,
-    required VoidCallback onDelete
+    required VoidCallback onDelete,
   }) {
     BoxBorder? border;
     if (url != null) {
@@ -706,12 +732,12 @@ mixin _ImagePickerBuilder {
     DecorationImage? decorationImage;
     if (url == null) {
       decorationImage = DecorationImage(
-        image: AssetImage('$assetPath/$assetName',)
+        image: AssetImage('$assetPath/$assetName'),
       );
     }
     Widget? image;
     if (url != null) {
-      image = Image.network(url, fit: BoxFit.cover,);
+      image = Image.network(url, fit: BoxFit.cover);
     }
 
     Widget child = Container(
@@ -728,31 +754,22 @@ mixin _ImagePickerBuilder {
     if (url != null) {
       child = Stack(
         alignment: const Alignment(0.9, -0.9),
-        children: [
-          child,
-          buildCloseButton(onTap: onDelete)
-        ],
+        children: [child, buildCloseButton(onTap: onDelete)],
       );
     } else {
       child = Stack(
         alignment: const Alignment(0, 0.35),
-        children: [
-          child,
-          Text(placeholder)
-        ],
+        children: [child, Text(placeholder)],
       );
     }
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 57),
-      child: AspectRatio(
-        aspectRatio: 261 / 166,
-        child: child
-      ),
+      child: AspectRatio(aspectRatio: 261 / 166, child: child),
     );
   }
 
-  Widget buildCloseButton({ required VoidCallback onTap }) {
+  Widget buildCloseButton({required VoidCallback onTap}) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -762,7 +779,7 @@ mixin _ImagePickerBuilder {
           color: const Color(0xFFE5EAEF),
           borderRadius: BorderRadius.circular(11),
         ),
-        child: Image.asset('$assetPath/kyc_delete.png')
+        child: Image.asset('$assetPath/kyc_delete.png'),
       ),
     );
   }
@@ -771,7 +788,7 @@ mixin _ImagePickerBuilder {
 mixin _ImagePicker {
   Future<ImageSource?> pickSource(BuildContext context) async {
     return await showAppSheet<ImageSource>(
-      context, 
+      context,
       builder: (_) {
         return _ImageSourcePickerView();
       },
@@ -791,8 +808,8 @@ mixin _ImagePicker {
         return null;
       }
       try {
-        showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman,));
-        final provider = apiUploadFileProvider(file: File(image.path),);
+        showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman));
+        final provider = apiUploadFileProvider(file: File(image.path));
         return await ref.read(provider.future);
       } catch (e) {
         showErrorToast(e);
@@ -809,10 +826,10 @@ _showKycAuthStatus({
   required String statusText,
   required String statusAssetName,
   required String buttonLabel,
-  VoidCallback? onPressedButton
+  VoidCallback? onPressedButton,
 }) async {
   return showModalBottomSheet(
-    context: context, 
+    context: context,
     isDismissible: true,
     isScrollControlled: false,
     builder: (context) {
@@ -825,9 +842,7 @@ _showKycAuthStatus({
               clipBehavior: Clip.antiAlias,
               decoration: const BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(12)
-                ),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
               ),
               child: Column(
                 children: [
@@ -836,26 +851,23 @@ _showKycAuthStatus({
                     automaticallyImplyLeading: false,
                     title: Text(statusText),
                     backgroundColor: AppColors.background,
-                    actions: const [
-                      CloseButton(),
-                      SizedBox(width: 5,)
-                    ],
+                    actions: const [CloseButton(), SizedBox(width: 5)],
                   ),
-                  const SizedBox(height: 30,),
+                  const SizedBox(height: 30),
                   Image.asset('$assetPath/$statusAssetName'),
-                  const SizedBox(height: 30,),
+                  const SizedBox(height: 30),
                   StateButton(
-                    label: buttonLabel, 
+                    label: buttonLabel,
                     state: ButtonState.enabled,
                     onPressed: () {
                       Navigator.of(context).pop();
                       onPressedButton?.call();
                     },
                   ),
-                  const SizedBox(height: 34,),
+                  const SizedBox(height: 34),
                 ],
               ),
-            )       
+            ),
           ],
         ),
       );
@@ -864,13 +876,10 @@ _showKycAuthStatus({
 }
 
 class _CardTypePickerView extends StatelessWidget {
-
-  Widget buildTile(String text, { required VoidCallback onTap }) {
+  Widget buildTile(String text, {required VoidCallback onTap}) {
     Widget child = Container(
-      height: 58, 
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      height: 58,
+      decoration: const BoxDecoration(color: Colors.white),
       child: Center(
         child: Text(
           text,
@@ -894,35 +903,33 @@ class _CardTypePickerView extends StatelessWidget {
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
           title: Text(t.kyc.cardType),
-          actions: const [
-            CloseButton(),
-            SizedBox(width: 5,)
-          ],
+          actions: const [CloseButton(), SizedBox(width: 5)],
         ),
-        const SizedBox(height: 1,),
+        const SizedBox(height: 1),
         buildTile(
-          t.kyc.idCard, 
+          t.kyc.idCard,
           onTap: () {
             Navigator.of(context, rootNavigator: true).pop(KycCardType.id);
           },
         ),
-        const SizedBox(height: 1,),
+        const SizedBox(height: 1),
         buildTile(
           t.kyc.passport,
           onTap: () {
-            Navigator.of(context, rootNavigator: true).pop(KycCardType.passport);
+            Navigator.of(
+              context,
+              rootNavigator: true,
+            ).pop(KycCardType.passport);
           },
         ),
-        Container(height: 24, color: Colors.white,),
+        Container(height: 24, color: Colors.white),
       ],
     );
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: const BoxDecoration(
         color: AppColors.greyF5,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: child,
     );
@@ -938,10 +945,7 @@ class _ImageSourcePickerView extends StatelessWidget {
         AppBar(
           automaticallyImplyLeading: false,
           title: Text(t.common.select),
-          actions: const [
-            CloseButton(),
-            SizedBox(width: 5,)
-          ],
+          actions: const [CloseButton(), SizedBox(width: 5)],
         ),
         ListTile(
           tileColor: Colors.white,
@@ -959,16 +963,14 @@ class _ImageSourcePickerView extends StatelessWidget {
             Navigator.of(context, rootNavigator: true).pop(ImageSource.gallery);
           },
         ),
-        const SizedBox(height: 24,),
+        const SizedBox(height: 24),
       ],
     );
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16)
-        )
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: child,
     );

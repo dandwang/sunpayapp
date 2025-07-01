@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/tiles.dart';
@@ -146,6 +147,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                         width: double.infinity,
                         child: TextButton(
                           onPressed: () {
+                            context.goNamed(AppRoute.home.name);
                             launchUrl(Uri(scheme: paipayUrlScheme));
                           },
                           child: Text(t.common.reject),
@@ -183,6 +185,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
         },
       );
       logger.i('SunPay launch: $callbackUri');
+      context.goNamed(AppRoute.home.name);
       await launchUrl(callbackUri);
     } catch (e) {
       showErrorToast(e);
