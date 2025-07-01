@@ -38,3 +38,11 @@ bool checkIfUserPermissionReady(User? me, Permissions? permissions) {
   }
   return true;
 }
+
+bool isReady(Object? obj) {
+  if (obj == null) {
+    showToast(t.error.common.tryLater);
+    return false;
+  }
+  return true;
+}

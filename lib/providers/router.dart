@@ -162,23 +162,23 @@ Uri? _handleDeepLink(Ref ref, Uri uri) {
       },
     );
   }
-  final me = ref.read(meProvider).valueOrNull;
-  if (me == null) {
-    showToast(t.error.common.tryLater);
-    return _lastState?.uri;
-  }
-  if (!me.isKYCed) {
-    return Uri(
-      path: '/${AppRoute.home.name}/${AppRoute.kyc.name}',
-      queryParameters: {AppRouteQueryParameter.shouldDo.name: 'true'},
-    );
-  }
   if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
     return Uri(
       path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
       queryParameters: uri.queryParameters,
     );
   } else if (uri.path == AppRoutePathParameter.requestPay.name) {
+    final me = ref.read(meProvider).valueOrNull;
+    if (me == null) {
+      showToast(t.error.common.tryLater);
+      return _lastState?.uri;
+    }
+    if (!me.isKYCed) {
+      return Uri(
+        path: '/${AppRoute.home.name}/${AppRoute.kyc.name}',
+        queryParameters: {AppRouteQueryParameter.shouldDo.name: 'true'},
+      );
+    }
     return Uri(
       path: '/${AppRoute.home.name}/${AppRoute.payment.name}',
       queryParameters: uri.queryParameters,

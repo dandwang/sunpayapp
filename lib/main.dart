@@ -60,7 +60,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
     ref.listenManual(meProvider, (_, asyncMe) {
       final me = asyncMe.valueOrNull;
-      // logger.d('APP LISTEN ME --- >>> $me');
+      logger.d('APP LISTEN ME --- >>> $me');
       final isUserLoggedIn = me?.isRegisteredUser ?? false;
       setAppLockEnabled(isUserLoggedIn);
       if (!isUserLoggedIn) {
@@ -69,7 +69,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     }, fireImmediately: true);
 
     ref.listenManual(pinCodeAuthTypeProvider, (_, pinCodeAuth) {
-      // logger.i('APP LISTEN PINCODEAUTH --- >>> $pinCodeAuth');
+      logger.i('APP LISTEN PINCODEAUTH --- >>> $pinCodeAuth');
       setAppLockBackgroundLockLatency(pinCodeAuth.duration);
     }, fireImmediately: true);
   }
@@ -109,7 +109,6 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
                 contentView: const DefaultPinCodeContentView(),
                 force: true,
               ),
-              navigatorKey: rootNavigatorKey,
               theme: ref.watch(themeProvider),
             );
           },

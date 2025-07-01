@@ -7,10 +7,11 @@ import 'globals.dart';
 
 void showToast(
   String msg, {
+  BuildContext? context,
   Duration duration = const Duration(seconds: 2),
 }) async {
   toastification.showCustom(
-    overlayState: rootNavigatorKey.currentState?.overlay,
+    context: context ?? rootNavigatorKey.currentContext,
     alignment: const Alignment(0, 0),
     autoCloseDuration: duration,
     builder: (context, item) {
