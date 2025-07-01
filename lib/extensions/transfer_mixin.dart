@@ -9,6 +9,7 @@ import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/coin.dart';
 import 'package:sunpay/models/transfer.dart';
+import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/transfer.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
@@ -357,7 +358,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           break;
         case TransferMode.bakongBank:
           final coin = ref.read(bakongCoinProvider(widget.initCoin)).symbol;
-          final coinConfig = ref.read(getBakongTransferConfigProvider).valueOrNull;
+          final coinConfig = ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).valueOrNull;
           if (coinConfig == null) {
             return;
           }
@@ -386,7 +387,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     switch (widget.mode) {
       case TransferMode.sunpay:
         placeholder = switch(ref.watch(sunpayCoinProvider(widget.initCoin))) {
-          AsyncData(:final value) => value.transferMin == null
+          AsyncData(:final value) when value != null => value.transferMin == null
             ? t.transfer.pAmount
             : '${value.transferMin} ~ ${value.transferMax}',
           _ => t.transfer.pAmount,
@@ -394,7 +395,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         break;
       case TransferMode.bakongBank:
         final coin = ref.watch(bakongCoinProvider(widget.initCoin)).symbol;
-        final config = ref.watch(getBakongTransferConfigProvider);
+        final config = ref.watch(getBakongTransferConfigProvider('TRANSFER_BANK'));
         switch (config) {
           case AsyncData(:final value):
             final index = value.indexWhere((e) => e.currencyCode == coin);
@@ -417,7 +418,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           padding: EdgeInsets.only(right: 10),
           child: CupertinoActivityIndicator(radius: 8,),
         ),
-        AsyncData(:final value) => _CoinPickButton(
+        AsyncData(:final value) when value != null => _CoinPickButton(
           coin: value, 
           onPressed: () => onCoinPick(ref),
         ),
@@ -545,7 +546,7 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
         break;
       case TransferMode.bakongBank:
         final bkCoin = ref.read(bakongCoinProvider(widget.initCoin)).symbol;
-        final config = ref.read(getBakongTransferConfigProvider).valueOrNull;
+        final config = ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).valueOrNull;
         if (config != null) {
           coin = config.where((e) => e.currencyCode == bkCoin).first;
         }

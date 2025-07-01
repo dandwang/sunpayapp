@@ -62,10 +62,12 @@ Future<List<TransferCoin>> getTransferConfig(Ref ref) async {
 }
 
 /// 获取bakong转账配置详情
+/// 
+/// [bizType] TRANSFER_BANK|TRANSFER_WALLET
 @riverpod
-Future<List<TransferCoin>> getBakongTransferConfig(Ref ref) async {
+Future<List<TransferCoin>> getBakongTransferConfig(Ref ref, String bizType) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.get('/mini/transfer/getConfigDetail?bizType=TRANSFER_WALLET');
+  final response = await dio.get('/mini/transfer/getConfigDetail?bizType=$bizType');
   final data = response.data['data']['configDetails'];
   return data.map<TransferCoin>((e) => TransferCoin.fromJson(e)).toList();
 }
@@ -136,12 +138,13 @@ class TransferAmount extends _$TransferAmount {
 @riverpod
 class SelectedSunpayCoin extends _$SelectedSunpayCoin {
   @override
-  Future<TransferCoin> build({ String? coin }) async {
+  Future<TransferCoin?> build({ String? coin }) async {
     final coins = await ref.watch(getTransferConfigProvider.future);
-    return coins.firstWhere(
-      (e) => e.currencyCode == coin,
-      orElse: () => coins[0]
-    );
+    final index = coins.indexWhere((e) => e.currencyCode == coin);
+    if (index >= 0) {
+      return coins[index];
+    }
+    return null;
   }
 
   void set(TransferCoin value) {

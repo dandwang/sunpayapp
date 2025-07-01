@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -446,6 +447,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
   Widget build(BuildContext context) {
     final selectedCoin =
         ref.watch(selectedCoinProvider(SelectedCoinClan.receiveQrcode))!;
+    final maxAmount = ref.read(apiBakongQrcodeAmountLimitProvider(coin: selectedCoin.symbol)).valueOrNull;
     return ValueListenableBuilder(
       valueListenable: _inputNumberNotifier,
       builder: (context, inputText, _) {
@@ -476,6 +478,14 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 onInput: (value) {
                   final target = '$inputText$value';
                   if (target.canBeInput(widget.regExp)) {
+                    if (maxAmount != null) {
+                      final amount = Decimal.parse(target);
+                      final maxAmount_ = Decimal.parse(maxAmount);
+                      if (amount > maxAmount_) {
+                        showToast('${t.exchange.limitAmount}: $maxAmount');
+                        return;
+                      }
+                    }
                     _inputNumberNotifier.value = target;
                   }
                 },

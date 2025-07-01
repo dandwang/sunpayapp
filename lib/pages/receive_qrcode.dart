@@ -226,6 +226,7 @@ class _CoinAmountButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(_coinProvider)!;
+    ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 48),
       child: Row(

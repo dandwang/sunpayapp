@@ -128,7 +128,16 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
 
   Widget _amount() {
     final amount = ref.watch(amountProvider);
+    final provider = apiBakongQrcodeAmountLimitProvider(
+      coin: _selectedCoinNotifier.value.symbol,
+    );
+    final maxAmount = ref.watch(provider);
+    final limitView = switch (maxAmount) {
+      AsyncData(:final value) => Text('${t.exchange.limitAmount}: $value~$value ${_selectedCoinNotifier.value.symbol}'),
+      _ => const SizedBox(),
+    };
     return Column(
+      spacing: 20,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -168,6 +177,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
             ),
           ],
         ),
+        limitView,
       ],
     );
   }
