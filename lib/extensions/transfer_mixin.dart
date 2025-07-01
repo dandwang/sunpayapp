@@ -9,7 +9,6 @@ import 'package:sunpay/extensions/text_style.dart';
 import 'package:sunpay/i18n/strings.g.dart';
 import 'package:sunpay/models/coin.dart';
 import 'package:sunpay/models/transfer.dart';
-import 'package:sunpay/providers/apis.dart';
 import 'package:sunpay/providers/transfer.dart';
 import 'package:sunpay/providers/values.dart';
 import 'package:sunpay/utils/colors.dart';
