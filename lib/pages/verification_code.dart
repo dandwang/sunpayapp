@@ -136,6 +136,7 @@ class _Inputs extends _ConsumerWidget {
       'verifyCode': code,
     };
     try {
+      showLoading();
       ref.read(loadingProvider.notifier).set(true);
       await ref.read(apiVerifySmsCodeProvider(data).future);
       if (syncCallAfterVerified != null) {
@@ -145,6 +146,7 @@ class _Inputs extends _ConsumerWidget {
           return;
         }
       }
+      hideLoading();
       ref.read(loadingProvider.notifier).set(false);
       Navigator.of(ref.context).pop(code);
     } catch (e) {

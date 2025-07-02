@@ -139,6 +139,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(telNoProvider, (_, __) {
       ref.read(showPasswordProvider.notifier).set(false);
+      ref.read(passwordProvider.notifier).set('');
     });
     final readOnly = ref.watch(loadingProvider);
     final countryCode = ref.watch(telCodeProvider);

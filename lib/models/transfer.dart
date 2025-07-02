@@ -26,7 +26,7 @@ class TransferUser {
       id: object['bizNo'],
       name: object['kyc'] == 0 
         ? (object['nickName'] ?? object['userName'])
-        : '${object['firstName']}${object['lastName']}',
+        : '${object['lastName']}${object['firstName']}',
       isKyced: object['kyc'] == 1
     );
   }
