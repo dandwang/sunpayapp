@@ -23,6 +23,8 @@
     "needToPay": "Payment Amount",
     "operator": "Operator",
     "orderedDate": "Order Time",
+    "payee": "",
+    "payer": "",
     "paymentAmount": "Payment Amount",
     "paymentSymbol": "Payment Currency",
     "receiveAmount": "Received Amount",

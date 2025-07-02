@@ -23,6 +23,8 @@
     "needToPay": "缴费金额",
     "operator": "运营商",
     "orderedDate": "下单时间",
+    "payee": "收款人",
+    "payer": "付款人",
     "paymentAmount": "付款金额",
     "paymentSymbol": "付款币种",
     "receiveAmount": "收款金额",

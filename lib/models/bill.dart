@@ -96,9 +96,13 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     BizType.transferIn || BizType.merchantDownReceive =>
       '${t.transfer.self} - ${t.extraTransferType.sunpayIn}',
     BizType.pay =>
-      '${t.transfer.self} - ${extraTransferType.localizedName(true)}',
+      extraTransferType == ExtraTransferType.khqr
+          ? extraTransferType.localizedName(true)
+          : '${t.transfer.self} - ${extraTransferType.localizedName(true)}',
     BizType.receive =>
-      '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
+      extraTransferType == ExtraTransferType.khqr
+          ? extraTransferType.localizedName(false)
+          : '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
     _ => bizType.localizedName,
   };
 
@@ -109,11 +113,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     BizType.merchantUpPay ||
     BizType.transferIn ||
     BizType.merchantDownReceive => nickname ?? '--',
-    BizType.pay =>
-      '${t.transfer.self} - ${extraTransferType.localizedName(true)}',
-    BizType.receive =>
-      '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
-    _ => bizType.localizedName,
+    _ => localizedBizType,
   };
 
   Widget? titleImage() {
@@ -240,12 +240,20 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   @override
   List<OrderDetailItem> detailItems() {
+    var reciprocalNameField = t.bill.reciprocalNickname;
+    if (extraTransferType == ExtraTransferType.khqr) {
+      if (bizType == BizType.pay) {
+        reciprocalNameField = t.bill.payee;
+      } else if (bizType == BizType.receive) {
+        reciprocalNameField = t.bill.payer;
+      }
+    }
     final type = OrderDetailItem(t.bill.bizType, localizedBizType);
     final status = OrderDetailItem(t.bill.status, localizedStatus);
     final bizNo = OrderDetailItem(t.bill.bizNo, id, copyText: id);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
     final reciprocalNickname = OrderDetailItem(
-      t.bill.reciprocalNickname,
+      reciprocalNameField,
       nickname ?? '--',
     );
     final reciprocalAccount = OrderDetailItem(

@@ -23,6 +23,8 @@
     "needToPay": "ចំនួនបង់ប្រាក់",
     "operator": "ប្រតិបត្តិករ",
     "orderedDate": "ពេលវេលាបញ្ជាទិញ",
+    "payee": "",
+    "payer": "",
     "paymentAmount": "ចំនួនប្រាក់បង់",
     "paymentSymbol": "ប្រភេទរូបិយប័ណ្ណទូទាត់ប្រាក់",
     "receiveAmount": "ចំនួនប្រាក់ទទួល",
