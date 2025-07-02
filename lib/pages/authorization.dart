@@ -2,12 +2,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/overlays.dart';
 import 'package:sunpay/widgets/buttons.dart';
 import 'package:sunpay/widgets/tiles.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/web.dart';
 import '../providers/apis.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
@@ -37,7 +39,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(t.common.authorize)),
+      appBar: AppBar(title: Text('$appName ${t.common.authorize}')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -122,7 +124,26 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                                   fontWeight: FontWeight.w500,
                                 ),
                                 recognizer:
-                                    TapGestureRecognizer()..onTap = () {},
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        final lang =
+                                            LocaleSettings
+                                                .currentLocale
+                                                .languageRegionCode;
+                                        final url =
+                                            '$h5DocBaseURL/setting/doc?type=2&lang=$lang';
+                                        context.pushNamed(
+                                          AppRoute.web.name,
+                                          extra: Web(
+                                            title:
+                                                context
+                                                    .t
+                                                    .authorization
+                                                    .agreement,
+                                            url: url,
+                                          ),
+                                        );
+                                      },
                               ),
                             ],
                           ),
