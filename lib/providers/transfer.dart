@@ -1,5 +1,6 @@
 
 import 'package:decimal/decimal.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -139,10 +140,16 @@ class TransferAmount extends _$TransferAmount {
 class SelectedSunpayCoin extends _$SelectedSunpayCoin {
   @override
   Future<TransferCoin?> build({ String? coin }) async {
-    final coins = await ref.watch(getTransferConfigProvider.future);
-    final index = coins.indexWhere((e) => e.currencyCode == coin);
-    if (index >= 0) {
-      return coins[index];
+    try {
+      final coins = await ref.watch(getTransferConfigProvider.future);
+      final index = coins.indexWhere((e) => e.currencyCode == coin);
+      if (index >= 0) {
+        return coins[index];
+      }
+      if (coins.isNotEmpty) {
+        return coins[0];
+      }
+    } catch (_) {
     }
     return null;
   }
