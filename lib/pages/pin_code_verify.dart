@@ -35,9 +35,12 @@ Future<String?> showPinCodeVerify(
   PinCodeContentView contentView = const DefaultPinCodeContentView(),
   String? telCode,
   String? telNo,
+  bool? isViewMode,
 }) async {
-  final pinCode = _readPinCode(ref);
-  if (pinCode != null) return pinCode;
+  if (isViewMode ?? false) {
+    final pinCode = _readPinCode(ref);
+    if (pinCode != null) return pinCode;
+  }
   return ref.context.pushNamed<String>(
     AppRoute.pinCodeVerify.name,
     extra: contentView,
@@ -233,6 +236,7 @@ class PinCodeVerifyPage extends ConsumerStatefulWidget {
   final VoidCallback? dismissWhenForceVerified;
   final String? telCode;
   final String? telNo;
+  final bool? isViewMode;
 
   const PinCodeVerifyPage({
     super.key,
@@ -241,6 +245,7 @@ class PinCodeVerifyPage extends ConsumerStatefulWidget {
     this.dismissWhenForceVerified,
     this.telCode,
     this.telNo,
+    this.isViewMode,
   });
 
   @override

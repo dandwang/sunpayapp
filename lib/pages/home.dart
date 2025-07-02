@@ -162,7 +162,7 @@ class _Asset extends ConsumerWidget {
                       InkWell(
                         onTap: () async {
                           if (!assetVisible) {
-                            final pinCode = await showPinCodeVerify(ref);
+                            final pinCode = await showPinCodeVerify(ref, isViewMode: true);
                             if (pinCode == null) {
                               return;
                             }
