@@ -77,6 +77,7 @@ class _ContentView extends StatelessWidget {
       PaymentType.transfer => t.transfer.self,
       PaymentType.exchange => t.exchange.self,
       PaymentType.recharge => t.recharge.payment,
+      PaymentType.scanToPay => t.common.pay,
     };
     final statusText = switch (data.status) {
       PaymentStatus.processing => t.paymentResult.processing,
@@ -153,7 +154,7 @@ class _ExtraButtons extends StatelessWidget {
   onAction(BuildContext context, {bool isDownload = true}) async {
     final name = switch (data.type) {
       PaymentType.exchange => 'EXCHANGE',
-      PaymentType.transfer => 'TRANSFER',
+      PaymentType.transfer || PaymentType.scanToPay => 'TRANSFER',
       PaymentType.recharge => 'RECHARGE',
     };
     final widget = AlbumBillDetail(bill: data);

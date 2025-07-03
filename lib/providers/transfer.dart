@@ -52,6 +52,16 @@ Future<TransferPaymentResult> getTransferOrder(Ref ref, String orderId) async {
   return TransferPaymentResult.from(response.data['data']);
 }
 
+@riverpod
+Future<ScanToPayResult> getScanToPayOrder(Ref ref, String orderId) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/mini/transfer/orderInfo', 
+    data: { 'transferCode': orderId, },
+  );
+  return ScanToPayResult.from(response.data['data']);
+}
+
 /// 获取转账配置详情
 @riverpod
 Future<List<TransferCoin>> getTransferConfig(Ref ref) async {

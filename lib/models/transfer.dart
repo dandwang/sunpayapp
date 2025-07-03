@@ -263,3 +263,121 @@ abstract class TransferCoin with _$TransferCoin {
     return (Decimal.parse(amount) * Decimal.parse(outerFeeValue!)).toString();
   }
 }
+
+class ScanToPayResult extends PaymentResult {
+  ScanToPayResult({
+    required super.orderId, 
+    required super.status,
+    this.amount,
+    this.coin,
+    this.fees,
+    this.payUser,
+    this.receiveUser,
+    this.receiveBank,
+    this.remark,
+    this.dateTime,
+    this.stateType,
+    this.state
+  }): super(type: PaymentType.scanToPay);
+
+  factory ScanToPayResult.from(Map object) {
+    return ScanToPayResult(
+      orderId: object['transferCode'],
+      amount: object['amount'],
+      coin: object['currencyCode'],
+      fees: object['feeAmount'],
+      payUser: object['payerUserCodeNew'] ?? object['payerUserCode'],
+      receiveUser: object['receiverUser'],
+      receiveBank: object['receiverBankName'],
+      remark: object['remark'],
+      dateTime: DateTime.fromMillisecondsSinceEpoch(object['completeTime'] ?? object['createTime']),
+      stateType: object['type'],
+      state: object['status'],
+      status: PaymentStatus.succeed
+    );
+  }
+
+  factory ScanToPayResult.failed(String orderId) {
+    return ScanToPayResult(
+      orderId: orderId,
+      status: PaymentStatus.failed
+    );
+  }
+
+  final String? coin;
+  final String? amount;
+  final String? fees;
+  final String? payUser;
+  final String? receiveUser;
+  final String? receiveBank;
+  final String? remark;
+  final DateTime? dateTime;
+  final String? stateType;
+  final String? state;
+  String? get stateText {
+    if (state == null || stateType == null) {
+      return null;
+    }
+    return t.transfer.state['${stateType}_$state'];
+  }
+
+  bool get isBankong => stateType == 'BAKONG_TRANSFER';
+
+  @override
+  List<OrderDetailItem> detailItems() {
+    return switch (status) {
+      PaymentStatus.failed => [
+        OrderDetailItem(t.transfer.orderId, orderId),
+      ],
+      _ => [
+        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
+        if (isBankong)
+          OrderDetailItem(t.transfer.receiveAccount, receiveBank ?? '--'),
+        if (isBankong)
+          OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),
+        if (fees != null)
+          OrderDetailItem(t.transfer.amount, '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin')
+        else
+          OrderDetailItem(t.transfer.amount, '$amount $coin'),
+        if (fees != null)
+          OrderDetailItem(t.transfer.fees, '$fees $coin'),
+        OrderDetailItem(t.transfer.debitAmount, '$amount $coin'),
+        OrderDetailItem(t.transfer.dateTime, dateTime!.formatted(week: false)),
+        OrderDetailItem(t.transfer.remark, remark ?? '--'),
+      ],
+    };
+  }
+
+  @override
+  Widget buildHeader() {
+    if (status == PaymentStatus.failed) {
+      return Text(
+        t.error.common.network,
+        style: const TextStyle().grey8F(),
+      );
+    }
+    return SizedBox(
+      height: 42,
+      child: Row(
+        spacing: 5,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            '-$amount',
+            style: const TextStyle(
+              fontSize: 34,
+              color: AppColors.primary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            coin!, 
+            style: const TextStyle().large().grey8F(),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -339,11 +339,11 @@ class _SubmitButton extends ConsumerWidget with _Providers {
                     clientSign: signature,
                   ).future,
                 );
-                final result = await ref.read(getTransferOrderProvider(order!.bakongNo).future);
+                final result = await ref.read(getScanToPayOrderProvider(order!.bakongNo).future);
                 return result;
               } catch (e) {
                 showErrorToast(e);
-                return TransferPaymentResult.failed(order?.bakongNo ?? account);
+                return ScanToPayResult.failed(order?.bakongNo ?? account);
               }
             },
           );

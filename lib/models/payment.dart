@@ -13,6 +13,8 @@ enum PaymentType {
   exchange,
   /// 充值
   recharge,
+  ///
+  scanToPay
 }
 
 abstract class PaymentResult extends IOrderDetailView {
