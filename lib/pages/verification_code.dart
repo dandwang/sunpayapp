@@ -153,6 +153,8 @@ class _Inputs extends _ConsumerWidget {
       showErrorToast(e);
       ref.read(loadingProvider.notifier).set(false);
       ref.read(codeProvider.notifier).set('');
+    } finally {
+      hideLoading();
     }
   }
 
