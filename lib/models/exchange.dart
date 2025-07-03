@@ -125,8 +125,8 @@ class ExchangeCoinPair {
       return '$rate (1 ${to.currency} = ${rawData['inRate']} ${from.currency})';  
     }
     /// 兑出
-    final rate_ = (Decimal.one / Decimal.parse(rawData['outRate'])).toDecimal(scaleOnInfinitePrecision: from.display);
-    return '$rate (1 ${to.currency} = $rate_ ${from.currency})';
+    // final rate_ = (Decimal.one / Decimal.parse(rawData['outRate'])).toDecimal(scaleOnInfinitePrecision: from.display);
+    return '$rate (1 ${from.currency} = ${rawData['outRate']} ${to.currency})';
   }
 
   /// 支持交换
