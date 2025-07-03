@@ -126,8 +126,7 @@ flutter_native_splash:
   # background color
   color: "#EB5E1B"
   # 4x image
-  image:
-    assets/splash.png
+  image: assets/splash.png
   # platform specific settings
   ios_content_mode: scaleToFill
   android_gravity: fill

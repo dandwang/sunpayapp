@@ -333,9 +333,9 @@ class ScanToPayResult extends PaymentResult {
         OrderDetailItem(t.transfer.orderId, orderId),
         OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
         if (isBankong)
-          OrderDetailItem(t.transfer.receiveAccount, receiveBank ?? '--'),
+          OrderDetailItem(t.bill.reciprocalCompany, receiveBank ?? '--'),
         if (isBankong)
-          OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),
+          OrderDetailItem(t.bill.reciprocalAccount, receiveUser ?? '--'),
         if (fees != null)
           OrderDetailItem(t.transfer.amount, '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin')
         else
