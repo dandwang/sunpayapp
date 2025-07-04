@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:sunpay/i18n/strings.g.dart';
+import 'package:sunpay/providers/locale.dart';
 import 'package:sunpay/utils/colors.dart';
 import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/utils/sheets.dart';
@@ -54,8 +55,8 @@ class _LanguageButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
-    final langCode = LocaleSettings.currentLocale.languageCode;
-    final languageText = switch (langCode) {
+    final language = ref.watch(languageProvider) ?? LocaleSettings.currentLocale.languageCode;
+    final languageText = switch (language) {
       'zh' => t.languageSettings.zh,
       'km' => t.languageSettings.km,
       _ => t.languageSettings.en,

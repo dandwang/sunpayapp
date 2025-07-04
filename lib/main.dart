@@ -72,6 +72,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
       logger.i('APP LISTEN PINCODEAUTH --- >>> $pinCodeAuth');
       setAppLockBackgroundLockLatency(pinCodeAuth.duration);
     }, fireImmediately: true);
+    ref.listenManual(localeProvider, (_, __) {});
   }
 
   @override
