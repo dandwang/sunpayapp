@@ -13,7 +13,7 @@ abstract class Payee with _$Payee {
     @JsonKey(name: 'accountInformation') required String account,
     @JsonKey(name: 'bakongAccountID') required String bakongAccount,
     @JsonKey(name: 'acquiringBank') required String bank,
-    required String bankIcon,
+    String? bankIcon,
     required String userId,
     @JsonKey(name: 'transactionCurrency') String? symbol,
     @JsonKey(name: 'transactionAmount') String? amount,

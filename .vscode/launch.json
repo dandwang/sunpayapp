@@ -23,6 +23,16 @@
             ],
         },
         {
+            "name": "iPhone UAT",
+            "request": "launch",
+            "type": "dart",
+            "args": [
+                "-d",
+                "00008110-001A00E63A86801E",
+                "--dart-define=ENV=uat"
+            ],
+        },
+        {
             "name": "Emulator",
             "request": "launch",
             "type": "dart",
