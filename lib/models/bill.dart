@@ -90,6 +90,17 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     _ => ExtraTransferType.sunpay,
   };
 
+  Color get amountColor {
+    if (billStatus == BillStatus.billMerchantPayRefundSuccess) {
+      return AppColors.text2;
+    }
+    return bizType.amountColor;
+  }
+
+  String get amountPrefix {
+    return bizType.amountPrefix;
+  }
+
   String get localizedBizType => switch (bizType) {
     BizType.transferOut || BizType.merchantUpPay =>
       '${t.transfer.self} - ${t.extraTransferType.sunpayOut}',
@@ -183,8 +194,6 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   @override
   Widget buildHeader() {
-    final amountColor = bizType.amountColor;
-    final amountPrefix = bizType.amountPrefix;
     final amountWidget = Text.rich(
       TextSpan(
         text: '$amountPrefix$amount',
