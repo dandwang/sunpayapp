@@ -60,6 +60,20 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
   @override
   Widget build(BuildContext context) {
     final disabled = widget.payee.amount == null || widget.payee.amount!.isEmpty;
+    final coin = _selectedCoinNotifier.value.symbol;
+    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin,),);
+    final limitView = switch (limits) {
+      AsyncData(:final value) => SizedBox(
+        height: 20,
+        child: Center(
+          child: Text(
+            '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} $coin',
+            style: const TextStyle(color: AppColors.primary),
+          ),
+        )
+      ),
+      _ => const SizedBox(height: 20,),
+    };
     return Scaffold(
       appBar: AppBar(
         title: Image.asset('$assetPath/scan2pay_title.png'),
@@ -73,7 +87,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
             //   _coinSelection(),
             const SizedBox(height: 20,),
             _amount(),
-            const SizedBox(height: 20,),
+            limitView,
             _payer(),
             if (disabled)
               _keyboard(),
@@ -299,8 +313,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     } else {
       buttonState = switch (limits) {
         AsyncData(:final value) => isAvailable(value, amount)
-              ? ButtonState.disabled
-              : ButtonState.enabled,
+          ? ButtonState.disabled
+          : ButtonState.enabled,
         AsyncLoading() => ButtonState.disabled,
         _ => ButtonState.enabled,
       };
