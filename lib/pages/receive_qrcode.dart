@@ -78,6 +78,19 @@ class _Qrcode extends ConsumerWidget {
         symbol: coin.symbol,
       ),
     );
+    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol));
+    final limitView = switch (limits) {
+      AsyncData(:final value) => SizedBox(
+        height: 20,
+        child: Center(
+          child: Text(
+            '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${coin.symbol}',
+            style: const TextStyle(color: AppColors.primary),
+          ),
+        )
+      ),
+      _ => const SizedBox(height: 20,),
+    };
     return Container(
       margin: margin,
       clipBehavior: Clip.hardEdge,
@@ -142,7 +155,9 @@ class _Qrcode extends ConsumerWidget {
                 ),
                 const SizedBox(height: 20),
                 const AppDottedLine(),
-                const SizedBox(height: 40),
+                const SizedBox(height: 10),
+                limitView,
+                const SizedBox(height: 10),
                 Stack(
                   children: [
                     _qrcodeSquare(ref, asyncQrcode),

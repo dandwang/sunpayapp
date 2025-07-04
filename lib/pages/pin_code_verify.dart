@@ -117,7 +117,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                data.amount,
+                data.payAmount ?? data.amount,
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.text,
                   fontSize: 20,

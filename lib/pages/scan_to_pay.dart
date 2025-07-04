@@ -262,9 +262,9 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
     final maxAmount = ref.read(provider).valueOrNull;
     if (maxAmount != null) {
       final decimalAmount = Decimal.parse(amount);
-      if (Decimal.parse(maxAmount) < decimalAmount) {
-        showToast('${t.exchange.limitAmount}: $maxAmount');
-      }
+      // if (Decimal.parse(maxAmount) < decimalAmount) {
+      //   showToast('${t.exchange.limitAmount}: $maxAmount');
+      // }
     }
   }
 }
@@ -279,10 +279,16 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   final String account;
   final String qrCode;
 
+  bool isAvailable(Map limits, String amount) {
+    final decimalAmount = Decimal.parse(amount);
+    return Decimal.parse(limits['minAmount']) > decimalAmount ||
+        Decimal.parse(limits['maxAmount']) < decimalAmount;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final maxAmount = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.value.symbol));
-    var buttonState = switch (maxAmount) {
+    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.value.symbol));
+    var buttonState = switch (limits) {
       AsyncData() => ButtonState.enabled,
       AsyncLoading() => ButtonState.disabled,
       _ => ButtonState.enabled,
@@ -291,10 +297,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     if (amount.isEmpty || amount == '0') {
       buttonState = ButtonState.disabled;
     } else {
-      final decimalAmount = Decimal.parse(amount);
-      buttonState = switch (maxAmount) {
-        AsyncData(:final value) =>
-          Decimal.parse(value) < decimalAmount
+      buttonState = switch (limits) {
+        AsyncData(:final value) => isAvailable(value, amount)
               ? ButtonState.disabled
               : ButtonState.enabled,
         AsyncLoading() => ButtonState.disabled,

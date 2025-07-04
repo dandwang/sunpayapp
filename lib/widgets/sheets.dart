@@ -447,7 +447,6 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
   Widget build(BuildContext context) {
     final selectedCoin =
         ref.watch(selectedCoinProvider(SelectedCoinClan.receiveQrcode))!;
-    final maxAmount = ref.read(apiBakongQrcodeAmountLimitProvider(coin: selectedCoin.symbol)).valueOrNull;
     return ValueListenableBuilder(
       valueListenable: _inputNumberNotifier,
       builder: (context, inputText, _) {
@@ -478,12 +477,16 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 onInput: (value) {
                   final target = '$inputText$value';
                   if (target.canBeInput(widget.regExp)) {
-                    if (maxAmount != null) {
-                      final amount = Decimal.parse(target);
-                      final maxAmount_ = Decimal.parse(maxAmount);
-                      if (amount > maxAmount_) {
-                        showToast('${t.exchange.limitAmount}: $maxAmount');
-                        return;
+                    final limits = ref.read(apiBakongQrcodeAmountLimitProvider(coin: selectedCoin.symbol)).valueOrNull;
+                    if (limits != null) {
+                      final minAmount = Decimal.tryParse(limits['minAmount']);
+                      final maxAmount = Decimal.tryParse(limits['maxAmount']);
+                      if (minAmount != null && maxAmount != null) {
+                        final amount = Decimal.parse(target);
+                        if (amount > maxAmount) {
+                          showToast('${t.exchange.limitAmount}: $maxAmount');
+                          return;
+                        }
                       }
                     }
                     _inputNumberNotifier.value = target;

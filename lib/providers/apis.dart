@@ -257,7 +257,7 @@ Future<void> apiPayBakongQrcodeOrder(
 }
 
 @riverpod
-Future<String> apiBakongQrcodeAmountLimit(Ref ref, { required String coin }) async {
+Future<Map> apiBakongQrcodeAmountLimit(Ref ref, { required String coin }) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
     '/mini/bakong/qr/amount/limit',
