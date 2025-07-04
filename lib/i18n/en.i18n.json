@@ -10,7 +10,7 @@
     "requirePermissions": "Request the following permissions"
   },
   "bill": {
-    "amount": "",
+    "amount": "Amount",
     "bizNo": "Business Order Number",
     "bizType": "Business Type",
     "completedDate": "Completion Time",
@@ -19,12 +19,12 @@
     "exchangeOutAmount": "Amount Exchanged Out",
     "exchangeOutSymbol": "Currency Exchanged Out",
     "exchangeRate": "Exchange Rate",
-    "fee": "",
+    "fee": "Fee",
     "needToPay": "Payment Amount",
     "operator": "Operator",
     "orderedDate": "Order Time",
-    "payee": "",
-    "payer": "",
+    "payee": "Payee",
+    "payer": "Payer",
     "paymentAmount": "Payment Amount",
     "paymentSymbol": "Payment Currency",
     "receiveAmount": "Received Amount",
@@ -32,7 +32,7 @@
     "rechargeNumber": "Top-up Number",
     "reciprocalAccount": "Recipient Account",
     "reciprocalCompany": "Recipient Bank/Company",
-    "reciprocalNickname": "",
+    "reciprocalNickname": "Recipient Nickname",
     "remark": "Remarks",
     "self": "Bills",
     "status": "Status",
@@ -257,7 +257,7 @@
       "bill_water_refunded": "Refunded",
       "bill_water_refunding": "Refund Processing"
     },
-    "symbol": "",
+    "symbol": "Currency",
     "txNo": "Transaction ID",
     "types(map)": {
       "BATCH_TRANSFER": "Batch Transfer",
@@ -342,7 +342,7 @@
     "common": {
       "empty": "Data cannot be empty",
       "network": "Network Error",
-      "tryLater": ""
+      "tryLater": "Please retry later"
     },
     "password": {
       "length": "Password must be at least 8 characters",
@@ -425,10 +425,10 @@
     "cardType": "ID Type",
     "completeSelf": "Complete Identity Verification",
     "completeSelfHintText": "Unlock Full Features & Secure Your Account",
-    "continueAfterKyc": "",
+    "continueAfterKyc": "Continue after KYC verification",
     "firstName": "Name",
     "gallery": "Upload from Gallery",
-    "go": "",
+    "go": "Verify Now",
     "hintText": "Completing KYC security verification is crucial for the security of your account. Through KYC verification, you can authenticate your identity, enhance the security of your account, and gain access to more services and features of the PAI wallet. If your TELEGRAM account is lost or encounters any issues, your KYC verification information will also assist you in quickly restoring access to your PAI wallet account and funds. We recommend that you complete KYC verification as soon as possible to enjoy a safer and more convenient payment experience",
     "idCard": "ID Card",
     "lastName": "Surname",
@@ -440,7 +440,7 @@
     "pLastName": "Please enter your surname",
     "passport": "Passport",
     "reauth": "Reverify",
-    "requestAfterKyc": "",
+    "requestAfterKyc": "Resubmit after KYC approval",
     "safeTitle": "KYC Verification",
     "status": {
       "audit": "Under Review",
