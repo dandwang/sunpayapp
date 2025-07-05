@@ -257,7 +257,9 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         reciprocalNameField = t.bill.payer;
       }
     } else if (extraTransferType == ExtraTransferType.sunpay) {
-      if (bizType == BizType.transferIn) {
+      if (bizType == BizType.transferOut) {
+        reciprocalNameField = t.bill.payee;
+      } else if (bizType == BizType.transferIn) {
         reciprocalNameField = t.bill.payer;
       }
     }
