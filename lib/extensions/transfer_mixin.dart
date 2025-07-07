@@ -361,7 +361,11 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           if (coinConfig == null) {
             return;
           }
-          final config = coinConfig.where((e) => e.currencyCode == coin).first;
+          final index = coinConfig.indexWhere((e) => e.currencyCode == coin);
+          if (index < 0) {
+            return;
+          }
+          final config = coinConfig[index];
           if (config.transferMin != null && decimalAmount < Decimal.parse(config.transferMin!)) {
             ref.read(amountErrorProvider.notifier).set('${t.transfer.minAmount} ${config.transferMin} ${config.currencyCode}');
             return;
@@ -542,22 +546,30 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
     switch (widget.mode) {
       case TransferMode.sunpay:
         coin = ref.read(sunpayCoinProvider(widget.initCoin)).valueOrNull;
+        if (coin == null) {
+          return;
+        }
+        final fees = coin.fees(1, amount) ?? '';
+        ref.read(feeProvider.notifier).set(fees);
         break;
       case TransferMode.bakongBank:
         final bkCoin = ref.read(bakongCoinProvider(widget.initCoin)).symbol;
         final config = ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).valueOrNull;
         if (config != null) {
-          coin = config.where((e) => e.currencyCode == bkCoin).first;
+          final index = config.indexWhere((e) => e.currencyCode == bkCoin);
+          if (index >= 0) {
+            coin = config[index];
+          }
         }
+        if (coin == null) {
+          return;
+        }
+        final fees = coin.fees(2, amount) ?? '';
+        ref.read(feeProvider.notifier).set(fees);
         break;
       default:
         break;
     }
-    if (coin == null) {
-      return;
-    }
-    final fees = coin.fees(1, amount) ?? '';
-    ref.read(feeProvider.notifier).set(fees);
   }
 
   @override
