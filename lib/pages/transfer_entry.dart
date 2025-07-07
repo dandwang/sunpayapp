@@ -24,7 +24,9 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
   void initState() {
     super.initState();
     Future(() {
-      ref.invalidate(apiGetPermissionsProvider);
+      ref
+        ..invalidate(apiGetPermissionsProvider)
+        ..invalidate(meProvider);
     });
   }
 

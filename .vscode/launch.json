@@ -5,7 +5,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Simulator",
+            "name": "Sim",
             "request": "launch",
             "type": "dart",
             "args": [
@@ -23,6 +23,16 @@
             ],
         },
         {
+            "name": "Sim UAT",
+            "request": "launch",
+            "type": "dart",
+            "args": [
+                "-d",
+                "78ED60EE-B0F6-4D49-83F9-9E4075B09B65",
+                "--dart-define=ENV=uat"
+            ],
+        },
+        {
             "name": "iPhone UAT",
             "request": "launch",
             "type": "dart",
@@ -33,7 +43,7 @@
             ],
         },
         {
-            "name": "Emulator",
+            "name": "Emu",
             "request": "launch",
             "type": "dart",
             "args": [
