@@ -139,7 +139,6 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(telNoProvider, (_, __) {
       ref.read(showPasswordProvider.notifier).set(false);
-      ref.read(passwordProvider.notifier).set('');
     });
     final readOnly = ref.watch(loadingProvider);
     final countryCode = ref.watch(telCodeProvider);
@@ -171,9 +170,25 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
   }
 }
 
-class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
+class _PasswordInput extends ConsumerStatefulWidget {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _PasswordInputState();
+}
+
+class _PasswordInputState extends ConsumerState with _Providers, SignMixin {
+  final textController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    ref.listenManual(telNoProvider, (_, __) {
+      textController.text = '';
+      ref.read(passwordProvider.notifier).set('');
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     ref.listen(passwordProvider, (_, __) {});
     final showPassword = ref.watch(showPasswordProvider);
     final readOnly = ref.watch(loadingProvider);
@@ -184,6 +199,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
       child: Column(
         children: [
           TextInputView(
+            controller: textController,
             title: context.t.sign.password,
             placeholder: context.t.sign.pPassword,
             readOnly: readOnly || !showPassword,
