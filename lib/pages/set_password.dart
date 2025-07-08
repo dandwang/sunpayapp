@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/routes.dart';
 
 import '../extensions/sign_mixin.dart';
 import '../i18n/strings.g.dart';
@@ -12,34 +14,34 @@ import '../widgets/views.dart';
 
 mixin _Providers {
   InputProvider get passwordProvider => inputProvider(InputClan.password);
-  InputProvider get confirmPasswordProvider => inputProvider(InputClan.confirmPassword);
-  BoolValueProvider get visibleProvider => boolValueProvider(BoolValueClan.setPasswordVisible);
-  BoolValueProvider get confirmVisibleProvider => boolValueProvider(BoolValueClan.confirmPasswordVisible); 
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.setPasswordLoading);
+  InputProvider get confirmPasswordProvider =>
+      inputProvider(InputClan.confirmPassword);
+  BoolValueProvider get visibleProvider =>
+      boolValueProvider(BoolValueClan.setPasswordVisible);
+  BoolValueProvider get confirmVisibleProvider =>
+      boolValueProvider(BoolValueClan.confirmPasswordVisible);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.setPasswordLoading);
 }
 
 /// 设置用户名与密码
-/// 
+///
 /// options: 'mobileArea', 'mobileNo', 'payPassword'
-/// 
+///
 /// [options] 为空时, 调用更新密码接口 '/user/center/updateLoginPassword'
 ///           不为空时, 调用充值密码接口 '/password/forgetPassword'
 Future<bool?> showPasswordSetting(BuildContext context, [Map? options]) async {
-  final page = _SetPasswordPage(options: options,);
-  final route = MaterialPageRoute<bool>(builder: (_) => page,);
-  return await Navigator.of(context).push(route);
+  return context.pushNamed(AppRoute.setPassword2.name, extra: options);
 }
 
-class _SetPasswordPage extends StatelessWidget {
-  const _SetPasswordPage({ this.options });
+class SetPassword2Page extends StatelessWidget {
+  const SetPassword2Page({super.key, this.options});
   final Map? options;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-      ),
+      appBar: AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: GestureDetector(
@@ -50,14 +52,14 @@ class _SetPasswordPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 40,),
+            const SizedBox(height: 40),
             _TitleText(),
-            const SizedBox(height: 20,),
+            const SizedBox(height: 20),
             _PasswordInput(),
-            const SizedBox(height: 20,),
+            const SizedBox(height: 20),
             _ConfirmPasswordInput(),
-            const SizedBox(height: 40,),
-            _SubmitButton(options: options,),
+            const SizedBox(height: 40),
+            _SubmitButton(options: options),
           ],
         ),
       ),
@@ -72,13 +74,10 @@ class _TitleText extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TitleTile(t.setPassword.title),
-        const SizedBox(height: 10,),
+        const SizedBox(height: 10),
         Text(
-          t.setPassword.hintText, 
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.grey8F
-          ),
+          t.setPassword.hintText,
+          style: const TextStyle(fontSize: 14, color: AppColors.grey8F),
         ),
       ],
     );
@@ -97,13 +96,13 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
 
     return TextInputView(
       title: t.setPassword.password,
-      placeholder: t.setPassword.pPassword, 
+      placeholder: t.setPassword.pPassword,
       obscureText: !visible,
       trailing: buildVisibleButton(
         visible: visible,
         onPressed: () {
           ref.watch(visibleProvider.notifier).set(!visible);
-        }, 
+        },
       ),
       onChanged: (text) {
         ref.read(passwordProvider.notifier).set(text);
@@ -121,12 +120,12 @@ class _ConfirmPasswordInput extends ConsumerWidget with _Providers, SignMixin {
     return TextInputView(
       title: t.setPassword.confirmPassword,
       placeholder: t.setPassword.pConfirmPassword,
-      obscureText: !visible, 
+      obscureText: !visible,
       trailing: buildVisibleButton(
         visible: visible,
         onPressed: () {
           ref.watch(confirmVisibleProvider.notifier).set(!visible);
-        }, 
+        },
       ),
       onChanged: (text) {
         ref.read(confirmPasswordProvider.notifier).set(text);
@@ -136,7 +135,7 @@ class _ConfirmPasswordInput extends ConsumerWidget with _Providers, SignMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  const _SubmitButton({ this.options });
+  const _SubmitButton({this.options});
   final Map? options;
 
   onSubmit(WidgetRef ref) async {
@@ -149,7 +148,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     try {
       ref.read(loadingProvider.notifier).set(true);
       if (options != null) {
-        final data = { ...?options, 'loginPassword': pwd, };
+        final data = {...?options, 'loginPassword': pwd};
         await ref.read(apiResetPasswordProvider(data).future);
       } else {
         await ref.read(apiSetPasswordProvider(pwd).future);
@@ -170,10 +169,10 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final disabled = pwd.isEmpty || confirmPwd.isEmpty;
     final state = switch (loading) {
       true => ButtonState.loading,
-      _ => disabled ? ButtonState.disabled : ButtonState.enabled
+      _ => disabled ? ButtonState.disabled : ButtonState.enabled,
     };
     return StateButton(
-      label: t.common.done, 
+      label: t.common.done,
       state: state,
       onPressed: () => onSubmit(ref),
     );

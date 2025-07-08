@@ -28,8 +28,7 @@ const _kb = 1024;
 const _mb = 1024 * _kb;
 
 showKycAuth(BuildContext context) {
-  final route = CupertinoPageRoute(builder: (context) => const KycPage());
-  Navigator.of(context, rootNavigator: true).push(route);
+  context.pushNamed(AppRoute.kyc.name);
 }
 
 /// KYC认证入口
@@ -209,17 +208,11 @@ class _KysStatus extends ConsumerWidget {
           statusText: data.status!.label,
           statusAssetName: 'kyc_failed.png',
           buttonLabel: t.kyc.reauth,
-          onPressedButton: () {
-            final page = CupertinoPageRoute(
-              builder: (context) => const KycAuthPage(),
-            );
-            Navigator.of(context).push(page);
-          },
+          onPressedButton: () => context.pushNamed(AppRoute.kycAuth.name),
         );
         break;
       case KycStatus.none:
-        final page = CupertinoPageRoute(builder: (context) => const KycAuthPage());
-        Navigator.of(context).push(page);
+        context.pushNamed(AppRoute.kycAuth.name);
         break;
       default:
     }
@@ -503,15 +496,14 @@ class _NextStep extends ConsumerWidget {
     return StateButton(
       label: t.common.next,
       state: state,
-      onPressed: () {
-        final page = CupertinoPageRoute(builder: (context) => _KycCardImages());
-        Navigator.of(context).push(page);
-      },
+      onPressed: () => context.pushNamed(AppRoute.kycCardImages.name),
     );
   }
 }
 
-class _KycCardImages extends ConsumerWidget {
+class KycCardImagesPage extends ConsumerWidget {
+  const KycCardImagesPage({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final kycData = ref.read(kycDataProvider).valueOrNull;

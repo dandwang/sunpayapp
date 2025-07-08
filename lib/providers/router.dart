@@ -42,6 +42,9 @@ import '../pages/recharge.dart';
 import '../pages/scan.dart';
 import '../pages/scan_to_pay.dart';
 import '../pages/security_settings.dart';
+import '../pages/set_name.dart';
+import '../pages/set_password.dart';
+import '../pages/set_pin_code.dart';
 import '../pages/settings.dart';
 import '../pages/signin.dart';
 import '../pages/signup.dart';
@@ -50,6 +53,7 @@ import '../pages/transfer2bakong_wallet.dart';
 import '../pages/transfer2sunpay.dart';
 import '../pages/transfer_confirm.dart';
 import '../pages/transfer_entry.dart';
+import '../pages/verification_code.dart';
 import '../pages/verify_password.dart';
 import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
@@ -108,6 +112,48 @@ GoRouter router(Ref ref) {
         name: AppRoute.customerService.name,
         path: '/${AppRoute.customerService.name}',
         builder: (context, state) => const CustomerServicePage(),
+      ),
+      GoRoute(
+        name: AppRoute.setName.name,
+        path: '/${AppRoute.setName.name}',
+        builder: (context, state) {
+          final parameters = state.uri.queryParameters;
+          final token = parameters[AppRouteQueryParameter.token.name]!;
+          return SetNamePage(token: token);
+        },
+      ),
+      GoRoute(
+        name: AppRoute.setPassword2.name,
+        path: '/${AppRoute.setPassword2.name}',
+        builder: (context, state) {
+          return SetPassword2Page(options: state.extra as Map);
+        },
+      ),
+      GoRoute(
+        name: AppRoute.setPinCode.name,
+        path: '/${AppRoute.setPinCode.name}',
+        builder: (context, state) {
+          final parameters = state.uri.queryParameters;
+          final token = parameters[AppRouteQueryParameter.token.name];
+          return SetPinCodePage(token: token);
+        },
+      ),
+      GoRoute(
+        name: AppRoute.verificationCode.name,
+        path: '/${AppRoute.verificationCode.name}',
+        builder: (context, state) {
+          final parameters = state.uri.queryParameters;
+          final countryCode =
+              parameters[AppRouteQueryParameter.countryCode.name]!;
+          final phoneNumber =
+              parameters[AppRouteQueryParameter.phoneNumber.name]!;
+          return VerificationCodePage(
+            telCode: countryCode,
+            telNo: phoneNumber,
+            syncCallAfterVerified:
+                state.extra as Future<bool> Function(String)?,
+          );
+        },
       ),
       GoRoute(
         name: AppRoute.web.name,
@@ -332,6 +378,12 @@ List<StatefulShellBranch> _branches = [
                 path: '/${AppRoute.kycAuth.name}',
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const KycAuthPage(),
+              ),
+              GoRoute(
+                name: AppRoute.kycCardImages.name,
+                path: '/${AppRoute.kycCardImages.name}',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) => const KycCardImagesPage(),
               ),
             ],
           ),

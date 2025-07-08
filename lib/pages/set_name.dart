@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/routes.dart';
 
 import '../extensions/sign_mixin.dart';
 import '../i18n/strings.g.dart';
@@ -11,32 +13,36 @@ import '../widgets/views.dart';
 
 mixin _Providers {
   InputProvider get nameProvider => inputProvider(InputClan.name);
-  StringValueProvider get nameErrorProvider => stringValueProvider(StringValueClan.nameError);
+  StringValueProvider get nameErrorProvider =>
+      stringValueProvider(StringValueClan.nameError);
   InputProvider get passwordProvider => inputProvider(InputClan.password);
-  StringValueProvider get passwordErrorProvider => stringValueProvider(StringValueClan.passwordError);
-  BoolValueProvider get visibleProvider => boolValueProvider(BoolValueClan.setNamePasswordVisible);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.setNameLoading);
+  StringValueProvider get passwordErrorProvider =>
+      stringValueProvider(StringValueClan.passwordError);
+  BoolValueProvider get visibleProvider =>
+      boolValueProvider(BoolValueClan.setNamePasswordVisible);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.setNameLoading);
 }
 
 /// 设置用户名与密码
-Future<bool?> showNameSetting(BuildContext context, {
-  required String token
+Future<bool?> showNameSetting(
+  BuildContext context, {
+  required String token,
 }) async {
-  final page = _SetNamePage(token: token,);
-  final route = MaterialPageRoute<bool>(builder: (_) => page,);
-  return await Navigator.of(context).push(route);
+  return context.pushNamed<bool>(
+    AppRoute.setName.name,
+    queryParameters: {AppRouteQueryParameter.token.name: token},
+  );
 }
 
-class _SetNamePage extends StatelessWidget {
-  const _SetNamePage({ required this.token });
+class SetNamePage extends StatelessWidget {
+  const SetNamePage({super.key, required this.token});
   final String token;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-      ),
+      appBar: AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -56,7 +62,7 @@ class _SetNamePage extends StatelessWidget {
               _NameInput(),
               _PasswordInput(),
               const SizedBox(height: 40),
-              _SubmitButton(token: token,),
+              _SubmitButton(token: token),
             ],
           ),
         ),
@@ -73,7 +79,7 @@ class _NameInput extends ConsumerWidget with _Providers {
     final loading = ref.watch(loadingProvider);
     return TextInputView(
       title: t.setName.name,
-      placeholder: t.setName.pName, 
+      placeholder: t.setName.pName,
       readOnly: loading,
       errorText: error.isEmpty ? null : error,
       maxLength: 16,
@@ -95,14 +101,14 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
     return TextInputView(
       title: t.setName.password,
       placeholder: t.setName.pPassword,
-      obscureText: !visible, 
+      obscureText: !visible,
       readOnly: loading,
       errorText: error.isEmpty ? null : error,
       trailing: buildVisibleButton(
         visible: visible,
         onPressed: () {
           ref.read(visibleProvider.notifier).set(!visible);
-        }
+        },
       ),
       onChanged: (text) {
         ref.read(passwordErrorProvider.notifier).set('');
@@ -113,7 +119,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  const _SubmitButton({ required this.token, });
+  const _SubmitButton({required this.token});
   final String token;
 
   onSubmit(WidgetRef ref) async {
@@ -132,11 +138,13 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     try {
       ref.read(loadingProvider.notifier).set(true);
       await ref.read(apiUniqueNameProvider(name).future);
-      await ref.read(apiSetNameAndPasswordProvider(
-        userName: name, 
-        password: password,
-        token: token
-      ).future);
+      await ref.read(
+        apiSetNameAndPasswordProvider(
+          userName: name,
+          password: password,
+          token: token,
+        ).future,
+      );
       Navigator.of(ref.context).pop(true);
     } catch (e) {
       showErrorToast(e);
@@ -152,10 +160,10 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final disabled = name.isEmpty || password.isEmpty;
     final state = switch (loading) {
       true => ButtonState.loading,
-      _ => disabled ? ButtonState.disabled : ButtonState.enabled
+      _ => disabled ? ButtonState.disabled : ButtonState.enabled,
     };
     return StateButton(
-      label: t.common.done, 
+      label: t.common.done,
       state: state,
       onPressed: () => onSubmit(ref),
     );

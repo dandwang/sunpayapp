@@ -106,63 +106,53 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
   }
 
   Future<void> _submit() async {
-    try {
-      final contentView = OtcPinCodeContentView(
-        symbol: widget.symbol,
-        amount: widget.amount,
-      );
-      final pinCode = await showPinCodeVerify(
-        ref,
-        contentView: contentView,
-      );
-      if (pinCode == null) return;
-      showLoading();
-      await showPaymentProcess(
-        context: context,
-        accountId: widget.to,
-        asyncPayment: () async {
-          try {
-            // create order
-            final order = await ref.read(
-              apiConfirmOtcOrderProvider(orderId: widget.orderId).future,
-            );
-            // sign order
-            final signature = await ref.read(
-              apiClientSignProvider(clientSign: order.clientSign).future,
-            );
-            // pay order
-            await ref.read(
-              apiPayOtcOrderProvider(
-                orderId: widget.orderId,
-                symbol: order.symbol,
-                amount: order.amount,
-                bizType: order.bizType,
-                password: pinCode,
-                clientSign: signature,
-              ).future,
-            );
-            // payment succeeded
-            return OtcPaymentResult(
+    final contentView = OtcPinCodeContentView(
+      symbol: widget.symbol,
+      amount: widget.amount,
+    );
+    final pinCode = await showPinCodeVerify(ref, contentView: contentView);
+    if (pinCode == null) return;
+    await showPaymentProcess(
+      context: context,
+      accountId: widget.to,
+      asyncPayment: () async {
+        try {
+          // create order
+          final order = await ref.read(
+            apiConfirmOtcOrderProvider(orderId: widget.orderId).future,
+          );
+          // sign order
+          final signature = await ref.read(
+            apiClientSignProvider(clientSign: order.clientSign).future,
+          );
+          // pay order
+          await ref.read(
+            apiPayOtcOrderProvider(
               orderId: widget.orderId,
-              status: PaymentStatus.succeed,
-              symbol: widget.symbol,
-              amount: widget.amount,
-            );
-          } catch (e) {
-            showErrorToast(e);
-            return OtcPaymentResult(
-              orderId: widget.orderId,
-              status: PaymentStatus.failed,
-              symbol: widget.symbol,
-              amount: widget.amount,
-            );
-          }
-        },
-      );
-    } catch (e) {
-      showErrorToast(e);
-    } finally {
-      hideLoading();
-    }
+              symbol: order.symbol,
+              amount: order.amount,
+              bizType: order.bizType,
+              password: pinCode,
+              clientSign: signature,
+            ).future,
+          );
+          // payment succeeded
+          return OtcPaymentResult(
+            orderId: widget.orderId,
+            status: PaymentStatus.succeed,
+            symbol: widget.symbol,
+            amount: widget.amount,
+          );
+        } catch (e) {
+          showErrorToast(e);
+          return OtcPaymentResult(
+            orderId: widget.orderId,
+            status: PaymentStatus.failed,
+            symbol: widget.symbol,
+            amount: widget.amount,
+          );
+        }
+      },
+    );
   }
 }

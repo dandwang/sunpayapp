@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:quiver/async.dart';
+import 'package:sunpay/utils/routes.dart';
 
 import '../common/extensions/duration.dart';
 import '../i18n/strings.g.dart';
@@ -15,35 +17,37 @@ import '../widgets/views.dart';
 
 mixin _Providers {
   InputProvider get codeProvider => inputProvider(InputClan.verificationCode);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.setNameLoading);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.setNameLoading);
 }
 
 /// 验证码页面
-/// 
+///
 /// [telCode] 区号
-/// 
+///
 /// [telNo]   手机号
-/// 
+///
 /// 验证码验证成功后退出并返回当前验证码, 失败后停留页面不返回
-Future<String?> showVerificationCodePage(BuildContext context, {
+Future<String?> showVerificationCodePage(
+  BuildContext context, {
   required String telCode,
   required String telNo,
   Future<bool> Function(String)? syncCallAfterVerified,
   bool isMaterial = false,
 }) async {
-  final page = _VerificationCodePage(
-    telCode: telCode, 
-    telNo: telNo,
-    syncCallAfterVerified: syncCallAfterVerified,
+  return context.pushNamed(
+    AppRoute.verificationCode.name,
+    queryParameters: {
+      AppRouteQueryParameter.countryCode.name: telCode,
+      AppRouteQueryParameter.phoneNumber.name: telNo,
+    },
+    extra: syncCallAfterVerified,
   );
-  final Route<String> route = isMaterial
-    ? MaterialPageRoute(builder: (_) => page)
-    : CupertinoPageRoute(builder: (route) => page);
-  return Navigator.of(context).push(route);
 }
 
-class _VerificationCodePage extends StatelessWidget {
-  const _VerificationCodePage({ 
+class VerificationCodePage extends StatelessWidget {
+  const VerificationCodePage({
+    super.key,
     required this.telCode,
     required this.telNo,
     this.syncCallAfterVerified,
@@ -59,61 +63,52 @@ class _VerificationCodePage extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 40),
-          _VerificationCodeText(telCode: telCode, telNo: telNo,),
+          _VerificationCodeText(telCode: telCode, telNo: telNo),
           const SizedBox(height: 30),
           _Inputs(
-            telCode: telCode, 
+            telCode: telCode,
             telNo: telNo,
             syncCallAfterVerified: syncCallAfterVerified,
           ),
           const SizedBox(height: 5),
-          _Coundown(telCode: telCode, telNo: telNo,),
+          _Coundown(telCode: telCode, telNo: telNo),
         ],
       ),
     );
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-      ),
+      appBar: AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(child: contentView,),
-            _Keyboard(),
-          ],
-        ),
+        child: Column(children: [Expanded(child: contentView), _Keyboard()]),
       ),
     );
   }
 }
 
 class _VerificationCodeText extends _ConsumerWidget {
-  const _VerificationCodeText({
-    required super.telCode,
-    required super.telNo
-  });
+  const _VerificationCodeText({required super.telCode, required super.telNo});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     /// 显示前2后4
     final phoneNumber = '$telCode$telNo';
     var hideCount = phoneNumber.substring(2, phoneNumber.length - 4).length;
-    final safeNumber = phoneNumber.replaceRange(2, phoneNumber.length - 4, '*' * hideCount);
+    final safeNumber = phoneNumber.replaceRange(
+      2,
+      phoneNumber.length - 4,
+      '*' * hideCount,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(width: double.infinity,),
+        const SizedBox(width: double.infinity),
         TitleTile(t.verificationCode.self),
-        const SizedBox(height: 10,),
+        const SizedBox(height: 10),
         Text(
-          t.verificationCode.hintText(number: safeNumber), 
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.grey8F
-          ),
+          t.verificationCode.hintText(number: safeNumber),
+          style: const TextStyle(fontSize: 14, color: AppColors.grey8F),
         ),
       ],
     );
@@ -130,11 +125,7 @@ class _Inputs extends _ConsumerWidget {
 
   onVerify(WidgetRef ref) async {
     final code = ref.read(codeProvider);
-    final data = {
-      'mobileArea': telCode,
-      'mobileNo': telNo,
-      'verifyCode': code,
-    };
+    final data = {'mobileArea': telCode, 'mobileNo': telNo, 'verifyCode': code};
     try {
       showLoading();
       ref.read(loadingProvider.notifier).set(true);
@@ -174,9 +165,10 @@ class _Inputs extends _ConsumerWidget {
         children: List.generate(6, (index) {
           return Expanded(
             child: _InputTile(
-              char: text.isEmpty 
-                ? null
-                : (index < text.length ? text[index] : null),
+              char:
+                  text.isEmpty
+                      ? null
+                      : (index < text.length ? text[index] : null),
               hasFocus: text.length == index,
               loading: false,
             ),
@@ -188,7 +180,7 @@ class _Inputs extends _ConsumerWidget {
 }
 
 class _Coundown extends ConsumerStatefulWidget {
-  const _Coundown({ required this.telCode, required this.telNo});
+  const _Coundown({required this.telCode, required this.telNo});
   final String telCode;
   final String telNo;
 
@@ -207,7 +199,7 @@ class _CoundownState extends ConsumerState<_Coundown> {
 
   startCountDown() {
     countdownTimer = CountdownTimer(
-      const Duration(seconds: 60), 
+      const Duration(seconds: 60),
       const Duration(seconds: 1),
     )..listen((_) {
       if (mounted) {
@@ -218,8 +210,8 @@ class _CoundownState extends ConsumerState<_Coundown> {
 
   onResend(WidgetRef ref) async {
     final verified = await startSMSVerify(
-      context, 
-      telNo: widget.telNo, 
+      context,
+      telNo: widget.telNo,
       telCode: widget.telCode,
     );
     if (verified == true) {
@@ -234,30 +226,19 @@ class _CoundownState extends ConsumerState<_Coundown> {
         t.verificationCode.countDown(
           seconds: countdownTimer.remaining.inRoundedSeconds,
         ),
-        style: const TextStyle(
-          fontSize: 14,
-          color: AppColors.grey8F,
-        ),
+        style: const TextStyle(fontSize: 14, color: AppColors.grey8F),
       ),
       _ => CupertinoButton(
         sizeStyle: CupertinoButtonSize.small,
         padding: EdgeInsets.zero,
         child: Text(
-          t.verificationCode.resend, 
-          style: const TextStyle(
-            fontSize: 14,
-            color: Color(0xFF0075FC),
-          ),
-        ), 
+          t.verificationCode.resend,
+          style: const TextStyle(fontSize: 14, color: Color(0xFF0075FC)),
+        ),
         onPressed: () => onResend(ref),
       ),
     };
-    return Row(
-      children: [
-        const SizedBox(width: 11,),
-        child
-      ],
-    );
+    return Row(children: [const SizedBox(width: 11), child]);
   }
 
   @override
@@ -277,7 +258,7 @@ class _Keyboard extends ConsumerWidget with _Providers {
           return;
         }
         ref.read(codeProvider.notifier).set(text + char);
-      }, 
+      },
       onBackspace: () {
         if (ref.read(loadingProvider)) {
           return;
@@ -287,17 +268,13 @@ class _Keyboard extends ConsumerWidget with _Providers {
           return;
         }
         ref.read(codeProvider.notifier).set(text.substring(0, text.length - 1));
-      }
+      },
     );
   }
 }
 
 class _InputTile extends StatelessWidget {
-  const _InputTile({ 
-    this.char, 
-    this.hasFocus = false,
-    this.loading = false
-  });
+  const _InputTile({this.char, this.hasFocus = false, this.loading = false});
   final String? char;
   final bool hasFocus;
   final bool loading;
@@ -308,24 +285,27 @@ class _InputTile extends StatelessWidget {
       aspectRatio: 1,
       child: Container(
         decoration: BoxDecoration(
-          color: loading 
-            ? AppColors.greyBB
-            : (hasFocus ? AppColors.primary.withValues(alpha: 0.1) : AppColors.greyF6),
+          color:
+              loading
+                  ? AppColors.greyBB
+                  : (hasFocus
+                      ? AppColors.primary.withValues(alpha: 0.1)
+                      : AppColors.greyF6),
           borderRadius: BorderRadius.circular(6),
         ),
-        child: char != null
-          ? Center(child: Text(char!, style: const TextStyle(fontSize: 22),),)
-          : null,
+        child:
+            char != null
+                ? Center(
+                  child: Text(char!, style: const TextStyle(fontSize: 22)),
+                )
+                : null,
       ),
     );
   }
 }
 
 abstract class _ConsumerWidget extends ConsumerWidget with _Providers {
-  const _ConsumerWidget({
-    required this.telCode,
-    required this.telNo,
-  });
+  const _ConsumerWidget({required this.telCode, required this.telNo});
   final String telCode;
   final String telNo;
 }

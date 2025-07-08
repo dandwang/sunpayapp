@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/routes.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
@@ -28,14 +30,15 @@ enum PinCodeTwiceMode { signup, other }
 /// if token is not null: sets pin code for the first time
 /// if token is null: update pin code
 Future<bool?> showPinCodeSetting(BuildContext context, {String? token}) async {
-  final page = _SetPinCodePage(token: token);
-  final route = MaterialPageRoute<bool>(builder: (_) => page);
-  return await Navigator.of(context).push(route);
+  return context.pushNamed<bool>(
+    AppRoute.setPinCode.name,
+    queryParameters: {AppRouteQueryParameter.token.name: token},
+  );
 }
 
 /// 设置PIN码
-class _SetPinCodePage extends ConsumerWidget with _Providers {
-  const _SetPinCodePage({this.token});
+class SetPinCodePage extends ConsumerWidget with _Providers {
+  const SetPinCodePage({super.key, this.token});
   final String? token;
 
   @override

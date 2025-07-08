@@ -24,6 +24,7 @@ enum AppRoute {
   verifyPhoneNumber,
   verifyPassword,
   setPassword,
+  setPassword2,
   transfer,
   transfer2Sunpay,
   transfer2BakongBank,
@@ -41,7 +42,10 @@ enum AppRoute {
   payment,
   kyc,
   kycAuth,
+  kycCardImages,
   customerService,
+  setPinCode,
+  verificationCode,
 }
 
 enum AppRoutePathParameter {
@@ -68,4 +72,5 @@ enum AppRouteQueryParameter {
   countryCode,
   phoneNumber,
   account,
+  token,
 }
