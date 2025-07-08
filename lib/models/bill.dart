@@ -50,7 +50,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   const Bill._();
 
   factory Bill({
-    @JsonKey(name: 'bizNo') required String id,
+    @JsonKey(name: 'bizNo') required String orderId,
     @JsonKey(name: 'transNo') required String txId,
     @JsonKey(name: 'billStatus') required String status,
     required String subType,
@@ -78,6 +78,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     String? userAvatar,
     String? nickname,
     String? fee,
+    // signature
+    String? clientSign,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -265,7 +267,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     }
     final type = OrderDetailItem(t.bill.bizType, localizedBizType);
     final status = OrderDetailItem(t.bill.status, localizedStatus);
-    final bizNo = OrderDetailItem(t.bill.bizNo, id, copyText: id);
+    final bizNo = OrderDetailItem(t.bill.bizNo, orderId, copyText: orderId);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
     final reciprocalNickname = OrderDetailItem(
       reciprocalNameField,

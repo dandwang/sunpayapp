@@ -60,10 +60,13 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
     ref.listenManual(meProvider, (_, asyncMe) {
       final me = asyncMe.valueOrNull;
-      logger.d('APP LISTEN ME --- >>> $me');
-      final isUserLoggedIn = me?.isRegisteredUser ?? false;
-      setAppLockEnabled(isUserLoggedIn);
-      if (!isUserLoggedIn) {
+      logger.i('APP LISTEN ME --- >>> $me');
+      final enabled = me?.isRegisteredUser ?? false;
+      setAppLockEnabled(enabled);
+      if (enabled) {
+        final pinCodeAuth = ref.read(pinCodeAuthTypeProvider);
+        setAppLockBackgroundLockLatency(pinCodeAuth.duration);
+      } else {
         unlockAppScreen();
       }
     }, fireImmediately: true);
@@ -72,6 +75,8 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
       logger.i('APP LISTEN PINCODEAUTH --- >>> $pinCodeAuth');
       setAppLockBackgroundLockLatency(pinCodeAuth.duration);
     }, fireImmediately: true);
+
+    // keep locale alive through the app life
     ref.listenManual(localeProvider, (_, __) {});
   }
 

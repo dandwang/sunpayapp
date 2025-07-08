@@ -96,12 +96,6 @@ class DailyBillsTile extends StatelessWidget {
               ),
       onTap: () {
         showAppSheet(context, builder: (_) => BillDetailSheet(bill: bill));
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(
-        //     builder: (BuildContext context) => AlbumBillDetail(bill: bill),
-        //   ),
-        // );
       },
     );
   }
@@ -161,7 +155,10 @@ class AssetTile extends ConsumerWidget {
                   trailing: IconButton(
                     onPressed: () async {
                       if (!showBalance) {
-                        final pinCode = await showPinCodeVerify(ref, isViewMode: true);
+                        final pinCode = await showPinCodeVerify(
+                          ref,
+                          isViewMode: true,
+                        );
                         if (pinCode == null) {
                           return;
                         }

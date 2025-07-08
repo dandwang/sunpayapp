@@ -14,15 +14,20 @@ import '../common/utils/file.dart';
 import '../extensions/string.dart';
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
+import '../models/bill.dart';
 import '../models/coin.dart';
 import '../models/order.dart';
+import '../models/recharge.dart';
 import '../models/user.dart';
 import '../pages/customer_service.dart';
+import '../pages/payment_process.dart';
+import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
 import '../providers/coin.dart';
 import '../providers/locale.dart';
 import '../providers/me.dart';
 import '../providers/pin_code_auth_type.dart';
+import '../providers/recharge.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
@@ -515,7 +520,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
   }
 }
 
-class BillDetailSheet extends StatelessWidget {
+class BillDetailSheet extends ConsumerWidget {
   final IOrderDetailView bill;
   final bool showBar;
   final bool showButtons;
@@ -528,7 +533,7 @@ class BillDetailSheet extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final title = bill.buildTitle();
     final header = bill.buildHeader();
     final tiles = bill.buildDetailItemTiles();
@@ -549,6 +554,17 @@ class BillDetailSheet extends StatelessWidget {
         const AppDivider(),
         const SizedBox(height: 16),
         if (showButtons) _buttonsRow(context),
+        if (_hasPaymentButton)
+          SizedBox(
+            width: double.infinity,
+            child: ActionButton(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              text: t.common.pay,
+              onPressed: () async {
+                await _pay(ref);
+              },
+            ),
+          ),
         const SheetBottom(),
       ],
     );
@@ -635,6 +651,51 @@ class BillDetailSheet extends StatelessWidget {
       saveToAlbum: true,
     );
     return file;
+  }
+
+  bool get _hasPaymentButton {
+    if (bill is! Bill) return false;
+    final billModel = bill as Bill;
+    return billModel.billStatus == BillStatus.billMobileRechargePendingPay;
+  }
+
+  Future<void> _pay(WidgetRef ref) async {
+    if (bill is! Bill) return;
+    final billModel = bill as Bill;
+    switch (billModel.billStatus) {
+      case BillStatus.billMobileRechargePendingPay:
+        final pinCode = await showPinCodeVerify(ref);
+        if (pinCode == null) return;
+        showPaymentProcess(
+          context: ref.context,
+          accountId: billModel.outAccount!,
+          asyncPayment: () async {
+            final orderId = billModel.orderId;
+            try {
+              // sign order
+              final signature = await ref.read(
+                apiClientSignProvider(clientSign: billModel.clientSign!).future,
+              );
+              // pay order
+              await ref.read(
+                apiPayMobileRechargeOrderProvider(
+                  orderId: orderId,
+                  password: pinCode,
+                  clientSign: signature,
+                ).future,
+              );
+              final result = await ref.read(
+                getRechargeOrderProvider(orderId).future,
+              );
+              return result;
+            } catch (e) {
+              showErrorToast(e);
+              return RechargeResult.failed(orderId);
+            }
+          },
+        );
+      default:
+    }
   }
 }
 

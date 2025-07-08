@@ -303,6 +303,24 @@ Future<void> apiPayOtcOrder(
 }
 
 @riverpod
+Future<void> apiPayMobileRechargeOrder(
+  Ref ref, {
+  required String orderId,
+  required String password,
+  required String clientSign,
+}) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/recharge/pay',
+    data: {
+      'orderNo': orderId,
+      'payPassword': password,
+      'clientSign': clientSign,
+    },
+  );
+}
+
+@riverpod
 Future<User> apiGetUserInfo(Ref ref, {required String userId}) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/user/detail', data: {'bizNo': userId});

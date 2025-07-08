@@ -31,6 +31,7 @@ import '../pages/kyc.dart';
 import '../pages/language_settings.dart';
 import '../pages/me.dart';
 import '../pages/payment.dart';
+import '../pages/payment_process.dart';
 import '../pages/payment_result.dart';
 import '../pages/phone_number.dart';
 import '../pages/pin_code_verify.dart';
@@ -146,6 +147,9 @@ GoRouter router(Ref ref) {
       }
 
       _lastState = state;
+      if (redirectedUri?.scheme == appUriScheme) {
+        return '/${AppRoute.home.name}';
+      }
       return redirectedUri?.toString();
     },
   );
@@ -162,17 +166,26 @@ Uri? _handleDeepLink(Ref ref, Uri uri) {
       },
     );
   }
+  final me = ref.read(meProvider).valueOrNull;
+  if (me == null) {
+    // await me in redirect will cause black screen
+    // so let user try later
+    Future(() => showToast(t.error.common.tryLater));
+    if (_lastState == null) {
+      // no last page, goto home page to avoid showing GoRouter NotFound page
+      // because we have no route for external app scheme
+      return Uri(path: '/${AppRoute.home.name}');
+    } else {
+      // stay in last page
+      return _lastState?.uri;
+    }
+  }
   if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
     return Uri(
       path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
       queryParameters: uri.queryParameters,
     );
   } else if (uri.path == AppRoutePathParameter.requestPay.name) {
-    final me = ref.read(meProvider).valueOrNull;
-    if (me == null) {
-      showToast(t.error.common.tryLater);
-      return _lastState?.uri;
-    }
     if (!me.isKYCed) {
       return Uri(
         path: '/${AppRoute.home.name}/${AppRoute.kyc.name}',
@@ -365,6 +378,20 @@ List<StatefulShellBranch> _branches = [
             builder:
                 (_, state) =>
                     PaymentResultPage(data: state.extra as PaymentResult),
+          ),
+          GoRoute(
+            path: AppRoute.paymentInProgress.name,
+            name: AppRoute.paymentInProgress.name,
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (_, state) {
+              final parameters = state.uri.queryParameters;
+              final accountId =
+                  parameters[AppRouteQueryParameter.account.name]!;
+              return PaymentInProcessPage(
+                asyncPayment: state.extra as Future<PaymentResult> Function(),
+                accountId: accountId,
+              );
+            },
           ),
           GoRoute(
             path: AppRoute.assetList.name,

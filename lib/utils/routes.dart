@@ -30,6 +30,7 @@ enum AppRoute {
   transfer2BakongWallet,
   transferConfirm,
   paymentResult,
+  paymentInProgress,
   exchange,
   exchangeConfirm,
   scanToPay,
@@ -65,4 +66,5 @@ enum AppRouteQueryParameter {
   to,
   countryCode,
   phoneNumber,
+  account,
 }

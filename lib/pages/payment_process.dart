@@ -12,27 +12,27 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 
 /// 显示支付过程动画
-/// 
+///
 /// [accountId] 用户ID, 用于展示
-/// 
+///
 /// [asyncPayment] 异步支付请求, 需要外部处理异常
-/// 
+///
 /// 无需关心返回值, 请求成功失败都会自动跳转[PaymentResultPage]页面
 Future<void> showPaymentProcess({
   required BuildContext context,
   required String accountId,
   required Future<PaymentResult> Function() asyncPayment,
 }) async {
-  final page = _PaymentProcessPage(
-    accountId: accountId,
-    asyncPayment: asyncPayment,
+  return context.pushNamed<void>(
+    AppRoute.paymentInProgress.name,
+    extra: asyncPayment,
+    queryParameters: {AppRouteQueryParameter.account.name: accountId},
   );
-  final route = MaterialPageRoute(builder: (_) => page);
-  Navigator.of(context).push(route);
 }
 
-class _PaymentProcessPage extends StatefulWidget {
-  const _PaymentProcessPage({ 
+class PaymentInProcessPage extends StatefulWidget {
+  const PaymentInProcessPage({
+    super.key,
     required this.accountId,
     required this.asyncPayment,
   });
@@ -40,11 +40,10 @@ class _PaymentProcessPage extends StatefulWidget {
   final Future<PaymentResult> Function() asyncPayment;
 
   @override
-  State<StatefulWidget> createState() => _PaymentProcessPageState();
+  State<StatefulWidget> createState() => _PaymentInProcessPageState();
 }
 
-class _PaymentProcessPageState extends State<_PaymentProcessPage> {
-
+class _PaymentInProcessPageState extends State<PaymentInProcessPage> {
   @override
   void initState() {
     super.initState();
@@ -53,10 +52,7 @@ class _PaymentProcessPageState extends State<_PaymentProcessPage> {
 
   asyncRun() async {
     final result = await widget.asyncPayment();
-    context.goNamed(
-      AppRoute.paymentResult.name, 
-      extra: result,
-    );
+    context.goNamed(AppRoute.paymentResult.name, extra: result);
   }
 
   @override
@@ -64,23 +60,23 @@ class _PaymentProcessPageState extends State<_PaymentProcessPage> {
     return PopScope(
       canPop: false,
       child: Scaffold(
-        appBar: AppBar(automaticallyImplyLeading: false,),
+        appBar: AppBar(automaticallyImplyLeading: false),
         body: Column(
           children: [
-            const SizedBox(width: double.infinity, height: kToolbarHeight,),
+            const SizedBox(width: double.infinity, height: kToolbarHeight),
             Image.asset('$assetPath/transfer_trans.png'),
             const SizedBox(height: 5),
-            Text(widget.accountId, style: const TextStyle(fontSize: 16),),
+            Text(widget.accountId, style: const TextStyle(fontSize: 16)),
             const Spacer(),
             _AnimationWidget(),
             const Spacer(),
             Image.asset('$assetPath/dollar_filled.png'),
             const Spacer(),
             _BackHomeButton(),
-            const SizedBox(height: 40,)
+            const SizedBox(height: 40),
           ],
         ),
-      )
+      ),
     );
   }
 }
@@ -91,7 +87,6 @@ class _AnimationWidget extends StatefulWidget {
 }
 
 class _AnimationWidgetState extends State<_AnimationWidget> {
-
   Timer? timer;
   final List assetNames = [
     'arrow_up_lint4.png',
@@ -107,16 +102,13 @@ class _AnimationWidgetState extends State<_AnimationWidget> {
   }
 
   start() {
-    timer = Timer.periodic(
-      const Duration(milliseconds: 500), 
-      (_) {
-        final first = assetNames.removeAt(0);
-        assetNames.add(first);
-        if (mounted) {
-          setState(() {});
-        }
-      },
-    );
+    timer = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      final first = assetNames.removeAt(0);
+      assetNames.add(first);
+      if (mounted) {
+        setState(() {});
+      }
+    });
   }
 
   @override
@@ -124,7 +116,7 @@ class _AnimationWidgetState extends State<_AnimationWidget> {
     return Column(
       children: List.generate(assetNames.length, (index) {
         return Image.asset('$assetPath/${assetNames[index]}');
-      })
+      }),
     );
   }
 
@@ -140,19 +132,19 @@ class _BackHomeButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return FutureBuilder(
-      future: Future.delayed(const Duration(seconds: 5)), 
+      future: Future.delayed(const Duration(seconds: 5)),
       builder: (_, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           return StateButton(
-            label: t.paymentProcess.backHome, 
+            label: t.paymentProcess.backHome,
             state: ButtonState.enabled,
             onPressed: () {
               context.goNamed(AppRoute.home.name);
             },
           );
         }
-        return const SizedBox(height: 44,);
-      }
+        return const SizedBox(height: 44);
+      },
     );
   }
 }
