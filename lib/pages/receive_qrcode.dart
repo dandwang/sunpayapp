@@ -78,7 +78,7 @@ class _Qrcode extends ConsumerWidget {
         symbol: coin.symbol,
       ),
     );
-    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol));
+    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol, payType: 0,));
     final limitView = switch (limits) {
       AsyncData(:final value) => SizedBox(
         height: 20,
@@ -241,7 +241,7 @@ class _CoinAmountButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(_coinProvider)!;
-    ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol));
+    ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol, payType: 0,));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 48),
       child: Row(

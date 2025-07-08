@@ -55,13 +55,16 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
     Future(() {
       ref.read(amountProvider.notifier).set(widget.payee.amount ?? '');
     });
+    _selectedCoinNotifier.addListener(() {
+      ref.invalidate(apiBakongQrcodeAmountLimitProvider);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final disabled = widget.payee.amount == null || widget.payee.amount!.isEmpty;
     final coin = _selectedCoinNotifier.value.symbol;
-    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin,),);
+    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin, payType: 1,),);
     final limitView = switch (limits) {
       AsyncData(:final value) => SizedBox(
         height: 20,
@@ -252,34 +255,16 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
               final target = '$inputText$value';
               if (target.canBeInput(selectedCoin.regExpForInput)) {
                 ref.read(amountProvider.notifier).set(target);
-                availableAmount(target);
               }
             },
             onBackspace: () {
               final inputText = ref.read(amountProvider);
               ref.read(amountProvider.notifier).set(inputText.removeLast);
-              availableAmount(inputText);
             },
           );
         },
       ),
     );
-  }
-
-  void availableAmount(String amount) {
-    if (amount.isEmpty) {
-      return;
-    }
-    final provider = apiBakongQrcodeAmountLimitProvider(
-      coin: _selectedCoinNotifier.value.symbol,
-    );
-    final maxAmount = ref.read(provider).valueOrNull;
-    if (maxAmount != null) {
-      final decimalAmount = Decimal.parse(amount);
-      // if (Decimal.parse(maxAmount) < decimalAmount) {
-      //   showToast('${t.exchange.limitAmount}: $maxAmount');
-      // }
-    }
   }
 }
 
@@ -301,7 +286,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.value.symbol));
+    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.value.symbol, payType: 1,),);
     var buttonState = switch (limits) {
       AsyncData() => ButtonState.enabled,
       AsyncLoading() => ButtonState.disabled,

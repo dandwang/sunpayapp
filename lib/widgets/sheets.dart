@@ -477,18 +477,6 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 onInput: (value) {
                   final target = '$inputText$value';
                   if (target.canBeInput(widget.regExp)) {
-                    final limits = ref.read(apiBakongQrcodeAmountLimitProvider(coin: selectedCoin.symbol)).valueOrNull;
-                    if (limits != null) {
-                      final minAmount = Decimal.tryParse(limits['minAmount']);
-                      final maxAmount = Decimal.tryParse(limits['maxAmount']);
-                      if (minAmount != null && maxAmount != null) {
-                        final amount = Decimal.parse(target);
-                        if (amount > maxAmount) {
-                          showToast('${t.exchange.limitAmount}: $maxAmount');
-                          return;
-                        }
-                      }
-                    }
                     _inputNumberNotifier.value = target;
                   }
                 },
@@ -503,6 +491,18 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
               child: ActionButton(
                 text: t.common.ok,
                 onPressed: () {
+                  final limits = ref.read(apiBakongQrcodeAmountLimitProvider(coin: selectedCoin.symbol, payType: 0,),).valueOrNull;
+                  if (limits != null) {
+                    final minAmount = Decimal.tryParse(limits['minAmount']);
+                    final maxAmount = Decimal.tryParse(limits['maxAmount']);
+                    if (minAmount != null && maxAmount != null) {
+                      final amount = Decimal.parse(_inputNumberNotifier.value);
+                      if (amount > maxAmount || amount < minAmount) {
+                        showToast('${t.exchange.limitAmount}: $minAmount ~ $maxAmount ${selectedCoin.symbol}',);
+                        return;
+                      }
+                    }
+                  }
                   Navigator.of(context).pop(_inputNumberNotifier.value);
                 },
               ),

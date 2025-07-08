@@ -256,12 +256,13 @@ Future<void> apiPayBakongQrcodeOrder(
   );
 }
 
+/// [payType] "0收款 1付款"
 @riverpod
-Future<Map> apiBakongQrcodeAmountLimit(Ref ref, { required String coin }) async {
+Future<Map> apiBakongQrcodeAmountLimit(Ref ref, { required String coin, required int payType }) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
     '/mini/bakong/qr/amount/limit',
-    data: {'currency': coin,},
+    data: {'currency': coin, 'payType': payType, },
   );
   return response.data['data'];
 }
