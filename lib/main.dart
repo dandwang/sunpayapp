@@ -76,7 +76,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
       setAppLockBackgroundLockLatency(pinCodeAuth.duration);
     }, fireImmediately: true);
 
-    // keep locale alive through the app life
+    // keep locale provider alive through the app life
     ref.listenManual(localeProvider, (_, __) {});
   }
 

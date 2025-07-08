@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/pages/customer_service.dart';
 import 'package:sunpay/pages/home_lt.dart';
 import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/utils/overlays.dart';
@@ -102,6 +103,11 @@ GoRouter router(Ref ref) {
             telNo: phoneNumber,
           );
         },
+      ),
+      GoRoute(
+        name: AppRoute.customerService.name,
+        path: '/${AppRoute.customerService.name}',
+        builder: (context, state) => const CustomerServicePage(),
       ),
       GoRoute(
         name: AppRoute.web.name,

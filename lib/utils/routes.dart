@@ -41,6 +41,7 @@ enum AppRoute {
   payment,
   kyc,
   kycAuth,
+  customerService,
 }
 
 enum AppRoutePathParameter {

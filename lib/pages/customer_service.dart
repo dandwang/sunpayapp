@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sunpay/utils/constants.dart';
+import 'package:sunpay/utils/routes.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../i18n/strings.g.dart';
@@ -10,16 +12,11 @@ import '../providers/apis.dart';
 import '../utils/colors.dart';
 
 showCustomerService(BuildContext context) {
-  final page = const CustomerServicePage();
-  final route = CupertinoPageRoute(builder: (_) => page,);
-  Navigator.of(context, rootNavigator: true).push(route);
+  context.pushNamed(AppRoute.customerService.name);
 }
 
 class CustomerServicePage extends StatelessWidget {
-  const CustomerServicePage({ 
-    super.key,
-    this.attachedLockScreen = false,
-  });
+  const CustomerServicePage({super.key, this.attachedLockScreen = false});
   final bool attachedLockScreen;
 
   @override
@@ -28,23 +25,24 @@ class CustomerServicePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(t.customerService.self),
         automaticallyImplyLeading: !attachedLockScreen,
-        leading: attachedLockScreen
-          ? BackButton(
-              onPressed: () {
-                Navigator.of(context, rootNavigator: true).pop();
-              },
-            )
-          : null,
+        leading:
+            attachedLockScreen
+                ? BackButton(
+                  onPressed: () {
+                    Navigator.of(context, rootNavigator: true).pop();
+                  },
+                )
+                : null,
       ),
       body: SafeArea(
         child: Column(
           children: [
-            const SizedBox(height: 24, width: double.infinity,),
+            const SizedBox(height: 24, width: double.infinity),
             Image.asset('$assetPath/sign_logo.png'),
-            const SizedBox(height: 34,),
-            Expanded(child: _ServicesListView(),),
+            const SizedBox(height: 34),
+            Expanded(child: _ServicesListView()),
           ],
-        )
+        ),
       ),
     );
   }
@@ -52,29 +50,27 @@ class CustomerServicePage extends StatelessWidget {
 
 /// list of servicers
 class _ServicesListView extends ConsumerWidget {
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final services = ref.watch(apiGetCustomerServicesProvider);
     return switch (services) {
-      AsyncData(:final value) => 
-        ListView.separated(
-          padding: const EdgeInsets.only(top: 15),
-          itemBuilder: (context, index) {
-            return _ServicerTile(data: value[index],);
-          }, 
-          separatorBuilder: (_, __) => const SizedBox(height: 10,), 
-          itemCount: value.length
-        ),
+      AsyncData(:final value) => ListView.separated(
+        padding: const EdgeInsets.only(top: 15),
+        itemBuilder: (context, index) {
+          return _ServicerTile(data: value[index]);
+        },
+        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        itemCount: value.length,
+      ),
       AsyncError(:final error) => Text('$error'),
-      _ => const CupertinoActivityIndicator()
+      _ => const CupertinoActivityIndicator(),
     };
   }
 }
 
 /// each of service item
 class _ServicerTile extends StatelessWidget {
-  const _ServicerTile({ required this.data });
+  const _ServicerTile({required this.data});
   final CustomerService data;
 
   onTap() async {
@@ -98,7 +94,7 @@ class _ServicerTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.greyEE)
+        border: Border.all(color: AppColors.greyEE),
       ),
       child: Row(
         spacing: 10,
@@ -106,23 +102,18 @@ class _ServicerTile extends StatelessWidget {
           Image.asset('$assetPath/contact_us.png'),
           Expanded(
             child: Text(
-              data.name, 
-              style: textTheme.bodyMedium?.copyWith(
-                color: AppColors.text,
-              ),
+              data.name,
+              style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
             ),
           ),
           const Icon(
-            Icons.arrow_forward_ios, 
-            size: 12, 
+            Icons.arrow_forward_ios,
+            size: 12,
             color: AppColors.grey8F,
           ),
         ],
       ),
     );
-    return GestureDetector(
-      onTap: onTap,
-      child: child,
-    );
+    return GestureDetector(onTap: onTap, child: child);
   }
 }
