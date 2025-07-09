@@ -20,7 +20,7 @@ class CardsPage extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset('$assetPath/no_card.png'),
-              AppText(t.common.comingSoon, color: AppColors.text2),
+              AppText(context.t.common.comingSoon, color: AppColors.text2),
             ],
           ),
         ),

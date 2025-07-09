@@ -44,7 +44,7 @@ class QrcodePaymentResult extends PaymentResult {
   }
 
   @override
-  Widget? buildTitle() {
+  Widget? buildTitle(BuildContext context) {
     if (status == PaymentStatus.failed) {
       return null;
     }
@@ -58,7 +58,7 @@ class QrcodePaymentResult extends PaymentResult {
   }
 
   @override
-  List<OrderDetailItem> detailItems() {
+  List<OrderDetailItem> detailItems(BuildContext context) {
     return switch (status) {
       PaymentStatus.failed => [OrderDetailItem(t.transfer.orderId, orderId)],
       _ => [
@@ -71,7 +71,7 @@ class QrcodePaymentResult extends PaymentResult {
   }
 
   @override
-  Widget buildHeader() {
+  Widget buildHeader(BuildContext context) {
     if (status == PaymentStatus.failed) {
       return Text(
         t.error.common.network,

@@ -544,10 +544,10 @@ class BillDetailSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final title = bill.buildTitle();
-    final header = bill.buildHeader();
-    final tiles = bill.buildDetailItemTiles();
-    final items = bill.detailItems();
+    final title = bill.buildTitle(context);
+    final header = bill.buildHeader(context);
+    final tiles = bill.buildDetailItemTiles(context);
+    final items = bill.detailItems(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [

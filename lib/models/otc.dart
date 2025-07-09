@@ -22,19 +22,19 @@ class OtcPaymentResult extends PaymentResult {
   }
 
   @override
-  List<OrderDetailItem> detailItems() {
+  List<OrderDetailItem> detailItems(BuildContext context) {
     return switch (status) {
-      PaymentStatus.failed => [OrderDetailItem(t.transfer.orderId, orderId)],
+      PaymentStatus.failed => [OrderDetailItem(context.t.transfer.orderId, orderId)],
       _ => [
-        OrderDetailItem(t.transfer.orderId, orderId),
-        OrderDetailItem(t.transfer.status, t.common.success),
-        OrderDetailItem(t.transfer.amount, '$amount $symbol'),
+        OrderDetailItem(context.t.transfer.orderId, orderId),
+        OrderDetailItem(context.t.transfer.status, t.common.success),
+        OrderDetailItem(context.t.transfer.amount, '$amount $symbol'),
       ],
     };
   }
 
   @override
-  Widget buildHeader() {
+  Widget buildHeader(BuildContext context) {
     return SizedBox(
       height: 42,
       child: Row(

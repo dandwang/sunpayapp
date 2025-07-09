@@ -24,10 +24,10 @@ class OrderDetailItem {
 }
 
 abstract class IOrderDetailView {
-  Widget? buildTitle() => null;
-  Widget buildHeader();
-  List<OrderDetailItem>? detailItems() => null;
-  List<Widget>? buildDetailItemTiles() => null;
+  Widget? buildTitle(BuildContext context) => null;
+  Widget buildHeader(BuildContext context);
+  List<OrderDetailItem>? detailItems(BuildContext context) => null;
+  List<Widget>? buildDetailItemTiles(BuildContext context) => null;
 }
 
 @freezed

@@ -1,4 +1,3 @@
-
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -15,30 +14,24 @@ part 'transfer.g.dart';
 
 /// 转账用户
 class TransferUser {
-  TransferUser({
-    required this.id,
-    this.name,
-    required this.isKyced
-  });
+  TransferUser({required this.id, this.name, required this.isKyced});
 
   factory TransferUser.from(Map object) {
     return TransferUser(
       id: object['bizNo'],
-      name: object['kyc'] == 0 
-        ? (object['nickName'] ?? object['userName'])
-        : '${object['lastName']}${object['firstName']}',
-      isKyced: object['kyc'] == 1
+      name:
+          object['kyc'] == 0
+              ? (object['nickName'] ?? object['userName'])
+              : '${object['lastName']}${object['firstName']}',
+      isKyced: object['kyc'] == 1,
     );
   }
 
-  TransferUser copyWith({
-    String? id,
-    String? name,
-  }) {
+  TransferUser copyWith({String? id, String? name}) {
     return TransferUser(
       id: id ?? this.id,
       name: name ?? this.name,
-      isKyced: isKyced
+      isKyced: isKyced,
     );
   }
 
@@ -48,11 +41,7 @@ class TransferUser {
 }
 
 class TransferBank {
-  TransferBank({
-    required this.id,
-    required this.name,
-    this.icon
-  });
+  TransferBank({required this.id, required this.name, this.icon});
 
   final String name;
   final String id;
@@ -60,19 +49,16 @@ class TransferBank {
 
   factory TransferBank.bakong(Map object) {
     return TransferBank(
-      id: object['institutionAccountId'], 
+      id: object['institutionAccountId'],
       name: object['institutionName'],
-      icon: object['institutionIconUrl']
+      icon: object['institutionIconUrl'],
     );
   }
 }
 
 /// 转账信息
-enum TransferMode {
-  sunpay,
-  bakongBank,
-  bakongWallet,
-}
+enum TransferMode { sunpay, bakongBank, bakongWallet }
+
 class TransferPreview {
   TransferPreview({
     this.mode = TransferMode.sunpay,
@@ -81,7 +67,7 @@ class TransferPreview {
     required this.coin,
     this.fees,
     this.bank,
-    this.remark
+    this.remark,
   });
 
   final TransferMode mode;
@@ -102,7 +88,7 @@ class TransferPreview {
 
 class TransferPaymentResult extends PaymentResult {
   TransferPaymentResult({
-    required super.orderId, 
+    required super.orderId,
     required super.status,
     this.amount,
     this.coin,
@@ -113,8 +99,8 @@ class TransferPaymentResult extends PaymentResult {
     this.remark,
     this.dateTime,
     this.stateType,
-    this.state
-  }): super(type: PaymentType.transfer);
+    this.state,
+  }) : super(type: PaymentType.transfer);
 
   factory TransferPaymentResult.from(Map object) {
     return TransferPaymentResult(
@@ -126,17 +112,19 @@ class TransferPaymentResult extends PaymentResult {
       receiveUser: object['receiverUser'],
       receiveBank: object['receiverBankName'],
       remark: object['remark'],
-      dateTime: DateTime.fromMillisecondsSinceEpoch(object['completeTime'] ?? object['createTime']),
+      dateTime: DateTime.fromMillisecondsSinceEpoch(
+        object['completeTime'] ?? object['createTime'],
+      ),
       stateType: object['type'],
       state: object['status'],
-      status: PaymentStatus.succeed
+      status: PaymentStatus.succeed,
     );
   }
 
   factory TransferPaymentResult.failed(String orderId) {
     return TransferPaymentResult(
       orderId: orderId,
-      status: PaymentStatus.failed
+      status: PaymentStatus.failed,
     );
   }
 
@@ -160,36 +148,48 @@ class TransferPaymentResult extends PaymentResult {
   bool get isBankong => stateType == 'BAKONG_TRANSFER';
 
   @override
-  List<OrderDetailItem> detailItems() {
+  List<OrderDetailItem> detailItems(BuildContext context) {
     return switch (status) {
       PaymentStatus.failed => [
-        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(context.t.transfer.orderId, orderId),
       ],
       _ => [
-        OrderDetailItem(t.transfer.orderId, orderId),
-        OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
+        OrderDetailItem(context.t.transfer.orderId, orderId),
+        OrderDetailItem(context.t.transfer.paidAccount, payUser ?? '--'),
         if (isBankong)
-          OrderDetailItem(t.transfer.receiveAccount, receiveBank ?? '--'),
+          OrderDetailItem(
+            context.t.transfer.receiveAccount,
+            receiveBank ?? '--',
+          ),
         if (isBankong)
-          OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),
+          OrderDetailItem(
+            context.t.transfer.receiveAccount,
+            receiveUser ?? '--',
+          ),
         if (fees != null)
-          OrderDetailItem(t.transfer.amount, '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin')
+          OrderDetailItem(
+            context.t.transfer.amount,
+            '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin',
+          )
         else
-          OrderDetailItem(t.transfer.amount, '$amount $coin'),
+          OrderDetailItem(context.t.transfer.amount, '$amount $coin'),
         if (fees != null)
-          OrderDetailItem(t.transfer.fees, '$fees $coin'),
-        OrderDetailItem(t.transfer.debitAmount, '$amount $coin'),
-        OrderDetailItem(t.transfer.dateTime, dateTime!.formatted(week: false)),
-        OrderDetailItem(t.transfer.remark, remark ?? '--'),
+          OrderDetailItem(context.t.transfer.fees, '$fees $coin'),
+        OrderDetailItem(context.t.transfer.debitAmount, '$amount $coin'),
+        OrderDetailItem(
+          context.t.transfer.dateTime,
+          dateTime!.formatted(week: false),
+        ),
+        OrderDetailItem(context.t.transfer.remark, remark ?? '--'),
       ],
     };
   }
 
   @override
-  Widget buildHeader() {
+  Widget buildHeader(BuildContext context) {
     if (status == PaymentStatus.failed) {
       return Text(
-        t.error.common.network,
+        context.t.error.common.network,
         style: const TextStyle().grey8F(),
       );
     }
@@ -208,10 +208,7 @@ class TransferPaymentResult extends PaymentResult {
               fontWeight: FontWeight.w600,
             ),
           ),
-          Text(
-            coin!, 
-            style: const TextStyle().large().grey8F(),
-          ),
+          Text(coin!, style: const TextStyle().large().grey8F()),
         ],
       ),
     );
@@ -240,13 +237,14 @@ abstract class TransferCoin with _$TransferCoin {
       _$TransferCoinFromJson(json);
 
   /// 手续费
-  /// 
+  ///
   /// [userType] 1:内部用户, 2:外部用户
   String? fees(int userType, String amount) {
     if (userType == 1) {
       if (feeValue == null) {
         return null;
       }
+
       /// 1: 固定费用, 2:比例
       if (feeType == 1) {
         return feeValue;
@@ -254,8 +252,9 @@ abstract class TransferCoin with _$TransferCoin {
       return (Decimal.parse(amount) * Decimal.parse(feeValue!)).toString();
     }
     if (outerFeeValue == null) {
-        return null;
-      }
+      return null;
+    }
+
     /// 1: 固定费用, 2:比例
     if (outerFeeType == 1) {
       return outerFeeValue;
@@ -266,7 +265,7 @@ abstract class TransferCoin with _$TransferCoin {
 
 class ScanToPayResult extends PaymentResult {
   ScanToPayResult({
-    required super.orderId, 
+    required super.orderId,
     required super.status,
     this.amount,
     this.coin,
@@ -277,8 +276,8 @@ class ScanToPayResult extends PaymentResult {
     this.remark,
     this.dateTime,
     this.stateType,
-    this.state
-  }): super(type: PaymentType.scanToPay);
+    this.state,
+  }) : super(type: PaymentType.scanToPay);
 
   factory ScanToPayResult.from(Map object) {
     return ScanToPayResult(
@@ -290,18 +289,17 @@ class ScanToPayResult extends PaymentResult {
       receiveUser: object['receiverUser'],
       receiveBank: object['receiverBankName'],
       remark: object['remark'],
-      dateTime: DateTime.fromMillisecondsSinceEpoch(object['completeTime'] ?? object['createTime']),
+      dateTime: DateTime.fromMillisecondsSinceEpoch(
+        object['completeTime'] ?? object['createTime'],
+      ),
       stateType: object['type'],
       state: object['status'],
-      status: PaymentStatus.succeed
+      status: PaymentStatus.succeed,
     );
   }
 
   factory ScanToPayResult.failed(String orderId) {
-    return ScanToPayResult(
-      orderId: orderId,
-      status: PaymentStatus.failed
-    );
+    return ScanToPayResult(orderId: orderId, status: PaymentStatus.failed);
   }
 
   final String? coin;
@@ -324,36 +322,47 @@ class ScanToPayResult extends PaymentResult {
   bool get isBankong => stateType == 'BAKONG_TRANSFER';
 
   @override
-  List<OrderDetailItem> detailItems() {
+  List<OrderDetailItem> detailItems(BuildContext context) {
     return switch (status) {
       PaymentStatus.failed => [
-        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(context.t.transfer.orderId, orderId),
       ],
       _ => [
-        OrderDetailItem(t.transfer.orderId, orderId),
-        OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
+        OrderDetailItem(context.t.transfer.orderId, orderId),
+        OrderDetailItem(context.t.transfer.paidAccount, payUser ?? '--'),
         if (isBankong)
-          OrderDetailItem(t.bill.reciprocalCompany, receiveBank ?? '--'),
+          OrderDetailItem(
+            context.t.bill.reciprocalCompany,
+            receiveBank ?? '--',
+          ),
         if (isBankong)
-          OrderDetailItem(t.bill.reciprocalAccount, receiveUser ?? '--'),
+          OrderDetailItem(
+            context.t.bill.reciprocalAccount,
+            receiveUser ?? '--',
+          ),
         if (fees != null)
-          OrderDetailItem(t.transfer.amount, '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin')
+          OrderDetailItem(
+            context.t.transfer.amount,
+            '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin',
+          )
         else
-          OrderDetailItem(t.transfer.amount, '$amount $coin'),
-        if (fees != null)
-          OrderDetailItem(t.transfer.fees, '$fees $coin'),
-        OrderDetailItem(t.transfer.debitAmount, '$amount $coin'),
-        OrderDetailItem(t.transfer.dateTime, dateTime!.formatted(week: false)),
-        OrderDetailItem(t.transfer.remark, remark ?? '--'),
+          OrderDetailItem(context.t.transfer.amount, '$amount $coin'),
+        if (fees != null) OrderDetailItem(t.transfer.fees, '$fees $coin'),
+        OrderDetailItem(context.t.transfer.debitAmount, '$amount $coin'),
+        OrderDetailItem(
+          context.t.transfer.dateTime,
+          dateTime!.formatted(week: false),
+        ),
+        OrderDetailItem(context.t.transfer.remark, remark ?? '--'),
       ],
     };
   }
 
   @override
-  Widget buildHeader() {
+  Widget buildHeader(BuildContext context) {
     if (status == PaymentStatus.failed) {
       return Text(
-        t.error.common.network,
+        context.t.error.common.network,
         style: const TextStyle().grey8F(),
       );
     }
@@ -372,10 +381,7 @@ class ScanToPayResult extends PaymentResult {
               fontWeight: FontWeight.w600,
             ),
           ),
-          Text(
-            coin!, 
-            style: const TextStyle().large().grey8F(),
-          ),
+          Text(coin!, style: const TextStyle().large().grey8F()),
         ],
       ),
     );

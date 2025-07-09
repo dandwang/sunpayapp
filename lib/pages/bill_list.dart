@@ -10,7 +10,7 @@ class BillListPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: Text(t.bill.self)),
+      appBar: AppBar(title: Text(context.t.bill.self)),
       body: const SafeArea(child: BillListView()),
     );
   }

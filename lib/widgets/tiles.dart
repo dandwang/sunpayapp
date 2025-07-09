@@ -66,8 +66,8 @@ class DailyBillsTile extends StatelessWidget {
     final symbolLetter = getSymbolLetter(bill.symbol);
     return ListTile(
       leading: bill.titleImage(),
-      title: Text(bill.title),
-      subtitle: Text(bill.localizedStatus),
+      title: Text(bill.title(context)),
+      subtitle: Text(bill.localizedStatus(context)),
       trailing:
           bill.bizType == BizType.exchangeSub
               ? Column(
@@ -95,10 +95,7 @@ class DailyBillsTile extends StatelessWidget {
                 weight: AppFontWeight.semiBold,
               ),
       onTap: () {
-        showAppSheet(
-          context,
-          builder: (_) => BillDetailSheet(bill: bill),
-        );
+        showAppSheet(context, builder: (_) => BillDetailSheet(bill: bill));
       },
     );
   }

@@ -9,8 +9,8 @@ import '../utils/colors.dart';
 
 class RechargeResult extends PaymentResult {
   RechargeResult({
-    required super.orderId, 
-    required super.status, 
+    required super.orderId,
+    required super.status,
     this.billNo,
     this.amount,
     this.coin,
@@ -20,7 +20,7 @@ class RechargeResult extends PaymentResult {
     this.payCoin,
     this.rate,
     this.dateTime,
-  }): super(type: PaymentType.recharge);
+  }) : super(type: PaymentType.recharge);
 
   factory RechargeResult.from(Map object) {
     return RechargeResult(
@@ -33,16 +33,15 @@ class RechargeResult extends PaymentResult {
       payAmount: object['payAmount'],
       payCoin: object['payCurrency'],
       rate: object['payRate'] == '1' ? null : object['payRate'],
-      dateTime: DateTime.fromMillisecondsSinceEpoch(object['completeTime'] ?? object['createTime']),
+      dateTime: DateTime.fromMillisecondsSinceEpoch(
+        object['completeTime'] ?? object['createTime'],
+      ),
       status: PaymentStatus.succeed,
     );
   }
 
   factory RechargeResult.failed(String orderId) {
-    return RechargeResult(
-      orderId: orderId, 
-      status: PaymentStatus.failed,
-    );
+    return RechargeResult(orderId: orderId, status: PaymentStatus.failed);
   }
 
   final String? billNo;
@@ -53,13 +52,13 @@ class RechargeResult extends PaymentResult {
   final String? payAmount;
   final String? payCoin;
   final String? rate;
-  final DateTime? dateTime; 
+  final DateTime? dateTime;
 
   @override
-  Widget buildHeader() {
+  Widget buildHeader(BuildContext context) {
     if (status == PaymentStatus.failed) {
       return Text(
-        t.error.common.network,
+        context.t.error.common.network,
         style: const TextStyle().grey8F(),
       );
     }
@@ -78,55 +77,61 @@ class RechargeResult extends PaymentResult {
               fontWeight: FontWeight.w600,
             ),
           ),
-          Text(
-            coin!, 
-            style: const TextStyle().large().grey8F(),
-          ),
+          Text(coin!, style: const TextStyle().large().grey8F()),
         ],
       ),
     );
   }
 
   @override
-  List<OrderDetailItem> detailItems() {
+  List<OrderDetailItem> detailItems(BuildContext context) {
     return switch (status) {
       PaymentStatus.failed => [
-        OrderDetailItem(t.recharge.orderId, orderId),
+        OrderDetailItem(context.t.recharge.orderId, orderId),
       ],
       _ => [
-        OrderDetailItem(t.recharge.orderId, orderId),
-        OrderDetailItem(t.recharge.taskId, billNo!),
-        OrderDetailItem(t.recharge.date, dateTime!.formatted(week: false)),
-        OrderDetailItem(t.recharge.telNo, tel!),
-        OrderDetailItem(t.recharge.amount, '$amount $coin'),
-        OrderDetailItem(t.recharge.payAmount, '$payAmount $payCoin'),
-        if (rate != null)
-          OrderDetailItem(t.recharge.rate, rate!),
-        OrderDetailItem(t.recharge.carrier, carrier!),
-      ]
+        OrderDetailItem(context.t.recharge.orderId, orderId),
+        OrderDetailItem(context.t.recharge.taskId, billNo!),
+        OrderDetailItem(
+          context.t.recharge.date,
+          dateTime!.formatted(week: false),
+        ),
+        OrderDetailItem(context.t.recharge.telNo, tel!),
+        OrderDetailItem(context.t.recharge.amount, '$amount $coin'),
+        OrderDetailItem(context.t.recharge.payAmount, '$payAmount $payCoin'),
+        if (rate != null) OrderDetailItem(context.t.recharge.rate, rate!),
+        OrderDetailItem(context.t.recharge.carrier, carrier!),
+      ],
     };
   }
 }
 
 class RechargeModel {
-  RechargeModel._(this._rules, {
+  RechargeModel._(
+    this._rules, {
     required this.availableCoins,
-    required this.products
+    required this.products,
   });
   factory RechargeModel.from(Map object) {
     final rules = (object['carrierRules'] as Map).map<String, _Rule>((k, v) {
-      return MapEntry(k, _Rule(rules: (v as List).map<String>((e) => '$e').toList()));
+      return MapEntry(
+        k,
+        _Rule(rules: (v as List).map<String>((e) => '$e').toList()),
+      );
     });
     final products = (object['products'] as Map).map((k, v) {
-      return MapEntry('$k', (v as List).map((e) => RechargeProduct.from(e)).toList());
+      return MapEntry(
+        '$k',
+        (v as List).map((e) => RechargeProduct.from(e)).toList(),
+      );
     });
     return RechargeModel._(
-      rules, 
+      rules,
       availableCoins: (object['payCurrency'] as String).split(','),
-      products: products
+      products: products,
     );
   }
-  
+
   final List<String> availableCoins;
   final Map<String, _Rule> _rules;
   final Map<String, List<RechargeProduct>> products;
@@ -143,9 +148,7 @@ class RechargeModel {
 }
 
 class _Rule {
-  _Rule({
-    required this.rules
-  });
+  _Rule({required this.rules});
   final List<String> rules;
 }
 
@@ -154,15 +157,15 @@ class RechargeProduct {
     required this.id,
     required this.amount,
     required this.coin,
-    required this.enabled
+    required this.enabled,
   });
 
   factory RechargeProduct.from(Map object) {
     return RechargeProduct._(
-      id: object['productId'], 
-      amount: object['amount'], 
-      coin: object['currency'], 
-      enabled: object['status'] == 1
+      id: object['productId'],
+      amount: object['amount'],
+      coin: object['currency'],
+      enabled: object['status'] == 1,
     );
   }
 
