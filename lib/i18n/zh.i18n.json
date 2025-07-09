@@ -258,6 +258,7 @@
       "bill_water_refunding": "退款中"
     },
     "symbol": "币种",
+    "txDetail": "交易详情",
     "txNo": "交易单号",
     "types(map)": {
       "BATCH_TRANSFER": "批量转账",
@@ -378,7 +379,9 @@
     "khqrIn": "KHQR收款",
     "khqrOut": "KHQR支付",
     "sunpayIn": "SunPay转入",
-    "sunpayOut": "SunPay转出"
+    "sunpayOut": "SunPay转出",
+    "sunpayPayment": "SunPay支付",
+    "sunpayReceive": "SunPay收款"
   },
   "favorite": {
     "self": "收藏"

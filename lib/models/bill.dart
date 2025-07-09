@@ -111,10 +111,12 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   }
 
   String localizedBizType(BuildContext context) => switch (bizType) {
-    BizType.transferOut || BizType.merchantUpPay =>
+    BizType.transferOut =>
       '${context.t.transfer.self} - ${context.t.extraTransferType.sunpayOut}',
-    BizType.transferIn || BizType.merchantDownReceive =>
+    BizType.transferIn =>
       '${context.t.transfer.self} - ${context.t.extraTransferType.sunpayIn}',
+    BizType.merchantUpPay => context.t.extraTransferType.sunpayPayment,
+    BizType.merchantDownReceive => context.t.extraTransferType.sunpayReceive,
     BizType.pay =>
       extraTransferType == ExtraTransferType.khqr
           ? extraTransferType.localizedName(context, true)
@@ -130,10 +132,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
       billStatus.localizedName(context);
 
   String title(BuildContext context) => switch (bizType) {
-    BizType.transferOut ||
-    BizType.merchantUpPay ||
-    BizType.transferIn ||
-    BizType.merchantDownReceive => nickname ?? '--',
+    BizType.transferOut || BizType.transferIn => nickname ?? '--',
     _ => localizedBizType(context),
   };
 
@@ -292,7 +291,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     );
     final reciprocalCompany = OrderDetailItem(
       t.bill.reciprocalCompany,
-      outBankOrCompany ?? '--',
+      outBankOrCompany ?? 'SunPay',
     );
     final createdDate = OrderDetailItem(t.bill.orderedDate, txDate.ymdhm);
     final completedDate = OrderDetailItem(
@@ -327,14 +326,14 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         createdDate,
         completedDate,
       ],
-      BizType.transferIn || BizType.merchantDownReceive || BizType.receive => [
+      BizType.transferIn || BizType.receive => [
         type,
         status,
         bizNo,
         txNo,
         OrderDetailItem(t.bill.receiveSymbol, symbol),
         OrderDetailItem(t.bill.receiveAmount, amount),
-        if (bizType == BizType.transferOut)
+        if (bizType == BizType.transferIn)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
         reciprocalNickname,
@@ -343,7 +342,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         completedDate,
         remark,
       ],
-      BizType.transferOut || BizType.merchantUpPay || BizType.pay => [
+      BizType.transferOut || BizType.pay => [
         type,
         status,
         bizNo,
@@ -358,6 +357,18 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         createdDate,
         completedDate,
         remark,
+      ],
+      BizType.merchantUpPay || BizType.merchantDownReceive => [
+        type,
+        status,
+        bizNo,
+        txNo,
+        OrderDetailItem(t.bill.paymentSymbol, symbol),
+        OrderDetailItem(t.bill.paymentAmount, amount),
+        reciprocalCompany,
+        createdDate,
+        completedDate,
+        OrderDetailItem(t.bill.txDetail, outAccount ?? '--'),
       ],
       _ => [
         type,

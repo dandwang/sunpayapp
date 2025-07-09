@@ -73,4 +73,5 @@ enum AppRouteQueryParameter {
   phoneNumber,
   account,
   token,
+  nonce,
 }

@@ -130,6 +130,7 @@ class _KysStatus extends ConsumerWidget {
       _ => IconButton(
         onPressed: () {
           ref.invalidate(kycDataProvider);
+          ref.invalidate(meProvider);
         },
         icon: const Icon(Icons.refresh, size: 18),
       ),
@@ -663,18 +664,16 @@ class _SubmitButton extends ConsumerWidget {
       showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman));
       final userData = data.toJson();
       await ref.read(submitKycAuthProvider(userData).future);
-      hideOverlay();
       ref.invalidate(kycDataProvider);
       ref.invalidate(kycImagesProvider(kycData?.images));
-      ref.read(meProvider.notifier).reload();
+      ref.invalidate(meProvider);
       await _showKycAuthStatus(
         context: ref.context,
         statusText: KycStatus.audit.label,
         statusAssetName: 'kyc_audit.png',
         buttonLabel: t.common.ok,
       );
-      Navigator.of(ref.context).pop();
-      Navigator.of(ref.context).pop();
+      ref.context.goNamed(AppRoute.home.name);
     } catch (e) {
       showErrorToast(e);
     } finally {
@@ -814,14 +813,14 @@ mixin _ImagePicker {
   }
 }
 
-_showKycAuthStatus({
+Future<void> _showKycAuthStatus({
   required BuildContext context,
   required String statusText,
   required String statusAssetName,
   required String buttonLabel,
   VoidCallback? onPressedButton,
 }) async {
-  return showModalBottomSheet(
+  await showModalBottomSheet(
     context: context,
     isDismissible: true,
     isScrollControlled: false,
@@ -902,17 +901,14 @@ class _CardTypePickerView extends StatelessWidget {
         buildTile(
           t.kyc.idCard,
           onTap: () {
-            Navigator.of(context, rootNavigator: true).pop(KycCardType.id);
+            Navigator.of(context).pop(KycCardType.id);
           },
         ),
         const SizedBox(height: 1),
         buildTile(
           t.kyc.passport,
           onTap: () {
-            Navigator.of(
-              context,
-              rootNavigator: true,
-            ).pop(KycCardType.passport);
+            Navigator.of(context).pop(KycCardType.passport);
           },
         ),
         const SheetBottom(),
@@ -945,7 +941,7 @@ class _ImageSourcePickerView extends StatelessWidget {
           leading: Image.asset('$assetPath/image_source_camera.png'),
           title: Text(t.kyc.takePhoto),
           onTap: () {
-            Navigator.of(context, rootNavigator: true).pop(ImageSource.camera);
+            Navigator.of(context).pop(ImageSource.camera);
           },
         ),
         ListTile(
@@ -953,7 +949,7 @@ class _ImageSourcePickerView extends StatelessWidget {
           leading: Image.asset('$assetPath/image_source_gallery.png'),
           title: Text(t.kyc.gallery),
           onTap: () {
-            Navigator.of(context, rootNavigator: true).pop(ImageSource.gallery);
+            Navigator.of(context).pop(ImageSource.gallery);
           },
         ),
         const SheetBottom(),
