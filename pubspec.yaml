@@ -85,6 +85,7 @@ dependencies:
       url: https://github.com/tomalabaster/flutter_app_lock.git
       ref: feature/#31_-_use_overlay_instead_of_navigator
   toastification: ^3.0.3
+  flutter_easyloading: ^3.0.5
 
 dev_dependencies:
   flutter_test:

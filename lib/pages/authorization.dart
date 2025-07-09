@@ -195,7 +195,6 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
           authSign: widget.authSign,
         ).future,
       );
-      logger.i('authCode $authCode');
       final callbackUri = Uri(
         scheme: paipayUrlScheme,
         path: AppRoutePathParameter.responseAuthorize.name,

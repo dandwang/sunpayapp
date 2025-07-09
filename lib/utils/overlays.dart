@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:toastification/toastification.dart';
 
@@ -41,17 +42,20 @@ void showErrorToast(
 }) => showToast(e.errorMessage, context: context, duration: duration);
 
 void showLoading() {
-  rootNavigatorKey.currentContext!.loaderOverlay.show();
+  // rootNavigatorKey.currentContext!.loaderOverlay.show();
+  EasyLoading.show();
 }
 
 void hideLoading() => hideOverlay();
 
 void showOverlay(Widget widget) {
-  rootNavigatorKey.currentContext!.loaderOverlay.show(
-    widgetBuilder: (_) => widget,
-  );
+  // rootNavigatorKey.currentContext!.loaderOverlay.show(
+  //   widgetBuilder: (_) => widget,
+  // );
+  showLoading();
 }
 
 void hideOverlay() {
-  rootNavigatorKey.currentContext!.loaderOverlay.hide();
+  // rootNavigatorKey.currentContext!.loaderOverlay.hide();
+  EasyLoading.dismiss();
 }
