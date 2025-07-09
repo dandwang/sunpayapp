@@ -341,7 +341,7 @@ class LanguageSheet extends ConsumerWidget {
             Navigator.of(context).pop();
           },
         ),
-        const SizedBox(height: 24),
+        const SheetBottom(),
       ],
     );
     return Container(
@@ -417,7 +417,7 @@ class ContactUsSheet extends StatelessWidget {
           onPressed: () => showCustomerService(context),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
-        const SizedBox(height: 24),
+        const SheetBottom(),
       ],
     );
     return Container(

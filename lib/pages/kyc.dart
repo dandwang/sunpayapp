@@ -21,6 +21,7 @@ import '../utils/overlays.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/overlays.dart';
+import '../widgets/sheets.dart';
 import '../widgets/views.dart';
 
 /// 图片大小限制
@@ -914,7 +915,7 @@ class _CardTypePickerView extends StatelessWidget {
             ).pop(KycCardType.passport);
           },
         ),
-        Container(height: 24, color: Colors.white),
+        const SheetBottom(),
       ],
     );
     return Container(
@@ -955,7 +956,7 @@ class _ImageSourcePickerView extends StatelessWidget {
             Navigator.of(context, rootNavigator: true).pop(ImageSource.gallery);
           },
         ),
-        const SizedBox(height: 24),
+        const SheetBottom(),
       ],
     );
     return Container(
