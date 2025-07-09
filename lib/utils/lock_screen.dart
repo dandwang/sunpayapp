@@ -6,7 +6,8 @@ bool get isLockScreenPageShowing =>
 void setAppLockEnabled(bool enabled) =>
     appLockKey.currentState?.setEnabled(enabled);
 
-// set lock latency requires lock is enabled, or it is no effect  
+// NOTE：if setAppLockBackgroundLockLatency then setAppLockEnabled(true)
+// the latency will NOT be remembered
 void setAppLockBackgroundLockLatency(Duration duration) =>
     appLockKey.currentState?.setBackgroundLockLatency(duration);
 

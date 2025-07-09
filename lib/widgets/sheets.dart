@@ -496,14 +496,24 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
               child: ActionButton(
                 text: t.common.ok,
                 onPressed: () {
-                  final limits = ref.read(apiBakongQrcodeAmountLimitProvider(coin: selectedCoin.symbol, payType: 0,),).valueOrNull;
+                  final limits =
+                      ref
+                          .read(
+                            apiBakongQrcodeAmountLimitProvider(
+                              coin: selectedCoin.symbol,
+                              payType: 0,
+                            ),
+                          )
+                          .valueOrNull;
                   if (limits != null) {
                     final minAmount = Decimal.tryParse(limits['minAmount']);
                     final maxAmount = Decimal.tryParse(limits['maxAmount']);
                     if (minAmount != null && maxAmount != null) {
                       final amount = Decimal.parse(_inputNumberNotifier.value);
                       if (amount > maxAmount || amount < minAmount) {
-                        showToast('${t.exchange.limitAmount}: $minAmount ~ $maxAmount ${selectedCoin.symbol}',);
+                        showToast(
+                          '${t.exchange.limitAmount}: $minAmount ~ $maxAmount ${selectedCoin.symbol}',
+                        );
                         return;
                       }
                     }

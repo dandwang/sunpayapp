@@ -34,7 +34,11 @@ void showToast(
   );
 }
 
-void showErrorToast(Object e) => showToast(e.errorMessage);
+void showErrorToast(
+  Object e, {
+  BuildContext? context,
+  Duration duration = const Duration(seconds: 2),
+}) => showToast(e.errorMessage, context: context, duration: duration);
 
 void showLoading() {
   rootNavigatorKey.currentContext!.loaderOverlay.show();

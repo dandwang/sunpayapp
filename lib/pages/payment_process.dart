@@ -23,7 +23,7 @@ Future<void> showPaymentProcess({
   required String accountId,
   required Future<PaymentResult> Function() asyncPayment,
 }) async {
-  return context.pushNamed<void>(
+  await context.pushNamed(
     AppRoute.paymentInProgress.name,
     extra: asyncPayment,
     queryParameters: {AppRouteQueryParameter.account.name: accountId},

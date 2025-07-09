@@ -226,6 +226,13 @@ Uri? _handleDeepLink(Ref ref, Uri uri) {
     if (_lastState == null) {
       // no last page, goto home page to avoid showing GoRouter NotFound page
       // because we have no route for external app scheme
+      // refresh home page to make sure that user is ready
+      Future(
+        () =>
+            ref
+                .read(intValueProvider(IntValueClan.refreshHome).notifier)
+                .increase(),
+      );
       return Uri(path: '/${AppRoute.home.name}');
     } else {
       // stay in last page
