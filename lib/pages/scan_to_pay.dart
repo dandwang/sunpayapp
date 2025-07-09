@@ -1,6 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:decimal/decimal.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sunpay/models/transfer.dart';
@@ -86,8 +85,6 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
           children: [
             const SizedBox(height: 8),
             _payee(),
-            // if (disabled)
-            //   _coinSelection(),
             const SizedBox(height: 20,),
             _amount(),
             limitView,
@@ -112,33 +109,6 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
         leading: UriImage(widget.payee.bankIcon, size: 48),
         title: Text(widget.payee.bakongAccount),
         subtitle: Text(widget.payee.bank),
-      ),
-    );
-  }
-
-  Widget _coinSelection() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16.0),
-      child: ValueListenableBuilder(
-        valueListenable: _selectedCoinNotifier,
-        builder: (context, selectedCoin, _) {
-          return CupertinoSlidingSegmentedControl(
-            backgroundColor: AppColors.background2,
-            thumbColor: Colors.white,
-            padding: const EdgeInsets.all(4),
-            groupValue: selectedCoin,
-            onValueChanged: (coin) {
-              if (widget.payee.symbol != null) {
-                // can't select coin
-                return;
-              }
-              _selectedCoinNotifier.value = coin!;
-              ref.read(amountProvider.notifier).set('');
-            },
-            children: _coinSegments(Coin.paymentCoins),
-          );
-        },
       ),
     );
   }
@@ -354,14 +324,4 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       ),
     );
   }
-}
-
-Map<Coin, Widget> _coinSegments(List<Coin> coins) {
-  return {
-    for (var coin in coins)
-      coin: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text(coin.symbol),
-      ),
-  };
 }
