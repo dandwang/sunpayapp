@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -155,29 +156,32 @@ class _Agreement extends ConsumerWidget with _Providers {
             ref.read(agreementProvider.notifier).set(!agreed);
           },
         ),
-        Text(
-          context.t.sign.agreeTo, 
-          style: textStyle,
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              text: context.t.sign.agreeTo,
+              style: textStyle,
+              children: [
+                TextSpan(
+                  text: '《${context.t.sign.policyPrivacy}》',
+                  style: textStyle?.copyWith(color: AppColors.primary),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () {
+                      final lang = LocaleSettings.currentLocale.languageRegionCode;
+                      final url = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
+                      context.pushNamed(
+                        AppRoute.web.name, 
+                        extra: Web(
+                          title: context.t.sign.policyPrivacy, 
+                          url: url,
+                        ),
+                      );
+                    }
+                ),
+              ],
+            ),
+          ),
         ),
-        CupertinoButton(
-          padding: EdgeInsets.zero,
-          sizeStyle: CupertinoButtonSize.small,
-          child: Text(
-            '《${context.t.sign.policyPrivacy}》', 
-            style: textStyle?.copyWith(color: AppColors.primary),
-          ), 
-          onPressed: () {
-            final lang = LocaleSettings.currentLocale.languageRegionCode;
-            final url = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
-            context.pushNamed(
-              AppRoute.web.name, 
-              extra: Web(
-                title: context.t.sign.policyPrivacy, 
-                url: url,
-              ),
-            );
-          },
-        )
       ],
     );
   }
