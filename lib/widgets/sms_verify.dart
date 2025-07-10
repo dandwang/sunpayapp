@@ -133,7 +133,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
           'trackInfo': trackInfo
         }
       };
-      // await ref.read(apiGetSmsCodeProvider(body).future);
+      await ref.read(apiGetSmsCodeProvider(body).future);
       Navigator.of(context).pop(true);
     } on DioException catch (e) {
       if (mounted) {
