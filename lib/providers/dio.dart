@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/utils/overlays.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/apis.dart';
@@ -71,6 +72,8 @@ Dio dio(Ref ref) {
                 },
               );
           ref.read(accessTokenProvider.notifier).set(null);
+          hideLoading();
+          dio.close(force: true);
         } else {
           /// Always showing network error
           handler.next(

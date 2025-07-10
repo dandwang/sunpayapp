@@ -32,7 +32,7 @@ enum PinCodeTwiceMode { signup, other }
 Future<bool?> showPinCodeSetting(BuildContext context, {String? token}) async {
   return context.pushNamed<bool>(
     AppRoute.setPinCode.name,
-    queryParameters: {AppRouteQueryParameter.token.name: token},
+    extra: token,
   );
 }
 
