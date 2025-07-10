@@ -133,7 +133,9 @@ GoRouter router(Ref ref) {
         name: AppRoute.setPinCode.name,
         path: '/${AppRoute.setPinCode.name}',
         builder: (context, state) {
-          return SetPinCodePage(token: state.extra as String?);
+          final parameters = state.uri.queryParameters;
+          final token = parameters[AppRouteQueryParameter.token.name];
+          return SetPinCodePage(token: token);
         },
       ),
       GoRoute(
