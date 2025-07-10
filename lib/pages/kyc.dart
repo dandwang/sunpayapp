@@ -99,6 +99,12 @@ class _KysStatus extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
     final kycData = ref.watch(kycDataProvider);
+    ref.listen(kycDataProvider, (_, current) {
+      if (current.valueOrNull case final data?) {
+        final kycLevel = data.status == KycStatus.succeed ? 1 : 0;
+        ref.read(meProvider.notifier).setKycLevel(kycLevel);
+      }
+    });
     final kycStatusText = switch (kycData) {
       AsyncValue(isLoading: true) => const CupertinoActivityIndicator(),
       AsyncData(:final value) => switch (value.status!) {
@@ -667,13 +673,15 @@ class _SubmitButton extends ConsumerWidget {
       ref.invalidate(kycDataProvider);
       ref.invalidate(kycImagesProvider(kycData?.images));
       ref.invalidate(meProvider);
+      hideOverlay();
       await _showKycAuthStatus(
         context: ref.context,
         statusText: KycStatus.audit.label,
         statusAssetName: 'kyc_audit.png',
         buttonLabel: t.common.ok,
       );
-      ref.context.goNamed(AppRoute.home.name);
+      Navigator.of(ref.context).pop();
+      Navigator.of(ref.context).pop();
     } catch (e) {
       showErrorToast(e);
     } finally {
