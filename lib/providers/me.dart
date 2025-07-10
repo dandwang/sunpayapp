@@ -77,10 +77,8 @@ class Me extends _$Me {
   }
 
   void setKycLevel(int kycLevel) async {
-    print('sync kyc level $kycLevel');
     final me = await future;
     if (me.kycLevel >= kycLevel) return;
     state =  AsyncData(me.copyWith(kycLevel: kycLevel));
-    print('new me $state');
   }
 }
