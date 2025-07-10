@@ -87,6 +87,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     String? fee,
     // signature
     String? clientSign,
+    String? description,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -368,7 +369,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         reciprocalCompany,
         createdDate,
         completedDate,
-        OrderDetailItem(t.bill.txDetail, outAccount ?? '--'),
+        OrderDetailItem(t.bill.txDetail, description ?? '--'),
       ],
       _ => [
         type,
