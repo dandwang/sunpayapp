@@ -56,13 +56,13 @@ case $TYPE in
     ipa)
         echo "\n🤖 执行iOS构建流程"
         BUILD_DIR="build/ios/ipa"
-        flutter build ipa --obfuscate --split-debug-info=./symbol --dart-define=ENV=$ENV
+        flutter build ipa --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
         mv $BUILD_DIR/sunpay.ipa $BUILD_DIR/$APP_NAME-$ENV.ipa
         ;;
     apk)
         echo "\n📱 执行Android构建流程"
         BUILD_DIR="build/app/outputs/apk/release"
-        flutter build apk --obfuscate --split-debug-info=./symbol --dart-define=ENV=$ENV
+        flutter build apk --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
         mv $BUILD_DIR/app-release.apk $BUILD_DIR/$APP_NAME-$ENV.apk
         ;;
 esac
