@@ -7,7 +7,6 @@ import 'package:sunpay/utils/constants.dart';
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
-import '../providers/kyc.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
@@ -164,7 +163,10 @@ class _Asset extends ConsumerWidget {
                       InkWell(
                         onTap: () async {
                           if (!assetVisible) {
-                            final pinCode = await showPinCodeVerify(ref, isViewMode: true);
+                            final pinCode = await showPinCodeVerify(
+                              ref,
+                              isViewMode: true,
+                            );
                             if (pinCode == null) {
                               return;
                             }
@@ -263,19 +265,7 @@ class _MainButtons extends ConsumerWidget {
             labelString: t.favorite.self,
             spacing: _spacing,
             onPressed: () async {
-              // showToast(t.common.comingSoon);
-              try {
-                print('fuck show loading');
-                showLoading();
-                await ref.read(kycDataProvider.future);
-                print('fuck got data');
-              } catch (e) {
-                print('fuck error $e');
-                showErrorToast(e);
-              } finally {
-                print('fuck hide loading');
-                hideLoading();
-              }
+              showToast(t.common.comingSoon);
             },
           ),
         ],
