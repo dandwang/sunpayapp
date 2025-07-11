@@ -118,16 +118,15 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/
     - assets/lanton/
 
 # To generate splash for your application, run the following command:
 # dart run flutter_native_splash:create
 flutter_native_splash:
   # background color
-  color: "#EB5E1B"
+  color: "#FFFFFF"
   # 4x image
-  image: assets/splash.png
+  image: assets/lanton/splash.jpeg
   # platform specific settings
   ios_content_mode: scaleToFill
   android_gravity: fill
@@ -138,9 +137,9 @@ flutter_native_splash:
 # To generate launcher icons for your application, run the following command:
 # dart run flutter_launcher_icons
 flutter_launcher_icons:
-  image_path: assets/app_icon.png
+  image_path: assets/lanton/app_icon.png
   ios: true
   remove_alpha_ios: true
   android: true
-  adaptive_icon_background: "#EB5E1B"
-  adaptive_icon_foreground: assets/app_icon.png
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: assets/lanton/app_icon.png

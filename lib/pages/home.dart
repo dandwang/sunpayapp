@@ -1,7 +1,11 @@
+import 'package:dotted_line/dotted_line.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/pages/customer_service.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
@@ -16,11 +20,10 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
 import '../widgets/text.dart';
-import '../widgets/tiles.dart';
-import '../widgets/wrappers.dart';
 import 'kyc.dart';
 import 'pin_code_verify.dart';
 
+/// 蓝通
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -45,10 +48,9 @@ class HomePage extends ConsumerWidget {
             shrinkWrap: true,
             children: [
               const _Logo(),
-              const _Asset(),
+              const _AssetWithBakongQrCode(),
               const _MainButtons(),
               const SizedBox(height: 4),
-              const _PayService(),
               const _Banner(),
             ],
           ),
@@ -68,9 +70,9 @@ class _Logo extends ConsumerWidget {
       alignment: Alignment.centerLeft,
       child: Row(
         children: [
-          Image.asset('assets/home_logo.png'),
+          Image.asset('$assetPath/home_logo.png'),
           // IconButton(
-          //   onPressed: () async {},
+          //   onPressed: () {},
           //   icon: Image.asset('assets/notification.png'),
           // ),
         ],
@@ -79,8 +81,8 @@ class _Logo extends ConsumerWidget {
   }
 }
 
-class _Asset extends ConsumerWidget {
-  const _Asset();
+class _AssetWithBakongQrCode extends ConsumerWidget {
+  const _AssetWithBakongQrCode();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -88,12 +90,12 @@ class _Asset extends ConsumerWidget {
     final assetVisibleProvider = boolValueProvider(BoolValueClan.assetVisible);
     final assetVisible = ref.watch(assetVisibleProvider);
     final assetsInfo = ref.watch(apiGetAssetsInfoProvider).valueOrNull;
-    return Container(
+    final assetView = Container(
       height: 192,
-      padding: const EdgeInsets.symmetric(horizontal: 36),
+      padding: const EdgeInsets.only(left: 36, right: 19),
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('assets/asset_background.png'),
+          image: AssetImage('$assetPath/asset_background.png'),
           fit: BoxFit.fill,
         ),
       ),
@@ -101,6 +103,7 @@ class _Asset extends ConsumerWidget {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,23 +127,32 @@ class _Asset extends ConsumerWidget {
                   ),
                 ],
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: TextButton(
-                  onPressed: () {
-                    context.goNamed(AppRoute.assetList.name);
-                  },
+              CupertinoButton(
+                padding: EdgeInsets.zero,
+                child: Container(
+                  height: 30,
+                  padding: const EdgeInsets.only(left: 8, right: 5),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.horizontal(
+                      left: Radius.circular(15),
+                    ),
+                  ),
                   child: Row(
+                    spacing: 5,
                     children: [
+                      Image.asset('$assetPath/asset_overview.png'),
                       AppText(
                         t.finance.asset.self,
-                        color: _titleColor,
-                        size: AppFontSize.small,
+                        color: AppColors.grey21,
+                        size: AppFontSize.medium,
                       ),
-                      Icon(Icons.keyboard_arrow_right, color: _titleColor),
                     ],
                   ),
                 ),
+                onPressed: () {
+                  context.goNamed(AppRoute.assetList.name);
+                },
               ),
             ],
           ),
@@ -171,8 +183,8 @@ class _Asset extends ConsumerWidget {
                         },
                         child: SvgPicture.asset(
                           assetVisible
-                              ? 'assets/eye_opened.svg'
-                              : 'assets/eye_closed.svg',
+                              ? '$assetPath/eye_opened.svg'
+                              : '$assetPath/eye_closed.svg',
                           colorFilter: const ColorFilter.mode(
                             Colors.white,
                             BlendMode.srcIn,
@@ -196,9 +208,73 @@ class _Asset extends ConsumerWidget {
         ],
       ),
     );
+    return Stack(
+      children: [
+        const SizedBox(height: 237),
+        assetView,
+        const Positioned(left: 0, bottom: 15, right: 0, child: _BakongQrCode()),
+      ],
+    );
   }
 
   Color get _titleColor => Colors.white.withAlpha(102);
+}
+
+class _BakongQrCode extends ConsumerWidget {
+  const _BakongQrCode();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).valueOrNull;
+    final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    final child = Container(
+      height: 96,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage('$assetPath/home_bk_bg.png'),
+          fit: BoxFit.fill,
+        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(12)),
+      ),
+      child: Column(
+        children: [
+          const Expanded(child: SizedBox()),
+          Expanded(
+            child: Row(
+              spacing: 5,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset('$assetPath/home_bk_icon.png'),
+                const AppText(
+                  'KHQR',
+                  size: AppFontSize.mediumLarge,
+                  weight: AppFontWeight.bold,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    return CupertinoButton(
+      padding: EdgeInsets.zero,
+      child: child,
+      onPressed: () {
+        final isReady = checkIfUserPermissionReady(me, permissions);
+        if (!isReady) return;
+        if (!permissions!.bakongIngress) {
+          showAppDialog(
+            context: context,
+            titleText: t.common.tips,
+            contentText: t.finance.unavailableFunction,
+          );
+          return;
+        }
+        context.goNamed(AppRoute.receiveQrcode.name);
+      },
+    );
+  }
 }
 
 class _MainButtons extends ConsumerWidget {
@@ -208,119 +284,143 @@ class _MainButtons extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    final itemWidth = ((MediaQuery.of(context).size.width - 32) / 3) * 0.8;
+    final verticalLine = DottedLine(
+      direction: Axis.vertical,
+      lineLength: itemWidth,
+      dashLength: 2,
+      dashGapLength: 1,
+      dashColor: AppColors.greyD5,
+      lineThickness: 0.5,
+    );
+    final horizontalLine = DottedLine(
+      lineLength: itemWidth,
+      dashLength: 2,
+      dashGapLength: 1,
+      dashColor: AppColors.greyD5,
+      lineThickness: 0.5,
+    );
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
         children: [
-          ColumnButton(
-            iconString: 'assets/home_khqr.png',
-            labelString: 'KHQR',
-            spacing: _spacing,
-            onPressed: () async {
-              final isReady = checkIfUserPermissionReady(me, permissions);
-              if (!isReady) return;
-              if (!permissions!.bakongIngress) {
-                showAppDialog(
-                  context: context,
-                  titleText: t.common.tips,
-                  contentText: t.finance.unavailableFunction,
-                );
-                return;
-              }
-              context.goNamed(AppRoute.receiveQrcode.name);
-            },
+          Row(
+            children: [
+              Expanded(
+                child: _GridButton(
+                  label: t.transfer.self,
+                  assetName: 'home_transfer',
+                  onPressed: () {
+                    context.pushNamed(AppRoute.transfer.name);
+                  },
+                ),
+              ),
+              verticalLine,
+              Expanded(
+                child: _GridButton(
+                  label: t.exchange.self,
+                  assetName: 'home_exchange',
+                  onPressed: () async {
+                    final isReady = checkIfUserPermissionReady(me, permissions);
+                    if (!isReady) return;
+                    final passed = await checkKycPermission(
+                      context,
+                      me!,
+                      UserOperation.exchange,
+                      permissions!,
+                    );
+                    if (!passed) return;
+                    context.pushNamed(AppRoute.exchange.name);
+                  },
+                ),
+              ),
+              verticalLine,
+              Expanded(
+                child: _GridButton(
+                  label: t.finance.card,
+                  assetName: 'home_cards',
+                  onPressed: () {
+                    context.pushNamed(AppRoute.cards.name);
+                  },
+                ),
+              ),
+            ],
           ),
-          ColumnButton(
-            iconString: 'assets/home_transfer.png',
-            labelString: context.t.transfer.self,
-            spacing: _spacing,
-            onPressed: () async {
-              context.goNamed(AppRoute.transfer.name);
-            },
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [horizontalLine, horizontalLine, horizontalLine],
           ),
-          ColumnButton(
-            iconString: 'assets/home_exchange.png',
-            labelString: t.exchange.self,
-            spacing: _spacing,
-            onPressed: () async {
-              final isReady = checkIfUserPermissionReady(me, permissions);
-              if (!isReady) return;
-              final passed = await checkKycPermission(
-                context,
-                me!,
-                UserOperation.exchange,
-                permissions!,
-              );
-              if (!passed) return;
-              context.goNamed(AppRoute.exchange.name);
-            },
-          ),
-          ColumnButton(
-            iconString: 'assets/home_favorite.png',
-            labelString: t.favorite.self,
-            spacing: _spacing,
-            onPressed: () async {
-              showToast(t.common.comingSoon);
-            },
+          Row(
+            children: [
+              Expanded(
+                child: _GridButton(
+                  label: t.recharge.self,
+                  assetName: 'home_recharge',
+                  onPressed: () {
+                    if (me == null) {
+                      showToast(t.error.common.network);
+                      return;
+                    }
+                    if (!me.isKYCed) {
+                      showKycAuth(context);
+                      return;
+                    }
+                    context.pushNamed(AppRoute.recharge.name);
+                  },
+                ),
+              ),
+              verticalLine,
+              Expanded(
+                child: _GridButton(
+                  label: t.bill.self,
+                  assetName: 'home_bills',
+                  onPressed: () {
+                    context.pushNamed(AppRoute.billList.name);
+                  },
+                ),
+              ),
+              verticalLine,
+              Expanded(
+                child: _GridButton(
+                  label: t.customerService.self,
+                  assetName: 'home_help',
+                  onPressed: () {
+                    showCustomerService(context);
+                  },
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
-
-  double get _spacing => 6.0;
 }
 
-class _PayService extends ConsumerWidget {
-  const _PayService();
+class _GridButton extends StatelessWidget {
+  const _GridButton({
+    required this.label,
+    required this.assetName,
+    required this.onPressed,
+  });
+  final String label;
+  final String assetName;
+  final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              AppText(
-                context.t.home.service,
-                size: AppFontSize.mediumLarge,
-                weight: AppFontWeight.semiBold,
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          BoxWrapper(
-            backgroundColor: const Color(0xFFF1F1F1),
-            borderRadius: 12,
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 6,
-              ),
-              leading: Padding(
-                padding: const EdgeInsets.only(left: 16),
-                child: Image.asset('assets/phone.png'),
-              ),
-              title: Text(t.phone.self),
-              subtitle: Text(t.home.recharge),
-              trailing: const TileTrailingArrow(),
-              onTap: () async {
-                if (me == null) {
-                  showToast(t.error.common.network);
-                  return;
-                }
-                if (!me.isKYCed) {
-                  showKycAuth(context);
-                  return;
-                }
-                context.goNamed(AppRoute.recharge.name);
-              },
-            ),
-          ),
-        ],
+  Widget build(BuildContext context) {
+    return CupertinoButton(
+      padding: EdgeInsets.zero,
+      onPressed: onPressed,
+      child: AspectRatio(
+        aspectRatio: 1,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Image.asset('$assetPath/$assetName.png'),
+            AppText(label, size: AppFontSize.medium, color: AppColors.grey21),
+          ],
+        ),
       ),
     );
   }
@@ -332,7 +432,6 @@ class _Banner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
-    if (ad == null || ad.images.isEmpty) return const SizedBox.shrink();
     return Container(
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -342,7 +441,10 @@ class _Banner extends ConsumerWidget {
       clipBehavior: Clip.hardEdge,
       child: AspectRatio(
         aspectRatio: 3 / 1,
-        child: FittedBox(fit: BoxFit.fill, child: UriImage(ad.imageUrl)),
+        child: FittedBox(
+          fit: BoxFit.fill,
+          child: ad != null ? UriImage(ad.imageUrl) : null,
+        ),
       ),
     );
   }

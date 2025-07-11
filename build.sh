@@ -7,7 +7,7 @@ ENV=${2:-dev}
 # 输入有效性验证
 if [[ $# -lt 1 || $# -gt 2 ]] || \
    ! [[ "$TYPE" =~ ^(ipa|apk)$ ]] || \
-   ! [[ "$ENV" =~ ^(dev|uat|prod|lantondev|lantonuat|lantonprod)$ ]]; then
+   ! [[ "$ENV" =~ ^(dev|uat|prod)$ ]]; then
     echo "❌ 参数错误"
     echo "用法: $0 <类型> [环境]"
     echo "必选类型:"
@@ -17,15 +17,7 @@ if [[ $# -lt 1 || $# -gt 2 ]] || \
     exit 1
 fi
 
-APP_NAME=""
-case $ENV in
-    lantondev|lantonuat|lantonprod)
-        APP_NAME="LantonPay"
-        ;;
-    *)
-        APP_NAME="SunPay"
-        ;;
-esac
+APP_NAME="LantonPay"
 
 # 构建信息展示
 echo "\n▨ 构建参数组合 ▨"
@@ -38,18 +30,6 @@ dart run slang
 echo "\n▨ 生成 riverpod 文件 ▨"
 dart run build_runner build -d
 echo "\n▨ 生成 splash 文件 ▨"
-case $ENV in
-    lantondev|lantonuat|lantonprod)
-        dart run flutter_native_splash:create --path=flutter_native_splash_lanton.yaml
-        echo "\n▨ 生成 icon_launcher 文件 ▨"
-        dart run flutter_launcher_icons --file flutter_launcher_icons_lanton.yaml
-        ;;
-    *)
-        dart run flutter_native_splash:create
-        echo "\n▨ 生成 icon_launcher 文件 ▨"
-        dart run flutter_launcher_icons
-        ;;
-esac
 
 # 分级处理逻辑
 case $TYPE in
