@@ -477,6 +477,9 @@
     "self": "អំពីខ្ញុំ",
     "settings": "កំណត់"
   },
+  "otcOrderDetail": {
+    "payee": ""
+  },
   "password": {
     "anew": "លេខសម្ងាត់ចូលគណនីថ្មី",
     "change": "ផ្លាស់ប្តូរលេខសម្ងាត់ចូលគណនី",
@@ -562,6 +565,11 @@
     "toast": {
       "unsupport": "លេខទូរស័ព្ទនេះ មិនមានចំនួនទឹកប្រាក់គ្រប់គ្រាន់"
     }
+  },
+  "redPackageDetail": {
+    "count": "",
+    "remainAmount": "",
+    "self": ""
   },
   "scanQrcode": {
     "cannotRecognize": "មិនស្គាល់",

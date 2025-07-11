@@ -477,6 +477,9 @@
     "self": "Me",
     "settings": "Settings"
   },
+  "otcOrderDetail": {
+    "payee": ""
+  },
   "password": {
     "anew": "New Login Password",
     "change": "Change Login Password",
@@ -562,6 +565,11 @@
     "toast": {
       "unsupport": "No available amount for this number"
     }
+  },
+  "redPackageDetail": {
+    "count": "",
+    "remainAmount": "",
+    "self": ""
   },
   "scanQrcode": {
     "cannotRecognize": "Unrecognized",
