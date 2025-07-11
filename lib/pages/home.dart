@@ -10,7 +10,6 @@ import 'package:sunpay/utils/constants.dart';
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
-import '../providers/kyc.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
@@ -175,7 +174,10 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                       InkWell(
                         onTap: () async {
                           if (!assetVisible) {
-                            final pinCode = await showPinCodeVerify(ref, isViewMode: true);
+                            final pinCode = await showPinCodeVerify(
+                              ref,
+                              isViewMode: true,
+                            );
                             if (pinCode == null) {
                               return;
                             }
