@@ -33,7 +33,6 @@ echo "\n▨ 生成 splash 文件 ▨"
 dart run flutter_native_splash:create
 echo "\n▨ 生成 icon_launcher 文件 ▨"
 dart run flutter_launcher_icons
-esac
 
 # 分级处理逻辑
 case $TYPE in
