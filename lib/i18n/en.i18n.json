@@ -258,7 +258,7 @@
       "bill_water_refunding": "Refund Processing"
     },
     "symbol": "Currency",
-    "txDetail": "",
+    "txDetail": "Transaction Details",
     "txNo": "Transaction ID",
     "types(map)": {
       "BATCH_TRANSFER": "Batch Transfer",
@@ -380,8 +380,8 @@
     "khqrOut": "Pay via KHQR",
     "sunpayIn": "Transfer In via SunPay",
     "sunpayOut": "Transfer Out via SunPay",
-    "sunpayPayment": "",
-    "sunpayReceive": ""
+    "sunpayPayment": "SunPay Payment",
+    "sunpayReceive": "SunPay Collection"
   },
   "favorite": {
     "self": "Favorites"
