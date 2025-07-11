@@ -564,7 +564,7 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
         if (coin == null) {
           return;
         }
-        final fees = coin.fees(2, amount) ?? '';
+        final fees = coin.fees(1, amount) ?? '';
         ref.read(feeProvider.notifier).set(fees);
         break;
       default:
