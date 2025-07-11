@@ -323,12 +323,12 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     try {
       ref.read(loadingProvider.notifier).set(true);
       token = await ref.read(apiLoginProvider(params).future);
+      ref.read(loadingProvider.notifier).set(false);
       final pinCode = await showPinCodeVerify(
         ref,
         telCode: telCode,
         telNo: telNo,
       );
-      ref.read(loadingProvider.notifier).set(false);
       if (pinCode != null) {
         ref.read(accessTokenProvider.notifier).set(token);
         ref.context.goNamed(AppRoute.home.name);
