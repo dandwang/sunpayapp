@@ -65,11 +65,6 @@ class Me extends _$Me {
     unlockAppScreen();
   }
 
-  void reload() {
-    logger.d('MeProvider reload');
-    ref.invalidateSelf();
-  }
-
   void setKycLevel(int kycLevel) async {
     final me = await future;
     if (me.kycLevel >= kycLevel) return;

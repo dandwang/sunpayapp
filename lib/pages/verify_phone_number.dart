@@ -217,7 +217,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
           phoneNumber: phoneNumber,
         ).future,
       );
-      ref.read(meProvider.notifier).reload();
+      ref.invalidate(meProvider);
       return true;
     } catch (e) {
       showErrorToast(e);
