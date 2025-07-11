@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/pages/customer_service.dart';
-import 'package:sunpay/pages/home_lt.dart';
 import 'package:sunpay/utils/constants.dart';
 import 'package:sunpay/utils/overlays.dart';
 
@@ -337,18 +336,16 @@ List<BottomNavigationBarItem> _barItems(BuildContext context) => [
     activeIcon: Image.asset('$assetPath/nav_home_selected.png'),
     label: context.t.home.self,
   ),
-  if (isSunpay)
-    BottomNavigationBarItem(
-      icon: Image.asset('$assetPath/nav_card.png'),
-      activeIcon: Image.asset('$assetPath/nav_card_selected.png'),
-      label: context.t.card.self,
-    ),
-  if (isSunpay)
-    BottomNavigationBarItem(
-      icon: Image.asset('$assetPath/nav_bill.png'),
-      activeIcon: Image.asset('$assetPath/nav_bill_selected.png'),
-      label: context.t.bill.self,
-    ),
+  BottomNavigationBarItem(
+    icon: Image.asset('$assetPath/nav_card.png'),
+    activeIcon: Image.asset('$assetPath/nav_card_selected.png'),
+    label: context.t.card.self,
+  ),
+  BottomNavigationBarItem(
+    icon: Image.asset('$assetPath/nav_bill.png'),
+    activeIcon: Image.asset('$assetPath/nav_bill_selected.png'),
+    label: context.t.bill.self,
+  ),
   BottomNavigationBarItem(
     icon: Image.asset('$assetPath/nav_me.png'),
     activeIcon: Image.asset('$assetPath/nav_me_selected.png'),
@@ -362,9 +359,7 @@ List<StatefulShellBranch> _branches = [
       GoRoute(
         name: AppRoute.home.name,
         path: '/${AppRoute.home.name}',
-        builder:
-            (context, state) =>
-                isSunpay ? const HomePage() : const HomeLtPage(),
+        builder: (context, state) => const HomePage(),
         routes: [
           GoRoute(
             name: AppRoute.kyc.name,
@@ -479,44 +474,28 @@ List<StatefulShellBranch> _branches = [
               return ScanToPayPage(qrcode: qrcode, payee: payee);
             },
           ),
-          if (!isSunpay)
-            GoRoute(
-              name: AppRoute.cards.name,
-              path: '/${AppRoute.cards.name}',
-              parentNavigatorKey: rootNavigatorKey,
-              builder: (context, state) => const CardsPage(),
-            ),
-          if (!isSunpay)
-            GoRoute(
-              name: AppRoute.billList.name,
-              path: '/${AppRoute.billList.name}',
-              parentNavigatorKey: rootNavigatorKey,
-              builder: (context, state) => const BillListPage(),
-            ),
         ],
       ),
     ],
   ),
-  if (isSunpay)
-    StatefulShellBranch(
-      routes: [
-        GoRoute(
-          name: AppRoute.cards.name,
-          path: '/${AppRoute.cards.name}',
-          builder: (context, state) => const CardsPage(),
-        ),
-      ],
-    ),
-  if (isSunpay)
-    StatefulShellBranch(
-      routes: [
-        GoRoute(
-          name: AppRoute.billList.name,
-          path: '/${AppRoute.billList.name}',
-          builder: (context, state) => const BillListPage(),
-        ),
-      ],
-    ),
+  StatefulShellBranch(
+    routes: [
+      GoRoute(
+        name: AppRoute.cards.name,
+        path: '/${AppRoute.cards.name}',
+        builder: (context, state) => const CardsPage(),
+      ),
+    ],
+  ),
+  StatefulShellBranch(
+    routes: [
+      GoRoute(
+        name: AppRoute.billList.name,
+        path: '/${AppRoute.billList.name}',
+        builder: (context, state) => const BillListPage(),
+      ),
+    ],
+  ),
   StatefulShellBranch(
     routes: [
       GoRoute(

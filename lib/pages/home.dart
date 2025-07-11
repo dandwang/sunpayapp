@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
@@ -68,10 +69,10 @@ class _Logo extends ConsumerWidget {
       alignment: Alignment.centerLeft,
       child: Row(
         children: [
-          Image.asset('assets/home_logo.png'),
+          Image.asset('$assetPath/home_logo.png'),
           // IconButton(
           //   onPressed: () async {},
-          //   icon: Image.asset('assets/notification.png'),
+          //   icon: Image.asset('$assetPath/notification.png'),
           // ),
         ],
       ),
@@ -93,7 +94,7 @@ class _Asset extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 36),
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('assets/asset_background.png'),
+          image: AssetImage('$assetPath/asset_background.png'),
           fit: BoxFit.fill,
         ),
       ),
@@ -171,8 +172,8 @@ class _Asset extends ConsumerWidget {
                         },
                         child: SvgPicture.asset(
                           assetVisible
-                              ? 'assets/eye_opened.svg'
-                              : 'assets/eye_closed.svg',
+                              ? '$assetPath/eye_opened.svg'
+                              : '$assetPath/eye_closed.svg',
                           colorFilter: const ColorFilter.mode(
                             Colors.white,
                             BlendMode.srcIn,
@@ -214,7 +215,7 @@ class _MainButtons extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           ColumnButton(
-            iconString: 'assets/home_khqr.png',
+            iconString: '$assetPath/home_khqr.png',
             labelString: 'KHQR',
             spacing: _spacing,
             onPressed: () async {
@@ -232,7 +233,7 @@ class _MainButtons extends ConsumerWidget {
             },
           ),
           ColumnButton(
-            iconString: 'assets/home_transfer.png',
+            iconString: '$assetPath/home_transfer.png',
             labelString: context.t.transfer.self,
             spacing: _spacing,
             onPressed: () async {
@@ -240,7 +241,7 @@ class _MainButtons extends ConsumerWidget {
             },
           ),
           ColumnButton(
-            iconString: 'assets/home_exchange.png',
+            iconString: '$assetPath/home_exchange.png',
             labelString: t.exchange.self,
             spacing: _spacing,
             onPressed: () async {
@@ -257,7 +258,7 @@ class _MainButtons extends ConsumerWidget {
             },
           ),
           ColumnButton(
-            iconString: 'assets/home_favorite.png',
+            iconString: '$assetPath/home_favorite.png',
             labelString: t.favorite.self,
             spacing: _spacing,
             onPressed: () async {
@@ -302,7 +303,7 @@ class _PayService extends ConsumerWidget {
               ),
               leading: Padding(
                 padding: const EdgeInsets.only(left: 16),
-                child: Image.asset('assets/phone.png'),
+                child: Image.asset('$assetPath/phone.png'),
               ),
               title: Text(t.phone.self),
               subtitle: Text(t.home.recharge),

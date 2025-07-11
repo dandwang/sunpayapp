@@ -1,9 +1,0 @@
-# To generate launcher icons for your application, run the following command:
-# dart run flutter_launcher_icons
-flutter_launcher_icons:
-  image_path: assets/app_icon.png
-  ios: true
-  remove_alpha_ios: true
-  android: true
-  adaptive_icon_background: "#EB5E1B"
-  adaptive_icon_foreground: assets/app_icon.png

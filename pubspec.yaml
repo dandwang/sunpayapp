@@ -119,7 +119,6 @@ flutter:
 
   assets:
     - assets/
-    - assets/lanton/
 
 # To generate splash for your application, run the following command:
 # dart run flutter_native_splash:create

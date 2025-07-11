@@ -15,9 +15,6 @@ import 'router.dart';
 part 'dio.g.dart';
 
 final _apiBaseURL = switch (const String.fromEnvironment('ENV')) {
-  'lantonprod' => '',
-  'lantonuat' => 'https://sunpay-api.nppuat.com/app/wallet-app/',
-  'lantondev' => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
   'prod' => '',
   'uat' => 'https://sunpay-api.nppuat.com/app/wallet-app/',
   _ => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',

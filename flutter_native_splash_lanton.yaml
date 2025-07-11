@@ -1,9 +1,0 @@
-# To generate splash for your application, run the following command:
-# dart run flutter_native_splash:create
-flutter_native_splash:
-  # background color
-  color: "#FFFFFF"
-  # 4x image
-  image: assets/lanton/splash.jpeg
-  # don't generate for web
-  web: false
