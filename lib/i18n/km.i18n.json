@@ -258,7 +258,7 @@
       "bill_water_refunding": "កំពុងបង្វិលប្រាក់"
     },
     "symbol": "ប្រភេទរូបិយប័ណ្ណ",
-    "txDetail": "",
+    "txDetail": "ប្រតិបត្តិការលម្អិត",
     "txNo": "លេខប្រតិបត្តិការ",
     "types(map)": {
       "BATCH_TRANSFER": "ផ្ទេរជាបាច់",
@@ -380,8 +380,8 @@
     "khqrOut": "បង់ប្រាក់តាម KHQR",
     "sunpayIn": "SunPay ផ្ទេរចូល",
     "sunpayOut": "SunPay ផ្ទេរចេញ",
-    "sunpayPayment": "",
-    "sunpayReceive": ""
+    "sunpayPayment": "Sunpay ទូទាត់ប្រាក់",
+    "sunpayReceive": "Sunpay ទទួលប្រាក់"
   },
   "favorite": {
     "self": "រក្សាទុក"
