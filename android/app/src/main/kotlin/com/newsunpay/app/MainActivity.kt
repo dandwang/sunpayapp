@@ -1,4 +1,4 @@
-package com.demo.app.sunpay
+package com.newsunpay.app
 
 import io.flutter.embedding.android.FlutterActivity
 
