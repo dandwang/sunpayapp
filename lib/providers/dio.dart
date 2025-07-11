@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sunpay/providers/me.dart';
 import 'package:sunpay/utils/overlays.dart';
 
 import '../i18n/strings.g.dart';
@@ -59,21 +60,12 @@ Dio dio(Ref ref) {
       onError: (error, handler) {
         if (kDebugMode) _printError(error);
         if (error.response?.statusCode == 401) {
-          // access token expired, force user to login again
-          ref
-              .read(routerProvider)
-              .goNamed(
-                AppRoute.login.name,
-                queryParameters: {
-                  AppRouteQueryParameter.reason.name: t.user.tokenExpired,
-                },
-              );
-          ref.read(accessTokenProvider.notifier).set(null);
-          hideLoading();
-          dio.close(force: true);
+          // access token expired, force user to logout
+          ref.read(meProvider.notifier).logout(reason: t.user.tokenExpired);
+          handler.reject(DioException(requestOptions: error.requestOptions));
         } else {
           /// Always showing network error
-          handler.next(
+          handler.reject(
             DioException(
               requestOptions: error.requestOptions,
               message: t.error.common.network,

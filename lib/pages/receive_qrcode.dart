@@ -199,7 +199,7 @@ Widget _qrcodeSquare(WidgetRef ref, AsyncValue<String> asyncQrcode) {
       padding: const EdgeInsets.all(16),
       height: height,
       child: ErrorView(
-        error: error.errorMessage,
+        error: error.errorMessage ?? t.error.common.network,
         onPressed: () {
           ref.invalidate(apiGenerateReceiveQrcodeProvider);
         },
