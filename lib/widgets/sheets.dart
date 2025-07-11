@@ -166,7 +166,7 @@ class EditAvatarSheet extends StatelessWidget {
         apiUploadFileProvider(file: File(image.path)).future,
       );
       await ref.read(apiUpdateMyAvatarProvider(avatarUrl: avatarUrl).future);
-      ref.read(meProvider.notifier).reload();
+      ref.invalidate(meProvider);
     } catch (e) {
       showErrorToast(e);
     } finally {

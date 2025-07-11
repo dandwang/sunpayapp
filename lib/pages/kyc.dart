@@ -99,8 +99,8 @@ class _KysStatus extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
     final kycData = ref.watch(kycDataProvider);
-    ref.listen(kycDataProvider, (_, current) {
-      if (current.valueOrNull case final data?) {
+    ref.listen(kycDataProvider, (_, asyncKycData) {
+      if (asyncKycData.valueOrNull case final data?) {
         final kycLevel = data.status == KycStatus.succeed ? 1 : 0;
         ref.read(meProvider.notifier).setKycLevel(kycLevel);
       }
