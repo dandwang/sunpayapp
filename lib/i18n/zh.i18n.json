@@ -477,6 +477,9 @@
     "self": "我的",
     "settings": "设置"
   },
+  "otcOrderDetail": {
+    "payee": "付款人信息"
+  },
   "password": {
     "anew": "新的登录密码",
     "change": "修改登录密码",
@@ -562,6 +565,11 @@
     "toast": {
       "unsupport": "当前手机号无金额可选择"
     }
+  },
+  "redPackageDetail": {
+    "count": "红包个数",
+    "remainAmount": "领取金额",
+    "self": "红包"
   },
   "scanQrcode": {
     "cannotRecognize": "无法识别",
