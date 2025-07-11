@@ -58,7 +58,7 @@ class ErrorView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          Text(error.errorMessage),
+          Text(error.errorMessage ?? t.error.common.network),
           FilledButton(onPressed: onPressed, child: Text(t.common.retry)),
         ],
       ),
@@ -342,7 +342,8 @@ class BillListView extends ConsumerWidget {
     final dailyBills = makeDailyBillsList(pagination.items);
     return LoadMoreListView.separated(
       itemBuilder:
-          (BuildContext context, int index) => DailyBillsTile(dailyBills[index]),
+          (BuildContext context, int index) =>
+              DailyBillsTile(dailyBills[index]),
       separatorBuilder:
           (BuildContext context, int index) => const SizedBox(height: 16),
       itemCount: dailyBills.length,

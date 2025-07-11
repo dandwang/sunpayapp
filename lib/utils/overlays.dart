@@ -38,7 +38,13 @@ void showErrorToast(
   Object e, {
   BuildContext? context,
   Duration duration = const Duration(seconds: 2),
-}) => showToast(e.errorMessage, context: context, duration: duration);
+}) {
+  final msg = e.errorMessage;
+  // do nothing if there is no msg. 
+  // for example: api returns error code 401
+  if (msg == null) return;  
+  showToast(msg, context: context, duration: duration);
+}
 
 void showLoading() {
   // rootNavigatorKey.currentContext!.loaderOverlay.show();

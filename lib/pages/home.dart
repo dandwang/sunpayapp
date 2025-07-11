@@ -10,6 +10,7 @@ import 'package:sunpay/utils/constants.dart';
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
+import '../providers/kyc.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';

@@ -51,24 +51,18 @@ class Me extends _$Me {
     } finally {}
   }
 
-  Future<void> logout() async {
-    // final confirmed =
-    //     await showClosableDialog(
-    //       titleText: t.providers.tips,
-    //       contentText: t.providers.signOutTips,
-    //       confirmButtonText: t.providers.confirm,
-    //     );
-    // if (confirmed ?? false) {
-    //   try {
-    //     await ref.read(apiLogoutProvider.future);
-    //   } catch (e) {
-    //     // allow user to logout anyway
-    //   }
-    // ref.read(equipmentIdProvider.notifier).clear();
+  Future<void> logout({String? reason}) async {
     ref.read(routerProvider).goNamed(AppRoute.login.name);
+    ref
+        .read(routerProvider)
+        .goNamed(
+          AppRoute.login.name,
+          queryParameters: {
+            if (reason != null) AppRouteQueryParameter.reason.name: reason,
+          },
+        );
     ref.read(accessTokenProvider.notifier).set(null);
     unlockAppScreen();
-    // }
   }
 
   void reload() {
@@ -79,6 +73,6 @@ class Me extends _$Me {
   void setKycLevel(int kycLevel) async {
     final me = await future;
     if (me.kycLevel >= kycLevel) return;
-    state =  AsyncData(me.copyWith(kycLevel: kycLevel));
+    state = AsyncData(me.copyWith(kycLevel: kycLevel));
   }
 }
