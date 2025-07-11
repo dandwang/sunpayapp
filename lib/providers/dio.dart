@@ -3,15 +3,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sunpay/providers/me.dart';
-import 'package:sunpay/utils/overlays.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/apis.dart';
 import '../providers/locale.dart';
 import '../utils/logger.dart';
-import '../utils/routes.dart';
 import 'access_token.dart';
-import 'router.dart';
 
 part 'dio.g.dart';
 
