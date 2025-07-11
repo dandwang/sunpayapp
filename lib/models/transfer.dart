@@ -148,48 +148,48 @@ class TransferPaymentResult extends PaymentResult {
   bool get isBankong => stateType == 'BAKONG_TRANSFER';
 
   @override
-  List<OrderDetailItem> detailItems(BuildContext context) {
+  List<OrderDetailItem> detailItems() {
     return switch (status) {
       PaymentStatus.failed => [
-        OrderDetailItem(context.t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.orderId, orderId),
       ],
       _ => [
-        OrderDetailItem(context.t.transfer.orderId, orderId),
-        OrderDetailItem(context.t.transfer.paidAccount, payUser ?? '--'),
+        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
         if (isBankong)
           OrderDetailItem(
-            context.t.transfer.receiveAccount,
+            t.transfer.receiveAccount,
             receiveBank ?? '--',
           ),
         if (isBankong)
           OrderDetailItem(
-            context.t.transfer.receiveAccount,
+            t.transfer.receiveAccount,
             receiveUser ?? '--',
           ),
         if (fees != null)
           OrderDetailItem(
-            context.t.transfer.amount,
+            t.transfer.amount,
             '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin',
           )
         else
-          OrderDetailItem(context.t.transfer.amount, '$amount $coin'),
+          OrderDetailItem(t.transfer.amount, '$amount $coin'),
         if (fees != null)
-          OrderDetailItem(context.t.transfer.fees, '$fees $coin'),
-        OrderDetailItem(context.t.transfer.debitAmount, '$amount $coin'),
+          OrderDetailItem(t.transfer.fees, '$fees $coin'),
+        OrderDetailItem(t.transfer.debitAmount, '$amount $coin'),
         OrderDetailItem(
-          context.t.transfer.dateTime,
+          t.transfer.dateTime,
           dateTime!.formatted(week: false),
         ),
-        OrderDetailItem(context.t.transfer.remark, remark ?? '--'),
+        OrderDetailItem(t.transfer.remark, remark ?? '--'),
       ],
     };
   }
 
   @override
-  Widget buildHeader(BuildContext context) {
+  Widget buildHeader() {
     if (status == PaymentStatus.failed) {
       return Text(
-        context.t.error.common.network,
+        t.error.common.network,
         style: const TextStyle().grey8F(),
       );
     }
@@ -322,47 +322,47 @@ class ScanToPayResult extends PaymentResult {
   bool get isBankong => stateType == 'BAKONG_TRANSFER';
 
   @override
-  List<OrderDetailItem> detailItems(BuildContext context) {
+  List<OrderDetailItem> detailItems() {
     return switch (status) {
       PaymentStatus.failed => [
-        OrderDetailItem(context.t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.orderId, orderId),
       ],
       _ => [
-        OrderDetailItem(context.t.transfer.orderId, orderId),
-        OrderDetailItem(context.t.transfer.paidAccount, payUser ?? '--'),
+        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
         if (isBankong)
           OrderDetailItem(
-            context.t.bill.reciprocalCompany,
+            t.bill.reciprocalCompany,
             receiveBank ?? '--',
           ),
         if (isBankong)
           OrderDetailItem(
-            context.t.bill.reciprocalAccount,
+            t.bill.reciprocalAccount,
             receiveUser ?? '--',
           ),
         if (fees != null)
           OrderDetailItem(
-            context.t.transfer.amount,
+            t.transfer.amount,
             '${Decimal.parse(amount!) - Decimal.parse(fees!)} $coin',
           )
         else
-          OrderDetailItem(context.t.transfer.amount, '$amount $coin'),
+          OrderDetailItem(t.transfer.amount, '$amount $coin'),
         if (fees != null) OrderDetailItem(t.transfer.fees, '$fees $coin'),
-        OrderDetailItem(context.t.transfer.debitAmount, '$amount $coin'),
+        OrderDetailItem(t.transfer.debitAmount, '$amount $coin'),
         OrderDetailItem(
-          context.t.transfer.dateTime,
+          t.transfer.dateTime,
           dateTime!.formatted(week: false),
         ),
-        OrderDetailItem(context.t.transfer.remark, remark ?? '--'),
+        OrderDetailItem(t.transfer.remark, remark ?? '--'),
       ],
     };
   }
 
   @override
-  Widget buildHeader(BuildContext context) {
+  Widget buildHeader() {
     if (status == PaymentStatus.failed) {
       return Text(
-        context.t.error.common.network,
+        t.error.common.network,
         style: const TextStyle().grey8F(),
       );
     }

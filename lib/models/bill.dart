@@ -23,19 +23,12 @@ enum ExtraTransferType {
   bakong,
   khqr;
 
-  String localizedName(BuildContext context, bool out) => switch (this) {
+  String localizedName(bool out) => switch (this) {
     sunpay =>
-      out
-          ? context.t.extraTransferType.sunpayOut
-          : context.t.extraTransferType.sunpayIn,
+      out ? t.extraTransferType.sunpayOut : t.extraTransferType.sunpayIn,
     bakong =>
-      out
-          ? context.t.extraTransferType.bakongOut
-          : context.t.extraTransferType.bakongIn,
-    khqr =>
-      out
-          ? context.t.extraTransferType.khqrOut
-          : context.t.extraTransferType.khqrIn,
+      out ? t.extraTransferType.bakongOut : t.extraTransferType.bakongIn,
+    khqr => out ? t.extraTransferType.khqrOut : t.extraTransferType.khqrIn,
   };
 }
 
@@ -111,30 +104,30 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     return bizType.amountPrefix;
   }
 
-  String localizedBizType(BuildContext context) => switch (bizType) {
+  String get localizedBizType => switch (bizType) {
     BizType.transferOut =>
-      '${context.t.transfer.self} - ${context.t.extraTransferType.sunpayOut}',
+      '${t.transfer.self} - ${t.extraTransferType.sunpayOut}',
     BizType.transferIn =>
-      '${context.t.transfer.self} - ${context.t.extraTransferType.sunpayIn}',
-    BizType.merchantUpPay => context.t.extraTransferType.sunpayPayment,
-    BizType.merchantDownReceive => context.t.extraTransferType.sunpayReceive,
+      '${t.transfer.self} - ${t.extraTransferType.sunpayIn}',
+    BizType.merchantUpPay => t.extraTransferType.sunpayPayment,
+    BizType.merchantDownReceive => t.extraTransferType.sunpayReceive,
     BizType.pay =>
       extraTransferType == ExtraTransferType.khqr
-          ? extraTransferType.localizedName(context, true)
-          : '${context.t.transfer.self} - ${extraTransferType.localizedName(context, true)}',
+          ? extraTransferType.localizedName(true)
+          : '${t.transfer.self} - ${extraTransferType.localizedName(true)}',
     BizType.receive =>
       extraTransferType == ExtraTransferType.khqr
-          ? extraTransferType.localizedName(context, false)
-          : '${context.t.transfer.self} - ${extraTransferType.localizedName(context, false)}',
+          ? extraTransferType.localizedName(false)
+          : '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
     _ => bizType.localizedName,
   };
 
-  String localizedStatus(BuildContext context) =>
-      billStatus.localizedName(context);
+  String get localizedStatus => billStatus.localizedName;
+  String translatedStatus(Translations t) => billStatus.translatedName(t);
 
-  String title(BuildContext context) => switch (bizType) {
+  String get title => switch (bizType) {
     BizType.transferOut || BizType.transferIn => nickname ?? '--',
-    _ => localizedBizType(context),
+    _ => localizedBizType,
   };
 
   Widget? titleImage() {
@@ -193,21 +186,17 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   }
 
   @override
-  Widget? buildTitle(BuildContext context) {
+  Widget? buildTitle() {
     final image = titleImage();
     return image != null
         ? Column(
-          children: [
-            image,
-            const SizedBox(height: 4),
-            Text(localizedBizType(context)),
-          ],
+          children: [image, const SizedBox(height: 4), Text(localizedBizType)],
         )
-        : Text(localizedBizType(context));
+        : Text(localizedBizType);
   }
 
   @override
-  Widget buildHeader(BuildContext context) {
+  Widget buildHeader() {
     final amountWidget = Text.rich(
       TextSpan(
         text: '$amountPrefix$amount',
@@ -262,7 +251,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   }
 
   @override
-  List<OrderDetailItem> detailItems(BuildContext context) {
+  List<OrderDetailItem> detailItems() {
     var reciprocalNameField = t.bill.reciprocalNickname;
     if (extraTransferType == ExtraTransferType.khqr) {
       if (bizType == BizType.pay) {
@@ -277,8 +266,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         reciprocalNameField = t.bill.payer;
       }
     }
-    final type = OrderDetailItem(t.bill.bizType, localizedBizType(context));
-    final status = OrderDetailItem(t.bill.status, localizedStatus(context));
+    final type = OrderDetailItem(t.bill.bizType, localizedBizType);
+    final status = OrderDetailItem(t.bill.status, localizedStatus);
     final bizNo = OrderDetailItem(t.bill.bizNo, orderId, copyText: orderId);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
     final reciprocalNickname = OrderDetailItem(
@@ -385,7 +374,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   }
 
   @override
-  List<Widget>? buildDetailItemTiles(BuildContext context) => null;
+  List<Widget>? buildDetailItemTiles() => null;
 }
 
 List<DailyBills> makeDailyBillsList(List<Bill> bills) {
@@ -435,9 +424,7 @@ enum BizType {
     return values.firstWhere((e) => e.id == id);
   }
 
-  String get localizedName {
-    return t.bill.types[id]!;
-  }
+  String get localizedName => t.bill.types[id]!;
 
   TransferDirection get transferDirection => switch (this) {
     batchTransfer ||
@@ -777,5 +764,6 @@ enum BillStatus {
     return values.firstWhere((e) => e.id == id);
   }
 
-  String localizedName(BuildContext context) => context.t.bill.statuses[id]!;
+  String get localizedName => t.bill.statuses[id]!;
+  String translatedName(Translations t) => t.bill.statuses[id]!;
 }
