@@ -55,10 +55,10 @@ class RechargeResult extends PaymentResult {
   final DateTime? dateTime;
 
   @override
-  Widget buildHeader(BuildContext context) {
+  Widget buildHeader() {
     if (status == PaymentStatus.failed) {
       return Text(
-        context.t.error.common.network,
+        t.error.common.network,
         style: const TextStyle().grey8F(),
       );
     }
@@ -84,23 +84,23 @@ class RechargeResult extends PaymentResult {
   }
 
   @override
-  List<OrderDetailItem> detailItems(BuildContext context) {
+  List<OrderDetailItem> detailItems() {
     return switch (status) {
       PaymentStatus.failed => [
-        OrderDetailItem(context.t.recharge.orderId, orderId),
+        OrderDetailItem(t.recharge.orderId, orderId),
       ],
       _ => [
-        OrderDetailItem(context.t.recharge.orderId, orderId),
-        OrderDetailItem(context.t.recharge.taskId, billNo!),
+        OrderDetailItem(t.recharge.orderId, orderId),
+        OrderDetailItem(t.recharge.taskId, billNo!),
         OrderDetailItem(
-          context.t.recharge.date,
+          t.recharge.date,
           dateTime!.formatted(week: false),
         ),
-        OrderDetailItem(context.t.recharge.telNo, tel!),
-        OrderDetailItem(context.t.recharge.amount, '$amount $coin'),
-        OrderDetailItem(context.t.recharge.payAmount, '$payAmount $payCoin'),
-        if (rate != null) OrderDetailItem(context.t.recharge.rate, rate!),
-        OrderDetailItem(context.t.recharge.carrier, carrier!),
+        OrderDetailItem(t.recharge.telNo, tel!),
+        OrderDetailItem(t.recharge.amount, '$amount $coin'),
+        OrderDetailItem(t.recharge.payAmount, '$payAmount $payCoin'),
+        if (rate != null) OrderDetailItem(t.recharge.rate, rate!),
+        OrderDetailItem(t.recharge.carrier, carrier!),
       ],
     };
   }

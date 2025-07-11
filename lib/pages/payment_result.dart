@@ -84,7 +84,7 @@ class _ContentView extends StatelessWidget {
       PaymentStatus.succeed => t.paymentResult.succeed,
       PaymentStatus.failed => t.paymentResult.failed,
     };
-    final title = data.buildTitle(context);
+    final title = data.buildTitle();
     Widget child = Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
@@ -99,7 +99,7 @@ class _ContentView extends StatelessWidget {
           ),
           const SizedBox(height: 15),
         ],
-        data.buildHeader(context),
+        data.buildHeader(),
       ],
     );
     child = Column(
@@ -130,11 +130,11 @@ class _DetailView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tiles = data.buildDetailItemTiles(context);
+    final tiles = data.buildDetailItemTiles();
     if (tiles != null) {
       return Column(children: tiles);
     }
-    final items = data.detailItems(context)!;
+    final items = data.detailItems()!;
     return Column(
       children: List.generate(items.length, (index) {
         final labelValue = items[index];
