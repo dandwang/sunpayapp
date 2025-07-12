@@ -478,7 +478,7 @@
     "settings": "Settings"
   },
   "otcOrderDetail": {
-    "payee": ""
+    "payee": "Payer Information"
   },
   "password": {
     "anew": "New Login Password",
@@ -567,9 +567,9 @@
     }
   },
   "redPackageDetail": {
-    "count": "",
-    "remainAmount": "",
-    "self": ""
+    "count": "Number of Red Packets",
+    "remainAmount": "Amount Received",
+    "self": "Red Packet"
   },
   "scanQrcode": {
     "cannotRecognize": "Unrecognized",

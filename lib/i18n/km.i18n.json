@@ -478,7 +478,7 @@
     "settings": "កំណត់"
   },
   "otcOrderDetail": {
-    "payee": ""
+    "payee": "ព័ត៌មានអ្នកបង់ប្រាក់"
   },
   "password": {
     "anew": "លេខសម្ងាត់ចូលគណនីថ្មី",
@@ -567,9 +567,9 @@
     }
   },
   "redPackageDetail": {
-    "count": "",
-    "remainAmount": "",
-    "self": ""
+    "count": "ចំនួនអាំងប៉ាវ",
+    "remainAmount": "ចំនួនប្រាក់ទទួលបាន",
+    "self": "អាំងប៉ាវ"
   },
   "scanQrcode": {
     "cannotRecognize": "មិនស្គាល់",
