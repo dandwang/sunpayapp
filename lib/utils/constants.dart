@@ -2,10 +2,10 @@
 const assetPath = 'assets';
 
 const appName = 'SunPay';
-const appPackageName = 'com.demo.app.sunpay';
+const appPackageName = 'com.newsunpay.app';
 const appUriScheme = 'sunpay';
 
-const paipayPackageName = 'com.demo.app.paipay';
+const paipayPackageName = 'com.newpaipay.app';
 const paipayUrlScheme = 'paipay';
 const paipayAppName = 'PaiPay';
 
