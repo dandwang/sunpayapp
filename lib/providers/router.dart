@@ -180,7 +180,7 @@ GoRouter router(Ref ref) {
       ),
     ],
     redirect: (context, state) async {
-      logger.i('SunPay redirect to: ${state.uri}');
+      logger.i('LantonPay redirect to: ${state.uri}');
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = _handleDeepLink(ref, state.uri);

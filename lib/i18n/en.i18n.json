@@ -378,10 +378,10 @@
     "bakongOut": "Pay via Bakong",
     "khqrIn": "Receive via KHQR",
     "khqrOut": "Pay via KHQR",
-    "sunpayIn": "Transfer In via SunPay",
-    "sunpayOut": "Transfer Out via SunPay",
-    "sunpayPayment": "SunPay Payment",
-    "sunpayReceive": "SunPay Collection"
+    "sunpayIn": "Transfer In via LantonPay",
+    "sunpayOut": "Transfer Out via LantonPay",
+    "sunpayPayment": "LantonPay Payment",
+    "sunpayReceive": "LantonPay Collection"
   },
   "favorite": {
     "self": "Favorites"
@@ -422,7 +422,7 @@
       "bkWallet": "Bakong Wallet Transfer",
       "charge": "Mobile Top-up",
       "exchange": "Currency Exchange",
-      "transfer": "Sunpay Transfer"
+      "transfer": "LantonPay Transfer"
     },
     "cardNumber": "ID Number",
     "cardType": "ID Type",
@@ -681,12 +681,12 @@
       "TRANSFER_WAIT_PAY": "Pending Payment"
     },
     "status": "Transaction status",
-    "sunpayAccount": "Sunpay Account",
+    "sunpayAccount": "LantonPay Account",
     "toBakongBank": "Transfer to any bank in Bakong network",
     "toBakongBankHintText": "Bakong Transfer to Local Bank",
     "toBakongWallet": "Transfer money to any Bakong account",
-    "toSunpay": "Transfer money to other Sunpay customers",
-    "toSunpayHintText": "Transfer to other Sunpay Account"
+    "toSunpay": "Transfer money to other LantonPay customers",
+    "toSunpayHintText": "Transfer to other LantonPay Account"
   },
   "user": {
     "account": "Account ID",

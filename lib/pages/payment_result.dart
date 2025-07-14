@@ -165,7 +165,7 @@ class _ExtraButtons extends StatelessWidget {
       file: saveWidgeteToFile(
         context,
         widget,
-        'SUNPAY-$name-${DateTime.now().toString()}',
+        'LantonPay-$name-${DateTime.now().toString()}',
       ),
     );
   }

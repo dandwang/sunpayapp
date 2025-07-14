@@ -378,10 +378,10 @@
     "bakongOut": "Bakong付款",
     "khqrIn": "KHQR收款",
     "khqrOut": "KHQR支付",
-    "sunpayIn": "SunPay转入",
-    "sunpayOut": "SunPay转出",
-    "sunpayPayment": "SunPay支付",
-    "sunpayReceive": "SunPay收款"
+    "sunpayIn": "LantonPay转入",
+    "sunpayOut": "LantonPay转出",
+    "sunpayPayment": "LantonPay支付",
+    "sunpayReceive": "LantonPay收款"
   },
   "favorite": {
     "self": "收藏"
@@ -681,12 +681,12 @@
       "TRANSFER_WAIT_PAY": "待支付"
     },
     "status": "订单状态",
-    "sunpayAccount": "SunPay 账户",
+    "sunpayAccount": "LantonPay 账户",
     "toBakongBank": "转账至 Bakong 网络内任何一家银行",
     "toBakongBankHintText": "Bakong 汇款至本地银行",
     "toBakongWallet": "向任意 Bakong 账户转账",
-    "toSunpay": "向其他 Sunpay 客户转账",
-    "toSunpayHintText": "向其他 Sunpay 账号转账"
+    "toSunpay": "向其他 LantonPay 客户转账",
+    "toSunpayHintText": "向其他 LantonPay 账号转账"
   },
   "user": {
     "account": "账户ID",

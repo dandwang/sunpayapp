@@ -281,7 +281,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     );
     final reciprocalCompany = OrderDetailItem(
       t.bill.reciprocalCompany,
-      outBankOrCompany ?? 'SunPay',
+      outBankOrCompany ?? 'LantonPay',
     );
     final createdDate = OrderDetailItem(t.bill.orderedDate, txDate.ymdhm);
     final completedDate = OrderDetailItem(
