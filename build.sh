@@ -13,7 +13,7 @@ if [[ $# -lt 1 || $# -gt 2 ]] || \
     echo "必选类型:"
     echo "  ipa - iOS应用包 | apk - Android应用包"
     echo "可选环境 (默认dev):"
-    echo "  dev | uat | prod | lantondev | lantonuat | lantonprod"
+    echo "  dev | uat | prod"
     exit 1
 fi
 
@@ -37,7 +37,7 @@ case $TYPE in
         echo "\n🤖 执行iOS构建流程"
         BUILD_DIR="build/ios/ipa"
         flutter build ipa --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
-        mv $BUILD_DIR/sunpay.ipa $BUILD_DIR/$APP_NAME-$ENV.ipa
+        mv $BUILD_DIR/lanton.ipa $BUILD_DIR/$APP_NAME-$ENV.ipa
         ;;
     apk)
         echo "\n📱 执行Android构建流程"

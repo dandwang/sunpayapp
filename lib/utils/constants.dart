@@ -2,10 +2,10 @@
 const assetPath = 'assets/lanton';
 
 const appName = 'LantonPay';
-const appPackageName = 'com.demo.app.sunpay';
-const appUriScheme = 'sunpay';
+const appPackageName = 'com.newlantonpay.app';
+const appUriScheme = 'lanton';
 
-const paipayPackageName = 'com.demo.app.paipay';
+const paipayPackageName = 'com.newpaipay.app';
 const paipayUrlScheme = 'paipay';
 const paipayAppName = 'PaiPay';
 

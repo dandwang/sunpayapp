@@ -1,4 +1,4 @@
-# sunpay
+# lanton
 
 ### Build app for specified ENV
 

@@ -28,7 +28,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="sunpay" /> 
+                <data android:scheme="lanton" /> 
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
@@ -43,7 +43,7 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
-        <package android:name="com.demo.app.paipay" /> 
+        <package android:name="com.newpaipay.app" /> 
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

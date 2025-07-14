@@ -1,4 +1,4 @@
-package com.demo.app.sunpay
+package com.newlantonpay.app
 
 import io.flutter.embedding.android.FlutterActivity
 
