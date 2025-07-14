@@ -14,6 +14,6 @@ const overlayAnimationWaitingDuration = Duration(milliseconds: 500);
 
 final h5DocBaseURL = switch (const String.fromEnvironment('ENV')) {
   'prod' => '',
-  'uat' => 'https://sunpay-h5-docs.nppuat.com',
-  _ => 'https://dev-sunpay-h5-docs.paiops.com',
+  'uat' => 'https://lantonpay-h5-docs.nppuat.com',
+  _ => 'https://dev-lantonpay-h5-docs.paiops.com',
 };
