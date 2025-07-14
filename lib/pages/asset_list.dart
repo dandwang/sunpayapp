@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/extensions/object.dart';
 
+import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../providers/apis.dart';

@@ -2,19 +2,19 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/providers/locale.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/widgets/buttons.dart';
-import 'package:sunpay/widgets/tiles.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/web.dart';
 import '../providers/apis.dart';
+import '../providers/locale.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/logger.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
+import '../widgets/buttons.dart';
+import '../widgets/tiles.dart';
 
 class AuthorizationPage extends ConsumerStatefulWidget {
   final String appCode;

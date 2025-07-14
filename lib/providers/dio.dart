@@ -2,11 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/providers/me.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/apis.dart';
 import '../providers/locale.dart';
+import '../providers/me.dart';
 import '../utils/logger.dart';
 import 'access_token.dart';
 

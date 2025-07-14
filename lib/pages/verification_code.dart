@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quiver/async.dart';
-import 'package:sunpay/utils/routes.dart';
 
 import '../common/extensions/duration.dart';
 import '../i18n/strings.g.dart';
@@ -11,6 +10,7 @@ import '../providers/apis.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
+import '../utils/routes.dart';
 import '../widgets/cupertino_keyboard.dart';
 import '../widgets/sms_verify.dart';
 import '../widgets/views.dart';

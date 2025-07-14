@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
+import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';

@@ -1,6 +1,8 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
-import 'package:sunpay/utils/colors.dart';
+
+import '../utils/colors.dart';
 
 
 /// 苹果数字键盘-长方形按钮

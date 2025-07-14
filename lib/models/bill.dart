@@ -2,15 +2,15 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:jiffy/jiffy.dart';
-import 'package:sunpay/extensions/string.dart';
-import 'package:sunpay/widgets/user.dart';
 
 import '../common/json_converters.dart';
 import '../extensions/date_time.dart';
+import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../widgets/text.dart';
+import '../widgets/user.dart';
 import 'order.dart';
 
 part 'bill.freezed.dart';

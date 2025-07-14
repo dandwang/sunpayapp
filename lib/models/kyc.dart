@@ -1,4 +1,4 @@
-import 'package:sunpay/i18n/strings.g.dart';
+import '../i18n/strings.g.dart';
 
 enum KycStatus {
   /// 未认证

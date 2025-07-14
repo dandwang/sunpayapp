@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../widgets/text.dart';
 
 class CardsPage extends ConsumerWidget {

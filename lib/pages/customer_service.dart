@@ -2,14 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/utils/constants.dart';
-import 'package:sunpay/utils/routes.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/customer_service.dart';
 import '../providers/apis.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
+import '../utils/routes.dart';
 
 showCustomerService(BuildContext context) {
   context.pushNamed(AppRoute.customerService.name);

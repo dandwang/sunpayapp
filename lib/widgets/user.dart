@@ -1,7 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/utils/constants.dart';
+
+import '../utils/constants.dart';
 
 class Avatar extends ConsumerWidget {
   final String? avatar;
