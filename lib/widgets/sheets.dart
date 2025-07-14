@@ -6,7 +6,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sunpay/utils/constants.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/extensions/iterable.dart';
@@ -29,6 +28,7 @@ import '../providers/me.dart';
 import '../providers/pin_code_auth_type.dart';
 import '../providers/recharge.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../widgets/tiles.dart';

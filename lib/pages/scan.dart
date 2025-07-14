@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:sunpay/providers/me.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/me.dart';
+import '../utils/constants.dart';
 import '../utils/logger.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';

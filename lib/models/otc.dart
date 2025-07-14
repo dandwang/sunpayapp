@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sunpay/extensions/text_style.dart';
 
+import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
 import 'order.dart';

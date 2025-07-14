@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/models/otc.dart';
-import 'package:sunpay/providers/apis.dart';
-import 'package:sunpay/utils/overlays.dart';
-import 'package:sunpay/widgets/buttons.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/otc.dart';
 import '../models/payment.dart';
+import '../providers/apis.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
+import '../utils/overlays.dart';
+import '../widgets/buttons.dart';
 import 'payment_process.dart';
 import 'pin_code_verify.dart';
 

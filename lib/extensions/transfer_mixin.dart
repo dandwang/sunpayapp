@@ -5,17 +5,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/extensions/text_style.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/models/coin.dart';
-import 'package:sunpay/models/transfer.dart';
-import 'package:sunpay/providers/transfer.dart';
-import 'package:sunpay/providers/values.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/constants.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/sheets.dart';
-import 'package:sunpay/widgets/views.dart';
+
+import '../extensions/text_style.dart';
+import '../i18n/strings.g.dart';
+import '../models/coin.dart';
+import '../models/transfer.dart';
+import '../providers/transfer.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/constants.dart';
+import '../utils/sheets.dart';
+import '../widgets/sheets.dart';
+import '../widgets/views.dart';
 
 mixin TransferMixin {
   /// Providers

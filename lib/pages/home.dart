@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/user.dart';
@@ -10,6 +9,7 @@ import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/permissions.dart';

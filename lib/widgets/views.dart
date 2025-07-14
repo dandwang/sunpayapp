@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loadmore_listview/loadmore_listview.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
@@ -13,6 +12,7 @@ import '../models/bill.dart';
 import '../models/paginations.dart';
 import '../providers/paginations.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import 'tiles.dart';
 
 class LoadingView extends StatelessWidget {

@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/payment.dart';
 import '../pages/payment_result.dart';
+import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 

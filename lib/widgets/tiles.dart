@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/utils/coins.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../common/extensions/iterable.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
 import '../pages/pin_code_verify.dart';
+import '../utils/coins.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import 'images.dart';

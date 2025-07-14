@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../common/extensions/duration.dart';
 import '../common/providers/countdown.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import 'images.dart';
 import 'text.dart';

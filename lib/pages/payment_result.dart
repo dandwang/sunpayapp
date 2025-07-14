@@ -6,14 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:sunpay/models/otc.dart';
-import 'package:sunpay/utils/constants.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../common/utils/file.dart';
 import '../i18n/strings.g.dart';
+import '../models/otc.dart';
 import '../models/payment.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../widgets/overlays.dart';

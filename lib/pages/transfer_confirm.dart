@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -11,6 +10,7 @@ import '../providers/pay_crypto.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../utils/pay_crypto.dart';
 import '../widgets/buttons.dart';

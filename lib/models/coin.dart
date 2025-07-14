@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../common/regular_expressions.dart';
+import '../utils/constants.dart';
 
 part 'coin.freezed.dart';
 part 'coin.g.dart';

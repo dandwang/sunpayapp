@@ -2,12 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sunpay/i18n/strings.g.dart';
-import 'package:sunpay/providers/locale.dart';
-import 'package:sunpay/utils/colors.dart';
-import 'package:sunpay/utils/constants.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/sheets.dart';
+
+import '../i18n/strings.g.dart';
+import '../providers/locale.dart';
+import '../utils/colors.dart';
+import '../utils/constants.dart';
+import '../utils/sheets.dart';
+import '../widgets/sheets.dart';
 
 mixin SignMixin {
   Widget get contactUsButton => const _ContactUsButton();

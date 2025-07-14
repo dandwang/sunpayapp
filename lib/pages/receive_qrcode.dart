@@ -2,9 +2,9 @@ import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sunpay/extensions/object.dart';
 
 import '../common/utils/file.dart';
+import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
 import '../models/qrcode.dart';

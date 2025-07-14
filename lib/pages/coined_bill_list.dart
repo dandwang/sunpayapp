@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sunpay/utils/constants.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/user.dart';
 import '../providers/me.dart';
+import '../utils/constants.dart';
 import '../widgets/text.dart';
 import '../widgets/views.dart';
 

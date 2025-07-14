@@ -1,4 +1,4 @@
-import 'package:sunpay/models/order.dart';
+import '../models/order.dart';
 
 enum PaymentStatus {
   processing,

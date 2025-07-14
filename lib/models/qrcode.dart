@@ -4,11 +4,11 @@
 // part 'qrcode.g.dart';
 
 import 'package:flutter/material.dart';
-import 'package:sunpay/extensions/text_style.dart';
-import 'package:sunpay/widgets/images.dart';
 
+import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
+import '../widgets/images.dart';
 import 'order.dart';
 import 'payment.dart';
 
