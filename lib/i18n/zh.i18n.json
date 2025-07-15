@@ -635,6 +635,7 @@
     "debitAmount": "借记金额",
     "fees": "手续费",
     "hintText": "您即将转账",
+    "lantonAccount": "LantonPay 账户",
     "lessBalance": "余额不足",
     "maxAmount": "最高转账",
     "minAmount": "最低转账",
@@ -681,7 +682,6 @@
       "TRANSFER_WAIT_PAY": "待支付"
     },
     "status": "订单状态",
-    "lantonAccount": "LantonPay 账户",
     "toBakongBank": "转账至 Bakong 网络内任何一家银行",
     "toBakongBankHintText": "Bakong 汇款至本地银行",
     "toBakongWallet": "向任意 Bakong 账户转账",

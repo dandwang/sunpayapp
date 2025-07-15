@@ -635,6 +635,7 @@
     "debitAmount": "ចំនួនប្រាក់ដកចេញ",
     "fees": "កម្រៃសេវា",
     "hintText": "អ្នកកំពុងត្រៀមផ្ទេរប្រាក់",
+    "lantonAccount": "គណនី LantonPay",
     "lessBalance": "សមតុល្យមិនគ្រប់គ្រាន់",
     "maxAmount": "ផ្ទេរប្រាក់អតិបរមា",
     "minAmount": "ផ្ទេរប្រាក់អប្បបរមា",
@@ -681,7 +682,6 @@
       "TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់"
     },
     "status": "ស្ថានភាពប្រតិបត្តិការ",
-    "lantonAccount": "គណនី LantonPay",
     "toBakongBank": "ផ្ទេរប្រាក់ទៅធនាគារសមាជិកបាគង",
     "toBakongBankHintText": "ផ្ញើប្រាក់ពីបាគងទៅធនាគារក្នុងស្រុក",
     "toBakongWallet": "ផ្ទេរប្រាក់ទៅគណនីបាគងណាមួយ",

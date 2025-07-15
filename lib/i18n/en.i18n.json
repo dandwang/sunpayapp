@@ -635,6 +635,7 @@
     "debitAmount": "Debit Amount",
     "fees": "Fee",
     "hintText": "You are about to transfer",
+    "lantonAccount": "LantonPay Account",
     "lessBalance": "Insufficient Balance",
     "maxAmount": "Maximum Transfer",
     "minAmount": "Minimum Transfer",
@@ -681,7 +682,6 @@
       "TRANSFER_WAIT_PAY": "Pending Payment"
     },
     "status": "Transaction status",
-    "lantonAccount": "LantonPay Account",
     "toBakongBank": "Transfer to any bank in Bakong network",
     "toBakongBankHintText": "Bakong Transfer to Local Bank",
     "toBakongWallet": "Transfer money to any Bakong account",
