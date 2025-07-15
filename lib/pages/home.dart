@@ -215,8 +215,8 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
     return Stack(
       children: [
         const SizedBox(height: 237),
-        assetView,
         const Positioned(left: 0, bottom: 15, right: 0, child: _BakongQrCode()),
+        assetView,
       ],
     );
   }
