@@ -10,8 +10,8 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 
 
-class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
-  const Transfer2SunpayPage({ 
+class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
+  const Transfer2LantonPayPage({ 
     super.key,
     this.account,
     this.amount,
@@ -34,8 +34,8 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
         child: Column(
           children: [
             buildHeader(
-              assetName: 'transfer_sunpay.png', 
-              title: t.transfer.toSunpayHintText,
+              assetName: 'transfer_lanton.png', 
+              title: t.transfer.toLantonHintText,
             ),
             const SizedBox(height: 10,),
             buildAccount(
@@ -83,7 +83,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         final data = TransferPreview(
           user: ref.read(accountProvider(initAccount))!, 
           amount: ref.read(amountProvider(initAmount))!, 
-          coin: ref.read(sunpayCoinProvider(initCoin)).value!.currencyCode,
+          coin: ref.read(lantonPayCoinProvider(initCoin)).value!.currencyCode,
           fees: ref.read(feeProvider),
           remark: ref.read(remarkProvider)
         );

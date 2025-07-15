@@ -199,8 +199,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 
   onSubmit(WidgetRef ref) async {
     switch (data.mode) {
-      case TransferMode.sunpay:
-        onSubmitSunpay(ref);
+      case TransferMode.lantonPay:
+        onSubmitLantonPay(ref);
         break;
       case TransferMode.bakongBank:
         onSumbitBakongBank(ref);
@@ -209,7 +209,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     }
   }
 
-  onSubmitSunpay(WidgetRef ref) async {
+  onSubmitLantonPay(WidgetRef ref) async {
     try {
       final options = {
         'amount': data.amount,

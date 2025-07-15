@@ -378,10 +378,10 @@
     "bakongOut": "Pay via Bakong",
     "khqrIn": "Receive via KHQR",
     "khqrOut": "Pay via KHQR",
-    "sunpayIn": "Transfer In via LantonPay",
-    "sunpayOut": "Transfer Out via LantonPay",
-    "sunpayPayment": "LantonPay Payment",
-    "sunpayReceive": "LantonPay Collection"
+    "lantonIn": "Transfer In via LantonPay",
+    "lantonOut": "Transfer Out via LantonPay",
+    "lantonPayment": "LantonPay Payment",
+    "lantonReceive": "LantonPay Collection"
   },
   "favorite": {
     "self": "Favorites"
@@ -681,12 +681,12 @@
       "TRANSFER_WAIT_PAY": "Pending Payment"
     },
     "status": "Transaction status",
-    "sunpayAccount": "LantonPay Account",
+    "lantonAccount": "LantonPay Account",
     "toBakongBank": "Transfer to any bank in Bakong network",
     "toBakongBankHintText": "Bakong Transfer to Local Bank",
     "toBakongWallet": "Transfer money to any Bakong account",
-    "toSunpay": "Transfer money to other LantonPay customers",
-    "toSunpayHintText": "Transfer to other LantonPay Account"
+    "toLanton": "Transfer money to other LantonPay customers",
+    "toLantonHintText": "Transfer to other LantonPay Account"
   },
   "user": {
     "account": "Account ID",

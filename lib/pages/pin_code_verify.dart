@@ -390,7 +390,7 @@ class _Inputs extends ConsumerWidget with _Providers {
                 spacing: 20,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset('$assetPath/transfer_sunpay.png'),
+                  Image.asset('$assetPath/transfer_lanton.png'),
                   const SizedBox(
                     width: 80,
                     height: 60,

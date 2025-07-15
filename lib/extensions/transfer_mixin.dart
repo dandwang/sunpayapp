@@ -26,7 +26,7 @@ mixin TransferMixin {
   BoolValueProvider get accountLoadingProvider => boolValueProvider(BoolValueClan.transferUserLoading);
   TransferAmountProvider amountProvider(String? value) => transferAmountProvider(value);
   StringValueProvider get amountErrorProvider => stringValueProvider(StringValueClan.transferAmountError);
-  SelectedSunpayCoinProvider sunpayCoinProvider(String? value) => selectedSunpayCoinProvider(coin: value);
+  SelectedLantonPayCoinProvider lantonPayCoinProvider(String? value) => selectedLantonPayCoinProvider(coin: value);
   SelectedBakongCoinProvider bakongCoinProvider(String? value) => selectedBakongCoinProvider(value);
   StringValueProvider get feeProvider => stringValueProvider(StringValueClan.transferFees);
   InputProvider get remarkProvider => inputProvider(InputClan.remark);
@@ -43,7 +43,7 @@ mixin TransferMixin {
   Widget buildAccount({
     required String title,
     String? account,
-    TransferMode mode = TransferMode.sunpay,
+    TransferMode mode = TransferMode.lantonPay,
   }) => _AccountInput(
     title: title, 
     initValue: account,
@@ -57,7 +57,7 @@ mixin TransferMixin {
   Widget buildAmount({
     String? amount,
     String? coin,
-    TransferMode mode = TransferMode.sunpay,
+    TransferMode mode = TransferMode.lantonPay,
   }) => _AmountInput(
     initAmount: amount, 
     initCoin: coin, 
@@ -69,7 +69,7 @@ mixin TransferMixin {
   Widget buildFavorite() => _AddToFavorite();
 
   Widget buildSummary({ 
-    TransferMode mode = TransferMode.sunpay,
+    TransferMode mode = TransferMode.lantonPay,
     String? initAmount,
     String? initCoin,
     String? initAccount,
@@ -119,7 +119,7 @@ class _AccountInput extends ConsumerStatefulWidget {
   const _AccountInput({ 
     required this.title,
     this.initValue,
-    this.mode = TransferMode.sunpay,
+    this.mode = TransferMode.lantonPay,
   });
   final String title;
   final String? initValue;
@@ -167,11 +167,11 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
     final error = ref.watch(accountErrorProvider);
     final loading = ref.watch(accountLoadingProvider);
     final regExp = switch (widget.mode) {
-      TransferMode.sunpay => RegExp(r'[a-zA-Z0-9]'),
+      TransferMode.lantonPay => RegExp(r'[a-zA-Z0-9]'),
       _ => RegExp(r'[0-9]'),
     };
     final maxLength = switch (widget.mode) {
-      TransferMode.sunpay => null,
+      TransferMode.lantonPay => null,
       _ => 24,
     };
     return TextInputView(
@@ -311,7 +311,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
 
   onCoinPick(WidgetRef ref) async {
     final transferCoins = ref.read(getTransferConfigProvider).value!;
-    final coin = ref.read(sunpayCoinProvider(widget.initCoin));
+    final coin = ref.read(lantonPayCoinProvider(widget.initCoin));
     final selectedCoin = await showAppSheet<String?>(
       ref.context, 
       builder: (_) {
@@ -324,7 +324,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     );
     if (selectedCoin != null) {
       final transferCoin = transferCoins.firstWhere((e) => e.currencyCode == selectedCoin);
-      ref.read(sunpayCoinProvider(widget.initCoin).notifier).set(transferCoin);
+      ref.read(lantonPayCoinProvider(widget.initCoin).notifier).set(transferCoin);
     }
   }
 
@@ -342,8 +342,8 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         return;
       }
       switch (widget.mode) {
-        case TransferMode.sunpay:
-          final coinConfig = ref.read(sunpayCoinProvider(widget.initCoin)).value;
+        case TransferMode.lantonPay:
+          final coinConfig = ref.read(lantonPayCoinProvider(widget.initCoin)).value;
           if (coinConfig == null) {
             return;
           }
@@ -389,8 +389,8 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     final error = ref.watch(amountErrorProvider);
     String placeholder;
     switch (widget.mode) {
-      case TransferMode.sunpay:
-        placeholder = switch(ref.watch(sunpayCoinProvider(widget.initCoin))) {
+      case TransferMode.lantonPay:
+        placeholder = switch(ref.watch(lantonPayCoinProvider(widget.initCoin))) {
           AsyncData(:final value) when value != null => value.transferMin == null
             ? t.transfer.pAmount
             : '${value.transferMin} ~ ${value.transferMax}',
@@ -417,7 +417,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         placeholder = t.transfer.pAmount;
     }
     final trailingWidget = switch (widget.mode) {
-      TransferMode.sunpay => switch(ref.watch(sunpayCoinProvider(widget.initCoin))) {
+      TransferMode.lantonPay => switch(ref.watch(lantonPayCoinProvider(widget.initCoin))) {
         AsyncValue(isLoading: true) => const Padding(
           padding: EdgeInsets.only(right: 10),
           child: CupertinoActivityIndicator(radius: 8,),
@@ -428,7 +428,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         ),
         _ => IconButton(
           onPressed: () {
-            ref.invalidate(sunpayCoinProvider(widget.initCoin));
+            ref.invalidate(lantonPayCoinProvider(widget.initCoin));
           }, 
           icon: const Icon(Icons.refresh, color: AppColors.grey8F,),
         )
@@ -545,8 +545,8 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
     }
     TransferCoin? coin;
     switch (widget.mode) {
-      case TransferMode.sunpay:
-        coin = ref.read(sunpayCoinProvider(widget.initCoin)).valueOrNull;
+      case TransferMode.lantonPay:
+        coin = ref.read(lantonPayCoinProvider(widget.initCoin)).valueOrNull;
         if (coin == null) {
           return;
         }
@@ -580,15 +580,15 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
       ref.read(accountErrorProvider.notifier).set('');
       fetchFees();
     });
-    if (widget.mode == TransferMode.sunpay) {
-      ref.listen(sunpayCoinProvider(widget.initCoin), (_, __) => fetchFees());
+    if (widget.mode == TransferMode.lantonPay) {
+      ref.listen(lantonPayCoinProvider(widget.initCoin), (_, __) => fetchFees());
     } else {
       ref.listen(bakongCoinProvider(widget.initCoin), (_, __) => fetchFees());
     }
 
     String? currency;
-    if (widget.mode == TransferMode.sunpay) {
-      currency = ref.watch(sunpayCoinProvider(widget.initCoin)).value?.currencyCode;
+    if (widget.mode == TransferMode.lantonPay) {
+      currency = ref.watch(lantonPayCoinProvider(widget.initCoin)).value?.currencyCode;
     } else {
       currency = ref.watch(bakongCoinProvider(widget.initCoin)).symbol;
     }

@@ -47,7 +47,7 @@ import '../pages/signin.dart';
 import '../pages/signup.dart';
 import '../pages/transfer2bakong_bank.dart';
 import '../pages/transfer2bakong_wallet.dart';
-import '../pages/transfer2sunpay.dart';
+import '../pages/transfer2lantonpay.dart';
 import '../pages/transfer_confirm.dart';
 import '../pages/transfer_entry.dart';
 import '../pages/verification_code.dart';
@@ -608,11 +608,11 @@ GoRoute _transferRoute = GoRoute(
   },
   routes: [
     GoRoute(
-      path: AppRoute.transfer2Sunpay.name,
-      name: AppRoute.transfer2Sunpay.name,
+      path: AppRoute.transfer2Lantonpay.name,
+      name: AppRoute.transfer2Lantonpay.name,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, __) {
-        return const CupertinoPage(child: Transfer2SunpayPage());
+        return const CupertinoPage(child: Transfer2LantonPayPage());
       },
     ),
     GoRoute(

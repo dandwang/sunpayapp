@@ -18,7 +18,7 @@ abstract class User with _$User {
 
   const factory User({
     required String xoneId,
-    @JsonKey(name: 'accountNo') required String account,
+    @JsonKey(name: 'accountNo') String? account,
     @JsonKey(name: 'mobileArea') required String countryCode,
     @JsonKey(name: 'mobileNo') required String phoneNumber,
     @JsonKey(name: 'userName') required String nickname,
@@ -42,7 +42,7 @@ abstract class User with _$User {
   bool get isRegisteredUser => xoneId.isNotEmpty;
   bool get isKYCed => kycLevel > 0;
 
-  String get displayedAccount => account.displayedAccount;
+  String get displayedAccount => account?.displayedAccount ?? noAccount;
 
   String get countryPhoneNumber {
     return '+$countryCode $phoneNumber';

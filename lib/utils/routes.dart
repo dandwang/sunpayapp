@@ -26,7 +26,7 @@ enum AppRoute {
   setPassword,
   setPassword2,
   transfer,
-  transfer2Sunpay,
+  transfer2Lantonpay,
   transfer2BakongBank,
   transfer2BakongWallet,
   transferConfirm,

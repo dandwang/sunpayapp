@@ -146,7 +146,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 20,
       children: [
-        Image.asset('$assetPath/camera_sunpay.png'),
+        Image.asset('$assetPath/camera_lanton.png'),
         Image.asset('$assetPath/camera_khqr.png'),
       ],
     );

@@ -19,13 +19,13 @@ part 'bill.g.dart';
 enum TransferDirection { iin, out, inout }
 
 enum ExtraTransferType {
-  sunpay,
+  lanton,
   bakong,
   khqr;
 
   String localizedName(bool out) => switch (this) {
-    sunpay =>
-      out ? t.extraTransferType.sunpayOut : t.extraTransferType.sunpayIn,
+    lanton =>
+      out ? t.extraTransferType.lantonOut : t.extraTransferType.lantonIn,
     bakong =>
       out ? t.extraTransferType.bakongOut : t.extraTransferType.bakongIn,
     khqr => out ? t.extraTransferType.khqrOut : t.extraTransferType.khqrIn,
@@ -74,7 +74,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     @JsonKey(name: 'rate') String? exchangeRate,
     // extra transfer type
     String? bankIcon,
-    // sunpay transfer
+    // lanton transfer
     String? userAvatar,
     String? nickname,
     String? fee,
@@ -90,7 +90,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   ExtraTransferType get extraTransferType => switch (bankIcon) {
     'QRCODE' => ExtraTransferType.khqr,
     'BANK' => ExtraTransferType.bakong,
-    _ => ExtraTransferType.sunpay,
+    _ => ExtraTransferType.lanton,
   };
 
   Color get amountColor {
@@ -106,11 +106,11 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   String get localizedBizType => switch (bizType) {
     BizType.transferOut =>
-      '${t.transfer.self} - ${t.extraTransferType.sunpayOut}',
+      '${t.transfer.self} - ${t.extraTransferType.lantonOut}',
     BizType.transferIn =>
-      '${t.transfer.self} - ${t.extraTransferType.sunpayIn}',
-    BizType.merchantUpPay => t.extraTransferType.sunpayPayment,
-    BizType.merchantDownReceive => t.extraTransferType.sunpayReceive,
+      '${t.transfer.self} - ${t.extraTransferType.lantonIn}',
+    BizType.merchantUpPay => t.extraTransferType.lantonPayment,
+    BizType.merchantDownReceive => t.extraTransferType.lantonReceive,
     BizType.pay =>
       extraTransferType == ExtraTransferType.khqr
           ? extraTransferType.localizedName(true)
@@ -259,7 +259,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
       } else if (bizType == BizType.receive) {
         reciprocalNameField = t.bill.payer;
       }
-    } else if (extraTransferType == ExtraTransferType.sunpay) {
+    } else if (extraTransferType == ExtraTransferType.lanton) {
       if (bizType == BizType.transferOut) {
         reciprocalNameField = t.bill.payee;
       } else if (bizType == BizType.transferIn) {

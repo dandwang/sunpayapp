@@ -46,9 +46,11 @@ void showErrorToast(
   showToast(msg, context: context, duration: duration);
 }
 
-void showLoading() {
+void showLoading({ bool userInteraction = true, }) {
   // rootNavigatorKey.currentContext!.loaderOverlay.show();
-  EasyLoading.show();
+  EasyLoading.show(
+    maskType: userInteraction ? null : EasyLoadingMaskType.clear,
+  );
 }
 
 void hideLoading() => hideOverlay();

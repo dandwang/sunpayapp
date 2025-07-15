@@ -91,7 +91,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 56),
-                SvgPicture.asset('$assetPath/sunpay.svg'),
+                SvgPicture.asset('$assetPath/lanton_pay.svg'),
                 const SizedBox(height: 36),
                 AppText(t.receiveQrcode.slogon, size: AppFontSize.medium),
                 const SizedBox(height: 16),

@@ -91,8 +91,9 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
     final assetVisible = ref.watch(assetVisibleProvider);
     final assetsInfo = ref.watch(apiGetAssetsInfoProvider).valueOrNull;
     final assetView = Container(
-      height: 192,
-      padding: const EdgeInsets.only(left: 36, right: 19),
+      height: 172,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.only(left: 16),
       decoration: const BoxDecoration(
         image: DecorationImage(
           image: AssetImage('$assetPath/asset_background.png'),
@@ -110,7 +111,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                 children: [
                   const SizedBox(height: 16),
                   AppText(
-                    t.user.account,
+                    context.t.user.account,
                     color: _titleColor,
                     size: AppFontSize.small,
                   ),
@@ -143,7 +144,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                     children: [
                       Image.asset('$assetPath/asset_overview.png'),
                       AppText(
-                        t.finance.asset.self,
+                        context.t.finance.asset.self,
                         color: AppColors.grey21,
                         size: AppFontSize.medium,
                       ),
@@ -167,7 +168,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                   Row(
                     children: [
                       AppText(
-                        t.finance.asset.convertedBalance,
+                        context.t.finance.asset.convertedBalance,
                         color: _titleColor,
                         size: AppFontSize.small,
                       ),
@@ -269,8 +270,8 @@ class _BakongQrCode extends ConsumerWidget {
         if (!permissions!.bakongIngress) {
           showAppDialog(
             context: context,
-            titleText: t.common.tips,
-            contentText: t.finance.unavailableFunction,
+            titleText: context.t.common.tips,
+            contentText: context.t.finance.unavailableFunction,
           );
           return;
         }
@@ -311,7 +312,7 @@ class _MainButtons extends ConsumerWidget {
             children: [
               Expanded(
                 child: _GridButton(
-                  label: t.transfer.self,
+                  label: context.t.transfer.self,
                   assetName: 'home_transfer',
                   onPressed: () {
                     context.pushNamed(AppRoute.transfer.name);
@@ -321,7 +322,7 @@ class _MainButtons extends ConsumerWidget {
               verticalLine,
               Expanded(
                 child: _GridButton(
-                  label: t.exchange.self,
+                  label: context.t.exchange.self,
                   assetName: 'home_exchange',
                   onPressed: () async {
                     final isReady = checkIfUserPermissionReady(me, permissions);
@@ -340,7 +341,7 @@ class _MainButtons extends ConsumerWidget {
               verticalLine,
               Expanded(
                 child: _GridButton(
-                  label: t.finance.card,
+                  label: context.t.finance.card,
                   assetName: 'home_cards',
                   onPressed: () {
                     context.pushNamed(AppRoute.cards.name);
@@ -357,11 +358,11 @@ class _MainButtons extends ConsumerWidget {
             children: [
               Expanded(
                 child: _GridButton(
-                  label: t.recharge.self,
+                  label: context.t.recharge.self,
                   assetName: 'home_recharge',
                   onPressed: () {
                     if (me == null) {
-                      showToast(t.error.common.network);
+                      showToast(context.t.error.common.network);
                       return;
                     }
                     if (!me.isKYCed) {
@@ -375,7 +376,7 @@ class _MainButtons extends ConsumerWidget {
               verticalLine,
               Expanded(
                 child: _GridButton(
-                  label: t.bill.self,
+                  label: context.t.bill.self,
                   assetName: 'home_bills',
                   onPressed: () {
                     context.pushNamed(AppRoute.billList.name);
@@ -385,7 +386,7 @@ class _MainButtons extends ConsumerWidget {
               verticalLine,
               Expanded(
                 child: _GridButton(
-                  label: t.customerService.self,
+                  label: context.t.customerService.self,
                   assetName: 'home_help',
                   onPressed: () {
                     showCustomerService(context);

@@ -57,11 +57,11 @@ class TransferBank {
 }
 
 /// 转账信息
-enum TransferMode { sunpay, bakongBank, bakongWallet }
+enum TransferMode { lantonPay, bakongBank, bakongWallet }
 
 class TransferPreview {
   TransferPreview({
-    this.mode = TransferMode.sunpay,
+    this.mode = TransferMode.lantonPay,
     required this.user,
     required this.amount,
     required this.coin,

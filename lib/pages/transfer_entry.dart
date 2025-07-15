@@ -44,9 +44,9 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
         spacing: 10,
         children: [
           _Tile(
-            assetName: 'transfer_sunpay.png',
-            title: t.transfer.sunpayAccount,
-            subtitle: t.transfer.toSunpay,
+            assetName: 'transfer_lanton.png',
+            title: t.transfer.lantonAccount,
+            subtitle: t.transfer.toLanton,
             onTap: () async {
               final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
@@ -57,7 +57,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
                 permissions!,
               );
               if (!passed) return;
-              context.pushNamed(AppRoute.transfer2Sunpay.name);
+              context.pushNamed(AppRoute.transfer2Lantonpay.name);
             },
           ),
           _Tile(

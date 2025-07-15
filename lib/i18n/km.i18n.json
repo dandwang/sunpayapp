@@ -378,10 +378,10 @@
     "bakongOut": "បង់ប្រាក់តាមបាគង",
     "khqrIn": "ទទួលប្រាក់តាម KHQR",
     "khqrOut": "បង់ប្រាក់តាម KHQR",
-    "sunpayIn": "LantonPay ផ្ទេរចូល",
-    "sunpayOut": "LantonPay ផ្ទេរចេញ",
-    "sunpayPayment": "LantonPay ទូទាត់ប្រាក់",
-    "sunpayReceive": "LantonPay ទទួលប្រាក់"
+    "lantonIn": "LantonPay ផ្ទេរចូល",
+    "lantonOut": "LantonPay ផ្ទេរចេញ",
+    "lantonPayment": "LantonPay ទូទាត់ប្រាក់",
+    "lantonReceive": "LantonPay ទទួលប្រាក់"
   },
   "favorite": {
     "self": "រក្សាទុក"
@@ -681,12 +681,12 @@
       "TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់"
     },
     "status": "ស្ថានភាពប្រតិបត្តិការ",
-    "sunpayAccount": "គណនី LantonPay",
+    "lantonAccount": "គណនី LantonPay",
     "toBakongBank": "ផ្ទេរប្រាក់ទៅធនាគារសមាជិកបាគង",
     "toBakongBankHintText": "ផ្ញើប្រាក់ពីបាគងទៅធនាគារក្នុងស្រុក",
     "toBakongWallet": "ផ្ទេរប្រាក់ទៅគណនីបាគងណាមួយ",
-    "toSunpay": "ផ្ទេរប្រាក់ទៅអ្នកប្រើប្រាស់ LantonPay",
-    "toSunpayHintText": "ផ្ទេរប្រាក់ទៅគណនី LantonPay"
+    "toLanton": "ផ្ទេរប្រាក់ទៅអ្នកប្រើប្រាស់ LantonPay",
+    "toLantonHintText": "ផ្ទេរប្រាក់ទៅគណនី LantonPay"
   },
   "user": {
     "account": "ID គណនី",

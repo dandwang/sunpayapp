@@ -146,7 +146,7 @@ class TransferAmount extends _$TransferAmount {
 }
 
 @riverpod
-class SelectedSunpayCoin extends _$SelectedSunpayCoin {
+class SelectedLantonPayCoin extends _$SelectedLantonPayCoin {
   @override
   Future<TransferCoin?> build({ String? coin }) async {
     try {
@@ -190,7 +190,7 @@ class TransferEnabledSubmit extends _$TransferEnabledSubmit {
   bool build(String? initUser, String? initAmount, String? initCoin) {
     final user = ref.watch(transferAccountProvider(initUser));
     final amount = ref.watch(transferAmountProvider(initAmount));
-    final coin = ref.watch(selectedSunpayCoinProvider(coin: initCoin));
+    final coin = ref.watch(selectedLantonPayCoinProvider(coin: initCoin));
     if (user == null) {
       return false;
     }

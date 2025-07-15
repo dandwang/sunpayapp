@@ -161,7 +161,7 @@ class EditAvatarSheet extends StatelessWidget {
   Future<void> _updateAvatar(XFile? image) async {
     if (image == null) return;
     try {
-      showLoading();
+      showLoading(userInteraction: false);
       final avatarUrl = await ref.read(
         apiUploadFileProvider(file: File(image.path)).future,
       );
@@ -601,7 +601,7 @@ class BillDetailSheet extends ConsumerWidget {
                   Expanded(child: rightText),
                   CopyToClipboardButton(
                     item.copyText!,
-                    color: AppColors.orange,
+                    color: AppColors.primary,
                   ),
                 ],
               ),
