@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
@@ -10,6 +11,7 @@ import '../models/exchange.dart';
 import '../models/payee.dart';
 import '../models/payment.dart';
 import '../models/transfer.dart';
+import '../models/user.dart';
 import '../models/web.dart';
 import '../pages/asset_list.dart';
 import '../pages/authorization.dart';
@@ -183,7 +185,7 @@ GoRouter router(Ref ref) {
       logger.i('SunPay redirect to: ${state.uri}');
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
-        redirectedUri = _handleDeepLink(ref, state.uri);
+        redirectedUri = _handleDeepLink(context, ref, state.uri);
       }
 
       final location = state.matchedLocation;
@@ -198,15 +200,12 @@ GoRouter router(Ref ref) {
       }
 
       _lastState = state;
-      if (redirectedUri?.scheme == appUriScheme) {
-        return '/${AppRoute.home.name}';
-      }
       return redirectedUri?.toString();
     },
   );
 }
 
-Uri? _handleDeepLink(Ref ref, Uri uri) {
+Uri? _handleDeepLink(BuildContext context, Ref ref, Uri uri) {
   final accessToken = ref.read(accessTokenProvider);
   if (accessToken == null) {
     // user is not logged in, redirect to login page with reason
@@ -219,9 +218,11 @@ Uri? _handleDeepLink(Ref ref, Uri uri) {
   }
   final me = ref.read(meProvider).valueOrNull;
   if (me == null) {
-    // await me in redirect will cause black screen
-    // so let user try later
-    Future(() => showToast(t.error.common.tryLater));
+    Future(() async {
+      await ref.read(meProvider.future);
+      launchUrl(uri);
+    });
+
     if (_lastState == null) {
       // no last page, goto home page to avoid showing GoRouter NotFound page
       // because we have no route for external app scheme
