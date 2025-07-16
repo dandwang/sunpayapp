@@ -82,7 +82,7 @@ class DailyBillsTile extends StatelessWidget {
                   ),
                   AppText(
                     '-${getSymbolLetter(bill.outSymbol!)}${bill.outAmount}',
-                    color: AppColors.primary,
+                    color: const Color(0xFFFF4E53),
                     size: AppFontSize.large,
                     weight: AppFontWeight.semiBold,
                   ),
@@ -113,7 +113,14 @@ class AssetTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return InkWell(
-      onTap: () {
+      onTap: () async {
+        final pinCode = await showPinCodeVerify(
+          ref,
+          isViewMode: true,
+        );
+        if (pinCode == null) {
+          return;
+        }
         context.pushNamed(AppRoute.coinedBillList.name, extra: asset);
       },
       child: BoxWrapper(

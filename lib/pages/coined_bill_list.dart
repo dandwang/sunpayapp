@@ -16,7 +16,7 @@ class CoinedBillListPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
-    return Scaffold(
+    final child = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         foregroundColor: Colors.white,
@@ -71,9 +71,11 @@ class CoinedBillListPage extends ConsumerWidget {
               const SizedBox(height: 16),
               Expanded(
                 child: Container(
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(20)
+                    ),
                   ),
                   child: BillListView(asset: asset),
                 ),
@@ -82,6 +84,13 @@ class CoinedBillListPage extends ConsumerWidget {
           ),
         ),
       ),
+    );
+    return Stack(
+      alignment: const Alignment(1.3, -0.85),
+      children: [
+        child,
+        Image.asset('$assetPath/coined_list_logo.png'),
+      ],
     );
   }
 }

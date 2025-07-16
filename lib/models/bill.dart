@@ -323,8 +323,9 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         txNo,
         OrderDetailItem(t.bill.receiveSymbol, symbol),
         OrderDetailItem(t.bill.receiveAmount, amount),
-        if (bizType == BizType.transferIn)
-          OrderDetailItem(t.bill.fee, fee ?? '--'),
+        /// xiaoyun 说转入账单不要手续费
+        // if (bizType == BizType.transferIn)
+        //   OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
         reciprocalNickname,
         reciprocalCompany,
@@ -463,7 +464,7 @@ enum BizType {
     pay ||
     redPacketSend ||
     transferOut ||
-    water => AppColors.primary,
+    water => const Color(0xFFFF4E53),
     _ => AppColors.text,
   };
 
