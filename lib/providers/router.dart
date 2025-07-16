@@ -245,10 +245,7 @@ Uri? _handleDeepLink(Ref ref, Uri uri) {
     );
   } else if (uri.path == AppRoutePathParameter.requestPay.name) {
     if (!me.isKYCed) {
-      return Uri(
-        path: '/${AppRoute.home.name}/${AppRoute.kyc.name}',
-        queryParameters: {AppRouteQueryParameter.shouldDo.name: 'true'},
-      );
+      return Uri(path: '/${AppRoute.home.name}/${AppRoute.kyc.name}');
     }
     return Uri(
       path: '/${AppRoute.home.name}/${AppRoute.payment.name}',
