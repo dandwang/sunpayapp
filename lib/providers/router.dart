@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:sunpay/utils/overlays.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
@@ -11,7 +11,6 @@ import '../models/exchange.dart';
 import '../models/payee.dart';
 import '../models/payment.dart';
 import '../models/transfer.dart';
-import '../models/user.dart';
 import '../models/web.dart';
 import '../pages/asset_list.dart';
 import '../pages/authorization.dart';
@@ -61,7 +60,6 @@ import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
-import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
@@ -72,9 +70,6 @@ import 'me.dart';
 import 'values.dart';
 
 part 'router.g.dart';
-
-// Remember the last go router state to implement "stay in current page"
-GoRouterState? _lastState;
 
 var _homeCount = 0;
 
@@ -185,7 +180,7 @@ GoRouter router(Ref ref) {
       logger.i('SunPay redirect to: ${state.uri}');
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
-        redirectedUri = _handleDeepLink(context, ref, state.uri);
+        redirectedUri = await _handleDeepLink(ref, state.uri);
       }
 
       final location = state.matchedLocation;
@@ -199,13 +194,12 @@ GoRouter router(Ref ref) {
         _homeCount++;
       }
 
-      _lastState = state;
       return redirectedUri?.toString();
     },
   );
 }
 
-Uri? _handleDeepLink(BuildContext context, Ref ref, Uri uri) {
+Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
   final accessToken = ref.read(accessTokenProvider);
   if (accessToken == null) {
     // user is not logged in, redirect to login page with reason
@@ -216,45 +210,39 @@ Uri? _handleDeepLink(BuildContext context, Ref ref, Uri uri) {
       },
     );
   }
-  final me = ref.read(meProvider).valueOrNull;
-  if (me == null) {
-    Future(() async {
-      await ref.read(meProvider.future);
-      launchUrl(uri);
-    });
-
-    if (_lastState == null) {
-      // no last page, goto home page to avoid showing GoRouter NotFound page
-      // because we have no route for external app scheme
-      // refresh home page to make sure that user is ready
-      Future(
-        () =>
-            ref
-                .read(intValueProvider(IntValueClan.refreshHome).notifier)
-                .increase(),
+  try {
+    showLoading();
+    final me = await ref.read(meProvider.future);
+    if (!me.isRegisteredUser) {
+      // user is not logged in, redirect to login page with reason
+      return Uri(
+        path: '/${AppRoute.login.name}',
+        queryParameters: {
+          AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
+        },
       );
-      return Uri(path: '/${AppRoute.home.name}');
-    } else {
-      // stay in last page
-      return _lastState?.uri;
     }
-  }
-  if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
-    return Uri(
-      path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
-      queryParameters: uri.queryParameters,
-    );
-  } else if (uri.path == AppRoutePathParameter.requestPay.name) {
-    if (!me.isKYCed) {
-      return Uri(path: '/${AppRoute.home.name}/${AppRoute.kyc.name}');
+    if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
+      return Uri(
+        path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
+        queryParameters: uri.queryParameters,
+      );
+    } else if (uri.path == AppRoutePathParameter.requestPay.name) {
+      if (!me.isKYCed) {
+        return Uri(path: '/${AppRoute.home.name}/${AppRoute.kyc.name}');
+      }
+      return Uri(
+        path: '/${AppRoute.home.name}/${AppRoute.payment.name}',
+        queryParameters: uri.queryParameters,
+      );
     }
-    return Uri(
-      path: '/${AppRoute.home.name}/${AppRoute.payment.name}',
-      queryParameters: uri.queryParameters,
-    );
+  } catch (e) {
+    showErrorToast(e);
+  } finally {
+    hideLoading();
   }
-  // no extra process, just stay in current page (actually the last page)
-  return _lastState?.uri;
+  // stay in current page
+  return null;
 }
 
 class _CenterButton extends ConsumerWidget {
