@@ -164,9 +164,12 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         width: size,
         height: size,
       ),
-      _ => null,
+      _ => Image.asset(
+        '$assetPath/avatar_placeholder.png',
+        width: size,
+        height: size,
+      ),
     };
-    if (image == null) return null;
     final direction = bizType.transferDirection;
     if (direction == TransferDirection.inout) return image;
     return Stack(
