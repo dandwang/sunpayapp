@@ -204,7 +204,7 @@ class TransferPaymentResult extends PaymentResult {
             '-$amount',
             style: const TextStyle(
               fontSize: 34,
-              color: AppColors.primary,
+              color: AppColors.red,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -377,7 +377,7 @@ class ScanToPayResult extends PaymentResult {
             '-$amount',
             style: const TextStyle(
               fontSize: 34,
-              color: AppColors.primary,
+              color: AppColors.red,
               fontWeight: FontWeight.w600,
             ),
           ),

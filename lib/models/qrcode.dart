@@ -89,7 +89,7 @@ class QrcodePaymentResult extends PaymentResult {
             '-$amount',
             style: const TextStyle(
               fontSize: 34,
-              color: AppColors.primary,
+              color: AppColors.red,
               fontWeight: FontWeight.w600,
             ),
           ),

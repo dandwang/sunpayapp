@@ -94,6 +94,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
           ],
         ),
       ),
+      resizeToAvoidBottomInset: false,
       bottomNavigationBar: _SubmitButton(
         coin: _selectedCoinNotifier,
         account: widget.payee.account,

@@ -323,9 +323,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         txNo,
         OrderDetailItem(t.bill.receiveSymbol, symbol),
         OrderDetailItem(t.bill.receiveAmount, amount),
-        /// xiaoyun 说转入账单不要手续费
-        // if (bizType == BizType.transferIn)
-        //   OrderDetailItem(t.bill.fee, fee ?? '--'),
+        if (bizType == BizType.transferIn && fee != null)
+          OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
         reciprocalNickname,
         reciprocalCompany,
@@ -340,7 +339,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         txNo,
         OrderDetailItem(t.bill.paymentSymbol, symbol),
         OrderDetailItem(t.bill.paymentAmount, amount),
-        if (bizType == BizType.transferOut)
+        if (bizType == BizType.transferOut && fee != null)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
         reciprocalNickname,

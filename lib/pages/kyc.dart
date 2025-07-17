@@ -33,20 +33,26 @@ showKycAuth(BuildContext context) {
 }
 
 /// KYC认证入口
-class KycPage extends StatefulWidget {
+class KycPage extends ConsumerStatefulWidget {
   final bool? shouldPopup;
   const KycPage({super.key, this.shouldPopup});
 
   @override
-  State<KycPage> createState() => _KycPageState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _KycPageState();
 }
 
-class _KycPageState extends State<KycPage> {
+class _KycPageState extends ConsumerState<KycPage> {
   @override
   void initState() {
     super.initState();
     if (widget.shouldPopup ?? false) {
-      Future(() => _showPopup());
+      /// show popup only when status is [KycStatus.none]
+      ref.listenManual(kycDataProvider, (_, data) {
+        final value = data.valueOrNull;
+        if (value != null && value.status == KycStatus.none) {
+          _showPopup();
+        }
+      });
     }
   }
 

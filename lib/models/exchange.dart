@@ -276,7 +276,7 @@ class ExchangePaymentResult extends PaymentResult {
         children: [
           Text(
             '-$outAmount',
-            style: const TextStyle().size(20).bold().colored(AppColors.primary),
+            style: const TextStyle().size(20).bold().colored(AppColors.red),
           ),
           Text(
             outCoin!, 
