@@ -7,7 +7,7 @@ import 'apis.dart';
 
 part 'paginations.g.dart';
 
-const _pageSize = 10;
+const _pageSize = 15;
 
 @riverpod
 class BillPagination extends _$BillPagination {
