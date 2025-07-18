@@ -5,7 +5,6 @@ import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/user.dart';
 import '../providers/me.dart';
-import '../utils/constants.dart';
 import '../widgets/text.dart';
 import '../widgets/views.dart';
 
@@ -26,7 +25,7 @@ class CoinedBillListPage extends ConsumerWidget {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('$assetPath/bill_background.png'),
+            image: AssetImage('assets/bill_background.png'),
             fit: BoxFit.fill,
           ),
         ),

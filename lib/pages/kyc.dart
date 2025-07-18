@@ -14,7 +14,6 @@ import '../providers/apis.dart';
 import '../providers/kyc.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
@@ -76,7 +75,7 @@ class _KycPageState extends State<KycPage> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset('$assetPath/kyc_none.png'),
+          Image.asset('assets/kyc_none.png'),
           const SizedBox(height: 4),
           Text(
             t.kyc.continueAfterKyc,
@@ -153,7 +152,7 @@ class _KysStatus extends ConsumerWidget {
         Row(
           spacing: 5,
           children: [
-            Image.asset('$assetPath/kyc_safe.png'),
+            Image.asset('assets/kyc_safe.png'),
             Text(
               t.kyc.safeTitle,
               style: textStyle?.copyWith(fontWeight: FontWeight.bold),
@@ -268,31 +267,31 @@ class _KycEquityComparison extends StatelessWidget {
                 greyLine,
                 _ComparisonTile(
                   leading: t.kyc.benefits.transfer,
-                  middle: Image.asset('$assetPath/checked.png'),
+                  middle: Image.asset('assets/checked.png'),
                   trailing: '--',
                 ),
                 greyLine,
                 _ComparisonTile(
                   leading: t.kyc.benefits.bkBank,
-                  middle: Image.asset('$assetPath/checked.png'),
+                  middle: Image.asset('assets/checked.png'),
                   trailing: '--',
                 ),
                 greyLine,
                 _ComparisonTile(
                   leading: t.kyc.benefits.bkWallet,
-                  middle: Image.asset('$assetPath/checked.png'),
+                  middle: Image.asset('assets/checked.png'),
                   trailing: '--',
                 ),
                 greyLine,
                 _ComparisonTile(
                   leading: t.kyc.benefits.exchange,
-                  middle: Image.asset('$assetPath/checked.png'),
+                  middle: Image.asset('assets/checked.png'),
                   trailing: '--',
                 ),
                 greyLine,
                 _ComparisonTile(
                   leading: t.kyc.benefits.charge,
-                  middle: Image.asset('$assetPath/checked.png'),
+                  middle: Image.asset('assets/checked.png'),
                   trailing: '--',
                 ),
               ],
@@ -364,7 +363,7 @@ class KycAuthPage extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Column(
         children: [
-          Image.asset('$assetPath/kyc_none.png'),
+          Image.asset('assets/kyc_none.png'),
           Text(
             t.kyc.completeSelf,
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -520,7 +519,7 @@ class KycCardImagesPage extends ConsumerWidget {
     final contentView = SingleChildScrollView(
       child: Column(
         children: [
-          Image.asset('$assetPath/kyc_none.png'),
+          Image.asset('assets/kyc_none.png'),
           const SizedBox(height: 10),
           Text(
             cardType == KycCardType.id
@@ -732,7 +731,7 @@ mixin _ImagePickerBuilder {
     DecorationImage? decorationImage;
     if (url == null) {
       decorationImage = DecorationImage(
-        image: AssetImage('$assetPath/$assetName'),
+        image: AssetImage('assets/$assetName'),
       );
     }
     Widget? image;
@@ -779,7 +778,7 @@ mixin _ImagePickerBuilder {
           color: const Color(0xFFE5EAEF),
           borderRadius: BorderRadius.circular(11),
         ),
-        child: Image.asset('$assetPath/kyc_delete.png'),
+        child: Image.asset('assets/kyc_delete.png'),
       ),
     );
   }
@@ -854,7 +853,7 @@ Future<void> _showKycAuthStatus({
                     actions: const [CloseButton(), SizedBox(width: 5)],
                   ),
                   const SizedBox(height: 30),
-                  Image.asset('$assetPath/$statusAssetName'),
+                  Image.asset('assets/$statusAssetName'),
                   const SizedBox(height: 30),
                   StateButton(
                     label: buttonLabel,
@@ -946,7 +945,7 @@ class _ImageSourcePickerView extends StatelessWidget {
         ),
         ListTile(
           tileColor: Colors.white,
-          leading: Image.asset('$assetPath/image_source_camera.png'),
+          leading: Image.asset('assets/image_source_camera.png'),
           title: Text(t.kyc.takePhoto),
           onTap: () {
             Navigator.of(context).pop(ImageSource.camera);
@@ -954,7 +953,7 @@ class _ImageSourcePickerView extends StatelessWidget {
         ),
         ListTile(
           tileColor: Colors.white,
-          leading: Image.asset('$assetPath/image_source_gallery.png'),
+          leading: Image.asset('assets/image_source_gallery.png'),
           title: Text(t.kyc.gallery),
           onTap: () {
             Navigator.of(context).pop(ImageSource.gallery);

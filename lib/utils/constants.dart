@@ -1,6 +1,3 @@
-/// 全局配置
-const assetPath = 'assets';
-
 const appName = 'SunPay';
 const appPackageName = 'com.newsunpay.app';
 const appUriScheme = 'sunpay';

@@ -7,7 +7,6 @@ import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 
@@ -118,7 +117,7 @@ class _Tile extends StatelessWidget {
     Widget child = ListTile(
       contentPadding: EdgeInsets.zero,
       minTileHeight: 72,
-      leading: Image.asset('$assetPath/$assetName'),
+      leading: Image.asset('assets/$assetName'),
       title: Text(title, style: textTheme.bodyLarge),
       subtitle: Text(
         subtitle,

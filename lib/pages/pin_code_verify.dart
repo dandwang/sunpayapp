@@ -13,7 +13,6 @@ import '../providers/pin_code_auth_type.dart';
 import '../providers/shared_preferences.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/globals.dart';
 import '../utils/lock_screen.dart';
 import '../utils/routes.dart';
@@ -104,7 +103,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
     return Column(
       spacing: 5,
       children: [
-        Image.asset('$assetPath/transfer_trans.png'),
+        Image.asset('assets/transfer_trans.png'),
         Text(
           t.transfer.hintText,
           style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
@@ -173,7 +172,7 @@ class OtcPinCodeContentView extends PinCodeContentView {
     return Column(
       spacing: 5,
       children: [
-        Image.asset('$assetPath/transfer_trans.png'),
+        Image.asset('assets/transfer_trans.png'),
         const SizedBox(height: 4),
         Text(t.transfer.hintText),
         Text.rich(
@@ -390,7 +389,7 @@ class _Inputs extends ConsumerWidget with _Providers {
                 spacing: 20,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset('$assetPath/transfer_sunpay.png'),
+                  Image.asset('assets/transfer_sunpay.png'),
                   const SizedBox(
                     width: 80,
                     height: 60,

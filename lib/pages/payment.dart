@@ -6,7 +6,6 @@ import '../models/otc.dart';
 import '../models/payment.dart';
 import '../providers/apis.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import 'payment_process.dart';
@@ -41,7 +40,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
           padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-              Image.asset('$assetPath/transfer_trans.png'),
+              Image.asset('assets/transfer_trans.png'),
               const SizedBox(height: 12),
               Text(t.transfer.hintText),
               const SizedBox(height: 12),

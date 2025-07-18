@@ -15,7 +15,6 @@ import '../providers/access_token.dart';
 import '../providers/apis.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
@@ -83,7 +82,7 @@ class _SigninPageState extends State<SigninPage> with SignMixin {
             image: DecorationImage(
               alignment: Alignment.topCenter,
               fit: BoxFit.fitWidth,
-              image: AssetImage('$assetPath/sign_bg.png'),
+              image: AssetImage('assets/sign_bg.png'),
             ),
           ),
           child: SafeArea(
@@ -113,7 +112,7 @@ class _SigninLogo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset('$assetPath/sign_logo.png'),
+        Image.asset('assets/sign_logo.png'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: TitleTile(context.t.sign.signin),

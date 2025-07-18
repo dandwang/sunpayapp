@@ -15,7 +15,6 @@ import '../providers/pay_crypto.dart';
 import '../providers/recharge.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../utils/pay_crypto.dart';
 import '../utils/sheets.dart';
@@ -94,7 +93,7 @@ class _Header extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          leading: Image.asset('$assetPath/mobile.png'),
+          leading: Image.asset('assets/mobile.png'),
           title: Text(
             t.recharge.fillLabel,
             style: const TextStyle().large().w500(),

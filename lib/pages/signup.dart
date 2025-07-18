@@ -53,7 +53,7 @@ class SignupPage extends StatelessWidget with SignMixin {
             image: DecorationImage(
               alignment: Alignment.topCenter,
               fit: BoxFit.fitWidth,
-              image: AssetImage('$assetPath/sign_bg.png'),
+              image: AssetImage('assets/sign_bg.png'),
             ),
           ),
           child: SafeArea(
@@ -81,7 +81,7 @@ class _SignupLogo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset('$assetPath/sign_logo.png'),
+        Image.asset('assets/sign_logo.png'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: TitleTile(context.t.sign.signup),

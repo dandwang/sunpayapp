@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../i18n/strings.g.dart';
 import '../models/payment.dart';
 import '../pages/payment_result.dart';
-import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 
@@ -64,13 +63,13 @@ class _PaymentInProcessPageState extends State<PaymentInProcessPage> {
         body: Column(
           children: [
             const SizedBox(width: double.infinity, height: kToolbarHeight),
-            Image.asset('$assetPath/transfer_trans.png'),
+            Image.asset('assets/transfer_trans.png'),
             const SizedBox(height: 5),
             Text(widget.accountId, style: const TextStyle(fontSize: 16)),
             const Spacer(),
             _AnimationWidget(),
             const Spacer(),
-            Image.asset('$assetPath/dollar_filled.png'),
+            Image.asset('assets/dollar_filled.png'),
             const Spacer(),
             _BackHomeButton(),
             const SizedBox(height: 40),
@@ -115,7 +114,7 @@ class _AnimationWidgetState extends State<_AnimationWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: List.generate(assetNames.length, (index) {
-        return Image.asset('$assetPath/${assetNames[index]}');
+        return Image.asset('assets/${assetNames[index]}');
       }),
     );
   }

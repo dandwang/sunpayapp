@@ -10,7 +10,6 @@ import '../providers/pay_crypto.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../utils/pay_crypto.dart';
 import '../widgets/buttons.dart';
@@ -51,7 +50,7 @@ class _TopView extends _Widget {
     return Column(
       spacing: 5,
       children: [
-        Image.asset('$assetPath/transfer_trans.png'),
+        Image.asset('assets/transfer_trans.png'),
         Text(
           t.transfer.hintText,
           style: textTheme.bodyMedium?.copyWith(

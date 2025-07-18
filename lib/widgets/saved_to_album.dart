@@ -27,7 +27,7 @@ class AlbumBillDetail extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 child: SvgPicture.asset(
-                  '$assetPath/logo.svg',
+                  'assets/logo.svg',
                   colorFilter: const ColorFilter.mode(
                     Colors.white,
                     BlendMode.srcIn,
@@ -82,7 +82,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
         Container(
           decoration: const BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('$assetPath/receive_download_background.png'),
+              image: AssetImage('assets/receive_download_background.png'),
               fit: BoxFit.fill,
             ),
           ),
@@ -91,7 +91,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 56),
-                SvgPicture.asset('$assetPath/sunpay.svg'),
+                SvgPicture.asset('assets/sunpay.svg'),
                 const SizedBox(height: 36),
                 AppText(t.receiveQrcode.slogon, size: AppFontSize.medium),
                 const SizedBox(height: 16),
@@ -104,7 +104,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                       decoration: const BoxDecoration(
                         image: DecorationImage(
                           image: AssetImage(
-                            '$assetPath/receive_download_focus.png',
+                            'assets/receive_download_focus.png',
                           ),
                           fit: BoxFit.fill,
                         ),
@@ -121,7 +121,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                                 backgroundColor: Colors.white,
                                 radius: 20,
                                 child: Image.asset(
-                                  '$assetPath/receive_bakong_logo.png',
+                                  'assets/receive_bakong_logo.png',
                                   width: 34,
                                   height: 34,
                                 ),
@@ -180,7 +180,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
               const AppText('Member of', fontSize: 9),
               const SizedBox(height: 6),
               SvgPicture.asset(
-                '$assetPath/khqr.svg',
+                'assets/khqr.svg',
                 colorFilter: const ColorFilter.mode(
                   AppColors.red,
                   BlendMode.srcIn,

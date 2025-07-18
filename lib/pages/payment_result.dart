@@ -91,7 +91,7 @@ class _ContentView extends StatelessWidget {
         if (title != null)
           title
         else ...[
-          Image.asset('$assetPath/$assetName'),
+          Image.asset('assets/$assetName'),
           const SizedBox(height: 10),
           Text(
             '$typeText$statusText',
@@ -106,7 +106,7 @@ class _ContentView extends StatelessWidget {
       spacing: 20,
       children: [
         child,
-        Image.asset('$assetPath/payment_dotted_line.png'),
+        Image.asset('assets/payment_dotted_line.png'),
         _DetailView(data),
       ],
     );
@@ -181,7 +181,7 @@ class _ExtraButtons extends StatelessWidget {
           child: Column(
             spacing: 5,
             children: [
-              Image.asset('$assetPath/payment_download.png'),
+              Image.asset('assets/payment_download.png'),
               Text(t.common.download, style: textStyle),
             ],
           ),
@@ -191,7 +191,7 @@ class _ExtraButtons extends StatelessWidget {
           child: Column(
             spacing: 5,
             children: [
-              Image.asset('$assetPath/payment_share.png'),
+              Image.asset('assets/payment_share.png'),
               Text(t.common.share, style: textStyle),
             ],
           ),

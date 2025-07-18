@@ -47,7 +47,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
             children: [
               Row(
                 children: [
-                  Image.asset('$assetPath/pai_logo.png'),
+                  Image.asset('assets/pai_logo.png'),
                   const SizedBox(width: 8),
                   Text(
                     t.common.xxxApplyFor(xxx: paipayAppName),

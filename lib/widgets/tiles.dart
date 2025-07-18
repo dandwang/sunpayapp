@@ -11,7 +11,6 @@ import '../models/bill.dart';
 import '../pages/pin_code_verify.dart';
 import '../utils/coins.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import 'images.dart';
@@ -170,8 +169,8 @@ class AssetTile extends ConsumerWidget {
                     },
                     icon: SvgPicture.asset(
                       showBalance
-                          ? '$assetPath/eye_opened.svg'
-                          : '$assetPath/eye_closed.svg',
+                          ? 'assets/eye_opened.svg'
+                          : 'assets/eye_closed.svg',
                     ),
                   ),
                 );
