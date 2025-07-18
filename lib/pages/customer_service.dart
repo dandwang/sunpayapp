@@ -8,7 +8,6 @@ import '../i18n/strings.g.dart';
 import '../models/customer_service.dart';
 import '../providers/apis.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/routes.dart';
 
 showCustomerService(BuildContext context) {
@@ -38,7 +37,7 @@ class CustomerServicePage extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 24, width: double.infinity),
-            Image.asset('$assetPath/sign_logo.png'),
+            Image.asset('assets/sign_logo.png'),
             const SizedBox(height: 34),
             Expanded(child: _ServicesListView()),
           ],
@@ -99,7 +98,7 @@ class _ServicerTile extends StatelessWidget {
       child: Row(
         spacing: 10,
         children: [
-          Image.asset('$assetPath/contact_us.png'),
+          Image.asset('assets/contact_us.png'),
           Expanded(
             child: Text(
               data.name,

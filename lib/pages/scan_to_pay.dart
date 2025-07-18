@@ -15,7 +15,6 @@ import '../providers/me.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../widgets/cupertino_keyboard.dart';
@@ -78,7 +77,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
     };
     return Scaffold(
       appBar: AppBar(
-        title: Image.asset('$assetPath/scan2pay_title.png'),
+        title: Image.asset('assets/scan2pay_title.png'),
       ),
       body: SafeArea(
         child: Column(
@@ -198,7 +197,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
               children: [
                 const SizedBox(width: prefixSpacing),
                 Image.asset(
-                  '$assetPath/edit.png',
+                  'assets/edit.png',
                   width: iconSize,
                   height: iconSize,
                 ),

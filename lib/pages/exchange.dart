@@ -12,7 +12,6 @@ import '../providers/apis.dart';
 import '../providers/exchange.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
@@ -105,8 +104,8 @@ class _SelectInCoin extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(exchangeInCoinProvider);
     final assetName = switch (coin?.currency) {
-      'USD' => '$assetPath/coin_usd.png',
-      'KHR' => '$assetPath/coin_khr.png',
+      'USD' => 'assets/coin_usd.png',
+      'KHR' => 'assets/coin_khr.png',
       _ => null,
     };
     return SelectorView(
@@ -153,8 +152,8 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(exchangeOutCoinProvider);
     final assetName = switch (coin?.currency) {
-      'USD' => '$assetPath/coin_usd.png',
-      'KHR' => '$assetPath/coin_khr.png',
+      'USD' => 'assets/coin_usd.png',
+      'KHR' => 'assets/coin_khr.png',
       _ => null,
     };
     final balance = switch (coin) {

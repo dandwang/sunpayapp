@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../widgets/text.dart';
 
 class CardsPage extends ConsumerWidget {
@@ -19,7 +18,7 @@ class CardsPage extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset('$assetPath/no_card.png'),
+              Image.asset('assets/no_card.png'),
               AppText(context.t.common.comingSoon, color: AppColors.text2),
             ],
           ),

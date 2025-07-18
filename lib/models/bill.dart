@@ -135,12 +135,12 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     final image = switch (bizType) {
       BizType.pay || BizType.receive => switch (extraTransferType) {
         ExtraTransferType.bakong => Image.asset(
-          '$assetPath/transfer_extra_bakong.png',
+          'assets/transfer_extra_bakong.png',
           width: size,
           height: size,
         ),
         ExtraTransferType.khqr => Image.asset(
-          '$assetPath/transfer_extra_khqr.png',
+          'assets/transfer_extra_khqr.png',
           width: size,
           height: size,
         ),
@@ -156,22 +156,22 @@ abstract class Bill with _$Bill implements IOrderDetailView {
       BizType.merchantCollection ||
       BizType.merchantPayment ||
       BizType.merchantRefund => Image.asset(
-        '$assetPath/tx_merchant.png',
+        'assets/tx_merchant.png',
         width: size,
         height: size,
       ),
       BizType.exchangeSub => Image.asset(
-        '$assetPath/exchange_confirm.png',
+        'assets/exchange_confirm.png',
         width: size,
         height: size,
       ),
       BizType.mobileRecharge => Image.asset(
-        '$assetPath/mobile.png',
+        'assets/mobile.png',
         width: size,
         height: size,
       ),
       _ => Image.asset(
-        '$assetPath/avatar_placeholder.png',
+        'assets/avatar_placeholder.png',
         width: size,
         height: size,
       ),
@@ -186,8 +186,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           right: 0,
           child: Image.asset(
             direction == TransferDirection.iin
-                ? '$assetPath/transfer_direction_in.png'
-                : '$assetPath/transfer_direction_out.png',
+                ? 'assets/transfer_direction_in.png'
+                : 'assets/transfer_direction_out.png',
           ),
         ),
       ],

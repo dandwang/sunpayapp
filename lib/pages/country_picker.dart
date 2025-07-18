@@ -6,7 +6,6 @@ import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../widgets/views.dart';
 
 class CountryCode {
@@ -87,7 +86,7 @@ class _SearchBar extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 17),
       leading: Padding(
         padding: const EdgeInsets.only(left: 10),
-        child: Image.asset('$assetPath/search.png'),
+        child: Image.asset('assets/search.png'),
       ),
       placeholder: t.common.search,
       onChanged: (text) {
@@ -188,7 +187,7 @@ class _CountryTile extends ConsumerWidget {
         style: textTheme.bodyMedium,
       ),
       trailing: selected
-        ? Image.asset('$assetPath/checked.png', color: AppColors.primary,)
+        ? Image.asset('assets/checked.png', color: AppColors.primary,)
         : null,
       onTap: () {
         Navigator.of(context).pop(country);
@@ -203,7 +202,7 @@ class _FailedWidget extends ConsumerWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset('$assetPath/empty_box.png'),
+        Image.asset('assets/empty_box.png'),
         const SizedBox(height: 5),
         Text(
           t.error.common.network,

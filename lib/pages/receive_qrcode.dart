@@ -38,7 +38,7 @@ class ReceiveQrcodePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final hidden = ref.watch(_viewHiddenProvider);
     return Scaffold(
-      appBar: AppBar(title: Image.asset('$assetPath/receive_title.png')),
+      appBar: AppBar(title: Image.asset('assets/receive_title.png')),
       body: SafeArea(
         child: Visibility.maintain(
           visible: !hidden,
@@ -107,7 +107,7 @@ class _Qrcode extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          SizedBox(height: 50, child: SvgPicture.asset('$assetPath/khqr.svg')),
+          SizedBox(height: 50, child: SvgPicture.asset('assets/khqr.svg')),
           Material(
             color: Colors.white,
             clipBehavior: Clip.hardEdge,
@@ -168,7 +168,7 @@ class _Qrcode extends ConsumerWidget {
                             backgroundColor: Colors.white,
                             radius: 20,
                             child: Image.asset(
-                              '$assetPath/receive_bakong_logo.png',
+                              'assets/receive_bakong_logo.png',
                               width: 34,
                               height: 34,
                             ),
@@ -311,7 +311,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _button(
-            iconString: '$assetPath/receive_download.png',
+            iconString: 'assets/receive_download.png',
             labelString: t.common.download,
             onPressed: () async {
               final isReady = _isReady(me, asyncValue);
@@ -326,7 +326,7 @@ class _DownloadShareButtons extends ConsumerWidget {
             },
           ),
           _button(
-            iconString: '$assetPath/receive_share.png',
+            iconString: 'assets/receive_share.png',
             labelString: t.common.share,
             onPressed: () async {
               final passed = _isReady(me, asyncValue);

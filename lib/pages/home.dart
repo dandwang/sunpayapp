@@ -11,7 +11,6 @@ import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/permissions.dart';
@@ -70,7 +69,7 @@ class _Logo extends ConsumerWidget {
       alignment: Alignment.centerLeft,
       child: Row(
         children: [
-          Image.asset('$assetPath/home_logo.png'),
+          Image.asset('assets/home_logo.png'),
           // IconButton(
           //   onPressed: () {},
           //   icon: Image.asset('assets/notification.png'),
@@ -96,7 +95,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
       padding: const EdgeInsets.only(left: 16),
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('$assetPath/asset_background.png'),
+          image: AssetImage('assets/asset_background.png'),
           fit: BoxFit.fill,
         ),
       ),
@@ -142,7 +141,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                   child: Row(
                     spacing: 5,
                     children: [
-                      Image.asset('$assetPath/asset_overview.png'),
+                      Image.asset('assets/asset_overview.png'),
                       AppText(
                         context.t.finance.asset.self,
                         color: AppColors.grey21,
@@ -187,8 +186,8 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                         },
                         child: SvgPicture.asset(
                           assetVisible
-                              ? '$assetPath/eye_opened.svg'
-                              : '$assetPath/eye_closed.svg',
+                              ? 'assets/eye_opened.svg'
+                              : 'assets/eye_closed.svg',
                           colorFilter: const ColorFilter.mode(
                             Colors.white,
                             BlendMode.srcIn,
@@ -236,7 +235,7 @@ class _BakongQrCode extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('$assetPath/home_bk_bg.png'),
+          image: AssetImage('assets/home_bk_bg.png'),
           fit: BoxFit.fill,
         ),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(12)),
@@ -249,7 +248,7 @@ class _BakongQrCode extends ConsumerWidget {
               spacing: 5,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset('$assetPath/home_bk_icon.png'),
+                Image.asset('assets/home_bk_icon.png'),
                 const AppText(
                   'KHQR',
                   size: AppFontSize.mediumLarge,
@@ -421,7 +420,7 @@ class _GridButton extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Image.asset('$assetPath/$assetName.png'),
+            Image.asset('assets/$assetName.png'),
             AppText(label, size: AppFontSize.medium, color: AppColors.grey21),
           ],
         ),

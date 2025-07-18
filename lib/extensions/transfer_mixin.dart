@@ -13,7 +13,6 @@ import '../models/transfer.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
@@ -94,7 +93,7 @@ class _Header extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          leading: Image.asset('$assetPath/$assetName'),
+          leading: Image.asset('assets/$assetName'),
           title: Text(
             title,
             style: const TextStyle(
@@ -222,7 +221,7 @@ class _CoinSwitcher extends ConsumerWidget with TransferMixin {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const SizedBox(height: double.infinity,),
-        Image.asset('$assetPath/$assetName', color: color,), 
+        Image.asset('assets/$assetName', color: color,), 
         Text(coinName, style: textStyle,)
       ],
     );
@@ -653,8 +652,8 @@ class _CoinPickButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final assetName = switch (coin.currencyCode) {
-      'USD' => '$assetPath/coin_usd.png',
-      'KHR' => '$assetPath/coin_khr.png',
+      'USD' => 'assets/coin_usd.png',
+      'KHR' => 'assets/coin_khr.png',
       _ => null
     };
     return CupertinoButton(

@@ -8,7 +8,6 @@ import '../common/extensions/duration.dart';
 import '../common/providers/countdown.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import 'images.dart';
 import 'text.dart';
@@ -219,7 +218,7 @@ class CopyToClipboardButton extends ConsumerWidget {
       child: Container(
         padding: padding,
         child: SvgPicture.asset(
-          '$assetPath/copy_to_clipboard.svg',
+          'assets/copy_to_clipboard.svg',
           colorFilter:
               color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
         ),

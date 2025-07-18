@@ -28,7 +28,6 @@ import '../providers/me.dart';
 import '../providers/pin_code_auth_type.dart';
 import '../providers/recharge.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../widgets/tiles.dart';
@@ -260,7 +259,7 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
       leading: UriImage(coin.icon, size: 36),
       title: Text(coin.symbol),
       trailing: Image.asset(
-        isSelected ? '$assetPath/checked.png' : '$assetPath/unchecked.png',
+        isSelected ? 'assets/checked.png' : 'assets/unchecked.png',
       ),
     ),
   );
@@ -294,13 +293,13 @@ class LanguageSheet extends ConsumerWidget {
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         const SizedBox(height: 10),
         ListTile(
-          leading: Image.asset('$assetPath/lang_en.png'),
+          leading: Image.asset('assets/lang_en.png'),
           title: Text(context.t.languageSettings.en),
           subtitle: const Text('English'),
           trailing:
               langCode == 'en'
                   ? Image.asset(
-                    '$assetPath/checked.png',
+                    'assets/checked.png',
                     color: AppColors.primary,
                   )
                   : null,
@@ -310,13 +309,13 @@ class LanguageSheet extends ConsumerWidget {
           },
         ),
         ListTile(
-          leading: Image.asset('$assetPath/lang_km.png'),
+          leading: Image.asset('assets/lang_km.png'),
           title: Text(context.t.languageSettings.km),
           subtitle: const Text('ខ្មែរ'),
           trailing:
               langCode == 'km'
                   ? Image.asset(
-                    '$assetPath/checked.png',
+                    'assets/checked.png',
                     color: AppColors.primary,
                   )
                   : null,
@@ -326,13 +325,13 @@ class LanguageSheet extends ConsumerWidget {
           },
         ),
         ListTile(
-          leading: Image.asset('$assetPath/lang_zh.png'),
+          leading: Image.asset('assets/lang_zh.png'),
           title: Text(context.t.languageSettings.zh),
           subtitle: const Text('简体中文'),
           trailing:
               langCode == 'zh'
                   ? Image.asset(
-                    '$assetPath/checked.png',
+                    'assets/checked.png',
                     color: AppColors.primary,
                   )
                   : null,
@@ -614,7 +613,7 @@ class BillDetailSheet extends ConsumerWidget {
       child: Row(
         children: [
           _button(
-            iconString: '$assetPath/bill_download.png',
+            iconString: 'assets/bill_download.png',
             labelString: t.common.download,
             onPressed: () async {
               showLoading();
@@ -625,7 +624,7 @@ class BillDetailSheet extends ConsumerWidget {
             },
           ),
           _button(
-            iconString: '$assetPath/bill_share.png',
+            iconString: 'assets/bill_share.png',
             labelString: t.common.share,
             onPressed: () async {
               showLoading();
@@ -746,7 +745,7 @@ class ListTileSheet extends StatelessWidget {
                   title: Text(items[index]),
                   trailing:
                       items[index] == selectedItem
-                          ? Image.asset('$assetPath/checked.png')
+                          ? Image.asset('assets/checked.png')
                           : null,
                   onTap: () {
                     Navigator.of(context).pop(items[index]);

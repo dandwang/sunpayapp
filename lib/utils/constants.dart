@@ -1,6 +1,3 @@
-/// 全局配置
-const assetPath = 'assets/lanton';
-
 const appName = 'LantonPay';
 const appPackageName = 'com.newlantonpay.app';
 const appUriScheme = 'lanton';

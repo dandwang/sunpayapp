@@ -266,7 +266,7 @@ class _CenterButton extends ConsumerWidget {
         }
         context.goNamed(AppRoute.scan.name);
       },
-      icon: Image.asset('$assetPath/nav_scan.png'),
+      icon: Image.asset('assets/nav_scan.png'),
     );
   }
 }
@@ -318,13 +318,13 @@ class _BottomAppBar extends StatelessWidget {
 
 List<BottomNavigationBarItem> _barItems(BuildContext context) => [
   BottomNavigationBarItem(
-    icon: Image.asset('$assetPath/nav_home.png'),
-    activeIcon: Image.asset('$assetPath/nav_home_selected.png'),
+    icon: Image.asset('assets/nav_home.png'),
+    activeIcon: Image.asset('assets/nav_home_selected.png'),
     label: context.t.home.self,
   ),
   BottomNavigationBarItem(
-    icon: Image.asset('$assetPath/nav_me.png'),
-    activeIcon: Image.asset('$assetPath/nav_me_selected.png'),
+    icon: Image.asset('assets/nav_me.png'),
+    activeIcon: Image.asset('assets/nav_me_selected.png'),
     label: context.t.me.self,
   ),
 ];

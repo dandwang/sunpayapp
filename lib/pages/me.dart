@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
-import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
@@ -57,7 +56,7 @@ class MePage extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    leadingImage: '$assetPath/me_security.png',
+                    leadingImage: 'assets/me_security.png',
                     titleText: context.t.me.security,
                     hasDetail: true,
                     onTap: () {
@@ -66,7 +65,7 @@ class MePage extends ConsumerWidget {
                   ),
                   _divider,
                   AppListTile(
-                    leadingImage: '$assetPath/me_kyc.png',
+                    leadingImage: 'assets/me_kyc.png',
                     titleText: t.me.kyc,
                     hasDetail: true,
                     onTap: () {
@@ -83,7 +82,7 @@ class MePage extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    leadingImage: '$assetPath/me_language.png',
+                    leadingImage: 'assets/me_language.png',
                     titleText: t.me.language,
                     hasDetail: true,
                     onTap: () {
@@ -92,7 +91,7 @@ class MePage extends ConsumerWidget {
                   ),
                   _divider,
                   AppListTile(
-                    leadingImage: '$assetPath/me_contact_us.png',
+                    leadingImage: 'assets/me_contact_us.png',
                     titleText: t.me.contactUs,
                     hasDetail: true,
                     onTap: () {
@@ -112,7 +111,7 @@ class MePage extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   AppListTile(
-                    leadingImage: '$assetPath/me_settings.png',
+                    leadingImage: 'assets/me_settings.png',
                     titleText: t.me.settings,
                     hasDetail: true,
                     onTap: () {

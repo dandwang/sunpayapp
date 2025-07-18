@@ -12,7 +12,6 @@ import '../providers/apis.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
@@ -218,7 +217,7 @@ class _BankSheetView extends ConsumerWidget {
           ),
         ),
         ListTile(
-          leading: Image.asset('$assetPath/bank_card.png'),
+          leading: Image.asset('assets/bank_card.png'),
           title: Text(t.transfer.bankName),
         ),
         TextInputView(
@@ -263,7 +262,7 @@ class _BankTile extends StatelessWidget {
     if (icon != null && icon!.startsWith('http')) {
       leading = Image.network(icon!);
     } else {
-      leading = Image.asset('$assetPath/bakong_bank_logo.png');
+      leading = Image.asset('assets/bakong_bank_logo.png');
     }
     leading = SizedBox(width: 40, child: leading);
     return Column(

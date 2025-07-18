@@ -6,7 +6,6 @@ import 'package:flutter_svg/svg.dart';
 import '../i18n/strings.g.dart';
 import '../providers/locale.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
 
@@ -35,7 +34,7 @@ class _ContactUsButton extends ConsumerWidget {
       child: Row(
         spacing: 5,
         children: [
-          Image.asset('$assetPath/contact_us.png'),
+          Image.asset('assets/contact_us.png'),
           Text(context.t.common.contactUs, style: textStyle),
         ],
       ),
@@ -66,7 +65,7 @@ class _LanguageButton extends ConsumerWidget {
       onPressed: () => onLanguagePick(context),
       child: Row(
         children: [
-          Image.asset('$assetPath/earth.png'),
+          Image.asset('assets/earth.png'),
           const SizedBox(width: 5,),
           Text(
             languageText,
@@ -92,7 +91,7 @@ class _VisibleButton extends StatelessWidget {
     final assetName = visible ? 'eye_opened.svg' : 'eye_closed.svg';
     return IconButton(
       onPressed: onPressed,
-      icon: SvgPicture.asset('$assetPath/$assetName')
+      icon: SvgPicture.asset('assets/$assetName')
     );
   }
 }

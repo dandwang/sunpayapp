@@ -12,7 +12,6 @@ import '../models/bill.dart';
 import '../models/paginations.dart';
 import '../providers/paginations.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import 'tiles.dart';
 
 class LoadingView extends StatelessWidget {
@@ -35,7 +34,7 @@ class BlankView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          Image.asset('$assetPath/blank_view.png'),
+          Image.asset('assets/blank_view.png'),
           Text(t.common.blankContent),
         ],
       ),

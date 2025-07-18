@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../common/regular_expressions.dart';
-import '../utils/constants.dart';
 
 part 'coin.freezed.dart';
 part 'coin.g.dart';
@@ -23,12 +22,12 @@ abstract class Coin with _$Coin {
   static final usd = Coin(
     symbol: 'USD',
     displayDecimals: 2,
-    icon: '$assetPath/coin_usd.png',
+    icon: 'assets/coin_usd.png',
   );
   static final khr = Coin(
     symbol: 'KHR',
     displayDecimals: 0,
-    icon: '$assetPath/coin_khr.png',
+    icon: 'assets/coin_khr.png',
   );
   static final receiveCoins = [Coin.usd, Coin.khr];
   static final paymentCoins = [Coin.khr, Coin.usd];

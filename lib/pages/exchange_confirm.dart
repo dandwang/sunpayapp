@@ -9,7 +9,6 @@ import '../providers/exchange.dart';
 import '../providers/pay_crypto.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../utils/pay_crypto.dart';
 import '../widgets/buttons.dart';
@@ -47,7 +46,7 @@ class _TopView extends StatelessWidget {
     return Column(
       spacing: 5,
       children: [
-        Image.asset('$assetPath/exchange_confirm.png'),
+        Image.asset('assets/exchange_confirm.png'),
         Text(
           t.exchange.hintText,
           style: textTheme.bodyMedium?.copyWith(

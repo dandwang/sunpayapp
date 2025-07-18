@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../i18n/strings.g.dart';
 import '../providers/locale.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 
@@ -29,7 +28,7 @@ class LanguageSettingsPage extends ConsumerWidget {
               titleText: t.languageSettings.system,
               trailing:
                   language == null
-                      ? Image.asset('$assetPath/checked.png')
+                      ? Image.asset('assets/checked.png')
                       : const SizedBox.shrink(),
               onTap: () {
                 ref.read(languageProvider.notifier).set(null);
@@ -50,7 +49,7 @@ class LanguageSettingsPage extends ConsumerWidget {
                   ),
                   trailing:
                       language == 'zh'
-                          ? Image.asset('$assetPath/checked.png')
+                          ? Image.asset('assets/checked.png')
                           : const SizedBox.shrink(),
                   onTap: () {
                     ref.read(languageProvider.notifier).set('zh');
@@ -67,7 +66,7 @@ class LanguageSettingsPage extends ConsumerWidget {
                   ),
                   trailing:
                       language == 'en'
-                          ? Image.asset('$assetPath/checked.png')
+                          ? Image.asset('assets/checked.png')
                           : const SizedBox.shrink(),
                   onTap: () {
                     ref.read(languageProvider.notifier).set('en');
@@ -84,7 +83,7 @@ class LanguageSettingsPage extends ConsumerWidget {
                   ),
                   trailing:
                       language == 'km'
-                          ? Image.asset('$assetPath/checked.png')
+                          ? Image.asset('assets/checked.png')
                           : const SizedBox.shrink(),
                   onTap: () {
                     ref.read(languageProvider.notifier).set('km');

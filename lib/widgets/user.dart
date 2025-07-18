@@ -2,8 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../utils/constants.dart';
-
 class Avatar extends ConsumerWidget {
   final String? avatar;
   final BoxFit fit;
@@ -27,7 +25,7 @@ class Avatar extends ConsumerWidget {
           fit: fit,
         )
         : Image.asset(
-          '$assetPath/avatar_placeholder.png',
+          'assets/avatar_placeholder.png',
           width: width,
           height: height,
           fit: fit,

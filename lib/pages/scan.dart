@@ -8,7 +8,6 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
-import '../utils/constants.dart';
 import '../utils/logger.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
@@ -60,12 +59,12 @@ class _ScanPageState extends ConsumerState<ScanPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: Image.asset('$assetPath/camera_focus.png')),
+                Expanded(child: Image.asset('assets/camera_focus.png')),
                 FittedBox(
                   fit: BoxFit.fill,
                   child: Stack(
                     children: [
-                      Image.asset('$assetPath/camera_mask.png'),
+                      Image.asset('assets/camera_mask.png'),
                       Positioned.fill(
                         child: Column(
                           children: [
@@ -98,8 +97,8 @@ class _ScanPageState extends ConsumerState<ScanPage> {
           _cameraButton(
             icon:
                 _torchOn
-                    ? '$assetPath/camera_flash_on.png'
-                    : '$assetPath/camera_flash.png',
+                    ? 'assets/camera_flash_on.png'
+                    : 'assets/camera_flash.png',
             text: t.scanQrcode.torch,
             textColor: _torchOn ? Colors.black : textColor,
             backgroundColor: _torchOn ? Colors.white : backgroundColor,
@@ -111,7 +110,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
             },
           ),
           _cameraButton(
-            icon: '$assetPath/camera_qrcode.png',
+            icon: 'assets/camera_qrcode.png',
             text: t.scanQrcode.uploadQR,
             textColor: textColor,
             backgroundColor: backgroundColor,
@@ -146,8 +145,8 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 20,
       children: [
-        Image.asset('$assetPath/camera_lanton.png'),
-        Image.asset('$assetPath/camera_khqr.png'),
+        Image.asset('assets/camera_lanton.png'),
+        Image.asset('assets/camera_khqr.png'),
       ],
     );
   }

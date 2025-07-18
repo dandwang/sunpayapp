@@ -7,7 +7,6 @@ import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
@@ -104,8 +103,8 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
                         },
                         icon: SvgPicture.asset(
                           showPlainPassword
-                              ? '$assetPath/eye_opened.svg'
-                              : '$assetPath/eye_closed.svg',
+                              ? 'assets/eye_opened.svg'
+                              : 'assets/eye_closed.svg',
                         ),
                       ),
                     ],

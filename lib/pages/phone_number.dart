@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
@@ -50,8 +49,8 @@ class PhoneNumberPage extends ConsumerWidget {
                       },
                       icon: SvgPicture.asset(
                         showPlainPhoneNumber
-                            ? '$assetPath/eye_opened.svg'
-                            : '$assetPath/eye_closed.svg',
+                            ? 'assets/eye_opened.svg'
+                            : 'assets/eye_closed.svg',
                       ),
                     ),
                   ],

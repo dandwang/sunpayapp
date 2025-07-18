@@ -7,7 +7,6 @@ import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
@@ -76,8 +75,8 @@ class SetPasswordPage extends ConsumerWidget {
                         },
                         icon: SvgPicture.asset(
                           showPlainPassword
-                              ? '$assetPath/eye_opened.svg'
-                              : '$assetPath/eye_closed.svg',
+                              ? 'assets/eye_opened.svg'
+                              : 'assets/eye_closed.svg',
                         ),
                       ),
                     ],
@@ -110,8 +109,8 @@ class SetPasswordPage extends ConsumerWidget {
                         },
                         icon: SvgPicture.asset(
                           showPlainPassword
-                              ? '$assetPath/eye_opened.svg'
-                              : '$assetPath/eye_closed.svg',
+                              ? 'assets/eye_opened.svg'
+                              : 'assets/eye_closed.svg',
                         ),
                       ),
                     ],
