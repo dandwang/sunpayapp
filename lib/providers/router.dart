@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:sunpay/utils/overlays.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
@@ -60,6 +59,7 @@ import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
+import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
