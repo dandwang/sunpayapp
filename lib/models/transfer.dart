@@ -103,13 +103,18 @@ class TransferPaymentResult extends PaymentResult {
   }) : super(type: PaymentType.transfer);
 
   factory TransferPaymentResult.from(Map object) {
+    final isBankong = object['type'] == 'BAKONG_TRANSFER';
     return TransferPaymentResult(
       orderId: object['transferCode'],
       amount: object['amount'],
       coin: object['currencyCode'],
       fees: object['feeAmount'],
-      payUser: object['payerUserCodeNew'] ?? object['payerUserCode'],
-      receiveUser: object['receiverUser'],
+      payUser: isBankong 
+        ? object['payerUserCodeNew'] ?? object['payerUserCode']
+        : object['payerUserAccount'],
+      receiveUser: isBankong 
+        ? object['receiverUser']
+        : object['receiverUserAccount'],
       receiveBank: object['receiverBankName'],
       remark: object['remark'],
       dateTime: DateTime.fromMillisecondsSinceEpoch(
@@ -155,16 +160,13 @@ class TransferPaymentResult extends PaymentResult {
       ],
       _ => [
         OrderDetailItem(t.transfer.orderId, orderId),
-        OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
+        if (!isBankong)
+          OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
+        OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),
         if (isBankong)
           OrderDetailItem(
-            t.transfer.receiveAccount,
+            t.transfer.bankName,
             receiveBank ?? '--',
-          ),
-        if (isBankong)
-          OrderDetailItem(
-            t.transfer.receiveAccount,
-            receiveUser ?? '--',
           ),
         if (fees != null)
           OrderDetailItem(
@@ -280,13 +282,18 @@ class ScanToPayResult extends PaymentResult {
   }) : super(type: PaymentType.scanToPay);
 
   factory ScanToPayResult.from(Map object) {
+    final isBankong = object['type'] == 'BAKONG_TRANSFER';
     return ScanToPayResult(
       orderId: object['transferCode'],
       amount: object['amount'],
       coin: object['currencyCode'],
       fees: object['feeAmount'],
-      payUser: object['payerUserCodeNew'] ?? object['payerUserCode'],
-      receiveUser: object['receiverUser'],
+      payUser: isBankong 
+        ? object['payerUserCodeNew'] ?? object['payerUserCode']
+        : object['payerUserAccount'],
+      receiveUser: isBankong 
+        ? object['receiverUser']
+        : object['receiverUserAccount'],
       receiveBank: object['receiverBankName'],
       remark: object['remark'],
       dateTime: DateTime.fromMillisecondsSinceEpoch(
@@ -329,16 +336,13 @@ class ScanToPayResult extends PaymentResult {
       ],
       _ => [
         OrderDetailItem(t.transfer.orderId, orderId),
-        OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
+        if (!isBankong)
+          OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
+        OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),
         if (isBankong)
           OrderDetailItem(
             t.bill.reciprocalCompany,
             receiveBank ?? '--',
-          ),
-        if (isBankong)
-          OrderDetailItem(
-            t.bill.reciprocalAccount,
-            receiveUser ?? '--',
           ),
         if (fees != null)
           OrderDetailItem(
