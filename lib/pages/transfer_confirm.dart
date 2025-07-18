@@ -270,6 +270,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         'receiverAccountId': data.user.id,
         'receiverAccountNo': data.user.id,
         'receiverUser': data.user.id,
+        'receiverAccountName': data.user.id,
       };
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createTransfer2BakongBankOrderProvider(options).future);
