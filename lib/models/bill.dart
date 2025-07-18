@@ -106,8 +106,10 @@ abstract class Bill with _$Bill implements IOrderDetailView {
       '${t.transfer.self} - ${t.extraTransferType.sunpayOut}',
     BizType.transferIn =>
       '${t.transfer.self} - ${t.extraTransferType.sunpayIn}',
-    BizType.merchantUpPay => t.extraTransferType.sunpayPayment,
+    BizType.merchantUpPay ||
+    BizType.merchantPayment => t.extraTransferType.sunpayPayment,
     BizType.merchantDownReceive ||
+    BizType.merchantCollection ||
     BizType.merchantRefund => t.extraTransferType.sunpayReceive,
     BizType.pay =>
       extraTransferType == ExtraTransferType.khqr
