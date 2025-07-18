@@ -110,7 +110,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     BizType.transferIn =>
       '${t.transfer.self} - ${t.extraTransferType.sunpayIn}',
     BizType.merchantUpPay => t.extraTransferType.sunpayPayment,
-    BizType.merchantDownReceive => t.extraTransferType.sunpayReceive,
+    BizType.merchantDownReceive ||
+    BizType.merchantRefund => t.extraTransferType.sunpayReceive,
     BizType.pay =>
       extraTransferType == ExtraTransferType.khqr
           ? extraTransferType.localizedName(true)
@@ -146,11 +147,17 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         ),
         _ => OvalAvatar(avatar: userAvatar, width: size, height: size),
       },
-      BizType.transferIn ||
-      BizType.transferOut ||
-      BizType.merchantUpPay ||
-      BizType.merchantDownReceive => OvalAvatar(
+      BizType.transferIn || BizType.transferOut => OvalAvatar(
         avatar: userAvatar,
+        width: size,
+        height: size,
+      ),
+      BizType.merchantUpPay ||
+      BizType.merchantDownReceive ||
+      BizType.merchantCollection ||
+      BizType.merchantPayment ||
+      BizType.merchantRefund => Image.asset(
+        '$assetPath/tx_merchant.png',
         width: size,
         height: size,
       ),
@@ -281,11 +288,13 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     );
     final reciprocalCompany = OrderDetailItem(
       t.bill.reciprocalCompany,
-      outBankOrCompany ?? 'SunPay',
+      outBankOrCompany ?? appName,
     );
     final createdDate = OrderDetailItem(t.bill.orderedDate, txDate.ymdhm);
     final completedDate = OrderDetailItem(
-      t.bill.completedDate,
+      bizType == BizType.merchantRefund
+          ? t.bill.refundedDate
+          : t.bill.completedDate,
       txCompletedDate?.ymdhm ?? '--',
     );
     final remark = OrderDetailItem(t.bill.remark, transferRemark ?? '--');
@@ -348,7 +357,11 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         completedDate,
         remark,
       ],
-      BizType.merchantUpPay || BizType.merchantDownReceive => [
+      BizType.merchantUpPay ||
+      BizType.merchantDownReceive ||
+      BizType.merchantCollection ||
+      BizType.merchantPayment ||
+      BizType.merchantRefund => [
         type,
         status,
         bizNo,
@@ -406,6 +419,7 @@ enum BizType {
   merchantPayment('MERCHANT_PAYMENT'),
   merchantTransfer('MERCHANT_TRANSFER'),
   merchantUpPay('MERCHANT_UP_PAY'),
+  merchantRefund('MERCHANT_REFUND'),
   mobileRecharge('MOBILE_RECHARGE'),
   passwordTransferIn('PASSWORD_TRANSFER_IN'),
   passwordTransferOut('PASSWORD_TRANSFER_OUT'),
