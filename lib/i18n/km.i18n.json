@@ -380,10 +380,10 @@
     "bakongOut": "បង់ប្រាក់តាមបាគង",
     "khqrIn": "ទទួលប្រាក់តាម KHQR",
     "khqrOut": "បង់ប្រាក់តាម KHQR",
-    "sunpayIn": "SunPay ផ្ទេរចូល",
-    "sunpayOut": "SunPay ផ្ទេរចេញ",
-    "sunpayPayment": "Sunpay ទូទាត់ប្រាក់",
-    "sunpayReceive": "Sunpay ទទួលប្រាក់"
+    "nativeIn": "SunPay ផ្ទេរចូល",
+    "nativeOut": "SunPay ផ្ទេរចេញ",
+    "nativePayment": "Sunpay ទូទាត់ប្រាក់",
+    "nativeReceive": "Sunpay ទទួលប្រាក់"
   },
   "favorite": {
     "self": "រក្សាទុក"

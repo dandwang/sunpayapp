@@ -380,10 +380,10 @@
     "bakongOut": "Pay via Bakong",
     "khqrIn": "Receive via KHQR",
     "khqrOut": "Pay via KHQR",
-    "sunpayIn": "Transfer In via SunPay",
-    "sunpayOut": "Transfer Out via SunPay",
-    "sunpayPayment": "SunPay Payment",
-    "sunpayReceive": "SunPay Collection"
+    "nativeIn": "Transfer In via SunPay",
+    "nativeOut": "Transfer Out via SunPay",
+    "nativePayment": "SunPay Payment",
+    "nativeReceive": "SunPay Collection"
   },
   "favorite": {
     "self": "Favorites"

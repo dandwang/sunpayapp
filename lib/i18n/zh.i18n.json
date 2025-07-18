@@ -380,10 +380,10 @@
     "bakongOut": "Bakong付款",
     "khqrIn": "KHQR收款",
     "khqrOut": "KHQR支付",
-    "sunpayIn": "SunPay转入",
-    "sunpayOut": "SunPay转出",
-    "sunpayPayment": "SunPay支付",
-    "sunpayReceive": "SunPay收款"
+    "nativeIn": "SunPay转入",
+    "nativeOut": "SunPay转出",
+    "nativePayment": "SunPay支付",
+    "nativeReceive": "SunPay收款"
   },
   "favorite": {
     "self": "收藏"
