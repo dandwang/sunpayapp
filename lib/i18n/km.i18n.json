@@ -380,10 +380,10 @@
     "bakongOut": "បង់ប្រាក់តាមបាគង",
     "khqrIn": "ទទួលប្រាក់តាម KHQR",
     "khqrOut": "បង់ប្រាក់តាម KHQR",
-    "lantonIn": "LantonPay ផ្ទេរចូល",
-    "lantonOut": "LantonPay ផ្ទេរចេញ",
-    "lantonPayment": "LantonPay ទូទាត់ប្រាក់",
-    "lantonReceive": "LantonPay ទទួលប្រាក់"
+    "nativeIn": "LantonPay ផ្ទេរចូល",
+    "nativeOut": "LantonPay ផ្ទេរចេញ",
+    "nativePayment": "LantonPay ទូទាត់ប្រាក់",
+    "nativeReceive": "LantonPay ទទួលប្រាក់"
   },
   "favorite": {
     "self": "រក្សាទុក"

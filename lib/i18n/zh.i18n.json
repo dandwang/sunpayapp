@@ -380,10 +380,10 @@
     "bakongOut": "Bakong付款",
     "khqrIn": "KHQR收款",
     "khqrOut": "KHQR支付",
-    "lantonIn": "LantonPay转入",
-    "lantonOut": "LantonPay转出",
-    "lantonPayment": "LantonPay支付",
-    "lantonReceive": "LantonPay收款"
+    "nativeIn": "LantonPay转入",
+    "nativeOut": "LantonPay转出",
+    "nativePayment": "LantonPay支付",
+    "nativeReceive": "LantonPay收款"
   },
   "favorite": {
     "self": "收藏"

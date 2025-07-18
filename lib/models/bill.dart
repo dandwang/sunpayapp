@@ -19,13 +19,13 @@ part 'bill.g.dart';
 enum TransferDirection { iin, out, inout }
 
 enum ExtraTransferType {
-  lanton,
+  native,
   bakong,
   khqr;
 
   String localizedName(bool out) => switch (this) {
-    lanton =>
-      out ? t.extraTransferType.lantonOut : t.extraTransferType.lantonIn,
+    native =>
+      out ? t.extraTransferType.nativeOut : t.extraTransferType.nativeIn,
     bakong =>
       out ? t.extraTransferType.bakongOut : t.extraTransferType.bakongIn,
     khqr => out ? t.extraTransferType.khqrOut : t.extraTransferType.khqrIn,
@@ -90,7 +90,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   ExtraTransferType get extraTransferType => switch (bankIcon) {
     'QRCODE' => ExtraTransferType.khqr,
     'BANK' => ExtraTransferType.bakong,
-    _ => ExtraTransferType.lanton,
+    _ => ExtraTransferType.native,
   };
 
   Color get amountColor {
@@ -103,14 +103,14 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   String get localizedBizType => switch (bizType) {
     BizType.transferOut =>
-      '${t.transfer.self} - ${t.extraTransferType.lantonOut}',
+      '${t.transfer.self} - ${t.extraTransferType.nativeOut}',
     BizType.transferIn =>
-      '${t.transfer.self} - ${t.extraTransferType.lantonIn}',
+      '${t.transfer.self} - ${t.extraTransferType.nativeIn}',
     BizType.merchantUpPay ||
-    BizType.merchantPayment => t.extraTransferType.lantonPayment,
+    BizType.merchantPayment => t.extraTransferType.nativePayment,
     BizType.merchantDownReceive ||
     BizType.merchantCollection ||
-    BizType.merchantRefund => t.extraTransferType.lantonReceive,
+    BizType.merchantRefund => t.extraTransferType.nativeReceive,
     BizType.pay =>
       extraTransferType == ExtraTransferType.khqr
           ? extraTransferType.localizedName(true)
@@ -268,7 +268,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
       } else if (bizType == BizType.receive) {
         reciprocalNameField = t.bill.payer;
       }
-    } else if (extraTransferType == ExtraTransferType.lanton) {
+    } else if (extraTransferType == ExtraTransferType.native) {
       if (bizType == BizType.transferOut) {
         reciprocalNameField = t.bill.payee;
       } else if (bizType == BizType.transferIn) {

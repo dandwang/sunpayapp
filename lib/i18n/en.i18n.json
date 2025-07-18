@@ -380,10 +380,10 @@
     "bakongOut": "Pay via Bakong",
     "khqrIn": "Receive via KHQR",
     "khqrOut": "Pay via KHQR",
-    "lantonIn": "Transfer In via LantonPay",
-    "lantonOut": "Transfer Out via LantonPay",
-    "lantonPayment": "LantonPay Payment",
-    "lantonReceive": "LantonPay Collection"
+    "nativeIn": "Transfer In via LantonPay",
+    "nativeOut": "Transfer Out via LantonPay",
+    "nativePayment": "LantonPay Payment",
+    "nativeReceive": "LantonPay Collection"
   },
   "favorite": {
     "self": "Favorites"
