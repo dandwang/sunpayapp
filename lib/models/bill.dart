@@ -109,7 +109,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     BizType.merchantUpPay ||
     BizType.merchantPayment => t.extraTransferType.lantonPayment,
     BizType.merchantDownReceive ||
-    BizType.merchantCollection => t.extraTransferType.lantonReceive,
+    BizType.merchantCollection ||
+    BizType.merchantRefund => t.extraTransferType.lantonReceive,
     BizType.pay =>
       extraTransferType == ExtraTransferType.khqr
           ? extraTransferType.localizedName(true)
