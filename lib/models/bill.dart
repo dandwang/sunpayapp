@@ -94,9 +94,6 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   };
 
   Color get amountColor {
-    if (billStatus == BillStatus.billMerchantPayRefundSuccess) {
-      return AppColors.text2;
-    }
     return bizType.amountColor;
   }
 
