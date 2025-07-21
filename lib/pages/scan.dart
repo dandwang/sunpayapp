@@ -213,7 +213,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
   }
 
   Future<void> _beep() async {
-    await AudioPlayer().play(AssetSource('assets/beep.mp3'));
+    await AudioPlayer().play(AssetSource('beep.mp3'));
     await Future.delayed(const Duration(milliseconds: 300));
   }
 }
