@@ -221,11 +221,11 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (smsCode == null) {
         return;
       }
-      var succeed = await showNameSetting(ref.context, token: token!);
-      if (succeed != true) {
-        return;
-      }
-      succeed = await showPinCodeSetting(ref.context, token: token!);
+      // var succeed = await showNameSetting(ref.context, token: token!);
+      // if (succeed != true) {
+      //   return;
+      // }
+      var succeed = await showPinCodeSetting(ref.context, token: token!);
       if (succeed == true) {
         ref.read(accessTokenProvider.notifier).set(token!);
         ref.context.goNamed(AppRoute.home.name);
