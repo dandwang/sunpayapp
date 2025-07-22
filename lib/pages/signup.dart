@@ -9,7 +9,6 @@ import '../i18n/strings.g.dart';
 import '../models/apis.dart';
 import '../models/web.dart';
 import '../pages/country_picker.dart';
-import '../pages/set_name.dart';
 import '../pages/set_pin_code.dart';
 import '../pages/verification_code.dart';
 import '../providers/access_token.dart';
