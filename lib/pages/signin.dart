@@ -222,15 +222,13 @@ class _PasswordInputState extends ConsumerState with _Providers, SignMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  /// 验证手机号是否设置PIN码
-  ///
-  /// case1: 未设置, 走验证码登录逻辑
-  /// case2: 已设置, 走密码登录逻辑
+  /// 验证码登录
   onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
     var telCode = ref.read(telCodeProvider);
     telCode = telCode.replaceAll('+', '');
     final telNo = ref.read(telNoProvider);
+    /// always `false`
     final showPassword = ref.read(showPasswordProvider);
 
     /// 还没有检测密码
@@ -245,11 +243,12 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         ref.read(loadingProvider.notifier).set(false);
 
         /// case1
-        if (!userSecurity.existPayPassword) {
-          goVerifyRoutes(ref, telCode, telNo, userSecurity);
-        } else {
-          ref.read(showPasswordProvider.notifier).set(true);
-        }
+        goVerifyRoutes(ref, telCode, telNo, userSecurity);
+        // if (!userSecurity.existPayPassword) {
+        //   goVerifyRoutes(ref, telCode, telNo, userSecurity);
+        // } else {
+        //   ref.read(showPasswordProvider.notifier).set(true);
+        // }
       } catch (e) {
         showErrorToast(e);
         ref.read(loadingProvider.notifier).set(false);
@@ -257,8 +256,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       return;
     }
 
-    /// case2
-    goPasswordRoutes(ref, telCode, telNo);
+    // /// case2
+    // goPasswordRoutes(ref, telCode, telNo);
   }
 
   /// case1: 走验证码登录逻辑
@@ -296,13 +295,16 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (smsCode == null) {
         return;
       }
-      if (!userSecurity.existLoginPassword) {
-        var succeed = await showNameSetting(ref.context, token: token!);
-        if (succeed != true) {
-          return;
-        }
+      // if (!userSecurity.existLoginPassword) {
+      //   var succeed = await showNameSetting(ref.context, token: token!);
+      //   if (succeed != true) {
+      //     return;
+      //   }
+      // }
+      bool? succeed = true;
+      if (!userSecurity.existPayPassword) {
+        succeed = await showPinCodeSetting(ref.context, token: token!);
       }
-      var succeed = await showPinCodeSetting(ref.context, token: token!);
       if (succeed == true) {
         ref.read(accessTokenProvider.notifier).set(token!);
         ref.context.goNamed(AppRoute.home.name);

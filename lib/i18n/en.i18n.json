@@ -518,26 +518,21 @@
       "set": "Auto-Lock Time After Background",
       "third": "3 Minutes"
     },
-    "change": "Change PIN Code",
-    "verify": "Verify PIN Code"
+    "change": "Change Password",
+    "verify": "Verify Password"
   },
   "pinCodeTwice": {
-    "confirmTitle": "Confirm PIN Code",
-    "hintText": "Fill in a 6 -digit password to increase account security",
-    "notEqual": "The two PIN entries are inconsistent",
+    "confirmTitle": "Confirm Password",
+    "hintText": "Fill in a 6-digit password to increase account security",
+    "notEqual": "The two password entries are inconsistent",
     "signupSucceed": "Successfully set",
-    "title": "Set PIN Code",
-    "titleForUpdate": "New PIN Code"
+    "title": "Set Password",
+    "titleForUpdate": "New Password"
   },
   "pinCodeVerify": {
-    "hintText": "Please enter your 6-digit PIN code",
-    "lockedHintText": "PIN code is locked. Please...",
-    "title": "PIN Code"
-  },
-  "pinCoderVerify": {
-    "hintText": "Please enter a 6-digit PIN code",
-    "lockedHintText": "Your PIN code is locked. Please try again later.",
-    "title": "PIN Code"
+    "hintText": "Please enter your 6-digit password",
+    "lockedHintText": "Password is locked.  Please try again later.",
+    "title": "Password"
   },
   "receiveQrcode": {
     "hint": "Use this QR code to receive payment",

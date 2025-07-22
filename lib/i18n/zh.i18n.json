@@ -518,26 +518,21 @@
       "set": "切入后台后锁定时间",
       "third": "3分钟"
     },
-    "change": "修改PIN码",
-    "verify": "验证PIN码"
+    "change": "修改支付密码",
+    "verify": "验证支付密码"
   },
   "pinCodeTwice": {
-    "confirmTitle": "确认PIN码",
+    "confirmTitle": "确认支付密码",
     "hintText": "输入6位密码保护账户安全",
-    "notEqual": "两次PIN输入不一致",
+    "notEqual": "两次支付密输入不一致",
     "signupSucceed": "注册成功",
-    "title": "设置PIN码",
-    "titleForUpdate": "新的PIN码"
+    "title": "设置支付密码",
+    "titleForUpdate": "新的支付密码"
   },
   "pinCodeVerify": {
-    "hintText": "请输入6位PIN码",
-    "lockedHintText": "已锁定PIN码, 请",
-    "title": "PIN码"
-  },
-  "pinCoderVerify": {
-    "hintText": "请输入一个 6 位数的PIN码",
-    "lockedHintText": "您的PIN码已锁定。请稍后再试。",
-    "title": "PIN码"
+    "hintText": "请输入6位支付密码",
+    "lockedHintText": "已锁定支付密码, 请稍后再试.",
+    "title": "支付密码"
   },
   "receiveQrcode": {
     "hint": "使用此二维码收款",
