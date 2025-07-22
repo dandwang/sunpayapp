@@ -213,7 +213,7 @@ class _PasswordInputState extends ConsumerState with _Providers, SignMixin {
               ref.read(passwordProvider.notifier).set(text);
             },
           ),
-          _ForgotPassword(enabled: showPassword),
+          // _ForgotPassword(enabled: showPassword),
         ],
       ),
     );
