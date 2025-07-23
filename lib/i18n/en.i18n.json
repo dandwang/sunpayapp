@@ -623,6 +623,7 @@
     "account": "Account",
     "addToFavorite": "Add To Favorite",
     "amount": "Transfer Amount",
+    "appAccount": "LantonPay Account",
     "bakongAccount": "Bakong Account",
     "bakongBank": "Bakong Bank",
     "bakongWallet": "Bakong Wallet",
@@ -632,7 +633,6 @@
     "debitAmount": "Debit Amount",
     "fees": "Fee",
     "hintText": "You are about to transfer",
-    "lantonAccount": "LantonPay Account",
     "lessBalance": "Insufficient Balance",
     "maxAmount": "Maximum Transfer",
     "minAmount": "Minimum Transfer",
@@ -682,8 +682,8 @@
     "toBakongBank": "Transfer to any bank in Bakong network",
     "toBakongBankHintText": "Bakong Transfer to Local Bank",
     "toBakongWallet": "Transfer money to any Bakong account",
-    "toLanton": "Transfer money to other LantonPay customers",
-    "toLantonHintText": "Transfer to other LantonPay Account"
+    "toOthers": "Transfer money to other LantonPay customers",
+    "toOthersHintText": "Transfer to other LantonPay Account"
   },
   "user": {
     "account": "Account ID",

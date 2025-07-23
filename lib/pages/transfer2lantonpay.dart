@@ -35,7 +35,7 @@ class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
           children: [
             buildHeader(
               assetName: 'transfer_lanton.png', 
-              title: t.transfer.toLantonHintText,
+              title: t.transfer.toOthersHintText,
             ),
             const SizedBox(height: 10,),
             buildAccount(

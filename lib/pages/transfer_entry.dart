@@ -44,8 +44,8 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
         children: [
           _Tile(
             assetName: 'transfer_lanton.png',
-            title: t.transfer.lantonAccount,
-            subtitle: t.transfer.toLanton,
+            title: t.transfer.appAccount,
+            subtitle: t.transfer.toOthers,
             onTap: () async {
               final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
