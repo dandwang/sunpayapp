@@ -74,7 +74,14 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final enabled = ref.watch(transferEnabledSubmitProvider(initAccount, initAmount, initCoin));
+    final enabled = ref.watch(
+      transferEnabledSubmitProvider(
+        initAccount,
+        initAmount,
+        initCoin,
+        TransferMode.lantonPay,
+      ),
+    );
     final state = enabled ? ButtonState.enabled : ButtonState.disabled;
     return StateButton(
       label: t.transfer.self, 

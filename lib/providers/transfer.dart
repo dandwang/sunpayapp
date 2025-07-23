@@ -171,15 +171,23 @@ class SelectedLantonPayCoin extends _$SelectedLantonPayCoin {
 @riverpod
 class SelectedBakongCoin extends _$SelectedBakongCoin {
   @override
-  Coin build(String? coin) {
-    if (coin == Coin.khr.symbol) {
-      return Coin.khr;
+  Future<TransferCoin?> build(String? coin) async {
+    try {
+      final coins = await ref.watch(getBakongTransferConfigProvider('TRANSFER_BANK').future);
+      final index = coins.indexWhere((e) => e.currencyCode == coin);
+      if (index >= 0) {
+        return coins[index];
+      }
+      if (coins.isNotEmpty) {
+        return coins[0];
+      }
+    } catch (_) {
     }
-    return Coin.usd;
+    return null;
   }
 
-  void set(Coin value) {
-    state = value;
+  void set(TransferCoin value) {
+    state = AsyncData(value);
   }
 }
 
@@ -187,10 +195,13 @@ class SelectedBakongCoin extends _$SelectedBakongCoin {
 class TransferEnabledSubmit extends _$TransferEnabledSubmit {
   
   @override
-  bool build(String? initUser, String? initAmount, String? initCoin) {
+  bool build(String? initUser, String? initAmount, String? initCoin, TransferMode mode) {
     final user = ref.watch(transferAccountProvider(initUser));
     final amount = ref.watch(transferAmountProvider(initAmount));
-    final coin = ref.watch(selectedLantonPayCoinProvider(coin: initCoin));
+    final coin = switch (mode) {
+      TransferMode.lantonPay => ref.watch(selectedSunpayCoinProvider(coin: initCoin)),
+      _ => ref.watch(selectedBakongCoinProvider(initCoin)),
+    };
     if (user == null) {
       return false;
     }

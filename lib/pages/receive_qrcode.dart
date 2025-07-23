@@ -1,7 +1,9 @@
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:sunpay/providers/transfer.dart';
 
 import '../common/utils/file.dart';
 import '../extensions/object.dart';
@@ -238,10 +240,40 @@ class _ReceiveTo extends ConsumerWidget {
 class _CoinAmountButtons extends ConsumerWidget {
   const _CoinAmountButtons();
 
+  onCoinPick(WidgetRef ref) async {
+    var coins = ref.read(getTransferConfigProvider).unwrapPrevious().valueOrNull;
+    if (coins == null) {
+      try {
+        EasyLoading.show(maskType: EasyLoadingMaskType.clear);
+        coins = await ref.refresh(getTransferConfigProvider.future);
+        EasyLoading.dismiss();
+      } catch (e) {
+        EasyLoading.showError('$e');
+      }
+    }
+    coins ??= [];
+    final coin = ref.read(_coinProvider);
+    final selectedCoin = await showAppSheet<String?>(
+      ref.context, 
+      builder: (_) {
+        return ListTileSheet(
+          title: t.transfer.pickCoin,
+          items: coins!.map((e) => e.currencyCode).toList(),
+          selectedItem: coin?.symbol,
+        );
+      }
+    );
+    if (selectedCoin != null) {
+      ref.read(_coinProvider.notifier).set(Coin(symbol: selectedCoin));
+      ref.read(_amountProvider.notifier).set('');
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(_coinProvider)!;
     ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol, payType: 0,));
+    ref.watch(getTransferConfigProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 48),
       child: Row(
@@ -250,20 +282,7 @@ class _CoinAmountButtons extends ConsumerWidget {
         children: [
           _button(
             text: t.finance.setCoin,
-            onPressed: () async {
-              final selectedCoin = await showAppSheet(
-                context,
-                builder:
-                    (_) => SelectCoinSheet(
-                      coins: Coin.receiveCoins,
-                      initialSelectedCoin: coin,
-                    ),
-              );
-              if (selectedCoin != null) {
-                ref.read(_coinProvider.notifier).set(selectedCoin);
-                ref.read(_amountProvider.notifier).set('');
-              }
-            },
+            onPressed: () => onCoinPick(ref),
           ),
           _button(
             text: t.finance.setAmount,
