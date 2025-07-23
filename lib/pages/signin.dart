@@ -361,37 +361,37 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   }
 }
 
-class _ForgotPassword extends StatelessWidget {
-  const _ForgotPassword({required this.enabled});
-  final bool enabled;
+// class _ForgotPassword extends StatelessWidget {
+//   const _ForgotPassword({required this.enabled});
+//   final bool enabled;
 
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        CupertinoButton(
-          padding: const EdgeInsets.only(right: 15),
-          sizeStyle: CupertinoButtonSize.small,
-          child: Text(
-            context.t.sign.forgetPassword,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.primary,
-              decoration: TextDecoration.underline,
-              decorationColor: AppColors.primary,
-            ),
-          ),
-          onPressed: () {
-            if (!enabled) {
-              return;
-            }
-            context.goNamed(AppRoute.forgotPassword.name);
-          },
-        ),
-      ],
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Row(
+//       mainAxisAlignment: MainAxisAlignment.end,
+//       children: [
+//         CupertinoButton(
+//           padding: const EdgeInsets.only(right: 15),
+//           sizeStyle: CupertinoButtonSize.small,
+//           child: Text(
+//             context.t.sign.forgetPassword,
+//             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+//               color: AppColors.primary,
+//               decoration: TextDecoration.underline,
+//               decorationColor: AppColors.primary,
+//             ),
+//           ),
+//           onPressed: () {
+//             if (!enabled) {
+//               return;
+//             }
+//             context.goNamed(AppRoute.forgotPassword.name);
+//           },
+//         ),
+//       ],
+//     );
+//   }
+// }
 
 class _SignUp extends StatelessWidget {
   @override
