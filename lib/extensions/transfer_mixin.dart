@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
-import '../models/coin.dart';
 import '../models/transfer.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
@@ -48,10 +47,6 @@ mixin TransferMixin {
     initValue: account,
     mode: mode,
   );
-
-  Widget buildCoinSwitcher({
-    String? coin
-  }) => _CoinSwitcher(initCoin: coin,);
 
   Widget buildAmount({
     String? amount,
@@ -202,94 +197,6 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
   }
 }
 
-/// Coin switcher
-class _CoinSwitcher extends ConsumerWidget with TransferMixin {
-  const _CoinSwitcher({ this.initCoin });
-  final String? initCoin;
-
-  Widget coinTile(WidgetRef ref, {
-    required bool isUsd,
-    required bool selected
-  }) {
-    final color = selected ? Colors.white : AppColors.grey8F;
-    final textStyle = TextStyle(fontSize: 12, color: color);
-    final assetName = isUsd ? 'transfer_usd.png' : 'transfer_khr.png';
-    final coinName = isUsd ? 'US Dollar' : 'Khmer Reil';
-    Widget child = Row(
-      spacing: 5,
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        const SizedBox(height: double.infinity,),
-        Image.asset('assets/$assetName', color: color,), 
-        Text(coinName, style: textStyle,)
-      ],
-    );
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        final coin = isUsd ? Coin.usd : Coin.khr;
-        ref.read(bakongCoinProvider(initCoin).notifier).set(coin);
-      },
-      child: child,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final coin = ref.watch(bakongCoinProvider(initCoin));
-    final switchThumbnail = AnimatedAlign(
-      alignment: Alignment(coin.symbol == 'USD' ? -1 : 1, 0), 
-      duration: const Duration(milliseconds: 200),
-      child: FractionallySizedBox(
-        widthFactor: 0.5,
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(4)
-          ),
-        ),
-      ),
-    );
-    final coinsView = Row(
-      children: [
-        Expanded(child: coinTile(ref, isUsd: true, selected: coin.symbol == 'USD',),),
-        Expanded(child: coinTile(ref, isUsd: false, selected: coin.symbol == 'KHR',),),
-      ],
-    );
-    Widget child = Container(
-      height: 44,
-      margin: const EdgeInsets.symmetric(horizontal: 15),
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: AppColors.greyF5,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Stack(
-        children: [
-          switchThumbnail,
-          coinsView
-        ],
-      )
-    );
-
-    return Column(
-      spacing: 5,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 15),
-          child: Text(
-            t.transfer.pickCoin,
-            style: const TextStyle().medium(),
-          ),
-        ),
-        child,
-      ],
-    );
-  }
-}
-
 /// Amount with Coin
 class _AmountInput extends ConsumerStatefulWidget {
   const _AmountInput({ 
@@ -309,8 +216,14 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   Timer? timer;
 
   onCoinPick(WidgetRef ref) async {
-    final transferCoins = ref.read(getTransferConfigProvider).value!;
-    final coin = ref.read(sunpayCoinProvider(widget.initCoin));
+    final transferCoins = switch (widget.mode) {
+      TransferMode.sunpay => ref.read(getTransferConfigProvider).value!,
+      _ => ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).value!
+    };
+    final coin = switch (widget.mode) {
+      TransferMode.sunpay => ref.read(sunpayCoinProvider(widget.initCoin)),
+      _ => ref.read(bakongCoinProvider(widget.initCoin)),
+    };
     final selectedCoin = await showAppSheet<String?>(
       ref.context, 
       builder: (_) {
@@ -323,7 +236,13 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     );
     if (selectedCoin != null) {
       final transferCoin = transferCoins.firstWhere((e) => e.currencyCode == selectedCoin);
-      ref.read(sunpayCoinProvider(widget.initCoin).notifier).set(transferCoin);
+      switch (widget.mode) {
+        case TransferMode.sunpay:
+          ref.read(sunpayCoinProvider(widget.initCoin).notifier).set(transferCoin);
+          break;
+        default:
+          ref.read(bakongCoinProvider(widget.initCoin).notifier).set(transferCoin);
+      }
     }
   }
 
@@ -340,41 +259,28 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       if (decimalAmount == null) {
         return;
       }
+      TransferCoin? coin;
       switch (widget.mode) {
         case TransferMode.sunpay:
-          final coinConfig = ref.read(sunpayCoinProvider(widget.initCoin)).value;
-          if (coinConfig == null) {
-            return;
-          }
-          if (coinConfig.transferMin != null && decimalAmount < Decimal.parse(coinConfig.transferMin!)) {
-            ref.read(amountErrorProvider.notifier).set('${t.transfer.minAmount} ${coinConfig.transferMin} ${coinConfig.currencyCode}');
-            return;
-          }
-          if (coinConfig.transferMax != null && decimalAmount > Decimal.parse(coinConfig.transferMax!)) {
-            ref.read(amountErrorProvider.notifier).set('${t.transfer.maxAmount} ${coinConfig.transferMax} ${coinConfig.currencyCode}');
-            return;
-          }
+          coin = ref.read(sunpayCoinProvider(widget.initCoin)).valueOrNull;
           break;
         case TransferMode.bakongBank:
-          final coin = ref.read(bakongCoinProvider(widget.initCoin)).symbol;
-          final coinConfig = ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).valueOrNull;
-          if (coinConfig == null) {
-            return;
-          }
-          final index = coinConfig.indexWhere((e) => e.currencyCode == coin);
-          if (index < 0) {
-            return;
-          }
-          final config = coinConfig[index];
-          if (config.transferMin != null && decimalAmount < Decimal.parse(config.transferMin!)) {
-            ref.read(amountErrorProvider.notifier).set('${t.transfer.minAmount} ${config.transferMin} ${config.currencyCode}');
-            return;
-          }
-          if (config.transferMax != null && decimalAmount > Decimal.parse(config.transferMax!)) {
-            ref.read(amountErrorProvider.notifier).set('${t.transfer.maxAmount} ${config.transferMax} ${config.currencyCode}');
-            return;
-          }
+          coin = ref.read(bakongCoinProvider(widget.initCoin)).valueOrNull;
+          break;
         default:
+      }
+      if (coin == null) {
+        return;
+      }
+      if (coin.transferMin != null && decimalAmount < Decimal.parse(coin.transferMin!)) {
+        final error = '${t.transfer.minAmount} ${coin.transferMin} ${coin.currencyCode}';
+        ref.read(amountErrorProvider.notifier).set(error);
+        return;
+      }
+      if (coin.transferMax != null && decimalAmount > Decimal.parse(coin.transferMax!)) {
+        final error = '${t.transfer.maxAmount} ${coin.transferMax} ${coin.currencyCode}';
+        ref.read(amountErrorProvider.notifier).set(error);
+        return;
       }
     });
   }
@@ -397,20 +303,12 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         };
         break;
       case TransferMode.bakongBank:
-        final coin = ref.watch(bakongCoinProvider(widget.initCoin)).symbol;
-        final config = ref.watch(getBakongTransferConfigProvider('TRANSFER_BANK'));
-        switch (config) {
-          case AsyncData(:final value):
-            final index = value.indexWhere((e) => e.currencyCode == coin);
-            if (index >= 0) {
-              placeholder = '${value[index].transferMin} ~ ${value[index].transferMax} $coin';
-            } else {
-              placeholder = t.transfer.pAmount;
-            }
-            break;
-          default:
-            placeholder = t.transfer.pAmount;
-        }
+        placeholder = switch(ref.watch(bakongCoinProvider(widget.initCoin))) {
+          AsyncData(:final value) when value != null => value.transferMin == null
+            ? t.transfer.pAmount
+            : '${value.transferMin} ~ ${value.transferMax}',
+          _ => t.transfer.pAmount,
+        };
         break;
       default:
         placeholder = t.transfer.pAmount;
@@ -432,7 +330,22 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           icon: const Icon(Icons.refresh, color: AppColors.grey8F,),
         )
       },
-      _ => null,
+      _ => switch(ref.watch(bakongCoinProvider(widget.initCoin))) {
+        AsyncValue(isLoading: true) => const Padding(
+          padding: EdgeInsets.only(right: 10),
+          child: CupertinoActivityIndicator(radius: 8,),
+        ),
+        AsyncData(:final value) when value != null => _CoinPickButton(
+          coin: value, 
+          onPressed: () => onCoinPick(ref),
+        ),
+        _ => IconButton(
+          onPressed: () {
+            ref.invalidate(bakongCoinProvider(widget.initCoin));
+          }, 
+          icon: const Icon(Icons.refresh, color: AppColors.grey8F,),
+        )
+      },
     };
     return TextInputView(
       title: t.transfer.amount,
@@ -546,30 +459,18 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
     switch (widget.mode) {
       case TransferMode.sunpay:
         coin = ref.read(sunpayCoinProvider(widget.initCoin)).valueOrNull;
-        if (coin == null) {
-          return;
-        }
-        final fees = coin.fees(1, amount) ?? '';
-        ref.read(feeProvider.notifier).set(fees);
         break;
       case TransferMode.bakongBank:
-        final bkCoin = ref.read(bakongCoinProvider(widget.initCoin)).symbol;
-        final config = ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).valueOrNull;
-        if (config != null) {
-          final index = config.indexWhere((e) => e.currencyCode == bkCoin);
-          if (index >= 0) {
-            coin = config[index];
-          }
-        }
-        if (coin == null) {
-          return;
-        }
-        final fees = coin.fees(1, amount) ?? '';
-        ref.read(feeProvider.notifier).set(fees);
+        coin = ref.read(bakongCoinProvider(widget.initCoin)).valueOrNull;
         break;
       default:
         break;
     }
+    if (coin == null) {
+      return;
+    }
+    final fees = coin.fees(1, amount) ?? '';
+    ref.read(feeProvider.notifier).set(fees);
   }
 
   @override
@@ -587,9 +488,9 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
 
     String? currency;
     if (widget.mode == TransferMode.sunpay) {
-      currency = ref.watch(sunpayCoinProvider(widget.initCoin)).value?.currencyCode;
+      currency = ref.watch(sunpayCoinProvider(widget.initCoin)).valueOrNull?.currencyCode;
     } else {
-      currency = ref.watch(bakongCoinProvider(widget.initCoin)).symbol;
+      currency = ref.watch(bakongCoinProvider(widget.initCoin)).valueOrNull?.currencyCode;
     }
     ref.listen(amountProvider(widget.initAmount), (_, __) => fetchFees());
     final fees = ref.watch(feeProvider);

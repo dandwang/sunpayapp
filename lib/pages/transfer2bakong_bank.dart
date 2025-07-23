@@ -44,7 +44,6 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
               title: t.transfer.bankAccount,
               mode: TransferMode.bakongBank,
             ),
-            buildCoinSwitcher(),
             const SizedBox(height: 15),
             buildAmount(mode: TransferMode.bakongBank),
             buildRemark(isRequired: true),
@@ -123,26 +122,25 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final enabled = ref.watch(
+      transferEnabledSubmitProvider(null, null, null, TransferMode.bakongBank),
+    );
     final bank = ref.watch(transferSelectedBankProvider);
-    final account = ref.watch(accountProvider(null));
-    final amount = ref.watch(amountProvider(null));
-    final coin = ref.watch(bakongCoinProvider(null));
     final remark = ref.watch(remarkProvider);
-    final error = ref.watch(amountErrorProvider);
     final loading = ref.watch(loadingProvider);
-    final disabled =
-        bank == null ||
-        account == null ||
-        amount == null ||
-        amount.isEmpty ||
-        remark.length < 2 ||
-        error.isNotEmpty;
+    final disabled = bank == null || (!enabled) || remark.length < 2;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(
       label: t.transfer.self,
       state: loading ? ButtonState.loading : state,
       onPressed: () {
-        onSubmit(ref, amount!, coin.symbol, account!, bank!);
+        onSubmit(
+          ref,
+          ref.read(amountProvider(null))!,
+          ref.read(bakongCoinProvider(null)).value!.currencyCode,
+          ref.read(accountProvider(null))!,
+          bank!,
+        );
       },
     );
   }

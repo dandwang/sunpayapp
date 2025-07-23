@@ -30,7 +30,6 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
             ),
             const SizedBox(height: 10),
             buildAccount(title: t.transfer.bakongAccount),
-            buildCoinSwitcher(),
             const SizedBox(height: 15),
             buildAmount(mode: TransferMode.bakongWallet),
             buildRemark(),
@@ -67,7 +66,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         final data = TransferPreview(
           user: account!,
           amount: amount!,
-          coin: coin.symbol,
+          coin: coin.valueOrNull?.currencyCode ?? '--',
         );
         context.pushNamed(AppRoute.transferConfirm.name, extra: data);
       },
