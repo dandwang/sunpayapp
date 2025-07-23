@@ -365,8 +365,14 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         status,
         bizNo,
         txNo,
-        OrderDetailItem(t.bill.paymentSymbol, symbol),
-        OrderDetailItem(t.bill.paymentAmount, amount),
+        if (bizType == BizType.merchantUpPay ||
+            bizType == BizType.merchantPayment) ...[
+          OrderDetailItem(t.bill.paymentSymbol, symbol),
+          OrderDetailItem(t.bill.paymentAmount, amount),
+        ] else ...[
+          OrderDetailItem(t.bill.receiveSymbol, symbol),
+          OrderDetailItem(t.bill.receiveAmount, amount),
+        ],
         reciprocalCompany,
         createdDate,
         completedDate,
