@@ -16,8 +16,8 @@ import '../widgets/inputs.dart';
 import '../widgets/sheets.dart';
 import '../widgets/text.dart';
 import 'pin_code_verify.dart';
+import 'set_pin_code.dart';
 import 'verification_code.dart';
-import 'verify_password.dart';
 
 enum VerifyPhoneNumberReason {
   changePhoneNumberVerifyOldPhoneNumber,
@@ -25,14 +25,18 @@ enum VerifyPhoneNumberReason {
   changePinCodeVerifyPhoneNumber;
 
   String get title => switch (this) {
-    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => t.phone.change,
-    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => t.phone.change,
+    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber =>
+      t.phone.change,
+    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber =>
+      t.phone.change,
     VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => t.pin.change,
   };
 
   String get description => switch (this) {
-    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => t.phone.current,
-    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => t.phone.anew,
+    VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber =>
+      t.phone.current,
+    VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber =>
+      t.phone.anew,
     VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => t.phone.self,
   };
 
@@ -168,11 +172,12 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                       ref.read(meProvider.notifier).logout();
                     }
                   case VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber:
-                    // changePinCode step 2: verify password
-                    context.pushNamed(
-                      AppRoute.verifyPassword.name,
-                      extra: VerifyPasswordReason.changePinCode,
-                    );
+                    // changePinCode step 2: set pin code
+                    final succeeded = await showPinCodeSetting(context);
+                    if (succeeded ?? false) {
+                      showToast(t.common.xxxSucceeded(xxx: t.pin.change));
+                      ref.context.goNamed(AppRoute.home.name);
+                    }
                 }
               },
             ),
