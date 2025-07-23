@@ -667,7 +667,7 @@
       "BAKONG_TRANSFER_PAY_FAIL": "转账失败",
       "BAKONG_TRANSFER_PAY_SUCCESS": "转账成功",
       "BAKONG_TRANSFER_TRANSFERRED": "已到账",
-      "BAKONG_TRANSFER_WAIT_PAY": "",
+      "BAKONG_TRANSFER_WAIT_PAY": "待支付",
       "TRANSFER_PAYING": "转账中",
       "TRANSFER_PAY_CANCEL": "支付取消",
       "TRANSFER_PAY_EXPIRE": "支付超时关闭",
