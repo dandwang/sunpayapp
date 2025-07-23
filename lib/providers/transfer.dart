@@ -3,7 +3,6 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../models/coin.dart';
 import '../models/transfer.dart';
 import '../providers/dio.dart';
 
@@ -199,7 +198,7 @@ class TransferEnabledSubmit extends _$TransferEnabledSubmit {
     final user = ref.watch(transferAccountProvider(initUser));
     final amount = ref.watch(transferAmountProvider(initAmount));
     final coin = switch (mode) {
-      TransferMode.lantonPay => ref.watch(selectedSunpayCoinProvider(coin: initCoin)),
+      TransferMode.lantonPay => ref.watch(selectedLantonPayCoinProvider(coin: initCoin)),
       _ => ref.watch(selectedBakongCoinProvider(initCoin)),
     };
     if (user == null) {
