@@ -623,6 +623,7 @@
     "account": "账户",
     "addToFavorite": "添加到收藏",
     "amount": "转账金额",
+    "appAccount": "SunPay 账户",
     "bakongAccount": "Bakong 账户",
     "bakongBank": "Bakong 银行",
     "bakongWallet": "Bakong 钱包",
@@ -678,12 +679,11 @@
       "TRANSFER_WAIT_PAY": "待支付"
     },
     "status": "订单状态",
-    "sunpayAccount": "SunPay 账户",
     "toBakongBank": "转账至 Bakong 网络内任何一家银行",
     "toBakongBankHintText": "Bakong 汇款至本地银行",
     "toBakongWallet": "向任意 Bakong 账户转账",
-    "toSunpay": "向其他 Sunpay 客户转账",
-    "toSunpayHintText": "向其他 Sunpay 账号转账"
+    "toOthers": "向其他 Sunpay 客户转账",
+    "toOthersHintText": "向其他 Sunpay 账号转账"
   },
   "user": {
     "account": "账户ID",

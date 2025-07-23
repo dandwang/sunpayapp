@@ -623,6 +623,7 @@
     "account": "Account",
     "addToFavorite": "Add To Favorite",
     "amount": "Transfer Amount",
+    "appAccount": "Sunpay Account",
     "bakongAccount": "Bakong Account",
     "bakongBank": "Bakong Bank",
     "bakongWallet": "Bakong Wallet",
@@ -678,12 +679,11 @@
       "TRANSFER_WAIT_PAY": "Pending Payment"
     },
     "status": "Transaction status",
-    "sunpayAccount": "Sunpay Account",
     "toBakongBank": "Transfer to any bank in Bakong network",
     "toBakongBankHintText": "Bakong Transfer to Local Bank",
     "toBakongWallet": "Transfer money to any Bakong account",
-    "toSunpay": "Transfer money to other Sunpay customers",
-    "toSunpayHintText": "Transfer to other Sunpay Account"
+    "toOthers": "Transfer money to other Sunpay customers",
+    "toOthersHintText": "Transfer to other Sunpay Account"
   },
   "user": {
     "account": "Account ID",

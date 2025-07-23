@@ -35,7 +35,7 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
           children: [
             buildHeader(
               assetName: 'transfer_sunpay.png', 
-              title: t.transfer.toSunpayHintText,
+              title: t.transfer.toOthersHintText,
             ),
             const SizedBox(height: 10,),
             buildAccount(

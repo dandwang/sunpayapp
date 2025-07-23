@@ -44,8 +44,8 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
         children: [
           _Tile(
             assetName: 'transfer_sunpay.png',
-            title: t.transfer.sunpayAccount,
-            subtitle: t.transfer.toSunpay,
+            title: t.transfer.appAccount,
+            subtitle: t.transfer.toOthers,
             onTap: () async {
               final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
