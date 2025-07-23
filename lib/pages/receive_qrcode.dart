@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sunpay/providers/transfer.dart';
 
 import '../common/utils/file.dart';
 import '../extensions/object.dart';
@@ -25,6 +24,7 @@ import '../widgets/sheets.dart';
 import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
+import '../providers/transfer.dart';
 
 const _receiveQrcode = ReceiveQrcode.bakong;
 final _coinProvider = selectedCoinProvider(SelectedCoinClan.receiveQrcode);
