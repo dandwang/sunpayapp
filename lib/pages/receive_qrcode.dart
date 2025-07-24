@@ -241,11 +241,11 @@ class _CoinAmountButtons extends ConsumerWidget {
   const _CoinAmountButtons();
 
   onCoinPick(WidgetRef ref) async {
-    var coins = ref.read(getTransferConfigProvider).unwrapPrevious().valueOrNull;
+    var coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).unwrapPrevious().valueOrNull;
     if (coins == null) {
       try {
         EasyLoading.show(maskType: EasyLoadingMaskType.clear);
-        coins = await ref.refresh(getTransferConfigProvider.future);
+        coins = await ref.refresh(getBakongTransferConfigProvider('TRANSFER_WALLET').future);
         EasyLoading.dismiss();
       } catch (e) {
         EasyLoading.showError('$e');
@@ -273,7 +273,7 @@ class _CoinAmountButtons extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(_coinProvider)!;
     ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol, payType: 0,));
-    ref.watch(getTransferConfigProvider);
+    ref.watch(getBakongTransferConfigProvider('TRANSFER_WALLET'));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 48),
       child: Row(
