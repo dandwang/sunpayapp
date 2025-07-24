@@ -72,6 +72,7 @@ import 'values.dart';
 part 'router.g.dart';
 
 var _homeCount = 0;
+GoRouterState? _lastState;
 
 @riverpod
 GoRouter router(Ref ref) {
@@ -193,7 +194,7 @@ GoRouter router(Ref ref) {
         }
         _homeCount++;
       }
-
+      _lastState = state;
       return redirectedUri?.toString();
     },
   );
@@ -241,8 +242,7 @@ Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
   } finally {
     hideLoading();
   }
-  // stay in current page
-  return null;
+  return _lastState?.uri ?? Uri(path: '/${AppRoute.home.name}');
 }
 
 class _CenterButton extends ConsumerWidget {
