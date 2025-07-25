@@ -1,8 +1,8 @@
-import 'package:lanton/providers/transfer.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/coin.dart';
 import '../utils/logger.dart';
+import '../providers/transfer.dart';
 
 part 'coin.g.dart';
 
