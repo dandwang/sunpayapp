@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/providers/apis.dart';
 
 import '../extensions/transfer_mixin.dart';
 import '../i18n/strings.g.dart';
@@ -11,6 +10,7 @@ import '../models/transfer.dart';
 import '../providers/transfer.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
+import '../providers/apis.dart';
 
 
 class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
