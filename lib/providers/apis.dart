@@ -586,3 +586,19 @@ Future<String> apiAuthorizeApp(
 extension on Response {
   dynamic get apiData => data['data'];
 }
+
+/// 查询用户转账额度
+/// 
+/// [bizType] TRANSFER_WALLET | TRANSFER | TRANSFER_BANK
+@riverpod
+Future<String> apiGetAmountRemains(Ref ref, {
+  required String bizType,
+  required String coin
+}) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/mini/transfer/getRemainDailyAmount',
+    data: {'bizType': bizType, 'currency': coin,},
+  );
+  return response.apiData['remainAmount'];
+}

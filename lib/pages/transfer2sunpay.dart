@@ -1,6 +1,9 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/providers/apis.dart';
 
 import '../extensions/transfer_mixin.dart';
 import '../i18n/strings.g.dart';
@@ -72,6 +75,30 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
   final String? initAmount;
   final String? initCoin;
 
+  onSubmitted(WidgetRef ref) async {
+    try {
+      ref.read(loadingProvider.notifier).set(true);
+      final coin = ref.read(lantonPayCoinProvider(initCoin)).value!.currencyCode;
+      final amount = ref.read(amountProvider(initAmount))!;
+      final remainAmount = await ref.read(apiGetAmountRemainsProvider(bizType: 'TRANSFER', coin: coin).future);
+      if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
+        throw t.transfer.amountRemain(amount: '$remainAmount $coin');
+      }
+      ref.read(loadingProvider.notifier).set(false);
+      final data = TransferPreview(
+        user: ref.read(accountProvider(initAccount))!,
+        amount: amount,
+        coin: coin,
+        fees: ref.read(feeProvider),
+        remark: ref.read(remarkProvider),
+      );
+      ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
+    } catch (e) {
+      EasyLoading.showToast('$e');
+      ref.read(loadingProvider.notifier).set(false);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final enabled = ref.watch(
@@ -82,7 +109,10 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         TransferMode.sunpay,
       ),
     );
-    final state = enabled ? ButtonState.enabled : ButtonState.disabled;
+    final loading = ref.watch(loadingProvider);
+    final state = loading 
+      ? ButtonState.loading
+      : enabled ? ButtonState.enabled : ButtonState.disabled;
     return StateButton(
       label: t.transfer.self, 
       state: state,

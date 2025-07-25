@@ -1,6 +1,7 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -99,6 +100,10 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
   ) async {
     try {
       ref.read(loadingProvider.notifier).set(true);
+      final remainAmount = await ref.read(apiGetAmountRemainsProvider(bizType: 'TRANSFER_BANK', coin: coin).future);
+      if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
+        throw t.transfer.amountRemain(amount: '$remainAmount $coin');
+      }
       final balance = await ref.read(apiGetBalanceProvider(coin).future);
       ref.read(loadingProvider.notifier).set(false);
       if (Decimal.parse(amount) > Decimal.parse(balance)) {
@@ -115,7 +120,8 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         remark: ref.read(remarkProvider),
       );
       ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
-    } catch (_) {
+    } catch (e) {
+      EasyLoading.showToast('$e');
       ref.read(loadingProvider.notifier).set(false);
     }
   }
