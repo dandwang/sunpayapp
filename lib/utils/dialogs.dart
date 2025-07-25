@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../i18n/strings.g.dart';
+import '../pages/kyc.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/text.dart';
 import 'colors.dart';
@@ -29,6 +30,7 @@ Future<bool?> showAppDialog({
           Navigator.of(context).pop(true);
         }
       }
+
       return AlertDialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -71,4 +73,16 @@ Future<bool?> showAppDialog({
       );
     },
   );
+}
+
+Future<void> showGoKycDialog(BuildContext context) async {
+  final confirmed = await showAppDialog(
+    context: context,
+    titleText: t.common.tips,
+    contentText: t.kyc.tipsRequired,
+    confirmButtonText: t.kyc.go,
+  );
+  if (confirmed ?? false) {
+    showKycAuth(context);
+  }
 }

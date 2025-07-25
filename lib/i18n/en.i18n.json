@@ -456,6 +456,7 @@
     },
     "statusText": "Verification Status",
     "takePhoto": "Take Photo",
+    "tipsRequired": "",
     "title": "KYC Audit",
     "uploadIdFrontHintText": "Upload or Take Front Side of ID Card",
     "uploadIdRearHintText": "Upload or Take Back Side of ID Card",
