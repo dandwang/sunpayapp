@@ -95,6 +95,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       title: appName,
       locale: TranslationProvider.of(context).flutterLocale,
       localizationsDelegates: const [
