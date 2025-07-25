@@ -8,8 +8,10 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
+import '../utils/dialogs.dart';
 import '../utils/logger.dart';
 import '../utils/overlays.dart';
+import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
@@ -179,7 +181,14 @@ class _ScanPageState extends ConsumerState<ScanPage> {
     try {
       _processing = true;
       final permission = ref.read(apiGetPermissionsProvider).valueOrNull;
-      if (permission != null && !permission.bakongEgress) {
+      final me = ref.read(meProvider).valueOrNull;
+      final isReady = checkIfUserPermissionReady(me, permission);
+      if (!isReady) return;
+      if (!me!.isKYCed) {
+        showGoKycDialog(context);
+        return;
+      }
+      if (!permission!.bakongEgress) {
         showToast(t.finance.unavailableFunction);
         return;
       }
@@ -191,8 +200,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final payee = await ref.read(
         apiParseQrcodeProvider(qrcode: qrcode).future,
       );
-      final me = ref.read(meProvider).valueOrNull;
-      if (me?.account == payee.account) {
+      if (me.account == payee.account) {
         showToast(t.scanQrcode.dontPayForMyself);
         return;
       }

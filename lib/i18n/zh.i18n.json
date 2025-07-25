@@ -456,6 +456,7 @@
     },
     "statusText": "认证状态",
     "takePhoto": "拍照",
+    "tipsRequired": "请完成KYC认证后，才可使用此功能",
     "title": "实名认证",
     "uploadIdFrontHintText": "上传或拍摄身份证正面",
     "uploadIdRearHintText": "上传或拍摄身份证反面",

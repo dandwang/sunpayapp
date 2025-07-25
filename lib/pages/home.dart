@@ -223,6 +223,10 @@ class _MainButtons extends ConsumerWidget {
             onPressed: () async {
               final isReady = checkIfUserPermissionReady(me, permissions);
               if (!isReady) return;
+              if (!me!.isKYCed) {
+                showGoKycDialog(context);
+                return;
+              }
               if (!permissions!.bakongIngress) {
                 showAppDialog(
                   context: context,
