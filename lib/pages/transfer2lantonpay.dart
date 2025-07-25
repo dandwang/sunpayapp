@@ -116,19 +116,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     return StateButton(
       label: t.transfer.self, 
       state: state,
-      onPressed: () {
-        final data = TransferPreview(
-          user: ref.read(accountProvider(initAccount))!, 
-          amount: ref.read(amountProvider(initAmount))!, 
-          coin: ref.read(lantonPayCoinProvider(initCoin)).value!.currencyCode,
-          fees: ref.read(feeProvider),
-          remark: ref.read(remarkProvider)
-        );
-        context.pushNamed(
-          AppRoute.transferConfirm.name, 
-          extra: data,
-        );
-      },
+      onPressed: () => onSubmitted(ref),
     );
   }
 }
