@@ -1,6 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../extensions/string.dart';
@@ -281,11 +282,27 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         label: t.finance.payNow,
         state: buttonState,
         onPressed: () async {
-          final pinCode = await showPinCodeVerify(ref);
-          if (pinCode == null) return;
           final symbol = coin.value.symbol;
           final amount = ref.read(amountProvider);
           final remark = ref.read(remarkProvider);
+          try {
+            EasyLoading.show(maskType: EasyLoadingMaskType.clear);
+            final remainAmount = await ref.read(
+              apiGetAmountRemainsProvider(
+                bizType: 'TRANSFER_WALLET',
+                coin: symbol,
+              ).future,
+            );
+            if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
+              throw t.transfer.amountRemain(amount: '$remainAmount $coin');
+            }
+            EasyLoading.dismiss();
+          } catch (e) {
+            EasyLoading.showToast('$e');
+            return;
+          }
+          final pinCode = await showPinCodeVerify(ref);
+          if (pinCode == null) return;
           BakongOrder? order;
           await showPaymentProcess(
             context: context,

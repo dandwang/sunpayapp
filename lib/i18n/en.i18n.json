@@ -624,6 +624,7 @@
     "account": "Account",
     "addToFavorite": "Add To Favorite",
     "amount": "Transfer Amount",
+    "amountRemain": "xxx $amount",
     "appAccount": "LantonPay Account",
     "bakongAccount": "Bakong Account",
     "bakongBank": "Bakong Bank",

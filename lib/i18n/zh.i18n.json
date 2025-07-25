@@ -624,6 +624,7 @@
     "account": "账户",
     "addToFavorite": "添加到收藏",
     "amount": "转账金额",
+    "amountRemain": "额度不足，剩余额度为 $amount",
     "appAccount": "LantonPay 账户",
     "bakongAccount": "Bakong 账户",
     "bakongBank": "Bakong 银行",
