@@ -1,6 +1,6 @@
 import 'package:barcode_widget/barcode_widget.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -39,26 +39,43 @@ class ReceiveQrcodePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hidden = ref.watch(_viewHiddenProvider);
+    final coins = ref.watch(getBakongTransferConfigProvider('TRANSFER_WALLET'));
+    final contentView = switch (coins) {
+      AsyncValue(isLoading: true) => const Center(child: CupertinoActivityIndicator(),),
+      AsyncData(:final value) when value.isNotEmpty => Visibility.maintain(
+        visible: !hidden,
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Text(t.receiveQrcode.hint, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            const _Qrcode(margin: EdgeInsets.symmetric(horizontal: 44)),
+            const SizedBox(height: 16),
+            const _ReceiveTo(),
+            const SizedBox(height: 16),
+            const _CoinAmountButtons(),
+            const SizedBox(height: 16),
+            const _DownloadShareButtons(),
+          ],
+        ),
+      ),
+      AsyncValue(:final error) => Column(
+        children: [
+          Text('$error', style: const TextStyle(color: AppColors.grey8F),),
+          FilledButton.icon(
+            onPressed: () {
+              ref.invalidate(getBakongTransferConfigProvider);
+            },
+            label: Text(t.common.reload),
+            icon: const Icon(Icons.refresh),
+          )
+        ],
+      ),
+    };
     return Scaffold(
       appBar: AppBar(title: Image.asset('assets/receive_title.png')),
       body: SafeArea(
-        child: Visibility.maintain(
-          visible: !hidden,
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              Text(t.receiveQrcode.hint, textAlign: TextAlign.center),
-              const SizedBox(height: 16),
-              const _Qrcode(margin: EdgeInsets.symmetric(horizontal: 44)),
-              const SizedBox(height: 16),
-              const _ReceiveTo(),
-              const SizedBox(height: 16),
-              const _CoinAmountButtons(),
-              const SizedBox(height: 16),
-              const _DownloadShareButtons(),
-            ],
-          ),
-        ),
+        child: contentView
       ),
     );
   }
@@ -241,24 +258,14 @@ class _CoinAmountButtons extends ConsumerWidget {
   const _CoinAmountButtons();
 
   onCoinPick(WidgetRef ref) async {
-    var coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).unwrapPrevious().valueOrNull;
-    if (coins == null) {
-      try {
-        EasyLoading.show(maskType: EasyLoadingMaskType.clear);
-        coins = await ref.refresh(getBakongTransferConfigProvider('TRANSFER_WALLET').future);
-        EasyLoading.dismiss();
-      } catch (e) {
-        EasyLoading.showError('$e');
-      }
-    }
-    coins ??= [];
+    final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).unwrapPrevious().valueOrNull!;
     final coin = ref.read(_coinProvider);
     final selectedCoin = await showAppSheet<String?>(
       ref.context, 
       builder: (_) {
         return ListTileSheet(
           title: t.transfer.pickCoin,
-          items: coins!.map((e) => e.currencyCode).toList(),
+          items: coins.map((e) => e.currencyCode).toList(),
           selectedItem: coin?.symbol,
         );
       }
@@ -272,8 +279,6 @@ class _CoinAmountButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(_coinProvider)!;
-    ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol, payType: 0,));
-    ref.watch(getBakongTransferConfigProvider('TRANSFER_WALLET'));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 48),
       child: Row(
