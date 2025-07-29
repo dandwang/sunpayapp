@@ -85,7 +85,7 @@ GoRouter router(Ref ref) {
     navigatorKey: rootNavigatorKey,
     initialLocation:
         accessToken == null
-            ? '/${AppRoute.login.name}'
+            ? '/'
             : '/${AppRoute.home.name}',
     routes: [
       _signRoute,
@@ -182,8 +182,7 @@ GoRouter router(Ref ref) {
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = await _handleDeepLink(ref, state.uri);
-      }
-
+      } 
       final location = state.matchedLocation;
       if (location == '/${AppRoute.home.name}') {
         if (_homeCount != 0) {
@@ -205,7 +204,7 @@ Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
   if (accessToken == null) {
     // user is not logged in, redirect to login page with reason
     return Uri(
-      path: '/${AppRoute.login.name}',
+      path: '/',
       queryParameters: {
         AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
       },
@@ -217,7 +216,7 @@ Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
     if (!me.isRegisteredUser) {
       // user is not logged in, redirect to login page with reason
       return Uri(
-        path: '/${AppRoute.login.name}',
+        path: '/',
         queryParameters: {
           AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
         },
@@ -242,7 +241,7 @@ Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
   } finally {
     hideLoading();
   }
-  return _lastState?.uri ?? Uri(path: '/${AppRoute.home.name}');
+  return _lastState?.uri;
 }
 
 class _CenterButton extends ConsumerWidget {
@@ -557,7 +556,8 @@ List<StatefulShellBranch> _branches = [
 
 GoRoute _signRoute = GoRoute(
   name: AppRoute.login.name,
-  path: '/${AppRoute.login.name}',
+  path: '/',
+  // path: '/${AppRoute.login.name}',
   builder: (context, state) {
     final reason =
         state.uri.queryParameters[AppRouteQueryParameter.reason.name];
