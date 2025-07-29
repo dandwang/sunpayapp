@@ -8,7 +8,6 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
-import '../utils/dialogs.dart';
 import '../utils/logger.dart';
 import '../utils/overlays.dart';
 import '../utils/permissions.dart';
