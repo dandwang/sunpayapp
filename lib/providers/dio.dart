@@ -16,8 +16,6 @@ final _apiBaseURL = switch (const String.fromEnvironment('ENV')) {
   'prod' => '',
   'uat' => 'https://sunpay-api.nppuat.com/app/wallet-app/',
   _ => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
-  // only for debug on sunpay project
-  // _ => 'https://dev-lantonpay-api.paiops.com/app/wallet-app/'
 };
 
 @riverpod
