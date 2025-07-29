@@ -1,5 +1,5 @@
 const appName = 'SunPay';
-const appPackageName = 'com.newsunpay.app';
+const appPackageName = 'net.sunpay.plc';
 const appUriScheme = 'sunpay';
 
 const paipayPackageName = 'com.newpaipay.app';
