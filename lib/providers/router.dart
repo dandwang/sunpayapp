@@ -83,10 +83,7 @@ GoRouter router(Ref ref) {
   return GoRouter(
     // debugLogDiagnostics: kDebugMode,
     navigatorKey: rootNavigatorKey,
-    initialLocation:
-        accessToken == null
-            ? '/'
-            : '/${AppRoute.home.name}',
+    initialLocation: accessToken == null ? '/' : '/${AppRoute.home.name}',
     routes: [
       _signRoute,
       GoRoute(
@@ -182,7 +179,7 @@ GoRouter router(Ref ref) {
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = await _handleDeepLink(ref, state.uri);
-      } 
+      }
       final location = state.matchedLocation;
       if (location == '/${AppRoute.home.name}') {
         if (_homeCount != 0) {
@@ -255,6 +252,10 @@ class _CenterButton extends ConsumerWidget {
       onPressed: () async {
         final isReady = checkIfUserPermissionReady(me, permissions);
         if (!isReady) return;
+        if (!me!.isKYCed) {
+          showGoKycDialog(context);
+          return;
+        }
         if (!permissions!.bakongEgress) {
           showAppDialog(
             context: context,
@@ -573,7 +574,6 @@ List<StatefulShellBranch> _branches = [
 GoRoute _signRoute = GoRoute(
   name: AppRoute.login.name,
   path: '/',
-  // path: '/${AppRoute.login.name}',
   builder: (context, state) {
     final reason =
         state.uri.queryParameters[AppRouteQueryParameter.reason.name];
