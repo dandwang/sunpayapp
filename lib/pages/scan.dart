@@ -184,10 +184,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final me = ref.read(meProvider).valueOrNull;
       final isReady = checkIfUserPermissionReady(me, permission);
       if (!isReady) return;
-      if (!me!.isKYCed) {
-        showGoKycDialog(context);
-        return;
-      }
       if (!permission!.bakongEgress) {
         showToast(t.finance.unavailableFunction);
         return;
@@ -200,7 +196,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final payee = await ref.read(
         apiParseQrcodeProvider(qrcode: qrcode).future,
       );
-      if (me.account == payee.account) {
+      if (me!.account == payee.account) {
         showToast(t.scanQrcode.dontPayForMyself);
         return;
       }
