@@ -80,20 +80,26 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       appBar: AppBar(
         title: Image.asset('assets/scan2pay_title.png'),
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            const SizedBox(height: 8),
-            _payee(),
-            const SizedBox(height: 20,),
-            _amount(),
-            limitView,
-            _payer(),
-            if (disabled)
-              _keyboard(),
-          ],
+      body: GestureDetector(
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: SafeArea(
+          child: Column(
+            children: [
+              const SizedBox(height: 8),
+              _payee(),
+              const SizedBox(height: 20,),
+              _amount(),
+              limitView,
+              _payer(),
+              if (disabled)
+                _keyboard(),
+            ],
+          ),
         ),
       ),
+      resizeToAvoidBottomInset: false,
       bottomNavigationBar: _SubmitButton(
         coin: _selectedCoinNotifier,
         account: widget.payee.account,
