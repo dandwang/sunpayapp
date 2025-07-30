@@ -180,7 +180,7 @@ class TransferPaymentResult extends PaymentResult {
         OrderDetailItem(t.transfer.debitAmount, '$amount $coin'),
         OrderDetailItem(
           t.transfer.dateTime,
-          dateTime!.formatted(week: false),
+          dateTime!.ymdhm,
         ),
         OrderDetailItem(t.transfer.remark, remark ?? '--'),
       ],
@@ -355,7 +355,7 @@ class ScanToPayResult extends PaymentResult {
         OrderDetailItem(t.transfer.debitAmount, '$amount $coin'),
         OrderDetailItem(
           t.transfer.dateTime,
-          dateTime!.formatted(week: false),
+          dateTime!.ymdhm,
         ),
         OrderDetailItem(t.transfer.remark, remark ?? '--'),
       ],
