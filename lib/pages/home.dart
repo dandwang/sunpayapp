@@ -269,6 +269,15 @@ class _MainButtons extends ConsumerWidget {
             spacing: _spacing,
             onPressed: () async {
               showToast(t.common.comingSoon);
+              // const qrcode =
+              //     '00020101021129400013khqr_uat@sunb01099491001100206Sunpay5204599953038405802KH5915855-138966800006010PHNOM PENH62290302PX0719195045379951984230699170013175385959205663043FFE';
+              // final payee = await ref.read(
+              //   apiParseQrcodeProvider(qrcode: qrcode).future,
+              // );
+              // context.pushReplacementNamed(
+              //   AppRoute.scanToPay.name,
+              //   extra: (qrcode, payee),
+              // );
             },
           ),
         ],

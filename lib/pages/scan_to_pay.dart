@@ -37,7 +37,8 @@ class ScanToPayPage extends ConsumerStatefulWidget {
 }
 
 mixin _Providers {
-  StringValueProvider get amountProvider => stringValueProvider(StringValueClan.scanQrcodeAmount);
+  StringValueProvider get amountProvider =>
+      stringValueProvider(StringValueClan.scanQrcodeAmount);
   InputProvider get remarkProvider => inputProvider(InputClan.remark);
 }
 
@@ -61,9 +62,12 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
 
   @override
   Widget build(BuildContext context) {
-    final disabled = widget.payee.amount == null || widget.payee.amount!.isEmpty;
+    final disabled =
+        widget.payee.amount == null || widget.payee.amount!.isEmpty;
     final coin = _selectedCoinNotifier.value.symbol;
-    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin, payType: 1,),);
+    final limits = ref.watch(
+      apiBakongQrcodeAmountLimitProvider(coin: coin, payType: 1),
+    );
     final limitView = switch (limits) {
       AsyncData(:final value) => SizedBox(
         height: 20,
@@ -72,9 +76,9 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
             '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} $coin',
             style: const TextStyle(color: AppColors.primary),
           ),
-        )
+        ),
       ),
-      _ => const SizedBox(height: 20,),
+      _ => const SizedBox(height: 20),
     };
     return Scaffold(
       appBar: AppBar(
@@ -115,6 +119,9 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
         leading: UriImage(widget.payee.bankIcon, size: 48),
         title: Text(widget.payee.bakongAccount),
         subtitle: Text(widget.payee.bank),
+        // hardcode for audit
+        trailing:
+            widget.payee.account == '949100110' ? const Text('商户ABC') : null,
       ),
     );
   }
@@ -248,7 +255,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   _SubmitButton({
     required this.coin,
     required this.account,
-    required this.qrCode
+    required this.qrCode,
   });
   final ValueNotifier<Coin> coin;
   final String account;
@@ -262,7 +269,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.value.symbol, payType: 1,),);
+    final limits = ref.watch(
+      apiBakongQrcodeAmountLimitProvider(coin: coin.value.symbol, payType: 1),
+    );
     var buttonState = switch (limits) {
       AsyncData() => ButtonState.enabled,
       AsyncLoading() => ButtonState.disabled,
@@ -273,9 +282,10 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       buttonState = ButtonState.disabled;
     } else {
       buttonState = switch (limits) {
-        AsyncData(:final value) => isAvailable(value, amount)
-          ? ButtonState.disabled
-          : ButtonState.enabled,
+        AsyncData(:final value) =>
+          isAvailable(value, amount)
+              ? ButtonState.disabled
+              : ButtonState.enabled,
         AsyncLoading() => ButtonState.disabled,
         _ => ButtonState.enabled,
       };
@@ -319,7 +329,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
                     symbol: symbol,
                     amount: amount,
                     qrcode: qrCode,
-                    remark: remark
+                    remark: remark,
                   ).future,
                 );
                 // sign order
@@ -334,7 +344,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
                     clientSign: signature,
                   ).future,
                 );
-                final result = await ref.read(getScanToPayOrderProvider(order!.bakongNo).future);
+                final result = await ref.read(
+                  getScanToPayOrderProvider(order!.bakongNo).future,
+                );
                 return result;
               } catch (e) {
                 showErrorToast(e);
