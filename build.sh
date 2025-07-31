@@ -6,7 +6,7 @@ ENV=${2:-dev}
 
 # 输入有效性验证
 if [[ $# -lt 1 || $# -gt 2 ]] || \
-   ! [[ "$TYPE" =~ ^(ipa|apk)$ ]] || \
+   ! [[ "$TYPE" =~ ^(ipa|apk|aab)$ ]] || \
    ! [[ "$ENV" =~ ^(dev|uat|prod)$ ]]; then
     echo "❌ 参数错误"
     echo "用法: $0 <类型> [环境]"
@@ -43,10 +43,16 @@ case $TYPE in
         mv $BUILD_DIR/sunpay.ipa $BUILD_DIR/$APP_NAME-$ENV.ipa
         ;;
     apk)
-        echo "\n📱 执行Android构建流程"
+        echo "\n📱 执行 Android apk 构建流程"
         BUILD_DIR="build/app/outputs/apk/release"
         flutter build apk --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
         mv $BUILD_DIR/app-release.apk $BUILD_DIR/$APP_NAME-$ENV.apk
+        ;;
+    aab)
+        echo "\n📱 执行 Android aab 构建流程"
+        BUILD_DIR="build/app/outputs/bundle/release"
+        flutter build appbundle --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
+        mv $BUILD_DIR/app-release.aab $BUILD_DIR/$APP_NAME-$ENV.aab
         ;;
 esac
 
