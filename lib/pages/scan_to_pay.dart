@@ -299,7 +299,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               ).future,
             );
             if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
-              throw t.transfer.amountRemain(amount: '$remainAmount $coin');
+              throw t.transfer.amountRemain(amount: '$remainAmount $symbol');
             }
             EasyLoading.dismiss();
           } catch (e) {
