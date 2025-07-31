@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
@@ -269,15 +270,17 @@ class _MainButtons extends ConsumerWidget {
             spacing: _spacing,
             onPressed: () async {
               showToast(t.common.comingSoon);
-              // const qrcode =
-              //     '00020101021129400013khqr_uat@sunb01099491001100206Sunpay5204599953038405802KH5915855-138966800006010PHNOM PENH62290302PX0719195045379951984230699170013175385959205663043FFE';
-              // final payee = await ref.read(
-              //   apiParseQrcodeProvider(qrcode: qrcode).future,
-              // );
-              // context.pushReplacementNamed(
-              //   AppRoute.scanToPay.name,
-              //   extra: (qrcode, payee),
-              // );
+              if (kDebugMode) {
+                // const qrcode =
+                //     '00020101021130400013khqr_uat@sunb01099491001100206Sunpay5204599953038405802KH5905商户ABC6010Phnom Penh62470214855138966800000302PX0719195078996504222925099170013175393954625363041767';
+                // final payee = await ref.read(
+                //   apiParseQrcodeProvider(qrcode: qrcode).future,
+                // );
+                // context.pushReplacementNamed(
+                //   AppRoute.scanToPay.name,
+                //   extra: (qrcode, payee),
+                // );
+              }
             },
           ),
         ],

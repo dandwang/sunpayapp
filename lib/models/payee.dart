@@ -10,7 +10,7 @@ abstract class Payee with _$Payee {
   const Payee._();
 
   const factory Payee({
-    @JsonKey(name: 'accountInformation') required String account,
+    @JsonKey(name: 'accountInformation') String? account,
     @JsonKey(name: 'bakongAccountID') required String bakongAccount,
     @JsonKey(name: 'acquiringBank') required String bank,
     String? bankIcon,

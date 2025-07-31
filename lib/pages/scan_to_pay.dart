@@ -103,7 +103,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       ),
       floatingActionButton: _SubmitButton(
         coin: _selectedCoinNotifier,
-        account: widget.payee.account,
+        account: widget.payee.account ?? User.noAccount,
         qrCode: widget.qrcode,
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -117,9 +117,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
         leading: UriImage(widget.payee.bankIcon, size: 48),
         title: Text(widget.payee.bakongAccount),
         subtitle: Text(widget.payee.bank),
-        // hardcode for audit
-        trailing:
-            widget.payee.account == '949100110' ? const Text('商户ABC') : null,
+        trailing: Text(widget.payee.merchantName),
       ),
     );
   }
