@@ -3,6 +3,7 @@
 # 参数校验框架
 TYPE=${1:-}
 ENV=${2:-dev}
+DATE=$(date +"%Y-%m-%d %H:%M:%S")
 
 # 输入有效性验证
 if [[ $# -lt 1 || $# -gt 2 ]] || \
@@ -52,5 +53,5 @@ case $TYPE in
 esac
 
 echo "Output: $BUILD_DIR/"
-echo "\n✅ 构建流程完成！"
+echo "\n✅ 构建完成！$DATE"
 exit 0
