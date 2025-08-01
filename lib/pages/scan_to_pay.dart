@@ -66,7 +66,11 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
         widget.payee.amount == null || widget.payee.amount!.isEmpty;
     final coin = _selectedCoinNotifier.value.symbol;
     final limits = ref.watch(
-      apiBakongQrcodeAmountLimitProvider(coin: coin, payType: 1),
+      apiBakongQrcodeAmountLimitProvider(
+        coin: coin,
+        payType: 1,
+        transferType: 'TRANSFER_WALLET',
+      ),
     );
     final limitView = switch (limits) {
       AsyncData(:final value) => SizedBox(
@@ -260,7 +264,11 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final limits = ref.watch(
-      apiBakongQrcodeAmountLimitProvider(coin: coin.value.symbol, payType: 1),
+      apiBakongQrcodeAmountLimitProvider(
+        coin: coin.value.symbol,
+        payType: 1,
+        transferType: 'TRANSFER_WALLET',
+      ),
     );
     var buttonState = switch (limits) {
       AsyncData() => ButtonState.enabled,
