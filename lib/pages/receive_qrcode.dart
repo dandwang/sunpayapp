@@ -97,7 +97,13 @@ class _Qrcode extends ConsumerWidget {
         symbol: coin.symbol,
       ),
     );
-    final limits = ref.watch(apiBakongQrcodeAmountLimitProvider(coin: coin.symbol, payType: 0,));
+    final limits = ref.watch(
+      apiBakongQrcodeAmountLimitProvider(
+        coin: coin.symbol,
+        payType: 0,
+        transferType: 'TRANSFER_WALLET',
+      ),
+    );
     final limitView = switch (limits) {
       AsyncData(:final value) => SizedBox(
         height: 20,

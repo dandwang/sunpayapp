@@ -501,6 +501,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                             apiBakongQrcodeAmountLimitProvider(
                               coin: selectedCoin.symbol,
                               payType: 0,
+                              transferType: 'TRANSFER_WALLET'
                             ),
                           )
                           .valueOrNull;
