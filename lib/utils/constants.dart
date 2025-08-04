@@ -1,5 +1,5 @@
 const appName = 'LantonPay';
-const appPackageName = 'com.newlantonpay.app';
+const appPackageName = 'com.lantoncloud.lantonpay';
 const appUriScheme = 'lanton';
 
 const paipayPackageName = 'com.newpaipay.app';
