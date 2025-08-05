@@ -1,33 +1,56 @@
 import 'package:flutter/material.dart';
 
 class BoxWrapper extends StatelessWidget {
+  final Widget? label;
   final EdgeInsets? margin;
   final EdgeInsets? padding;
   final Color? backgroundColor;
   final Color borderColor;
   final double? borderRadius;
+  final double borderWidth;
   final Widget child;
 
   const BoxWrapper({
     super.key,
+    this.label,
     this.margin,
     this.padding,
     this.backgroundColor = Colors.white,
     this.borderColor = Colors.white,
     this.borderRadius = 6,
+    this.borderWidth = 0.5,
     required this.child,
   });
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: margin,
-    padding: padding,
-    decoration: BoxDecoration(
-      color: backgroundColor,
-      border: Border.all(color: borderColor, width: 0.5),
-      borderRadius:
-          borderRadius != null ? BorderRadius.circular(borderRadius!) : null,
-    ),
-    child: child,
-  );
+  Widget build(BuildContext context) {
+    final content = Container(
+      margin: margin,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        border: Border.all(color: borderColor, width: borderWidth),
+        borderRadius:
+            borderRadius != null ? BorderRadius.circular(borderRadius!) : null,
+      ),
+      child: child,
+    );
+    return label != null
+        ? Stack(
+          clipBehavior: Clip.none,
+          children: [
+            content,
+            Positioned(
+              left: 20,
+              top: -10,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                color: backgroundColor,
+                child: label,
+              ),
+            ),
+          ],
+        )
+        : content;
+  }
 }

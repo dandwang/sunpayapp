@@ -637,6 +637,13 @@
     "selectFromAlbum": "从相册选择",
     "takePhoto": "拍照"
   },
+  "thunes": {
+    "circlePay": "付",
+    "circleReceive": "收",
+    "confirmToTransfer": "确认转账",
+    "detail": "国际转账详情",
+    "self": "国际转账"
+  },
   "transfer": {
     "account": "账户",
     "addToFavorite": "添加到收藏",

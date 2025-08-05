@@ -49,6 +49,9 @@ enum AppRoute {
   phoneBill,
   waterBill,
   elecBill,
+  thunes,
+  thunesInputAmount,
+  thunesPreview,
 }
 
 enum AppRoutePathParameter {

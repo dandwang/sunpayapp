@@ -46,6 +46,8 @@ class InputText extends ConsumerStatefulWidget {
   final bool obscureText;
   final AutovalidateMode? autovalidateMode;
   final String? Function(String?)? validator;
+  final TextStyle? style;
+  final TextStyle? hintStyle;
 
   const InputText({
     super.key,
@@ -72,6 +74,8 @@ class InputText extends ConsumerStatefulWidget {
     this.obscureText = false,
     this.autovalidateMode,
     this.validator,
+    this.style,
+    this.hintStyle,
   });
 
   @override
@@ -137,6 +141,7 @@ class _InputWidgetState extends ConsumerState<InputText> {
         decoration: InputDecoration(
           isDense: widget.isDense,
           hintText: widget.hintText,
+          hintStyle: widget.hintStyle,
           errorText: widget.errorText,
           error: widget.error,
           prefixIcon: widget.prefixIcon,
@@ -173,6 +178,7 @@ class _InputWidgetState extends ConsumerState<InputText> {
         obscureText: widget.obscureText,
         autovalidateMode: widget.autovalidateMode,
         validator: widget.validator,
+        style: widget.style,
       ),
     );
   }

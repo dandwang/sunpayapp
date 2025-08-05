@@ -637,6 +637,13 @@
     "selectFromAlbum": "ជ្រើសរើសពីរូបភាព",
     "takePhoto": "ថតរូប"
   },
+  "thunes": {
+    "circlePay": "បង់",
+    "circleReceive": "ទទួល",
+    "confirmToTransfer": "",
+    "detail": "",
+    "self": ""
+  },
   "transfer": {
     "account": "គណនី",
     "addToFavorite": "បញ្ចូលទៅក្នុងបញ្ជីសម្គាល់",

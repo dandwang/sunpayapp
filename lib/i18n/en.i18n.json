@@ -637,6 +637,13 @@
     "selectFromAlbum": "Choose from Album",
     "takePhoto": "Take Photo"
   },
+  "thunes": {
+    "circlePay": "Pay",
+    "circleReceive": "Rec",
+    "confirmToTransfer": "",
+    "detail": "",
+    "self": ""
+  },
   "transfer": {
     "account": "Account",
     "addToFavorite": "Add To Favorite",

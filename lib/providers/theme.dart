@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -29,6 +30,7 @@ ThemeData theme(Ref ref) {
         fontSize: 18,
         fontWeight: FontWeight.bold,
       ),
+      systemOverlayStyle: SystemUiOverlayStyle.dark
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(

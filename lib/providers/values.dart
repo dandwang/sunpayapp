@@ -30,6 +30,14 @@ enum InputClan {
   changePinCode,
   wwps,
   wwpsAmount,
+  thunesPayeeFirstName,
+  thunesPayeeLastName,
+  thunesPayeeCreditCard,
+  thunesPayerFirstName,
+  thunesPayerLastName,
+  thunesPayerAddress,
+  thunesPayerIdCardNumber,
+  thunesAmount,
 }
 
 enum StringValueClan {
@@ -52,6 +60,7 @@ enum StringValueClan {
   countryCodeOnVerifyPhoneNumber,
   countryCodeOnVerifyOldPhoneNumber,
   countryCodeOnVerifyNewPhoneNumber,
+  countryCodeOnThunesPayer,
   nameError,
   passwordError,
   transferBank,

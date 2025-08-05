@@ -45,6 +45,9 @@ import '../pages/set_pin_code.dart';
 import '../pages/settings.dart';
 import '../pages/signin.dart';
 import '../pages/signup.dart';
+import '../pages/thunes.dart';
+import '../pages/thunes_input_amount.dart';
+import '../pages/thunes_preview.dart';
 import '../pages/transfer2bakong_bank.dart';
 import '../pages/transfer2bakong_wallet.dart';
 import '../pages/transfer2lantonpay.dart';
@@ -365,6 +368,28 @@ List<StatefulShellBranch> _branches = [
                 path: '/${AppRoute.kycCardImages.name}',
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const KycCardImagesPage(),
+              ),
+              GoRoute(
+                name: AppRoute.thunes.name,
+                path: '/${AppRoute.thunes.name}',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) => ThunesPage(),
+                routes: [
+                  GoRoute(
+                    name: AppRoute.thunesInputAmount.name,
+                    path: '/${AppRoute.thunesInputAmount.name}',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => ThunesInputAmountPage(),
+                    routes: [
+                      GoRoute(
+                        name: AppRoute.thunesPreview.name,
+                        path: '/${AppRoute.thunesPreview.name}',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (context, state) => const ThunesPreviewPage(),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
