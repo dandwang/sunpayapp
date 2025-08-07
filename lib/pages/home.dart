@@ -33,6 +33,8 @@ class HomePage extends ConsumerWidget {
       ref.invalidate(apiGetAssetsInfoProvider);
     });
     return Scaffold(
+      // WORKROUND: keep status bar style when poped from other pages
+      appBar: AppBar(toolbarHeight: 0),
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColors.primary,
