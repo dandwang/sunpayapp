@@ -3,31 +3,46 @@ import 'package:flutter/material.dart';
 class MultilinedText extends StatelessWidget {
   final String text;
   final TextStyle? style;
+  final TextAlign? textAlign;
 
-  const MultilinedText({required this.text, this.style, super.key});
+  const MultilinedText({
+    required this.text,
+    this.style,
+    this.textAlign,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final lines = text.trim().split('\n');
-    return lines.length > 1
+    final segments = text.trim().split('\n');
+    return segments.length > 1
         ? ListView(
           shrinkWrap: true,
-          children: [for (final line in lines) _OneLinedText(line, style)],
+          children: [
+            for (final segment in segments)
+              NextLineIndentedText(text: segment, style: style),
+          ],
         )
-        : Text(text, style: style, textAlign: TextAlign.center);
+        : Text(text, style: style, textAlign: textAlign);
   }
 }
 
-class _OneLinedText extends StatelessWidget {
+class NextLineIndentedText extends StatelessWidget {
   final String text;
   final TextStyle? style;
+  final TextAlign? textAlign;
 
-  const _OneLinedText(this.text, this.style);
+  const NextLineIndentedText({
+    required this.text,
+    this.style,
+    this.textAlign,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    // indent by "1", "2"... or "•"
-    final regExp = RegExp(r'^(\d+\.*|•)\s*(.*)\s*$');
+    // indent next line if the first line starts with "1 abc" or "2. abc" or "• abc" or "- abc"
+    final regExp = RegExp(r'^(\d+\.*|•|-)\s*(.*)\s*$');
     final match = regExp.firstMatch(text);
     if (match != null) {
       return Row(
@@ -35,11 +50,11 @@ class _OneLinedText extends StatelessWidget {
         children: [
           Text(match[1]!, style: style),
           const SizedBox(width: 4),
-          Expanded(child: Text(match[2]!, style: style)),
+          Expanded(child: Text(match[2]!, style: style, textAlign: textAlign)),
         ],
       );
     } else {
-      return Text(text, style: style);
+      return Text(text, style: style, textAlign: textAlign);
     }
   }
 }
