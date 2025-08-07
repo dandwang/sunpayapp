@@ -21,6 +21,7 @@ import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/overlays.dart';
 import '../widgets/sheets.dart';
+import '../widgets/texts.dart';
 import '../widgets/views.dart';
 
 /// 图片大小限制
@@ -200,7 +201,7 @@ class _KysStatus extends ConsumerWidget {
       spacing: 15,
       children: [
         contentView,
-        if (hintText != null) Text(hintText, style: textStyle),
+        if (hintText != null) MultilinedText(text: hintText, style: textStyle),
       ],
     );
   }
