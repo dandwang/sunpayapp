@@ -1,0 +1,16 @@
+// FaceID权限提示
+NSFaceIDUsageDescription = "为了使您的账号安全，我们需要访问您的面容ID";
+// 通讯录权限提示
+NSContactsUsageDescription = "为了使用您的联系人，我们需要访问您的通讯录";
+// 摄像头权限提示
+NSCameraUsageDescription = "为了使用您的设备扫描二维码或更新个人资料，我们需要访问您的相机";
+// 定位权限提示
+NSLocationAlwaysUsageDescription = "我们将在登录时获取您的定位信息，用于个人中心的账户安全中显示登录记录";
+// 定位权限提示
+NSLocationWhenInUseUsageDescription = "我们将在登录时获取您的定位信息，用于个人中心的账户安全中显示登录记录";
+// 定位权限提示
+NSLocationAlwaysAndWhenInUseUsageDescription = "我们将在登录时获取您的定位信息，用于个人中心的账户安全中显示登录记录";
+// 相册读取权限提示
+NSPhotoLibraryUsageDescription = "为了使用您的设备扫描二维码图片或更新个人资料，我们需要访问您的相册";
+// 相册写入权限提示
+NSPhotoLibraryAddUsageDescription = "为了将预览图片进行保存，我们需要访问您的相册";

@@ -1,0 +1,16 @@
+// FaceID权限提示
+NSFaceIDUsageDescription = "To keep your account secure, we need access to your Face ID";
+// 通讯录权限提示
+NSContactsUsageDescription = "In order to use your contacts, we need access to your address book";
+// 摄像头权限提示
+NSCameraUsageDescription = "In order to use your device to scan QR code or update your profile, we need access to your camera";
+// 定位权限提示
+NSLocationAlwaysUsageDescription = "We will obtain your location information when login and use it to display the login record in the account security of the personal center";
+// 定位权限提示
+NSLocationWhenInUseUsageDescription = "We will obtain your location information when login and use it to display the login record in the account security of the personal center";
+// 定位权限提示
+NSLocationAlwaysAndWhenInUseUsageDescription = "We will obtain your location information when login and use it to display the login record in the account security of the personal center";
+// 相册读取权限提示
+NSPhotoLibraryUsageDescription = "In order to use your device to scan QR code images or update your profile, we need to access your photo album";
+// 相册写入权限提示
+NSPhotoLibraryAddUsageDescription = "In order to save the preview image, we need to access your photo album";
