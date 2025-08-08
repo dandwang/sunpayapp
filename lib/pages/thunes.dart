@@ -26,13 +26,14 @@ InputProvider get _payerAddressProvider =>
     inputProvider(InputClan.thunesPayerAddress);
 InputProvider get _payerIdCardNumberProvider =>
     inputProvider(InputClan.thunesPayerIdCardNumber);
-StringValueProvider get _payerCountryCodeProvider =>
-    stringValueProvider(StringValueClan.countryCodeOnThunesPayer);
 
 class ThunesPage extends ConsumerWidget {
   final _saveAsRecentContactNotifier = ValueNotifier(false);
+  final _selectedCountryNotifier = ValueNotifier(
+    CountryCode(name: t.thunes.china, code: '86'),
+  );
 
-   ThunesPage({super.key});
+  ThunesPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,17 +43,13 @@ class ThunesPage extends ConsumerWidget {
     ref.watch(_payerLastNameProvider);
     ref.watch(_payerAddressProvider);
     ref.watch(_payerIdCardNumberProvider);
-    final payerCountryCode = ref.watch(_payerCountryCodeProvider);
 
     const height = 58.0;
     const padding = EdgeInsets.symmetric(horizontal: 16);
 
     return AppScaffold(
       appBar: AppBar(
-        title: Text(
-          t.thunes.self,
-          style: const TextStyle(color: Colors.white),
-        ),
+        title: Text(t.thunes.self, style: const TextStyle(color: Colors.white)),
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
         systemOverlayStyle: SystemUiOverlayStyle.light,
@@ -185,9 +182,7 @@ class ThunesPage extends ConsumerWidget {
                         label: _label('姓'),
                         borderRadius: _borderRadius,
                         borderColor: _borderColor,
-                        child: InputText(
-                          inputProvider: _payeeLastNameProvider,
-                        ),
+                        child: InputText(inputProvider: _payeeLastNameProvider),
                       ),
                     ),
                   ),
@@ -225,7 +220,8 @@ class ThunesPage extends ConsumerWidget {
                     alignment: Alignment.centerRight,
                     child: InkWell(
                       onTap: () {
-                        _saveAsRecentContactNotifier.value = !saveAsRecentContact;
+                        _saveAsRecentContactNotifier.value =
+                            !saveAsRecentContact;
                       },
                       child: Container(
                         margin: const EdgeInsets.only(right: 16),
@@ -261,7 +257,7 @@ class ThunesPage extends ConsumerWidget {
                       ),
                     ),
                   );
-                }
+                },
               ),
               const SizedBox(height: 16),
               _divider,
@@ -300,37 +296,43 @@ class ThunesPage extends ConsumerWidget {
                 ),
               ),
               _spacing,
-              Padding(
-                padding: padding,
-                child: BoxWrapper(
-                  borderRadius: _borderRadius,
-                  borderColor: _borderColor,
-                  label: _label('国籍'),
-                  child: CupertinoButton(
-                    minSize: height,
-                    onPressed: () async {
-                      final country = await showCountryPicker(
-                        context: ref.context,
-                        selectedCountry: payerCountryCode,
-                      );
-                      if (country != null) {
-                        ref
-                            .read(_payerCountryCodeProvider.notifier)
-                            .set(country.code);
-                      }
-                    },
-                    child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '中国',
-                          style: TextStyle(color: Colors.black, fontSize: 15),
+              ValueListenableBuilder<CountryCode>(
+                valueListenable: _selectedCountryNotifier,
+                builder: (context, selectedCountry, _) {
+                  return Padding(
+                    padding: padding,
+                    child: BoxWrapper(
+                      borderRadius: _borderRadius,
+                      borderColor: _borderColor,
+                      label: _label('国籍'),
+                      child: CupertinoButton(
+                        minSize: height,
+                        onPressed: () async {
+                          final country = await showCountryPicker(
+                            context: ref.context,
+                            selectedCountry: selectedCountry.code,
+                          );
+                          if (country != null) {
+                            _selectedCountryNotifier.value = country;
+                          }
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              selectedCountry.name,
+                              style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 15,
+                              ),
+                            ),
+                            const Icon(Icons.arrow_drop_down),
+                          ],
                         ),
-                        Icon(Icons.arrow_drop_down),
-                      ],
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                },
               ),
               _spacing,
               Padding(
@@ -374,9 +376,12 @@ class ThunesPage extends ConsumerWidget {
       floatingActionButton: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         width: double.infinity,
-        child: ActionButton(text: t.common.next, onPressed: () {
-          context.pushNamed(AppRoute.thunesInputAmount.name);
-        }),
+        child: ActionButton(
+          text: t.common.next,
+          onPressed: () {
+            context.pushNamed(AppRoute.thunesInputAmount.name);
+          },
+        ),
       ),
     );
   }

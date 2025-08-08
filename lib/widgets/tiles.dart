@@ -13,6 +13,7 @@ import '../utils/coins.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
+import 'buttons.dart';
 import 'images.dart';
 import 'sheets.dart';
 import 'text.dart';
@@ -94,10 +95,7 @@ class DailyBillsTile extends StatelessWidget {
                 weight: AppFontWeight.semiBold,
               ),
       onTap: () {
-        showAppSheet(
-          context,
-          builder: (_) => BillDetailSheet(bill: bill),
-        );
+        showAppSheet(context, builder: (_) => BillDetailSheet(bill: bill));
       },
     );
   }
@@ -113,10 +111,7 @@ class AssetTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return InkWell(
       onTap: () async {
-        final pinCode = await showPinCodeVerify(
-          ref,
-          isViewMode: true,
-        );
+        final pinCode = await showPinCodeVerify(ref, isViewMode: true);
         if (pinCode == null) {
           return;
         }
@@ -190,17 +185,19 @@ class AssetTile extends ConsumerWidget {
   }
 }
 
-class AppLeftRightRow extends StatelessWidget {
+class LeftRightTile extends StatelessWidget {
   final Widget left;
   final Widget? right;
+  final bool? dense;
   final EdgeInsets? padding;
   final double spacing;
   final VoidCallback? onTap;
 
-  const AppLeftRightRow({
+  const LeftRightTile({
     super.key,
     required this.left,
     this.right,
+    this.dense,
     this.padding,
     this.spacing = 8,
     this.onTap,
@@ -209,16 +206,61 @@ class AppLeftRightRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Padding(
-      padding: padding ?? const EdgeInsets.fromLTRB(16, 16, 24, 16),
+      padding:
+          padding ??
+          ((dense ?? false)
+              ? const EdgeInsets.fromLTRB(16, 8, 24, 8)
+              : const EdgeInsets.fromLTRB(16, 16, 24, 16)),
       child: Row(
         children: [
           left,
-          SizedBox(width: spacing),
-          if (right != null) Expanded(child: right!),
+          if (right != null) ...[
+            SizedBox(width: spacing),
+            Expanded(child: right!),
+          ],
         ],
       ),
     );
     return onTap != null ? InkWell(onTap: onTap, child: content) : content;
+  }
+}
+
+class DetailTile extends StatelessWidget {
+  final String left;
+  final String right;
+  final String? copy;
+
+  const DetailTile(this.left, this.right, {super.key, this.copy});
+
+  @override
+  Widget build(BuildContext context) {
+    final rightText = Text(
+      right,
+      style: const TextStyle(
+        color: Color(0xFF050505),
+        fontWeight: FontWeight.w500,
+      ),
+      textAlign: TextAlign.end,
+    );
+    return LeftRightTile(
+      dense: true,
+      left: Text(
+        left,
+        style: const TextStyle(
+          color: AppColors.grey77,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      right:
+          (copy != null)
+              ? Row(
+                children: [
+                  Expanded(child: rightText),
+                  CopyToClipboardButton(copy!, color: AppColors.primary),
+                ],
+              )
+              : rightText,
+    );
   }
 }
 

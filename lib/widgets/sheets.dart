@@ -587,7 +587,7 @@ class BillDetailSheet extends ConsumerWidget {
       style: makeTextStyle(size: AppFontSize.mediumLarge),
       textAlign: TextAlign.end,
     );
-    return AppLeftRightRow(
+    return LeftRightTile(
       padding: const EdgeInsets.fromLTRB(16, 8, 24, 8),
       left: AppText(
         item.leftText,

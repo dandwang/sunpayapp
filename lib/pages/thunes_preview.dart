@@ -143,15 +143,15 @@ class ThunesPreviewPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              _row('汇率', '7.1234'),
-              _row('服务费', '-6.00 USD'),
-              _row('总支付金额', '-122.00 USD'),
+              const DetailTile('汇率', '7.1234'),
+              const DetailTile('服务费', '-6.00 USD'),
+              const DetailTile('总支付金额', '-122.00 USD'),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: _divider,
               ),
-              _row('交易单号', '312312312312312312321'),
-              _row('创建时间', '2022/12/12 12:00'),
+              const DetailTile('交易单号', '312312312312312312321'),
+              const DetailTile('创建时间', '2022/12/12 12:00'),
             ],
           ),
         ),
@@ -213,27 +213,4 @@ class ThunesPreviewPage extends ConsumerWidget {
   }
 
   Widget get _divider => Container(color: AppColors.lightPrimary, height: 10);
-  // double get _borderRadius => 12;
-  // Color get _borderColor => AppColors.grey77;
-  // Widget _label(String text) =>
-  //     Text(text, style: const TextStyle(color: AppColors.grey77));
-  // Widget get _spacing => const SizedBox(height: 24);
-  Widget _row(String left, String right) => AppLeftRightRow(
-    padding: const EdgeInsets.fromLTRB(16, 8, 24, 8),
-    left: Text(
-      left,
-      style: const TextStyle(
-        color: AppColors.grey77,
-        fontWeight: FontWeight.w500,
-      ),
-    ),
-    right: Text(
-      right,
-      style: const TextStyle(
-        color: Color(0xFF050505),
-        fontWeight: FontWeight.w500,
-      ),
-      textAlign: TextAlign.end,
-    ),
-  );
 }

@@ -41,7 +41,7 @@ class ProfileSettingsPage extends ConsumerWidget {
                     },
                   ),
                   _divider,
-                  AppLeftRightRow(
+                  LeftRightTile(
                     left: AppText(
                       t.user.nickname,
                       size: AppFontSize.mediumLarge,

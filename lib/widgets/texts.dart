@@ -20,7 +20,7 @@ class MultilinedText extends StatelessWidget {
           shrinkWrap: true,
           children: [
             for (final segment in segments)
-              NextLineIndentedText(text: segment, style: style),
+              NextLineIndentedText(text: segment.trim(), style: style),
           ],
         )
         : Text(text, style: style, textAlign: textAlign);
@@ -42,7 +42,7 @@ class NextLineIndentedText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // indent next line if the first line starts with "1 abc" or "2. abc" or "• abc" or "- abc"
-    final regExp = RegExp(r'^(\d+\.*|•|-)\s*(.*)\s*$');
+    final regExp = RegExp(r'^(\d+\.*|•|-)\s*(.*)$');
     final match = regExp.firstMatch(text);
     if (match != null) {
       return Row(
