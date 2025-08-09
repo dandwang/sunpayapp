@@ -38,6 +38,11 @@ InputProvider get _payerAddressProvider =>
 InputProvider get _payerIdCardNumberProvider =>
     inputProvider(InputClan.thunesPayerIdCardNumber);
 
+const _borderRadius = 12.0;
+const _borderColor = AppColors.grey77;
+const _spacing = SizedBox(height: 24);
+final _divider = Container(color: AppColors.lightPrimary, height: 10);
+
 class ThunesPage extends ConsumerWidget {
   final _saveAsRecentContactNotifier = ValueNotifier(false);
   final _selectedCountryNotifier = ValueNotifier(ThunesCountryCode.china);
@@ -56,9 +61,6 @@ class ThunesPage extends ConsumerWidget {
     ref.watch(_payerAddressProvider);
     ref.watch(_payerIdCardNumberProvider);
 
-    const height = 58.0;
-    const padding = EdgeInsets.symmetric(horizontal: 16);
-
     return AppScaffold(
       appBar: AppBar(
         title: Text(t.thunes.self, style: const TextStyle(color: Colors.white)),
@@ -76,112 +78,10 @@ class ThunesPage extends ConsumerWidget {
           child: ListView(
             shrinkWrap: true,
             children: [
-              const SizedBox(height: 60),
-              Padding(
-                padding: padding,
-                child: BoxWrapper(
-                  borderRadius: _borderRadius,
-                  borderColor: _borderColor,
-                  label: _label(t.thunes.country),
-                  child: CupertinoButton(
-                    minSize: height,
-                    onPressed: () {},
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          ThunesCountryCode.china.name,
-                          style: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 15,
-                          ),
-                        ),
-                        // Icon(Icons.arrow_drop_down),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 32),
-              Padding(
-                padding: padding,
-                child: BoxWrapper(
-                  borderRadius: _borderRadius,
-                  borderColor: _borderColor,
-                  label: _label(t.thunes.currency),
-                  child: CupertinoButton(
-                    minSize: height,
-                    onPressed: () {},
-                    child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'CNY',
-                          style: TextStyle(color: Colors.black, fontSize: 15),
-                        ),
-                        // Icon(Icons.arrow_drop_down),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Padding(
-                padding: padding,
-                child: BoxWrapper(
-                  borderRadius: _borderRadius,
-                  borderColor: AppColors.primary,
-                  borderWidth: 2,
-                  child: Stack(
-                    children: [
-                      Center(
-                        child: Column(
-                          children: [
-                            const SizedBox(height: 24),
-                            Image.asset('assets/union_pay.png'),
-                            const SizedBox(height: 6),
-                            Text(t.thunes.creditCard),
-                            const SizedBox(height: 24),
-                          ],
-                        ),
-                      ),
-                      Positioned(
-                        right: 8,
-                        top: 8,
-                        child: Image.asset('assets/checked_filled.png'),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 86),
+              _top(context),
               _divider,
-              // const Padding(
-              //   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              //   child: Text('最近转账伙伴'),
-              // ),
-              // ListTile(
-              //   horizontalTitleGap: 4,
-              //   leading: Image.asset('assets/union_pay.png'),
-              //   title: const Text(
-              //     '张三',
-              //     style: TextStyle(fontWeight: FontWeight.bold),
-              //   ),
-              //   subtitle: const Text('中国银行'),
-              // ),
-              // const SizedBox(height: 4),
-              // Padding(
-              //   padding: padding,
-              //   child: CupertinoButton(
-              //     color: AppColors.lightPrimary,
-              //     onPressed: () {},
-              //     child: const Text(
-              //       '显示更多',
-              //       style: TextStyle(color: Colors.black, fontSize: 15),
-              //     ),
-              //   ),
-              // ),
-              // const SizedBox(height: 16),
+              // _contacts(context),
               // _divider,
               _payee(context),
               _divider,
@@ -271,6 +171,122 @@ class ThunesPage extends ConsumerWidget {
             );
           },
         ),
+      ),
+    );
+  }
+
+  Widget _top(BuildContext context) {
+    const height = 58.0;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          BoxWrapper(
+            borderRadius: _borderRadius,
+            borderColor: _borderColor,
+            label: _label(t.thunes.country),
+            child: CupertinoButton(
+              minSize: height,
+              onPressed: () {},
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    ThunesCountryCode.china.name,
+                    style: const TextStyle(color: Colors.black, fontSize: 15),
+                  ),
+                  // Icon(Icons.arrow_drop_down),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 32),
+          BoxWrapper(
+            borderRadius: _borderRadius,
+            borderColor: _borderColor,
+            label: _label(t.thunes.currency),
+            child: CupertinoButton(
+              minSize: height,
+              onPressed: () {},
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'CNY',
+                    style: TextStyle(color: Colors.black, fontSize: 15),
+                  ),
+                  // Icon(Icons.arrow_drop_down),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          BoxWrapper(
+            borderRadius: _borderRadius,
+            borderColor: AppColors.primary,
+            borderWidth: 2,
+            child: Stack(
+              children: [
+                Center(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 24),
+                      Image.asset('assets/union_pay.png'),
+                      const SizedBox(height: 6),
+                      Text(t.thunes.creditCard),
+                      const SizedBox(height: 24),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  right: 8,
+                  top: 8,
+                  child: Image.asset('assets/checked_filled.png'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+      ),
+    );
+  }
+
+  Widget _contacts(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          const SizedBox(height: 16),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(t.thunes.recentTransfers),
+          ),
+          const SizedBox(height: 16),
+          ListTile(
+            horizontalTitleGap: 4,
+            contentPadding: EdgeInsets.zero,
+            leading: Image.asset('assets/union_pay.png'),
+            title: const Text(
+              '张三',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            subtitle: const Text('中国银行'),
+          ),
+          const SizedBox(height: 4),
+          SizedBox(
+            width: double.infinity,
+            child: CupertinoButton(
+              color: AppColors.lightPrimary,
+              onPressed: () {},
+              child: const Text(
+                '显示更多',
+                style: TextStyle(color: Colors.black, fontSize: 15),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
       ),
     );
   }
@@ -492,10 +508,6 @@ class ThunesPage extends ConsumerWidget {
     );
   }
 
-  Widget get _divider => Container(color: AppColors.lightPrimary, height: 10);
-  double get _borderRadius => 12;
-  Color get _borderColor => AppColors.grey77;
   Widget _label(String text) =>
       Text(text, style: const TextStyle(color: AppColors.grey77));
-  Widget get _spacing => const SizedBox(height: 24);
 }

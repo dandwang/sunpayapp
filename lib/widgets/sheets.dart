@@ -847,18 +847,22 @@ class _SelectDateSheetState extends State<SelectDateSheet> {
             maximumDate: DateTime.now(),
           ),
         ),
-        TextButton(
-          onPressed: () {
-            Navigator.of(
-              context,
-            ).pop(_selectedDateNotifier.value ?? DateTime.now());
-          },
-          child: Text(
-            t.common.ok,
-            style: const TextStyle(
-              color: AppColors.primary,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          width: double.infinity,
+          child: TextButton(
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).pop(_selectedDateNotifier.value ?? DateTime.now());
+            },
+            child: Text(
+              t.common.ok,
+              style: const TextStyle(
+                color: AppColors.primary,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ),
