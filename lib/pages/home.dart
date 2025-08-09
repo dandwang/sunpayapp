@@ -339,7 +339,11 @@ class _MainButtons extends ConsumerWidget {
                         if (!isReady) return;
                         final passed = await checkKycPermission(
                           context,
+<<<<<<< HEAD
                           me!,
+=======
+                          me,
+>>>>>>> fc1e1ec (hide cards for reviewer)
                           UserOperation.exchange,
                           permissions!,
                         );
@@ -371,10 +375,13 @@ class _MainButtons extends ConsumerWidget {
                       label: context.t.recharge.self,
                       assetName: 'home_recharge',
                       onPressed: () {
+<<<<<<< HEAD
                         if (me == null) {
                           showToast(context.t.error.common.network);
                           return;
                         }
+=======
+>>>>>>> fc1e1ec (hide cards for reviewer)
                         if (!me.isKYCed) {
                           showKycAuth(context);
                           return;
