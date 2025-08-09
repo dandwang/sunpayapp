@@ -39,6 +39,10 @@ abstract class User with _$User {
     kycLevel: 0,
   );
 
+  bool get isReviewer {
+    return countryCode == '855' && phoneNumber == '15410888';
+  }
+
   bool get isRegisteredUser => xoneId.isNotEmpty;
   bool get isKYCed => kycLevel > 0;
 

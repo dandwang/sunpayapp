@@ -292,6 +292,7 @@ class _MainButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
+    final isNormalUser = me != null && !me.isReviewer;
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
     final itemWidth = ((MediaQuery.of(context).size.width - 32) / 3) * 0.8;
     final verticalLine = DottedLine(
@@ -309,100 +310,193 @@ class _MainButtons extends ConsumerWidget {
       dashColor: AppColors.greyD5,
       lineThickness: 0.5,
     );
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          Row(
+    return isNormalUser
+        ? Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
             children: [
-              Expanded(
-                child: _GridButton(
-                  label: context.t.transfer.self,
-                  assetName: 'home_transfer',
-                  onPressed: () {
-                    context.pushNamed(AppRoute.transfer.name);
-                  },
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.transfer.self,
+                      assetName: 'home_transfer',
+                      onPressed: () {
+                        context.pushNamed(AppRoute.transfer.name);
+                      },
+                    ),
+                  ),
+                  verticalLine,
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.exchange.self,
+                      assetName: 'home_exchange',
+                      onPressed: () async {
+                        final isReady = checkIfUserPermissionReady(
+                          me,
+                          permissions,
+                        );
+                        if (!isReady) return;
+                        final passed = await checkKycPermission(
+                          context,
+                          me!,
+                          UserOperation.exchange,
+                          permissions!,
+                        );
+                        if (!passed) return;
+                        context.pushNamed(AppRoute.exchange.name);
+                      },
+                    ),
+                  ),
+                  verticalLine,
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.finance.card,
+                      assetName: 'home_cards',
+                      onPressed: () {
+                        context.pushNamed(AppRoute.cards.name);
+                      },
+                    ),
+                  ),
+                ],
               ),
-              verticalLine,
-              Expanded(
-                child: _GridButton(
-                  label: context.t.exchange.self,
-                  assetName: 'home_exchange',
-                  onPressed: () async {
-                    final isReady = checkIfUserPermissionReady(me, permissions);
-                    if (!isReady) return;
-                    final passed = await checkKycPermission(
-                      context,
-                      me!,
-                      UserOperation.exchange,
-                      permissions!,
-                    );
-                    if (!passed) return;
-                    context.pushNamed(AppRoute.exchange.name);
-                  },
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [horizontalLine, horizontalLine, horizontalLine],
               ),
-              verticalLine,
-              Expanded(
-                child: _GridButton(
-                  label: context.t.finance.card,
-                  assetName: 'home_cards',
-                  onPressed: () {
-                    context.pushNamed(AppRoute.cards.name);
-                  },
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.recharge.self,
+                      assetName: 'home_recharge',
+                      onPressed: () {
+                        if (me == null) {
+                          showToast(context.t.error.common.network);
+                          return;
+                        }
+                        if (!me.isKYCed) {
+                          showKycAuth(context);
+                          return;
+                        }
+                        context.pushNamed(AppRoute.recharge.name);
+                      },
+                    ),
+                  ),
+                  verticalLine,
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.bill.self,
+                      assetName: 'home_bills',
+                      onPressed: () {
+                        context.pushNamed(AppRoute.billList.name);
+                      },
+                    ),
+                  ),
+                  verticalLine,
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.customerService.self,
+                      assetName: 'home_help',
+                      onPressed: () {
+                        showCustomerService(context);
+                      },
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [horizontalLine, horizontalLine, horizontalLine],
-          ),
-          Row(
+        )
+        : Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
             children: [
-              Expanded(
-                child: _GridButton(
-                  label: context.t.recharge.self,
-                  assetName: 'home_recharge',
-                  onPressed: () {
-                    if (me == null) {
-                      showToast(context.t.error.common.network);
-                      return;
-                    }
-                    if (!me.isKYCed) {
-                      showKycAuth(context);
-                      return;
-                    }
-                    context.pushNamed(AppRoute.recharge.name);
-                  },
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.transfer.self,
+                      assetName: 'home_transfer',
+                      onPressed: () {
+                        context.pushNamed(AppRoute.transfer.name);
+                      },
+                    ),
+                  ),
+                  verticalLine,
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.exchange.self,
+                      assetName: 'home_exchange',
+                      onPressed: () async {
+                        final isReady = checkIfUserPermissionReady(
+                          me,
+                          permissions,
+                        );
+                        if (!isReady) return;
+                        final passed = await checkKycPermission(
+                          context,
+                          me!,
+                          UserOperation.exchange,
+                          permissions!,
+                        );
+                        if (!passed) return;
+                        context.pushNamed(AppRoute.exchange.name);
+                      },
+                    ),
+                  ),
+                  verticalLine,
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.recharge.self,
+                      assetName: 'home_recharge',
+                      onPressed: () {
+                        if (me == null) {
+                          showToast(context.t.error.common.network);
+                          return;
+                        }
+                        if (!me.isKYCed) {
+                          showKycAuth(context);
+                          return;
+                        }
+                        context.pushNamed(AppRoute.recharge.name);
+                      },
+                    ),
+                  ),
+                ],
               ),
-              verticalLine,
-              Expanded(
-                child: _GridButton(
-                  label: context.t.bill.self,
-                  assetName: 'home_bills',
-                  onPressed: () {
-                    context.pushNamed(AppRoute.billList.name);
-                  },
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [horizontalLine, horizontalLine, horizontalLine],
               ),
-              verticalLine,
-              Expanded(
-                child: _GridButton(
-                  label: context.t.customerService.self,
-                  assetName: 'home_help',
-                  onPressed: () {
-                    showCustomerService(context);
-                  },
-                ),
+              Row(
+                children: [
+                  verticalLine,
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.bill.self,
+                      assetName: 'home_bills',
+                      onPressed: () {
+                        context.pushNamed(AppRoute.billList.name);
+                      },
+                    ),
+                  ),
+                  verticalLine,
+                  Expanded(
+                    child: _GridButton(
+                      label: context.t.customerService.self,
+                      assetName: 'home_help',
+                      onPressed: () {
+                        showCustomerService(context);
+                      },
+                    ),
+                  ),
+                  const Expanded(child: SizedBox.shrink()),
+                ],
               ),
             ],
           ),
-        ],
-      ),
-    );
+        );
   }
 }
 
