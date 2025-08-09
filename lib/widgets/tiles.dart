@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/extensions/date_time.dart';
 
 import '../common/extensions/iterable.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
+import '../models/thunes.dart';
 import '../pages/pin_code_verify.dart';
 import '../utils/coins.dart';
 import '../utils/colors.dart';
@@ -180,6 +182,48 @@ class AssetTile extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class ThunesContactTile extends ConsumerWidget {
+  final ThunesContact contact;
+
+  const ThunesContactTile(this.contact, {super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return BoxWrapper(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.fromLTRB(4, 8, 12, 8),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              UriImage(contact.avatar, size: 40),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [Text(contact.name), Text(contact.account)],
+                ),
+              ),
+              Row(
+                children: [
+                  Image.asset('assets/thunes_trash.png'),
+                  Image.asset('assets/thunes_edit.png'),
+                ],
+              ),
+            ],
+          ),
+          Container(
+            children: [
+              ,
+            ],
+          ),
+        ],
       ),
     );
   }

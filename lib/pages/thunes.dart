@@ -187,7 +187,9 @@ class ThunesPage extends ConsumerWidget {
                     ),
                   ),
                   IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.pushNamed(AppRoute.thunesContacts.name);
+                    },
                     icon: Image.asset('assets/contacts.png'),
                   ),
                 ],

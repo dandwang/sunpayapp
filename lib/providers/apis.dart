@@ -15,6 +15,7 @@ import '../models/order.dart';
 import '../models/paginations.dart';
 import '../models/payee.dart';
 import '../models/qrcode.dart';
+import '../models/thunes.dart';
 import '../models/user.dart';
 import '../pages/country_picker.dart';
 import '../providers/access_token.dart';
@@ -176,6 +177,43 @@ Future<Pagination<Bill>> apiGetBillPagination(
 }
 
 @riverpod
+Future<Pagination<ThunesContact>> apiGetThunesContactPagination(
+  Ref ref, {
+  required int pageNumber,
+  required int pageSize,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/mini/bill/queryBillPage',
+    data: {'pageIndex': pageNumber, 'pageSize': pageSize},
+  );
+  // return Pagination<ThunesContact>.fromJson(
+  //   response.apiData,
+  //   (json) => ThunesContact.fromJson(json as Map<String, dynamic>),
+  // );
+  return Pagination<ThunesContact>(
+    pageNumber: 1,
+    pageSize: 15,
+    totalItems: 1,
+    totalPages: 1,
+    items: [
+      ThunesContact(
+        account: '中国银行 13427342945',
+        name: '张三',
+        avatar: 'assets/thunes_trash.png',
+        lastTransferDate: DateTime.now(),
+      ),
+      ThunesContact(
+        account: '中国银行 13427342945',
+        name: '李四',
+        avatar: 'assets/thunes_trash.png',
+        lastTransferDate: DateTime.now(),
+      ),
+    ],
+  );
+}
+
+@riverpod
 Future<List<CountryCode>> apiGetCountryList(Ref ref) async {
   final dio = ref.read(dioProvider);
   final response = await dio.get('/pub/countryList');
@@ -257,7 +295,7 @@ Future<void> apiPayBakongQrcodeOrder(
 }
 
 /// [payType] "0收款 1付款"
-/// 
+///
 /// [transferType] TRANSFER_WALLET | TRANSFER_BANK
 @riverpod
 Future<Map> apiBakongQrcodeAmountLimit(
@@ -595,17 +633,18 @@ extension on Response {
 }
 
 /// 查询用户转账额度
-/// 
+///
 /// [bizType] TRANSFER_WALLET | TRANSFER | TRANSFER_BANK
 @riverpod
-Future<String> apiGetAmountRemains(Ref ref, {
+Future<String> apiGetAmountRemains(
+  Ref ref, {
   required String bizType,
-  required String coin
+  required String coin,
 }) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
     '/mini/transfer/getRemainDailyAmount',
-    data: {'bizType': bizType, 'currency': coin,},
+    data: {'bizType': bizType, 'currency': coin},
   );
   return response.apiData['remainAmount'];
 }

@@ -643,6 +643,7 @@
     "circleReceive": "Rec",
     "confirmToTransfer": "",
     "detail": "",
+    "recentTransfers": "",
     "self": ""
   },
   "transfer": {
