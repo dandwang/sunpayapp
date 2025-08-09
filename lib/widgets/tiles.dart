@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/extensions/date_time.dart';
 
 import '../common/extensions/iterable.dart';
 import '../i18n/strings.g.dart';
@@ -218,11 +217,11 @@ class ThunesContactTile extends ConsumerWidget {
               ),
             ],
           ),
-          Container(
-            children: [
-              ,
-            ],
-          ),
+          // Container(
+          //   children: [
+          //     ,
+          //   ],
+          // ),
         ],
       ),
     );
