@@ -310,189 +310,118 @@ class _MainButtons extends ConsumerWidget {
       dashColor: AppColors.greyD5,
       lineThickness: 0.5,
     );
-    return isNormalUser
-        ? Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.transfer.self,
-                      assetName: 'home_transfer',
-                      onPressed: () {
-                        context.pushNamed(AppRoute.transfer.name);
-                      },
-                    ),
-                  ),
-                  verticalLine,
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.exchange.self,
-                      assetName: 'home_exchange',
-                      onPressed: () async {
-                        final isReady = checkIfUserPermissionReady(
-                          me,
-                          permissions,
-                        );
-                        if (!isReady) return;
-                        final passed = await checkKycPermission(
-                          context,
-                          me,
-                          UserOperation.exchange,
-                          permissions!,
-                        );
-                        if (!passed) return;
-                        context.pushNamed(AppRoute.exchange.name);
-                      },
-                    ),
-                  ),
-                  verticalLine,
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.finance.card,
-                      assetName: 'home_cards',
-                      onPressed: () {
-                        context.pushNamed(AppRoute.cards.name);
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [horizontalLine, horizontalLine, horizontalLine],
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.recharge.self,
-                      assetName: 'home_recharge',
-                      onPressed: () {
-                        if (!me.isKYCed) {
-                          showKycAuth(context);
-                          return;
-                        }
-                        context.pushNamed(AppRoute.recharge.name);
-                      },
-                    ),
-                  ),
-                  verticalLine,
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.bill.self,
-                      assetName: 'home_bills',
-                      onPressed: () {
-                        context.pushNamed(AppRoute.billList.name);
-                      },
-                    ),
-                  ),
-                  verticalLine,
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.customerService.self,
-                      assetName: 'home_help',
-                      onPressed: () {
-                        showCustomerService(context);
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        )
-        : Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.transfer.self,
-                      assetName: 'home_transfer',
-                      onPressed: () {
-                        context.pushNamed(AppRoute.transfer.name);
-                      },
-                    ),
-                  ),
-                  verticalLine,
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.exchange.self,
-                      assetName: 'home_exchange',
-                      onPressed: () async {
-                        final isReady = checkIfUserPermissionReady(
-                          me,
-                          permissions,
-                        );
-                        if (!isReady) return;
-                        final passed = await checkKycPermission(
-                          context,
-                          me!,
-                          UserOperation.exchange,
-                          permissions!,
-                        );
-                        if (!passed) return;
-                        context.pushNamed(AppRoute.exchange.name);
-                      },
-                    ),
-                  ),
-                  verticalLine,
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.recharge.self,
-                      assetName: 'home_recharge',
-                      onPressed: () {
-                        if (me == null) {
-                          showToast(context.t.error.common.network);
-                          return;
-                        }
-                        if (!me.isKYCed) {
-                          showKycAuth(context);
-                          return;
-                        }
-                        context.pushNamed(AppRoute.recharge.name);
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [horizontalLine, horizontalLine, horizontalLine],
-              ),
-              Row(
-                children: [
-                  verticalLine,
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.bill.self,
-                      assetName: 'home_bills',
-                      onPressed: () {
-                        context.pushNamed(AppRoute.billList.name);
-                      },
-                    ),
-                  ),
-                  verticalLine,
-                  Expanded(
-                    child: _GridButton(
-                      label: context.t.customerService.self,
-                      assetName: 'home_help',
-                      onPressed: () {
-                        showCustomerService(context);
-                      },
-                    ),
-                  ),
-                  const Expanded(child: SizedBox.shrink()),
-                ],
-              ),
-            ],
-          ),
+    final transferButton = _GridButton(
+      label: context.t.transfer.self,
+      assetName: 'home_transfer',
+      onPressed: () {
+        context.pushNamed(AppRoute.transfer.name);
+      },
+    );
+    final exchangeButton = _GridButton(
+      label: context.t.exchange.self,
+      assetName: 'home_exchange',
+      onPressed: () async {
+        final isReady = checkIfUserPermissionReady(me, permissions);
+        if (!isReady) return;
+        final passed = await checkKycPermission(
+          context,
+          me!,
+          UserOperation.exchange,
+          permissions!,
         );
+        if (!passed) return;
+        context.pushNamed(AppRoute.exchange.name);
+      },
+    );
+    final thunesButton = _GridButton(
+      label: context.t.finance.card,
+      assetName: 'home_cards',
+      onPressed: () {
+        context.pushNamed(AppRoute.cards.name);
+      },
+    );
+    final rechargeButton = _GridButton(
+      label: context.t.recharge.self,
+      assetName: 'home_recharge',
+      onPressed: () {
+        if (me == null) {
+          showToast(context.t.error.common.network);
+          return;
+        }
+        if (!me.isKYCed) {
+          showKycAuth(context);
+          return;
+        }
+        context.pushNamed(AppRoute.recharge.name);
+      },
+    );
+    final billButton = _GridButton(
+      label: context.t.bill.self,
+      assetName: 'home_bills',
+      onPressed: () {
+        context.pushNamed(AppRoute.billList.name);
+      },
+    );
+    final serviceButton = _GridButton(
+      label: context.t.customerService.self,
+      assetName: 'home_help',
+      onPressed: () {
+        showCustomerService(context);
+      },
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          if (isNormalUser) ...[
+            Row(
+              children: [
+                Expanded(child: transferButton),
+                verticalLine,
+                Expanded(child: exchangeButton),
+                verticalLine,
+                Expanded(child: thunesButton),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [horizontalLine, horizontalLine, horizontalLine],
+            ),
+            Row(
+              children: [
+                Expanded(child: rechargeButton),
+                verticalLine,
+                Expanded(child: billButton),
+                verticalLine,
+                Expanded(child: serviceButton),
+              ],
+            ),
+          ] else ...[
+            Row(
+              children: [
+                Expanded(child: transferButton),
+                verticalLine,
+                Expanded(child: exchangeButton),
+                verticalLine,
+                Expanded(child: rechargeButton),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [horizontalLine, horizontalLine, horizontalLine],
+            ),
+            Row(
+              children: [
+                Expanded(child: billButton),
+                verticalLine,
+                Expanded(child: serviceButton),
+                const Expanded(child: SizedBox.shrink())
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
   }
 }
 
