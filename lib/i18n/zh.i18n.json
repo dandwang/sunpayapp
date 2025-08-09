@@ -642,6 +642,7 @@
     "circlePay": "付",
     "circleReceive": "收",
     "confirmToTransfer": "确认转账",
+    "contacts": "转账伙伴",
     "detail": "国际转账详情",
     "recentTransfers": "最近转账：",
     "self": "国际转账"

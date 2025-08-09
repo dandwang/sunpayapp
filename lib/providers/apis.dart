@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'dart:convert' as convert;
 
 import '../models/advertisement.dart';
 import '../models/apis.dart';
@@ -173,43 +174,6 @@ Future<Pagination<Bill>> apiGetBillPagination(
   return Pagination<Bill>.fromJson(
     response.apiData,
     (json) => Bill.fromJson(json as Map<String, dynamic>),
-  );
-}
-
-@riverpod
-Future<Pagination<ThunesContact>> apiGetThunesContactPagination(
-  Ref ref, {
-  required int pageNumber,
-  required int pageSize,
-}) async {
-  final dio = ref.watch(dioProvider);
-  final response = await dio.post(
-    '/mini/bill/queryBillPage',
-    data: {'pageIndex': pageNumber, 'pageSize': pageSize},
-  );
-  // return Pagination<ThunesContact>.fromJson(
-  //   response.apiData,
-  //   (json) => ThunesContact.fromJson(json as Map<String, dynamic>),
-  // );
-  return Pagination<ThunesContact>(
-    pageNumber: 1,
-    pageSize: 15,
-    totalItems: 1,
-    totalPages: 1,
-    items: [
-      ThunesContact(
-        account: '中国银行 13427342945',
-        name: '张三',
-        avatar: 'assets/thunes_trash.png',
-        lastTransferDate: DateTime.now(),
-      ),
-      ThunesContact(
-        account: '中国银行 13427342945',
-        name: '李四',
-        avatar: 'assets/thunes_trash.png',
-        lastTransferDate: DateTime.now(),
-      ),
-    ],
   );
 }
 
@@ -626,6 +590,140 @@ Future<String> apiAuthorizeApp(
     data: {'appId': authAppId, 'state': authState, 'sign': authSign},
   );
   return response.apiData['code'];
+}
+
+/// Thunes related API
+@riverpod
+Future<Pagination<ThunesContact>> apiGetThunesCountryList(
+  Ref ref, {
+  required int pageNumber,
+  required int pageSize,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/withdrawThunesSubmit/queryCountry');
+  return Pagination<ThunesContact>.fromJson(
+    response.apiData,
+    (json) => ThunesContact.fromJson(json as Map<String, dynamic>),
+  );
+}
+
+@riverpod
+Future<Pagination<ThunesContact>> apiGetThunesContactPagination(
+  Ref ref, {
+  required int pageNumber,
+  required int pageSize,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/withdrawThunesTemplate/queryTemplate',
+    data: {'pageIndex': pageNumber, 'pageSize': pageSize},
+  );
+  return Pagination<ThunesContact>.fromJson(
+    response.apiData,
+    (json) => ThunesContact.fromJson(json as Map<String, dynamic>),
+  );
+}
+
+@riverpod
+Future<ThunesRate> apiGetThunesRate(
+  Ref ref, {
+  required String currencyCode,
+  required String detailConfigCode,
+  required String withdrawWayId,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/withdrawThunesSubmit/queryCreateOrderBaseInfo',
+    data: {
+      'currencyCode': currencyCode,
+      'detailConfigCode': detailConfigCode,
+      'withdrawWayId': withdrawWayId,
+    },
+  );
+  return ThunesRate.fromJson(response.apiData);
+}
+
+@riverpod
+Future<ThunesRate> apiGetThunesFee(
+  Ref ref, {
+  required String calculateRate,
+  required String detailConfigCode,
+  required String withdrawAmount,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/withdrawThunesSubmit/computeAmountDetailUsd',
+    data: {
+      'calculateRate': calculateRate,
+      'detailConfigCode': detailConfigCode,
+      'withdrawAmount': withdrawAmount,
+    },
+  );
+  return ThunesRate.fromJson(response.apiData);
+}
+
+@riverpod
+Future<ThunesResponsedOrder> apiThunesCreateOrder(
+  Ref ref, {
+  required Map creditInfo,
+  required Map payerInfo,
+  required Map receiverInfo,
+  required String calculateRate,
+  required String detailConfigCode,
+  required String payAmount,
+  required String feeAmount,
+  required String withdrawAmount,
+  required String withdrawCountryCode,
+  required String withdrawCountryName,
+  required String withdrawCurrencyCode,
+  required String withdrawWayId,
+  required String withdrawWayName,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/withdrawThunesSubmit/createOrder',
+    data: {
+      'creditInfo': convert.jsonEncode(creditInfo),
+      'payerInfo': convert.jsonEncode(payerInfo),
+      'receiverInfo': convert.jsonEncode(receiverInfo),
+      'calculateRate': calculateRate,
+      'detailConfigCode': detailConfigCode,
+      'payAmount': payAmount,
+      'feeAmount': feeAmount,
+      'withdrawAmount': withdrawAmount,
+      'withdrawCountryCode': withdrawCountryCode,
+      'withdrawCountryName': withdrawCountryName,
+      'withdrawCurrencyCode': withdrawCurrencyCode,
+      'withdrawWayId': withdrawWayId,
+      'withdrawWayName': withdrawWayName,
+    },
+  );
+  return ThunesResponsedOrder.fromJson(response.apiData);
+}
+
+@riverpod
+Future<void> apiPayThunesOrder(
+  Ref ref, {
+  required String orderId,
+  required String password,
+  required String clientSign,
+  String? remark,
+}) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/withdrawThunesSubmit/payOrder',
+    data: {'withdrawCode': orderId, 'pwd': password, 'clientSign': clientSign},
+  );
+}
+
+@riverpod
+Future<ThunesOrder> apiGetThunesOrder(
+  Ref ref, {
+  required String orderId,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/withdrawThunesRecord/detail/$orderId');
+  return ThunesOrder.fromJson(response.apiData);
 }
 
 extension on Response {

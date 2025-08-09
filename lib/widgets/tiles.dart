@@ -18,6 +18,7 @@ import 'buttons.dart';
 import 'images.dart';
 import 'sheets.dart';
 import 'text.dart';
+import 'user.dart';
 import 'wrappers.dart';
 
 class LoadMoreTile extends StatelessWidget {
@@ -195,33 +196,35 @@ class ThunesContactTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return BoxWrapper(
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.fromLTRB(4, 8, 12, 8),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: Column(
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UriImage(contact.avatar, size: 40),
+              const OvalAvatar(width: 40, height: 40),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [Text(contact.name), Text(contact.account)],
+                  children: [Text(contact.fullname), Text(contact.account)],
                 ),
               ),
               Row(
+                spacing: 8,
                 children: [
-                  Image.asset('assets/thunes_trash.png'),
-                  Image.asset('assets/thunes_edit.png'),
+                  InkWell(
+                    onTap: () {},
+                    child: Image.asset('assets/thunes_trash.png'),
+                  ),
+                  // InkWell(
+                  //   onTap: () {},
+                  //   child: Image.asset('assets/thunes_edit.png'),
+                  // ),
                 ],
               ),
             ],
           ),
-          // Container(
-          //   children: [
-          //     ,
-          //   ],
-          // ),
         ],
       ),
     );

@@ -80,6 +80,7 @@ class _ContentView extends StatelessWidget {
       PaymentType.phoneBill => t.costOfLiving.payment,
       PaymentType.waterBill => t.costOfLiving.payment,
       PaymentType.elecBill => t.costOfLiving.payment,
+      PaymentType.thunes => t.thunes.self,
     };
     final statusText = switch (data.status) {
       PaymentStatus.processing => t.paymentResult.processing,
@@ -160,6 +161,7 @@ class _ExtraButtons extends StatelessWidget {
       PaymentType.phoneBill => 'RECHARGE',
       PaymentType.waterBill => 'RECHARGE',
       PaymentType.elecBill => 'RECHARGE',
+      PaymentType.thunes => 'THUNES',
     };
     final widget = AlbumBillDetail(bill: data);
     _showAnimator(

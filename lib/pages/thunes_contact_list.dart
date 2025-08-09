@@ -19,7 +19,7 @@ class ThunesContactListPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.t.bill.self)),
+      appBar: AppBar(title: Text(context.t.thunes.contacts)),
       body: const SafeArea(child: _ListView()),
     );
   }

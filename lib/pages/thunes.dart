@@ -3,16 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/models/payment.dart';
 
 import '../i18n/strings.g.dart';
+import '../providers/apis.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/inputs.dart';
 import '../widgets/scaffold.dart';
 import '../widgets/wrappers.dart';
 import 'country_picker.dart';
+import 'payment_process.dart';
+import 'pin_code_verify.dart';
 
 InputProvider get _payeeFirstNameProvider =>
     inputProvider(InputClan.thunesPayeeFirstName);
@@ -142,33 +147,33 @@ class ThunesPage extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               _divider,
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                child: Text('最近转账伙伴'),
-              ),
-              ListTile(
-                horizontalTitleGap: 4,
-                leading: Image.asset('assets/union_pay.png'),
-                title: const Text(
-                  '张三',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                subtitle: const Text('中国银行'),
-              ),
-              const SizedBox(height: 4),
-              Padding(
-                padding: padding,
-                child: CupertinoButton(
-                  color: AppColors.lightPrimary,
-                  onPressed: () {},
-                  child: const Text(
-                    '显示更多',
-                    style: TextStyle(color: Colors.black, fontSize: 15),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              _divider,
+              // const Padding(
+              //   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              //   child: Text('最近转账伙伴'),
+              // ),
+              // ListTile(
+              //   horizontalTitleGap: 4,
+              //   leading: Image.asset('assets/union_pay.png'),
+              //   title: const Text(
+              //     '张三',
+              //     style: TextStyle(fontWeight: FontWeight.bold),
+              //   ),
+              //   subtitle: const Text('中国银行'),
+              // ),
+              // const SizedBox(height: 4),
+              // Padding(
+              //   padding: padding,
+              //   child: CupertinoButton(
+              //     color: AppColors.lightPrimary,
+              //     onPressed: () {},
+              //     child: const Text(
+              //       '显示更多',
+              //       style: TextStyle(color: Colors.black, fontSize: 15),
+              //     ),
+              //   ),
+              // ),
+              // const SizedBox(height: 16),
+              // _divider,
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: Text('收款人信息'),
@@ -380,8 +385,78 @@ class ThunesPage extends ConsumerWidget {
         width: double.infinity,
         child: ActionButton(
           text: t.common.next,
-          onPressed: () {
-            context.pushNamed(AppRoute.thunesInputAmount.name);
+          onPressed: () async {
+            // context.pushNamed(AppRoute.thunesInputAmount.name);
+            final pinCode = await showPinCodeVerify(ref);
+            if (pinCode == null) return;
+            final creditInfo = {'card_number': '6222040000030100'};
+            final payerInfo = {
+              'lastname': 'from',
+              'firstname': 'from',
+              'code': '1779994364131463169',
+              'date_of_birth': '2008-12-01',
+              'country_of_birth_iso_code': 'CHN',
+              'nationality_country_iso_code': 'CHN',
+              'address': 'chengdu',
+              'city': 'chengdu',
+              'country_iso_code': 'CHN',
+              'id_number': '510525198908100310',
+              'id_type': 'NATIONAL_ID',
+            };
+            final receiverInfo = {
+              'lastname': 'LIU',
+              'firstname': 'XIOS',
+              'id_type': 'NATIONAL_ID',
+              'id_number': '510525198908100310',
+            };
+            await showPaymentProcess(
+              context: context,
+              accountId: creditInfo['card_number']!,
+              asyncPayment: () async {
+                try {
+                  final order = await ref.read(
+                    apiThunesCreateOrderProvider(
+                      creditInfo: creditInfo,
+                      payerInfo: payerInfo,
+                      receiverInfo: receiverInfo,
+                      calculateRate: '6.97156798029556',
+                      detailConfigCode: '735',
+                      payAmount: '6.44',
+                      feeAmount: '5',
+                      withdrawAmount: '10',
+                      withdrawCountryCode: 'CHN',
+                      withdrawCountryName: 'China',
+                      withdrawCurrencyCode: 'CNY',
+                      withdrawWayId: '2067',
+                      withdrawWayName: 'UnionPay',
+                    ).future,
+                  );
+                  // sign order
+                  final signature = await ref.read(
+                    apiClientSignProvider(clientSign: order.clientSign).future,
+                  );
+                  // pay order
+                  await ref.read(
+                    apiPayThunesOrderProvider(
+                      orderId: order.id,
+                      password: pinCode,
+                      clientSign: signature,
+                    ).future,
+                  );
+                  return ThunesTransferResult(
+                    orderId: order.id,
+                    status: PaymentStatus.succeed,
+                    coin: order.currency,
+                    amount: order.payAmount,
+                    fee: order.feeAmount,
+                    rate: order.calculateRate,
+                  );
+                } catch (e) {
+                  showErrorToast(e);
+                  return ThunesTransferResult.failed('');
+                }
+              },
+            );
           },
         ),
       ),
