@@ -33,11 +33,13 @@ enum InputClan {
   thunesPayeeFirstName,
   thunesPayeeLastName,
   thunesPayeeCreditCard,
+  thunesPayeeIdCardNumber,
   thunesPayerFirstName,
   thunesPayerLastName,
   thunesPayerAddress,
   thunesPayerIdCardNumber,
   thunesAmount,
+  thunesSearchCountry,
 }
 
 enum StringValueClan {

@@ -638,13 +638,27 @@
     "takePhoto": "ថតរូប"
   },
   "thunes": {
-    "china": "ចិន",
+    "address": "",
+    "birthday": "",
     "circlePay": "បង់",
     "circleReceive": "ទទួល",
     "confirmToTransfer": "",
     "contacts": "",
+    "country": "",
+    "creditCard": "",
+    "creditCardNumber": "",
+    "currency": "",
     "detail": "",
+    "firstName": "",
+    "idCardNumber": "",
+    "lastName": "",
+    "nationality": "",
+    "payerInfo": "",
+    "receiverInfo": "",
     "recentTransfers": "",
+    "saveAsContacts": "",
+    "selectBirthday": "",
+    "selectNationality": "",
     "self": ""
   },
   "transfer": {

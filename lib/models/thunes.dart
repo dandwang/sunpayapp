@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lanton/i18n/strings.g.dart';
 import 'dart:convert' as convert;
 
 import '../common/json_converters.dart';
@@ -7,19 +8,41 @@ part 'thunes.freezed.dart';
 part 'thunes.g.dart';
 
 @freezed
-abstract class ThunesLanguagedCountry with _$ThunesLanguagedCountry {
-  const ThunesLanguagedCountry._();
+abstract class ThunesCountryCode with _$ThunesCountryCode {
+  const ThunesCountryCode._();
 
-  factory ThunesLanguagedCountry({
+  factory ThunesCountryCode({
     required String countryCode,
     required String countryName,
-    required String countryNameCn,
-    required String countryNameKm,
-    required String countryNameVi,
-  }) = _ThunesLanguagedCountry;
+    String? countryNameCn,
+    String? countryNameKm,
+    String? countryNameVi,
+  }) = _ThunesCountryCode;
 
-  factory ThunesLanguagedCountry.fromJson(Map<String, dynamic> json) =>
-      _$ThunesLanguagedCountryFromJson(json);
+  factory ThunesCountryCode.fromJson(Map<String, dynamic> json) =>
+      _$ThunesCountryCodeFromJson(json);
+
+  static final china = ThunesCountryCode(
+    countryCode: 'CHN',
+    countryName: 'China',
+    countryNameCn: '中国',
+    countryNameKm: 'ចិន',
+    countryNameVi: 'Trung Quốc',
+  );
+
+  String get code => countryCode;
+  String get name => switch (LocaleSettings.currentLocale.languageCode) {
+    'zh' => countryNameCn ?? countryName,
+    'km' => countryNameKm ?? countryName,
+    'vi' => countryNameVi ?? countryName,
+    _ => countryName,
+  };
+
+  bool canBeSearchedBy(String text) {
+    final query = text.toLowerCase();
+    return countryCode.toLowerCase().contains(query) ||
+        name.toLowerCase().contains(query);
+  }
 }
 
 @freezed

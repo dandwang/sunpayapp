@@ -638,13 +638,27 @@
     "takePhoto": "Take Photo"
   },
   "thunes": {
-    "china": "China",
+    "address": "",
+    "birthday": "",
     "circlePay": "Pay",
     "circleReceive": "Rec",
     "confirmToTransfer": "",
     "contacts": "",
+    "country": "",
+    "creditCard": "",
+    "creditCardNumber": "",
+    "currency": "",
     "detail": "",
+    "firstName": "",
+    "idCardNumber": "",
+    "lastName": "",
+    "nationality": "",
+    "payerInfo": "",
+    "receiverInfo": "",
     "recentTransfers": "",
+    "saveAsContacts": "",
+    "selectBirthday": "",
+    "selectNationality": "",
     "self": ""
   },
   "transfer": {

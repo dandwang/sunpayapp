@@ -638,13 +638,27 @@
     "takePhoto": "拍照"
   },
   "thunes": {
-    "china": "中国",
+    "address": "地址",
+    "birthday": "生日",
     "circlePay": "付",
     "circleReceive": "收",
     "confirmToTransfer": "确认转账",
     "contacts": "转账伙伴",
+    "country": "国家",
+    "creditCard": "银行卡",
+    "creditCardNumber": "银行卡号",
+    "currency": "币种",
     "detail": "国际转账详情",
+    "firstName": "名",
+    "idCardNumber": "身份证号",
+    "lastName": "姓",
+    "nationality": "国籍",
+    "payerInfo": "付款人信息",
+    "receiverInfo": "收款人信息",
     "recentTransfers": "最近转账：",
+    "saveAsContacts": "保存为常用转账伙伴",
+    "selectBirthday": "选择生日",
+    "selectNationality": "选择国籍",
     "self": "国际转账"
   },
   "transfer": {

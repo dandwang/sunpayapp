@@ -594,17 +594,11 @@ Future<String> apiAuthorizeApp(
 
 /// Thunes related API
 @riverpod
-Future<Pagination<ThunesContact>> apiGetThunesCountryList(
-  Ref ref, {
-  required int pageNumber,
-  required int pageSize,
-}) async {
+Future<List<ThunesCountryCode>> apiGetThunesCountryList(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.get('/withdrawThunesSubmit/queryCountry');
-  return Pagination<ThunesContact>.fromJson(
-    response.apiData,
-    (json) => ThunesContact.fromJson(json as Map<String, dynamic>),
-  );
+  final list = response.apiData as List;
+  return list.map((e) => ThunesCountryCode.fromJson(e)).toList();
 }
 
 @riverpod

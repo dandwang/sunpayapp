@@ -25,4 +25,8 @@ extension DateTimeExtension on DateTime {
   String get ymdhm {
     return DateFormat.yMd('zh').add_Hm().format(toLocal());
   }
+
+  String get ymd {
+    return DateFormat.yMd('zh').format(toLocal());
+  }
 }

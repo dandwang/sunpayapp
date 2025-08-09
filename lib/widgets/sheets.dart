@@ -299,10 +299,7 @@ class LanguageSheet extends ConsumerWidget {
           subtitle: const Text('English'),
           trailing:
               langCode == 'en'
-                  ? Image.asset(
-                    'assets/checked.png',
-                    color: AppColors.primary,
-                  )
+                  ? Image.asset('assets/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('en');
@@ -315,10 +312,7 @@ class LanguageSheet extends ConsumerWidget {
           subtitle: const Text('ខ្មែរ'),
           trailing:
               langCode == 'km'
-                  ? Image.asset(
-                    'assets/checked.png',
-                    color: AppColors.primary,
-                  )
+                  ? Image.asset('assets/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('km');
@@ -331,10 +325,7 @@ class LanguageSheet extends ConsumerWidget {
           subtitle: const Text('简体中文'),
           trailing:
               langCode == 'zh'
-                  ? Image.asset(
-                    'assets/checked.png',
-                    color: AppColors.primary,
-                  )
+                  ? Image.asset('assets/checked.png', color: AppColors.primary)
                   : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('zh');
@@ -502,7 +493,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                             apiBakongQrcodeAmountLimitProvider(
                               coin: selectedCoin.symbol,
                               payType: 0,
-                              transferType: 'TRANSFER_WALLET'
+                              transferType: 'TRANSFER_WALLET',
                             ),
                           )
                           .valueOrNull;
@@ -822,3 +813,118 @@ class PinCodeSheet extends ConsumerWidget {
 
   Widget _divider() => const AppDivider();
 }
+
+class SelectDateSheet extends StatefulWidget {
+  final DateTime? initialDate;
+
+  const SelectDateSheet({super.key, this.initialDate});
+
+  @override
+  State<SelectDateSheet> createState() => _SelectDateSheetState();
+}
+
+class _SelectDateSheetState extends State<SelectDateSheet> {
+  late ValueNotifier<DateTime?> _selectedDateNotifier;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedDateNotifier = ValueNotifier(widget.initialDate);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SheetTitle(titleText: t.thunes.selectBirthday),
+        SizedBox(
+          height: 200,
+          child: CupertinoDatePicker(
+            mode: CupertinoDatePickerMode.date,
+            onDateTimeChanged: (date) => _selectedDateNotifier.value = date,
+            initialDateTime: widget.initialDate ?? DateTime.now(),
+            maximumDate: DateTime.now(),
+          ),
+        ),
+        TextButton(
+          onPressed: () {
+            Navigator.of(
+              context,
+            ).pop(_selectedDateNotifier.value ?? DateTime.now());
+          },
+          child: Text(
+            t.common.ok,
+            style: const TextStyle(
+              color: AppColors.primary,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        const SheetBottom(),
+      ],
+    );
+  }
+}
+
+// class DateTimerPickerView extends StatelessWidget {
+//   const _DateTimerPickerView({this.title, this.initDate, this.limitDate});
+//   final String? title;
+//   final DateTime? initDate;
+//   final DateTime? limitDate;
+
+//   @override
+//   Widget build(BuildContext context) {
+//     final paddingBottom = MediaQuery.of(context).viewPadding.bottom;
+
+//     /// header
+//     final headerView = AppBar(
+//       automaticallyImplyLeading: false,
+//       backgroundColor: Colors.white,
+//       title: Text(title ?? t.widgets.datePicker),
+//       actions: [CloseButton(onPressed: Navigator.of(context).pop)],
+//     );
+
+//     /// date picker
+//     DateTime? dateTime;
+//     final pickerView = CupertinoDatePicker(
+//       mode: CupertinoDatePickerMode.monthYear,
+//       onDateTimeChanged: (date) => dateTime = date,
+//       initialDateTime: initDate,
+//       maximumDate: limitDate,
+//       dateOrder: DatePickerDateOrder.ymd,
+//       itemExtent: 80,
+//     );
+
+//     /// submit button
+//     final submitButton = StateButton(
+//         text: t.finance.confirm,
+//         color: Colors.white,
+//         textColor: AppColors.primary,
+//         onTap: () {
+//           Navigator.of(context).pop(dateTime ?? initDate ?? DateTime.now());
+//         });
+
+//     Widget contentView = Column(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//         headerView,
+//         SizedBox(
+//           height: 260,
+//           child: pickerView,
+//         ),
+//         submitButton
+//       ],
+//     );
+
+//     return Container(
+//       clipBehavior: Clip.hardEdge,
+//       padding: EdgeInsets.only(bottom: paddingBottom),
+//       decoration: const BoxDecoration(
+//           borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+//           color: Colors.white),
+//       child: contentView,
+//     );
+//   }
+// }
