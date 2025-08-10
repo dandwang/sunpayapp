@@ -3,13 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/extensions/date_time.dart';
-import 'package:lanton/models/payment.dart';
 
+import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
 import '../models/thunes.dart';
-import '../providers/apis.dart';
-import '../providers/values.dart';
+import '../providers/thunes.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
@@ -19,24 +17,7 @@ import '../widgets/inputs.dart';
 import '../widgets/scaffold.dart';
 import '../widgets/sheets.dart';
 import '../widgets/wrappers.dart';
-import 'payment_process.dart';
-import 'pin_code_verify.dart';
 import 'thunes_country_picker.dart';
-
-InputProvider get _payeeFirstNameProvider =>
-    inputProvider(InputClan.thunesPayeeFirstName);
-InputProvider get _payeeLastNameProvider =>
-    inputProvider(InputClan.thunesPayeeLastName);
-InputProvider get _payeeIdCardNumberProvider =>
-    inputProvider(InputClan.thunesPayeeIdCardNumber);
-InputProvider get _payerFirstNameProvider =>
-    inputProvider(InputClan.thunesPayerFirstName);
-InputProvider get _payerLastNameProvider =>
-    inputProvider(InputClan.thunesPayerLastName);
-InputProvider get _payerAddressProvider =>
-    inputProvider(InputClan.thunesPayerAddress);
-InputProvider get _payerIdCardNumberProvider =>
-    inputProvider(InputClan.thunesPayerIdCardNumber);
 
 const _borderRadius = 12.0;
 const _borderColor = AppColors.grey77;
@@ -44,23 +25,10 @@ const _spacing = SizedBox(height: 24);
 final _divider = Container(color: AppColors.lightPrimary, height: 10);
 
 class ThunesPage extends ConsumerWidget {
-  final _saveAsRecentContactNotifier = ValueNotifier(false);
-  final _selectedCountryNotifier = ValueNotifier(ThunesCountryCode.china);
-  final _selectedBirthdayNotifier = ValueNotifier<DateTime?>(null);
-
-  ThunesPage({super.key});
+  const ThunesPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(_payeeFirstNameProvider);
-    ref.watch(_payeeLastNameProvider);
-    ref.watch(_payeeIdCardNumberProvider);
-
-    ref.watch(_payerFirstNameProvider);
-    ref.watch(_payerLastNameProvider);
-    ref.watch(_payerAddressProvider);
-    ref.watch(_payerIdCardNumberProvider);
-
     return AppScaffold(
       appBar: AppBar(
         title: Text(t.thunes.self, style: const TextStyle(color: Colors.white)),
@@ -83,9 +51,9 @@ class ThunesPage extends ConsumerWidget {
               _divider,
               // _contacts(context),
               // _divider,
-              _payee(context),
+              _payee(context, ref),
               _divider,
-              _payer(context),
+              _payer(context, ref),
               const SizedBox(height: 60),
             ],
           ),
@@ -98,77 +66,111 @@ class ThunesPage extends ConsumerWidget {
         child: ActionButton(
           text: t.common.next,
           onPressed: () async {
-            // context.pushNamed(AppRoute.thunesInputAmount.name);
-            final pinCode = await showPinCodeVerify(ref);
-            if (pinCode == null) return;
-            final creditInfo = {'card_number': '6222040000030100'};
-            final payerInfo = {
-              'lastname': 'from',
-              'firstname': 'from',
-              'code': '1779994364131463169',
-              'date_of_birth': '2008-12-01',
-              'country_of_birth_iso_code': 'CHN',
-              'nationality_country_iso_code': 'CHN',
-              'address': 'chengdu',
-              'city': 'chengdu',
-              'country_iso_code': 'CHN',
-              'id_number': '510525198908100310',
-              'id_type': 'NATIONAL_ID',
-            };
-            final receiverInfo = {
-              'lastname': 'LIU',
-              'firstname': 'XIOS',
-              'id_type': 'NATIONAL_ID',
-              'id_number': '510525198908100310',
-            };
-            await showPaymentProcess(
-              context: context,
-              accountId: creditInfo['card_number']!,
-              asyncPayment: () async {
-                try {
-                  final order = await ref.read(
-                    apiThunesCreateOrderProvider(
-                      creditInfo: creditInfo,
-                      payerInfo: payerInfo,
-                      receiverInfo: receiverInfo,
-                      calculateRate: '6.97156798029556',
-                      detailConfigCode: '735',
-                      payAmount: '6.44',
-                      feeAmount: '5',
-                      withdrawAmount: '10',
-                      withdrawCountryCode: 'CHN',
-                      withdrawCountryName: 'China',
-                      withdrawCurrencyCode: 'CNY',
-                      withdrawWayId: '2067',
-                      withdrawWayName: 'UnionPay',
-                    ).future,
-                  );
-                  // sign order
-                  final signature = await ref.read(
-                    apiClientSignProvider(clientSign: order.clientSign).future,
-                  );
-                  // pay order
-                  await ref.read(
-                    apiPayThunesOrderProvider(
-                      orderId: order.id,
-                      password: pinCode,
-                      clientSign: signature,
-                    ).future,
-                  );
-                  return ThunesTransferResult(
-                    orderId: order.id,
-                    status: PaymentStatus.succeed,
-                    coin: order.currency,
-                    amount: order.payAmount,
-                    fee: order.feeAmount,
-                    rate: order.calculateRate,
-                  );
-                } catch (e) {
-                  showErrorToast(e);
-                  return ThunesTransferResult.failed('');
-                }
-              },
+            final payeeFirstName = ref.read(thunesPayeeFirstNameProvider);
+            final payeeLastName = ref.read(thunesPayeeLastNameProvider);
+            final payeeIdCardNumber = ref.read(thunesPayeeIdCardNumberProvider);
+            final payeeCreditCardNumber = ref.read(
+              thunesPayeeCreditCardNumberProvider,
             );
+            final payerFirstName = ref.read(thunesPayerFirstNameProvider);
+            final payerLastName = ref.read(thunesPayerLastNameProvider);
+            final payerIdCardNumber = ref.read(thunesPayerIdCardNumberProvider);
+            final payerCity = ref.read(thunesPayerCityProvider);
+            final payerAddress = ref.read(thunesPayerAddressProvider);
+            final payerBirthday = ref.read(thunesPayerBirthdayProvider);
+
+            if (payeeLastName.isEmpty ||
+                payeeFirstName.isEmpty ||
+                payeeIdCardNumber.isEmpty ||
+                payeeCreditCardNumber.isEmpty ||
+                payerLastName.isEmpty ||
+                payerFirstName.isEmpty ||
+                payerIdCardNumber.isEmpty ||
+                payerCity.isEmpty ||
+                payerAddress.isEmpty ||
+                payerBirthday == null) {
+              showErrorToast('字段不能为空');
+              return;
+            }
+            context.pushNamed(AppRoute.thunesInputAmount.name);
+            // print(
+            //   'payeeLastName $payeeLastName payeeFirstName $payeeFirstName payeeIdCardNumber $payeeIdCardNumber payeeCreditCardNumber $payeeCreditCardNumber',
+            // );
+            // print(
+            //   'payerLastName $payerLastName payerFirstName $payerFirstName payerIdCardNumber $payerIdCardNumber payerAddress $payerAddress',
+            // );
+            // print('payer nationality ${ref.read(_payerNationalityProvider)}');
+
+            // final pinCode = await showPinCodeVerify(ref);
+            // if (pinCode == null) return;
+            // final creditInfo = {'card_number': '6222040000030100'};
+            // final payerInfo = {
+            //   'lastname': 'from',
+            //   'firstname': 'from',
+            //   'code': '1779994364131463169',
+            //   'date_of_birth': '2008-12-01',
+            //   'country_of_birth_iso_code': 'CHN',
+            //   'nationality_country_iso_code': 'CHN',
+            //   'address': 'chengdu',
+            //   'city': 'chengdu',
+            //   'country_iso_code': 'CHN',
+            //   'id_number': '510525198908100310',
+            //   'id_type': 'NATIONAL_ID',
+            // };
+            // final receiverInfo = {
+            //   'lastname': 'LIU',
+            //   'firstname': 'XIOS',
+            //   'id_type': 'NATIONAL_ID',
+            //   'id_number': '510525198908100310',
+            // };
+            // await showPaymentProcess(
+            //   context: context,
+            //   accountId: creditInfo['card_number']!,
+            //   asyncPayment: () async {
+            //     try {
+            //       final order = await ref.read(
+            //         apiThunesCreateOrderProvider(
+            //           creditInfo: creditInfo,
+            //           payerInfo: payerInfo,
+            //           receiverInfo: receiverInfo,
+            //           calculateRate: '6.97156798029556',
+            //           detailConfigCode: '735',
+            //           payAmount: '6.44',
+            //           feeAmount: '5',
+            //           withdrawAmount: '10',
+            //           withdrawCountryCode: 'CHN',
+            //           withdrawCountryName: 'China',
+            //           withdrawCurrencyCode: 'CNY',
+            //           withdrawWayId: '2067',
+            //           withdrawWayName: 'UnionPay',
+            //         ).future,
+            //       );
+            //       // sign order
+            //       final signature = await ref.read(
+            //         apiClientSignProvider(clientSign: order.clientSign).future,
+            //       );
+            //       // pay order
+            //       await ref.read(
+            //         apiPayThunesOrderProvider(
+            //           orderId: order.id,
+            //           password: pinCode,
+            //           clientSign: signature,
+            //         ).future,
+            //       );
+            //       return ThunesTransferResult(
+            //         orderId: order.id,
+            //         status: PaymentStatus.succeed,
+            //         coin: order.currency,
+            //         amount: order.payAmount,
+            //         fee: order.feeAmount,
+            //         rate: order.calculateRate,
+            //       );
+            //     } catch (e) {
+            //       showErrorToast(e);
+            //       return ThunesTransferResult.failed('');
+            //     }
+            //   },
+            // );
           },
         ),
       ),
@@ -291,7 +293,19 @@ class ThunesPage extends ConsumerWidget {
     );
   }
 
-  Widget _payee(BuildContext context) {
+  Widget _payee(BuildContext context, WidgetRef ref) {
+    ref.watch(thunesPayeeFirstNameProvider);
+    ref.watch(thunesPayeeLastNameProvider);
+    ref.watch(thunesPayeeIdCardNumberProvider);
+    ref.watch(thunesPayeeCreditCardNumberProvider);
+
+    ref.watch(thunesPayeeFirstNameResetProvider);
+    ref.watch(thunesPayeeLastNameResetProvider);
+    ref.watch(thunesPayeeIdCardNumberResetProvider);
+    ref.watch(thunesPayeeCreditCardNumberResetProvider);
+
+    final saveAsRecentContacts = ref.watch(thunesSaveToRecentContactsProvider);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -309,7 +323,11 @@ class ThunesPage extends ConsumerWidget {
                   label: _label(t.thunes.lastName),
                   borderRadius: _borderRadius,
                   borderColor: _borderColor,
-                  child: InputText(inputProvider: _payeeLastNameProvider),
+                  child: InputText(
+                    inputProvider: thunesPayeeLastNameProvider,
+                    resetProvider: thunesPayeeLastNameResetProvider,
+                    hintText: t.thunes.hint.name,
+                  ),
                 ),
               ),
               IconButton(
@@ -325,66 +343,73 @@ class ThunesPage extends ConsumerWidget {
             label: _label(t.thunes.firstName),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(inputProvider: _payeeFirstNameProvider),
+            child: InputText(
+              inputProvider: thunesPayeeFirstNameProvider,
+              resetProvider: thunesPayeeFirstNameResetProvider,
+              hintText: t.thunes.hint.name,
+            ),
           ),
           _spacing,
           BoxWrapper(
             label: _label(t.thunes.idCardNumber),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(inputProvider: _payeeIdCardNumberProvider),
+            child: InputText(
+              inputProvider: thunesPayeeIdCardNumberProvider,
+              resetProvider: thunesPayeeIdCardNumberResetProvider,
+              hintText: t.thunes.hint.input,
+            ),
           ),
           _spacing,
           BoxWrapper(
             label: _label(t.thunes.creditCardNumber),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(inputProvider: _payeeFirstNameProvider),
+            child: InputText(
+              inputProvider: thunesPayeeCreditCardNumberProvider,
+              resetProvider: thunesPayeeCreditCardNumberResetProvider,
+              hintText: t.thunes.hint.input,
+            ),
           ),
           _spacing,
-          ValueListenableBuilder(
-            valueListenable: _saveAsRecentContactNotifier,
-            builder: (context, saveAsRecentContact, _) {
-              return Align(
-                alignment: Alignment.centerRight,
-                child: InkWell(
-                  onTap: () {
-                    _saveAsRecentContactNotifier.value = !saveAsRecentContact;
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: AppColors.lightPrimary,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        saveAsRecentContact
-                            ? const Icon(
-                              size: 18,
-                              Icons.check_circle,
-                              color: AppColors.green,
-                            )
-                            : const Icon(
-                              size: 18,
-                              Icons.circle_outlined,
-                              color: AppColors.greyBB,
-                            ),
-                        const SizedBox(width: 4),
-                        Text(
-                          t.thunes.saveAsContacts,
-                          style: const TextStyle(
-                            color: AppColors.green,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: InkWell(
+              onTap: () {
+                ref.read(thunesSaveToRecentContactsProvider.notifier).toggle();
+              },
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.lightPrimary,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-              );
-            },
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    saveAsRecentContacts
+                        ? const Icon(
+                          size: 18,
+                          Icons.check_circle,
+                          color: AppColors.green,
+                        )
+                        : const Icon(
+                          size: 18,
+                          Icons.circle_outlined,
+                          color: AppColors.greyBB,
+                        ),
+                    const SizedBox(width: 4),
+                    Text(
+                      t.thunes.saveAsContacts,
+                      style: const TextStyle(
+                        color: AppColors.green,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
           const SizedBox(height: 16),
         ],
@@ -392,7 +417,14 @@ class ThunesPage extends ConsumerWidget {
     );
   }
 
-  Widget _payer(BuildContext context) {
+  Widget _payer(BuildContext context, WidgetRef ref) {
+    ref.watch(thunesPayerFirstNameProvider);
+    ref.watch(thunesPayerLastNameProvider);
+    ref.watch(thunesPayerCityProvider);
+    ref.watch(thunesPayerAddressProvider);
+    ref.watch(thunesPayerIdCardNumberProvider);
+    final payerNationality = ref.watch(thunesPayerNationalityProvider)!;
+    final payerBirthday = ref.watch(thunesPayerBirthdayProvider);
     const height = 58.0;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -408,100 +440,114 @@ class ThunesPage extends ConsumerWidget {
             label: _label(t.thunes.lastName),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(inputProvider: _payerLastNameProvider),
+            child: InputText(
+              inputProvider: thunesPayerLastNameProvider,
+              hintText: t.thunes.hint.name,
+            ),
           ),
           _spacing,
           BoxWrapper(
             label: _label(t.thunes.firstName),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(inputProvider: _payerFirstNameProvider),
+            child: InputText(
+              inputProvider: thunesPayerFirstNameProvider,
+              hintText: t.thunes.hint.name,
+            ),
+          ),
+          _spacing,
+          BoxWrapper(
+            label: _label(t.thunes.city),
+            borderRadius: _borderRadius,
+            borderColor: _borderColor,
+            child: InputText(
+              inputProvider: thunesPayerCityProvider,
+              hintText: t.thunes.hint.city,
+            ),
           ),
           _spacing,
           BoxWrapper(
             label: _label(t.thunes.address),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(inputProvider: _payerAddressProvider),
+            child: InputText(
+              inputProvider: thunesPayerAddressProvider,
+              hintText: t.thunes.hint.address,
+            ),
           ),
           _spacing,
-          ValueListenableBuilder<ThunesCountryCode>(
-            valueListenable: _selectedCountryNotifier,
-            builder: (context, selectedCountry, _) {
-              return BoxWrapper(
-                borderRadius: _borderRadius,
-                borderColor: _borderColor,
-                label: _label(t.thunes.nationality),
-                child: CupertinoButton(
-                  minSize: height,
-                  onPressed: () async {
-                    final country = await showThunesCountryPicker(
-                      context: context,
-                      selectedCountry: selectedCountry.code,
-                    );
-                    if (country != null) {
-                      _selectedCountryNotifier.value = country;
-                    }
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        selectedCountry.name,
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 15,
-                        ),
-                      ),
-                      const Icon(Icons.arrow_drop_down),
-                    ],
+          BoxWrapper(
+            borderRadius: _borderRadius,
+            borderColor: _borderColor,
+            label: _label(t.thunes.nationality),
+            child: CupertinoButton(
+              minSize: height,
+              onPressed: () async {
+                final country = await showThunesCountryPicker(
+                  context: context,
+                  selectedCountry: payerNationality.code,
+                );
+                if (country != null) {
+                  ref
+                      .read(thunesPayerNationalityProvider.notifier)
+                      .set(country);
+                }
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    payerNationality.name,
+                    style: const TextStyle(color: Colors.black, fontSize: 15),
                   ),
-                ),
-              );
-            },
+                  const Icon(Icons.arrow_drop_down),
+                ],
+              ),
+            ),
           ),
           _spacing,
           BoxWrapper(
             label: _label(t.thunes.idCardNumber),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(inputProvider: _payerIdCardNumberProvider),
+            child: InputText(
+              inputProvider: thunesPayerIdCardNumberProvider,
+              hintText: t.thunes.hint.input,
+            ),
           ),
           _spacing,
-          ValueListenableBuilder(
-            valueListenable: _selectedBirthdayNotifier,
-            builder: (context, birthday, _) {
-              return BoxWrapper(
-                borderRadius: _borderRadius,
-                borderColor: _borderColor,
-                label: _label(t.thunes.birthday),
-                child: CupertinoButton(
-                  minSize: height,
-                  onPressed: () async {
-                    final selectedDate = await showAppSheet(
-                      context,
-                      builder: (_) => const SelectDateSheet(),
-                    );
-                    if (selectedDate != null) {
-                      _selectedBirthdayNotifier.value = selectedDate;
-                    }
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        birthday?.ymd ?? '',
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 15,
-                        ),
-                      ),
-                      const Icon(Icons.arrow_drop_down),
-                    ],
+          BoxWrapper(
+            borderRadius: _borderRadius,
+            borderColor: _borderColor,
+            label: _label(t.thunes.birthday),
+            child: CupertinoButton(
+              minSize: height,
+              onPressed: () async {
+                final date = await showAppSheet(
+                  context,
+                  builder: (_) => const SelectDateSheet(),
+                );
+                if (date != null) {
+                  ref.read(thunesPayerBirthdayProvider.notifier).set(date);
+                }
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    payerBirthday?.yyyyMMdd ?? t.thunes.hint.birthday,
+                    style: TextStyle(
+                      color:
+                          payerBirthday != null
+                              ? Colors.black
+                              : AppColors.greyBB,
+                      fontSize: 15,
+                    ),
                   ),
-                ),
-              );
-            },
+                  const Icon(Icons.arrow_drop_down),
+                ],
+              ),
+            ),
           ),
         ],
       ),

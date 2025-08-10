@@ -9,8 +9,7 @@ extension DateTimeExtension on DateTime {
 
   String formatted({String? languageCode, bool week = true}) {
     final localDateTime = toLocal();
-    final lang =
-        languageCode ?? LocaleSettings.currentLocale.languageCode;
+    final lang = languageCode ?? LocaleSettings.currentLocale.languageCode;
     if (week) {
       return DateFormat('yMMMMEEEEd', lang).format(localDateTime);
     } else {
@@ -28,5 +27,9 @@ extension DateTimeExtension on DateTime {
 
   String get ymd {
     return DateFormat.yMd('zh').format(toLocal());
+  }
+
+  String get yyyyMMdd {
+    return DateFormat('yyyy-MM-dd').format(toLocal());
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lanton/pages/col_entry.dart';
+import 'package:lanton/models/thunes.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -48,7 +49,7 @@ import '../pages/signup.dart';
 import '../pages/thunes.dart';
 import '../pages/thunes_contact_list.dart';
 import '../pages/thunes_input_amount.dart';
-import '../pages/thunes_preview.dart';
+import '../pages/thunes_payment.dart';
 import '../pages/transfer2bakong_bank.dart';
 import '../pages/transfer2bakong_wallet.dart';
 import '../pages/transfer2lantonpay.dart';
@@ -374,7 +375,7 @@ List<StatefulShellBranch> _branches = [
                 name: AppRoute.thunes.name,
                 path: '/${AppRoute.thunes.name}',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (context, state) => ThunesPage(),
+                builder: (context, state) => const ThunesPage(),
                 routes: [
                   GoRoute(
                     name: AppRoute.thunesInputAmount.name,
@@ -383,10 +384,13 @@ List<StatefulShellBranch> _branches = [
                     builder: (context, state) => ThunesInputAmountPage(),
                     routes: [
                       GoRoute(
-                        name: AppRoute.thunesPreview.name,
-                        path: '/${AppRoute.thunesPreview.name}',
+                        name: AppRoute.thunesPayment.name,
+                        path: '/${AppRoute.thunesPayment.name}',
                         parentNavigatorKey: rootNavigatorKey,
-                        builder: (context, state) => const ThunesPreviewPage(),
+                        builder:
+                            (context, state) => ThunesPaymentPage(
+                              order: state.extra as ThunesResponsedOrder,
+                            ),
                       ),
                     ],
                   ),

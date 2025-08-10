@@ -51,7 +51,7 @@ enum AppRoute {
   elecBill,
   thunes,
   thunesInputAmount,
-  thunesPreview,
+  thunesPayment,
   thunesContacts,
 }
 

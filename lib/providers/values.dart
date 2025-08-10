@@ -32,13 +32,14 @@ enum InputClan {
   wwpsAmount,
   thunesPayeeFirstName,
   thunesPayeeLastName,
-  thunesPayeeCreditCard,
+  thunesPayeeCreditCardNumber,
   thunesPayeeIdCardNumber,
   thunesPayerFirstName,
   thunesPayerLastName,
+  thunesPayerCity,
   thunesPayerAddress,
   thunesPayerIdCardNumber,
-  thunesAmount,
+  thunesWithdrawAmount,
   thunesSearchCountry,
 }
 
@@ -66,6 +67,10 @@ enum StringValueClan {
   nameError,
   passwordError,
   transferBank,
+  thunesPayeeFirstNameReset,
+  thunesPayeeLastNameReset,
+  thunesPayeeIdCardNumberReset,
+  thunesPayeeCreditCardNumberReset,
 }
 
 enum IntValueClan { general, cardType, refreshHome }
@@ -95,6 +100,7 @@ enum BoolValueClan {
   exchangeLoading,
   transferUserLoading,
   rechargeLoading,
+  saveToRecentContacts,
 }
 
 @riverpod
@@ -191,7 +197,10 @@ class BoolValue extends _$BoolValue {
   @override
   bool build(BoolValueClan clan) {
     logRef(ref, 'BoolValueProvider $clan');
-    return false;
+    return switch (clan) {
+      BoolValueClan.saveToRecentContacts => true,
+      _ => false,
+    };
   }
 
   void set(bool value) {

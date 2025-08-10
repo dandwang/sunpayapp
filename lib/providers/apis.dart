@@ -594,6 +594,14 @@ Future<String> apiAuthorizeApp(
 
 /// Thunes related API
 @riverpod
+Future<List<ThunesCurrency>> apiGetThunesCurrencyList(Ref ref) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.get('/withdrawThunesSubmit/queryEnableWithdrawConfig');
+  final list = response.apiData as List;
+  return list.map((e) => ThunesCurrency.fromJson(e)).toList();
+}
+
+@riverpod
 Future<List<ThunesCountryCode>> apiGetThunesCountryList(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.get('/withdrawThunesSubmit/queryCountry');
@@ -602,7 +610,41 @@ Future<List<ThunesCountryCode>> apiGetThunesCountryList(Ref ref) async {
 }
 
 @riverpod
-Future<Pagination<ThunesContact>> apiGetThunesContactPagination(
+Future<void> apiThunesAddContact(
+  Ref ref, {
+  required Map creditInfo,
+  required Map payerInfo,
+  required Map receiverInfo,
+  required String withdrawCountryCode,
+  required String withdrawCountryName,
+  required String withdrawCurrencyCode,
+  required String withdrawWayId,
+  required String withdrawWayName,
+}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post(
+    '/withdrawThunesTemplate/editTemplate',
+    data: {
+      'creditInfo': convert.jsonEncode(creditInfo),
+      'payerInfo': convert.jsonEncode(payerInfo),
+      'receiverInfo': convert.jsonEncode(receiverInfo),
+      'withdrawCountryCode': withdrawCountryCode,
+      'withdrawCountryName': withdrawCountryName,
+      'withdrawCurrencyCode': withdrawCurrencyCode,
+      'withdrawWayId': withdrawWayId,
+      'withdrawWayName': withdrawWayName,
+    },
+  );
+}
+
+@riverpod
+Future<void> apiThunesDeleteContact(Ref ref, {required String id}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post('/withdrawThunesTemplate/delTemplate/$id');
+}
+
+@riverpod
+Future<Pagination<ThunesContact>> apiThunesGetContactPagination(
   Ref ref, {
   required int pageNumber,
   required int pageSize,
@@ -619,7 +661,7 @@ Future<Pagination<ThunesContact>> apiGetThunesContactPagination(
 }
 
 @riverpod
-Future<ThunesRate> apiGetThunesRate(
+Future<ThunesRate> apiThunesGetRate(
   Ref ref, {
   required String currencyCode,
   required String detailConfigCode,
@@ -638,7 +680,7 @@ Future<ThunesRate> apiGetThunesRate(
 }
 
 @riverpod
-Future<ThunesRate> apiGetThunesFee(
+Future<ThunesFee> apiThunesGetFee(
   Ref ref, {
   required String calculateRate,
   required String detailConfigCode,
@@ -653,7 +695,7 @@ Future<ThunesRate> apiGetThunesFee(
       'withdrawAmount': withdrawAmount,
     },
   );
-  return ThunesRate.fromJson(response.apiData);
+  return ThunesFee.fromJson(response.apiData);
 }
 
 @riverpod
@@ -696,7 +738,7 @@ Future<ThunesResponsedOrder> apiThunesCreateOrder(
 }
 
 @riverpod
-Future<void> apiPayThunesOrder(
+Future<void> apiThunesPayOrder(
   Ref ref, {
   required String orderId,
   required String password,
@@ -711,7 +753,7 @@ Future<void> apiPayThunesOrder(
 }
 
 @riverpod
-Future<ThunesOrder> apiGetThunesOrder(
+Future<ThunesOrder> apiThunesGetOrder(
   Ref ref, {
   required String orderId,
 }) async {

@@ -1,19 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/providers/locale.dart';
+import 'package:lanton/extensions/date_time.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/payment.dart';
+import '../models/thunes.dart';
+import '../providers/apis.dart';
+import '../providers/locale.dart';
+import '../providers/thunes.dart';
 import '../utils/colors.dart';
+import '../utils/misc.dart';
+import '../utils/overlays.dart';
 import '../widgets/scaffold.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
+import 'payment_process.dart';
+import 'pin_code_verify.dart';
 
-class ThunesPreviewPage extends ConsumerWidget {
-  const ThunesPreviewPage({super.key});
+class ThunesPaymentPage extends ConsumerWidget {
+  final ThunesResponsedOrder order;
+
+  const ThunesPaymentPage({super.key, required this.order});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final rate =
+        ref
+            .watch(thunesRateProvider(match: ThunesWithdraw.chinaRmbUnionPay))
+            .valueOrNull;
+    final fee =
+        ref
+            .watch(thunesFeeProvider(match: ThunesWithdraw.chinaRmbUnionPay))
+            .valueOrNull;
     return AppScaffold(
       appBar: AppBar(
         title: Text(
@@ -27,7 +46,6 @@ class ThunesPreviewPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: Container(
-          // padding: const EdgeInsets.fromLTRB(0, 24, 0, 0),
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -46,20 +64,23 @@ class ThunesPreviewPage extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '101.00 USD',
-                            style: TextStyle(
+                            '${order.payAmount} ${ThunesWithdraw.fiatCurrencyCode}',
+                            style: const TextStyle(
                               color: Color(0xFF586EFF),
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
-                            '李',
-                            style: TextStyle(
+                            makeFullName(
+                              ref.watch(thunesPayerFirstNameProvider),
+                              ref.watch(thunesPayerLastNameProvider),
+                            ),
+                            style: const TextStyle(
                               color: Color(0xFF050505),
                               fontWeight: FontWeight.w500,
                             ),
@@ -97,28 +118,31 @@ class ThunesPreviewPage extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '101.00 USD',
-                            style: TextStyle(
+                            '${order.withdrawAmount} ${order.withdrawCurrencyCode}',
+                            style: const TextStyle(
                               color: Color(0xFF59AA59),
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
-                            '张',
-                            style: TextStyle(
+                            makeFullName(
+                              ref.watch(thunesPayeeFirstNameProvider),
+                              ref.watch(thunesPayeeLastNameProvider),
+                            ),
+                            style: const TextStyle(
                               color: Color(0xFF050505),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           Text(
-                            '12345678902342342',
-                            style: TextStyle(
+                            ref.watch(thunesPayeeCreditCardNumberProvider),
+                            style: const TextStyle(
                               color: Color(0xFF050505),
                               fontWeight: FontWeight.w500,
                             ),
@@ -143,15 +167,18 @@ class ThunesPreviewPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const DetailTile('汇率', '7.1234'),
-              const DetailTile('服务费', '-6.00 USD'),
-              const DetailTile('总支付金额', '-122.00 USD'),
+              DetailTile(t.thunes.rate, rate?.calculateRate ?? '--'),
+              DetailTile(t.thunes.fee, '-${fee?.feeAmount ?? "--"} USD'),
+              DetailTile(
+                t.thunes.totalPaymentAmount,
+                '-${fee?.payAmount ?? "--"} USD',
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: _divider,
               ),
-              const DetailTile('交易单号', '312312312312312312321'),
-              const DetailTile('创建时间', '2022/12/12 12:00'),
+              DetailTile(t.thunes.orderId, order.id),
+              DetailTile(t.thunes.createdDate, order.createdDate.ymdhm),
             ],
           ),
         ),
@@ -183,17 +210,61 @@ class ThunesPreviewPage extends ConsumerWidget {
             Expanded(
               child: FilledButton(
                 style: FilledButton.styleFrom(
-                  // foregroundColor: AppColors.grey77,
-                  // side: const BorderSide(color: AppColors.grey77),
-                  // textStyle: const TextStyle(
-                  //   fontSize: 16,
-                  //   fontWeight: FontWeight.w500,
-                  // ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
-                onPressed: () {},
+                onPressed: () async {
+                  final pinCode = await showPinCodeVerify(ref);
+                  if (pinCode == null) return;
+                  await showPaymentProcess(
+                    context: context,
+                    accountId: ref.read(thunesPayeeCreditCardNumberProvider)!,
+                    asyncPayment: () async {
+                      try {
+                        // sign order
+                        final signature = await ref.read(
+                          apiClientSignProvider(
+                            clientSign: order.clientSign,
+                          ).future,
+                        );
+                        // pay order
+                        await ref.read(
+                          apiThunesPayOrderProvider(
+                            orderId: order.id,
+                            password: pinCode,
+                            clientSign: signature,
+                          ).future,
+                        );
+                        final save = ref.read(
+                          thunesSaveToRecentContactsProvider,
+                        );
+                        if (save) {
+                          final withdraw = await ref.read(
+                            thunesWithdrawProvider(
+                              match: ThunesWithdraw.chinaRmbUnionPay,
+                            ).future,
+                          );
+                          if (withdraw != null) {
+                            _saveToContacts(ref, withdraw);
+                          }
+                        }
+                        return ThunesTransferResult(
+                          orderId: order.id,
+                          status: PaymentStatus.succeed,
+                          withdrawAmount: order.withdrawAmount,
+                          withdrawCurrencyCode: order.withdrawCurrencyCode,
+                          payAmount: order.payAmount,
+                          feeAmount: order.feeAmount,
+                          rate: order.calculateRate,
+                        );
+                      } catch (e) {
+                        showErrorToast(e);
+                        return ThunesTransferResult.failed(order.id);
+                      }
+                    },
+                  );
+                },
                 child: Text(t.common.pay),
               ),
             ),
@@ -213,4 +284,23 @@ class ThunesPreviewPage extends ConsumerWidget {
   }
 
   Widget get _divider => Container(color: AppColors.lightPrimary, height: 10);
+
+  Future<void> _saveToContacts(WidgetRef ref, ThunesWithdraw withdraw) async {
+    final creditInfo = makeCreditInfo(ref);
+    final payeeInfo = makePayeeInfo(ref);
+    final payerInfo = makePayerInfo(ref);
+
+    await ref.read(
+      apiThunesAddContactProvider(
+        creditInfo: creditInfo,
+        receiverInfo: payeeInfo,
+        payerInfo: payerInfo,
+        withdrawCurrencyCode: withdraw.currencyCode,
+        withdrawCountryCode: withdraw.countryCode,
+        withdrawCountryName: withdraw.countryName,
+        withdrawWayId: withdraw.withdrawWayId,
+        withdrawWayName: withdraw.withdrawWayName,
+      ).future,
+    );
+  }
 }

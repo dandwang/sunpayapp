@@ -10,8 +10,10 @@ import '../models/assets.dart';
 import '../models/bill.dart';
 import '../models/thunes.dart';
 import '../pages/pin_code_verify.dart';
+import '../providers/thunes.dart';
 import '../utils/coins.dart';
 import '../utils/colors.dart';
+import '../utils/dialogs.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import 'buttons.dart';
@@ -197,35 +199,58 @@ class ThunesContactTile extends ConsumerWidget {
     return BoxWrapper(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const OvalAvatar(width: 40, height: 40),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [Text(contact.fullname), Text(contact.account)],
-                ),
-              ),
-              Row(
-                spacing: 8,
-                children: [
-                  InkWell(
-                    onTap: () {},
-                    child: Image.asset('assets/thunes_trash.png'),
+      child: InkWell(
+        onTap: () {
+          ref
+              .read(thunesPayeeCreditCardNumberResetProvider.notifier)
+              .set(contact.creditCardNumber);
+          ref
+              .read(thunesPayeeFirstNameResetProvider.notifier)
+              .set(contact.firstName);
+          ref
+              .read(thunesPayeeLastNameResetProvider.notifier)
+              .set(contact.lastName);
+          ref
+              .read(thunesPayeeIdCardNumberResetProvider.notifier)
+              .set(contact.idCardNumber);
+          Navigator.of(context).pop();
+        },
+        child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const OvalAvatar(width: 40, height: 40),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [Text(contact.fullName), Text(contact.account)],
                   ),
-                  // InkWell(
-                  //   onTap: () {},
-                  //   child: Image.asset('assets/thunes_edit.png'),
-                  // ),
-                ],
-              ),
-            ],
-          ),
-        ],
+                ),
+                Row(
+                  spacing: 8,
+                  children: [
+                    InkWell(
+                      onTap: () async {
+                        final confirmed = await showAppDialog(
+                          titleText: t.common.tips,
+                          contentText: '是否确认删除张三',
+                        );
+                        if (confirmed ?? false) {}
+                      },
+                      child: Image.asset('assets/thunes_trash.png'),
+                    ),
+                    // InkWell(
+                    //   onTap: () {},
+                    //   child: Image.asset('assets/thunes_edit.png'),
+                    // ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -64,9 +64,14 @@ abstract class ThunesContact with _$ThunesContact {
   Map get payer => convert.jsonDecode(payerInfo);
   Map get receiver => convert.jsonDecode(receiverInfo);
 
-  String get fullname => '${receiver['firstname']} ${receiver['lastname']}';
+  String get firstName => receiver['firstname'];
+  String get lastName => receiver['lastname'];
+  String get idCardNumber => receiver['id_number'];
 
-  String get account => '$withdrawWayName ${credit['card_number']}';
+  String get creditCardNumber => credit['card_number'];
+
+  String get fullName => '$firstName $lastName';
+  String get account => '$withdrawWayName $creditCardNumber';
 }
 
 @freezed
@@ -92,7 +97,7 @@ abstract class ThunesFee with _$ThunesFee {
     required String withdrawAmount,
     required String payAmount,
     required String feeAmount,
-    required String feeType,
+    required int feeType,
     required String feeValue,
   }) = _ThunesFee;
 
@@ -135,7 +140,7 @@ abstract class ThunesWithdrawWay with _$ThunesWithdrawWay {
   factory ThunesWithdrawWay({
     required String withdrawWayId,
     required String withdrawWayName,
-    required ThunesWithdrawWayDetail detail,
+    required ThunesWithdraw detail,
   }) = _ThunesWithdrawWay;
 
   factory ThunesWithdrawWay.fromJson(Map<String, dynamic> json) =>
@@ -143,21 +148,37 @@ abstract class ThunesWithdrawWay with _$ThunesWithdrawWay {
 }
 
 @freezed
-abstract class ThunesWithdrawWayDetail with _$ThunesWithdrawWayDetail {
-  const ThunesWithdrawWayDetail._();
+abstract class ThunesWithdraw with _$ThunesWithdraw {
+  const ThunesWithdraw._();
 
-  factory ThunesWithdrawWayDetail({
-    required String currencyCode,
-    required String countryCode,
+  const factory ThunesWithdraw({
     required String creditInfo,
     required String payerInfo,
     required String receiverInfo,
+    required String currencyCode,
+    required String countryCode,
+    required String countryName,
+    required String detailConfigCode,
     required String withdrawWayId,
     required String withdrawWayName,
-  }) = _ThunesWithdrawWayDetail;
+  }) = _ThunesWithdraw;
 
-  factory ThunesWithdrawWayDetail.fromJson(Map<String, dynamic> json) =>
-      _$ThunesWithdrawWayDetailFromJson(json);
+  factory ThunesWithdraw.fromJson(Map<String, dynamic> json) =>
+      _$ThunesWithdrawFromJson(json);
+
+  static const chinaRmbUnionPay = ThunesWithdraw(
+    creditInfo: '',
+    payerInfo: '',
+    receiverInfo: '',
+    currencyCode: 'CNY',
+    countryCode: 'CHN',
+    countryName: 'China',
+    detailConfigCode: '735',
+    withdrawWayId: '2067',
+    withdrawWayName: 'UnionPay',
+  );
+
+  static const fiatCurrencyCode = 'USD';
 }
 
 @freezed
@@ -173,6 +194,9 @@ abstract class ThunesResponsedOrder with _$ThunesResponsedOrder {
     required String payAmount,
     required String withdrawAmount,
     required String withdrawCurrencyCode,
+    @JsonKey(name: 'createTime')
+    @EpochDateTimeConverter()
+    required DateTime createdDate,
   }) = _ThunesResponsedOrder;
 
   factory ThunesResponsedOrder.fromJson(Map<String, dynamic> json) =>
@@ -208,4 +232,38 @@ abstract class ThunesOrder with _$ThunesOrder {
 
   factory ThunesOrder.fromJson(Map<String, dynamic> json) =>
       _$ThunesOrderFromJson(json);
+}
+
+ThunesCurrency? findThuneCurrency({
+  List<ThunesCurrency>? currencies,
+  required String currencyCode,
+}) {
+  for (final currency in currencies ?? []) {
+    if (currency.currencyCode == currencyCode) {
+      return currency;
+    }
+  }
+  return null;
+}
+
+ThunesWithdraw? findThuneWithdraw({
+  List<ThunesCurrency>? currencies,
+  required String currencyCode,
+  required String countryCode,
+  required String withdrawWayId,
+}) {
+  for (final currency in currencies ?? []) {
+    if (currency.currencyCode == currencyCode) {
+      for (final country in currency.enableCountryList) {
+        if (country.countryCode == countryCode) {
+          for (final withdrawWay in country.enableTypeList) {
+            if (withdrawWay.withdrawWayId == withdrawWayId) {
+              return withdrawWay.detail;
+            }
+          }
+        }
+      }
+    }
+  }
+  return null;
 }

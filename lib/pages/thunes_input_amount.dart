@@ -7,15 +7,30 @@ import 'package:go_router/go_router.dart';
 
 import '../common/utils/formatters.dart';
 import '../i18n/strings.g.dart';
-import '../providers/values.dart';
+import '../models/thunes.dart';
+import '../providers/apis.dart';
+import '../providers/thunes.dart';
 import '../utils/colors.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/inputs.dart';
 import '../widgets/scaffold.dart';
 
-InputProvider get _amountProvider =>
-    inputProvider(InputClan.thunesPayeeFirstName);
+const _hintTextColor = Color(0xFFCCE4CC);
+const _styleUp = TextStyle(
+  color: Color(0xFF59AA59),
+  fontSize: 30,
+  fontWeight: FontWeight.bold,
+);
+const _styleDown = TextStyle(
+  color: Colors.black,
+  fontSize: 16,
+  fontWeight: FontWeight.w500,
+);
+const _boxShadow = [
+  BoxShadow(color: _hintTextColor, blurRadius: 4, offset: Offset(0, 4)),
+];
 
 class ThunesInputAmountPage extends ConsumerWidget {
   final _balanceHiddenNotifier = ValueNotifier(true);
@@ -24,21 +39,27 @@ class ThunesInputAmountPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(_amountProvider);
-    const hintTextColor = Color(0xFFCCE4CC);
-    const styleUp = TextStyle(
-      color: Color(0xFF59AA59),
-      fontSize: 30,
-      fontWeight: FontWeight.bold,
-    );
-    const styleDown = TextStyle(
-      color: Colors.black,
-      fontSize: 16,
-      fontWeight: FontWeight.w500,
-    );
-    const boxShadow = [
-      BoxShadow(color: hintTextColor, blurRadius: 4, offset: Offset(0, 4)),
-    ];
+    final balance =
+        ref
+            .watch(apiGetBalanceProvider(ThunesWithdraw.fiatCurrencyCode))
+            .valueOrNull;
+    final currency =
+        ref
+            .watch(
+              thunesCurrencyProvider(
+                currencyCode: ThunesWithdraw.chinaRmbUnionPay.currencyCode,
+              ),
+            )
+            .valueOrNull;
+    final rate =
+        ref
+            .watch(thunesRateProvider(match: ThunesWithdraw.chinaRmbUnionPay))
+            .valueOrNull;
+    final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
+    final fee =
+        ref
+            .watch(thunesFeeProvider(match: ThunesWithdraw.chinaRmbUnionPay))
+            .valueOrNull;
     return AppScaffold(
       appBar: AppBar(
         title: Text(
@@ -60,28 +81,31 @@ class ThunesInputAmountPage extends ConsumerWidget {
             shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(16, 40, 16, 56),
             children: [
-              const Text('转账金额', style: TextStyle(fontWeight: FontWeight.w500)),
+              Text(
+                t.thunes.withdrawAmount,
+                style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  boxShadow: boxShadow,
+                  boxShadow: _boxShadow,
                 ),
                 child: Row(
                   children: [
                     Image.asset('assets/flag_cn.png'),
                     Expanded(
                       child: InputText(
-                        inputProvider: _amountProvider,
+                        inputProvider: thunesWithdrawAmountProvider,
                         inputFormatters: [decimalTextInputFormatter],
                         style: const TextStyle(
                           fontSize: 38,
                           fontWeight: FontWeight.bold,
                         ),
                         hintText: t.finance.inputAmount,
-                        hintStyle: const TextStyle(color: hintTextColor),
+                        hintStyle: const TextStyle(color: _hintTextColor),
                       ),
                     ),
                     const DottedLine(
@@ -92,9 +116,9 @@ class ThunesInputAmountPage extends ConsumerWidget {
                       lineThickness: 2,
                     ),
                     const SizedBox(width: 8),
-                    const Text(
-                      'CNY',
-                      style: TextStyle(
+                    Text(
+                      ThunesWithdraw.chinaRmbUnionPay.currencyCode,
+                      style: const TextStyle(
                         fontSize: 34,
                         fontWeight: FontWeight.bold,
                       ),
@@ -113,9 +137,13 @@ class ThunesInputAmountPage extends ConsumerWidget {
                     child: Row(
                       spacing: 8,
                       children: [
-                        const Text('账户余额'),
+                        Text(t.thunes.balance),
                         Text(
-                          isBalanceHidden ? '******' : '123 USD',
+                          isBalanceHidden
+                              ? '******'
+                              : balance != null
+                              ? '$balance ${ThunesWithdraw.fiatCurrencyCode}'
+                              : '-- ${ThunesWithdraw.fiatCurrencyCode}',
                           style: const TextStyle(
                             color: Color(0xFF8DC666),
                             fontSize: 16,
@@ -133,9 +161,12 @@ class ThunesInputAmountPage extends ConsumerWidget {
                 },
               ),
               const SizedBox(height: 24),
-              const Row(
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [Text('预计支付总额'), Text('服务费')],
+                children: [
+                  Text(t.thunes.estimatedPayAmount),
+                  Text(t.thunes.fee),
+                ],
               ),
               const SizedBox(height: 16),
               Row(
@@ -150,13 +181,16 @@ class ThunesInputAmountPage extends ConsumerWidget {
                         borderRadius: BorderRadius.horizontal(
                           left: Radius.circular(16),
                         ),
-                        boxShadow: boxShadow,
+                        boxShadow: _boxShadow,
                       ),
-                      child: const Column(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('0.00', style: styleUp),
-                          Text('USD', style: styleDown),
+                          Text(fee?.payAmount ?? '--', style: _styleUp),
+                          const Text(
+                            ThunesWithdraw.fiatCurrencyCode,
+                            style: _styleDown,
+                          ),
                         ],
                       ),
                     ),
@@ -169,13 +203,16 @@ class ThunesInputAmountPage extends ConsumerWidget {
                         borderRadius: BorderRadius.horizontal(
                           right: Radius.circular(16),
                         ),
-                        boxShadow: boxShadow,
+                        boxShadow: _boxShadow,
                       ),
-                      child: const Column(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text('0.00', style: styleUp),
-                          Text('USD', style: styleDown),
+                          Text(fee?.feeAmount ?? '--', style: _styleUp),
+                          const Text(
+                            ThunesWithdraw.fiatCurrencyCode,
+                            style: _styleDown,
+                          ),
                         ],
                       ),
                     ),
@@ -188,21 +225,21 @@ class ThunesInputAmountPage extends ConsumerWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  boxShadow: boxShadow,
+                  boxShadow: _boxShadow,
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '汇率',
-                      style: TextStyle(
+                      t.thunes.rate,
+                      style: const TextStyle(
                         color: AppColors.grey77,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                     Text(
-                      '7.213456',
-                      style: TextStyle(
+                      rate?.calculateRate ?? '--',
+                      style: const TextStyle(
                         color: Color(0xFF59AA59),
                         fontWeight: FontWeight.w500,
                       ),
@@ -211,7 +248,10 @@ class ThunesInputAmountPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              const Text('说明', style: TextStyle(color: AppColors.grey77)),
+              Text(
+                currency?.document ?? '',
+                style: const TextStyle(color: AppColors.grey77),
+              ),
             ],
           ),
         ),
@@ -222,8 +262,41 @@ class ThunesInputAmountPage extends ConsumerWidget {
         width: double.infinity,
         child: ActionButton(
           text: t.thunes.confirmToTransfer,
-          onPressed: () {
-            context.pushNamed(AppRoute.thunesPreview.name);
+          onPressed: () async {
+            final creditInfo = makeCreditInfo(ref);
+            final payeeInfo = makePayeeInfo(ref);
+            final payerInfo = makePayerInfo(ref);
+            try {
+              showLoading();
+              final withdraw = await ref.read(
+                thunesWithdrawProvider(
+                  match: ThunesWithdraw.chinaRmbUnionPay,
+                ).future,
+              );
+              if (withdraw == null) return;
+              final order = await ref.read(
+                apiThunesCreateOrderProvider(
+                  creditInfo: creditInfo,
+                  payerInfo: payerInfo,
+                  receiverInfo: payeeInfo,
+                  calculateRate: rate!.calculateRate,
+                  detailConfigCode: withdraw.detailConfigCode,
+                  payAmount: fee!.payAmount,
+                  feeAmount: fee.feeAmount,
+                  withdrawAmount: withdrawAmount,
+                  withdrawCountryCode: withdraw.countryCode,
+                  withdrawCountryName: withdraw.countryName,
+                  withdrawCurrencyCode: withdraw.currencyCode,
+                  withdrawWayId: withdraw.withdrawWayId,
+                  withdrawWayName: withdraw.withdrawWayName,
+                ).future,
+              );
+              context.pushNamed(AppRoute.thunesPayment.name, extra: order);
+            } catch (e) {
+              showErrorToast(e);
+            } finally {
+              hideLoading();
+            }
           },
         ),
       ),

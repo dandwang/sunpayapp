@@ -42,7 +42,7 @@ class BillPagination extends _$BillPagination {
 
 @riverpod
 class ThunesContactPagination extends _$ThunesContactPagination {
-  final _paginationProvider = apiGetThunesContactPaginationProvider;
+  final _paginationProvider = apiThunesGetContactPaginationProvider;
 
   @override
   Future<Pagination<ThunesContact>> build() async {

@@ -4,6 +4,7 @@ import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
 import '../models/order.dart';
 import '../utils/colors.dart';
+import 'thunes.dart';
 
 enum PaymentStatus { processing, succeed, failed }
 
@@ -36,17 +37,19 @@ abstract class PaymentResult extends IOrderDetailView {
 }
 
 class ThunesTransferResult extends PaymentResult {
-  final String? coin;
-  final String? amount;
-  final String? fee;
+  final String? withdrawCurrencyCode;
+  final String? withdrawAmount;
+  final String? payAmount;
+  final String? feeAmount;
   final String? rate;
 
   ThunesTransferResult({
     required super.orderId,
     required super.status,
-    this.coin,
-    this.amount,
-    this.fee,
+    this.withdrawCurrencyCode,
+    this.withdrawAmount,
+    this.payAmount,
+    this.feeAmount,
     this.rate,
   }) : super(type: PaymentType.thunes);
 
@@ -60,8 +63,18 @@ class ThunesTransferResult extends PaymentResult {
       PaymentStatus.failed => [OrderDetailItem(t.transfer.orderId, orderId)],
       _ => [
         OrderDetailItem(t.transfer.orderId, orderId),
-        OrderDetailItem(t.transfer.amount, '$amount $coin'),
-        OrderDetailItem(t.transfer.fees, '$fee $coin'),
+        OrderDetailItem(
+          t.thunes.withdrawAmount,
+          '$withdrawAmount $withdrawCurrencyCode',
+        ),
+        OrderDetailItem(
+          t.thunes.payAmount,
+          '$payAmount ${ThunesWithdraw.fiatCurrencyCode}',
+        ),
+        OrderDetailItem(
+          t.transfer.fees,
+          '$feeAmount ${ThunesWithdraw.fiatCurrencyCode}',
+        ),
         OrderDetailItem(t.bill.exchangeRate, '$rate'),
       ],
     };
@@ -80,14 +93,14 @@ class ThunesTransferResult extends PaymentResult {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Text(
-            '-$amount',
+            '-$payAmount',
             style: const TextStyle(
               fontSize: 34,
               color: AppColors.red,
               fontWeight: FontWeight.w600,
             ),
           ),
-          Text(coin!, style: const TextStyle().large().grey8F()),
+          Text(ThunesWithdraw.fiatCurrencyCode, style: const TextStyle().large().grey8F()),
         ],
       ),
     );
