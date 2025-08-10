@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/providers/apis.dart';
+import 'package:lanton/utils/overlays.dart';
 
 import '../common/extensions/iterable.dart';
 import '../i18n/strings.g.dart';
@@ -10,6 +12,7 @@ import '../models/assets.dart';
 import '../models/bill.dart';
 import '../models/thunes.dart';
 import '../pages/pin_code_verify.dart';
+import '../providers/paginations.dart';
 import '../providers/thunes.dart';
 import '../utils/coins.dart';
 import '../utils/colors.dart';
@@ -235,9 +238,23 @@ class ThunesContactTile extends ConsumerWidget {
                       onTap: () async {
                         final confirmed = await showAppDialog(
                           titleText: t.common.tips,
-                          contentText: '是否确认删除张三',
+                          contentText: '是否确认删除${contact.fullName}',
                         );
-                        if (confirmed ?? false) {}
+                        if (confirmed ?? false) {
+                          try {
+                            showLoading();
+                            await ref.read(
+                              apiThunesDeleteContactProvider(
+                                id: contact.id,
+                              ).future,
+                            );
+                            ref.invalidate(thunesContactPaginationProvider);
+                          } catch (e) {
+                            showErrorToast(e);
+                          } finally {
+                            hideLoading();
+                          }
+                        }
                       },
                       child: Image.asset('assets/thunes_trash.png'),
                     ),
