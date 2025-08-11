@@ -368,6 +368,19 @@ class _BottonHints extends ConsumerWidget {
 
 class _SubmitButton extends ConsumerWidget with _Providers {
   onSubmit(WidgetRef ref) async {
+    final config = ref.read(getElecBillConfigProvider).value!;
+    final amount = ref.read(amountProvider);
+    final dAmount = Decimal.parse(amount);
+    if (dAmount < Decimal.parse(config.minAmount) || dAmount > Decimal.parse(config.maxAmount)) {
+      showToast(
+        t.costOfLiving.toast.amountLimit(
+          min: config.minAmount,
+          max: config.maxAmount,
+        ),
+      );
+      return;
+    }
+
     try {
       final amount = ref.read(amountProvider);
       final data = {
