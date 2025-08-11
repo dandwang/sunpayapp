@@ -159,12 +159,12 @@ class ThunesPaymentPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              DetailTile(t.thunes.rate, order.calculateRate),
-              DetailTile(
+              _tile(t.thunes.rate, order.calculateRate),
+              _tile(
                 t.thunes.fee,
                 '-${order.feeAmount} ${ThunesWithdraw.fiatCurrencyCode}',
               ),
-              DetailTile(
+              _tile(
                 t.thunes.totalPaymentAmount,
                 '-${order.payAmount} ${ThunesWithdraw.fiatCurrencyCode}',
               ),
@@ -172,8 +172,8 @@ class ThunesPaymentPage extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: _divider,
               ),
-              DetailTile(t.thunes.orderId, order.id),
-              DetailTile(t.thunes.createdDate, order.createdDate.ymdhm),
+              _tile(t.thunes.orderId, order.id),
+              _tile(t.thunes.createdDate, order.createdDate.ymdhm),
             ],
           ),
         ),
@@ -278,6 +278,8 @@ class ThunesPaymentPage extends ConsumerWidget {
     );
   }
 
+  Widget _tile(String left, String right) =>
+      DetailTile(left, right, dense: true);
   Widget get _divider => Container(color: AppColors.lightPrimary, height: 10);
 
   Future<void> _saveToContacts(WidgetRef ref, ThunesWithdraw withdraw) async {
