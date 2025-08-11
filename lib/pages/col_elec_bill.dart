@@ -2,6 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:photo_view/photo_view.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -39,11 +40,10 @@ class ElecBillPage extends ConsumerWidget {
           children: [
             _Header(),
             _BillNumberInput(value),
-            const SizedBox(height: 20),
             _AmountInput(data: value),
-            const SizedBox(height: 20),
             _CoinSelector(),
             // _AddToFavorite(),
+            const SizedBox(height: 20),
             const Divider(
               indent: 15,
               endIndent: 15,
@@ -51,6 +51,8 @@ class ElecBillPage extends ConsumerWidget {
               thickness: 0.5,
             ),
             _Summary(value),
+            const SizedBox(height: 20),
+            _BottonHints(),
             const SizedBox(height: 30),
             _SubmitButton(),
           ],
@@ -96,7 +98,7 @@ class _Header extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          leading: Image.asset('assets/water_blue.png'),
+          leading: Image.asset('assets/light_yellow.png'),
           title: Text(
             t.costOfLiving.elec.self,
             style: const TextStyle().large().w500(),
@@ -117,22 +119,58 @@ class _BillNumberInput extends ConsumerWidget with _Providers {
   const _BillNumberInput(this.data);
   final ElecBillConfig data;
 
+  showDemoImage({required BuildContext context, required String url}) {
+    showGeneralDialog(
+      context: context,
+      pageBuilder: (context, _, __) {
+        return PhotoView(
+          imageProvider: NetworkImage(url),
+          maxScale: PhotoViewComputedScale.contained * 2,
+          minScale: PhotoViewComputedScale.contained,
+          backgroundDecoration: const BoxDecoration(color: Colors.black),
+          onTapUp: (_, __, ___) {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final error = ref.watch(errorProvider);
-    return TextInputView(
+    final inputView = TextInputView(
       title: t.costOfLiving.serialNo,
       placeholder: t.costOfLiving.serialNoPlaceholder(min: data.minLen, max: data.maxLen),
       errorText: error.isEmpty ? null : error,
       maxLength: data.maxLen,
-      leading: const Text(
-        ' WWPS ',
-        style: TextStyle(fontSize: 15, color: AppColors.primary),
-      ),
+      // leading: const Text(
+      //   ' WWPS ',
+      //   style: TextStyle(fontSize: 15, color: AppColors.primary),
+      // ),
       onChanged: (text) {
         ref.read(billNoProvider.notifier).set(text);
       },
       // inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
+    );
+    return Stack(
+      children: [
+        inputView,
+        Positioned(
+          top: 0,
+          right: 15,
+          height: 25,
+          child: GestureDetector(
+            onTap: () {
+              showDemoImage(context: context, url: data.demo);
+            },
+            child: Text(
+              t.costOfLiving.demo,
+              style: const TextStyle().bold().colored(AppColors.primary),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -174,9 +212,9 @@ class _AmountInput extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return TextInputView(
-      title: '${t.costOfLiving.payAmount} (${data.coin})',
+      title: '${t.costOfLiving.billAmount} (${data.coin})',
       placeholder: t.costOfLiving.amountPlaceholder,
-      maxLength: data.maxLen,
+      // maxLength: data.maxLen,
       onChanged: (text) {
         ref.read(amountProvider.notifier).set(text);
       },
@@ -260,25 +298,25 @@ class _Summary extends ConsumerWidget with _Providers {
         Text(t.common.summary, style: textTheme.bodyLarge),
         _SummaryTile(
           isPrimary: false,
-          title: '${t.costOfLiving.amount}: ',
-          subtitle:
-              amount.isNotEmpty ? '$amount KHR' : '--',
+          title: '${t.costOfLiving.billAmount}: ',
+          subtitle: amount.isNotEmpty ? '$amount ${data.coin}' : '--',
         ),
-        Column(
-          spacing: 10,
-          children: [
-            _SummaryTile(
-              isPrimary: false,
-              title: '${t.costOfLiving.payAmount}: ',
-              subtitle: billAmount,
-            ),
-            _SummaryTile(
-              isPrimary: false,
-              title: '${t.costOfLiving.rate}: ',
-              subtitle: rate,
-            ),
-          ],
-        ),
+        if (coin != data.coin)
+          Column(
+            spacing: 10,
+            children: [
+              _SummaryTile(
+                isPrimary: false,
+                title: '${t.costOfLiving.payAmount}: ',
+                subtitle: billAmount,
+              ),
+              _SummaryTile(
+                isPrimary: false,
+                title: '${t.costOfLiving.rate}: ',
+                subtitle: rate,
+              ),
+            ],
+          ),
         _SummaryTile(
           isPrimary: true,
           title: '${t.costOfLiving.debitAmount}:',
@@ -293,8 +331,52 @@ class _Summary extends ConsumerWidget with _Providers {
   }
 }
 
+class _BottonHints extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    late final textStyle = Theme.of(context).textTheme.bodyMedium;
+    final desc = ref.watch(fetchBillsDescriptionProvider(ColMode.elec));
+    return switch (desc) {
+      AsyncData(:final value) => Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 15),
+          decoration: BoxDecoration(
+              color: const Color(0xFFFFFAE5), borderRadius: BorderRadius.circular(12)),
+          child: Column(
+            spacing: 10,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Text(
+              //   t.bills.introduce,
+              //   style: textStyle,
+              // ),
+              Text(
+                value.bizDesc ?? '--',
+                style: textStyle?.copyWith(color: const Color(0xFFF66F00)),
+              ),
+            ],
+          )),
+      _ => const SizedBox()
+    };
+  }
+}
+
 class _SubmitButton extends ConsumerWidget with _Providers {
   onSubmit(WidgetRef ref) async {
+    final config = ref.read(getElecBillConfigProvider).value!;
+    final amount = ref.read(amountProvider);
+    final dAmount = Decimal.parse(amount);
+    if (dAmount < Decimal.parse(config.minAmount) || dAmount > Decimal.parse(config.maxAmount)) {
+      showToast(
+        t.costOfLiving.toast.amountLimit(
+          min: config.minAmount,
+          max: config.maxAmount,
+        ),
+      );
+      return;
+    }
+
     try {
       final data = {
         'amount': ref.read(amountProvider),

@@ -367,12 +367,15 @@
     "taskType": "Business type",
     "telNo": "Phone Number",
     "toast": {
-      "unsupport": "No available amount for this number"
+      "unsupport": "No available amount for this number",
+      "amountLimit": "Payment amount limit: $min - $max"
     },
     "water": {
       "self": "Water Bill Payment",
       "selfSample": "Water Bill"
-    }
+    },
+    "billAmount": "",
+    "demo": "Demo"
   },
   "countryPick": {
     "select": "Select Area Code"
