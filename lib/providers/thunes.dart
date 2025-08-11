@@ -80,13 +80,13 @@ final thunesSelectedWithdrawWayIdProvider = stringValueProvider(
 @riverpod
 Future<String?> thunesBalance(Ref ref) async {
   final balance = await ref.watch(
-    apiGetBalanceProvider(ThunesWithdraw.fiatCurrencyCode).future,
+    apiGetBalanceProvider(thunesFiatCurrencyCode).future,
   );
   return balance;
 }
 
 @riverpod
-Future<ThunesCurrency?> thunesCurrency(Ref ref) async {
+Future<ThunesCurrencyConfig?> thunesCurrencyConfig(Ref ref) async {
   final currencyCode = ref.watch(thunesSelectedCurrencyCodeProvider);
   if (currencyCode.isEmpty) return null;
   final currencies = await ref.watch(apiGetThunesCurrencyListProvider.future);
@@ -99,7 +99,7 @@ Future<ThunesCurrency?> thunesCurrency(Ref ref) async {
 }
 
 @riverpod
-Future<ThunesWithdraw?> thunesWithdraw(Ref ref) async {
+Future<ThunesWithdrawConfig?> thunesWithdrawConfig(Ref ref) async {
   final currencyCode = ref.watch(thunesSelectedCurrencyCodeProvider);
   if (currencyCode.isEmpty) return null;
   final countryCode = ref.watch(thunesSelectedCountryCodeProvider);
@@ -125,7 +125,7 @@ Future<ThunesWithdraw?> thunesWithdraw(Ref ref) async {
 
 @riverpod
 Future<ThunesRate?> thunesRate(Ref ref) async {
-  final withdraw = await ref.watch(thunesWithdrawProvider.future);
+  final withdraw = await ref.watch(thunesWithdrawConfigProvider.future);
   if (withdraw == null) return null;
   final rate = await ref.watch(
     apiThunesGetRateProvider(
@@ -141,7 +141,7 @@ Future<ThunesRate?> thunesRate(Ref ref) async {
 Future<ThunesFee?> thunesFee(Ref ref) async {
   final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
   if (withdrawAmount.isEmpty) return null;
-  final withdraw = await ref.watch(thunesWithdrawProvider.future);
+  final withdraw = await ref.watch(thunesWithdrawConfigProvider.future);
   if (withdraw == null) return null;
   final rate = await ref.watch(thunesRateProvider.future);
   if (rate == null) return null;

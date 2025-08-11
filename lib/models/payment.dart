@@ -69,11 +69,11 @@ class ThunesTransferResult extends PaymentResult {
         ),
         OrderDetailItem(
           t.thunes.payAmount,
-          '$payAmount ${ThunesWithdraw.fiatCurrencyCode}',
+          '$payAmount $thunesFiatCurrencyCode',
         ),
         OrderDetailItem(
           t.transfer.fees,
-          '$feeAmount ${ThunesWithdraw.fiatCurrencyCode}',
+          '$feeAmount $thunesFiatCurrencyCode',
         ),
         OrderDetailItem(t.bill.exchangeRate, '$rate'),
       ],
@@ -100,7 +100,7 @@ class ThunesTransferResult extends PaymentResult {
               fontWeight: FontWeight.w600,
             ),
           ),
-          Text(ThunesWithdraw.fiatCurrencyCode, style: const TextStyle().large().grey8F()),
+          Text(thunesFiatCurrencyCode, style: const TextStyle().large().grey8F()),
         ],
       ),
     );

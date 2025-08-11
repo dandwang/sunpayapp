@@ -8,6 +8,8 @@ import '../i18n/strings.g.dart';
 part 'thunes.freezed.dart';
 part 'thunes.g.dart';
 
+const thunesFiatCurrencyCode = 'USD';
+
 @freezed
 abstract class ThunesLanguageCountry with _$ThunesLanguageCountry {
   const ThunesLanguageCountry._();
@@ -107,52 +109,52 @@ abstract class ThunesFee with _$ThunesFee {
 }
 
 @freezed
-abstract class ThunesCurrency with _$ThunesCurrency {
-  const ThunesCurrency._();
+abstract class ThunesCurrencyConfig with _$ThunesCurrencyConfig {
+  const ThunesCurrencyConfig._();
 
-  factory ThunesCurrency({
+  factory ThunesCurrencyConfig({
     required String currencyCode,
     required String document,
-    required List<ThunesCountry> enableCountryList,
-  }) = _ThunesCurrency;
+    required List<ThunesCountryConfig> enableCountryList,
+  }) = _ThunesCurrencyConfig;
 
-  factory ThunesCurrency.fromJson(Map<String, dynamic> json) =>
-      _$ThunesCurrencyFromJson(json);
+  factory ThunesCurrencyConfig.fromJson(Map<String, dynamic> json) =>
+      _$ThunesCurrencyConfigFromJson(json);
 }
 
 @freezed
-abstract class ThunesCountry with _$ThunesCountry {
-  const ThunesCountry._();
+abstract class ThunesCountryConfig with _$ThunesCountryConfig {
+  const ThunesCountryConfig._();
 
-  factory ThunesCountry({
+  factory ThunesCountryConfig({
     required String countryCode,
     required String countryName,
-    required List<ThunesWithdrawWay> enableTypeList,
-  }) = _ThunesCountry;
+    required List<ThunesWithdrawWayConfig> enableTypeList,
+  }) = _ThunesCountryConfig;
 
-  factory ThunesCountry.fromJson(Map<String, dynamic> json) =>
-      _$ThunesCountryFromJson(json);
+  factory ThunesCountryConfig.fromJson(Map<String, dynamic> json) =>
+      _$ThunesCountryConfigFromJson(json);
 }
 
 @freezed
-abstract class ThunesWithdrawWay with _$ThunesWithdrawWay {
-  const ThunesWithdrawWay._();
+abstract class ThunesWithdrawWayConfig with _$ThunesWithdrawWayConfig {
+  const ThunesWithdrawWayConfig._();
 
-  factory ThunesWithdrawWay({
+  factory ThunesWithdrawWayConfig({
     required String withdrawWayId,
     required String withdrawWayName,
-    required ThunesWithdraw detail,
-  }) = _ThunesWithdrawWay;
+    required ThunesWithdrawConfig detail,
+  }) = _ThunesWithdrawWayConfig;
 
-  factory ThunesWithdrawWay.fromJson(Map<String, dynamic> json) =>
-      _$ThunesWithdrawWayFromJson(json);
+  factory ThunesWithdrawWayConfig.fromJson(Map<String, dynamic> json) =>
+      _$ThunesWithdrawWayConfigFromJson(json);
 }
 
 @freezed
-abstract class ThunesWithdraw with _$ThunesWithdraw {
-  const ThunesWithdraw._();
+abstract class ThunesWithdrawConfig with _$ThunesWithdrawConfig {
+  const ThunesWithdrawConfig._();
 
-  const factory ThunesWithdraw({
+  const factory ThunesWithdrawConfig({
     required String creditInfo,
     required String payerInfo,
     required String receiverInfo,
@@ -162,12 +164,10 @@ abstract class ThunesWithdraw with _$ThunesWithdraw {
     required String detailConfigCode,
     required String withdrawWayId,
     required String withdrawWayName,
-  }) = _ThunesWithdraw;
+  }) = _ThunesWithdrawConfig;
 
-  factory ThunesWithdraw.fromJson(Map<String, dynamic> json) =>
-      _$ThunesWithdrawFromJson(json);
-
-  static const fiatCurrencyCode = 'USD';
+  factory ThunesWithdrawConfig.fromJson(Map<String, dynamic> json) =>
+      _$ThunesWithdrawConfigFromJson(json);
 }
 
 @freezed

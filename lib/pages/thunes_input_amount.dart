@@ -40,13 +40,13 @@ class ThunesInputAmountPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final balance = ref.watch(thunesBalanceProvider).valueOrNull;
-    final currency = ref.watch(thunesCurrencyProvider).valueOrNull;
+    final currencyConfig = ref.watch(thunesCurrencyConfigProvider).valueOrNull;
     final rate = ref.watch(thunesRateProvider).valueOrNull;
     final fee = ref.watch(thunesFeeProvider).valueOrNull;
     final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
     final enabled =
         balance != null &&
-        currency != null &&
+        currencyConfig != null &&
         rate != null &&
         fee != null &&
         withdrawAmount.isNotEmpty;
@@ -132,8 +132,8 @@ class ThunesInputAmountPage extends ConsumerWidget {
                           isBalanceHidden
                               ? '******'
                               : balance != null
-                              ? '$balance ${ThunesWithdraw.fiatCurrencyCode}'
-                              : '-- ${ThunesWithdraw.fiatCurrencyCode}',
+                              ? '$balance $thunesFiatCurrencyCode'
+                              : '-- $thunesFiatCurrencyCode',
                           style: const TextStyle(
                             color: Color(0xFF8DC666),
                             fontSize: 16,
@@ -178,7 +178,7 @@ class ThunesInputAmountPage extends ConsumerWidget {
                         children: [
                           Text(fee?.payAmount ?? '--', style: _styleUp),
                           const Text(
-                            ThunesWithdraw.fiatCurrencyCode,
+                            thunesFiatCurrencyCode,
                             style: _styleDown,
                           ),
                         ],
@@ -200,7 +200,7 @@ class ThunesInputAmountPage extends ConsumerWidget {
                         children: [
                           Text(fee?.feeAmount ?? '--', style: _styleUp),
                           const Text(
-                            ThunesWithdraw.fiatCurrencyCode,
+                            thunesFiatCurrencyCode,
                             style: _styleDown,
                           ),
                         ],
@@ -239,7 +239,7 @@ class ThunesInputAmountPage extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                currency?.document ?? '',
+                currencyConfig?.document ?? '',
                 style: const TextStyle(color: AppColors.grey77),
               ),
             ],
@@ -261,7 +261,7 @@ class ThunesInputAmountPage extends ConsumerWidget {
                     try {
                       showLoading();
                       final withdraw = await ref.read(
-                        thunesWithdrawProvider.future,
+                        thunesWithdrawConfigProvider.future,
                       );
                       if (withdraw == null) return;
                       final order = await ref.read(

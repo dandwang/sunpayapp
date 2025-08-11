@@ -60,7 +60,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${order.payAmount} ${ThunesWithdraw.fiatCurrencyCode}',
+                            '${order.payAmount} $thunesFiatCurrencyCode',
                             style: const TextStyle(
                               color: Color(0xFF586EFF),
                               fontSize: 24,
@@ -162,11 +162,11 @@ class ThunesPaymentPage extends ConsumerWidget {
               _tile(t.thunes.rate, order.calculateRate),
               _tile(
                 t.thunes.fee,
-                '-${order.feeAmount} ${ThunesWithdraw.fiatCurrencyCode}',
+                '-${order.feeAmount} $thunesFiatCurrencyCode',
               ),
               _tile(
                 t.thunes.totalPaymentAmount,
-                '-${order.payAmount} ${ThunesWithdraw.fiatCurrencyCode}',
+                '-${order.payAmount} $thunesFiatCurrencyCode',
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
@@ -238,7 +238,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                         );
                         if (save) {
                           final withdraw = await ref.read(
-                            thunesWithdrawProvider.future,
+                            thunesWithdrawConfigProvider.future,
                           );
                           if (withdraw != null) {
                             _saveToContacts(ref, withdraw);
@@ -282,7 +282,7 @@ class ThunesPaymentPage extends ConsumerWidget {
       DetailTile(left, right, dense: true);
   Widget get _divider => Container(color: AppColors.lightPrimary, height: 10);
 
-  Future<void> _saveToContacts(WidgetRef ref, ThunesWithdraw withdraw) async {
+  Future<void> _saveToContacts(WidgetRef ref, ThunesWithdrawConfig withdraw) async {
     final creditInfo = makeCreditInfo(ref);
     final payeeInfo = makePayeeInfo(ref);
     final payerInfo = makePayerInfo(ref);
