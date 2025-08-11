@@ -168,7 +168,7 @@ class ThunesPaymentPage extends ConsumerWidget {
               ),
               DetailTile(
                 t.thunes.totalPaymentAmount,
-                '-${fee?.payAmount ?? "--"} ${ThunesWithdraw.fiatCurrencyCode}',
+                '-${order.payAmount} ${ThunesWithdraw.fiatCurrencyCode}',
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
