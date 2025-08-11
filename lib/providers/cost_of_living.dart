@@ -1,0 +1,150 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../models/cost_of_living.dart';
+import '../providers/dio.dart';
+import '../models/payment.dart';
+
+part 'cost_of_living.g.dart';
+
+enum ColMode { phone, elec, water }
+
+@riverpod
+Future<ColDescription> fetchBillsDescription(Ref ref, ColMode mode) async {
+  final dio = ref.read(dioProvider);
+  final response = switch (mode) {
+    ColMode.phone => await dio.post('/recharge/support/desc/config'),
+    ColMode.water => await dio.post('/water/support/desc/config'),
+    ColMode.elec => await dio.post('/electric/support/desc/config')
+  };
+  return ColDescription.from(response.data['data']);
+}
+
+@riverpod
+class ColSelectedCoin extends _$ColSelectedCoin {
+  @override
+  String? build() {
+    return null;
+  }
+
+  void set(String coin) {
+    state = coin;
+  }
+}
+
+/// >>>>>>>>>>>>>>>>>>>>>> 话费 BEGIN <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+@riverpod
+Future<PhoneBillConfig> getPhoneBillConfig(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/recharge/support/config',
+    data: {'countryId': '2'},
+  );
+  return PhoneBillConfig.from(response.data['data']);
+}
+
+@riverpod
+Future<Map> createPhoneBillOrder(Ref ref, Map data) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/recharge/order/create', data: data);
+  return response.data['data'];
+}
+
+@riverpod
+Future<void> payPhoneBillOrder(Ref ref, Map data) async {
+  final dio = ref.read(dioProvider);
+  await dio.post(
+    '/recharge/pay', 
+    data: { ...data, 'equipmentId': '1', },
+  );
+}
+
+@riverpod
+Future<ColBillResult> getPhoneBillOrder(Ref ref, String orderId) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post(
+    '/recharge/detail', 
+    data: {'orderNo': orderId,},
+  );
+  return ColBillResult.from(response.data['data'], PaymentType.phoneBill);
+}
+
+@riverpod
+class SelectedPhoneBillProduct extends _$SelectedPhoneBillProduct {
+  @override
+  PhoneBillProduct? build() {
+    return null;
+  }
+
+  void set(PhoneBillProduct product) {
+    state = product;
+  }
+}
+/// >>>>>>>>>>>>>>>>>>>>>> 话费 END <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+/// >>>>>>>>>>>>>>>>>>>>>> 电费 BEGIN <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+@riverpod
+Future<ElecBillConfig> getElecBillConfig(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/electric/support/config');
+  return ElecBillConfig.fromJson(response.data['data']);
+}
+
+@riverpod
+Future<Map> createElecBillOrder(Ref ref, Map data) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/electric/create', data: data);
+  return response.data['data'];
+}
+
+@riverpod
+Future<Map> payElecBillOrder(Ref ref, Map data) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/electric/pay', data: data);
+  return response.data['data'];
+}
+
+@riverpod
+Future<ColBillResult> getElecBillOrder(Ref ref, String orderId) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/electric/detail', data: {
+    'orderNo': orderId
+  });
+  return ColBillResult.from(response.data['data'], PaymentType.elecBill);
+}
+/// >>>>>>>>>>>>>>>>>>>>>> 电费 END <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+/// >>>>>>>>>>>>>>>>>>>>>> 水费 BEGIN <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+@riverpod
+Future<WaterBillConfig> getWaterBillConfig(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/water/support/config');
+  return WaterBillConfig.fromJson(response.data['data']);
+}
+
+@riverpod
+Future<Map> createWaterBillOrder(Ref ref, Map data) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/water/create', data: data);
+  return response.data['data'];
+}
+
+@riverpod
+Future<Map> payWaterBillOrder(Ref ref, Map data) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/water/pay', data: data);
+  return response.data['data'];
+}
+
+@riverpod
+Future<ColBillResult> getWaterBillOrder(Ref ref, String orderId) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/water/detail', data: {
+    'orderNo': orderId
+  });
+  return ColBillResult.from(response.data['data'], PaymentType.waterBill);
+}
+/// >>>>>>>>>>>>>>>>>>>>>> 水费 END <<<<<<<<<<<<<<<<<<<<<<<<<<<<

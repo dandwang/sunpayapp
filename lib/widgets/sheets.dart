@@ -6,6 +6,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lanton/models/cost_of_living.dart';
+import 'package:lanton/models/payment.dart';
+import 'package:lanton/providers/cost_of_living.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/extensions/iterable.dart';
@@ -16,7 +19,6 @@ import '../i18n/strings.g.dart';
 import '../models/bill.dart';
 import '../models/coin.dart';
 import '../models/order.dart';
-import '../models/recharge.dart';
 import '../models/user.dart';
 import '../pages/customer_service.dart';
 import '../pages/payment_process.dart';
@@ -26,7 +28,6 @@ import '../providers/coin.dart';
 import '../providers/locale.dart';
 import '../providers/me.dart';
 import '../providers/pin_code_auth_type.dart';
-import '../providers/recharge.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
@@ -695,12 +696,12 @@ class BillDetailSheet extends ConsumerWidget {
                 ).future,
               );
               final result = await ref.read(
-                getRechargeOrderProvider(orderId).future,
+                getPhoneBillOrderProvider(orderId).future,
               );
               return result;
             } catch (e) {
               showErrorToast(e);
-              return RechargeResult.failed(orderId);
+              return ColBillResult.failed(orderId, PaymentType.phoneBill);
             }
           },
         );

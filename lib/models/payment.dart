@@ -11,10 +11,14 @@ enum PaymentType {
   transfer,
   /// 兑汇
   exchange,
-  /// 充值
-  recharge,
   ///
-  scanToPay
+  scanToPay,
+  /// 话费充值
+  phoneBill,
+  /// 水费充值
+  waterBill,
+  /// 电费充值
+  elecBill,
 }
 
 abstract class PaymentResult extends IOrderDetailView {

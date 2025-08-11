@@ -333,6 +333,47 @@
     "xxxFailed": "$xxx失败",
     "xxxSucceeded": "$xxx成功"
   },
+  "costOfLiving": {
+    "addToFavorite": "添加到收藏",
+    "amount": "充值金额",
+    "amountPlaceholder": "请输入金额",
+    "carrier": "运营商",
+    "coin": "选择付款币种",
+    "date": "充值日期",
+    "debitAmount": "借记金额",
+    "disabledFeature": "此功能暂时未开放",
+    "elec": {
+      "self": "电费缴费",
+      "selfSample": "电费"
+    },
+    "fillLabel": "手机充值",
+    "name": "名称",
+    "orderId": "订单号",
+    "pAmount": "选择金额",
+    "pCoin": "请选择",
+    "pName": "请输入",
+    "pTelNo": "请输入",
+    "payAmount": "付款金额",
+    "payment": "支付",
+    "phone": {
+      "self": "话费充值",
+      "selfSample": "话费"
+    },
+    "rate": "汇率",
+    "self": "生活缴费",
+    "serialNo": "缴费单号",
+    "serialNoPlaceholder": "输入 $min ~ $max 位缴费单号",
+    "taskId": "业务单号",
+    "taskType": "业务类型",
+    "telNo": "手机号",
+    "toast": {
+      "unsupport": "当前手机号无金额可选择"
+    },
+    "water": {
+      "self": "水费缴费",
+      "selfSample": "水费"
+    }
+  },
   "countryPick": {
     "select": "选择区号"
   },
@@ -539,30 +580,6 @@
     "hint": "使用此二维码收款",
     "payeeAccount": "收款人账号",
     "slogon": "扫码.支付.完成"
-  },
-  "recharge": {
-    "addToFavorite": "添加到收藏",
-    "amount": "充值金额",
-    "carrier": "运营商",
-    "coin": "选择付款币种",
-    "date": "充值日期",
-    "debitAmount": "借记金额",
-    "fillLabel": "手机充值",
-    "name": "名称",
-    "orderId": "订单号",
-    "pAmount": "选择金额",
-    "pCoin": "请选择",
-    "pName": "请输入",
-    "pTelNo": "请输入",
-    "payAmount": "付款金额",
-    "payment": "支付",
-    "rate": "汇率",
-    "self": "话费充值",
-    "taskId": "业务单号",
-    "telNo": "手机号",
-    "toast": {
-      "unsupport": "当前手机号无金额可选择"
-    }
   },
   "redPackageDetail": {
     "count": "红包个数",

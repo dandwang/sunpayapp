@@ -6,13 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
-import '../models/recharge.dart';
+import '../models/cost_of_living.dart';
 import '../pages/payment_process.dart';
 import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/pay_crypto.dart';
-import '../providers/recharge.dart';
+import '../providers/cost_of_living.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -21,17 +21,15 @@ import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
+import '../models/payment.dart';
 
-// mixin _Providers {
-//   InputProvider get telNoProvider => inputProvider(InputClan.rechargePhoneNumber);
-// }
-
-class RechargePage extends ConsumerWidget {
-  const RechargePage({super.key});
+/// 话费
+class PhoneBillPage extends ConsumerWidget {
+  const PhoneBillPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final config = ref.watch(fetchRechargeConfigProvider);
+    final config = ref.watch(getPhoneBillConfigProvider);
     final child = switch (config) {
       AsyncValue(isLoading: true) => const Center(
         child: CupertinoActivityIndicator(),
@@ -66,7 +64,7 @@ class RechargePage extends ConsumerWidget {
             Text('$error', style: const TextStyle().small().grey8F()),
             FilledButton.icon(
               onPressed: () {
-                ref.invalidate(fetchRechargeConfigProvider);
+                ref.invalidate(getPhoneBillConfigProvider);
               },
               label: Text(t.common.reload),
               icon: const Icon(Icons.refresh),
@@ -77,7 +75,7 @@ class RechargePage extends ConsumerWidget {
     };
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.recharge.self),
+        title: Text(t.costOfLiving.phone.selfSample),
         backgroundColor: Colors.white,
       ),
       backgroundColor: Colors.white,
@@ -95,7 +93,7 @@ class _Header extends StatelessWidget {
         ListTile(
           leading: Image.asset('assets/mobile.png'),
           title: Text(
-            t.recharge.fillLabel,
+            t.costOfLiving.fillLabel,
             style: const TextStyle().large().w500(),
           ),
         ),
@@ -112,7 +110,7 @@ class _Header extends StatelessWidget {
 
 class _PhoneNumberInput extends ConsumerStatefulWidget {
   const _PhoneNumberInput(this.data);
-  final RechargeModel data;
+  final PhoneBillConfig data;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
@@ -161,8 +159,8 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
     final error = ref.watch(errorProvider);
     return TextInputView(
       controller: controller,
-      title: t.recharge.telNo,
-      placeholder: t.recharge.pTelNo,
+      title: t.costOfLiving.telNo,
+      placeholder: t.costOfLiving.pTelNo,
       errorText: error.isEmpty ? null : error,
       maxLength: 10,
       leading: const Text(
@@ -180,8 +178,8 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
 
 class _CoinSelector extends ConsumerWidget {
   onCoinPick(WidgetRef ref) async {
-    final selectedCoin = ref.watch(rechargeCoinProvider);
-    final config = ref.read(fetchRechargeConfigProvider).valueOrNull!;
+    final selectedCoin = ref.watch(colSelectedCoinProvider);
+    final config = ref.read(getPhoneBillConfigProvider).valueOrNull!;
     final coin = await showAppSheet<String>(
       ref.context,
       builder:
@@ -192,16 +190,16 @@ class _CoinSelector extends ConsumerWidget {
           ),
     );
     if (coin != null) {
-      ref.read(rechargeCoinProvider.notifier).set(coin);
+      ref.read(colSelectedCoinProvider.notifier).set(coin);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final coin = ref.watch(rechargeCoinProvider);
+    final coin = ref.watch(colSelectedCoinProvider);
     return SelectorView(
-      title: t.recharge.coin,
-      placeholder: t.recharge.pCoin,
+      title: t.costOfLiving.coin,
+      placeholder: t.costOfLiving.pCoin,
       value: coin,
       onTap: () => onCoinPick(ref),
     );
@@ -210,11 +208,11 @@ class _CoinSelector extends ConsumerWidget {
 
 class _AmountSelector extends ConsumerWidget with _Providers {
   const _AmountSelector({required this.data});
-  final RechargeModel data;
+  final PhoneBillConfig data;
 
   onProductPick(WidgetRef ref) async {
     final telNo = ref.watch(telNoProvider);
-    final selectedProduct = ref.read(selectedRechargeProductProvider);
+    final selectedProduct = ref.read(selectedPhoneBillProductProvider);
     if (!telNo.startsWith('0') && telNo.length < 2) {
       return;
     }
@@ -227,17 +225,17 @@ class _AmountSelector extends ConsumerWidget with _Providers {
             : '0${telNo.substring(0, 2)}';
     final products = data.findProducts(prefix);
     if (products == null || products.isEmpty) {
-      showToast(t.recharge.toast.unsupport);
+      showToast(t.costOfLiving.toast.unsupport);
       return;
     }
-    final product = await showAppSheet<RechargeProduct>(
+    final product = await showAppSheet<PhoneBillProduct>(
       ref.context,
       builder: (_) {
         return _ProductSheet(products: products, selected: selectedProduct);
       },
     );
     if (product != null) {
-      ref.read(selectedRechargeProductProvider.notifier).set(product);
+      ref.read(selectedPhoneBillProductProvider.notifier).set(product);
     }
   }
 
@@ -245,16 +243,16 @@ class _AmountSelector extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(telNoProvider, (_, code) {
       final telNo = ref.watch(telNoProvider);
-      final selectedProduct = ref.read(selectedRechargeProductProvider);
+      final selectedProduct = ref.read(selectedPhoneBillProductProvider);
       if (selectedProduct == null) {
         return;
       }
       if (!telNo.startsWith('0') && telNo.length < 2) {
-        ref.invalidate(selectedRechargeProductProvider);
+        ref.invalidate(selectedPhoneBillProductProvider);
         return;
       }
       if (telNo.startsWith('0') && telNo.length < 3) {
-        ref.invalidate(selectedRechargeProductProvider);
+        ref.invalidate(selectedPhoneBillProductProvider);
         return;
       }
       final prefix =
@@ -265,14 +263,14 @@ class _AmountSelector extends ConsumerWidget with _Providers {
       if (products != null && products.isNotEmpty) {
         final index = products.indexWhere((e) => e.id == selectedProduct.id);
         if (index < 0) {
-          ref.invalidate(selectedRechargeProductProvider);
+          ref.invalidate(selectedPhoneBillProductProvider);
         }
       }
     });
-    final product = ref.watch(selectedRechargeProductProvider);
+    final product = ref.watch(selectedPhoneBillProductProvider);
     return SelectorView(
-      title: t.recharge.amount,
-      placeholder: t.recharge.pAmount,
+      title: t.costOfLiving.amount,
+      placeholder: t.costOfLiving.pAmount,
       value: product != null ? '${product.amount} ${product.coin}' : null,
       onTap: () => onProductPick(ref),
     );
@@ -323,8 +321,8 @@ class _Summary extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
     final currencies = ref.watch(apiGetCurrenciesProvider).valueOrNull;
-    final coin = ref.watch(rechargeCoinProvider);
-    final product = ref.watch(selectedRechargeProductProvider);
+    final coin = ref.watch(colSelectedCoinProvider);
+    final product = ref.watch(selectedPhoneBillProductProvider);
     String billAmount = '--';
     String rate = '--';
     if (coin != null && product != null && currencies != null) {
@@ -343,7 +341,7 @@ class _Summary extends ConsumerWidget with _Providers {
         Text(t.common.summary, style: textTheme.bodyLarge),
         _SummaryTile(
           isPrimary: false,
-          title: '${t.recharge.amount}: ',
+          title: '${t.costOfLiving.amount}: ',
           subtitle:
               product != null ? '${product.amount} ${product.coin}' : '--',
         ),
@@ -353,19 +351,19 @@ class _Summary extends ConsumerWidget with _Providers {
             children: [
               _SummaryTile(
                 isPrimary: false,
-                title: '${t.recharge.payAmount}: ',
+                title: '${t.costOfLiving.payAmount}: ',
                 subtitle: billAmount,
               ),
               _SummaryTile(
                 isPrimary: false,
-                title: '${t.recharge.rate}: ',
+                title: '${t.costOfLiving.rate}: ',
                 subtitle: rate,
               ),
             ],
           ),
         _SummaryTile(
           isPrimary: true,
-          title: '${t.recharge.debitAmount}:',
+          title: '${t.costOfLiving.debitAmount}:',
           subtitle: billAmount,
         ),
       ],
@@ -380,8 +378,8 @@ class _Summary extends ConsumerWidget with _Providers {
 class _SubmitButton extends ConsumerWidget with _Providers {
   onSubmit(WidgetRef ref) async {
     final telNo = ref.read(telNoProvider);
-    final coin = ref.read(rechargeCoinProvider);
-    final product = ref.read(selectedRechargeProductProvider);
+    final coin = ref.read(colSelectedCoinProvider);
+    final product = ref.read(selectedPhoneBillProductProvider);
     try {
       final data = {
         'mobileArea': '855',
@@ -390,7 +388,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         'productId': product!.id,
       };
       ref.read(loadingProvider.notifier).set(true);
-      var order = await ref.read(createRechargeOrderProvider(data).future);
+      var order = await ref.read(createPhoneBillOrderProvider(data).future);
       ref.read(loadingProvider.notifier).set(false);
       final pinCode = await showPinCodeVerify(ref);
       if (pinCode != null) {
@@ -404,14 +402,14 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               await ref.read(guardSafeProvider(cryptoObj).future);
               order['clientSign'] = cryptoObj.sign(order['clientSign']);
               order['payPassword'] = pinCode;
-              await ref.read(payRechargeOrderProvider(order).future);
+              await ref.read(payPhoneBillOrderProvider(order).future);
               final result = await ref.read(
-                getRechargeOrderProvider(order['orderNo']).future,
+                getPhoneBillOrderProvider(order['orderNo']).future,
               );
               return result;
             } catch (e) {
               showErrorToast(e);
-              return RechargeResult.failed(orderId);
+              return ColBillResult.failed(orderId, PaymentType.phoneBill);
             }
           },
         );
@@ -425,8 +423,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final telNo = ref.watch(telNoProvider);
-    final coin = ref.watch(rechargeCoinProvider);
-    final product = ref.watch(selectedRechargeProductProvider);
+    final coin = ref.watch(colSelectedCoinProvider);
+    final product = ref.watch(selectedPhoneBillProductProvider);
     final loading = ref.watch(loadingProvider);
     var state =
         coin == null || product == null
@@ -436,7 +434,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       state = ButtonState.disabled;
     }
     return StateButton(
-      label: t.recharge.self,
+      label: t.costOfLiving.self,
       state: loading ? ButtonState.loading : state,
       onPressed: () => onSubmit(ref),
     );
@@ -486,8 +484,8 @@ mixin _Providers {
 
 class _ProductSheet extends ConsumerWidget {
   const _ProductSheet({required this.products, this.selected});
-  final List<RechargeProduct> products;
-  final RechargeProduct? selected;
+  final List<PhoneBillProduct> products;
+  final PhoneBillProduct? selected;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -508,7 +506,7 @@ class _ProductSheet extends ConsumerWidget {
           ),
         ),
         ListTile(
-          title: Text(t.recharge.pAmount, style: const TextStyle().large()),
+          title: Text(t.costOfLiving.pAmount, style: const TextStyle().large()),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -552,8 +550,8 @@ class _ProductTile extends StatelessWidget {
     required this.width,
     required this.onTap,
   });
-  final RechargeProduct product;
-  final RechargeProduct? selected;
+  final PhoneBillProduct product;
+  final PhoneBillProduct? selected;
   final double width;
   final VoidCallback onTap;
 

@@ -46,6 +46,10 @@ enum AppRoute {
   customerService,
   setPinCode,
   verificationCode,
+  costOfLiving,
+  phoneBill,
+  waterBill,
+  elecBill,
 }
 
 enum AppRoutePathParameter {

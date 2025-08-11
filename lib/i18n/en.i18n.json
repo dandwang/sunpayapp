@@ -333,6 +333,47 @@
     "xxxFailed": "$xxx Failed",
     "xxxSucceeded": "$xxx Succeeded"
   },
+  "costOfLiving": {
+    "addToFavorite": "Add to Favorites",
+    "amount": "Recharge Amount",
+    "amountPlaceholder": "Please input amount",
+    "carrier": "Mobile Operator",
+    "coin": "Select Payment Currency",
+    "date": "Recharge Date",
+    "debitAmount": "Debit Amount",
+    "disabledFeature": "This feature is temporarily unavailable.",
+    "elec": {
+      "self": "Electricity Payment",
+      "selfSample": "Electricity Bill"
+    },
+    "fillLabel": "Mobile Top-up",
+    "name": "Name",
+    "orderId": "Transaction ID",
+    "pAmount": "Select Amount",
+    "pCoin": "Please Select",
+    "pName": "Please Enter",
+    "pTelNo": "Please Enter",
+    "payAmount": "Payment Amount",
+    "payment": "Payment",
+    "phone": {
+      "self": "Phone Bill Recharge",
+      "selfSample": "Phone Bill"
+    },
+    "rate": "Exchange Rate",
+    "self": "Utility payment",
+    "serialNo": "Payment order number",
+    "serialNoPlaceholder": "$min - $max digits.",
+    "taskId": "Transaction ID",
+    "taskType": "Business type",
+    "telNo": "Phone Number",
+    "toast": {
+      "unsupport": "No available amount for this number"
+    },
+    "water": {
+      "self": "Water Bill Payment",
+      "selfSample": "Water Bill"
+    }
+  },
   "countryPick": {
     "select": "Select Area Code"
   },
@@ -434,7 +475,7 @@
     "firstName": "Name",
     "gallery": "Upload from Gallery",
     "go": "Verify Now",
-    "hintText": "Complete identity verification to safeguard your account and ensure compliance.\nIn accordance with regulatory and security requirements, users must complete identity verification:\n• Verify your identity to enhance account security\n• Recover your wallet quickly with verified information if lost\n• Unlock higher payment limits and more feature access\n• Ensure payment and fund transfers meet compliance standards\n\nPlease complete identity verification as soon as possible to secure your account and enjoy Lanton’s safe payment services.",
+    "hintText": "Completing KYC security verification is crucial for the security of your account. Through KYC verification, you can authenticate your identity, enhance the security of your account, and gain access to more services and features of the LantonPay wallet. If your TELEGRAM account is lost or encounters any issues, your KYC verification information will also assist you in quickly restoring access to your LantonPay wallet account and funds. We recommend that you complete KYC verification as soon as possible to enjoy a safer and more convenient payment experience",
     "idCard": "ID Card",
     "lastName": "Surname",
     "limit": "1. Image size must not exceed 10MB.  \n2. Supported formats: JPG, JPEG, PNG, BMP, HEIC, WebP.  \n3. The ID number must match the number shown in the ID photo.  \n4. The ID image must be complete and clearly visible.",
@@ -539,30 +580,6 @@
     "hint": "Use this QR code to receive payment",
     "payeeAccount": "Recipient Account",
     "slogon": "Scan · Pay · Done"
-  },
-  "recharge": {
-    "addToFavorite": "Add to Favorites",
-    "amount": "Recharge Amount",
-    "carrier": "Mobile Operator",
-    "coin": "Select Payment Currency",
-    "date": "Recharge Date",
-    "debitAmount": "Debit Amount",
-    "fillLabel": "Mobile Top-up",
-    "name": "Name",
-    "orderId": "Transaction ID",
-    "pAmount": "Select Amount",
-    "pCoin": "Please Select",
-    "pName": "Please Enter",
-    "pTelNo": "Please Enter",
-    "payAmount": "Payment Amount",
-    "payment": "Payment",
-    "rate": "Exchange Rate",
-    "self": "Recharge",
-    "taskId": "Transaction ID",
-    "telNo": "Phone Number",
-    "toast": {
-      "unsupport": "No available amount for this number"
-    }
   },
   "redPackageDetail": {
     "count": "Number of Red Packets",

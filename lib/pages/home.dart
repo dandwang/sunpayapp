@@ -341,7 +341,7 @@ class _MainButtons extends ConsumerWidget {
       },
     );
     final rechargeButton = _GridButton(
-      label: context.t.recharge.self,
+      label: context.t.costOfLiving.self,
       assetName: 'home_recharge',
       onPressed: () {
         if (me == null) {

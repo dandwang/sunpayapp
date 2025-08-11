@@ -76,8 +76,10 @@ class _ContentView extends StatelessWidget {
     final typeText = switch (data.type) {
       PaymentType.transfer => t.transfer.self,
       PaymentType.exchange => t.exchange.self,
-      PaymentType.recharge => t.recharge.payment,
       PaymentType.scanToPay => t.common.pay,
+      PaymentType.phoneBill => t.costOfLiving.payment,
+      PaymentType.waterBill => t.costOfLiving.payment,
+      PaymentType.elecBill => t.costOfLiving.payment,
     };
     final statusText = switch (data.status) {
       PaymentStatus.processing => t.paymentResult.processing,
@@ -155,7 +157,9 @@ class _ExtraButtons extends StatelessWidget {
     final name = switch (data.type) {
       PaymentType.exchange => 'EXCHANGE',
       PaymentType.transfer || PaymentType.scanToPay => 'TRANSFER',
-      PaymentType.recharge => 'RECHARGE',
+      PaymentType.phoneBill => 'RECHARGE',
+      PaymentType.waterBill => 'RECHARGE',
+      PaymentType.elecBill => 'RECHARGE',
     };
     final widget = AlbumBillDetail(bill: data);
     _showAnimator(

@@ -28,6 +28,8 @@ enum InputClan {
   verifyNewPhoneNumber,
   changePassword,
   changePinCode,
+  wwps,
+  wwpsAmount,
 }
 
 enum StringValueClan {

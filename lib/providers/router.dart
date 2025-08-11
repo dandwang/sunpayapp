@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/pages/col_entry.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -35,7 +36,6 @@ import '../pages/phone_number.dart';
 import '../pages/pin_code_verify.dart';
 import '../pages/profile_settings.dart';
 import '../pages/receive_qrcode.dart';
-import '../pages/recharge.dart';
 import '../pages/scan.dart';
 import '../pages/scan_to_pay.dart';
 import '../pages/security_settings.dart';
@@ -54,6 +54,9 @@ import '../pages/verification_code.dart';
 import '../pages/verify_password.dart';
 import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
+import '../pages/col_phone_bill.dart';
+import '../pages/col_water_bill.dart';
+import '../pages/col_elec_bill.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/dialogs.dart';
@@ -406,7 +409,7 @@ List<StatefulShellBranch> _branches = [
           _receiveQrcodeRoute,
           _transferRoute,
           _exchangeRoute,
-          _rechargeRoute,
+          _costOfLivingRoute,
           GoRoute(
             path: AppRoute.paymentResult.name,
             name: AppRoute.paymentResult.name,
@@ -651,11 +654,37 @@ GoRoute _exchangeRoute = GoRoute(
   ],
 );
 
-GoRoute _rechargeRoute = GoRoute(
-  path: AppRoute.recharge.name,
-  name: AppRoute.recharge.name,
+GoRoute _costOfLivingRoute = GoRoute(
+  path: AppRoute.costOfLiving.name,
+  name: AppRoute.costOfLiving.name,
   parentNavigatorKey: rootNavigatorKey,
   pageBuilder: (_, __) {
-    return const CupertinoPage(child: RechargePage());
+    return const CupertinoPage(child: CostOfLivingPage());
   },
+  routes: [
+    GoRoute(
+      path: AppRoute.phoneBill.name,
+      name: AppRoute.phoneBill.name,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, __) {
+        return const CupertinoPage(child: PhoneBillPage());
+      },
+    ),
+    GoRoute(
+      path: AppRoute.waterBill.name,
+      name: AppRoute.waterBill.name,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, __) {
+        return const CupertinoPage(child: WaterBillPage());
+      },
+    ),
+    GoRoute(
+      path: AppRoute.elecBill.name,
+      name: AppRoute.elecBill.name,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, __) {
+        return const CupertinoPage(child: ElecBillPage());
+      },
+    ),
+  ]
 );
