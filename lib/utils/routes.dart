@@ -35,7 +35,6 @@ enum AppRoute {
   exchange,
   exchangeConfirm,
   scanToPay,
-  recharge,
   receiveQrcode,
   blank,
   authorization,

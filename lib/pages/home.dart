@@ -352,7 +352,7 @@ class _MainButtons extends ConsumerWidget {
           showKycAuth(context);
           return;
         }
-        context.pushNamed(AppRoute.recharge.name);
+        context.pushNamed(AppRoute.costOfLiving.name);
       },
     );
     final billButton = _GridButton(
