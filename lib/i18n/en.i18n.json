@@ -337,10 +337,12 @@
     "addToFavorite": "Add to Favorites",
     "amount": "Recharge Amount",
     "amountPlaceholder": "Please input amount",
+    "billAmount": "",
     "carrier": "Mobile Operator",
     "coin": "Select Payment Currency",
     "date": "Recharge Date",
     "debitAmount": "Debit Amount",
+    "demo": "Demo",
     "disabledFeature": "This feature is temporarily unavailable.",
     "elec": {
       "self": "Electricity Payment",
@@ -367,15 +369,13 @@
     "taskType": "Business type",
     "telNo": "Phone Number",
     "toast": {
-      "unsupport": "No available amount for this number",
-      "amountLimit": "Payment amount limit: $min - $max"
+      "amountLimit": "Payment amount limit: $min - $max",
+      "unsupport": "No available amount for this number"
     },
     "water": {
       "self": "Water Bill Payment",
       "selfSample": "Water Bill"
-    },
-    "billAmount": "",
-    "demo": "Demo"
+    }
   },
   "countryPick": {
     "select": "Select Area Code"

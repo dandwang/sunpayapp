@@ -303,7 +303,7 @@ class _Summary extends ConsumerWidget with _Providers {
           isPrimary: false,
           title: '${t.costOfLiving.billAmount}: ',
           subtitle:
-              amount.isNotEmpty ? '$amount KHR' : '--',
+              amount.isNotEmpty ? '$amount ${data.coin}' : '--',
         ),
         if (coin != data.coin)
           Column(
@@ -368,7 +368,7 @@ class _BottonHints extends ConsumerWidget {
 
 class _SubmitButton extends ConsumerWidget with _Providers {
   onSubmit(WidgetRef ref) async {
-    final config = ref.read(getElecBillConfigProvider).value!;
+    final config = ref.read(getWaterBillConfigProvider).value!;
     final amount = ref.read(amountProvider);
     final dAmount = Decimal.parse(amount);
     if (dAmount < Decimal.parse(config.minAmount) || dAmount > Decimal.parse(config.maxAmount)) {

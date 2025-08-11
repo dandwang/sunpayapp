@@ -337,10 +337,12 @@
     "addToFavorite": "添加到收藏",
     "amount": "充值金额",
     "amountPlaceholder": "请输入金额",
+    "billAmount": "账单金额",
     "carrier": "运营商",
     "coin": "选择付款币种",
     "date": "充值日期",
     "debitAmount": "借记金额",
+    "demo": "示例",
     "disabledFeature": "此功能暂时未开放",
     "elec": {
       "self": "电费缴费",
@@ -367,15 +369,13 @@
     "taskType": "业务类型",
     "telNo": "手机号",
     "toast": {
-      "unsupport": "当前手机号无金额可选择",
-      "amountLimit": "缴费金额限制: $min - $max"
+      "amountLimit": "缴费金额限制: $min - $max",
+      "unsupport": "当前手机号无金额可选择"
     },
     "water": {
       "self": "水费缴费",
       "selfSample": "水费"
-    },
-    "billAmount": "账单金额",
-    "demo": "示例"
+    }
   },
   "countryPick": {
     "select": "选择区号"
