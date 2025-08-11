@@ -11,7 +11,7 @@ import '../widgets/views.dart';
 
 final _searchProvider = inputProvider(InputClan.thunesSearchCountry);
 
-Future<ThunesCountryCode?> showThunesCountryPicker({
+Future<ThunesLanguageCountry?> showThunesCountryPicker({
   required BuildContext context,
   String? selectedCountry,
   bool showDialCode = true,
@@ -114,7 +114,7 @@ class _Countries extends ConsumerWidget {
     this.selectedCountry,
     required this.showDialCode
   });
-  final List<ThunesCountryCode> countries;
+  final List<ThunesLanguageCountry> countries;
   final String? selectedCountry;
   final bool showDialCode;
 
@@ -157,7 +157,7 @@ class _CountryTile extends ConsumerWidget {
     this.selected = false,
     required this.showDialCode
   });
-  final ThunesCountryCode country;
+  final ThunesLanguageCountry country;
   final bool selected;
   final bool showDialCode;
 

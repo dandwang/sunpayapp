@@ -1,21 +1,22 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../models/thunes.dart';
+import '../models/thunes.dart' as model;
 
 part 'countries.g.dart';
 
-enum ThunesCountryClan { nationality }
+enum ThunesLanguageCountryClan { nationality, withdraw }
 
 @riverpod
-class ThunesCountry extends _$ThunesCountry {
+class ThunesLanguageCountry extends _$ThunesLanguageCountry {
   @override
-  ThunesCountryCode? build(ThunesCountryClan clan) {
+  model.ThunesLanguageCountry? build(ThunesLanguageCountryClan clan) {
     return switch (clan) {
-      ThunesCountryClan.nationality => ThunesCountryCode.china,
+      ThunesLanguageCountryClan.nationality ||
+      ThunesLanguageCountryClan.withdraw => model.ThunesLanguageCountry.china,
     };
   }
 
-  void set(ThunesCountryCode? value) {
+  void set(model.ThunesLanguageCountry? value) {
     state = value;
   }
 }

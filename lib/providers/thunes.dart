@@ -51,8 +51,11 @@ final thunesPayerAddressProvider = inputProvider(InputClan.thunesPayerAddress);
 final thunesPayerIdCardNumberProvider = inputProvider(
   InputClan.thunesPayerIdCardNumber,
 );
-final thunesPayerNationalityProvider = thunesCountryProvider(
-  ThunesCountryClan.nationality,
+final thunesPayerNationalityProvider = thunesLanguageCountryProvider(
+  ThunesLanguageCountryClan.nationality,
+);
+final thunesWithdrawCountryProvider = thunesLanguageCountryProvider(
+  ThunesLanguageCountryClan.withdraw,
 );
 final thunesPayerBirthdayProvider = appDateTimeProvider(
   DateTimeClan.thunesPayerBirthday,
@@ -64,33 +67,52 @@ final thunesSaveToRecentContactsProvider = boolValueProvider(
 final thunesWithdrawAmountProvider = inputProvider(
   InputClan.thunesWithdrawAmount,
 );
+final thunesSelectedCurrencyCodeProvider = stringValueProvider(
+  StringValueClan.thunesSelectedCurrencyCode,
+);
+final thunesSelectedCountryCodeProvider = stringValueProvider(
+  StringValueClan.thunesSelectedCountryCode,
+);
+final thunesSelectedWithdrawWayIdProvider = stringValueProvider(
+  StringValueClan.thunesSelectedWithdrawWayId,
+);
 
 @riverpod
-Future<ThunesCurrency?> thunesCurrency(
-  Ref ref, {
-  required String currencyCode,
-}) async {
+Future<String?> thunesBalance(Ref ref) async {
+  final balance = await ref.watch(
+    apiGetBalanceProvider(ThunesWithdraw.fiatCurrencyCode).future,
+  );
+  return balance;
+}
+
+@riverpod
+Future<ThunesCurrency?> thunesCurrency(Ref ref) async {
+  final currencyCode = ref.watch(thunesSelectedCurrencyCodeProvider);
+  if (currencyCode.isEmpty) return null;
   final currencies = await ref.watch(apiGetThunesCurrencyListProvider.future);
   return findThuneCurrency(currencies: currencies, currencyCode: currencyCode);
 }
 
 @riverpod
-Future<ThunesWithdraw?> thunesWithdraw(
-  Ref ref, {
-  required ThunesWithdraw match,
-}) async {
+Future<ThunesWithdraw?> thunesWithdraw(Ref ref) async {
+  final currencyCode = ref.watch(thunesSelectedCurrencyCodeProvider);
+  if (currencyCode.isEmpty) return null;
+  final countryCode = ref.watch(thunesSelectedCountryCodeProvider);
+  if (countryCode.isEmpty) return null;
+  final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
+  if (withdrawWayId.isEmpty) return null;
   final currencies = await ref.watch(apiGetThunesCurrencyListProvider.future);
   return findThuneWithdraw(
     currencies: currencies,
-    currencyCode: match.currencyCode,
-    countryCode: match.countryCode,
-    withdrawWayId: match.withdrawWayId,
+    currencyCode: currencyCode,
+    countryCode: countryCode,
+    withdrawWayId: withdrawWayId,
   );
 }
 
 @riverpod
-Future<ThunesRate?> thunesRate(Ref ref, {required ThunesWithdraw match}) async {
-  final withdraw = await ref.watch(thunesWithdrawProvider(match: match).future);
+Future<ThunesRate?> thunesRate(Ref ref) async {
+  final withdraw = await ref.watch(thunesWithdrawProvider.future);
   if (withdraw == null) return null;
   final rate = await ref.watch(
     apiThunesGetRateProvider(
@@ -103,12 +125,12 @@ Future<ThunesRate?> thunesRate(Ref ref, {required ThunesWithdraw match}) async {
 }
 
 @riverpod
-Future<ThunesFee?> thunesFee(Ref ref, {required ThunesWithdraw match}) async {
+Future<ThunesFee?> thunesFee(Ref ref) async {
   final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
   if (withdrawAmount.isEmpty) return null;
-  final withdraw = await ref.watch(thunesWithdrawProvider(match: match).future);
+  final withdraw = await ref.watch(thunesWithdrawProvider.future);
   if (withdraw == null) return null;
-  final rate = await ref.watch(thunesRateProvider(match: match).future);
+  final rate = await ref.watch(thunesRateProvider.future);
   if (rate == null) return null;
   final fee = await ref.watch(
     apiThunesGetFeeProvider(

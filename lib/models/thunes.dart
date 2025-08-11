@@ -8,21 +8,21 @@ part 'thunes.freezed.dart';
 part 'thunes.g.dart';
 
 @freezed
-abstract class ThunesCountryCode with _$ThunesCountryCode {
-  const ThunesCountryCode._();
+abstract class ThunesLanguageCountry with _$ThunesLanguageCountry {
+  const ThunesLanguageCountry._();
 
-  factory ThunesCountryCode({
+  factory ThunesLanguageCountry({
     required String countryCode,
     required String countryName,
     String? countryNameCn,
     String? countryNameKm,
     String? countryNameVi,
-  }) = _ThunesCountryCode;
+  }) = _ThunesLanguageCountry;
 
-  factory ThunesCountryCode.fromJson(Map<String, dynamic> json) =>
-      _$ThunesCountryCodeFromJson(json);
+  factory ThunesLanguageCountry.fromJson(Map<String, dynamic> json) =>
+      _$ThunesLanguageCountryFromJson(json);
 
-  static final china = ThunesCountryCode(
+  static final china = ThunesLanguageCountry(
     countryCode: 'CHN',
     countryName: 'China',
     countryNameCn: '中国',
@@ -166,18 +166,6 @@ abstract class ThunesWithdraw with _$ThunesWithdraw {
   factory ThunesWithdraw.fromJson(Map<String, dynamic> json) =>
       _$ThunesWithdrawFromJson(json);
 
-  static const chinaRmbUnionPay = ThunesWithdraw(
-    creditInfo: '',
-    payerInfo: '',
-    receiverInfo: '',
-    currencyCode: 'CNY',
-    countryCode: 'CHN',
-    countryName: 'China',
-    detailConfigCode: '735',
-    withdrawWayId: '2067',
-    withdrawWayName: 'UnionPay',
-  );
-
   static const fiatCurrencyCode = 'USD';
 }
 
@@ -247,12 +235,12 @@ ThunesCurrency? findThuneCurrency({
 }
 
 ThunesWithdraw? findThuneWithdraw({
-  List<ThunesCurrency>? currencies,
+  required List<ThunesCurrency> currencies,
   required String currencyCode,
   required String countryCode,
   required String withdrawWayId,
 }) {
-  for (final currency in currencies ?? []) {
+  for (final currency in currencies) {
     if (currency.currencyCode == currencyCode) {
       for (final country in currency.enableCountryList) {
         if (country.countryCode == countryCode) {

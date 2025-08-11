@@ -25,14 +25,8 @@ class ThunesPaymentPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final rate =
-        ref
-            .watch(thunesRateProvider(match: ThunesWithdraw.chinaRmbUnionPay))
-            .valueOrNull;
-    final fee =
-        ref
-            .watch(thunesFeeProvider(match: ThunesWithdraw.chinaRmbUnionPay))
-            .valueOrNull;
+    final rate = ref.watch(thunesRateProvider).valueOrNull;
+    final fee = ref.watch(thunesFeeProvider).valueOrNull;
     return AppScaffold(
       appBar: AppBar(
         title: Text(
@@ -168,10 +162,13 @@ class ThunesPaymentPage extends ConsumerWidget {
               ),
               const SizedBox(height: 24),
               DetailTile(t.thunes.rate, rate?.calculateRate ?? '--'),
-              DetailTile(t.thunes.fee, '-${fee?.feeAmount ?? "--"} USD'),
+              DetailTile(
+                t.thunes.fee,
+                '-${fee?.feeAmount ?? "--"} ${ThunesWithdraw.fiatCurrencyCode}',
+              ),
               DetailTile(
                 t.thunes.totalPaymentAmount,
-                '-${fee?.payAmount ?? "--"} USD',
+                '-${fee?.payAmount ?? "--"} ${ThunesWithdraw.fiatCurrencyCode}',
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
@@ -203,7 +200,9 @@ class ThunesPaymentPage extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
                 child: Text(t.common.cancel),
               ),
             ),
@@ -241,9 +240,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                         );
                         if (save) {
                           final withdraw = await ref.read(
-                            thunesWithdrawProvider(
-                              match: ThunesWithdraw.chinaRmbUnionPay,
-                            ).future,
+                            thunesWithdrawProvider.future,
                           );
                           if (withdraw != null) {
                             _saveToContacts(ref, withdraw);

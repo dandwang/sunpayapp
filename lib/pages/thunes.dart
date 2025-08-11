@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
-import '../models/thunes.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -47,7 +46,7 @@ class ThunesPage extends ConsumerWidget {
             shrinkWrap: true,
             children: [
               const SizedBox(height: 86),
-              _top(context),
+              _top(context, ref),
               _divider,
               // _contacts(context),
               // _divider,
@@ -177,7 +176,8 @@ class ThunesPage extends ConsumerWidget {
     );
   }
 
-  Widget _top(BuildContext context) {
+  Widget _top(BuildContext context, WidgetRef ref) {
+    final country = ref.watch(thunesWithdrawCountryProvider)!;
     const height = 58.0;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -194,7 +194,7 @@ class ThunesPage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    ThunesCountryCode.china.name,
+                    country.name,
                     style: const TextStyle(color: Colors.black, fontSize: 15),
                   ),
                   // Icon(Icons.arrow_drop_down),
@@ -210,12 +210,12 @@ class ThunesPage extends ConsumerWidget {
             child: CupertinoButton(
               minSize: height,
               onPressed: () {},
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'CNY',
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    ref.watch(thunesSelectedCurrencyCodeProvider),
+                    style: const TextStyle(color: Colors.black, fontSize: 15),
                   ),
                   // Icon(Icons.arrow_drop_down),
                 ],

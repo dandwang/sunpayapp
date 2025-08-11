@@ -71,6 +71,9 @@ enum StringValueClan {
   thunesPayeeLastNameReset,
   thunesPayeeIdCardNumberReset,
   thunesPayeeCreditCardNumberReset,
+  thunesSelectedCurrencyCode,
+  thunesSelectedCountryCode,
+  thunesSelectedWithdrawWayId,
 }
 
 enum IntValueClan { general, cardType, refreshHome }
@@ -126,6 +129,9 @@ class StringValue extends _$StringValue {
       StringValueClan.countryCodeOnVerifyPhoneNumber ||
       StringValueClan.countryCodeOnVerifyOldPhoneNumber ||
       StringValueClan.countryCodeOnVerifyNewPhoneNumber => '855',
+      StringValueClan.thunesSelectedCurrencyCode => 'CNY',
+      StringValueClan.thunesSelectedCountryCode => 'CHN',
+      StringValueClan.thunesSelectedWithdrawWayId => '2067',
       _ => '',
     };
   }

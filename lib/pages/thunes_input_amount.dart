@@ -39,27 +39,17 @@ class ThunesInputAmountPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final balance =
-        ref
-            .watch(apiGetBalanceProvider(ThunesWithdraw.fiatCurrencyCode))
-            .valueOrNull;
-    final currency =
-        ref
-            .watch(
-              thunesCurrencyProvider(
-                currencyCode: ThunesWithdraw.chinaRmbUnionPay.currencyCode,
-              ),
-            )
-            .valueOrNull;
-    final rate =
-        ref
-            .watch(thunesRateProvider(match: ThunesWithdraw.chinaRmbUnionPay))
-            .valueOrNull;
+    final balance = ref.watch(thunesBalanceProvider).valueOrNull;
+    final currency = ref.watch(thunesCurrencyProvider).valueOrNull;
+    final rate = ref.watch(thunesRateProvider).valueOrNull;
+    final fee = ref.watch(thunesFeeProvider).valueOrNull;
     final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
-    final fee =
-        ref
-            .watch(thunesFeeProvider(match: ThunesWithdraw.chinaRmbUnionPay))
-            .valueOrNull;
+    final enabled =
+        balance != null &&
+        currency != null &&
+        rate != null &&
+        fee != null &&
+        withdrawAmount.isNotEmpty;
     return AppScaffold(
       appBar: AppBar(
         title: Text(
@@ -117,7 +107,7 @@ class ThunesInputAmountPage extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      ThunesWithdraw.chinaRmbUnionPay.currencyCode,
+                      ref.watch(thunesSelectedCurrencyCodeProvider),
                       style: const TextStyle(
                         fontSize: 34,
                         fontWeight: FontWeight.bold,
@@ -262,42 +252,46 @@ class ThunesInputAmountPage extends ConsumerWidget {
         width: double.infinity,
         child: ActionButton(
           text: t.thunes.confirmToTransfer,
-          onPressed: () async {
-            final creditInfo = makeCreditInfo(ref);
-            final payeeInfo = makePayeeInfo(ref);
-            final payerInfo = makePayerInfo(ref);
-            try {
-              showLoading();
-              final withdraw = await ref.read(
-                thunesWithdrawProvider(
-                  match: ThunesWithdraw.chinaRmbUnionPay,
-                ).future,
-              );
-              if (withdraw == null) return;
-              final order = await ref.read(
-                apiThunesCreateOrderProvider(
-                  creditInfo: creditInfo,
-                  payerInfo: payerInfo,
-                  receiverInfo: payeeInfo,
-                  calculateRate: rate!.calculateRate,
-                  detailConfigCode: withdraw.detailConfigCode,
-                  payAmount: fee!.payAmount,
-                  feeAmount: fee.feeAmount,
-                  withdrawAmount: withdrawAmount,
-                  withdrawCountryCode: withdraw.countryCode,
-                  withdrawCountryName: withdraw.countryName,
-                  withdrawCurrencyCode: withdraw.currencyCode,
-                  withdrawWayId: withdraw.withdrawWayId,
-                  withdrawWayName: withdraw.withdrawWayName,
-                ).future,
-              );
-              context.pushNamed(AppRoute.thunesPayment.name, extra: order);
-            } catch (e) {
-              showErrorToast(e);
-            } finally {
-              hideLoading();
-            }
-          },
+          onPressed:
+              enabled
+                  ? () async {
+                    final creditInfo = makeCreditInfo(ref);
+                    final payeeInfo = makePayeeInfo(ref);
+                    final payerInfo = makePayerInfo(ref);
+                    try {
+                      showLoading();
+                      final withdraw = await ref.read(
+                        thunesWithdrawProvider.future,
+                      );
+                      if (withdraw == null) return;
+                      final order = await ref.read(
+                        apiThunesCreateOrderProvider(
+                          creditInfo: creditInfo,
+                          payerInfo: payerInfo,
+                          receiverInfo: payeeInfo,
+                          calculateRate: rate.calculateRate,
+                          detailConfigCode: withdraw.detailConfigCode,
+                          payAmount: fee.payAmount,
+                          feeAmount: fee.feeAmount,
+                          withdrawAmount: withdrawAmount,
+                          withdrawCountryCode: withdraw.countryCode,
+                          withdrawCountryName: withdraw.countryName,
+                          withdrawCurrencyCode: withdraw.currencyCode,
+                          withdrawWayId: withdraw.withdrawWayId,
+                          withdrawWayName: withdraw.withdrawWayName,
+                        ).future,
+                      );
+                      context.pushNamed(
+                        AppRoute.thunesPayment.name,
+                        extra: order,
+                      );
+                    } catch (e) {
+                      showErrorToast(e);
+                    } finally {
+                      hideLoading();
+                    }
+                  }
+                  : null,
         ),
       ),
     );
