@@ -317,8 +317,9 @@ class DetailTile extends StatelessWidget {
   final String left;
   final String right;
   final String? copy;
+  final bool? dense;
 
-  const DetailTile(this.left, this.right, {super.key, this.copy});
+  const DetailTile(this.left, this.right, {super.key, this.copy, this.dense});
 
   @override
   Widget build(BuildContext context) {
@@ -331,7 +332,7 @@ class DetailTile extends StatelessWidget {
       textAlign: TextAlign.end,
     );
     return LeftRightTile(
-      dense: true,
+      dense: dense,
       left: Text(
         left,
         style: const TextStyle(
