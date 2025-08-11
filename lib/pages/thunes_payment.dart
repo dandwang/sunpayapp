@@ -25,8 +25,6 @@ class ThunesPaymentPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final rate = ref.watch(thunesRateProvider).valueOrNull;
-    final fee = ref.watch(thunesFeeProvider).valueOrNull;
     return AppScaffold(
       appBar: AppBar(
         title: Text(
@@ -161,10 +159,10 @@ class ThunesPaymentPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              DetailTile(t.thunes.rate, rate?.calculateRate ?? '--'),
+              DetailTile(t.thunes.rate, order.calculateRate),
               DetailTile(
                 t.thunes.fee,
-                '-${fee?.feeAmount ?? "--"} ${ThunesWithdraw.fiatCurrencyCode}',
+                '-${order.feeAmount} ${ThunesWithdraw.fiatCurrencyCode}',
               ),
               DetailTile(
                 t.thunes.totalPaymentAmount,
