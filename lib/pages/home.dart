@@ -334,10 +334,10 @@ class _MainButtons extends ConsumerWidget {
       },
     );
     final thunesButton = _GridButton(
-      label: context.t.finance.card,
+      label: context.t.thunes.self,
       assetName: 'home_cards',
       onPressed: () {
-        context.pushNamed(AppRoute.cards.name);
+        context.pushNamed(AppRoute.thunes.name);
       },
     );
     final rechargeButton = _GridButton(
