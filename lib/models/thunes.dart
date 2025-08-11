@@ -221,37 +221,3 @@ abstract class ThunesOrder with _$ThunesOrder {
   factory ThunesOrder.fromJson(Map<String, dynamic> json) =>
       _$ThunesOrderFromJson(json);
 }
-
-ThunesCurrency? findThuneCurrency({
-  List<ThunesCurrency>? currencies,
-  required String currencyCode,
-}) {
-  for (final currency in currencies ?? []) {
-    if (currency.currencyCode == currencyCode) {
-      return currency;
-    }
-  }
-  return null;
-}
-
-ThunesWithdraw? findThuneWithdraw({
-  required List<ThunesCurrency> currencies,
-  required String currencyCode,
-  required String countryCode,
-  required String withdrawWayId,
-}) {
-  for (final currency in currencies) {
-    if (currency.currencyCode == currencyCode) {
-      for (final country in currency.enableCountryList) {
-        if (country.countryCode == countryCode) {
-          for (final withdrawWay in country.enableTypeList) {
-            if (withdrawWay.withdrawWayId == withdrawWayId) {
-              return withdrawWay.detail;
-            }
-          }
-        }
-      }
-    }
-  }
-  return null;
-}

@@ -90,7 +90,12 @@ Future<ThunesCurrency?> thunesCurrency(Ref ref) async {
   final currencyCode = ref.watch(thunesSelectedCurrencyCodeProvider);
   if (currencyCode.isEmpty) return null;
   final currencies = await ref.watch(apiGetThunesCurrencyListProvider.future);
-  return findThuneCurrency(currencies: currencies, currencyCode: currencyCode);
+  for (final currency in currencies) {
+    if (currency.currencyCode == currencyCode) {
+      return currency;
+    }
+  }
+  return null;
 }
 
 @riverpod
@@ -102,12 +107,20 @@ Future<ThunesWithdraw?> thunesWithdraw(Ref ref) async {
   final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
   if (withdrawWayId.isEmpty) return null;
   final currencies = await ref.watch(apiGetThunesCurrencyListProvider.future);
-  return findThuneWithdraw(
-    currencies: currencies,
-    currencyCode: currencyCode,
-    countryCode: countryCode,
-    withdrawWayId: withdrawWayId,
-  );
+  for (final currency in currencies) {
+    if (currency.currencyCode == currencyCode) {
+      for (final country in currency.enableCountryList) {
+        if (country.countryCode == countryCode) {
+          for (final withdrawWay in country.enableTypeList) {
+            if (withdrawWay.withdrawWayId == withdrawWayId) {
+              return withdrawWay.detail;
+            }
+          }
+        }
+      }
+    }
+  }
+  return null;
 }
 
 @riverpod
