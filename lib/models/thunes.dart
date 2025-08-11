@@ -1,8 +1,9 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lanton/i18n/strings.g.dart';
 import 'dart:convert' as convert;
 
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../common/json_converters.dart';
+import '../i18n/strings.g.dart';
 
 part 'thunes.freezed.dart';
 part 'thunes.g.dart';

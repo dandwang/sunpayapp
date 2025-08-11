@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/extensions/date_time.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../extensions/date_time.dart';
 import '../models/thunes.dart';
 import 'apis.dart';
 import 'countries.dart';
@@ -62,7 +62,7 @@ final thunesPayerBirthdayProvider = appDateTimeProvider(
 );
 // GENERAL
 final thunesSaveToRecentContactsProvider = boolValueProvider(
-  BoolValueClan.saveToRecentContacts,
+  BoolValueClan.thunesSaveToRecentContacts,
 );
 final thunesWithdrawAmountProvider = inputProvider(
   InputClan.thunesWithdrawAmount,

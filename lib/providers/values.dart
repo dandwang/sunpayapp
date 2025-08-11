@@ -103,7 +103,7 @@ enum BoolValueClan {
   exchangeLoading,
   transferUserLoading,
   rechargeLoading,
-  saveToRecentContacts,
+  thunesSaveToRecentContacts,
 }
 
 @riverpod
@@ -204,7 +204,7 @@ class BoolValue extends _$BoolValue {
   bool build(BoolValueClan clan) {
     logRef(ref, 'BoolValueProvider $clan');
     return switch (clan) {
-      BoolValueClan.saveToRecentContacts => true,
+      BoolValueClan.thunesSaveToRecentContacts => true,
       _ => false,
     };
   }
