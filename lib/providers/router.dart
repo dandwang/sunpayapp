@@ -346,6 +346,37 @@ List<StatefulShellBranch> _branches = [
         builder: (context, state) => const HomePage(),
         routes: [
           GoRoute(
+            name: AppRoute.thunes.name,
+            path: '/${AppRoute.thunes.name}',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) => const ThunesPage(),
+            routes: [
+              GoRoute(
+                name: AppRoute.thunesInputAmount.name,
+                path: '/${AppRoute.thunesInputAmount.name}',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) => ThunesInputAmountPage(),
+                routes: [
+                  GoRoute(
+                    name: AppRoute.thunesPayment.name,
+                    path: '/${AppRoute.thunesPayment.name}',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder:
+                        (context, state) => ThunesPaymentPage(
+                          order: state.extra as ThunesResponsedOrder,
+                        ),
+                  ),
+                ],
+              ),
+              GoRoute(
+                name: AppRoute.thunesContacts.name,
+                path: '/${AppRoute.thunesContacts.name}',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) => const ThunesContactListPage(),
+              ),
+            ],
+          ),
+          GoRoute(
             name: AppRoute.kyc.name,
             path: '/${AppRoute.kyc.name}',
             parentNavigatorKey: rootNavigatorKey,
@@ -370,37 +401,6 @@ List<StatefulShellBranch> _branches = [
                 path: '/${AppRoute.kycCardImages.name}',
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const KycCardImagesPage(),
-              ),
-              GoRoute(
-                name: AppRoute.thunes.name,
-                path: '/${AppRoute.thunes.name}',
-                parentNavigatorKey: rootNavigatorKey,
-                builder: (context, state) => const ThunesPage(),
-                routes: [
-                  GoRoute(
-                    name: AppRoute.thunesInputAmount.name,
-                    path: '/${AppRoute.thunesInputAmount.name}',
-                    parentNavigatorKey: rootNavigatorKey,
-                    builder: (context, state) => ThunesInputAmountPage(),
-                    routes: [
-                      GoRoute(
-                        name: AppRoute.thunesPayment.name,
-                        path: '/${AppRoute.thunesPayment.name}',
-                        parentNavigatorKey: rootNavigatorKey,
-                        builder:
-                            (context, state) => ThunesPaymentPage(
-                              order: state.extra as ThunesResponsedOrder,
-                            ),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    name: AppRoute.thunesContacts.name,
-                    path: '/${AppRoute.thunesContacts.name}',
-                    parentNavigatorKey: rootNavigatorKey,
-                    builder: (context, state) => const ThunesContactListPage(),
-                  ),
-                ],
               ),
             ],
           ),
@@ -722,5 +722,5 @@ GoRoute _costOfLivingRoute = GoRoute(
         return const CupertinoPage(child: ElecBillPage());
       },
     ),
-  ]
+  ],
 );
