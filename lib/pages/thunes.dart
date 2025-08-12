@@ -35,12 +35,6 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
   void initState() {
     super.initState();
 
-    // ref.listenManual(thunesErrorProvider, (_, asyncValue) {
-    //   if (asyncValue.hasError) {
-    //     showErrorToast(asyncValue.error!);
-    //   }
-    // });
-
     ref.listenManual(thunesPayerProvider, (_, asyncValue) {
       if (asyncValue.hasValue) {
         final payer = asyncValue.requireValue;
@@ -327,7 +321,6 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
   }
 
   Widget _payee(BuildContext context, WidgetRef ref) {
-    // final payee = ref.watch(thunesSelectedPayeeProvider) as ThunesPayee?;
     ref.watch(thunesPayeeFirstNameProvider);
     ref.watch(thunesPayeeLastNameProvider);
     ref.watch(thunesPayeeIdCardNumberProvider);
