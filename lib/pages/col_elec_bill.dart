@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -278,16 +280,17 @@ class _Summary extends ConsumerWidget with _Providers {
       final baseIndex = currencies.indexWhere((e) => e.currency == data.coin);
       final billIndex = currencies.indexWhere((e) => e.currency == coin);
       if (baseIndex >= 0 && billIndex >= 0) {
-        final base = '${currencies[baseIndex].liveRate} ${data.coin}';
-        final bill = '${currencies[billIndex].liveRate} $coin';
-        rate = '$base = $bill';
+        final baseCoin = currencies[baseIndex];
+        final billCoin = currencies[billIndex];
         if (baseIndex == billIndex) {
           billAmount = '$amount $coin';
         } else {
           final baseAmount = Decimal.parse(amount);
-          final baseRate = Decimal.parse(currencies[baseIndex].liveRate);
-          final billRate = Decimal.parse(currencies[billIndex].liveRate);
-          billAmount = '${billRate * (baseAmount / baseRate).toDecimal(scaleOnInfinitePrecision: 2)} $coin';
+          final baseRate = Decimal.parse(baseCoin.liveRate);
+          final billRate = Decimal.parse(billCoin.liveRate);
+          final converted = billRate * (baseAmount / baseRate).toDecimal(scaleOnInfinitePrecision: billCoin.calculateDecimals);
+          billAmount = '${converted.ceil(scale: billCoin.displayDecimals)} $coin';
+          rate = '1 ${billCoin.currency} = ${(baseRate / billRate).toDecimal(scaleOnInfinitePrecision: billCoin.displayDecimals)} ${data.coin}';
         }
       }
     }

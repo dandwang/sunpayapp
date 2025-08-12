@@ -280,9 +280,6 @@ class _Summary extends ConsumerWidget with _Providers {
       if (baseIndex >= 0 && billIndex >= 0) {
         final baseCoin = currencies[baseIndex];
         final billCoin = currencies[billIndex];
-        final base = '${baseCoin.liveRate} ${data.coin}';
-        final bill = '${billCoin.liveRate} $coin';
-        rate = '$base = $bill';
         if (baseIndex == billIndex) {
           billAmount = '$amount $coin';
         } else {
@@ -291,6 +288,7 @@ class _Summary extends ConsumerWidget with _Providers {
           final billRate = Decimal.parse(billCoin.liveRate);
           final converted = billRate * (baseAmount / baseRate).toDecimal(scaleOnInfinitePrecision: billCoin.calculateDecimals);
           billAmount = '${converted.ceil(scale: billCoin.displayDecimals)} $coin';
+          rate = '1 ${billCoin.currency} = ${(baseRate / billRate).toDecimal(scaleOnInfinitePrecision: billCoin.displayDecimals)} ${data.coin}';
         }
       }
     }

@@ -273,17 +273,18 @@ class ColBillResult extends PaymentResult {
           OrderDetailItem(t.costOfLiving.taskType, t.costOfLiving.elec.self),
         OrderDetailItem(t.costOfLiving.orderId, orderId),
         OrderDetailItem(t.costOfLiving.serialNo, billNo!),
-        OrderDetailItem(
-          t.costOfLiving.date,
-          createTime!.formatted(week: false),
-        ),
         if (mobileArea != null)
           OrderDetailItem(t.costOfLiving.telNo, '$mobileArea $mobileNo'),
         OrderDetailItem(t.costOfLiving.billAmount, '$billAmount $billCurrency'),
         OrderDetailItem(t.costOfLiving.payAmount, '$payAmount $payCurrency'),
-        if (rate != null) OrderDetailItem(t.costOfLiving.rate, rate!),
+        if (rate != null) 
+          OrderDetailItem(t.costOfLiving.rate, '1 $payCurrency = $rate $billCurrency'),
         if (carrier != null)
           OrderDetailItem(t.costOfLiving.carrier, carrier!),
+        OrderDetailItem(
+          t.costOfLiving.date,
+          createTime!.formatted(week: false),
+        ),
       ],
     };
   }
