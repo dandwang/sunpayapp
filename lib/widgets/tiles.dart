@@ -216,6 +216,7 @@ class ThunesContactTile extends ConsumerWidget {
           ref
               .read(thunesPayeeIdCardNumberResetProvider.notifier)
               .set(contact.idCardNumber);
+          ref.read(thunesSelectedPayeeProvider.notifier).set(contact);
           Navigator.of(context).pop();
         },
         child: Column(
@@ -244,8 +245,8 @@ class ThunesContactTile extends ConsumerWidget {
                           try {
                             showLoading();
                             await ref.read(
-                              apiThunesDeleteContactProvider(
-                                id: contact.id,
+                              apiThunesDeletePayeeProvider(
+                                id: contact.id!,
                               ).future,
                             );
                             ref.invalidate(thunesContactPaginationProvider);

@@ -74,6 +74,11 @@ enum StringValueClan {
   thunesSelectedCurrencyCode,
   thunesSelectedCountryCode,
   thunesSelectedWithdrawWayId,
+  thunesPayerFirstNameReset,
+  thunesPayerLastNameReset,
+  thunesPayerIdCardNumberReset,
+  thunesPayerCityReset,
+  thunesPayerAddressReset,
 }
 
 enum IntValueClan { general, cardType, refreshHome }
@@ -235,4 +240,18 @@ class NullableBoolValue extends _$NullableBoolValue {
   }
 
   bool get _value => state ?? false;
+}
+
+enum ObjectClan { selectedThunesPayee }
+
+@riverpod
+class AnyObject extends _$AnyObject {
+  @override
+  dynamic build(ObjectClan clan) {
+    return null;
+  }
+
+  void set(dynamic value) {
+    state = value;
+  }
 }

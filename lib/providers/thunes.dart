@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../extensions/date_time.dart';
+import '../extensions/map.dart';
 import '../models/thunes.dart';
 import 'apis.dart';
 import 'countries.dart';
@@ -40,17 +40,38 @@ final thunesPayeeCreditCardNumberResetProvider = stringValueProvider(
   StringValueClan.thunesPayeeCreditCardNumberReset,
 );
 // PAYER
+// first name
 final thunesPayerFirstNameProvider = inputProvider(
   InputClan.thunesPayerFirstName,
 );
+final thunesPayerFirstNameResetProvider = stringValueProvider(
+  StringValueClan.thunesPayerFirstNameReset,
+);
+// last name
 final thunesPayerLastNameProvider = inputProvider(
   InputClan.thunesPayerLastName,
 );
+final thunesPayerLastNameResetProvider = stringValueProvider(
+  StringValueClan.thunesPayerLastNameReset,
+);
+// city
 final thunesPayerCityProvider = inputProvider(InputClan.thunesPayerCity);
+final thunesPayerCityResetProvider = stringValueProvider(
+  StringValueClan.thunesPayerCityReset,
+);
+// address
 final thunesPayerAddressProvider = inputProvider(InputClan.thunesPayerAddress);
+final thunesPayerAddressResetProvider = stringValueProvider(
+  StringValueClan.thunesPayerAddressReset,
+);
+// id card number
 final thunesPayerIdCardNumberProvider = inputProvider(
   InputClan.thunesPayerIdCardNumber,
 );
+final thunesPayerIdCardNumberResetProvider = stringValueProvider(
+  StringValueClan.thunesPayerIdCardNumberReset,
+);
+
 final thunesPayerNationalityProvider = thunesLanguageCountryProvider(
   ThunesLanguageCountryClan.nationality,
 );
@@ -76,9 +97,12 @@ final thunesSelectedCountryCodeProvider = stringValueProvider(
 final thunesSelectedWithdrawWayIdProvider = stringValueProvider(
   StringValueClan.thunesSelectedWithdrawWayId,
 );
+final thunesSelectedPayeeProvider = anyObjectProvider(
+  ObjectClan.selectedThunesPayee,
+);
 
 @riverpod
-Future<String?> thunesBalance(Ref ref) async {
+Future<String> thunesBalance(Ref ref) async {
   final balance = await ref.watch(
     apiGetBalanceProvider(thunesFiatCurrencyCode).future,
   );
@@ -89,7 +113,9 @@ Future<String?> thunesBalance(Ref ref) async {
 Future<ThunesCurrencyConfig?> thunesCurrencyConfig(Ref ref) async {
   final currencyCode = ref.watch(thunesSelectedCurrencyCodeProvider);
   if (currencyCode.isEmpty) return null;
-  final currencies = await ref.watch(apiGetThunesCurrencyConfigListProvider.future);
+  final currencies = await ref.watch(
+    apiGetThunesCurrencyConfigListProvider.future,
+  );
   for (final currency in currencies) {
     if (currency.currencyCode == currencyCode) {
       return currency;
@@ -106,7 +132,9 @@ Future<ThunesWithdrawConfig?> thunesWithdrawConfig(Ref ref) async {
   if (countryCode.isEmpty) return null;
   final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
   if (withdrawWayId.isEmpty) return null;
-  final currencies = await ref.watch(apiGetThunesCurrencyConfigListProvider.future);
+  final currencies = await ref.watch(
+    apiGetThunesCurrencyConfigListProvider.future,
+  );
   for (final currency in currencies) {
     if (currency.currencyCode == currencyCode) {
       for (final country in currency.enableCountryList) {
@@ -121,6 +149,16 @@ Future<ThunesWithdrawConfig?> thunesWithdrawConfig(Ref ref) async {
     }
   }
   return null;
+}
+
+@riverpod
+Future<ThunesPayer?> thunesPayer(Ref ref) async {
+  final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
+  if (withdrawWayId.isEmpty) return null;
+  final payer = await ref.watch(
+    apiThunesGetPayerProvider(withdrawWayId: withdrawWayId).future,
+  );
+  return payer;
 }
 
 @riverpod
@@ -156,41 +194,40 @@ Future<ThunesFee?> thunesFee(Ref ref) async {
 }
 
 Map makeCreditInfo(WidgetRef ref) {
-  final payeeCreditCardNumber = ref.read(thunesPayeeCreditCardNumberProvider);
-  return {'card_number': payeeCreditCardNumber};
+  final creditCardNumber = ref.read(thunesPayeeCreditCardNumberProvider);
+  return makeThunesCreditInfo(creditCardNumber: creditCardNumber);
 }
 
 Map makePayeeInfo(WidgetRef ref) {
-  final payeeFirstName = ref.read(thunesPayeeFirstNameProvider);
-  final payeeLastName = ref.read(thunesPayeeLastNameProvider);
-  final payeeIdCardNumber = ref.read(thunesPayeeIdCardNumberProvider);
-  return {
-    'firstname': payeeFirstName,
-    'lastname': payeeLastName,
-    'id_type': 'NATIONAL_ID',
-    'id_number': payeeIdCardNumber,
-  };
+  final firstName = ref.read(thunesPayeeFirstNameProvider);
+  final lastName = ref.read(thunesPayeeLastNameProvider);
+  final idCardNumber = ref.read(thunesPayeeIdCardNumberProvider);
+  return makeThunesPayeeInfo(
+    firstName: firstName,
+    lastName: lastName,
+    idType: ThunesIdType.NATIONAL_ID.name,
+    idCardNumber: idCardNumber,
+  );
 }
 
 Map makePayerInfo(WidgetRef ref) {
-  final payerFirstName = ref.read(thunesPayerFirstNameProvider);
-  final payerLastName = ref.read(thunesPayerLastNameProvider);
-  final payerIdCardNumber = ref.read(thunesPayerIdCardNumberProvider);
-  final payerCity = ref.read(thunesPayerCityProvider);
-  final payerAddress = ref.read(thunesPayerAddressProvider);
+  final firstName = ref.read(thunesPayerFirstNameProvider);
+  final lastName = ref.read(thunesPayerLastNameProvider);
+  final idCardNumber = ref.read(thunesPayerIdCardNumberProvider);
   final countryCode = ref.read(thunesPayerNationalityProvider)!.code;
+  final city = ref.read(thunesPayerCityProvider);
+  final address = ref.read(thunesPayerAddressProvider);
   final birthday = ref.read(thunesPayerBirthdayProvider)!;
-  return {
-    'lastname': payerLastName,
-    'firstname': payerFirstName,
-    'code': DateTime.now().microsecondsSinceEpoch.toString(),
-    'date_of_birth': birthday.yyyyMMdd,
-    'country_of_birth_iso_code': countryCode,
-    'nationality_country_iso_code': countryCode,
-    'address': payerAddress,
-    'city': payerCity,
-    'country_iso_code': countryCode,
-    'id_type': 'NATIONAL_ID',
-    'id_number': payerIdCardNumber,
-  };
+  return makeThunesPayerInfo(
+    firstName: firstName,
+    lastName: lastName,
+    idType: ThunesIdType.NATIONAL_ID.name,
+    idCardNumber: idCardNumber,
+    country: countryCode,
+    countryOfBirth: countryCode,
+    nationality: countryCode,
+    city: city,
+    address: address,
+    dateOfBirth: birthday,
+  );
 }

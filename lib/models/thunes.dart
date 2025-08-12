@@ -1,6 +1,8 @@
 import 'dart:convert' as convert;
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lanton/extensions/map.dart';
+import 'package:lanton/utils/misc.dart';
 
 import '../common/json_converters.dart';
 import '../i18n/strings.g.dart';
@@ -53,10 +55,14 @@ abstract class ThunesContact with _$ThunesContact {
   const ThunesContact._();
 
   factory ThunesContact({
-    @JsonKey(name: 'templateCode') required String id,
+    @JsonKey(name: 'templateCode') String? id,
     required String creditInfo,
-    required String payerInfo,
     required String receiverInfo,
+    String? payerInfo,
+    required String withdrawCurrencyCode,
+    required String withdrawCountryCode,
+    required String withdrawCountryName,
+    required String withdrawWayId,
     required String withdrawWayName,
   }) = _ThunesContact;
 
@@ -64,17 +70,41 @@ abstract class ThunesContact with _$ThunesContact {
       _$ThunesContactFromJson(json);
 
   Map get credit => convert.jsonDecode(creditInfo);
-  Map get payer => convert.jsonDecode(payerInfo);
   Map get receiver => convert.jsonDecode(receiverInfo);
+  Map get payer => payerInfo != null ? convert.jsonDecode(payerInfo!) : {};
 
-  String get firstName => receiver['firstname'];
-  String get lastName => receiver['lastname'];
-  String get idCardNumber => receiver['id_number'];
+  String get firstName => receiver.firstName!;
+  String get lastName => receiver.lastName!;
+  String get idCardNumber => receiver.idCardNumber!;
+  String get creditCardNumber => credit.creditCardNumber!;
 
-  String get creditCardNumber => credit['card_number'];
-
-  String get fullName => '$firstName $lastName';
+  String get fullName => makeFullName(firstName, lastName);
   String get account => '$withdrawWayName $creditCardNumber';
+}
+
+@freezed
+abstract class ThunesPayer with _$ThunesPayer {
+  const ThunesPayer._();
+
+  factory ThunesPayer({
+    required String payerInfo,
+    required String withdrawWayId,
+    required String withdrawWayName,
+  }) = _ThunesPayer;
+
+  factory ThunesPayer.fromJson(Map<String, dynamic> json) =>
+      _$ThunesPayerFromJson(json);
+
+  Map get payer => convert.jsonDecode(payerInfo);
+
+  String get firstName => payer.firstName!;
+  String get lastName => payer.lastName!;
+  String get idCardNumber => payer.idCardNumber!;
+  String get city => payer.city!;
+  String get address => payer.address!;
+  DateTime get dateOfBirth => payer.dateOfBirth!;
+
+  String get fullName => makeFullName(firstName, lastName);
 }
 
 @freezed

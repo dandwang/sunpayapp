@@ -23,11 +23,47 @@ const _borderColor = AppColors.grey77;
 const _spacing = SizedBox(height: 24);
 final _divider = Container(color: AppColors.lightPrimary, height: 10);
 
-class ThunesPage extends ConsumerWidget {
+class ThunesPage extends ConsumerStatefulWidget {
   const ThunesPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _ThunesPageState();
+}
+
+class _ThunesPageState extends ConsumerState<ThunesPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    // ref.listenManual(thunesErrorProvider, (_, asyncValue) {
+    //   if (asyncValue.hasError) {
+    //     showErrorToast(asyncValue.error!);
+    //   }
+    // });
+
+    ref.listenManual(thunesPayerProvider, (_, asyncValue) {
+      if (asyncValue.hasValue) {
+        final payer = asyncValue.requireValue;
+        ref
+            .read(thunesPayerFirstNameResetProvider.notifier)
+            .set(payer?.firstName ?? '');
+        ref
+            .read(thunesPayerLastNameResetProvider.notifier)
+            .set(payer?.lastName ?? '');
+        ref.read(thunesPayerCityResetProvider.notifier).set(payer?.city ?? '');
+        ref
+            .read(thunesPayerAddressResetProvider.notifier)
+            .set(payer?.address ?? '');
+        ref
+            .read(thunesPayerIdCardNumberResetProvider.notifier)
+            .set(payer?.idCardNumber ?? '');
+        ref.read(thunesPayerBirthdayProvider.notifier).set(payer?.dateOfBirth);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return AppScaffold(
       appBar: AppBar(
         title: Text(t.thunes.self, style: const TextStyle(color: Colors.white)),
@@ -45,10 +81,10 @@ class ThunesPage extends ConsumerWidget {
           child: ListView(
             shrinkWrap: true,
             children: [
-              const SizedBox(height: 86),
+              const SizedBox(height: 40),
               _top(context, ref),
               _divider,
-              // _contacts(context),
+              // _contacts(context, ref),
               // _divider,
               _payee(context, ref),
               _divider,
@@ -178,7 +214,6 @@ class ThunesPage extends ConsumerWidget {
 
   Widget _top(BuildContext context, WidgetRef ref) {
     final country = ref.watch(thunesWithdrawCountryProvider)!;
-    const height = 58.0;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -188,7 +223,6 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             label: _label(t.thunes.country),
             child: CupertinoButton(
-              minSize: height,
               onPressed: () {},
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -208,7 +242,6 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             label: _label(t.thunes.currency),
             child: CupertinoButton(
-              minSize: height,
               onPressed: () {},
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -254,7 +287,7 @@ class ThunesPage extends ConsumerWidget {
     );
   }
 
-  Widget _contacts(BuildContext context) {
+  Widget _contacts(BuildContext context, WidgetRef ref) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -294,6 +327,7 @@ class ThunesPage extends ConsumerWidget {
   }
 
   Widget _payee(BuildContext context, WidgetRef ref) {
+    // final payee = ref.watch(thunesSelectedPayeeProvider) as ThunesPayee?;
     ref.watch(thunesPayeeFirstNameProvider);
     ref.watch(thunesPayeeLastNameProvider);
     ref.watch(thunesPayeeIdCardNumberProvider);
@@ -425,7 +459,6 @@ class ThunesPage extends ConsumerWidget {
     ref.watch(thunesPayerIdCardNumberProvider);
     final payerNationality = ref.watch(thunesPayerNationalityProvider)!;
     final payerBirthday = ref.watch(thunesPayerBirthdayProvider);
-    const height = 58.0;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -442,6 +475,7 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             child: InputText(
               inputProvider: thunesPayerLastNameProvider,
+              resetProvider: thunesPayerLastNameResetProvider,
               hintText: t.thunes.hint.name,
             ),
           ),
@@ -452,6 +486,7 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             child: InputText(
               inputProvider: thunesPayerFirstNameProvider,
+              resetProvider: thunesPayerFirstNameResetProvider,
               hintText: t.thunes.hint.name,
             ),
           ),
@@ -462,6 +497,7 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             child: InputText(
               inputProvider: thunesPayerCityProvider,
+              resetProvider: thunesPayerCityResetProvider,
               hintText: t.thunes.hint.city,
             ),
           ),
@@ -472,6 +508,7 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             child: InputText(
               inputProvider: thunesPayerAddressProvider,
+              resetProvider: thunesPayerAddressResetProvider,
               hintText: t.thunes.hint.address,
             ),
           ),
@@ -481,7 +518,6 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             label: _label(t.thunes.nationality),
             child: CupertinoButton(
-              minSize: height,
               onPressed: () async {
                 final country = await showThunesCountryPicker(
                   context: context,
@@ -512,6 +548,7 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             child: InputText(
               inputProvider: thunesPayerIdCardNumberProvider,
+              resetProvider: thunesPayerIdCardNumberResetProvider,
               hintText: t.thunes.hint.input,
             ),
           ),
@@ -521,7 +558,6 @@ class ThunesPage extends ConsumerWidget {
             borderColor: _borderColor,
             label: _label(t.thunes.birthday),
             child: CupertinoButton(
-              minSize: height,
               onPressed: () async {
                 final date = await showAppSheet(
                   context,

@@ -32,13 +32,30 @@ const _boxShadow = [
   BoxShadow(color: _hintTextColor, blurRadius: 4, offset: Offset(0, 4)),
 ];
 
-class ThunesInputAmountPage extends ConsumerWidget {
-  final _balanceHiddenNotifier = ValueNotifier(true);
-
-  ThunesInputAmountPage({super.key});
+class ThunesInputAmountPage extends ConsumerStatefulWidget {
+  const ThunesInputAmountPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _ThunesInputAmountPageState();
+}
+
+class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
+  final _balanceHiddenNotifier = ValueNotifier(true);
+
+  @override
+  void initState() {
+    super.initState();
+
+    ref.listenManual(thunesFeeProvider, (_, asyncValue) {
+      if (!asyncValue.isLoading && asyncValue.hasError) {
+        showErrorToast(asyncValue.error!);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final balance = ref.watch(thunesBalanceProvider).valueOrNull;
     final currencyConfig = ref.watch(thunesCurrencyConfigProvider).valueOrNull;
     final rate = ref.watch(thunesRateProvider).valueOrNull;
@@ -177,10 +194,7 @@ class ThunesInputAmountPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(fee?.payAmount ?? '--', style: _styleUp),
-                          const Text(
-                            thunesFiatCurrencyCode,
-                            style: _styleDown,
-                          ),
+                          const Text(thunesFiatCurrencyCode, style: _styleDown),
                         ],
                       ),
                     ),
@@ -199,10 +213,7 @@ class ThunesInputAmountPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(fee?.feeAmount ?? '--', style: _styleUp),
-                          const Text(
-                            thunesFiatCurrencyCode,
-                            style: _styleDown,
-                          ),
+                          const Text(thunesFiatCurrencyCode, style: _styleDown),
                         ],
                       ),
                     ),

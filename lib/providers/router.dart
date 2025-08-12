@@ -355,7 +355,7 @@ List<StatefulShellBranch> _branches = [
                 name: AppRoute.thunesInputAmount.name,
                 path: '/${AppRoute.thunesInputAmount.name}',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (context, state) => ThunesInputAmountPage(),
+                builder: (context, state) => const ThunesInputAmountPage(),
                 routes: [
                   GoRoute(
                     name: AppRoute.thunesPayment.name,

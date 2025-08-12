@@ -594,9 +594,13 @@ Future<String> apiAuthorizeApp(
 
 /// Thunes related API
 @riverpod
-Future<List<ThunesCurrencyConfig>> apiGetThunesCurrencyConfigList(Ref ref) async {
+Future<List<ThunesCurrencyConfig>> apiGetThunesCurrencyConfigList(
+  Ref ref,
+) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.get('/withdrawThunesSubmit/queryEnableWithdrawConfig');
+  final response = await dio.get(
+    '/withdrawThunesSubmit/queryEnableWithdrawConfig',
+  );
   final list = response.apiData as List;
   return list.map((e) => ThunesCurrencyConfig.fromJson(e)).toList();
 }
@@ -610,23 +614,23 @@ Future<List<ThunesLanguageCountry>> apiGetThunesCountryList(Ref ref) async {
 }
 
 @riverpod
-Future<void> apiThunesAddContact(
+Future<void> apiThunesUpdatePayee(
   Ref ref, {
+  String? id,
   required Map creditInfo,
-  required Map payerInfo,
   required Map receiverInfo,
+  required String withdrawCurrencyCode,
   required String withdrawCountryCode,
   required String withdrawCountryName,
-  required String withdrawCurrencyCode,
   required String withdrawWayId,
   required String withdrawWayName,
 }) async {
   final dio = ref.watch(dioProvider);
   await dio.post(
-    '/withdrawThunesTemplate/editTemplate',
+    '/withdrawThunesTemplate/editPartnerInfo',
     data: {
       'creditInfo': convert.jsonEncode(creditInfo),
-      'payerInfo': convert.jsonEncode(payerInfo),
+      'payerInfo': {},
       'receiverInfo': convert.jsonEncode(receiverInfo),
       'withdrawCountryCode': withdrawCountryCode,
       'withdrawCountryName': withdrawCountryName,
@@ -638,7 +642,7 @@ Future<void> apiThunesAddContact(
 }
 
 @riverpod
-Future<void> apiThunesDeleteContact(Ref ref, {required String id}) async {
+Future<void> apiThunesDeletePayee(Ref ref, {required String id}) async {
   final dio = ref.watch(dioProvider);
   await dio.post('/withdrawThunesTemplate/delTemplate/$id');
 }
@@ -658,6 +662,19 @@ Future<Pagination<ThunesContact>> apiThunesGetContactPagination(
     response.apiData,
     (json) => ThunesContact.fromJson(json as Map<String, dynamic>),
   );
+}
+
+@riverpod
+Future<ThunesPayer> apiThunesGetPayer(
+  Ref ref, {
+  required String withdrawWayId,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/withdrawThunesPayerInfo/queryPayerInfo',
+    data: {'withdrawWayId': withdrawWayId},
+  );
+  return ThunesPayer.fromJson(response.apiData);
 }
 
 @riverpod
