@@ -158,7 +158,7 @@ abstract class ThunesCountryConfig with _$ThunesCountryConfig {
 
   factory ThunesCountryConfig({
     required String countryCode,
-    required String countryName,
+    String? countryName,
     required List<ThunesWithdrawWayConfig> enableTypeList,
   }) = _ThunesCountryConfig;
 
