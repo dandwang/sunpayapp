@@ -10,7 +10,7 @@
             "type": "dart",
             "args": [
                 "-d",
-                "78ED60EE-B0F6-4D49-83F9-9E4075B09B65",
+                "C5D9179F-40BA-4E67-84AD-0FEE1AFEEDB5",
             ],
         },
         {
@@ -20,26 +20,6 @@
             "args": [
                 "-d",
                 "00008110-001A00E63A86801E",
-            ],
-        },
-        {
-            "name": "Sim UAT",
-            "request": "launch",
-            "type": "dart",
-            "args": [
-                "-d",
-                "78ED60EE-B0F6-4D49-83F9-9E4075B09B65",
-                "--dart-define=ENV=uat"
-            ],
-        },
-        {
-            "name": "iPhone UAT",
-            "request": "launch",
-            "type": "dart",
-            "args": [
-                "-d",
-                "00008110-001A00E63A86801E",
-                "--dart-define=ENV=uat"
             ],
         },
         {
