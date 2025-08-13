@@ -233,11 +233,11 @@ abstract class ThunesOrder with _$ThunesOrder {
     required String receiverInfo,
     required String payAmount,
     required String feeAmount,
-    required String feeType,
+    required int feeType,
     required String feeValue,
     required String withdrawAmount,
     required String withdrawCountryCode,
-    required String withdrawCountryName,
+    String? withdrawCountryName,
     required String withdrawCurrencyCode,
     required String withdrawWayName,
 

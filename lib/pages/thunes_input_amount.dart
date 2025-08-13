@@ -176,49 +176,51 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                 ],
               ),
               const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                spacing: 10,
-                children: [
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.horizontal(
-                          left: Radius.circular(16),
+              IntrinsicHeight(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  spacing: 10,
+                  children: [
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.horizontal(
+                            left: Radius.circular(16),
+                          ),
+                          boxShadow: _boxShadow,
                         ),
-                        boxShadow: _boxShadow,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(fee?.payAmount ?? '--', style: _styleUp),
-                          const Text(thunesFiatCurrencyCode, style: _styleDown),
-                        ],
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: Text(fee?.payAmount ?? '--', style: _styleUp)),
+                            const Text(thunesFiatCurrencyCode, style: _styleDown),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.horizontal(
-                          right: Radius.circular(16),
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.horizontal(
+                            right: Radius.circular(16),
+                          ),
+                          boxShadow: _boxShadow,
                         ),
-                        boxShadow: _boxShadow,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(fee?.feeAmount ?? '--', style: _styleUp),
-                          const Text(thunesFiatCurrencyCode, style: _styleDown),
-                        ],
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(child: Text(fee?.feeAmount ?? '--', style: _styleUp)),
+                            const Text(thunesFiatCurrencyCode, style: _styleDown),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: 16),
               Container(
