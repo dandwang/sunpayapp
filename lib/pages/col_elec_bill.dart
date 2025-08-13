@@ -286,7 +286,8 @@ class _Summary extends ConsumerWidget with _Providers {
           final baseAmount = Decimal.parse(amount);
           final baseRate = Decimal.parse(baseCoin.liveRate);
           final billRate = Decimal.parse(billCoin.liveRate);
-          final converted = billRate * (baseAmount / baseRate).toDecimal(scaleOnInfinitePrecision: billCoin.calculateDecimals);
+          final converted = billRate * Decimal.parse((baseAmount / baseRate).toDouble().toString());
+          // final converted = billRate * (baseAmount / baseRate).toDecimal(scaleOnInfinitePrecision: billCoin.calculateDecimals);
           billAmount = '${converted.ceil(scale: billCoin.displayDecimals)} $coin';
           rate = '1 ${billCoin.currency} = ${(baseRate / billRate).toDecimal(scaleOnInfinitePrecision: billCoin.displayDecimals)} ${data.coin}';
         }
