@@ -203,15 +203,17 @@ Future<String?> thunesPayeeCreditCardNumberError(Ref ref) async {
   return valid ? null : 'Invalid Credit';
 }
 
-Map makeCreditInfo(WidgetRef ref) {
-  final creditCardNumber = ref.read(thunesPayeeCreditCardNumberProvider);
+Map makeCreditInfo(WidgetRef ref, {bool isWatch = false}) {
+  final method = isWatch ? ref.watch : ref.read;
+  final creditCardNumber = method(thunesPayeeCreditCardNumberProvider);
   return makeThunesCreditInfo(creditCardNumber: creditCardNumber);
 }
 
-Map makePayeeInfo(WidgetRef ref) {
-  final firstName = ref.read(thunesPayeeFirstNameProvider);
-  final lastName = ref.read(thunesPayeeLastNameProvider);
-  final idCardNumber = ref.read(thunesPayeeIdCardNumberProvider);
+Map makePayeeInfo(WidgetRef ref, {bool isWatch = false}) {
+  final method = isWatch ? ref.watch : ref.read;
+  final firstName = method(thunesPayeeFirstNameProvider);
+  final lastName = method(thunesPayeeLastNameProvider);
+  final idCardNumber = method(thunesPayeeIdCardNumberProvider);
   return makeThunesPayeeInfo(
     firstName: firstName,
     lastName: lastName,
@@ -220,14 +222,15 @@ Map makePayeeInfo(WidgetRef ref) {
   );
 }
 
-Map makePayerInfo(WidgetRef ref) {
-  final firstName = ref.read(thunesPayerFirstNameProvider);
-  final lastName = ref.read(thunesPayerLastNameProvider);
-  final idCardNumber = ref.read(thunesPayerIdCardNumberProvider);
-  final countryCode = ref.read(thunesPayerNationalityProvider)!.code;
-  final city = ref.read(thunesPayerCityProvider);
-  final address = ref.read(thunesPayerAddressProvider);
-  final birthday = ref.read(thunesPayerBirthdayProvider)!;
+Map makePayerInfo(WidgetRef ref, {bool isWatch = false}) {
+  final method = isWatch ? ref.watch : ref.read;
+  final firstName = method(thunesPayerFirstNameProvider);
+  final lastName = method(thunesPayerLastNameProvider);
+  final idCardNumber = method(thunesPayerIdCardNumberProvider);
+  final countryCode = method(thunesPayerNationalityProvider)!.code;
+  final city = method(thunesPayerCityProvider);
+  final address = method(thunesPayerAddressProvider);
+  final birthday = method(thunesPayerBirthdayProvider)!;
   return makeThunesPayerInfo(
     firstName: firstName,
     lastName: lastName,

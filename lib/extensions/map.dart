@@ -1,10 +1,11 @@
 // ignore_for_file: constant_identifier_names
 
 import '../extensions/date_time.dart';
+import '../utils/misc.dart';
 
-const _firstNameKey = 'firstname';
-const _lastNameKey = 'lastname';
-const _idTypeKey = 'id_type'; // 身份类别
+const _firstNameKey = 'firstname'; // 名
+const _lastNameKey = 'lastname'; // 姓
+const _idTypeKey = 'id_type'; // 身份类型
 const _idCardNumberKey = 'id_number'; // 身份证号
 const _creditCardNumberKey = 'card_number'; // 银行卡号
 const _dateOfBirthKey = 'date_of_birth';
@@ -29,6 +30,7 @@ extension Thunes on Map {
     final dateString = this[_dateOfBirthKey];
     return dateString != null ? DateTime.parse(dateString) : null;
   }
+  String get fullName => makeFullName(firstName, lastName);
 
   Map addTimestamp() {
     this[_timestampKey] = DateTime.now().microsecondsSinceEpoch.toString();

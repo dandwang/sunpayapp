@@ -13,7 +13,22 @@ Future<void> delayThrowingException<T>(Future<void> Function() future) async {
   }
 }
 
-String makeFullName(String firstName, String lastName) {
+String makeFullName(String? firstName, String? lastName) {
   final langCode = LocaleSettings.currentLocale.languageCode;
-  return langCode == 'zh' ? '$lastName $firstName' : '$firstName $lastName';
+  final isChinese = langCode == 'zh';
+  final left = isChinese ? lastName : firstName;
+  final right = isChinese ? firstName : lastName;
+  if (left?.isNotEmpty ?? false) {
+    if (right?.isNotEmpty ?? false) {
+      return '$left $right';
+    } else {
+      return left!;
+    }
+  } else {
+    if (right?.isNotEmpty ?? false) {
+      return right!;
+    } else {
+      return '';
+    }
+  }
 }
