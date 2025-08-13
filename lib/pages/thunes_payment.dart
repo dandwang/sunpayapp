@@ -285,12 +285,15 @@ class ThunesPaymentPage extends ConsumerWidget {
   Future<void> _saveToContacts(WidgetRef ref, ThunesWithdrawConfig withdraw) async {
     final creditInfo = makeCreditInfo(ref);
     final payeeInfo = makePayeeInfo(ref);
+    final payerInfo = makePayerInfo(ref);
+
     final selectedContact = ref.watch(thunesSelectedPayeeProvider) as ThunesContact?;
     await ref.read(
-      apiThunesUpdatePayeeProvider(
+      apiThunesUpdateTemplateProvider(
         id: selectedContact?.id,
         creditInfo: creditInfo,
         receiverInfo: payeeInfo,
+        payerInfo: payerInfo,
         withdrawCurrencyCode: withdraw.currencyCode,
         withdrawCountryCode: withdraw.countryCode,
         withdrawCountryName: withdraw.countryName,

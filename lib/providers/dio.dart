@@ -44,7 +44,7 @@ Dio dio(Ref ref) {
         // ignore response type, check if it is successful only
         final apiResponse = APIResponse<()>.fromJson(response.data, (_) => ());
         if (apiResponse.success) {
-          handler.next(response);
+          handler.resolve(response);
         } else {
           handler.reject(
             DioException(

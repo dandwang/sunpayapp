@@ -614,11 +614,12 @@ Future<List<ThunesLanguageCountry>> apiGetThunesCountryList(Ref ref) async {
 }
 
 @riverpod
-Future<void> apiThunesUpdatePayee(
+Future<void> apiThunesUpdateTemplate(
   Ref ref, {
   String? id,
   required Map creditInfo,
   required Map receiverInfo,
+  required Map payerInfo,
   required String withdrawCurrencyCode,
   required String withdrawCountryCode,
   required String withdrawCountryName,
@@ -629,9 +630,10 @@ Future<void> apiThunesUpdatePayee(
   await dio.post(
     '/withdrawThunesTemplate/editPartnerInfo',
     data: {
+      'templateCode': id,
       'creditInfo': convert.jsonEncode(creditInfo),
-      'payerInfo': {},
       'receiverInfo': convert.jsonEncode(receiverInfo),
+      'payerInfo': payerInfo,
       'withdrawCountryCode': withdrawCountryCode,
       'withdrawCountryName': withdrawCountryName,
       'withdrawCurrencyCode': withdrawCurrencyCode,
