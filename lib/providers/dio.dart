@@ -13,9 +13,9 @@ import 'access_token.dart';
 part 'dio.g.dart';
 
 final _apiBaseURL = switch (const String.fromEnvironment('ENV')) {
-  'prod' => '',
-  'uat' => 'https://lantonpay-api.nppuat.com/app/wallet-app/',
-  _ => 'https://dev-lantonpay-api.paiops.com/app/wallet-app/',
+  'prod' => 'https://lantonpay-api.usentus.com/app/wallet-app',
+  'uat' => 'https://lantonpay-api.nppuat.com/app/wallet-app',
+  _ => 'https://dev-lantonpay-api.paiops.com/app/wallet-app',
 };
 
 @riverpod
