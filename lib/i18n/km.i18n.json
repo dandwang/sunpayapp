@@ -642,6 +642,8 @@
   },
   "thunes": {
     "address": "",
+    "arrivalAmount": "",
+    "arrivalWay": "",
     "balance": "",
     "birthday": "",
     "circlePay": "បង់",
@@ -670,8 +672,11 @@
     "nationality": "",
     "orderId": "",
     "payAmount": "",
+    "payCurrency": "",
+    "payer": "",
     "payerInfo": "",
     "rate": "",
+    "receiver": "",
     "receiverInfo": "",
     "recentTransfers": "",
     "saveAsContacts": "",
@@ -679,7 +684,8 @@
     "selectNationality": "",
     "self": "",
     "totalPaymentAmount": "",
-    "withdrawAmount": ""
+    "withdrawAmount": "",
+    "withdrawCurrency": ""
   },
   "transfer": {
     "account": "គណនី",
