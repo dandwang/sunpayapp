@@ -594,7 +594,7 @@ Future<String> apiAuthorizeApp(
 
 /// Thunes related API
 @riverpod
-Future<List<ThunesCurrencyConfig>> apiGetThunesCurrencyConfigList(
+Future<List<ThunesCurrencyConfig>> apiThunesGetCurrencyConfigList(
   Ref ref,
 ) async {
   final dio = ref.watch(dioProvider);
@@ -606,7 +606,7 @@ Future<List<ThunesCurrencyConfig>> apiGetThunesCurrencyConfigList(
 }
 
 @riverpod
-Future<List<ThunesLanguageCountry>> apiGetThunesCountryList(Ref ref) async {
+Future<List<ThunesLanguageCountry>> apiThunesGetCountryList(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.get('/withdrawThunesSubmit/queryCountry');
   final list = response.apiData as List;

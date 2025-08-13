@@ -114,7 +114,7 @@ Future<ThunesCurrencyConfig?> thunesCurrencyConfig(Ref ref) async {
   final currencyCode = ref.watch(thunesSelectedCurrencyCodeProvider);
   if (currencyCode.isEmpty) return null;
   final currencies = await ref.watch(
-    apiGetThunesCurrencyConfigListProvider.future,
+    apiThunesGetCurrencyConfigListProvider.future,
   );
   for (final currency in currencies) {
     if (currency.currencyCode == currencyCode) {
@@ -133,7 +133,7 @@ Future<ThunesWithdrawConfig?> thunesWithdrawConfig(Ref ref) async {
   final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
   if (withdrawWayId.isEmpty) return null;
   final currencies = await ref.watch(
-    apiGetThunesCurrencyConfigListProvider.future,
+    apiThunesGetCurrencyConfigListProvider.future,
   );
   for (final currency in currencies) {
     if (currency.currencyCode == currencyCode) {

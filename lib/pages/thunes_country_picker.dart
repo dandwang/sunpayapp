@@ -93,7 +93,7 @@ class _CountriesFetch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final countries = ref.watch(apiGetThunesCountryListProvider);
+    final countries = ref.watch(apiThunesGetCountryListProvider);
     return switch (countries) {
       AsyncValue(isLoading: true) => const Center(
         child: CupertinoActivityIndicator(),
@@ -196,7 +196,7 @@ class _FailedWidget extends ConsumerWidget {
           style: const TextStyle(color: AppColors.grey8F),
         ),
         FilledButton(
-          onPressed: () => ref.invalidate(apiGetThunesCountryListProvider),
+          onPressed: () => ref.invalidate(apiThunesGetCountryListProvider),
           child: Text(t.common.reload),
         )
       ],
