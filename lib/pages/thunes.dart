@@ -39,19 +39,20 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
       if (asyncValue.hasValue) {
         final payer = asyncValue.requireValue;
         ref
-            .read(thunesPayerFirstNameResetProvider.notifier)
-            .set(payer?.firstName ?? '');
-        ref
-            .read(thunesPayerLastNameResetProvider.notifier)
-            .set(payer?.lastName ?? '');
-        ref.read(thunesPayerCityResetProvider.notifier).set(payer?.city ?? '');
-        ref
-            .read(thunesPayerAddressResetProvider.notifier)
-            .set(payer?.address ?? '');
-        ref
-            .read(thunesPayerIdCardNumberResetProvider.notifier)
-            .set(payer?.idCardNumber ?? '');
-        ref.read(thunesPayerBirthdayProvider.notifier).set(payer?.dateOfBirth);
+          ..read(
+            thunesPayerFirstNameResetProvider.notifier,
+          ).set(payer?.firstName ?? '')
+          ..read(
+            thunesPayerLastNameResetProvider.notifier,
+          ).set(payer?.lastName ?? '')
+          ..read(thunesPayerCityResetProvider.notifier).set(payer?.city ?? '')
+          ..read(
+            thunesPayerAddressResetProvider.notifier,
+          ).set(payer?.address ?? '')
+          ..read(
+            thunesPayerIdCardNumberResetProvider.notifier,
+          ).set(payer?.idCardNumber ?? '')
+          ..read(thunesPayerBirthdayProvider.notifier).set(payer?.dateOfBirth);
       }
     });
   }
@@ -321,16 +322,19 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
   }
 
   Widget _payee(BuildContext context, WidgetRef ref) {
-    ref.watch(thunesPayeeFirstNameProvider);
-    ref.watch(thunesPayeeLastNameProvider);
-    ref.watch(thunesPayeeIdCardNumberProvider);
-    ref.watch(thunesPayeeCreditCardNumberProvider);
+    ref
+      ..watch(thunesPayeeFirstNameProvider)
+      ..watch(thunesPayeeLastNameProvider)
+      ..watch(thunesPayeeIdCardNumberProvider)
+      ..watch(thunesPayeeCreditCardNumberProvider)
+      ..watch(thunesPayeeFirstNameResetProvider)
+      ..watch(thunesPayeeLastNameResetProvider)
+      ..watch(thunesPayeeIdCardNumberResetProvider)
+      // keep the selected payee
+      ..watch(thunesSelectedPayeeProvider);
 
-    ref.watch(thunesPayeeFirstNameResetProvider);
-    ref.watch(thunesPayeeLastNameResetProvider);
-    ref.watch(thunesPayeeIdCardNumberResetProvider);
-    ref.watch(thunesPayeeCreditCardNumberResetProvider);
-
+    final creditCardNumberError =
+        ref.watch(thunesPayeeCreditCardNumberErrorProvider).valueOrNull;
     final saveAsRecentContacts = ref.watch(thunesSaveToRecentContactsProvider);
 
     return Padding(
@@ -396,6 +400,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayeeCreditCardNumberProvider,
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
               hintText: t.thunes.hint.input,
+              errorText: creditCardNumberError,
             ),
           ),
           _spacing,

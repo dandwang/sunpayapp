@@ -205,18 +205,21 @@ class ThunesContactTile extends ConsumerWidget {
       child: InkWell(
         onTap: () {
           ref
-              .read(thunesPayeeCreditCardNumberResetProvider.notifier)
-              .set(contact.creditCardNumber);
-          ref
-              .read(thunesPayeeFirstNameResetProvider.notifier)
-              .set(contact.firstName);
-          ref
-              .read(thunesPayeeLastNameResetProvider.notifier)
-              .set(contact.lastName);
-          ref
-              .read(thunesPayeeIdCardNumberResetProvider.notifier)
-              .set(contact.idCardNumber);
-          ref.read(thunesSelectedPayeeProvider.notifier).set(contact);
+            // reset fields
+            ..read(
+              thunesPayeeCreditCardNumberResetProvider.notifier,
+            ).set(contact.creditCardNumber)
+            ..read(
+              thunesPayeeFirstNameResetProvider.notifier,
+            ).set(contact.firstName)
+            ..read(
+              thunesPayeeLastNameResetProvider.notifier,
+            ).set(contact.lastName)
+            ..read(
+              thunesPayeeIdCardNumberResetProvider.notifier,
+            ).set(contact.idCardNumber)
+            // set selected payee
+            ..read(thunesSelectedPayeeProvider.notifier).set(contact);
           Navigator.of(context).pop();
         },
         child: Column(

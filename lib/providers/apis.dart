@@ -614,6 +614,21 @@ Future<List<ThunesLanguageCountry>> apiThunesGetCountryList(Ref ref) async {
 }
 
 @riverpod
+Future<bool> apiThunesCheckCreditCardNumber(
+  Ref ref, {
+  required String creditCardNumber,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/withdrawThunesSubmit/checkBankCardNumberSupport',
+    data: {
+      'bankCardNumber': creditCardNumber,
+    },
+  );
+  return response.apiData;
+}
+
+@riverpod
 Future<void> apiThunesUpdateTemplate(
   Ref ref, {
   String? id,

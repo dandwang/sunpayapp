@@ -193,6 +193,16 @@ Future<ThunesFee?> thunesFee(Ref ref) async {
   return fee;
 }
 
+@riverpod
+Future<String?> thunesPayeeCreditCardNumberError(Ref ref) async {
+  final creditCardNumber = ref.watch(thunesPayeeCreditCardNumberProvider);
+  if (creditCardNumber.isEmpty) return null;
+  final valid = await ref.watch(
+      apiThunesCheckCreditCardNumberProvider(creditCardNumber: creditCardNumber)
+          .future);
+  return valid ? null : 'Invalid Credit';
+}
+
 Map makeCreditInfo(WidgetRef ref) {
   final creditCardNumber = ref.read(thunesPayeeCreditCardNumberProvider);
   return makeThunesCreditInfo(creditCardNumber: creditCardNumber);
