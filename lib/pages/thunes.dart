@@ -37,6 +37,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
 
     ref.listenManual(thunesPayerProvider, (_, asyncValue) {
       if (asyncValue.hasValue) {
+        // auto fill payer info
         final payer = asyncValue.requireValue;
         ref
           ..read(
@@ -84,14 +85,14 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               _payee(context, ref),
               _divider,
               _payer(context, ref),
-              const SizedBox(height: 60),
+              const SizedBox(height: 80),
             ],
           ),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         width: double.infinity,
         child: ActionButton(
           text: t.common.next,
@@ -123,84 +124,6 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               return;
             }
             context.pushNamed(AppRoute.thunesInputAmount.name);
-            // print(
-            //   'payeeLastName $payeeLastName payeeFirstName $payeeFirstName payeeIdCardNumber $payeeIdCardNumber payeeCreditCardNumber $payeeCreditCardNumber',
-            // );
-            // print(
-            //   'payerLastName $payerLastName payerFirstName $payerFirstName payerIdCardNumber $payerIdCardNumber payerAddress $payerAddress',
-            // );
-            // print('payer nationality ${ref.read(_payerNationalityProvider)}');
-
-            // final pinCode = await showPinCodeVerify(ref);
-            // if (pinCode == null) return;
-            // final creditInfo = {'card_number': '6222040000030100'};
-            // final payerInfo = {
-            //   'lastname': 'from',
-            //   'firstname': 'from',
-            //   'code': '1779994364131463169',
-            //   'date_of_birth': '2008-12-01',
-            //   'country_of_birth_iso_code': 'CHN',
-            //   'nationality_country_iso_code': 'CHN',
-            //   'address': 'chengdu',
-            //   'city': 'chengdu',
-            //   'country_iso_code': 'CHN',
-            //   'id_number': '510525198908100310',
-            //   'id_type': 'NATIONAL_ID',
-            // };
-            // final receiverInfo = {
-            //   'lastname': 'LIU',
-            //   'firstname': 'XIOS',
-            //   'id_type': 'NATIONAL_ID',
-            //   'id_number': '510525198908100310',
-            // };
-            // await showPaymentProcess(
-            //   context: context,
-            //   accountId: creditInfo['card_number']!,
-            //   asyncPayment: () async {
-            //     try {
-            //       final order = await ref.read(
-            //         apiThunesCreateOrderProvider(
-            //           creditInfo: creditInfo,
-            //           payerInfo: payerInfo,
-            //           receiverInfo: receiverInfo,
-            //           calculateRate: '6.97156798029556',
-            //           detailConfigCode: '735',
-            //           payAmount: '6.44',
-            //           feeAmount: '5',
-            //           withdrawAmount: '10',
-            //           withdrawCountryCode: 'CHN',
-            //           withdrawCountryName: 'China',
-            //           withdrawCurrencyCode: 'CNY',
-            //           withdrawWayId: '2067',
-            //           withdrawWayName: 'UnionPay',
-            //         ).future,
-            //       );
-            //       // sign order
-            //       final signature = await ref.read(
-            //         apiClientSignProvider(clientSign: order.clientSign).future,
-            //       );
-            //       // pay order
-            //       await ref.read(
-            //         apiPayThunesOrderProvider(
-            //           orderId: order.id,
-            //           password: pinCode,
-            //           clientSign: signature,
-            //         ).future,
-            //       );
-            //       return ThunesTransferResult(
-            //         orderId: order.id,
-            //         status: PaymentStatus.succeed,
-            //         coin: order.currency,
-            //         amount: order.payAmount,
-            //         fee: order.feeAmount,
-            //         rate: order.calculateRate,
-            //       );
-            //     } catch (e) {
-            //       showErrorToast(e);
-            //       return ThunesTransferResult.failed('');
-            //     }
-            //   },
-            // );
           },
         ),
       ),
