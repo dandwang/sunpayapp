@@ -387,7 +387,10 @@
   },
   "error": {
     "common": {
+      "chineseWord": "",
+      "digit": "",
       "empty": "ទិន្នន័យមិនអាចទទេរ",
+      "fieldBlank": "",
       "network": "បញ្ហាបណ្ដាញ",
       "tryLater": "សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ"
     },
@@ -397,6 +400,9 @@
     },
     "phoneNumber": {
       "invalid": "លេខគ្មានសុពលភាព"
+    },
+    "thunes": {
+      "idCardNumber": ""
     }
   },
   "exchange": {

@@ -387,7 +387,10 @@
   },
   "error": {
     "common": {
+      "chineseWord": "不能包含中文字符",
+      "digit": "不能包含数字",
       "empty": "数据不能为空",
+      "fieldBlank": "字段不能为空",
       "network": "网络错误",
       "tryLater": "请稍后重试"
     },
@@ -397,6 +400,9 @@
     },
     "phoneNumber": {
       "invalid": "无效的号码"
+    },
+    "thunes": {
+      "idCardNumber": "身份证号不合法"
     }
   },
   "exchange": {

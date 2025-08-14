@@ -387,7 +387,10 @@
   },
   "error": {
     "common": {
+      "chineseWord": "",
+      "digit": "",
       "empty": "Data cannot be empty",
+      "fieldBlank": "",
       "network": "Network Error",
       "tryLater": "Please retry later"
     },
@@ -397,6 +400,9 @@
     },
     "phoneNumber": {
       "invalid": "Invalid Number"
+    },
+    "thunes": {
+      "idCardNumber": ""
     }
   },
   "exchange": {
