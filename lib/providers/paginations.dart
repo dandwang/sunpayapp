@@ -68,3 +68,32 @@ class ThunesContactPagination extends _$ThunesContactPagination {
     });
   }
 }
+
+@riverpod
+class ThunesOrderPagination extends _$ThunesOrderPagination {
+  final _paginationProvider = apiThunesGetOrderPaginationProvider;
+
+  @override
+  Future<Pagination<ThunesOrder>> build() async {
+    final pagination = await ref.read(
+      _paginationProvider(
+        pageNumber: 1,
+        pageSize: _pageSize,
+      ).future,
+    );
+    return pagination;
+  }
+
+  Future<void> loadMore() async {
+    await delayThrowingException(() async {
+      final lastPagination = state.requireValue;
+      final pagination = await ref.read(
+        _paginationProvider(
+          pageNumber: lastPagination.pageNumber + 1,
+          pageSize: _pageSize,
+        ).future,
+      );
+      state = AsyncData(pagination.mergeLastItems(lastPagination.items));
+    });
+  }
+}

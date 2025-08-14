@@ -671,6 +671,8 @@
     "lastName": "姓",
     "nationality": "国籍",
     "orderId": "交易单号",
+    "orderList": "订单记录",
+    "orderedDate": "下单时间",
     "payAmount": "支付金额",
     "payCurrency": "付款币种",
     "payer": "付款人",

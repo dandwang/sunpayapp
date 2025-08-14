@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/extensions/date_time.dart';
 import 'package:lanton/providers/apis.dart';
 import 'package:lanton/utils/overlays.dart';
 
@@ -277,6 +278,80 @@ class ThunesContactTile extends ConsumerWidget {
   }
 }
 
+class ThunesOrderTile extends ConsumerWidget {
+  final ThunesOrder order;
+
+  const ThunesOrderTile(this.order, {super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return BoxWrapper(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      child: InkWell(
+        onTap: () {},
+        child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Image.asset('assets/thunes_order.png'),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        order.countryCurrency,
+                        style: const TextStyle(fontSize: 15),
+                      ),
+                      Row(
+                        spacing: 8,
+                        children: [
+                          Text(order.withdrawWayName),
+
+                          Text(
+                            order.payeeFullName,
+                            style: const TextStyle(color: AppColors.grey77),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                Text(
+                  order.payAmount,
+                  style: TextStyle(
+                    color: order.amountColor,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            const AppDottedLine(),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '${t.thunes.orderedDate}: ${order.createdDate.yyyyMMdd}',
+                  style: const TextStyle(color: AppColors.greyBB),
+                ),
+                Text(
+                  order.statusStr,
+                  style: TextStyle(color: order.statusColor),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class LeftRightTile extends StatelessWidget {
   final Widget left;
   final Widget? right;
@@ -438,7 +513,7 @@ class AppDottedLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const DottedLine(dashColor: Colors.grey);
+    return const DottedLine(dashColor: AppColors.greyBB);
   }
 }
 

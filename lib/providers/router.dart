@@ -49,6 +49,7 @@ import '../pages/signup.dart';
 import '../pages/thunes.dart';
 import '../pages/thunes_contact_list.dart';
 import '../pages/thunes_input_amount.dart';
+import '../pages/thunes_order_list.dart';
 import '../pages/thunes_payment.dart';
 import '../pages/transfer2bakong_bank.dart';
 import '../pages/transfer2bakong_wallet.dart';
@@ -373,6 +374,12 @@ List<StatefulShellBranch> _branches = [
                 path: '/${AppRoute.thunesContacts.name}',
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const ThunesContactListPage(),
+              ),
+              GoRoute(
+                name: AppRoute.thunesOrders.name,
+                path: '/${AppRoute.thunesOrders.name}',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) => const ThunesOrderListPage(),
               ),
             ],
           ),

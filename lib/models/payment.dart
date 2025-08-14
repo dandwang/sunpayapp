@@ -11,14 +11,19 @@ enum PaymentStatus { processing, succeed, failed }
 enum PaymentType {
   /// 转账
   transfer,
+
   /// 兑汇
   exchange,
+
   ///
   scanToPay,
+
   /// 话费充值
   phoneBill,
+
   /// 水费充值
   waterBill,
+
   /// 电费充值
   elecBill,
   thunes,
@@ -71,10 +76,7 @@ class ThunesTransferResult extends PaymentResult {
           t.thunes.payAmount,
           '$payAmount $thunesFiatCurrencyCode',
         ),
-        OrderDetailItem(
-          t.transfer.fees,
-          '$feeAmount $thunesFiatCurrencyCode',
-        ),
+        OrderDetailItem(t.transfer.fees, '$feeAmount $thunesFiatCurrencyCode'),
         OrderDetailItem(t.bill.exchangeRate, '$rate'),
       ],
     };
@@ -100,7 +102,10 @@ class ThunesTransferResult extends PaymentResult {
               fontWeight: FontWeight.w600,
             ),
           ),
-          Text(thunesFiatCurrencyCode, style: const TextStyle().large().grey8F()),
+          Text(
+            thunesFiatCurrencyCode,
+            style: const TextStyle().large().grey8F(),
+          ),
         ],
       ),
     );

@@ -53,6 +53,7 @@ enum AppRoute {
   thunesInputAmount,
   thunesPayment,
   thunesContacts,
+  thunesOrders,
 }
 
 enum AppRoutePathParameter {

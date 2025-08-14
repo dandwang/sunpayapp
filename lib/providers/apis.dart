@@ -621,9 +621,7 @@ Future<bool> apiThunesCheckCreditCardNumber(
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
     '/withdrawThunesSubmit/checkBankCardNumberSupport',
-    data: {
-      'bankCardNumber': creditCardNumber,
-    },
+    data: {'bankCardNumber': creditCardNumber},
   );
   return response.apiData;
 }
@@ -794,6 +792,23 @@ Future<ThunesOrder> apiThunesGetOrder(
   final dio = ref.watch(dioProvider);
   final response = await dio.get('/withdrawThunesRecord/detail/$orderId');
   return ThunesOrder.fromJson(response.apiData);
+}
+
+@riverpod
+Future<Pagination<ThunesOrder>> apiThunesGetOrderPagination(
+  Ref ref, {
+  required int pageNumber,
+  required int pageSize,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/withdrawThunesRecord/queryRecord',
+    data: {'pageIndex': pageNumber, 'pageSize': pageSize},
+  );
+  return Pagination<ThunesOrder>.fromJson(
+    response.apiData,
+    (json) => ThunesOrder.fromJson(json as Map<String, dynamic>),
+  );
 }
 
 extension on Response {

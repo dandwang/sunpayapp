@@ -1,11 +1,14 @@
 import 'dart:convert' as convert;
 
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lanton/extensions/map.dart';
 
 import '../common/json_converters.dart';
 import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
+import '../utils/colors.dart';
+import 'order.dart';
 
 part 'thunes.freezed.dart';
 part 'thunes.g.dart';
@@ -223,11 +226,13 @@ abstract class ThunesResponsedOrder with _$ThunesResponsedOrder {
 }
 
 @freezed
-abstract class ThunesOrder with _$ThunesOrder {
+abstract class ThunesOrder extends IOrderDetailView with _$ThunesOrder {
   const ThunesOrder._();
 
   factory ThunesOrder({
     @JsonKey(name: 'withdrawCode') required String id,
+    required String status,
+    required String statusStr,
     required String creditInfo,
     required String payerInfo,
     required String receiverInfo,
@@ -251,4 +256,48 @@ abstract class ThunesOrder with _$ThunesOrder {
 
   factory ThunesOrder.fromJson(Map<String, dynamic> json) =>
       _$ThunesOrderFromJson(json);
+
+  Map get credit => convert.jsonDecode(creditInfo);
+  Map get payee => convert.jsonDecode(receiverInfo);
+  Map get payer => convert.jsonDecode(payerInfo);
+
+  String get payeeFullName => makeFullName(payee.firstName, payee.lastName);
+  String get countryCurrency =>
+      '${withdrawCountryName ?? ""} | $withdrawCurrencyCode';
+  String get wayAndName => '$withdrawWayName | $payeeFullName';
+
+  Color get statusColor => switch (status) {
+    'refunded' => AppColors.green,
+    'init' ||
+    'wait_pay' ||
+    'paying' ||
+    'wait_withdraw' ||
+    'withdrawing' => AppColors.orange,
+    _ => AppColors.grey77,
+  };
+  Color get amountColor => switch (status) {
+    'refunded' => AppColors.green,
+    'init' ||
+    'wait_pay' ||
+    'paying' ||
+    'wait_withdraw' ||
+    'withdrawing' => AppColors.orange,
+    _ => AppColors.red,
+  };
+  String get amountPrefix => switch (status) {
+    _ => '',
+  };
 }
+
+// extension DateTimeExtension on IOrderDetailView {
+// }
+// e ThunesOrderView extends IOrderDetailView {
+//   final ThunesOrder order;
+
+//   ThunesOrderView({required this.order});
+  
+//   @override
+//   Widget buildHeader() {
+//     return Text('ThunesOrderView');
+//   }
+// }

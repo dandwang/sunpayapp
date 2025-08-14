@@ -49,14 +49,14 @@ class _ListView extends ConsumerWidget {
   }
 
   Widget _listView(WidgetRef ref, Pagination<ThunesContact> pagination) {
-    final contacts = pagination.items;
+    final items = pagination.items;
     return LoadMoreListView.separated(
       itemBuilder:
           (BuildContext context, int index) =>
-              ThunesContactTile(contacts[index]),
+              ThunesContactTile(items[index]),
       separatorBuilder:
           (BuildContext context, int index) => const SizedBox(height: 16),
-      itemCount: contacts.length,
+      itemCount: items.length,
       hasMoreItem: pagination.hasMoreItems,
       loadMoreWidget: const LoadMoreTile(),
       onLoadMore: () => ref.read(_paginationProvider.notifier).loadMore(),

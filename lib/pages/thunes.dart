@@ -66,7 +66,16 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
         systemOverlayStyle: SystemUiOverlayStyle.light,
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.pushNamed(AppRoute.thunesOrders.name);
+            },
+            icon: Image.asset('assets/thunes_order_list.png'),
+          ),
+        ],
       ),
+
       body: SafeArea(
         bottom: false,
         child: Container(
