@@ -188,7 +188,7 @@ class TransferPaymentResult extends PaymentResult {
   }
 
   @override
-  Widget buildHeader() {
+  Widget? buildHeader() {
     if (status == PaymentStatus.failed) {
       return Text(
         t.error.common.network,
@@ -363,7 +363,7 @@ class ScanToPayResult extends PaymentResult {
   }
 
   @override
-  Widget buildHeader() {
+  Widget? buildHeader() {
     if (status == PaymentStatus.failed) {
       return Text(
         t.error.common.network,

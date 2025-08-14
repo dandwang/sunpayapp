@@ -34,7 +34,7 @@ class OtcPaymentResult extends PaymentResult {
   }
 
   @override
-  Widget buildHeader() {
+  Widget? buildHeader() {
     return SizedBox(
       height: 42,
       child: Row(

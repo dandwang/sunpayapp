@@ -544,14 +544,14 @@ class BillDetailSheet extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         SheetTitle(title: title, titleText: t.bill.detail, showBar: showBar),
-        header,
+        if (header != null) header,
         const SizedBox(height: 16),
         const AppDivider(),
         const SizedBox(height: 8),
         if (tiles != null)
           ...tiles
         else
-          ...items!.map((item) => _detailItemTile(item)),
+          ...items?.map((item) => _detailItemTile(item)) ?? [],
         const SizedBox(height: 8),
         const AppDivider(),
         const SizedBox(height: 16),

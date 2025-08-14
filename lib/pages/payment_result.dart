@@ -88,6 +88,7 @@ class _ContentView extends StatelessWidget {
       PaymentStatus.failed => t.paymentResult.failed,
     };
     final title = data.buildTitle();
+    final header = data.buildHeader();
     Widget child = Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
@@ -102,7 +103,7 @@ class _ContentView extends StatelessWidget {
           ),
           const SizedBox(height: 15),
         ],
-        data.buildHeader(),
+        if (header != null) header,
       ],
     );
     child = Column(

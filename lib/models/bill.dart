@@ -205,7 +205,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   }
 
   @override
-  Widget buildHeader() {
+  Widget? buildHeader() {
     final amountWidget = Text.rich(
       TextSpan(
         text: '$amountPrefix$amount',

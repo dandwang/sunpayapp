@@ -289,7 +289,12 @@ class ThunesOrderTile extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: InkWell(
-        onTap: () {},
+        onTap: () {
+          showAppSheet(
+            context,
+            builder: (_) => BillDetailSheet(bill: order),
+          );
+        },
         child: Column(
           children: [
             Row(
@@ -309,7 +314,6 @@ class ThunesOrderTile extends ConsumerWidget {
                         spacing: 8,
                         children: [
                           Text(order.withdrawWayName),
-
                           Text(
                             order.payeeFullName,
                             style: const TextStyle(color: AppColors.grey77),
@@ -320,7 +324,7 @@ class ThunesOrderTile extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  order.payAmount,
+                  '${order.amountPrefix}${order.withdrawAmount}',
                   style: TextStyle(
                     color: order.amountColor,
                     fontSize: 18,
@@ -336,7 +340,7 @@ class ThunesOrderTile extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${t.thunes.orderedDate}: ${order.createdDate.yyyyMMdd}',
+                  '${t.thunes.orderedDate}: ${order.createdDate.ymdhm}',
                   style: const TextStyle(color: AppColors.greyBB),
                 ),
                 Text(

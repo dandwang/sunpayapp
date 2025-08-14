@@ -2,6 +2,7 @@ import 'dart:convert' as convert;
 
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lanton/extensions/date_time.dart';
 import 'package:lanton/extensions/map.dart';
 
 import '../common/json_converters.dart';
@@ -227,10 +228,11 @@ abstract class ThunesResponsedOrder with _$ThunesResponsedOrder {
 
 @freezed
 abstract class ThunesOrder extends IOrderDetailView with _$ThunesOrder {
-  const ThunesOrder._();
+  ThunesOrder._();
 
   factory ThunesOrder({
     @JsonKey(name: 'withdrawCode') required String id,
+    required String billCode,
     required String status,
     required String statusStr,
     required String creditInfo,
@@ -285,19 +287,57 @@ abstract class ThunesOrder extends IOrderDetailView with _$ThunesOrder {
     _ => AppColors.red,
   };
   String get amountPrefix => switch (status) {
-    _ => '',
+    'refunded' => '+',
+    _ => '-',
   };
+
+  // implement IOrderDetailView
+  @override
+  Widget? buildTitle() {
+    return Column(
+      children: [
+        Image.asset('assets/thunes_order.png'),
+        const SizedBox(height: 2),
+        Text(t.thunes.self),
+        Text.rich(
+          TextSpan(
+            text: '$amountPrefix$payAmount',
+            style: TextStyle(
+              color: amountColor,
+              fontSize: 32,
+              fontWeight: FontWeight.w600,
+            ),
+            children: [
+              const WidgetSpan(child: SizedBox(width: 4)),
+              const TextSpan(
+                text: thunesFiatCurrencyCode,
+                style: TextStyle(color: AppColors.text2, fontSize: 16),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  List<OrderDetailItem>? detailItems() {
+    return [
+      OrderDetailItem(t.costOfLiving.taskType, t.thunes.self),
+      OrderDetailItem(t.bill.status, statusStr),
+      OrderDetailItem(t.bill.bizNo, id, copyText: id),
+      OrderDetailItem(t.thunes.billId, billCode, copyText: id),
+      OrderDetailItem(t.thunes.bankAcount, credit.creditCardNumber ?? '--'),
+      OrderDetailItem(t.thunes.bankOrWallet, withdrawWayName),
+      OrderDetailItem(t.thunes.payCurrency, thunesFiatCurrencyCode),
+      OrderDetailItem(t.thunes.payAmount, payAmount),
+      OrderDetailItem(t.thunes.fee, feeAmount),
+      OrderDetailItem(t.thunes.arrivalCurrency, withdrawCountryCode),
+      OrderDetailItem(t.thunes.arrivalAmount, withdrawAmount),
+      OrderDetailItem(t.thunes.receiver, payee.fullName),
+      OrderDetailItem(t.thunes.payer, payer.fullName),
+      OrderDetailItem(t.thunes.orderedDate, createdDate.ymdhm),
+      OrderDetailItem(t.thunes.completedDate, completedDate?.ymdhm ?? '--'),
+    ];
+  }
 }
-
-// extension DateTimeExtension on IOrderDetailView {
-// }
-// e ThunesOrderView extends IOrderDetailView {
-//   final ThunesOrder order;
-
-//   ThunesOrderView({required this.order});
-  
-//   @override
-//   Widget buildHeader() {
-//     return Text('ThunesOrderView');
-//   }
-// }

@@ -83,7 +83,7 @@ class ThunesTransferResult extends PaymentResult {
   }
 
   @override
-  Widget buildHeader() {
+  Widget? buildHeader() {
     if (status == PaymentStatus.failed) {
       return Text(t.error.common.network, style: const TextStyle().grey8F());
     }

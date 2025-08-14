@@ -25,7 +25,7 @@ class OrderDetailItem {
 
 abstract class IOrderDetailView {
   Widget? buildTitle() => null;
-  Widget buildHeader();
+  Widget? buildHeader() => null;
   List<OrderDetailItem>? detailItems() => null;
   List<Widget>? buildDetailItemTiles() => null;
 }
