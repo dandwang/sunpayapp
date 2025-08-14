@@ -12,7 +12,7 @@ FormFieldValidator<String>? chinaIdCardNumberValidator = (value) {
   final error = nonBlankValidator(value);
   if (error != null) return error;
   if (!regexChinaIdCardNumber.hasMatch(value!)) {
-    return t.error.thunes.idCardNumber;
+    return t.error.common.idCardNumber;
   }
   return null;
 };

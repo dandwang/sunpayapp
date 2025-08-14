@@ -8,4 +8,3 @@ final regexChinaIdCardNumber = RegExp(
 );
 final regexChineseWord = RegExp(r'[\u4e00-\u9fff]');
 final regexDigit = RegExp(r'\d');
-
