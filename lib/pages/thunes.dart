@@ -11,6 +11,7 @@ import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
+import '../utils/validators.dart';
 import '../widgets/buttons.dart';
 import '../widgets/inputs.dart';
 import '../widgets/scaffold.dart';
@@ -22,6 +23,7 @@ const _borderRadius = 12.0;
 const _borderColor = AppColors.grey77;
 const _spacing = SizedBox(height: 24);
 final _divider = Container(color: AppColors.lightPrimary, height: 10);
+final _formKey = GlobalKey<FormState>();
 
 class ThunesPage extends ConsumerStatefulWidget {
   const ThunesPage({super.key});
@@ -34,6 +36,12 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
   @override
   void initState() {
     super.initState();
+
+    // final regex = RegExp(r'\d');
+    // print(regex.hasMatch('中1'));
+    // print(regex.hasMatch('sss'));
+    // print(regex.hasMatch('中s5s文'));
+    // print(regex.hasMatch('english'));
 
     ref.listenManual(thunesPayerProvider, (_, asyncValue) {
       if (asyncValue.hasValue) {
@@ -60,80 +68,106 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      appBar: AppBar(
-        title: Text(t.thunes.self, style: const TextStyle(color: Colors.white)),
-        backgroundColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
-        actions: [
-          IconButton(
-            onPressed: () {
-              context.pushNamed(AppRoute.thunesOrders.name);
-            },
-            icon: Image.asset('assets/thunes_order_list.png'),
+    final allFieldsValid = _formKey.currentState?.validate() ?? false;
+    final creditCardNumberError =
+        ref.watch(thunesPayeeCreditCardNumberErrorProvider).valueOrNull;
+    final enabled = allFieldsValid && creditCardNumberError == null;
+    return Form(
+      key: _formKey,
+      child: AppScaffold(
+        appBar: AppBar(
+          title: Text(
+            t.thunes.self,
+            style: const TextStyle(color: Colors.white),
           ),
-        ],
-      ),
-
-      body: SafeArea(
-        bottom: false,
-        child: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-          ),
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              const SizedBox(height: 40),
-              _top(context, ref),
-              _divider,
-              // _contacts(context, ref),
-              // _divider,
-              _payee(context, ref),
-              _divider,
-              _payer(context, ref),
-              const SizedBox(height: 80),
-            ],
+          backgroundColor: Colors.transparent,
+          foregroundColor: Colors.white,
+          systemOverlayStyle: SystemUiOverlayStyle.light,
+          actions: [
+            IconButton(
+              onPressed: () {
+                context.pushNamed(AppRoute.thunesOrders.name);
+              },
+              icon: Image.asset('assets/thunes_order_list.png'),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          bottom: false,
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                const SizedBox(height: 40),
+                _top(context, ref),
+                _divider,
+                // _contacts(context, ref),
+                // _divider,
+                _payee(context, ref),
+                _divider,
+                _payer(context, ref),
+                const SizedBox(height: 80),
+              ],
+            ),
           ),
         ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: Container(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        width: double.infinity,
-        child: ActionButton(
-          text: t.common.next,
-          onPressed: () async {
-            final payeeFirstName = ref.read(thunesPayeeFirstNameProvider);
-            final payeeLastName = ref.read(thunesPayeeLastNameProvider);
-            final payeeIdCardNumber = ref.read(thunesPayeeIdCardNumberProvider);
-            final payeeCreditCardNumber = ref.read(
-              thunesPayeeCreditCardNumberProvider,
-            );
-            final payerFirstName = ref.read(thunesPayerFirstNameProvider);
-            final payerLastName = ref.read(thunesPayerLastNameProvider);
-            final payerIdCardNumber = ref.read(thunesPayerIdCardNumberProvider);
-            final payerCity = ref.read(thunesPayerCityProvider);
-            final payerAddress = ref.read(thunesPayerAddressProvider);
-            final payerBirthday = ref.read(thunesPayerBirthdayProvider);
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        floatingActionButton: Container(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          width: double.infinity,
+          child: ActionButton(
+            text: t.common.next,
+            onPressed:
+                enabled
+                    ? () async {
+                      final payeeFirstName = ref.read(
+                        thunesPayeeFirstNameProvider,
+                      );
+                      final payeeLastName = ref.read(
+                        thunesPayeeLastNameProvider,
+                      );
+                      final payeeIdCardNumber = ref.read(
+                        thunesPayeeIdCardNumberProvider,
+                      );
+                      final payeeCreditCardNumber = ref.read(
+                        thunesPayeeCreditCardNumberProvider,
+                      );
+                      final payerFirstName = ref.read(
+                        thunesPayerFirstNameProvider,
+                      );
+                      final payerLastName = ref.read(
+                        thunesPayerLastNameProvider,
+                      );
+                      final payerIdCardNumber = ref.read(
+                        thunesPayerIdCardNumberProvider,
+                      );
+                      final payerCity = ref.read(thunesPayerCityProvider);
+                      final payerAddress = ref.read(thunesPayerAddressProvider);
+                      final payerBirthday = ref.read(
+                        thunesPayerBirthdayProvider,
+                      );
 
-            if (payeeLastName.isEmpty ||
-                payeeFirstName.isEmpty ||
-                payeeIdCardNumber.isEmpty ||
-                payeeCreditCardNumber.isEmpty ||
-                payerLastName.isEmpty ||
-                payerFirstName.isEmpty ||
-                payerIdCardNumber.isEmpty ||
-                payerCity.isEmpty ||
-                payerAddress.isEmpty ||
-                payerBirthday == null) {
-              showErrorToast('字段不能为空');
-              return;
-            }
-            context.pushNamed(AppRoute.thunesInputAmount.name);
-          },
+                      if (payeeLastName.isEmpty ||
+                          payeeFirstName.isEmpty ||
+                          payeeIdCardNumber.isEmpty ||
+                          payeeCreditCardNumber.isEmpty ||
+                          payerLastName.isEmpty ||
+                          payerFirstName.isEmpty ||
+                          payerIdCardNumber.isEmpty ||
+                          payerCity.isEmpty ||
+                          payerAddress.isEmpty ||
+                          payerBirthday == null) {
+                        showErrorToast('字段不能为空');
+                        return;
+                      }
+                      context.pushNamed(AppRoute.thunesInputAmount.name);
+                    }
+                    : null,
+          ),
         ),
       ),
     );
@@ -290,6 +324,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
                     inputProvider: thunesPayeeLastNameProvider,
                     resetProvider: thunesPayeeLastNameResetProvider,
                     hintText: t.thunes.hint.name,
+                    autovalidateMode: AutovalidateMode.onUnfocus,
+                    validator: thunesPersonNameValidator,
+                    keyboardType: TextInputType.name,
                   ),
                 ),
               ),
@@ -310,6 +347,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayeeFirstNameProvider,
               resetProvider: thunesPayeeFirstNameResetProvider,
               hintText: t.thunes.hint.name,
+              autovalidateMode: AutovalidateMode.onUnfocus,
+              validator: thunesPersonNameValidator,
+              keyboardType: TextInputType.name,
             ),
           ),
           _spacing,
@@ -321,6 +361,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayeeIdCardNumberProvider,
               resetProvider: thunesPayeeIdCardNumberResetProvider,
               hintText: t.thunes.hint.input,
+              autovalidateMode: AutovalidateMode.onUnfocus,
+              validator: chinaIdCardNumberValidator,
             ),
           ),
           _spacing,
@@ -333,6 +375,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
               hintText: t.thunes.hint.input,
               errorText: creditCardNumberError,
+              keyboardType: TextInputType.number,
+              autovalidateMode: AutovalidateMode.onUnfocus,
+              validator: nonBlankValidator,
             ),
           ),
           _spacing,
@@ -407,6 +452,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerLastNameProvider,
               resetProvider: thunesPayerLastNameResetProvider,
               hintText: t.thunes.hint.name,
+              autovalidateMode: AutovalidateMode.onUnfocus,
+              validator: thunesPersonNameValidator,
+              keyboardType: TextInputType.name,
             ),
           ),
           _spacing,
@@ -418,6 +466,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerFirstNameProvider,
               resetProvider: thunesPayerFirstNameResetProvider,
               hintText: t.thunes.hint.name,
+              autovalidateMode: AutovalidateMode.onUnfocus,
+              validator: thunesPersonNameValidator,
+              keyboardType: TextInputType.name,
             ),
           ),
           _spacing,
@@ -429,6 +480,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerCityProvider,
               resetProvider: thunesPayerCityResetProvider,
               hintText: t.thunes.hint.city,
+              autovalidateMode: AutovalidateMode.onUnfocus,
+              validator: thunesCityValidator,
             ),
           ),
           _spacing,
@@ -440,6 +493,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerAddressProvider,
               resetProvider: thunesPayerAddressResetProvider,
               hintText: t.thunes.hint.address,
+              autovalidateMode: AutovalidateMode.onUnfocus,
+              validator: thunesAddressValidator,
             ),
           ),
           _spacing,
@@ -480,6 +535,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerIdCardNumberProvider,
               resetProvider: thunesPayerIdCardNumberResetProvider,
               hintText: t.thunes.hint.input,
+              autovalidateMode: AutovalidateMode.onUnfocus,
+              validator: chinaIdCardNumberValidator,
             ),
           ),
           _spacing,
