@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/extensions/date_time.dart';
 
+import '../extensions/date_time.dart';
+import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../models/payment.dart';
 import '../models/thunes.dart';
@@ -10,7 +11,6 @@ import '../providers/apis.dart';
 import '../providers/locale.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
-import '../utils/misc.dart';
 import '../utils/overlays.dart';
 import '../widgets/scaffold.dart';
 import '../widgets/tiles.dart';

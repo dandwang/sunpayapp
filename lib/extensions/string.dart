@@ -1,4 +1,5 @@
 import '../common/extensions/string.dart';
+import '../i18n/strings.g.dart';
 
 extension StringExtension on String {
   String get desensitizedPhoneNumber {
@@ -13,4 +14,26 @@ extension StringExtension on String {
   String get removeLast => isEmpty ? '' : substring(0, length - 1);
 
   String get displayedAccount => grouped(3).join(' ');
+}
+
+String makeFullName(String? firstName, String? lastName) {
+  final langCode = LocaleSettings.currentLocale.languageCode;
+  final isChinese = langCode == 'zh';
+  final left = isChinese ? lastName : firstName;
+  final right = isChinese ? firstName : lastName;
+  final hasLeft = left?.isNotEmpty ?? false;
+  final hasRight = right?.isNotEmpty ?? false;
+  if (hasLeft) {
+    if (hasRight) {
+      return '$left $right';
+    } else {
+      return left!;
+    }
+  } else {
+    if (hasRight) {
+      return right!;
+    } else {
+      return '';
+    }
+  }
 }

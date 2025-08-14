@@ -2,9 +2,9 @@ import 'dart:convert' as convert;
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lanton/extensions/map.dart';
-import 'package:lanton/utils/misc.dart';
 
 import '../common/json_converters.dart';
+import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 
 part 'thunes.freezed.dart';

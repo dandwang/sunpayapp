@@ -1,7 +1,7 @@
 // ignore_for_file: constant_identifier_names
 
 import '../extensions/date_time.dart';
-import '../utils/misc.dart';
+import 'string.dart';
 
 const _firstNameKey = 'firstname'; // 名
 const _lastNameKey = 'lastname'; // 姓
