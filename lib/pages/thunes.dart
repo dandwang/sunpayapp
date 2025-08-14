@@ -282,44 +282,44 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
     );
   }
 
-  Widget _contacts(BuildContext context, WidgetRef ref) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          const SizedBox(height: 16),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(t.thunes.recentTransfers),
-          ),
-          const SizedBox(height: 16),
-          ListTile(
-            horizontalTitleGap: 4,
-            contentPadding: EdgeInsets.zero,
-            leading: Image.asset('assets/union_pay.png'),
-            title: const Text(
-              '张三',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            subtitle: const Text('中国银行'),
-          ),
-          const SizedBox(height: 4),
-          SizedBox(
-            width: double.infinity,
-            child: CupertinoButton(
-              color: AppColors.lightPrimary,
-              onPressed: () {},
-              child: const Text(
-                '显示更多',
-                style: TextStyle(color: Colors.black, fontSize: 15),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-        ],
-      ),
-    );
-  }
+  // Widget _contacts(BuildContext context, WidgetRef ref) {
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(horizontal: 16),
+  //     child: Column(
+  //       children: [
+  //         const SizedBox(height: 16),
+  //         Align(
+  //           alignment: Alignment.centerLeft,
+  //           child: Text(t.thunes.recentTransfers),
+  //         ),
+  //         const SizedBox(height: 16),
+  //         ListTile(
+  //           horizontalTitleGap: 4,
+  //           contentPadding: EdgeInsets.zero,
+  //           leading: Image.asset('assets/union_pay.png'),
+  //           title: const Text(
+  //             '张三',
+  //             style: TextStyle(fontWeight: FontWeight.bold),
+  //           ),
+  //           subtitle: const Text('中国银行'),
+  //         ),
+  //         const SizedBox(height: 4),
+  //         SizedBox(
+  //           width: double.infinity,
+  //           child: CupertinoButton(
+  //             color: AppColors.lightPrimary,
+  //             onPressed: () {},
+  //             child: const Text(
+  //               '显示更多',
+  //               style: TextStyle(color: Colors.black, fontSize: 15),
+  //             ),
+  //           ),
+  //         ),
+  //         const SizedBox(height: 16),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   Widget _payee(BuildContext context, WidgetRef ref) {
     ref

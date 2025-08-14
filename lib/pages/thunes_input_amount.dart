@@ -194,8 +194,16 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(child: Text(fee?.payAmount ?? '--', style: _styleUp)),
-                            const Text(thunesFiatCurrencyCode, style: _styleDown),
+                            Expanded(
+                              child: Text(
+                                fee?.payAmount ?? '--',
+                                style: _styleUp,
+                              ),
+                            ),
+                            const Text(
+                              thunesFiatCurrencyCode,
+                              style: _styleDown,
+                            ),
                           ],
                         ),
                       ),
@@ -213,8 +221,16 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Expanded(child: Text(fee?.feeAmount ?? '--', style: _styleUp)),
-                            const Text(thunesFiatCurrencyCode, style: _styleDown),
+                            Expanded(
+                              child: Text(
+                                fee?.feeAmount ?? '--',
+                                style: _styleUp,
+                              ),
+                            ),
+                            const Text(
+                              thunesFiatCurrencyCode,
+                              style: _styleDown,
+                            ),
                           ],
                         ),
                       ),
@@ -268,9 +284,9 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
           onPressed:
               enabled
                   ? () async {
-                    final creditInfo = makeCreditInfo(ref);
-                    final payeeInfo = makePayeeInfo(ref);
-                    final payerInfo = makePayerInfo(ref);
+                    final creditInfo = ref.read(thunesCreditInfoProvider);
+                    final payeeInfo = ref.read(thunesPayeeInfoProvider);
+                    final payerInfo = ref.read(thunesPayerInfoProvider);
                     try {
                       showLoading();
                       final withdraw = await ref.read(

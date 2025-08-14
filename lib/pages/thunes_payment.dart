@@ -283,11 +283,10 @@ class ThunesPaymentPage extends ConsumerWidget {
   Widget get _divider => Container(color: AppColors.lightPrimary, height: 10);
 
   Future<void> _saveToContacts(WidgetRef ref, ThunesWithdrawConfig withdraw) async {
-    final creditInfo = makeCreditInfo(ref);
-    final payeeInfo = makePayeeInfo(ref);
-    final payerInfo = makePayerInfo(ref);
-
-    final selectedContact = ref.watch(thunesSelectedPayeeProvider) as ThunesContact?;
+    final creditInfo = ref.read(thunesCreditInfoProvider);
+    final payeeInfo = ref.read(thunesPayeeInfoProvider);
+    final payerInfo = ref.read(thunesPayerInfoProvider);
+    final selectedContact = ref.read(thunesSelectedPayeeProvider) as ThunesContact?;
     await ref.read(
       apiThunesUpdateTemplateProvider(
         id: selectedContact?.id,
