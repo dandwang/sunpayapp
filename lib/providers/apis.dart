@@ -680,7 +680,7 @@ Future<Pagination<ThunesContact>> apiThunesGetContactPagination(
 }
 
 @riverpod
-Future<ThunesPayer> apiThunesGetPayer(
+Future<ThunesPayer?> apiThunesGetPayer(
   Ref ref, {
   required String withdrawWayId,
 }) async {
@@ -689,6 +689,7 @@ Future<ThunesPayer> apiThunesGetPayer(
     '/withdrawThunesPayerInfo/queryPayerInfo',
     data: {'withdrawWayId': withdrawWayId},
   );
+  if (response.apiData == null) return null;
   return ThunesPayer.fromJson(response.apiData);
 }
 
