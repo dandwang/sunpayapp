@@ -388,6 +388,7 @@
   "error": {
     "common": {
       "chineseWord": "",
+      "creditCardNumber": "",
       "digit": "",
       "empty": "Data cannot be empty",
       "fieldBlank": "",
