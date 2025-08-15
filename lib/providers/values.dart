@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../utils/constants.dart' show isEnvProd;
 import '../utils/logger.dart';
 
 part 'values.g.dart';
@@ -136,7 +137,8 @@ class StringValue extends _$StringValue {
       StringValueClan.countryCodeOnVerifyNewPhoneNumber => '855',
       StringValueClan.thunesSelectedCurrencyCode => 'CNY',
       StringValueClan.thunesSelectedCountryCode => 'CHN',
-      StringValueClan.thunesSelectedWithdrawWayId => '2067',
+      StringValueClan.thunesSelectedWithdrawWayId =>
+        isEnvProd ? '2136' : '2067',
       _ => '',
     };
   }

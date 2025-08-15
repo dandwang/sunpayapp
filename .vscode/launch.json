@@ -11,6 +11,7 @@
             "args": [
                 "-d",
                 "C5D9179F-40BA-4E67-84AD-0FEE1AFEEDB5",
+                "--dart-define=ENV=prod",
             ],
         },
         {

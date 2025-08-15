@@ -199,8 +199,10 @@ Future<String?> thunesPayeeCreditCardNumberError(Ref ref) async {
   final creditCardNumber = ref.watch(thunesPayeeCreditCardNumberProvider);
   if (creditCardNumber.isEmpty) return null;
   final valid = await ref.watch(
-      apiThunesCheckCreditCardNumberProvider(creditCardNumber: creditCardNumber)
-          .future);
+    apiThunesCheckCreditCardNumberProvider(
+      creditCardNumber: creditCardNumber,
+    ).future,
+  );
   return valid ? null : t.error.common.creditCardNumber;
 }
 
