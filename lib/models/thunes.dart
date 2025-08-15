@@ -241,13 +241,12 @@ abstract class ThunesOrder extends IOrderDetailView with _$ThunesOrder {
     required String payAmount,
     required String feeAmount,
     required int feeType,
-    required String feeValue,
+    String? feeValue,
     required String withdrawAmount,
     required String withdrawCountryCode,
     String? withdrawCountryName,
     required String withdrawCurrencyCode,
     required String withdrawWayName,
-
     @JsonKey(name: 'createTime')
     @EpochDateTimeConverter()
     required DateTime createdDate,

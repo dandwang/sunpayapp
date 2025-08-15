@@ -114,7 +114,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ListTile(
         leading: UriImage(widget.payee.bankIcon, size: 48),
-        title: Text(widget.payee.bakongAccount),
+        title: Text(widget.payee.account),
         subtitle: Text(widget.payee.bank),
       ),
     );
