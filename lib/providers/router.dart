@@ -370,14 +370,14 @@ List<StatefulShellBranch> _branches = [
                 ],
               ),
               GoRoute(
-                name: AppRoute.thunesContacts.name,
-                path: '/${AppRoute.thunesContacts.name}',
+                name: AppRoute.thunesContactList.name,
+                path: '/${AppRoute.thunesContactList.name}',
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const ThunesContactListPage(),
               ),
               GoRoute(
-                name: AppRoute.thunesOrders.name,
-                path: '/${AppRoute.thunesOrders.name}',
+                name: AppRoute.thunesOrderList.name,
+                path: '/${AppRoute.thunesOrderList.name}',
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const ThunesOrderListPage(),
               ),

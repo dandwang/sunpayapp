@@ -86,7 +86,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
           actions: [
             IconButton(
               onPressed: () {
-                context.pushNamed(AppRoute.thunesOrders.name);
+                context.pushNamed(AppRoute.thunesOrderList.name);
               },
               icon: Image.asset('assets/thunes_order_list.png'),
             ),
@@ -332,7 +332,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               ),
               IconButton(
                 onPressed: () {
-                  context.pushNamed(AppRoute.thunesContacts.name);
+                  context.pushNamed(AppRoute.thunesContactList.name);
                 },
                 icon: Image.asset('assets/contacts.png'),
               ),
