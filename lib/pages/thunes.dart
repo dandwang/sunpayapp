@@ -8,7 +8,6 @@ import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
-import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../utils/validators.dart';
@@ -36,12 +35,6 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
   @override
   void initState() {
     super.initState();
-
-    // final regex = RegExp(r'\d');
-    // print(regex.hasMatch('中1'));
-    // print(regex.hasMatch('sss'));
-    // print(regex.hasMatch('中s5s文'));
-    // print(regex.hasMatch('english'));
 
     ref.listenManual(thunesPayerProvider, (_, asyncValue) {
       if (asyncValue.hasValue) {
@@ -124,46 +117,6 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             onPressed:
                 enabled
                     ? () async {
-                      final payeeFirstName = ref.read(
-                        thunesPayeeFirstNameProvider,
-                      );
-                      final payeeLastName = ref.read(
-                        thunesPayeeLastNameProvider,
-                      );
-                      final payeeIdCardNumber = ref.read(
-                        thunesPayeeIdCardNumberProvider,
-                      );
-                      final payeeCreditCardNumber = ref.read(
-                        thunesPayeeCreditCardNumberProvider,
-                      );
-                      final payerFirstName = ref.read(
-                        thunesPayerFirstNameProvider,
-                      );
-                      final payerLastName = ref.read(
-                        thunesPayerLastNameProvider,
-                      );
-                      final payerIdCardNumber = ref.read(
-                        thunesPayerIdCardNumberProvider,
-                      );
-                      final payerCity = ref.read(thunesPayerCityProvider);
-                      final payerAddress = ref.read(thunesPayerAddressProvider);
-                      final payerBirthday = ref.read(
-                        thunesPayerBirthdayProvider,
-                      );
-
-                      if (payeeLastName.isEmpty ||
-                          payeeFirstName.isEmpty ||
-                          payeeIdCardNumber.isEmpty ||
-                          payeeCreditCardNumber.isEmpty ||
-                          payerLastName.isEmpty ||
-                          payerFirstName.isEmpty ||
-                          payerIdCardNumber.isEmpty ||
-                          payerCity.isEmpty ||
-                          payerAddress.isEmpty ||
-                          payerBirthday == null) {
-                        showErrorToast('字段不能为空');
-                        return;
-                      }
                       context.pushNamed(AppRoute.thunesInputAmount.name);
                     }
                     : null,
@@ -375,9 +328,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
               hintText: t.thunes.hint.input,
               errorText: creditCardNumberError,
-              keyboardType: TextInputType.number,
               autovalidateMode: AutovalidateMode.onUnfocus,
               validator: nonBlankValidator,
+              keyboardType: TextInputType.number,
             ),
           ),
           _spacing,
