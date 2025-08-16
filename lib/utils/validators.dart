@@ -4,7 +4,7 @@ import '../common/regular_expressions.dart';
 import '../i18n/strings.g.dart';
 
 FormFieldValidator<String> nonBlankValidator = (value) {
-  if (value == null || value.isEmpty) return t.error.common.fieldBlank;
+  if (value == null || value.trim().isEmpty) return t.error.common.fieldBlank;
   return null;
 };
 

@@ -388,6 +388,7 @@
   "error": {
     "common": {
       "chineseWord": "不能包含中文字符",
+      "completeFilling": "请完善信息",
       "creditCardNumber": "银行卡号不合法",
       "digit": "不能包含数字",
       "empty": "数据不能为空",

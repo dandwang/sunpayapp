@@ -8,6 +8,7 @@ import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../utils/validators.dart';
@@ -40,31 +41,24 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
       if (asyncValue.hasValue) {
         // auto fill payer info
         final payer = asyncValue.requireValue;
+        if (payer == null) return;
         ref
           ..read(
             thunesPayerFirstNameResetProvider.notifier,
-          ).set(payer?.firstName ?? '')
-          ..read(
-            thunesPayerLastNameResetProvider.notifier,
-          ).set(payer?.lastName ?? '')
-          ..read(thunesPayerCityResetProvider.notifier).set(payer?.city ?? '')
-          ..read(
-            thunesPayerAddressResetProvider.notifier,
-          ).set(payer?.address ?? '')
+          ).set(payer.firstName)
+          ..read(thunesPayerLastNameResetProvider.notifier).set(payer.lastName)
+          ..read(thunesPayerCityResetProvider.notifier).set(payer.city)
+          ..read(thunesPayerAddressResetProvider.notifier).set(payer.address)
           ..read(
             thunesPayerIdCardNumberResetProvider.notifier,
-          ).set(payer?.idCardNumber ?? '')
-          ..read(thunesPayerBirthdayProvider.notifier).set(payer?.dateOfBirth);
+          ).set(payer.idCardNumber)
+          ..read(thunesPayerBirthdayProvider.notifier).set(payer.dateOfBirth);
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final allFieldsValid = _formKey.currentState?.validate() ?? false;
-    final creditCardNumberError =
-        ref.watch(thunesPayeeCreditCardNumberErrorProvider).valueOrNull;
-    final enabled = allFieldsValid && creditCardNumberError == null;
     return Form(
       key: _formKey,
       child: AppScaffold(
@@ -114,12 +108,19 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
           width: double.infinity,
           child: ActionButton(
             text: t.common.next,
-            onPressed:
-                enabled
-                    ? () async {
-                      context.pushNamed(AppRoute.thunesInputAmount.name);
-                    }
-                    : null,
+            onPressed: () async {
+              final valid = _formKey.currentState!.validate();
+              final creditCardNumberError =
+                  ref
+                      .read(thunesPayeeCreditCardNumberErrorProvider)
+                      .valueOrNull;
+              final enabled = valid && creditCardNumberError == null;
+              if (!enabled) {
+                showToast(t.error.common.completeFilling);
+                return;
+              }
+              context.pushNamed(AppRoute.thunesInputAmount.name);
+            },
           ),
         ),
       ),
@@ -277,7 +278,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
                     inputProvider: thunesPayeeLastNameProvider,
                     resetProvider: thunesPayeeLastNameResetProvider,
                     hintText: t.thunes.hint.name,
-                    autovalidateMode: AutovalidateMode.onUnfocus,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: thunesPersonNameValidator,
                     keyboardType: TextInputType.name,
                   ),
@@ -300,7 +301,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayeeFirstNameProvider,
               resetProvider: thunesPayeeFirstNameResetProvider,
               hintText: t.thunes.hint.name,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: thunesPersonNameValidator,
               keyboardType: TextInputType.name,
             ),
@@ -314,7 +315,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayeeIdCardNumberProvider,
               resetProvider: thunesPayeeIdCardNumberResetProvider,
               hintText: t.thunes.hint.input,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: chinaIdCardNumberValidator,
             ),
           ),
@@ -328,7 +329,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
               hintText: t.thunes.hint.input,
               errorText: creditCardNumberError,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: nonBlankValidator,
               keyboardType: TextInputType.number,
             ),
@@ -405,7 +406,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerLastNameProvider,
               resetProvider: thunesPayerLastNameResetProvider,
               hintText: t.thunes.hint.name,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: thunesPersonNameValidator,
               keyboardType: TextInputType.name,
             ),
@@ -419,7 +420,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerFirstNameProvider,
               resetProvider: thunesPayerFirstNameResetProvider,
               hintText: t.thunes.hint.name,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: thunesPersonNameValidator,
               keyboardType: TextInputType.name,
             ),
@@ -433,7 +434,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerCityProvider,
               resetProvider: thunesPayerCityResetProvider,
               hintText: t.thunes.hint.city,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: thunesCityValidator,
             ),
           ),
@@ -446,7 +447,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerAddressProvider,
               resetProvider: thunesPayerAddressResetProvider,
               hintText: t.thunes.hint.address,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: thunesAddressValidator,
             ),
           ),
@@ -488,7 +489,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayerIdCardNumberProvider,
               resetProvider: thunesPayerIdCardNumberResetProvider,
               hintText: t.thunes.hint.input,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: chinaIdCardNumberValidator,
             ),
           ),
