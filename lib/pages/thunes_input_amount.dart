@@ -5,12 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../common/utils/formatters.dart';
 import '../i18n/strings.g.dart';
 import '../models/thunes.dart';
 import '../providers/apis.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
+import '../utils/formatters.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
@@ -106,7 +106,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                     Expanded(
                       child: InputText(
                         inputProvider: thunesWithdrawAmountProvider,
-                        inputFormatters: [decimalTextInputFormatter],
+                        inputFormatters: [cnyAmountTextInputFormatter],
                         style: const TextStyle(
                           fontSize: 38,
                           fontWeight: FontWeight.bold,

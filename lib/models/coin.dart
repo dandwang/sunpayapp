@@ -32,12 +32,13 @@ abstract class Coin with _$Coin {
   static final receiveCoins = [Coin.usd, Coin.khr];
   static final paymentCoins = [Coin.khr, Coin.usd];
 
-  //limit by our server 
+  //limit by our server
   static const maxIntegerDigits = 13;
 
   RegExp? get regExpForInput =>
       displayDecimals != null
-          ? regexDecimal(maxIntegerDigits, displayDecimals!)
+          ? regexDigitsLimitedDecimal(maxIntegerDigits, displayDecimals!)
           : null;
-  bool get allowInputDecimalPoint => displayDecimals == null || displayDecimals! > 0;
+  bool get allowInputDecimalPoint =>
+      displayDecimals == null || displayDecimals! > 0;
 }

@@ -7,21 +7,21 @@ import 'package:photo_view/photo_view.dart';
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
 import '../models/cost_of_living.dart';
+import '../models/payment.dart';
 import '../pages/payment_process.dart';
 import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
-import '../providers/pay_crypto.dart';
 import '../providers/cost_of_living.dart';
+import '../providers/pay_crypto.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/formatters.dart';
 import '../utils/overlays.dart';
 import '../utils/pay_crypto.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
-import '../common/utils/formatters.dart';
-import '../models/payment.dart';
 
 /// 水费
 class WaterBillPage extends ConsumerWidget {
@@ -141,7 +141,10 @@ class _BillNumberInput extends ConsumerWidget with _Providers {
     final error = ref.watch(errorProvider);
     final inputView = TextInputView(
       title: t.costOfLiving.serialNo,
-      placeholder: t.costOfLiving.serialNoPlaceholder(min: data.minLen, max: data.maxLen),
+      placeholder: t.costOfLiving.serialNoPlaceholder(
+        min: data.minLen,
+        max: data.maxLen,
+      ),
       errorText: error.isEmpty ? null : error,
       maxLength: data.maxLen,
       leading: Text(
@@ -218,7 +221,7 @@ class _AmountInput extends ConsumerWidget with _Providers {
       onChanged: (text) {
         ref.read(amountProvider.notifier).set(text);
       },
-      inputFormatters: [decimalTextInputFormatter],
+      inputFormatters: [usdAmountTextInputFormatter],
     );
   }
 }
@@ -286,10 +289,14 @@ class _Summary extends ConsumerWidget with _Providers {
           final baseAmount = Decimal.parse(amount);
           final baseRate = Decimal.parse(baseCoin.liveRate);
           final billRate = Decimal.parse(billCoin.liveRate);
-          final converted = billRate * Decimal.parse((baseAmount / baseRate).toDouble().toString());
+          final converted =
+              billRate *
+              Decimal.parse((baseAmount / baseRate).toDouble().toString());
           // final converted = billRate * (baseAmount / baseRate).toDecimal(scaleOnInfinitePrecision: billCoin.calculateDecimals);
-          billAmount = '${converted.ceil(scale: billCoin.displayDecimals)} $coin';
-          rate = '1 ${billCoin.currency} = ${(baseRate / billRate).toDecimal(scaleOnInfinitePrecision: billCoin.displayDecimals)} ${data.coin}';
+          billAmount =
+              '${converted.ceil(scale: billCoin.displayDecimals)} $coin';
+          rate =
+              '1 ${billCoin.currency} = ${(baseRate / billRate).toDecimal(scaleOnInfinitePrecision: billCoin.displayDecimals)} ${data.coin}';
         }
       }
     }
@@ -301,8 +308,7 @@ class _Summary extends ConsumerWidget with _Providers {
         _SummaryTile(
           isPrimary: false,
           title: '${t.costOfLiving.billAmount}: ',
-          subtitle:
-              amount.isNotEmpty ? '$amount ${data.coin}' : '--',
+          subtitle: amount.isNotEmpty ? '$amount ${data.coin}' : '--',
         ),
         if (coin != data.coin)
           Column(
@@ -341,26 +347,29 @@ class _BottonHints extends ConsumerWidget {
     final desc = ref.watch(fetchBillsDescriptionProvider(ColMode.water));
     return switch (desc) {
       AsyncData(:final value) => Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-          margin: const EdgeInsets.symmetric(horizontal: 15),
-          decoration: BoxDecoration(
-              color: const Color(0xFFFFFAE5), borderRadius: BorderRadius.circular(12)),
-          child: Column(
-            spacing: 10,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Text(
-              //   t.bills.introduce,
-              //   style: textStyle,
-              // ),
-              Text(
-                value.bizDesc ?? '--',
-                style: textStyle?.copyWith(color: const Color(0xFFF66F00)),
-              ),
-            ],
-          )),
-      _ => const SizedBox()
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+        margin: const EdgeInsets.symmetric(horizontal: 15),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFAE5),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          spacing: 10,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Text(
+            //   t.bills.introduce,
+            //   style: textStyle,
+            // ),
+            Text(
+              value.bizDesc ?? '--',
+              style: textStyle?.copyWith(color: const Color(0xFFF66F00)),
+            ),
+          ],
+        ),
+      ),
+      _ => const SizedBox(),
     };
   }
 }
@@ -370,7 +379,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final config = ref.read(getWaterBillConfigProvider).value!;
     final amount = ref.read(amountProvider);
     final dAmount = Decimal.parse(amount);
-    if (dAmount < Decimal.parse(config.minAmount) || dAmount > Decimal.parse(config.maxAmount)) {
+    if (dAmount < Decimal.parse(config.minAmount) ||
+        dAmount > Decimal.parse(config.maxAmount)) {
       showToast(
         t.costOfLiving.toast.amountLimit(
           min: config.minAmount,
@@ -385,7 +395,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       final data = {
         'amount': amount,
         'billNo': ref.read(billNoProvider),
-        'payCurrency': ref.read(colSelectedCoinProvider)
+        'payCurrency': ref.read(colSelectedCoinProvider),
       };
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createWaterBillOrderProvider(data).future);
@@ -426,9 +436,10 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final billNo = ref.watch(billNoProvider);
     final coin = ref.watch(colSelectedCoinProvider);
     final loading = ref.watch(loadingProvider);
-    var state = coin == null || billNo.isEmpty
-      ? ButtonState.disabled
-      : ButtonState.enabled;
+    var state =
+        coin == null || billNo.isEmpty
+            ? ButtonState.disabled
+            : ButtonState.enabled;
     if (config.minLen > billNo.length) {
       state = ButtonState.disabled;
     }
@@ -470,10 +481,8 @@ class _SummaryTile extends StatelessWidget {
 }
 
 mixin _Providers {
-  InputProvider get billNoProvider =>
-      inputProvider(InputClan.wwps);
-  InputProvider get amountProvider =>
-      inputProvider(InputClan.wwpsAmount);
+  InputProvider get billNoProvider => inputProvider(InputClan.wwps);
+  InputProvider get amountProvider => inputProvider(InputClan.wwpsAmount);
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.rechargeError);
   InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
