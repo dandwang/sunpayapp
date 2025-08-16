@@ -387,15 +387,16 @@
   },
   "error": {
     "common": {
-      "chineseWord": "",
       "completeFilling": "",
-      "creditCardNumber": "",
-      "digit": "",
-      "empty": "Data cannot be empty",
-      "fieldBlank": "",
-      "idCardNumber": "",
-      "network": "Network Error",
-      "tryLater": "Please retry later"
+      "dataMustNotBeEmpty": "",
+      "fieldMustNotBeBlank": "",
+      "invalidCreditCardNumber": "",
+      "invalidIdCardNumber": "",
+      "mustBeAllUpperCaseLetters": "",
+      "network": "",
+      "noChineseWord": "",
+      "noDigit": "",
+      "tryLater": ""
     },
     "password": {
       "length": "Password must be at least 8 characters",

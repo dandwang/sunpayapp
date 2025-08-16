@@ -6,5 +6,6 @@ RegExp regexDecimal(int n, int m) =>
 final regexChinaIdCardNumber = RegExp(
   '^[1-9]\\d{5}(18|19|20)\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\d{3}[\\dXx]\$',
 );
-final regexChineseWord = RegExp(r'[\u4e00-\u9fff]');
-final regexDigit = RegExp(r'\d');
+final regexAChineseWord = RegExp(r'[\u4e00-\u9fff]');
+final regexADigit = RegExp(r'\d');
+final regexAllUpperCaseLetters = RegExp(r'^[A-Z\W\d_]*$');

@@ -203,7 +203,7 @@ Future<String?> thunesPayeeCreditCardNumberError(Ref ref) async {
       creditCardNumber: creditCardNumber,
     ).future,
   );
-  return valid ? null : t.error.common.creditCardNumber;
+  return valid ? null : t.error.common.invalidCreditCardNumber;
 }
 
 @riverpod

@@ -387,14 +387,15 @@
   },
   "error": {
     "common": {
-      "chineseWord": "不能包含中文字符",
       "completeFilling": "请完善信息",
-      "creditCardNumber": "银行卡号不合法",
-      "digit": "不能包含数字",
-      "empty": "数据不能为空",
-      "fieldBlank": "字段不能为空",
-      "idCardNumber": "身份证号不合法",
-      "network": "网络错误",
+      "dataMustNotBeEmpty": "数据不能为空",
+      "fieldMustNotBeBlank": "字段不能为空",
+      "invalidCreditCardNumber": "银行卡号不合法",
+      "invalidIdCardNumber": "身份证号不合法",
+      "mustBeAllUpperCaseLetters": "必须全是大写字母",
+      "network": "网络错误，请稍候重试",
+      "noChineseWord": "不能包含中文字符",
+      "noDigit": "不能包含数字",
       "tryLater": "请稍后重试"
     },
     "password": {
