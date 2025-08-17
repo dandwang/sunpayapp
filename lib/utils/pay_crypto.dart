@@ -73,7 +73,7 @@ class PayCrypto {
   /// Sign message
   String sign(String msg) {
     if (msg.isEmpty) {
-      throw Exception(t.error.common.dataMustNotBeEmpty);
+      throw Exception(t.error.common.dataCanNotBeEmpty);
     }
     final hash = sha1.convert(utf8.encode(msg));
     final signer = signature(_keyPair2!.privateKey, hash.bytes);

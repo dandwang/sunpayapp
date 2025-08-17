@@ -109,14 +109,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
           child: ActionButton(
             text: t.common.next,
             onPressed: () async {
-              final valid = _formKey.currentState!.validate();
-              final creditCardNumberError =
-                  ref
-                      .read(thunesPayeeCreditCardNumberErrorProvider)
-                      .valueOrNull;
-              final enabled = valid && creditCardNumberError == null;
+              final enabled = _formKey.currentState!.validate();
               if (!enabled) {
-                showToast(t.error.common.completeFilling);
+                showToast(t.error.input.completeFilling);
                 return;
               }
               context.pushNamed(AppRoute.thunesInputAmount.name);
@@ -253,8 +248,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
       // keep the selected payee
       ..watch(thunesSelectedPayeeProvider);
 
-    final creditCardNumberError =
-        ref.watch(thunesPayeeCreditCardNumberErrorProvider).valueOrNull;
+    final creditCardNumberValid =
+        ref.watch(thunesPayeeCreditCardNumberValidProvider).valueOrNull;
     final saveAsRecentContacts = ref.watch(thunesSaveToRecentContactsProvider);
 
     return Padding(
@@ -328,9 +323,10 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayeeCreditCardNumberProvider,
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
               hintText: t.thunes.hint.input,
-              errorText: creditCardNumberError,
               autovalidateMode: AutovalidateMode.onUserInteraction,
-              validator: nonBlankValidator,
+              validator:
+                  (value) =>
+                      _creditCardNumberValidator(value, creditCardNumberValid),
               keyboardType: TextInputType.number,
             ),
           ),
@@ -533,4 +529,11 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
 
   Widget _label(String text) =>
       Text(text, style: const TextStyle(color: AppColors.grey77));
+
+  String? _creditCardNumberValidator(String? input, bool? valid) {
+    final error = nonBlankValidator(input);
+    if (error != null) return error;
+    if (valid == null) return null;
+    return valid ? null : t.error.input.invalidCreditCardNumber;
+  }
 }

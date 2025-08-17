@@ -387,16 +387,21 @@
   },
   "error": {
     "common": {
+      "dataCanNotBeEmpty": "Data Cannot Be Empty",
+      "network": "Network abnormality, please try again later",
+      "tryLater": "Unknown error"
+    },
+    "input": {
       "completeFilling": "",
-      "dataMustNotBeEmpty": "",
       "fieldMustNotBeBlank": "",
+      "invalidAmount": "",
       "invalidCreditCardNumber": "",
       "invalidIdCardNumber": "",
+      "maxAmountAllowed": "$amount",
+      "minAmountAllowed": "$amount",
       "mustBeAllUpperCaseLetters": "",
-      "network": "",
       "noChineseWord": "",
-      "noDigit": "",
-      "tryLater": ""
+      "noDigit": ""
     },
     "password": {
       "length": "លេខសម្ងាត់ចាប់ពី 8 តួអក្សរ",

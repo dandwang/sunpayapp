@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../extensions/map.dart';
-import '../i18n/strings.g.dart';
 import '../models/thunes.dart';
 import 'apis.dart';
 import 'countries.dart';
@@ -195,15 +194,13 @@ Future<ThunesFee?> thunesFee(Ref ref) async {
 }
 
 @riverpod
-Future<String?> thunesPayeeCreditCardNumberError(Ref ref) async {
+Future<bool> thunesPayeeCreditCardNumberValid(Ref ref) async {
   final creditCardNumber = ref.watch(thunesPayeeCreditCardNumberProvider);
-  if (creditCardNumber.isEmpty) return null;
+  if (creditCardNumber.isEmpty) return false;
   final valid = await ref.watch(
-    apiThunesCheckCreditCardNumberProvider(
-      creditCardNumber: creditCardNumber,
-    ).future,
-  );
-  return valid ? null : t.error.common.invalidCreditCardNumber;
+      apiThunesCheckCreditCardNumberProvider(creditCardNumber: creditCardNumber)
+          .future);
+  return valid;
 }
 
 @riverpod

@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -113,6 +114,8 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                         ),
                         hintText: t.finance.inputAmount,
                         hintStyle: const TextStyle(color: _hintTextColor),
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        validator: (value) => _amountValidator(value, rate),
                       ),
                     ),
                     const DottedLine(
@@ -324,5 +327,16 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
         ),
       ),
     );
+  }
+
+  String? _amountValidator(String? input, ThunesRate? rate) {
+    if (input == null) return null;
+    if (rate == null) return null;
+    final amount = Decimal.tryParse(input);
+    if (amount == null) return t.error.input.invalidAmount;
+    if (amount > Decimal.parse(rate.withdrawMaxAmount)) {
+      return t.error.input.maxAmountAllowed(amount: rate.withdrawMaxAmount);
+    }
+    return null;
   }
 }
