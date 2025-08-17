@@ -196,7 +196,7 @@ Future<ThunesFee?> thunesFee(Ref ref) async {
 @riverpod
 Future<bool> thunesPayeeCreditCardNumberValid(Ref ref) async {
   final creditCardNumber = ref.watch(thunesPayeeCreditCardNumberProvider);
-  if (creditCardNumber.isEmpty) return false;
+  if (creditCardNumber.isEmpty) return true;
   final valid = await ref.watch(
       apiThunesCheckCreditCardNumberProvider(creditCardNumber: creditCardNumber)
           .future);
