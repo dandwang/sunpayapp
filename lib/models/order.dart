@@ -42,7 +42,7 @@ abstract class BakongOrder with _$BakongOrder {
     required String amount,
     required String feeAmount,
     required String receivedAmount,
-    required String receiverAccountNo,
+    String? receiverAccountNo,
     required String receiverUser,
   }) = _BakongOrder;
   factory BakongOrder.fromJson(Map<String, dynamic> json) =>
