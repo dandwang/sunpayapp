@@ -82,6 +82,7 @@ part 'router.g.dart';
 
 var _homeCount = 0;
 GoRouterState? _lastState;
+const _qrcode = '';
 
 @riverpod
 GoRouter router(Ref ref) {
@@ -259,23 +260,39 @@ class _CenterButton extends ConsumerWidget {
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
     return IconButton(
       onPressed: () async {
-        final isReady = checkIfUserPermissionReady(me, permissions);
-        if (!isReady) return;
-        if (!me!.isKYCed) {
-          showGoKycDialog(context);
-          return;
+        if (_qrcode.isNotEmpty) {
+          _handleQrcode(context, ref, _qrcode);
+        } else {
+          final isReady = checkIfUserPermissionReady(me, permissions);
+          if (!isReady) return;
+          if (!me!.isKYCed) {
+            showGoKycDialog(context);
+            return;
+          }
+          if (!permissions!.bakongEgress) {
+            showAppDialog(
+              context: context,
+              titleText: t.common.tips,
+              contentText: t.finance.unavailableFunction,
+            );
+            return;
+          }
+          context.goNamed(AppRoute.scan.name);
         }
-        if (!permissions!.bakongEgress) {
-          showAppDialog(
-            context: context,
-            titleText: t.common.tips,
-            contentText: t.finance.unavailableFunction,
-          );
-          return;
-        }
-        context.goNamed(AppRoute.scan.name);
       },
       icon: Image.asset('assets/nav_scan.png'),
+    );
+  }
+
+  Future<void> _handleQrcode(
+    BuildContext context,
+    WidgetRef ref,
+    String qrcode,
+  ) async {
+    final payee = await ref.read(apiParseQrcodeProvider(qrcode: qrcode).future);
+    context.pushReplacementNamed(
+      AppRoute.scanToPay.name,
+      extra: (qrcode, payee),
     );
   }
 }
