@@ -170,12 +170,11 @@ class ColBillResult extends PaymentResult {
     this.payAmount,
     this.payCurrency,
     this.dcBillNo,
-    this.billNo,
-    this.rate,
+    this.payRate,
     this.mobileArea,
     this.mobileNo,
-    this.billAmount,
-    this.billCurrency,
+    this.amount,
+    this.currency,
     this.createTime,
     this.payCompleteTime,
     this.completeTime,
@@ -185,12 +184,11 @@ class ColBillResult extends PaymentResult {
   final String? payAmount;
   final String? payCurrency;
   final String? dcBillNo;
-  final String? billNo;
-  final String? rate;
+  final String? payRate;
   final String? mobileArea;
   final String? mobileNo;
-  final String? billAmount;
-  final String? billCurrency;
+  final String? amount;
+  final String? currency;
   final DateTime? createTime;
   final DateTime? payCompleteTime;
   final DateTime? completeTime;
@@ -212,12 +210,11 @@ class ColBillResult extends PaymentResult {
       payAmount: json['payAmount'],
       payCurrency: json['payCurrency'],
       dcBillNo: json['dcBillNo'],
-      billNo: json['billNo'],
-      rate: json['rate'],
+      payRate: json['payRate'],
       mobileArea: json['mobileArea'],
       mobileNo: json['mobileNo'],
-      billAmount: json['billAmount'],
-      billCurrency: json['billCurrency'],
+      amount: json['amount'],
+      currency: json['currency'],
       createTime: DateTime.fromMillisecondsSinceEpoch(json['createTime']),
       payCompleteTime: json['payCompleteTime'] != null
         ? DateTime.fromMillisecondsSinceEpoch(json['payCompleteTime'])
@@ -272,13 +269,13 @@ class ColBillResult extends PaymentResult {
         if (type == PaymentType.elecBill)
           OrderDetailItem(t.costOfLiving.taskType, t.costOfLiving.elec.self),
         OrderDetailItem(t.costOfLiving.orderId, orderId),
-        OrderDetailItem(t.costOfLiving.serialNo, billNo!),
+        OrderDetailItem(t.costOfLiving.serialNo, dcBillNo!),
         if (mobileArea != null)
           OrderDetailItem(t.costOfLiving.telNo, '$mobileArea $mobileNo'),
-        OrderDetailItem(t.costOfLiving.billAmount, '$billAmount $billCurrency'),
+        OrderDetailItem(t.costOfLiving.billAmount, '$amount $currency'),
         OrderDetailItem(t.costOfLiving.payAmount, '$payAmount $payCurrency'),
-        if (rate != null) 
-          OrderDetailItem(t.costOfLiving.rate, '1 $payCurrency = $rate $billCurrency'),
+        if (payRate != null) 
+          OrderDetailItem(t.costOfLiving.rate, '1 $payCurrency = $payRate $currency'),
         if (carrier != null)
           OrderDetailItem(t.costOfLiving.carrier, carrier!),
         OrderDetailItem(
