@@ -152,20 +152,24 @@ class ExchangeCoinPair {
   }
 
   /// 限制金额
-  String limitAmount() {
+  List<String> limitAmount() {
     /// 兑入
     if (baseCoin == to.currency) {
-      return '${range[0]} ~ ${range[1]}';
+      return [range[0].toString(), range[1].toString()];
     }
-    return '${inAmountBase(range[0])} ~ ${inAmountBase(range[1])}';
+    return [inAmountBase(range[0]), inAmountBase(range[1])];
   }
 
   /// 通过卖出金额, 计算买入金额
   String inAmountBase(Decimal outAmount) {
     if (baseCoin == from.currency) {
-      return (Decimal.parse(rawData['outRate']) * outAmount).truncate(scale: to.display).toString();
+      return (Decimal.parse(rawData['outRate']) * outAmount)
+          .truncate(scale: to.display)
+          .toString();
     }
-    return (rate * outAmount).truncate(scale: to.display).toString();
+    return (outAmount / Decimal.parse(rawData['inRate']))
+        .toDecimal(scaleOnInfinitePrecision: to.display)
+        .toString();
   }
 }
 

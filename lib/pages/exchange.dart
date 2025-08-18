@@ -216,33 +216,50 @@ class _AmountInput extends ConsumerWidget with _Providers {
     ref.listen(amountProvider, (_, text) {
       final balance = switch (outCoin) {
         null => null,
-        _ => ref.read(apiGetBalanceProvider(outCoin.currency)).value
+        _ => ref.read(apiGetBalanceProvider(outCoin.currency)).valueOrNull
       };
       if (coinPair == null || balance == null || text.isEmpty) {
         ref.read(errorProvider.notifier).set('');
         return;
       }
-      final toBalance = coinPair.inAmountBase(Decimal.parse(balance));
-      final min = coinPair.range[0];
-      final max = coinPair.range[1];
-      final real = Decimal.parse(text); 
-      if (real > Decimal.parse(toBalance)) {
+      final balanceAmount = Decimal.parse(balance);
+      final convertedAmount = Decimal.parse(coinPair.outAmountBase(Decimal.parse(text)));
+      final range = coinPair.limitAmount();
+      final min = Decimal.parse(range[0]);
+      final max = Decimal.parse(range[1]);
+      if (convertedAmount > balanceAmount) {
         ref.read(errorProvider.notifier).set(t.exchange.lessBalance);
       } else if (Decimal.parse(text) < min) {
-        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${coinPair.limitAmount()} ${inCoin?.currency}');
+        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${range[0]} ~ ${range[1]} ${inCoin?.currency}');
       } else if (Decimal.parse(text) > max) {
-        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${coinPair.limitAmount()} ${inCoin?.currency}');
-      } else {
-        ref.read(errorProvider.notifier).set('');
+        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${range[0]} ~ ${range[1]} ${inCoin?.currency}');
+      } else {   
+        ref.read(errorProvider.notifier).set(''); 
       }
+      // final toBalance = coinPair.inAmountBase(Decimal.parse(balance));
+      // final range = coinPair.limitAmount();
+      // final min = Decimal.parse(range[0]);
+      // final max = Decimal.parse(range[1]);
+      // final real = Decimal.parse(text); 
+      // debugPrint('------->$balance $toBalance $min $max $real');
+      // if (real > Decimal.parse(toBalance)) {
+      //   ref.read(errorProvider.notifier).set(t.exchange.lessBalance);
+      // } else if (real < min) {
+      //   ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${range[0]} ~ ${range[1]} ${inCoin?.currency}');
+      // } else if (real > max) {
+      //   ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${range[0]} ~ ${range[1]} ${inCoin?.currency}');
+      // } else {
+      //   ref.read(errorProvider.notifier).set('');
+      // }
     });
 
     final error = ref.watch(errorProvider);
+    final range = coinPair?.limitAmount();
     return TextInputView(
       title: t.exchange.receivedAmount,
       errorText: error.isEmpty ? null : error,
       placeholder: coinPair != null
-        ? coinPair.limitAmount()
+        ? '${range![0]} ~ ${range[1]}'
         : t.exchange.pAmount,
       trailing: inCoin != null
         ? Padding(
@@ -354,15 +371,26 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         _ => null,
       };
       if (balanceAmount != null) {
-        final toBalance = coinPair.inAmountBase(Decimal.parse(balanceAmount));
-        final min = coinPair.inAmountBase(coinPair.range[0]);
-        final max = coinPair.inAmountBase(coinPair.range[1]);
-        if (decimalAmount > Decimal.parse(toBalance)) {
-        } else if (decimalAmount < Decimal.parse(min)) {
-        } else if (decimalAmount > Decimal.parse(max)) {
-        } else {
-          state = ButtonState.enabled;
+        final convertedBalance = Decimal.parse(balanceAmount);
+        final convertedAmount = Decimal.parse(coinPair.outAmountBase(decimalAmount));
+        final range = coinPair.limitAmount();
+        final min = Decimal.parse(range[0]);
+        final max = Decimal.parse(range[1]);
+        if (convertedAmount > convertedBalance) {
+        } else if (decimalAmount < min) {
+        } else if (decimalAmount > max) {
+        } else {   
+          state = ButtonState.enabled; 
         }
+        // final toBalance = coinPair.inAmountBase(Decimal.parse(balanceAmount));
+        // final min = coinPair.inAmountBase(coinPair.range[0]);
+        // final max = coinPair.inAmountBase(coinPair.range[1]);
+        // if (decimalAmount > Decimal.parse(toBalance)) {
+        // } else if (decimalAmount < Decimal.parse(min)) {
+        // } else if (decimalAmount > Decimal.parse(max)) {
+        // } else {
+        //   state = ButtonState.enabled;
+        // }
       }
     }
 
