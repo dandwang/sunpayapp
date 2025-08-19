@@ -415,7 +415,7 @@ class _MainButtons extends ConsumerWidget {
                 Expanded(child: billButton),
                 verticalLine,
                 Expanded(child: serviceButton),
-                const Expanded(child: SizedBox.shrink())
+                const Expanded(child: SizedBox.shrink()),
               ],
             ),
           ],
@@ -446,7 +446,11 @@ class _GridButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Image.asset('assets/$assetName.png'),
-            AppText(label, size: AppFontSize.medium, color: AppColors.grey21),
+            Text(
+              label,
+              style: const TextStyle(color: AppColors.grey21, fontSize: 14),
+              textAlign: TextAlign.center,
+            ),
           ],
         ),
       ),
