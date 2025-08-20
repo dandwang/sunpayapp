@@ -11,13 +11,11 @@ abstract class Payee with _$Payee {
 
   const factory Payee({
     @JsonKey(name: 'accountInformation') String? account,
-    @JsonKey(name: 'bakongAccountID') required String bakongAccount,
     @JsonKey(name: 'acquiringBank') String? bank,
     String? bankIcon,
-    required String userId,
     @JsonKey(name: 'transactionCurrency') String? symbol,
     @JsonKey(name: 'transactionAmount') String? amount,
-    required String merchantName,
+    String? merchantName,
   }) = _Payee;
 
   factory Payee.fromJson(Map<String, dynamic> json) => _$PayeeFromJson(json);

@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -82,6 +83,8 @@ part 'router.g.dart';
 
 var _homeCount = 0;
 GoRouterState? _lastState;
+
+// for testing scan code directly
 const _qrcode = '';
 
 @riverpod
@@ -260,7 +263,7 @@ class _CenterButton extends ConsumerWidget {
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
     return IconButton(
       onPressed: () async {
-        if (_qrcode.isNotEmpty) {
+        if (kDebugMode && _qrcode.isNotEmpty) {
           _handleQrcode(context, ref, _qrcode);
         } else {
           final isReady = checkIfUserPermissionReady(me, permissions);

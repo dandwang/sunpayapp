@@ -102,7 +102,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       ),
       floatingActionButton: _SubmitButton(
         coin: _selectedCoinNotifier,
-        account: widget.payee.account ?? widget.payee.merchantName,
+        account: widget.payee.account ?? widget.payee.merchantName ?? '',
         qrCode: widget.qrcode,
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -115,7 +115,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ListTile(
         leading: UriImage(widget.payee.bankIcon, size: 48),
-        title: Text(widget.payee.account ?? widget.payee.merchantName),
+        title: Text(widget.payee.account ?? widget.payee.merchantName ?? ''),
         subtitle: bank != null ? Text(bank) : null,
       ),
     );
