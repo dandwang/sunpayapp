@@ -292,7 +292,6 @@ class _MainButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
-    final isNormalUser = me != null && !me.isReviewer;
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
     final itemWidth = ((MediaQuery.of(context).size.width - 32) / 3) * 0.8;
     final verticalLine = DottedLine(
@@ -373,52 +372,28 @@ class _MainButtons extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         children: [
-          if (isNormalUser) ...[
-            Row(
-              children: [
-                Expanded(child: transferButton),
-                verticalLine,
-                Expanded(child: exchangeButton),
-                verticalLine,
-                Expanded(child: thunesButton),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [horizontalLine, horizontalLine, horizontalLine],
-            ),
-            Row(
-              children: [
-                Expanded(child: rechargeButton),
-                verticalLine,
-                Expanded(child: billButton),
-                verticalLine,
-                Expanded(child: serviceButton),
-              ],
-            ),
-          ] else ...[
-            Row(
-              children: [
-                Expanded(child: transferButton),
-                verticalLine,
-                Expanded(child: exchangeButton),
-                verticalLine,
-                Expanded(child: rechargeButton),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [horizontalLine, horizontalLine, horizontalLine],
-            ),
-            Row(
-              children: [
-                Expanded(child: billButton),
-                verticalLine,
-                Expanded(child: serviceButton),
-                const Expanded(child: SizedBox.shrink()),
-              ],
-            ),
-          ],
+          Row(
+            children: [
+              Expanded(child: transferButton),
+              verticalLine,
+              Expanded(child: exchangeButton),
+              verticalLine,
+              Expanded(child: thunesButton),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [horizontalLine, horizontalLine, horizontalLine],
+          ),
+          Row(
+            children: [
+              Expanded(child: rechargeButton),
+              verticalLine,
+              Expanded(child: billButton),
+              verticalLine,
+              Expanded(child: serviceButton),
+            ],
+          ),
         ],
       ),
     );
