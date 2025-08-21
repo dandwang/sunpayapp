@@ -103,19 +103,21 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
           ),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        floatingActionButton: Container(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          width: double.infinity,
-          child: ActionButton(
-            text: t.common.next,
-            onPressed: () async {
-              final enabled = _formKey.currentState!.validate();
-              if (!enabled) {
-                showToast(t.error.input.completeFilling);
-                return;
-              }
-              context.pushNamed(AppRoute.thunesInputAmount.name);
-            },
+        floatingActionButton: KeyboardVisibilityWrapper(
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            width: double.infinity,
+            child: ActionButton(
+              text: t.common.next,
+              onPressed: () async {
+                final enabled = _formKey.currentState!.validate();
+                if (!enabled) {
+                  showToast(t.error.input.completeFilling);
+                  return;
+                }
+                context.pushNamed(AppRoute.thunesInputAmount.name);
+              },
+            ),
           ),
         ),
       ),
@@ -242,16 +244,11 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
       ..watch(thunesPayeeLastNameProvider)
       ..watch(thunesPayeeIdCardNumberProvider)
       ..watch(thunesPayeeCreditCardNumberProvider)
-      ..watch(thunesPayeeFirstNameResetProvider)
-      ..watch(thunesPayeeLastNameResetProvider)
-      ..watch(thunesPayeeIdCardNumberResetProvider)
       // keep the selected payee
       ..watch(thunesSelectedPayeeProvider);
-
     final creditCardNumberValid =
         ref.watch(thunesPayeeCreditCardNumberValidProvider).valueOrNull;
     final saveAsRecentContacts = ref.watch(thunesSaveToRecentContactsProvider);
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(

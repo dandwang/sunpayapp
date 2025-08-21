@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class BoxWrapper extends StatelessWidget {
   final Widget? label;
@@ -53,4 +54,21 @@ class BoxWrapper extends StatelessWidget {
         )
         : content;
   }
+}
+
+class KeyboardVisibilityWrapper extends StatelessWidget {
+  final Widget child;
+
+  const KeyboardVisibilityWrapper({
+    super.key,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) => KeyboardVisibilityBuilder(
+        builder: (context, keyboardVisible) => Visibility(
+          visible: !keyboardVisible,
+          child: child,
+        ),
+      );
 }

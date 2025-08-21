@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../pages/country_picker.dart';
@@ -12,6 +11,8 @@ import 'text.dart';
 import 'wrappers.dart';
 
 class InputText extends ConsumerStatefulWidget {
+  final String? id;
+
   /// NOTE: inputProvider should be watched before passed to InputWidget
   final InputProvider inputProvider;
 
@@ -19,7 +20,7 @@ class InputText extends ConsumerStatefulWidget {
   final StringValueProvider? resetProvider;
 
   /// the initial text in TextFormField
-  final String initialText;
+  final String? initialText;
 
   /// update the state of inputProvider when text changes
   final bool updateInputProviderOnChanged;
@@ -46,14 +47,16 @@ class InputText extends ConsumerStatefulWidget {
   final bool obscureText;
   final AutovalidateMode? autovalidateMode;
   final String? Function(String?)? validator;
+  final int? maxLines;
   final TextStyle? style;
   final TextStyle? hintStyle;
 
   const InputText({
     super.key,
+    this.id,
     required this.inputProvider,
     this.resetProvider,
-    this.initialText = '',
+    this.initialText,
     this.updateInputProviderOnChanged = false,
     this.scrollToEndOnInit = false,
     this.isDense = false,
@@ -74,18 +77,18 @@ class InputText extends ConsumerStatefulWidget {
     this.obscureText = false,
     this.autovalidateMode,
     this.validator,
+    this.maxLines = 1,
     this.style,
     this.hintStyle,
   });
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _InputWidgetState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _InputTextState();
 }
 
-class _InputWidgetState extends ConsumerState<InputText> {
+class _InputTextState extends ConsumerState<InputText> {
   late final TextEditingController _textEditingController;
   final _scrollController = ScrollController();
-  late StreamSubscription<bool> _keyboardSubscription;
 
   @override
   void initState() {
@@ -94,19 +97,17 @@ class _InputWidgetState extends ConsumerState<InputText> {
       ref.exists(widget.inputProvider),
       'InputProvider must be watched before passed to InputWidget',
     );
-    _textEditingController = TextEditingController(text: widget.initialText);
-    final keyboardVisibilityController = KeyboardVisibilityController();
-    _keyboardSubscription = keyboardVisibilityController.onChange.listen((
-      bool visible,
-    ) {
-      if (!visible) {
-        ref
-            .read(widget.inputProvider.notifier)
-            .set(_textEditingController.text);
-      }
-    });
+    // InputText may be disposed by flutter at any time
+    // read the initial text from widget.initialText or
+    // from the last survived InputProvider
+    _textEditingController = TextEditingController(
+      text: widget.initialText ?? ref.read(widget.inputProvider),
+    );
     Future(() {
-      ref.read(widget.inputProvider.notifier).set(widget.initialText);
+      if (widget.initialText case final initialText?) {
+        // sync initial text with InputProvider
+        ref.read(widget.inputProvider.notifier).set(initialText);
+      }
       if (widget.scrollToEndOnInit) {
         _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
       }
@@ -116,17 +117,32 @@ class _InputWidgetState extends ConsumerState<InputText> {
   @override
   void dispose() {
     _textEditingController.dispose();
-    _keyboardSubscription.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (widget.resetProvider != null) {
-      ref.listen(widget.resetProvider!, (_, text) {
+    if (widget.resetProvider case final resetProvider?) {
+      ref.listen(resetProvider, (_, text) {
         _setText(text);
       });
     }
+    final suffixIcon = switch (widget.readOnly) {
+      true => null,
+      _ => switch (_textEditingController.text.isEmpty) {
+        true => widget.suffixIcon,
+        _ => IconButton(
+          icon: const Icon(Icons.cancel_outlined),
+          color: Colors.grey,
+          onPressed: () {
+            ref.read(widget.inputProvider.notifier).set('');
+            setState(() {
+              _textEditingController.text = '';
+            });
+          },
+        ),
+      },
+    };
     return Focus(
       onFocusChange: (focused) {
         if (!focused) {
@@ -146,22 +162,11 @@ class _InputWidgetState extends ConsumerState<InputText> {
           error: widget.error,
           prefixIcon: widget.prefixIcon,
           prefixIconConstraints: widget.prefixIconConstraints,
-          suffixIcon:
-              _textEditingController.text.isEmpty
-                  ? widget.suffixIcon
-                  : widget.readOnly
-                  ? null
-                  : IconButton(
-                    icon: const Icon(Icons.cancel_outlined),
-                    color: Colors.grey[400],
-                    onPressed: () {
-                      _setText('');
-                    },
-                  ),
           suffixIconConstraints: widget.suffixIconConstraints,
           filled: widget.fillColor != null,
           fillColor: widget.fillColor,
           contentPadding: widget.contentPadding,
+          suffixIcon: suffixIcon,
         ),
         readOnly: widget.readOnly,
         cursorColor: widget.cursorColor,
@@ -178,6 +183,7 @@ class _InputWidgetState extends ConsumerState<InputText> {
         obscureText: widget.obscureText,
         autovalidateMode: widget.autovalidateMode,
         validator: widget.validator,
+        maxLines: widget.maxLines,
         style: widget.style,
       ),
     );
