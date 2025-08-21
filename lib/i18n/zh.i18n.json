@@ -710,6 +710,7 @@
     "account": "账户",
     "addToFavorite": "添加到收藏",
     "amount": "转账金额",
+    "amountPrecision": "币种金额仅支持小数点后$m位",
     "amountRemain": "额度不足，剩余额度为 $amount",
     "appAccount": "LantonPay 账户",
     "bakongAccount": "Bakong 账户",

@@ -11,6 +11,7 @@ import '../providers/transfer.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../providers/apis.dart';
+import '../common/regular_expressions.dart';
 
 
 class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
@@ -27,39 +28,44 @@ class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
 
   @override
   Widget build(BuildContext context) {
+    final child = SingleChildScrollView(
+      child: Column(
+        children: [
+          buildHeader(
+            assetName: 'transfer_lanton.png',
+            title: t.transfer.toOthersHintText,
+          ),
+          const SizedBox(height: 10),
+          buildAccount(title: t.transfer.account, account: account),
+          buildAmount(amount: amount, coin: coin),
+          buildRemark(),
+          buildSummary(
+            initAccount: account,
+            initAmount: amount,
+            initCoin: coin,
+          ),
+          const SizedBox(height: 50),
+          _SubmitButton(
+            initAccount: account,
+            initAmount: amount,
+            initCoin: coin,
+          ),
+        ],
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text(t.transfer.self),
       ),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            buildHeader(
-              assetName: 'transfer_lanton.png', 
-              title: t.transfer.toOthersHintText,
-            ),
-            const SizedBox(height: 10,),
-            buildAccount(
-              title: t.transfer.account, 
-              account: account,
-            ),
-            buildAmount(amount: amount, coin: coin,),
-            buildRemark(),
-            buildSummary(
-              initAccount: account, 
-              initAmount: amount, 
-              initCoin: coin,
-            ),
-            const SizedBox(height: 50,),
-            _SubmitButton(
-              initAccount: account,
-              initAmount: amount,
-              initCoin: coin,
-            ),
-          ],
-        ),
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: child,
       ),
     );
   }
@@ -77,9 +83,19 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
 
   onSubmitted(WidgetRef ref) async {
     try {
-      ref.read(loadingProvider.notifier).set(true);
       final coin = ref.read(lantonPayCoinProvider(initCoin)).value!.currencyCode;
       final amount = ref.read(amountProvider(initAmount))!;
+      final allCurrencies = ref.read(apiGetCurrenciesProvider).valueOrNull;
+      if (allCurrencies != null) {
+        final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+        final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
+        if (!hasMatch) {
+          ref.read(amountErrorProvider.notifier).set(t.transfer.amountPrecision(m: m));
+          return;
+        }
+      }
+
+      ref.read(loadingProvider.notifier).set(true);
       final remainAmount = await ref.read(apiGetAmountRemainsProvider(bizType: 'TRANSFER', coin: coin).future);
       if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
         throw t.transfer.amountRemain(amount: '$remainAmount $coin');

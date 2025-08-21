@@ -18,48 +18,57 @@ import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
+import '../common/regular_expressions.dart';
 
 class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
   const Transfer2BakongBankPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final child = SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 24),
+      child: Column(
+        children: [
+          buildHeader(
+            assetName: 'transfer_bakong.png',
+            title: t.transfer.toBakongBankHintText,
+          ),
+          const SizedBox(height: 10),
+          _SelectBank(),
+          const SizedBox(height: 20),
+          buildAccount(
+            title: t.transfer.bankAccount,
+            mode: TransferMode.bakongBank,
+          ),
+          const SizedBox(height: 15),
+          buildAmount(mode: TransferMode.bakongBank),
+          buildRemark(isRequired: true),
+          // buildFavorite(),
+          const Divider(
+            indent: 15,
+            endIndent: 15,
+            color: AppColors.greyEE,
+            thickness: 0.5,
+          ),
+          buildSummary(mode: TransferMode.bakongBank),
+          const SizedBox(height: 20),
+          _SubmitButton(),
+        ],
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text(t.transfer.self),
       ),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 24),
-        child: Column(
-          children: [
-            buildHeader(
-              assetName: 'transfer_bakong.png',
-              title: t.transfer.toBakongBankHintText,
-            ),
-            const SizedBox(height: 10),
-            _SelectBank(),
-            const SizedBox(height: 20),
-            buildAccount(
-              title: t.transfer.bankAccount,
-              mode: TransferMode.bakongBank,
-            ),
-            const SizedBox(height: 15),
-            buildAmount(mode: TransferMode.bakongBank),
-            buildRemark(isRequired: true),
-            // buildFavorite(),
-            const Divider(
-              indent: 15,
-              endIndent: 15,
-              color: AppColors.greyEE,
-              thickness: 0.5,
-            ),
-            buildSummary(mode: TransferMode.bakongBank),
-            const SizedBox(height: 20),
-            _SubmitButton(),
-          ],
-        ),
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: child,
       ),
     );
   }
@@ -99,6 +108,16 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     TransferBank bank,
   ) async {
     try {
+      final allCurrencies = ref.read(apiGetCurrenciesProvider).valueOrNull;
+      if (allCurrencies != null) {
+        final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+        final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
+        if (!hasMatch) {
+          ref.read(amountErrorProvider.notifier).set(t.transfer.amountPrecision(m: m));
+          return;
+        }
+      }
+
       ref.read(loadingProvider.notifier).set(true);
       final remainAmount = await ref.read(apiGetAmountRemainsProvider(bizType: 'TRANSFER_BANK', coin: coin).future);
       if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {

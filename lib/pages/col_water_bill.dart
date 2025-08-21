@@ -15,13 +15,14 @@ import '../providers/cost_of_living.dart';
 import '../providers/pay_crypto.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/formatters.dart';
 import '../utils/overlays.dart';
 import '../utils/pay_crypto.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
+import '../common/text_input_formatters.dart';
+import '../common/regular_expressions.dart';
 
 /// 水费
 class WaterBillPage extends ConsumerWidget {
@@ -214,6 +215,16 @@ class _AmountInput extends ConsumerWidget with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final allCurrencies = ref.watch(apiGetCurrenciesProvider);
+    final inputFormater = switch (allCurrencies) {
+      AsyncData(:final value) =>
+        digitsLimitedDecimalTextInputFormatter(
+          13,
+          value.firstWhere((e) => e.currency == data.coin).displayDecimals,
+        ),
+      _ => digitsLimitedDecimalTextInputFormatter(13, 8),
+    };
+
     return TextInputView(
       title: '${t.costOfLiving.billAmount} (${data.coin})',
       placeholder: t.costOfLiving.amountPlaceholder,
@@ -221,7 +232,7 @@ class _AmountInput extends ConsumerWidget with _Providers {
       onChanged: (text) {
         ref.read(amountProvider.notifier).set(text);
       },
-      inputFormatters: [usdAmountTextInputFormatter],
+      inputFormatters: [inputFormater],
     );
   }
 }
@@ -390,12 +401,24 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       return;
     }
 
+    final coin = ref.read(colSelectedCoinProvider);
+    final allCurrencies = ref.read(apiGetCurrenciesProvider).valueOrNull;
+    if (allCurrencies != null) {
+      final m =
+          allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+      final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
+      if (!hasMatch) {
+        showToast(t.transfer.amountPrecision(m: m));
+        return;
+      }
+    }
+
     try {
       final amount = ref.read(amountProvider);
       final data = {
         'amount': amount,
         'billNo': ref.read(billNoProvider),
-        'payCurrency': ref.read(colSelectedCoinProvider),
+        'payCurrency': coin,
       };
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createWaterBillOrderProvider(data).future);

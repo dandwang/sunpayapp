@@ -15,6 +15,8 @@ import '../utils/colors.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
+import '../common/text_input_formatters.dart';
+import '../providers/apis.dart';
 
 mixin TransferMixin {
   /// Providers
@@ -292,61 +294,58 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       (_, __) => onAmountAvailable(ref),
     );
     final error = ref.watch(amountErrorProvider);
-    String placeholder;
+    AsyncValue<TransferCoin?>? coin;
     switch (widget.mode) {
       case TransferMode.lantonPay:
-        placeholder = switch(ref.watch(lantonPayCoinProvider(widget.initCoin))) {
-          AsyncData(:final value) when value != null => value.transferMin == null
-            ? t.transfer.pAmount
-            : '${value.transferMin} ~ ${value.transferMax}',
-          _ => t.transfer.pAmount,
-        };
+        coin = ref.watch(lantonPayCoinProvider(widget.initCoin));
         break;
       case TransferMode.bakongBank:
-        placeholder = switch(ref.watch(bakongCoinProvider(widget.initCoin))) {
-          AsyncData(:final value) when value != null => value.transferMin == null
-            ? t.transfer.pAmount
-            : '${value.transferMin} ~ ${value.transferMax}',
-          _ => t.transfer.pAmount,
-        };
+        coin = ref.watch(bakongCoinProvider(widget.initCoin));
         break;
       default:
-        placeholder = t.transfer.pAmount;
     }
-    final trailingWidget = switch (widget.mode) {
-      TransferMode.lantonPay => switch(ref.watch(lantonPayCoinProvider(widget.initCoin))) {
-        AsyncValue(isLoading: true) => const Padding(
-          padding: EdgeInsets.only(right: 10),
-          child: CupertinoActivityIndicator(radius: 8,),
-        ),
-        AsyncData(:final value) when value != null => _CoinPickButton(
-          coin: value, 
-          onPressed: () => onCoinPick(ref),
-        ),
-        _ => IconButton(
-          onPressed: () {
-            ref.invalidate(lantonPayCoinProvider(widget.initCoin));
-          }, 
-          icon: const Icon(Icons.refresh, color: AppColors.grey8F,),
-        )
-      },
-      _ => switch(ref.watch(bakongCoinProvider(widget.initCoin))) {
-        AsyncValue(isLoading: true) => const Padding(
-          padding: EdgeInsets.only(right: 10),
-          child: CupertinoActivityIndicator(radius: 8,),
-        ),
-        AsyncData(:final value) when value != null => _CoinPickButton(
-          coin: value, 
-          onPressed: () => onCoinPick(ref),
-        ),
-        _ => IconButton(
-          onPressed: () {
-            ref.invalidate(bakongCoinProvider(widget.initCoin));
-          }, 
-          icon: const Icon(Icons.refresh, color: AppColors.grey8F,),
-        )
-      },
+    final placeholder = switch (coin) {
+      AsyncData(:final value) when value != null => value.transferMin == null
+        ? t.transfer.pAmount
+        : '${value.transferMin} ~ ${value.transferMax}',
+      _ => t.transfer.pAmount,
     };
+
+    final trailingWidget = switch (coin) {
+      AsyncValue(isLoading: true) => const Padding(
+        padding: EdgeInsets.only(right: 10),
+        child: CupertinoActivityIndicator(radius: 8),
+      ),
+      AsyncData(:final value) when value != null => _CoinPickButton(
+        coin: value,
+        onPressed: () => onCoinPick(ref),
+      ),
+      _ => IconButton(
+        onPressed: () {
+          if (widget.mode == TransferMode.lantonPay) {
+            ref.invalidate(lantonPayCoinProvider(widget.initCoin));
+          } else {
+            ref.invalidate(bakongCoinProvider(widget.initCoin));
+          }
+        },
+        icon: const Icon(Icons.refresh, color: AppColors.grey8F),
+      ),
+    };
+
+    TextInputFormatter? inputFormatter;
+    final allCurrencies = ref.watch(apiGetCurrenciesProvider);
+    switch (allCurrencies) {
+      case AsyncData(:final value):
+        final coin_ = coin?.valueOrNull;
+        if (coin_ != null) {
+          final m = value.firstWhere((e) => e.currency == coin_.currencyCode).displayDecimals;
+          inputFormatter = digitsLimitedDecimalTextInputFormatter(13, m);
+        }
+        break;
+      default:
+    }
+    inputFormatter ??= digitsLimitedDecimalTextInputFormatter(13, 8);
+
     return TextInputView(
       title: t.transfer.amount,
       placeholder: placeholder,
@@ -357,7 +356,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         ref.read(amountErrorProvider.notifier).set('');
         ref.read(amountProvider(widget.initAmount).notifier).set(text);
       },
-      inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+      inputFormatters: [inputFormatter],
     );
   }
 
