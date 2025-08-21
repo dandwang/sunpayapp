@@ -401,11 +401,10 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       return;
     }
 
-    final coin = ref.read(colSelectedCoinProvider);
     final allCurrencies = ref.read(apiGetCurrenciesProvider).valueOrNull;
     if (allCurrencies != null) {
       final m =
-          allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+          allCurrencies.firstWhere((e) => e.currency == config.coin).displayDecimals;
       final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
       if (!hasMatch) {
         showToast(t.transfer.amountPrecision(m: m));

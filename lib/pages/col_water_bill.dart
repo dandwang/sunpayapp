@@ -401,11 +401,10 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       return;
     }
 
-    final coin = ref.read(colSelectedCoinProvider);
     final allCurrencies = ref.read(apiGetCurrenciesProvider).valueOrNull;
     if (allCurrencies != null) {
       final m =
-          allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+          allCurrencies.firstWhere((e) => e.currency == config.coin).displayDecimals;
       final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
       if (!hasMatch) {
         showToast(t.transfer.amountPrecision(m: m));
@@ -418,7 +417,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       final data = {
         'amount': amount,
         'billNo': ref.read(billNoProvider),
-        'payCurrency': coin,
+        'payCurrency': ref.read(colSelectedCoinProvider),
       };
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createWaterBillOrderProvider(data).future);

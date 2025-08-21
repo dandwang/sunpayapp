@@ -170,6 +170,7 @@ class ColBillResult extends PaymentResult {
     this.payAmount,
     this.payCurrency,
     this.dcBillNo,
+    this.billNo,
     this.payRate,
     this.mobileArea,
     this.mobileNo,
@@ -184,6 +185,7 @@ class ColBillResult extends PaymentResult {
   final String? payAmount;
   final String? payCurrency;
   final String? dcBillNo;
+  final String? billNo;
   final String? payRate;
   final String? mobileArea;
   final String? mobileNo;
@@ -210,11 +212,12 @@ class ColBillResult extends PaymentResult {
       payAmount: json['payAmount'],
       payCurrency: json['payCurrency'],
       dcBillNo: json['dcBillNo'],
-      payRate: json['payRate'],
+      billNo: json['billNo'],
+      payRate: json['rate'],
       mobileArea: json['mobileArea'],
       mobileNo: json['mobileNo'],
-      amount: json['amount'],
-      currency: json['currency'],
+      amount: json['amount'] ?? json['billAmount'],
+      currency: json['currency'] ?? json['billCurrency'],
       createTime: DateTime.fromMillisecondsSinceEpoch(json['createTime']),
       payCompleteTime: json['payCompleteTime'] != null
         ? DateTime.fromMillisecondsSinceEpoch(json['payCompleteTime'])
@@ -269,7 +272,8 @@ class ColBillResult extends PaymentResult {
         if (type == PaymentType.elecBill)
           OrderDetailItem(t.costOfLiving.taskType, t.costOfLiving.elec.self),
         OrderDetailItem(t.costOfLiving.orderId, orderId),
-        OrderDetailItem(t.costOfLiving.serialNo, dcBillNo!),
+        if (billNo != null)
+          OrderDetailItem(t.costOfLiving.serialNo, billNo!),
         if (mobileArea != null)
           OrderDetailItem(t.costOfLiving.telNo, '$mobileArea $mobileNo'),
         OrderDetailItem(t.costOfLiving.billAmount, '$amount $currency'),

@@ -216,6 +216,7 @@ class _AmountInput extends ConsumerStatefulWidget {
 
 class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   Timer? timer;
+  late final inputController = TextEditingController(text: widget.initAmount);
 
   onCoinPick(WidgetRef ref) async {
     final transferCoins = switch (widget.mode) {
@@ -237,6 +238,9 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       }
     );
     if (selectedCoin != null) {
+      if (selectedCoin == coin.value?.currencyCode) {
+        return;
+      }
       final transferCoin = transferCoins.firstWhere((e) => e.currencyCode == selectedCoin);
       switch (widget.mode) {
         case TransferMode.lantonPay:
@@ -245,6 +249,9 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         default:
           ref.read(bakongCoinProvider(widget.initCoin).notifier).set(transferCoin);
       }
+      inputController.text = '';
+      ref.read(amountErrorProvider.notifier).set('');
+      ref.invalidate(amountProvider(widget.initAmount));
     }
   }
 
@@ -347,6 +354,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     inputFormatter ??= digitsLimitedDecimalTextInputFormatter(13, 8);
 
     return TextInputView(
+      controller: inputController,
       title: t.transfer.amount,
       placeholder: placeholder,
       readOnly: widget.initAmount != null && widget.initAmount!.isNotEmpty,
