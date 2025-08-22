@@ -47,18 +47,13 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
   @override
   void initState() {
     super.initState();
-
-    ref.listenManual(thunesFeeProvider, (_, asyncValue) {
-      if (!asyncValue.isLoading && asyncValue.hasError) {
-        showErrorToast(asyncValue.error!);
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     final balance = ref.watch(thunesBalanceProvider).valueOrNull;
     final currencyConfig = ref.watch(thunesCurrencyConfigProvider).valueOrNull;
+    final withdrawConfig = ref.watch(thunesWithdrawConfigProvider).valueOrNull;
     final rate = ref.watch(thunesRateProvider).valueOrNull;
     final fee = ref.watch(thunesFeeProvider).valueOrNull;
     final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
@@ -115,7 +110,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                         hintText: t.finance.inputAmount,
                         hintStyle: const TextStyle(color: _hintTextColor),
                         autovalidateMode: AutovalidateMode.onUserInteraction,
-                        validator: (value) => _amountValidator(value, rate),
+                        validator: (value) => _amountValidator(value, withdrawConfig),
                       ),
                     ),
                     const DottedLine(
@@ -329,13 +324,16 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
     );
   }
 
-  String? _amountValidator(String? input, ThunesRate? rate) {
+  String? _amountValidator(String? input, ThunesWithdrawConfig? config) {
     if (input == null) return null;
-    if (rate == null) return null;
+    if (config == null) return null;
     final amount = Decimal.tryParse(input);
     if (amount == null) return t.error.input.invalidAmount;
-    if (amount > Decimal.parse(rate.withdrawMaxAmount)) {
-      return t.error.input.maxAmountAllowed(amount: rate.withdrawMaxAmount);
+    if (amount < Decimal.parse(config.withdrawMin)) {
+      return t.error.input.minAmountAllowed(amount: config.withdrawMin);
+    }
+    if (amount > Decimal.parse(config.withdrawMax)) {
+      return t.error.input.maxAmountAllowed(amount: config.withdrawMax);
     }
     return null;
   }
