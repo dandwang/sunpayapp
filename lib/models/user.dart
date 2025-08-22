@@ -10,6 +10,7 @@ enum UserOperation {
   transfer,
   transferBakongBank,
   transferBakongWallet,
+  thunesWithdraw,
 }
 
 @freezed
@@ -79,6 +80,7 @@ abstract class User with _$User {
     UserOperation.transfer => kycPermission.transfer,
     UserOperation.transferBakongBank => kycPermission.transferBakongBank,
     UserOperation.transferBakongWallet => kycPermission.transferBakongWallet,
+    UserOperation.thunesWithdraw => kycPermission.thunesWithdraw,
   };
 }
 
@@ -107,6 +109,7 @@ abstract class KycPermission with _$KycPermission {
     required bool transfer,
     @JsonKey(name: 'transferBank') required bool transferBakongBank,
     @JsonKey(name: 'transferWallet') required bool transferBakongWallet,
+    @JsonKey(name: 'withdrawThunes') required bool thunesWithdraw,
   }) = _KycPermission;
 
   factory KycPermission.fromJson(Map<String, dynamic> json) =>

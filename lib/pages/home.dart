@@ -334,8 +334,17 @@ class _MainButtons extends ConsumerWidget {
     );
     final thunesButton = _GridButton(
       label: context.t.thunes.self,
-      assetName: 'home_cards',
-      onPressed: () {
+      assetName: 'home_thunes',
+      onPressed: () async {
+        final isReady = checkIfUserPermissionReady(me, permissions);
+        if (!isReady) return;
+        final passed = await checkKycPermission(
+          context,
+          me!,
+          UserOperation.thunesWithdraw,
+          permissions!,
+        );
+        if (!passed) return;
         context.pushNamed(AppRoute.thunes.name);
       },
     );
