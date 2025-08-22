@@ -45,7 +45,7 @@ class ChangeNicknamePage extends ConsumerWidget {
               margin: const EdgeInsets.all(16),
               child: InputText(
                 inputProvider: nicknameProvider,
-                initialText: me?.nickname ?? '',
+                initialText: me?.nickname,
                 inputFormatters: [LengthLimitingTextInputFormatter(100)],
               ),
             ),
