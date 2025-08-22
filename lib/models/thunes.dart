@@ -196,6 +196,7 @@ abstract class ThunesWithdrawConfig with _$ThunesWithdrawConfig {
     required String countryCode,
     required String countryName,
     required String detailConfigCode,
+    required int importScale,
     required String withdrawMin,
     required String withdrawMax,
     required String withdrawWayId,

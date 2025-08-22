@@ -6,12 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../common/text_input_formatters.dart';
 import '../i18n/strings.g.dart';
 import '../models/thunes.dart';
 import '../providers/apis.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
-import '../utils/formatters.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
@@ -102,7 +102,9 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                     Expanded(
                       child: InputText(
                         inputProvider: thunesWithdrawAmountProvider,
-                        inputFormatters: [cnyAmountTextInputFormatter],
+                        inputFormatters: [
+                          digitsLimitedDecimalTextInputFormatter(10, withdrawConfig?.importScale ?? 2),
+                        ],
                         style: const TextStyle(
                           fontSize: 38,
                           fontWeight: FontWeight.bold,
@@ -110,7 +112,8 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                         hintText: t.finance.inputAmount,
                         hintStyle: const TextStyle(color: _hintTextColor),
                         autovalidateMode: AutovalidateMode.onUserInteraction,
-                        validator: (value) => _amountValidator(value, withdrawConfig),
+                        validator:
+                            (value) => _amountValidator(value, withdrawConfig),
                       ),
                     ),
                     const DottedLine(
