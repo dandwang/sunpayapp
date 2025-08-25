@@ -222,7 +222,7 @@ class _AmountInput extends ConsumerWidget with _Providers {
           13,
           value.firstWhere((e) => e.currency == data.coin).displayDecimals,
         ),
-      _ => digitsLimitedDecimalTextInputFormatter(13, 8),
+      _ => digitsLimitedDecimalTextInputFormatter(13, 0),
     };
 
     return TextInputView(

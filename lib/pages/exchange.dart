@@ -1,9 +1,9 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/common/text_input_formatters.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -30,9 +30,9 @@ class ExchangePage extends ConsumerWidget {
       ),
       AsyncData(:final value) => Column(
         children: [
-          _SelectInCoin(value),
+          _ToCurrencyPickerView(value),
           const SizedBox(height: 20),
-          _SelectOutCoin(value),
+          _FromCurrencyPickerView(value),
           const SizedBox(height: 20),
           _AmountInput(value),
           const SizedBox(height: 30),
@@ -76,34 +76,35 @@ class ExchangePage extends ConsumerWidget {
   }
 }
 
-class _SelectInCoin extends ConsumerWidget with _Providers {
-  _SelectInCoin(this.coins);
-  final List<ExchangeCoinPair> coins;
+/// 兑入币种选择
+class _ToCurrencyPickerView extends ConsumerWidget with _Providers {
+  _ToCurrencyPickerView(this.pairs);
+  final List<ExchangeCurrencyPair> pairs;
 
   onCoinPick(WidgetRef ref) async {
-    final selectedCoin = ref.read(exchangeInCoinProvider);
-    final coins = ref.read(getExchangeCoinsProvider).value!;
+    final selectedCoin = ref.read(exchangeToCurrencyProvider);
+    final pairs = ref.read(getExchangeCoinsProvider).value!;
     final coin = await showAppSheet<String>(
       ref.context, 
       builder: (_) {
         return ListTileSheet(
           title: t.exchange.selectCoin,
-          items: coins.map((e) => e.to.currency).toSet().toList(),
-          selectedItem: selectedCoin?.currency,
+          items: pairs.map((e) => e.toCurrency.symbol).toSet().toList(),
+          selectedItem: selectedCoin?.symbol,
         );
       },
     );
-    if (coin != null && coin != selectedCoin?.currency) {
-      final coinPair = coins.firstWhere((e) => e.to.currency == coin);
-      ref.read(exchangeInCoinProvider.notifier).set(coinPair.to);
-      ref.invalidate(exchangeOutCoinProvider);
+    if (coin != null && coin != selectedCoin?.symbol) {
+      final coinPair = pairs.firstWhere((e) => e.toCurrency.symbol == coin);
+      ref.read(exchangeToCurrencyProvider.notifier).set(coinPair.toCurrency);
+      ref.invalidate(exchangeFromCurrencyProvider);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final coin = ref.watch(exchangeInCoinProvider);
-    final assetName = switch (coin?.currency) {
+    final coin = ref.watch(exchangeToCurrencyProvider);
+    final assetName = switch (coin?.symbol) {
       'USD' => 'assets/coin_usd.png',
       'KHR' => 'assets/coin_khr.png',
       _ => null,
@@ -113,23 +114,24 @@ class _SelectInCoin extends ConsumerWidget with _Providers {
       leading: assetName != null
         ? SizedBox(height: 25, child: Image.asset(assetName),)
         : null,
-      value: coin?.currency,
+      value: coin?.symbol,
       placeholder: t.common.select,
       onTap: () => onCoinPick(ref),
     );
   }
 }
 
-class _SelectOutCoin extends ConsumerWidget with _Providers {
-  _SelectOutCoin(this.coins);
-  final List<ExchangeCoinPair> coins;
+class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
+  _FromCurrencyPickerView(this.pairs);
+  final List<ExchangeCurrencyPair> pairs;
 
   onCoinPick(WidgetRef ref) async {
-    final selectedCoin = ref.read(exchangeOutCoinProvider);
-    var coins = ref.read(getExchangeCoinsProvider).value!;
-    final inCoin = ref.read(exchangeInCoinProvider);
-    if (inCoin != null) {
-      coins = coins.where((e) => e.to.currency == inCoin.currency).toList();
+    final selectedCoin = ref.read(exchangeFromCurrencyProvider);
+    var availablePairs = ref.read(getExchangeCoinsProvider).value!;
+    final toCurrency = ref.read(exchangeToCurrencyProvider);
+    if (toCurrency != null) {
+      availablePairs =
+          pairs.where((e) => e.toCurrency.symbol == toCurrency.symbol).toList();
     }
 
     final coin = await showAppSheet<String>(
@@ -137,34 +139,34 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
       builder: (_) {
         return ListTileSheet(
           title: t.exchange.selectCoin,
-          items: coins.map((e) => e.from.currency).toSet().toList(),
-          selectedItem: selectedCoin?.currency,
+          items: availablePairs.map((e) => e.fromCurrency.symbol).toSet().toList(),
+          selectedItem: selectedCoin?.symbol,
         );
       },
     );
-    if (coin != null && coin != selectedCoin?.currency) {
-      final coinPair = coins.firstWhere((e) => e.from.currency == coin);
-      ref.read(exchangeOutCoinProvider.notifier).set(coinPair.from);
+    if (coin != null && coin != selectedCoin?.symbol) {
+      final coinPair = pairs.firstWhere((e) => e.fromCurrency.symbol == coin);
+      ref.read(exchangeFromCurrencyProvider.notifier).set(coinPair.fromCurrency);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final coin = ref.watch(exchangeOutCoinProvider);
-    final assetName = switch (coin?.currency) {
+    final coin = ref.watch(exchangeFromCurrencyProvider);
+    final assetName = switch (coin?.symbol) {
       'USD' => 'assets/coin_usd.png',
       'KHR' => 'assets/coin_khr.png',
       _ => null,
     };
     final balance = switch (coin) {
       null => null,
-      _ => ref.watch(apiGetBalanceProvider(coin.currency))
+      _ => ref.watch(apiGetBalanceProvider(coin.symbol))
     };
     final balanceView = switch (balance) {
       null => null,
       AsyncValue(isLoading: true) => const CupertinoActivityIndicator(radius: 8,),
       AsyncData(:final value) => Text(
-        '${t.exchange.balance}: $value ${coin!.currency}',
+        '${t.exchange.balance}: $value ${coin!.symbol}',
         style: const TextStyle(color: AppColors.grey8F),
       ),
       AsyncValue() => CupertinoButton(
@@ -184,7 +186,7 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
           leading: assetName != null
             ? SizedBox(height: 25, child: Image.asset(assetName),)
             : null,
-          value: coin?.currency,
+          value: coin?.symbol,
           placeholder: t.common.select,
           onTap: () => onCoinPick(ref),
         ),
@@ -199,80 +201,63 @@ class _SelectOutCoin extends ConsumerWidget with _Providers {
 
 class _AmountInput extends ConsumerWidget with _Providers {
   _AmountInput(this.coins);
-  final List<ExchangeCoinPair> coins;
+  final List<ExchangeCurrencyPair> coins;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final inCoin = ref.watch(exchangeInCoinProvider);
-    final outCoin = ref.watch(exchangeOutCoinProvider);
-    ExchangeCoinPair? coinPair;
-    if (inCoin != null && outCoin != null) {
-      coinPair = coins.firstWhere((e) {
-        return e.from.currency == outCoin.currency &&
-            e.to.currency == inCoin.currency;
+    final toCurrency = ref.watch(exchangeToCurrencyProvider);
+    final fromCurrency = ref.watch(exchangeFromCurrencyProvider);
+    ExchangeCurrencyPair? currencyPair;
+    if (toCurrency != null && fromCurrency != null) {
+      currencyPair = coins.firstWhere((e) {
+        return e.fromCurrency.symbol == fromCurrency.symbol &&
+            e.toCurrency.symbol == toCurrency.symbol;
         },
       );
     }
     ref.listen(amountProvider, (_, text) {
-      final balance = switch (outCoin) {
+      final balance = switch (fromCurrency) {
         null => null,
-        _ => ref.read(apiGetBalanceProvider(outCoin.currency)).valueOrNull
+        _ => ref.read(apiGetBalanceProvider(fromCurrency.symbol)).valueOrNull
       };
-      if (coinPair == null || balance == null || text.isEmpty) {
+      if (currencyPair == null || balance == null || text.isEmpty) {
         ref.read(errorProvider.notifier).set('');
         return;
       }
       final balanceAmount = Decimal.parse(balance);
-      final convertedAmount = Decimal.parse(coinPair.outAmountBase(Decimal.parse(text)));
-      final range = coinPair.limitAmount();
-      final min = Decimal.parse(range[0]);
-      final max = Decimal.parse(range[1]);
+      final convertedAmount = currencyPair.outAmountBase(text);
       if (convertedAmount > balanceAmount) {
         ref.read(errorProvider.notifier).set(t.exchange.lessBalance);
-      } else if (Decimal.parse(text) < min) {
-        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${range[0]} ~ ${range[1]} ${inCoin?.currency}');
-      } else if (Decimal.parse(text) > max) {
-        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${range[0]} ~ ${range[1]} ${inCoin?.currency}');
+      } else if (Decimal.parse(text) < currencyPair.range[0]) {
+        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${currencyPair.rangeText}');
+      } else if (Decimal.parse(text) > currencyPair.range[1]) {
+        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${currencyPair.rangeText}');
       } else {   
         ref.read(errorProvider.notifier).set(''); 
       }
-      // final toBalance = coinPair.inAmountBase(Decimal.parse(balance));
-      // final range = coinPair.limitAmount();
-      // final min = Decimal.parse(range[0]);
-      // final max = Decimal.parse(range[1]);
-      // final real = Decimal.parse(text); 
-      // debugPrint('------->$balance $toBalance $min $max $real');
-      // if (real > Decimal.parse(toBalance)) {
-      //   ref.read(errorProvider.notifier).set(t.exchange.lessBalance);
-      // } else if (real < min) {
-      //   ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${range[0]} ~ ${range[1]} ${inCoin?.currency}');
-      // } else if (real > max) {
-      //   ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${range[0]} ~ ${range[1]} ${inCoin?.currency}');
-      // } else {
-      //   ref.read(errorProvider.notifier).set('');
-      // }
     });
 
+    final inputFormatter = switch (toCurrency) {
+      != null => digitsLimitedDecimalTextInputFormatter(13, toCurrency.displayPrecision),
+      _ => digitsLimitedDecimalTextInputFormatter(13, 0),
+    };
     final error = ref.watch(errorProvider);
-    final range = coinPair?.limitAmount();
     return TextInputView(
       title: t.exchange.receivedAmount,
       errorText: error.isEmpty ? null : error,
-      placeholder: coinPair != null
-        ? '${range![0]} ~ ${range[1]}'
+      placeholder: currencyPair != null
+        ? currencyPair.rangeText
         : t.exchange.pAmount,
-      trailing: inCoin != null
+      trailing: toCurrency != null
         ? Padding(
             padding: const EdgeInsets.only(right: 10),
-            child: Text(inCoin.currency),
+            child: Text(toCurrency.symbol),
           )
         : null,
       onChanged: (text) {
         ref.read(amountProvider.notifier).set(text);
       },
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(r'[0-9.]+'))
-      ],
+      inputFormatters: [inputFormatter,],
     );
   }
 }
@@ -280,29 +265,28 @@ class _AmountInput extends ConsumerWidget with _Providers {
 /// Summary
 class _Summary extends ConsumerWidget with _Providers {
   const _Summary(this.coins);
-  final List<ExchangeCoinPair> coins;
+  final List<ExchangeCurrencyPair> coins;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
-    final inCoin = ref.watch(exchangeInCoinProvider);
-    final outCoin = ref.watch(exchangeOutCoinProvider);
+    final toCurrency = ref.watch(exchangeToCurrencyProvider);
+    final fromCurrency = ref.watch(exchangeFromCurrencyProvider);
     final amount = ref.watch(amountProvider);
-    final decimalAmount = Decimal.tryParse(amount);
 
-    ExchangeCoinPair? coinPair;
-    if (inCoin != null && outCoin != null) {
-      coinPair = coins.firstWhere(
-        (e) => e.from.currency == outCoin.currency && e.to.currency == inCoin.currency,
+    ExchangeCurrencyPair? currencyPair;
+    if (toCurrency != null && fromCurrency != null) {
+      currencyPair = coins.firstWhere(
+        (e) => e.fromCurrency.symbol == fromCurrency.symbol && e.toCurrency.symbol == toCurrency.symbol,
       );
     }
 
-    final receiveAmount = decimalAmount != null && inCoin != null
-      ? '$amount ${inCoin.currency}'
+    final receiveAmount = amount.isNotEmpty && toCurrency != null
+      ? '$amount ${toCurrency.symbol}'
       : '--';
     
-    final lossAmount = decimalAmount != null && outCoin != null && coinPair != null
-      ? '${coinPair.outAmountBase(decimalAmount)} ${outCoin.currency}'
+    final lossAmount = amount.isNotEmpty && fromCurrency != null && currencyPair != null
+      ? '${currencyPair.outAmountBase(amount)} ${fromCurrency.symbol}'
       : '--';
 
     Widget child = Column(
@@ -323,7 +307,7 @@ class _Summary extends ConsumerWidget with _Providers {
         _SummaryTile(
           isPrimary: false, 
           title: '${t.exchange.rate}: ', 
-          subtitle: coinPair?.exchangeRateDisplay ?? '--',
+          subtitle: currencyPair?.rateText ?? '--',
         ),
         // const _SummaryTile(
         //   isPrimary: false, 
@@ -347,24 +331,23 @@ class _Summary extends ConsumerWidget with _Providers {
 /// Submit Button
 class _SubmitButton extends ConsumerWidget with _Providers {
   _SubmitButton(this.coins);
-  final List<ExchangeCoinPair> coins;
+  final List<ExchangeCurrencyPair> coins;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final inCoin = ref.watch(exchangeInCoinProvider);
-    final outCoin = ref.watch(exchangeOutCoinProvider);
+    final toCurrency = ref.watch(exchangeToCurrencyProvider);
+    final fromCurrency = ref.watch(exchangeFromCurrencyProvider);
     final amount = ref.watch(amountProvider);
-    final decimalAmount = Decimal.tryParse(amount);
 
     var state = ButtonState.disabled;
-    final balance = switch (outCoin) {
+    final balance = switch (fromCurrency) {
       null => null,
-      _ => ref.watch(apiGetBalanceProvider(outCoin.currency))
+      _ => ref.watch(apiGetBalanceProvider(fromCurrency.symbol))
     };
 
-    if (inCoin != null && outCoin != null && decimalAmount != null) {
-      final coinPair = coins.firstWhere(
-        (e) => e.from.currency == outCoin.currency && e.to.currency == inCoin.currency,
+    if (toCurrency != null && fromCurrency != null && amount.isNotEmpty) {
+      final currencyPair = coins.firstWhere(
+        (e) => e.fromCurrency.symbol == fromCurrency.symbol && e.toCurrency.symbol == toCurrency.symbol,
       );
       final balanceAmount = switch (balance) {
         AsyncData(:final value) => value,
@@ -372,25 +355,13 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       };
       if (balanceAmount != null) {
         final convertedBalance = Decimal.parse(balanceAmount);
-        final convertedAmount = Decimal.parse(coinPair.outAmountBase(decimalAmount));
-        final range = coinPair.limitAmount();
-        final min = Decimal.parse(range[0]);
-        final max = Decimal.parse(range[1]);
+        final convertedAmount = currencyPair.outAmountBase(amount);
         if (convertedAmount > convertedBalance) {
-        } else if (decimalAmount < min) {
-        } else if (decimalAmount > max) {
+        } else if (Decimal.parse(amount) < currencyPair.range[0]) {
+        } else if (Decimal.parse(amount) > currencyPair.range[1]) {
         } else {   
           state = ButtonState.enabled; 
         }
-        // final toBalance = coinPair.inAmountBase(Decimal.parse(balanceAmount));
-        // final min = coinPair.inAmountBase(coinPair.range[0]);
-        // final max = coinPair.inAmountBase(coinPair.range[1]);
-        // if (decimalAmount > Decimal.parse(toBalance)) {
-        // } else if (decimalAmount < Decimal.parse(min)) {
-        // } else if (decimalAmount > Decimal.parse(max)) {
-        // } else {
-        //   state = ButtonState.enabled;
-        // }
       }
     }
 
@@ -398,19 +369,17 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       label: t.common.confirm, 
       state: state,
       onPressed: () {
-        final coinPair = coins.firstWhere(
-          (e) => e.from.currency == outCoin!.currency && e.to.currency == inCoin!.currency,
+        final currencyPair = coins.firstWhere(
+          (e) => e.fromCurrency.symbol == fromCurrency!.symbol && e.toCurrency.symbol == toCurrency!.symbol,
         );
         final data = ExchangePreview(
-          inCoin: inCoin!.currency, 
+          inCoin: toCurrency!.symbol, 
           inAmount: amount, 
-          outCoin: outCoin!.currency, 
-          outAmount: coinPair.outAmountBase(decimalAmount!).toString(),
-          rate: coinPair.baseCoin == coinPair.from.currency
-            ? coinPair.rawData['outRate']
-            : coinPair.rawData['inRate'],
-          displayRate: coinPair.rate.truncate(scale: 4).toString(),
-          bizNo: coinPair.uid!
+          outCoin: fromCurrency!.symbol, 
+          outAmount: currencyPair.outAmountBase(amount).toString(),
+          rate: currencyPair.rate.toString(),
+          displayRate: currencyPair.rate.toString(),
+          bizNo: currencyPair.bizNo,
         );
         context.pushNamed(
           AppRoute.exchangeConfirm.name,

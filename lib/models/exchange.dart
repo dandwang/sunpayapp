@@ -10,6 +10,118 @@ import '../models/order.dart';
 import '../models/payment.dart';
 import '../utils/colors.dart';
 
+class ExchangeCurrencyPair {
+  ExchangeCurrencyPair({
+    required this.bizNo,
+    required this.fromCurrency,
+    required this.toCurrency,
+    required this.rate,
+    required this.baseCurrency,
+    required this.range,
+  });
+
+  /// 基础币种兑出
+  factory ExchangeCurrencyPair.from(Map object) {
+    final outRate = Decimal.parse(object['outRate']);
+    final range = [
+      outRate * Decimal.parse(object['outMin']),
+      outRate * Decimal.parse(object['outMax']),
+    ];
+    return ExchangeCurrencyPair(
+      bizNo: object['bizNo'],
+      fromCurrency: ExchangeCurrency.fromBasic(object),
+      toCurrency: ExchangeCurrency.fromCalculate(object),
+      rate: outRate,
+      baseCurrency: object['basicCurrency'],
+      range: range,
+    );
+  }
+
+  /// 基础币种兑入
+  factory ExchangeCurrencyPair.inverseFrom(Map object) {
+    final inRate = Decimal.parse(object['inRate']);
+    final range = [
+      Decimal.parse(object['inMin']),
+      Decimal.parse(object['inMax']),
+    ];
+
+    return ExchangeCurrencyPair(
+      bizNo: object['bizNo'],
+      fromCurrency: ExchangeCurrency.fromCalculate(object),
+      toCurrency: ExchangeCurrency.fromBasic(object),
+      rate: inRate,
+      baseCurrency: object['basicCurrency'],
+      range: range,
+    );
+  }
+  
+  final String bizNo;
+  final ExchangeCurrency fromCurrency;
+  final ExchangeCurrency toCurrency;
+  final Decimal rate;
+  final String baseCurrency;
+
+  /// 兑入币种限额范围
+  final List<Decimal> range;
+  String get rangeText {
+    return '${range[0]} ~ ${range[1]} ${toCurrency.symbol}';
+  }
+
+  /// 汇率
+  String get rateText {
+    /// 基础币种兑出
+    if (fromCurrency.symbol == baseCurrency) {
+      return '$rate (1 ${fromCurrency.symbol} = $rate ${toCurrency.symbol})';
+    }
+    /// 基础币种兑入
+    return '$rate (1 ${toCurrency.symbol} = $rate ${fromCurrency.symbol})';
+  }
+
+  /// 计算兑出金额
+  /// 
+  /// [inAmount] 兑入金额
+  Decimal outAmountBase(String inAmount) {
+    /// 基础币种兑出
+    if (fromCurrency.symbol == baseCurrency) {
+      return (Decimal.parse(inAmount) / rate)
+          .toDecimal(scaleOnInfinitePrecision: fromCurrency.calculatePrecision)
+          .ceil(scale: fromCurrency.displayPrecision);
+    }
+    /// 基础币种兑入
+    return (Decimal.parse(inAmount) * rate).ceil(scale: fromCurrency.displayPrecision);
+  }
+}
+
+class ExchangeCurrency {
+  ExchangeCurrency({
+    required this.symbol,
+    required this.displayPrecision,
+    required this.calculatePrecision,
+  });
+
+  /// 基础币种
+  factory ExchangeCurrency.fromBasic(Map object) {
+    return ExchangeCurrency(
+      symbol: object['basicCurrency'], 
+      displayPrecision: object['basicDisplay'], 
+      calculatePrecision: object['basicCalculate'], 
+    );
+  }
+
+  /// 计算币种
+  factory ExchangeCurrency.fromCalculate(Map object) {
+    return ExchangeCurrency(
+      symbol: object['calCurrency'], 
+      displayPrecision: object['calDisplay'], 
+      calculatePrecision: object['calCalculate'], 
+    );
+  }
+
+  final String symbol;
+  final int displayPrecision;
+  final int calculatePrecision;
+}
+
 class ExchangeCoinPair {
   ExchangeCoinPair({
     this.uid,

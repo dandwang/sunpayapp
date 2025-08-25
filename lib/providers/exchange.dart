@@ -8,22 +8,33 @@ import '../providers/dio.dart';
 part 'exchange.g.dart';
 
 @riverpod
-Future<List<ExchangeCoinPair>> getExchangeCoins(Ref ref) async {
+Future<List<ExchangeCurrencyPair>> getExchangeCoins(Ref ref) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post('/exchange/list');
-  var pairs = (response.data['data'] as List)
-    .map<ExchangeCoinPair>((e) => ExchangeCoinPair.from(e))
-    .toList();
-  final finalPairs = <ExchangeCoinPair>[];
-  for (final pair in pairs) {
-    if (pair.enabled) {
-      finalPairs.add(pair);
+  final currencyPairs = <ExchangeCurrencyPair>[];
+  for (final item in response.data['data']) {
+    if (item['outStatus'] == 1) {
+      currencyPairs.add(ExchangeCurrencyPair.from(item));
     }
-    if (pair.canExchange) {
-      finalPairs.add(pair.exchange());
+    if (item['inStatus'] == 1) {
+      currencyPairs.add(ExchangeCurrencyPair.inverseFrom(item));
     }
   }
-  return finalPairs;
+  return currencyPairs;
+
+  // var pairs = (response.data['data'] as List)
+  //   .map<ExchangeCoinPair>((e) => ExchangeCoinPair.from(e))
+  //   .toList();
+  // final finalPairs = <ExchangeCoinPair>[];
+  // for (final pair in pairs) {
+  //   if (pair.enabled) {
+  //     finalPairs.add(pair);
+  //   }
+  //   if (pair.canExchange) {
+  //     finalPairs.add(pair.exchange());
+  //   }
+  // }
+  // return finalPairs;
 } 
 
 @riverpod
@@ -51,25 +62,25 @@ Future<ExchangePaymentResult> getExchangeOrder(Ref ref, String orderId) async {
 }
 
 @riverpod
-class ExchangeInCoin extends _$ExchangeInCoin {
+class ExchangeToCurrency extends _$ExchangeToCurrency {
   @override
-  ExchangeCoin? build() {
+  ExchangeCurrency? build() {
     return null;
   }
 
-  void set(ExchangeCoin coin) {
+  void set(ExchangeCurrency coin) {
     state = coin;
   }
 }
 
 @riverpod
-class ExchangeOutCoin extends _$ExchangeOutCoin {
+class ExchangeFromCurrency extends _$ExchangeFromCurrency {
   @override
-  ExchangeCoin? build() {
+  ExchangeCurrency? build() {
     return null;
   }
 
-  void set(ExchangeCoin coin) {
+  void set(ExchangeCurrency coin) {
     state = coin;
   }
 }

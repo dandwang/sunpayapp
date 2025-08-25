@@ -351,7 +351,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         break;
       default:
     }
-    inputFormatter ??= digitsLimitedDecimalTextInputFormatter(13, 8);
+    inputFormatter ??= digitsLimitedDecimalTextInputFormatter(13, 0);
 
     return TextInputView(
       controller: inputController,
