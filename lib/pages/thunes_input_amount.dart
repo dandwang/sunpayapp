@@ -277,8 +277,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+      floatingActionButton: SizedBox(
         width: double.infinity,
         child: ActionButton(
           text: t.thunes.confirmToTransfer,

@@ -481,9 +481,8 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 },
               ),
             ),
-            Container(
+            SizedBox(
               width: double.infinity,
-              margin: const EdgeInsets.symmetric(horizontal: 16),
               child: ActionButton(
                 text: t.common.ok,
                 onPressed: () {
@@ -560,7 +559,6 @@ class BillDetailSheet extends ConsumerWidget {
           SizedBox(
             width: double.infinity,
             child: ActionButton(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
               text: t.common.pay,
               onPressed: () async {
                 await _pay(ref);

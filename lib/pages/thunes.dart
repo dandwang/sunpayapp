@@ -104,8 +104,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: KeyboardVisibilityWrapper(
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: SizedBox(
             width: double.infinity,
             child: ActionButton(
               text: t.common.next,

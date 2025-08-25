@@ -27,7 +27,6 @@ class SettingsPage extends ConsumerWidget {
               const SizedBox(height: 20),
               ActionButton(
                 text: t.user.logout,
-                margin: const EdgeInsets.symmetric(horizontal: 16),
                 onPressed: () {
                   ref.read(meProvider.notifier).logout();
                 },

@@ -20,7 +20,7 @@ class ActionButton extends StatelessWidget {
 
   const ActionButton({
     super.key,
-    this.margin,
+    this.margin = const EdgeInsets.fromLTRB(16, 0, 16, 16),
     this.padding,
     this.onPressed,
     required this.text,
