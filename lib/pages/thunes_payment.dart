@@ -180,7 +180,7 @@ class ThunesPaymentPage extends ConsumerWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         width: double.infinity,
         child: Row(
           spacing: 16,
