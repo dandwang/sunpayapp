@@ -80,6 +80,7 @@ enum StringValueClan {
   thunesPayerIdCardNumberReset,
   thunesPayerCityReset,
   thunesPayerAddressReset,
+  thunesPayerNationalityCode,
 }
 
 enum IntValueClan { general, cardType, refreshHome }
@@ -137,6 +138,7 @@ class StringValue extends _$StringValue {
       StringValueClan.countryCodeOnVerifyNewPhoneNumber => '855',
       StringValueClan.thunesSelectedCurrencyCode => 'CNY',
       StringValueClan.thunesSelectedCountryCode => 'CHN',
+      StringValueClan.thunesPayerNationalityCode => 'CHN',
       StringValueClan.thunesSelectedWithdrawWayId =>
         isEnvProd ? '2136' : '2067',
       _ => '',

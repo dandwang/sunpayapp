@@ -106,6 +106,7 @@ abstract class ThunesPayer with _$ThunesPayer {
   String get idCardNumber => payer.idCardNumber!;
   String get city => payer.city!;
   String get address => payer.address!;
+  String get nationality => payer.nationality!;
   DateTime get dateOfBirth => payer.dateOfBirth!;
 
   String get fullName => makeFullName(firstName, lastName);

@@ -60,7 +60,6 @@ class PhoneNumberPage extends ConsumerWidget {
             const SizedBox(height: 100),
             ActionButton(
               text: t.phone.change,
-              margin: const EdgeInsets.symmetric(horizontal: 16),
               onPressed: () {
                 context.pushNamed(
                   AppRoute.verifyPhoneNumber.name,

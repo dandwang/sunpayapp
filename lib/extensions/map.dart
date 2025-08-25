@@ -26,10 +26,12 @@ extension Thunes on Map {
   String? get creditCardNumber => this[_creditCardNumberKey];
   String? get city => this[_cityKey];
   String? get address => this[_addressKey];
+  String? get nationality => this[_nationalityKey];
   DateTime? get dateOfBirth {
     final dateString = this[_dateOfBirthKey];
     return dateString != null ? DateTime.parse(dateString) : null;
   }
+
   String get fullName => makeFullName(firstName, lastName);
 
   Map addTimestamp() {

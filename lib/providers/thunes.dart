@@ -4,7 +4,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../extensions/map.dart';
 import '../models/thunes.dart';
 import 'apis.dart';
-import 'countries.dart';
 import 'date_times.dart';
 import 'values.dart';
 
@@ -71,13 +70,11 @@ final thunesPayerIdCardNumberProvider = inputProvider(
 final thunesPayerIdCardNumberResetProvider = stringValueProvider(
   StringValueClan.thunesPayerIdCardNumberReset,
 );
-
-final thunesPayerNationalityProvider = thunesLanguageCountryProvider(
-  ThunesLanguageCountryClan.nationality,
+// nationality
+final thunesPayerNationalityCodeProvider = stringValueProvider(
+  StringValueClan.thunesPayerNationalityCode,
 );
-final thunesWithdrawCountryProvider = thunesLanguageCountryProvider(
-  ThunesLanguageCountryClan.withdraw,
-);
+// birthday
 final thunesPayerBirthdayProvider = appDateTimeProvider(
   DateTimeClan.thunesPayerBirthday,
 );
@@ -194,6 +191,36 @@ Future<ThunesFee?> thunesFee(Ref ref) async {
 }
 
 @riverpod
+Future<ThunesLanguageCountry?> thunesPayerNationality(Ref ref) async {
+  final countryCode = ref.watch(thunesPayerNationalityCodeProvider);
+  if (countryCode.isEmpty) return null;
+  final countries = await ref.watch(
+    apiThunesGetCountryListProvider.future,
+  );
+  for (final country in countries) {
+    if (country.code == countryCode) {
+      return country;
+    }
+  }
+  return null;
+}
+
+@riverpod
+Future<ThunesLanguageCountry?> thunesSelectedCountry(Ref ref) async {
+  final countryCode = ref.watch(thunesSelectedCountryCodeProvider);
+  if (countryCode.isEmpty) return null;
+  final countries = await ref.watch(
+    apiThunesGetCountryListProvider.future,
+  );
+  for (final country in countries) {
+    if (country.code == countryCode) {
+      return country;
+    }
+  }
+  return null;
+}
+
+@riverpod
 Future<bool> thunesPayeeCreditCardNumberValid(Ref ref) async {
   final creditCardNumber = ref.watch(thunesPayeeCreditCardNumberProvider);
   if (creditCardNumber.isEmpty) return true;
@@ -227,7 +254,7 @@ Map thunesPayerInfo(Ref ref) {
   final firstName = ref.watch(thunesPayerFirstNameProvider);
   final lastName = ref.watch(thunesPayerLastNameProvider);
   final idCardNumber = ref.watch(thunesPayerIdCardNumberProvider);
-  final countryCode = ref.watch(thunesPayerNationalityProvider)!.code;
+  final countryCode = ref.watch(thunesPayerNationalityCodeProvider);
   final city = ref.watch(thunesPayerCityProvider);
   final address = ref.watch(thunesPayerAddressProvider);
   final birthday = ref.watch(thunesPayerBirthdayProvider)!;

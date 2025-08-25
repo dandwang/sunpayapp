@@ -52,6 +52,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
           ..read(
             thunesPayerIdCardNumberResetProvider.notifier,
           ).set(payer.idCardNumber)
+          ..read(
+            thunesPayerNationalityCodeProvider.notifier,
+          ).set(payer.nationality)
           ..read(thunesPayerBirthdayProvider.notifier).set(payer.dateOfBirth);
       }
     });
@@ -124,7 +127,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
   }
 
   Widget _top(BuildContext context, WidgetRef ref) {
-    final country = ref.watch(thunesWithdrawCountryProvider)!;
+    final country = ref.watch(thunesSelectedCountryProvider).valueOrNull;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -139,7 +142,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    country.name,
+                    country?.name ?? '',
                     style: const TextStyle(color: Colors.black, fontSize: 15),
                   ),
                   // Icon(Icons.arrow_drop_down),
@@ -378,7 +381,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
     ref.watch(thunesPayerCityProvider);
     ref.watch(thunesPayerAddressProvider);
     ref.watch(thunesPayerIdCardNumberProvider);
-    final payerNationality = ref.watch(thunesPayerNationalityProvider)!;
+    final payerNationality = ref.watch(thunesPayerNationalityProvider).valueOrNull;
     final payerBirthday = ref.watch(thunesPayerBirthdayProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -452,19 +455,19 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               onPressed: () async {
                 final country = await showThunesCountryPicker(
                   context: context,
-                  selectedCountry: payerNationality.code,
+                  selectedCountry: payerNationality?.code,
                 );
                 if (country != null) {
                   ref
-                      .read(thunesPayerNationalityProvider.notifier)
-                      .set(country);
+                      .read(thunesPayerNationalityCodeProvider.notifier)
+                      .set(country.code);
                 }
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    payerNationality.name,
+                    payerNationality?.name ?? '',
                     style: const TextStyle(color: Colors.black, fontSize: 15),
                   ),
                   const Icon(Icons.arrow_drop_down),
