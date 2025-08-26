@@ -69,19 +69,23 @@ enum StringValueClan {
   nameError,
   passwordError,
   transferBank,
-  thunesPayeeFirstNameReset,
-  thunesPayeeLastNameReset,
-  thunesPayeeIdCardNumberReset,
-  thunesPayeeCreditCardNumberReset,
   thunesSelectedCurrencyCode,
   thunesSelectedCountryCode,
   thunesSelectedWithdrawWayId,
-  thunesPayerFirstNameReset,
-  thunesPayerLastNameReset,
-  thunesPayerIdCardNumberReset,
-  thunesPayerCityReset,
-  thunesPayerAddressReset,
   thunesPayerNationalityCode,
+}
+
+enum TextResetClan {
+  huioneTransferAmount,
+  thunesPayeeFirstName,
+  thunesPayeeLastName,
+  thunesPayeeIdCardNumber,
+  thunesPayeeCreditCardNumber,
+  thunesPayerFirstName,
+  thunesPayerLastName,
+  thunesPayerIdCardNumber,
+  thunesPayerCity,
+  thunesPayerAddress,
 }
 
 enum IntValueClan { general, cardType, refreshHome }
@@ -161,6 +165,23 @@ class NullableStringValue extends _$NullableStringValue {
 
   void set(String? value) {
     state = value;
+  }
+}
+
+@riverpod
+class TextReset extends _$TextReset {
+  @override
+  String build(TextResetClan clan) {
+    return '';
+  }
+
+  void set(String value) {
+    state = value;
+  }
+
+  @override
+  bool updateShouldNotify(String previous, String next) {
+    return true;
   }
 }
 

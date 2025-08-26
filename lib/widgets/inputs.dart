@@ -17,7 +17,7 @@ class InputText extends ConsumerStatefulWidget {
   final InputProvider inputProvider;
 
   /// reset the state of inputProvider when resetProvider changes
-  final StringValueProvider? resetProvider;
+  final TextResetProvider? resetProvider;
 
   /// the initial text in TextFormField
   final String? initialText;
@@ -112,6 +112,11 @@ class _InputTextState extends ConsumerState<InputText> {
         _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
       }
     });
+    if (widget.resetProvider case final resetProvider?) {
+      ref.listenManual(resetProvider, (_, text) {
+        _setText(text);
+      });
+    }
   }
 
   @override
@@ -122,11 +127,6 @@ class _InputTextState extends ConsumerState<InputText> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.resetProvider case final resetProvider?) {
-      ref.listen(resetProvider, (_, text) {
-        _setText(text);
-      });
-    }
     final suffixIcon = switch (widget.readOnly) {
       true => null,
       _ => switch (_textEditingController.text.isEmpty) {
@@ -135,10 +135,7 @@ class _InputTextState extends ConsumerState<InputText> {
           icon: const Icon(Icons.cancel_outlined),
           color: Colors.grey,
           onPressed: () {
-            ref.read(widget.inputProvider.notifier).set('');
-            setState(() {
-              _textEditingController.text = '';
-            });
+            _setText('');
           },
         ),
       },
