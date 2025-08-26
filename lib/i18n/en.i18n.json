@@ -21,6 +21,7 @@
     "exchangeRate": "Exchange Rate",
     "fee": "Fee",
     "needToPay": "Payment Amount",
+    "notCompleted": "",
     "operator": "Operator",
     "orderedDate": "Order Time",
     "payee": "Payee",

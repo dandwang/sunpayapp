@@ -381,6 +381,19 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         completedDate,
         OrderDetailItem(t.bill.txDetail, merchantName ?? '--'),
       ],
+      BizType.water || BizType.electric => [
+        type,
+        status,
+        bizNo,
+        txNo,
+        OrderDetailItem(t.bill.paymentAmount, '$amount $symbol'),
+        OrderDetailItem(t.bill.needToPay, '$outAmount $outSymbol'),
+        createdDate,
+        OrderDetailItem(
+          t.bill.completedDate,
+          txCompletedDate?.ymdhm ?? t.bill.notCompleted,
+        ),
+      ],
       _ => [
         type,
         status,

@@ -21,6 +21,7 @@
     "exchangeRate": "汇率",
     "fee": "手续费",
     "needToPay": "缴费金额",
+    "notCompleted": "预计3日内缴费到账，具体以到账时间为准",
     "operator": "运营商",
     "orderedDate": "下单时间",
     "payee": "收款人",
