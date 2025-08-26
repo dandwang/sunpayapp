@@ -191,14 +191,14 @@ Future<ThunesFee?> thunesFee(Ref ref) async {
 }
 
 @riverpod
-Future<ThunesLanguageCountry?> thunesPayerNationality(Ref ref) async {
+Future<ThunesCountry?> thunesPayerNationality(Ref ref) async {
   final countryCode = ref.watch(thunesPayerNationalityCodeProvider);
   if (countryCode.isEmpty) return null;
   final countries = await ref.watch(
     apiThunesGetCountryListProvider.future,
   );
   for (final country in countries) {
-    if (country.code == countryCode) {
+    if (country.countryCode == countryCode) {
       return country;
     }
   }
@@ -206,14 +206,14 @@ Future<ThunesLanguageCountry?> thunesPayerNationality(Ref ref) async {
 }
 
 @riverpod
-Future<ThunesLanguageCountry?> thunesSelectedCountry(Ref ref) async {
+Future<ThunesCountry?> thunesSelectedCountry(Ref ref) async {
   final countryCode = ref.watch(thunesSelectedCountryCodeProvider);
   if (countryCode.isEmpty) return null;
   final countries = await ref.watch(
     apiThunesGetCountryListProvider.future,
   );
   for (final country in countries) {
-    if (country.code == countryCode) {
+    if (country.countryCode == countryCode) {
       return country;
     }
   }

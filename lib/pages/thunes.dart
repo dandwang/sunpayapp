@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
+import '../models/thunes.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -57,6 +58,12 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
           ).set(payer.nationality)
           ..read(thunesPayerBirthdayProvider.notifier).set(payer.dateOfBirth);
       }
+    });
+    ref.listenManual(thunesPayerIdCardNumberResetProvider, (_, idCardNumber) {
+      if (chinaIdCardNumberValidator(idCardNumber) != null) return;
+      final countryCode = ref.read(thunesPayerNationalityCodeProvider);
+      if (countryCode != ThunesCountry.china.countryCode) return;
+      // extract birthday from id number
     });
   }
 
@@ -381,7 +388,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
     ref.watch(thunesPayerCityProvider);
     ref.watch(thunesPayerAddressProvider);
     ref.watch(thunesPayerIdCardNumberProvider);
-    final payerNationality = ref.watch(thunesPayerNationalityProvider).valueOrNull;
+    final payerNationality =
+        ref.watch(thunesPayerNationalityProvider).valueOrNull;
     final payerBirthday = ref.watch(thunesPayerBirthdayProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -455,12 +463,12 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               onPressed: () async {
                 final country = await showThunesCountryPicker(
                   context: context,
-                  selectedCountry: payerNationality?.code,
+                  selectedCountry: payerNationality?.countryCode,
                 );
                 if (country != null) {
                   ref
                       .read(thunesPayerNationalityCodeProvider.notifier)
-                      .set(country.code);
+                      .set(country.countryCode);
                 }
               },
               child: Row(

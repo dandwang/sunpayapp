@@ -17,21 +17,21 @@ part 'thunes.g.dart';
 const thunesFiatCurrencyCode = 'USD';
 
 @freezed
-abstract class ThunesLanguageCountry with _$ThunesLanguageCountry {
-  const ThunesLanguageCountry._();
+abstract class ThunesCountry with _$ThunesCountry {
+  const ThunesCountry._();
 
-  factory ThunesLanguageCountry({
+  factory ThunesCountry({
     required String countryCode,
     required String countryName,
     String? countryNameCn,
     String? countryNameKm,
     String? countryNameVi,
-  }) = _ThunesLanguageCountry;
+  }) = _ThunesCountry;
 
-  factory ThunesLanguageCountry.fromJson(Map<String, dynamic> json) =>
-      _$ThunesLanguageCountryFromJson(json);
+  factory ThunesCountry.fromJson(Map<String, dynamic> json) =>
+      _$ThunesCountryFromJson(json);
 
-  static final china = ThunesLanguageCountry(
+  static final china = ThunesCountry(
     countryCode: 'CHN',
     countryName: 'China',
     countryNameCn: '中国',
@@ -39,7 +39,6 @@ abstract class ThunesLanguageCountry with _$ThunesLanguageCountry {
     countryNameVi: 'Trung Quốc',
   );
 
-  String get code => countryCode;
   String get name => switch (LocaleSettings.currentLocale.languageCode) {
     'zh' => countryNameCn ?? countryName,
     'km' => countryNameKm ?? countryName,

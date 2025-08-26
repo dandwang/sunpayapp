@@ -10,7 +10,7 @@ FormFieldValidator<String> nonBlankValidator = (input) {
   return null;
 };
 
-FormFieldValidator<String>? chinaIdCardNumberValidator = (input) {
+FormFieldValidator<String> chinaIdCardNumberValidator = (input) {
   final error = nonBlankValidator(input);
   if (error != null) return error;
   if (!regexChinaIdCardNumber.hasMatch(input!)) {
@@ -19,7 +19,7 @@ FormFieldValidator<String>? chinaIdCardNumberValidator = (input) {
   return null;
 };
 
-FormFieldValidator<String>? thunesPersonNameValidator = (input) {
+FormFieldValidator<String> thunesPersonNameValidator = (input) {
   final error = nonBlankValidator(input);
   if (error != null) return error;
   if (regexAChineseWord.hasMatch(input!)) {
@@ -31,7 +31,7 @@ FormFieldValidator<String>? thunesPersonNameValidator = (input) {
   return null;
 };
 
-FormFieldValidator<String>? thunesCityValidator = (input) {
+FormFieldValidator<String> thunesCityValidator = (input) {
   final error = nonBlankValidator(input);
   if (error != null) return error;
   if (regexAChineseWord.hasMatch(input!)) {
@@ -40,7 +40,7 @@ FormFieldValidator<String>? thunesCityValidator = (input) {
   return null;
 };
 
-FormFieldValidator<String>? thunesAddressValidator = (input) {
+FormFieldValidator<String> thunesAddressValidator = (input) {
   final error = nonBlankValidator(input);
   if (error != null) return error;
   if (regexAChineseWord.hasMatch(input!)) {

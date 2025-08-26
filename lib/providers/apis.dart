@@ -606,11 +606,11 @@ Future<List<ThunesCurrencyConfig>> apiThunesGetCurrencyConfigList(
 }
 
 @riverpod
-Future<List<ThunesLanguageCountry>> apiThunesGetCountryList(Ref ref) async {
+Future<List<ThunesCountry>> apiThunesGetCountryList(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.get('/withdrawThunesSubmit/queryCountry');
   final list = response.apiData as List;
-  return list.map((e) => ThunesLanguageCountry.fromJson(e)).toList();
+  return list.map((e) => ThunesCountry.fromJson(e)).toList();
 }
 
 @riverpod

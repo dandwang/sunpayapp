@@ -11,7 +11,7 @@ import '../widgets/views.dart';
 
 final _searchProvider = inputProvider(InputClan.thunesSearchCountry);
 
-Future<ThunesLanguageCountry?> showThunesCountryPicker({
+Future<ThunesCountry?> showThunesCountryPicker({
   required BuildContext context,
   String? selectedCountry,
   bool showDialCode = true,
@@ -114,7 +114,7 @@ class _Countries extends ConsumerWidget {
     this.selectedCountry,
     required this.showDialCode
   });
-  final List<ThunesLanguageCountry> countries;
+  final List<ThunesCountry> countries;
   final String? selectedCountry;
   final bool showDialCode;
 
@@ -132,7 +132,7 @@ class _Countries extends ConsumerWidget {
             children: [
               _CountryTile(
                 country: filters[index],
-                selected: filters[index].code == selectedCountry,
+                selected: filters[index].countryCode == selectedCountry,
                 showDialCode: showDialCode,
               ),
               if (index != filters.length - 1)
@@ -157,7 +157,7 @@ class _CountryTile extends ConsumerWidget {
     this.selected = false,
     required this.showDialCode
   });
-  final ThunesLanguageCountry country;
+  final ThunesCountry country;
   final bool selected;
   final bool showDialCode;
 
@@ -166,7 +166,7 @@ class _CountryTile extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     var text = country.name;
     if (showDialCode) {
-      text = '$text (${country.code})';
+      text = '$text (${country.countryCode})';
     }
     return ListTile(
       title: Text(
