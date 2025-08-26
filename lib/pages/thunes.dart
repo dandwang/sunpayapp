@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/extensions/string.dart';
 
 import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
@@ -59,11 +60,13 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
           ..read(thunesPayerBirthdayProvider.notifier).set(payer.dateOfBirth);
       }
     });
-    ref.listenManual(thunesPayerIdCardNumberResetProvider, (_, idCardNumber) {
+    ref.listenManual(thunesPayerIdCardNumberProvider, (_, idCardNumber) {
+      // extract birthday from id card number
       if (chinaIdCardNumberValidator(idCardNumber) != null) return;
       final countryCode = ref.read(thunesPayerNationalityCodeProvider);
       if (countryCode != ThunesCountry.china.countryCode) return;
-      // extract birthday from id number
+      final birthday = idCardNumber.extractBirthday();
+      ref.read(thunesPayerBirthdayProvider.notifier).set(birthday);
     });
   }
 

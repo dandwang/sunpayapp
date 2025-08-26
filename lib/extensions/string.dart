@@ -14,6 +14,13 @@ extension StringExtension on String {
   String get removeLast => isEmpty ? '' : substring(0, length - 1);
 
   String get displayedAccount => grouped(3).join(' ');
+
+  DateTime extractBirthday() {
+    final year = int.parse(substring(6, 10));
+    final month = int.parse(substring(10, 12));
+    final day = int.parse(substring(12, 14));
+    return DateTime(year, month, day);
+  }
 }
 
 String makeFullName(String? firstName, String? lastName) {
