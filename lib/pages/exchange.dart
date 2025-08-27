@@ -19,11 +19,18 @@ import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
 
-class ExchangePage extends ConsumerWidget {
-  const ExchangePage({ super.key });
+class ExchangePage extends ConsumerStatefulWidget {
+  const ExchangePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _ExchangePageState();
+}
+
+class _ExchangePageState extends ConsumerState<ExchangePage> {
+  final _controller = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
     final coinPairs = ref.watch(getExchangeCoinsProvider);
     final child = switch (coinPairs) {
       AsyncValue(isLoading: true) => const Center(
@@ -31,11 +38,11 @@ class ExchangePage extends ConsumerWidget {
       ),
       AsyncData(:final value) => Column(
         children: [
-          _ToCurrencyPickerView(value),
+          _ToCurrencyPickerView(value, _controller),
           const SizedBox(height: 20),
-          _FromCurrencyPickerView(value),
+          _FromCurrencyPickerView(value, _controller),
           const SizedBox(height: 20),
-          _AmountInput(value),
+          _AmountInput(value, _controller),
           const SizedBox(height: 30),
           _Summary(value),
           const Spacer(),
@@ -47,17 +54,17 @@ class ExchangePage extends ConsumerWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('$error', style: const TextStyle().small().grey8F(),),
+            Text('$error', style: const TextStyle().small().grey8F()),
             FilledButton.icon(
               onPressed: () {
                 ref.invalidate(getExchangeCoinsProvider);
-              }, 
+              },
               label: Text(t.common.reload),
               icon: const Icon(Icons.refresh),
-            )
+            ),
           ],
         ),
-      )
+      ),
     };
     return Scaffold(
       appBar: AppBar(
@@ -71,22 +78,29 @@ class ExchangePage extends ConsumerWidget {
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
         },
-        child: child
-      )
+        child: child,
+      ),
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _controller.dispose();
   }
 }
 
 /// 兑入币种选择
 class _ToCurrencyPickerView extends ConsumerWidget with _Providers {
-  _ToCurrencyPickerView(this.pairs);
+  _ToCurrencyPickerView(this.pairs, this.controller);
   final List<ExchangeCurrencyPair> pairs;
+  final TextEditingController controller;
 
   onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.read(exchangeToCurrencyProvider);
     final pairs = ref.read(getExchangeCoinsProvider).value!;
     final coin = await showAppSheet<String>(
-      ref.context, 
+      ref.context,
       builder: (_) {
         return ListTileSheet(
           title: t.exchange.selectCoin,
@@ -99,6 +113,7 @@ class _ToCurrencyPickerView extends ConsumerWidget with _Providers {
       final coinPair = pairs.firstWhere((e) => e.toCurrency.symbol == coin);
       ref.read(exchangeToCurrencyProvider.notifier).set(coinPair.toCurrency);
       ref.invalidate(exchangeFromCurrencyProvider);
+      controller.text = '';
     }
   }
 
@@ -112,9 +127,10 @@ class _ToCurrencyPickerView extends ConsumerWidget with _Providers {
     };
     return SelectorView(
       title: t.exchange.toCoin,
-      leading: assetName != null
-        ? SizedBox(height: 25, child: Image.asset(assetName),)
-        : null,
+      leading:
+          assetName != null
+              ? SizedBox(height: 25, child: Image.asset(assetName))
+              : null,
       value: coin?.symbol,
       placeholder: t.common.select,
       onTap: () => onCoinPick(ref),
@@ -123,8 +139,9 @@ class _ToCurrencyPickerView extends ConsumerWidget with _Providers {
 }
 
 class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
-  _FromCurrencyPickerView(this.pairs);
+  _FromCurrencyPickerView(this.pairs, this.controller);
   final List<ExchangeCurrencyPair> pairs;
+  final TextEditingController controller;
 
   onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.read(exchangeFromCurrencyProvider);
@@ -136,18 +153,22 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
     }
 
     final coin = await showAppSheet<String>(
-      ref.context, 
+      ref.context,
       builder: (_) {
         return ListTileSheet(
           title: t.exchange.selectCoin,
-          items: availablePairs.map((e) => e.fromCurrency.symbol).toSet().toList(),
+          items:
+              availablePairs.map((e) => e.fromCurrency.symbol).toSet().toList(),
           selectedItem: selectedCoin?.symbol,
         );
       },
     );
     if (coin != null && coin != selectedCoin?.symbol) {
       final coinPair = pairs.firstWhere((e) => e.fromCurrency.symbol == coin);
-      ref.read(exchangeFromCurrencyProvider.notifier).set(coinPair.fromCurrency);
+      ref
+          .read(exchangeFromCurrencyProvider.notifier)
+          .set(coinPair.fromCurrency);
+      controller.text = '';
     }
   }
 
@@ -161,11 +182,13 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
     };
     final balance = switch (coin) {
       null => null,
-      _ => ref.watch(apiGetBalanceProvider(coin.symbol))
+      _ => ref.watch(apiGetBalanceProvider(coin.symbol)),
     };
     final balanceView = switch (balance) {
       null => null,
-      AsyncValue(isLoading: true) => const CupertinoActivityIndicator(radius: 8,),
+      AsyncValue(isLoading: true) => const CupertinoActivityIndicator(
+        radius: 8,
+      ),
       AsyncData(:final value) => Text(
         '${t.exchange.balance}: $value ${coin!.symbol}',
         style: const TextStyle(color: AppColors.grey8F),
@@ -175,8 +198,8 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
         sizeStyle: CupertinoButtonSize.small,
         onPressed: () {
           ref.invalidate(apiGetBalanceProvider);
-        }, 
-        child: const Icon(Icons.refresh, size: 18, color: AppColors.grey8F,),
+        },
+        child: const Icon(Icons.refresh, size: 18, color: AppColors.grey8F),
       ),
     };
     return Stack(
@@ -184,25 +207,24 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
       children: [
         SelectorView(
           title: t.exchange.fromCoin,
-          leading: assetName != null
-            ? SizedBox(height: 25, child: Image.asset(assetName),)
-            : null,
+          leading:
+              assetName != null
+                  ? SizedBox(height: 25, child: Image.asset(assetName))
+                  : null,
           value: coin?.symbol,
           placeholder: t.common.select,
           onTap: () => onCoinPick(ref),
         ),
-        Padding(
-          padding: const EdgeInsets.only(right: 15),
-          child: balanceView,
-        ),
+        Padding(padding: const EdgeInsets.only(right: 15), child: balanceView),
       ],
     );
   }
 }
 
 class _AmountInput extends ConsumerWidget with _Providers {
-  _AmountInput(this.coins);
+  _AmountInput(this.coins, this.controller);
   final List<ExchangeCurrencyPair> coins;
+  final TextEditingController controller;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -213,13 +235,12 @@ class _AmountInput extends ConsumerWidget with _Providers {
       currencyPair = coins.firstWhere((e) {
         return e.fromCurrency.symbol == fromCurrency.symbol &&
             e.toCurrency.symbol == toCurrency.symbol;
-        },
-      );
+      });
     }
     ref.listen(amountProvider, (_, text) {
       final balance = switch (fromCurrency) {
         null => null,
-        _ => ref.read(apiGetBalanceProvider(fromCurrency.symbol)).valueOrNull
+        _ => ref.read(apiGetBalanceProvider(fromCurrency.symbol)).valueOrNull,
       };
       if (currencyPair == null || balance == null || text.isEmpty) {
         ref.read(errorProvider.notifier).set('');
@@ -230,35 +251,45 @@ class _AmountInput extends ConsumerWidget with _Providers {
       if (convertedAmount > balanceAmount) {
         ref.read(errorProvider.notifier).set(t.exchange.lessBalance);
       } else if (Decimal.parse(text) < currencyPair.range[0]) {
-        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${currencyPair.rangeText()}');
+        ref
+            .read(errorProvider.notifier)
+            .set('${t.exchange.limitAmount}: ${currencyPair.rangeText()}');
       } else if (Decimal.parse(text) > currencyPair.range[1]) {
-        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${currencyPair.rangeText()}');
-      } else {   
-        ref.read(errorProvider.notifier).set(''); 
+        ref
+            .read(errorProvider.notifier)
+            .set('${t.exchange.limitAmount}: ${currencyPair.rangeText()}');
+      } else {
+        ref.read(errorProvider.notifier).set('');
       }
     });
 
     final inputFormatter = switch (toCurrency) {
-      != null => digitsLimitedDecimalTextInputFormatter(13, toCurrency.displayPrecision),
+      != null => digitsLimitedDecimalTextInputFormatter(
+        13,
+        toCurrency.displayPrecision,
+      ),
       _ => digitsLimitedDecimalTextInputFormatter(13, 0),
     };
     final error = ref.watch(errorProvider);
     return TextInputView(
+      controller: controller,
       title: t.exchange.receivedAmount,
       errorText: error.isEmpty ? null : error,
-      placeholder: currencyPair != null
-        ? currencyPair.rangeText(showCurrency: false)
-        : t.exchange.pAmount,
-      trailing: toCurrency != null
-        ? Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: Text(toCurrency.symbol),
-          )
-        : null,
+      placeholder:
+          currencyPair != null
+              ? currencyPair.rangeText(showCurrency: false)
+              : t.exchange.pAmount,
+      trailing:
+          toCurrency != null
+              ? Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: Text(toCurrency.symbol),
+              )
+              : null,
       onChanged: (text) {
         ref.read(amountProvider.notifier).set(text);
       },
-      inputFormatters: [inputFormatter,],
+      inputFormatters: [inputFormatter],
     );
   }
 }
@@ -278,47 +309,51 @@ class _Summary extends ConsumerWidget with _Providers {
     ExchangeCurrencyPair? currencyPair;
     if (toCurrency != null && fromCurrency != null) {
       currencyPair = coins.firstWhere(
-        (e) => e.fromCurrency.symbol == fromCurrency.symbol && e.toCurrency.symbol == toCurrency.symbol,
+        (e) =>
+            e.fromCurrency.symbol == fromCurrency.symbol &&
+            e.toCurrency.symbol == toCurrency.symbol,
       );
     }
 
-    final receiveAmount = amount.isNotEmpty && toCurrency != null
-      ? '$amount ${toCurrency.symbol}'
-      : '--';
-    
-    final lossAmount = amount.isNotEmpty && fromCurrency != null && currencyPair != null
-      ? '${currencyPair.outAmountBase(amount)} ${fromCurrency.symbol}'
-      : '--';
+    final receiveAmount =
+        amount.isNotEmpty && toCurrency != null
+            ? '$amount ${toCurrency.symbol}'
+            : '--';
+
+    final lossAmount =
+        amount.isNotEmpty && fromCurrency != null && currencyPair != null
+            ? '${currencyPair.outAmountBase(amount)} ${fromCurrency.symbol}'
+            : '--';
 
     Widget child = Column(
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(t.common.summary, style: textTheme.bodyLarge,),
+        Text(t.common.summary, style: textTheme.bodyLarge),
         _SummaryTile(
-          isPrimary: false, 
-          title: '${t.exchange.receivedAmount}: ', 
-          subtitle: receiveAmount
+          isPrimary: false,
+          title: '${t.exchange.receivedAmount}: ',
+          subtitle: receiveAmount,
         ),
         _SummaryTile(
-          isPrimary: false, 
-          title: '${t.exchange.transferAmount}: ', 
-          subtitle: lossAmount
+          isPrimary: false,
+          title: '${t.exchange.transferAmount}: ',
+          subtitle: lossAmount,
         ),
         _SummaryTile(
-          isPrimary: false, 
-          title: '${t.exchange.rate}: ', 
+          isPrimary: false,
+          title: '${t.exchange.rate}: ',
           subtitle: currencyPair?.rateText ?? '--',
         ),
         // const _SummaryTile(
-        //   isPrimary: false, 
-        //   title: 'Fee: ', 
+        //   isPrimary: false,
+        //   title: 'Fee: ',
         //   subtitle: '--',
         // ),
         _SummaryTile(
-          isPrimary: true, 
-          title: '${t.exchange.debitAmount}: ', 
-          subtitle: lossAmount
+          isPrimary: true,
+          title: '${t.exchange.debitAmount}: ',
+          subtitle: lossAmount,
         ),
       ],
     );
@@ -343,12 +378,14 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     var state = ButtonState.disabled;
     final balance = switch (fromCurrency) {
       null => null,
-      _ => ref.watch(apiGetBalanceProvider(fromCurrency.symbol))
+      _ => ref.watch(apiGetBalanceProvider(fromCurrency.symbol)),
     };
 
     if (toCurrency != null && fromCurrency != null && amount.isNotEmpty) {
       final currencyPair = coins.firstWhere(
-        (e) => e.fromCurrency.symbol == fromCurrency.symbol && e.toCurrency.symbol == toCurrency.symbol,
+        (e) =>
+            e.fromCurrency.symbol == fromCurrency.symbol &&
+            e.toCurrency.symbol == toCurrency.symbol,
       );
       final balanceAmount = switch (balance) {
         AsyncData(:final value) => value,
@@ -360,39 +397,38 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         if (convertedAmount > convertedBalance) {
         } else if (Decimal.parse(amount) < currencyPair.range[0]) {
         } else if (Decimal.parse(amount) > currencyPair.range[1]) {
-        } else {   
-          state = ButtonState.enabled; 
+        } else {
+          state = ButtonState.enabled;
         }
       }
     }
 
     return StateButton(
-      label: t.common.confirm, 
+      label: t.common.confirm,
       state: state,
       onPressed: () {
         final currencyPair = coins.firstWhere(
-          (e) => e.fromCurrency.symbol == fromCurrency!.symbol && e.toCurrency.symbol == toCurrency!.symbol,
+          (e) =>
+              e.fromCurrency.symbol == fromCurrency!.symbol &&
+              e.toCurrency.symbol == toCurrency!.symbol,
         );
         final data = ExchangePreview(
-          inCoin: toCurrency!.symbol, 
-          inAmount: amount, 
-          outCoin: fromCurrency!.symbol, 
+          inCoin: toCurrency!.symbol,
+          inAmount: amount,
+          outCoin: fromCurrency!.symbol,
           outAmount: currencyPair.outAmountBase(amount).toString(),
           rate: currencyPair.rate.toString(),
           displayRate: currencyPair.rate.toString(),
           bizNo: currencyPair.bizNo,
         );
-        context.pushNamed(
-          AppRoute.exchangeConfirm.name,
-          extra: data
-        );
+        context.pushNamed(AppRoute.exchangeConfirm.name, extra: data);
       },
     );
   }
 }
 
 class _SummaryTile extends StatelessWidget {
-  const _SummaryTile({ 
+  const _SummaryTile({
     required this.isPrimary,
     required this.title,
     required this.subtitle,
@@ -403,23 +439,26 @@ class _SummaryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var textStyle = isPrimary 
-      ? Theme.of(context).textTheme.bodyMedium
-      : Theme.of(context).textTheme.bodySmall;
+    var textStyle =
+        isPrimary
+            ? Theme.of(context).textTheme.bodyMedium
+            : Theme.of(context).textTheme.bodySmall;
     textStyle = textStyle?.copyWith(
       color: isPrimary ? AppColors.primary : AppColors.grey8F,
     );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title, style: textStyle,),
-        Text(subtitle, style: textStyle,),
+        Text(title, style: textStyle),
+        Text(subtitle, style: textStyle),
       ],
     );
   }
 }
 
 mixin _Providers {
-  TextInputProvider get amountProvider => textInputProvider(TextInputClan.rechargePhoneNumber);
-  StringValueProvider get errorProvider => stringValueProvider(StringValueClan.exchangeError);
+  TextInputProvider get amountProvider =>
+      textInputProvider(TextInputClan.rechargePhoneNumber);
+  StringValueProvider get errorProvider =>
+      stringValueProvider(StringValueClan.exchangeError);
 }
