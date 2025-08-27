@@ -21,7 +21,7 @@
     "exchangeRate": "Exchange Rate",
     "fee": "Fee",
     "needToPay": "Payment Amount",
-    "notCompleted": "",
+    "notCompleted": "Payment is expected to be credited within 3 days; the actual time of credit shall prevail",
     "operator": "Operator",
     "orderedDate": "Order Time",
     "payee": "Payee",
