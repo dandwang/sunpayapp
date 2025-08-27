@@ -63,8 +63,11 @@ class ExchangeCurrencyPair {
 
   /// 兑入币种限额范围
   final List<Decimal> range;
-  String get rangeText {
-    return '${range[0]} ~ ${range[1]} ${toCurrency.symbol}';
+  String rangeText({ bool showCurrency = true, }) {
+    if (showCurrency) {
+      return '${range[0]} ~ ${range[1]} ${toCurrency.symbol}';
+    }
+    return '${range[0]} ~ ${range[1]}';
   }
 
   /// 汇率

@@ -230,9 +230,9 @@ class _AmountInput extends ConsumerWidget with _Providers {
       if (convertedAmount > balanceAmount) {
         ref.read(errorProvider.notifier).set(t.exchange.lessBalance);
       } else if (Decimal.parse(text) < currencyPair.range[0]) {
-        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${currencyPair.rangeText}');
+        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${currencyPair.rangeText()}');
       } else if (Decimal.parse(text) > currencyPair.range[1]) {
-        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${currencyPair.rangeText}');
+        ref.read(errorProvider.notifier).set('${t.exchange.limitAmount}: ${currencyPair.rangeText()}');
       } else {   
         ref.read(errorProvider.notifier).set(''); 
       }
@@ -247,7 +247,7 @@ class _AmountInput extends ConsumerWidget with _Providers {
       title: t.exchange.receivedAmount,
       errorText: error.isEmpty ? null : error,
       placeholder: currencyPair != null
-        ? currencyPair.rangeText
+        ? currencyPair.rangeText(showCurrency: false)
         : t.exchange.pAmount,
       trailing: toCurrency != null
         ? Padding(
