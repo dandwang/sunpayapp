@@ -174,7 +174,6 @@ class _InputTextState extends ConsumerState<InputText> {
           if (widget.updateInputProviderOnChanged) {
             ref.read(widget.inputProvider.notifier).set(value);
           }
-          setState(() {});
         },
         onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
         obscureText: widget.obscureText,
@@ -188,9 +187,7 @@ class _InputTextState extends ConsumerState<InputText> {
 
   void _setText(String text) {
     ref.read(widget.inputProvider.notifier).set(text);
-    setState(() {
-      _textEditingController.text = text;
-    });
+    _textEditingController.text = text;
   }
 }
 
