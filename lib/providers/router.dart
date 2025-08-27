@@ -64,6 +64,7 @@ import '../pages/web.dart';
 import '../pages/col_phone_bill.dart';
 import '../pages/col_water_bill.dart';
 import '../pages/col_elec_bill.dart';
+import '../pages/splash_screen.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/dialogs.dart';
@@ -93,11 +94,19 @@ GoRouter router(Ref ref) {
   // NOTE: use ref.read here instead of ref.watch
   // because we need the state only on app launching
   final accessToken = ref.read(accessTokenProvider);
+  final rootRoutePath = accessToken == null ? '/' : '/${AppRoute.home.name}';
   return GoRouter(
     // debugLogDiagnostics: kDebugMode,
     navigatorKey: rootNavigatorKey,
-    initialLocation: accessToken == null ? '/' : '/${AppRoute.home.name}',
+    initialLocation: '/${AppRoute.splashScreen.name}',
     routes: [
+      GoRoute(
+        name: AppRoute.splashScreen.name,
+        path: '/${AppRoute.splashScreen.name}',
+        builder: (context, state) {
+          return SplashScreenPage(rootRoutePath: rootRoutePath);
+        },
+      ),
       _signRoute,
       GoRoute(
         name: AppRoute.pinCodeVerify.name,

@@ -54,6 +54,7 @@ enum AppRoute {
   thunesPayment,
   thunesContactList,
   thunesOrderList,
+  splashScreen,
 }
 
 enum AppRoutePathParameter {
