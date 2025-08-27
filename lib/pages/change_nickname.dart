@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/me.dart';
-import '../providers/values.dart';
 import '../utils/overlays.dart';
 import '../widgets/inputs.dart';
 import '../widgets/wrappers.dart';
@@ -16,7 +16,7 @@ class ChangeNicknamePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
-    final nicknameProvider = inputProvider(InputClan.changeNickname);
+    final nicknameProvider = textInputProvider(TextInputClan.changeNickname);
     final nickname = ref.watch(nicknameProvider);
     return Scaffold(
       appBar: AppBar(
@@ -43,7 +43,7 @@ class ChangeNicknamePage extends ConsumerWidget {
           children: [
             BoxWrapper(
               margin: const EdgeInsets.all(16),
-              child: InputText(
+              child: AppTextInput(
                 inputProvider: nicknameProvider,
                 initialText: me?.nickname,
                 inputFormatters: [LengthLimitingTextInputFormatter(100)],

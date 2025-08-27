@@ -6,45 +6,6 @@ import '../utils/logger.dart';
 
 part 'values.g.dart';
 
-enum InputClan {
-  general,
-  signupPhoneNumber,
-  verificationCode,
-  loginPhoneNumber,
-  loginPassword,
-  invitationCode,
-  name,
-  password,
-  confirmPassword,
-  setPinCodeFirst,
-  setPinCodeAgain,
-  forgotPasswordPhoneNumber,
-  countryCode,
-  changeNickname,
-  remark,
-  pinCode,
-  exchange,
-  rechargePhoneNumber,
-  verifyPhoneNumber,
-  verifyOldPhoneNumber,
-  verifyNewPhoneNumber,
-  changePassword,
-  changePinCode,
-  wwps,
-  wwpsAmount,
-  thunesPayeeFirstName,
-  thunesPayeeLastName,
-  thunesPayeeCreditCardNumber,
-  thunesPayeeIdCardNumber,
-  thunesPayerFirstName,
-  thunesPayerLastName,
-  thunesPayerCity,
-  thunesPayerAddress,
-  thunesPayerIdCardNumber,
-  thunesWithdrawAmount,
-  thunesSearchCountry,
-}
-
 enum StringValueClan {
   general,
   setPincodeError,
@@ -73,19 +34,6 @@ enum StringValueClan {
   thunesSelectedCountryCode,
   thunesSelectedWithdrawWayId,
   thunesPayerNationalityCode,
-}
-
-enum TextResetClan {
-  huioneTransferAmount,
-  thunesPayeeFirstName,
-  thunesPayeeLastName,
-  thunesPayeeIdCardNumber,
-  thunesPayeeCreditCardNumber,
-  thunesPayerFirstName,
-  thunesPayerLastName,
-  thunesPayerIdCardNumber,
-  thunesPayerCity,
-  thunesPayerAddress,
 }
 
 enum IntValueClan { general, cardType, refreshHome }
@@ -118,18 +66,6 @@ enum BoolValueClan {
   thunesSaveToRecentContacts,
 }
 
-@riverpod
-class Input extends _$Input {
-  @override
-  String build(InputClan clan) {
-    logRef(ref, 'InputProvider $clan');
-    return '';
-  }
-
-  void set(String value) {
-    state = value;
-  }
-}
 
 @riverpod
 class StringValue extends _$StringValue {
@@ -165,23 +101,6 @@ class NullableStringValue extends _$NullableStringValue {
 
   void set(String? value) {
     state = value;
-  }
-}
-
-@riverpod
-class TextReset extends _$TextReset {
-  @override
-  String build(TextResetClan clan) {
-    return '';
-  }
-
-  void set(String value) {
-    state = value;
-  }
-
-  @override
-  bool updateShouldNotify(String previous, String next) {
-    return true;
   }
 }
 

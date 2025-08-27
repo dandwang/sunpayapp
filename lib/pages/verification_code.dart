@@ -7,6 +7,7 @@ import 'package:quiver/async.dart';
 import '../common/extensions/duration.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -16,7 +17,7 @@ import '../widgets/sms_verify.dart';
 import '../widgets/views.dart';
 
 mixin _Providers {
-  InputProvider get codeProvider => inputProvider(InputClan.verificationCode);
+  TextInputProvider get codeProvider => textInputProvider(TextInputClan.verificationCode);
   BoolValueProvider get loadingProvider =>
       boolValueProvider(BoolValueClan.setNameLoading);
 }

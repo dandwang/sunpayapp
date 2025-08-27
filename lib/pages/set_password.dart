@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../extensions/sign_mixin.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -13,9 +14,9 @@ import '../widgets/buttons.dart';
 import '../widgets/views.dart';
 
 mixin _Providers {
-  InputProvider get passwordProvider => inputProvider(InputClan.password);
-  InputProvider get confirmPasswordProvider =>
-      inputProvider(InputClan.confirmPassword);
+  TextInputProvider get passwordProvider => textInputProvider(TextInputClan.password);
+  TextInputProvider get confirmPasswordProvider =>
+      textInputProvider(TextInputClan.confirmPassword);
   BoolValueProvider get visibleProvider =>
       boolValueProvider(BoolValueClan.setPasswordVisible);
   BoolValueProvider get confirmVisibleProvider =>

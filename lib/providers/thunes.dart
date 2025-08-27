@@ -5,67 +5,68 @@ import '../extensions/map.dart';
 import '../models/thunes.dart';
 import 'apis.dart';
 import 'date_times.dart';
+import 'inputs.dart';
 import 'values.dart';
 
 part 'thunes.g.dart';
 
 // PAYEE
 // first name
-final thunesPayeeFirstNameProvider = inputProvider(
-  InputClan.thunesPayeeFirstName,
+final thunesPayeeFirstNameProvider = textInputProvider(
+  TextInputClan.thunesPayeeFirstName,
 );
 final thunesPayeeFirstNameResetProvider = textResetProvider(
   TextResetClan.thunesPayeeFirstName,
 );
 // last name
-final thunesPayeeLastNameProvider = inputProvider(
-  InputClan.thunesPayeeLastName,
+final thunesPayeeLastNameProvider = textInputProvider(
+  TextInputClan.thunesPayeeLastName,
 );
 final thunesPayeeLastNameResetProvider = textResetProvider(
   TextResetClan.thunesPayeeLastName,
 );
 // id card number
-final thunesPayeeIdCardNumberProvider = inputProvider(
-  InputClan.thunesPayeeIdCardNumber,
+final thunesPayeeIdCardNumberProvider = textInputProvider(
+  TextInputClan.thunesPayeeIdCardNumber,
 );
 final thunesPayeeIdCardNumberResetProvider = textResetProvider(
   TextResetClan.thunesPayeeIdCardNumber,
 );
 // credit card number
-final thunesPayeeCreditCardNumberProvider = inputProvider(
-  InputClan.thunesPayeeCreditCardNumber,
+final thunesPayeeCreditCardNumberProvider = textInputProvider(
+  TextInputClan.thunesPayeeCreditCardNumber,
 );
 final thunesPayeeCreditCardNumberResetProvider = textResetProvider(
   TextResetClan.thunesPayeeCreditCardNumber,
 );
 // PAYER
 // first name
-final thunesPayerFirstNameProvider = inputProvider(
-  InputClan.thunesPayerFirstName,
+final thunesPayerFirstNameProvider = textInputProvider(
+  TextInputClan.thunesPayerFirstName,
 );
 final thunesPayerFirstNameResetProvider = textResetProvider(
   TextResetClan.thunesPayerFirstName,
 );
 // last name
-final thunesPayerLastNameProvider = inputProvider(
-  InputClan.thunesPayerLastName,
+final thunesPayerLastNameProvider = textInputProvider(
+  TextInputClan.thunesPayerLastName,
 );
 final thunesPayerLastNameResetProvider = textResetProvider(
   TextResetClan.thunesPayerLastName,
 );
 // city
-final thunesPayerCityProvider = inputProvider(InputClan.thunesPayerCity);
+final thunesPayerCityProvider = textInputProvider(TextInputClan.thunesPayerCity);
 final thunesPayerCityResetProvider = textResetProvider(
   TextResetClan.thunesPayerCity,
 );
 // address
-final thunesPayerAddressProvider = inputProvider(InputClan.thunesPayerAddress);
+final thunesPayerAddressProvider = textInputProvider(TextInputClan.thunesPayerAddress);
 final thunesPayerAddressResetProvider = textResetProvider(
   TextResetClan.thunesPayerAddress,
 );
 // id card number
-final thunesPayerIdCardNumberProvider = inputProvider(
-  InputClan.thunesPayerIdCardNumber,
+final thunesPayerIdCardNumberProvider = textInputProvider(
+  TextInputClan.thunesPayerIdCardNumber,
 );
 final thunesPayerIdCardNumberResetProvider = textResetProvider(
   TextResetClan.thunesPayerIdCardNumber,
@@ -82,8 +83,8 @@ final thunesPayerBirthdayProvider = appDateTimeProvider(
 final thunesSaveToRecentContactsProvider = boolValueProvider(
   BoolValueClan.thunesSaveToRecentContacts,
 );
-final thunesWithdrawAmountProvider = inputProvider(
-  InputClan.thunesWithdrawAmount,
+final thunesWithdrawAmountProvider = textInputProvider(
+  TextInputClan.thunesWithdrawAmount,
 );
 final thunesSelectedCurrencyCodeProvider = stringValueProvider(
   StringValueClan.thunesSelectedCurrencyCode,

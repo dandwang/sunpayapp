@@ -12,6 +12,7 @@ import '../pages/payment_process.dart';
 import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
 import '../providers/cost_of_living.dart';
+import '../providers/inputs.dart';
 import '../providers/pay_crypto.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
@@ -503,11 +504,11 @@ class _SummaryTile extends StatelessWidget {
 }
 
 mixin _Providers {
-  InputProvider get billNoProvider => inputProvider(InputClan.wwps);
-  InputProvider get amountProvider => inputProvider(InputClan.wwpsAmount);
+  TextInputProvider get billNoProvider => textInputProvider(TextInputClan.wwps);
+  TextInputProvider get amountProvider => textInputProvider(TextInputClan.wwpsAmount);
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.rechargeError);
-  InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
+  TextInputProvider get favoriteRemarkProvider => textInputProvider(TextInputClan.remark);
   BoolValueProvider get isFavoriteProvider =>
       boolValueProvider(BoolValueClan.addFavorite);
   BoolValueProvider get loadingProvider =>

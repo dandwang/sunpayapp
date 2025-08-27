@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
-import '../providers/values.dart';
+import '../providers/inputs.dart';
 import '../utils/colors.dart';
 import '../widgets/views.dart';
 
@@ -90,7 +90,7 @@ class _SearchBar extends ConsumerWidget {
       ),
       placeholder: t.common.search,
       onChanged: (text) {
-        ref.read(inputProvider(InputClan.countryCode).notifier).set(text);
+        ref.read(textInputProvider(TextInputClan.countryCode).notifier).set(text);
       },
     );
   }
@@ -133,7 +133,7 @@ class _Countries extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final keyword = ref.watch(inputProvider(InputClan.countryCode));
+    final keyword = ref.watch(textInputProvider(TextInputClan.countryCode));
     final filters = countries.where(
       (e) => e.code.contains(keyword) || e.name.contains(keyword)
     ).toList();

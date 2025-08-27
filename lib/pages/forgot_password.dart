@@ -8,6 +8,7 @@ import '../pages/pin_code_verify.dart';
 import '../pages/set_password.dart';
 import '../pages/verification_code.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -18,7 +19,7 @@ import '../widgets/views.dart';
 
 mixin _Providers {
   StringValueProvider get telCodeProvider => stringValueProvider(StringValueClan.countryCode);
-  InputProvider get telNoProvider => inputProvider(InputClan.forgotPasswordPhoneNumber);
+  TextInputProvider get telNoProvider => textInputProvider(TextInputClan.forgotPasswordPhoneNumber);
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.forgotPasswordLoading);
 }
 

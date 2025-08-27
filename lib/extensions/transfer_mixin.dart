@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
 import '../models/transfer.dart';
+import '../providers/inputs.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
@@ -29,8 +30,8 @@ mixin TransferMixin {
   SelectedLantonPayCoinProvider lantonPayCoinProvider(String? value) => selectedLantonPayCoinProvider(coin: value);
   SelectedBakongCoinProvider bakongCoinProvider(String? value) => selectedBakongCoinProvider(value);
   StringValueProvider get feeProvider => stringValueProvider(StringValueClan.transferFees);
-  InputProvider get remarkProvider => inputProvider(InputClan.remark);
-  InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
+  TextInputProvider get remarkProvider => textInputProvider(TextInputClan.remark);
+  TextInputProvider get favoriteRemarkProvider => textInputProvider(TextInputClan.remark);
   BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.transferLoading);
 

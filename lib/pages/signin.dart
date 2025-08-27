@@ -12,6 +12,7 @@ import '../pages/set_pin_code.dart';
 import '../pages/verification_code.dart';
 import '../providers/access_token.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
@@ -24,10 +25,10 @@ import '../widgets/views.dart';
 mixin _Providers {
   StringValueProvider get telCodeProvider =>
       stringValueProvider(StringValueClan.countryCode);
-  InputProvider get telNoProvider => inputProvider(InputClan.loginPhoneNumber);
+  TextInputProvider get telNoProvider => textInputProvider(TextInputClan.loginPhoneNumber);
   BoolValueProvider get showPasswordProvider =>
       boolValueProvider(BoolValueClan.signinShowPassword);
-  InputProvider get passwordProvider => inputProvider(InputClan.loginPassword);
+  TextInputProvider get passwordProvider => textInputProvider(TextInputClan.loginPassword);
   BoolValueProvider get passwordVisible =>
       boolValueProvider(BoolValueClan.signinPasswordVisible);
   BoolValueProvider get loadingProvider =>

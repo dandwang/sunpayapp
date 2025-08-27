@@ -5,11 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../i18n/strings.g.dart';
 import '../models/thunes.dart';
 import '../providers/apis.dart';
-import '../providers/values.dart';
+import '../providers/inputs.dart';
 import '../utils/colors.dart';
 import '../widgets/views.dart';
 
-final _searchProvider = inputProvider(InputClan.thunesSearchCountry);
+final _searchProvider = textInputProvider(TextInputClan.thunesSearchCountry);
 
 Future<ThunesCountry?> showThunesCountryPicker({
   required BuildContext context,

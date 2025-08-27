@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
@@ -46,13 +47,13 @@ enum VerifyPhoneNumberReason {
     VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => true,
   };
 
-  InputProvider get phoneNumberProvider => switch (this) {
+  TextInputProvider get phoneNumberProvider => switch (this) {
     VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber =>
-      inputProvider(InputClan.verifyOldPhoneNumber),
+      textInputProvider(TextInputClan.verifyOldPhoneNumber),
     VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber =>
-      inputProvider(InputClan.verifyNewPhoneNumber),
-    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => inputProvider(
-      InputClan.verifyPhoneNumber,
+      textInputProvider(TextInputClan.verifyNewPhoneNumber),
+    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => textInputProvider(
+      TextInputClan.verifyPhoneNumber,
     ),
   };
 

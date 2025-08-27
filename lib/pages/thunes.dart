@@ -278,7 +278,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
                   label: _label(t.thunes.lastName),
                   borderRadius: _borderRadius,
                   borderColor: _borderColor,
-                  child: InputText(
+                  child: AppTextInput(
                     inputProvider: thunesPayeeLastNameProvider,
                     resetProvider: thunesPayeeLastNameResetProvider,
                     hintText: t.thunes.hint.name,
@@ -301,7 +301,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             label: _label(t.thunes.firstName),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(
+            child: AppTextInput(
               inputProvider: thunesPayeeFirstNameProvider,
               resetProvider: thunesPayeeFirstNameResetProvider,
               hintText: t.thunes.hint.name,
@@ -315,7 +315,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             label: _label(t.thunes.idCardNumber),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(
+            child: AppTextInput(
               inputProvider: thunesPayeeIdCardNumberProvider,
               resetProvider: thunesPayeeIdCardNumberResetProvider,
               hintText: t.thunes.hint.input,
@@ -328,7 +328,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             label: _label(t.thunes.creditCardNumber),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(
+            child: AppTextInput(
               inputProvider: thunesPayeeCreditCardNumberProvider,
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
               hintText: t.thunes.hint.input,
@@ -408,7 +408,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             label: _label(t.thunes.lastName),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(
+            child: AppTextInput(
               inputProvider: thunesPayerLastNameProvider,
               resetProvider: thunesPayerLastNameResetProvider,
               hintText: t.thunes.hint.name,
@@ -422,7 +422,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             label: _label(t.thunes.firstName),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(
+            child: AppTextInput(
               inputProvider: thunesPayerFirstNameProvider,
               resetProvider: thunesPayerFirstNameResetProvider,
               hintText: t.thunes.hint.name,
@@ -436,7 +436,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             label: _label(t.thunes.city),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(
+            child: AppTextInput(
               inputProvider: thunesPayerCityProvider,
               resetProvider: thunesPayerCityResetProvider,
               hintText: t.thunes.hint.city,
@@ -449,7 +449,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             label: _label(t.thunes.address),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(
+            child: AppTextInput(
               inputProvider: thunesPayerAddressProvider,
               resetProvider: thunesPayerAddressResetProvider,
               hintText: t.thunes.hint.address,
@@ -491,7 +491,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             label: _label(t.thunes.idCardNumber),
             borderRadius: _borderRadius,
             borderColor: _borderColor,
-            child: InputText(
+            child: AppTextInput(
               inputProvider: thunesPayerIdCardNumberProvider,
               resetProvider: thunesPayerIdCardNumberResetProvider,
               hintText: t.thunes.hint.input,

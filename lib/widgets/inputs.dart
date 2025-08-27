@@ -5,16 +5,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../pages/country_picker.dart';
+import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import 'text.dart';
 import 'wrappers.dart';
 
-class InputText extends ConsumerStatefulWidget {
+class AppTextInput extends ConsumerStatefulWidget {
   final String? id;
 
   /// NOTE: inputProvider should be watched before passed to InputWidget
-  final InputProvider inputProvider;
+  final TextInputProvider inputProvider;
 
   /// reset the state of inputProvider when resetProvider changes
   final TextResetProvider? resetProvider;
@@ -51,7 +52,7 @@ class InputText extends ConsumerStatefulWidget {
   final TextStyle? style;
   final TextStyle? hintStyle;
 
-  const InputText({
+  const AppTextInput({
     super.key,
     this.id,
     required this.inputProvider,
@@ -86,7 +87,7 @@ class InputText extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _InputTextState();
 }
 
-class _InputTextState extends ConsumerState<InputText> {
+class _InputTextState extends ConsumerState<AppTextInput> {
   late final TextEditingController _textEditingController;
   final _scrollController = ScrollController();
 
@@ -193,7 +194,7 @@ class _InputTextState extends ConsumerState<InputText> {
 
 class InputPhoneNumber extends ConsumerWidget {
   final StringValueProvider countryCodeProvider;
-  final InputProvider phoneNumberProvider;
+  final TextInputProvider phoneNumberProvider;
   final String initialPhoneNumber;
   final bool readOnly;
   const InputPhoneNumber({
@@ -243,7 +244,7 @@ class InputPhoneNumber extends ConsumerWidget {
           const SizedBox(width: 4),
           Container(color: AppColors.text, width: 1, height: 20),
           Expanded(
-            child: InputText(
+            child: AppTextInput(
               inputProvider: phoneNumberProvider,
               initialText: initialPhoneNumber,
               isDense: true,

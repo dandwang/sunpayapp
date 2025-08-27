@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../providers/values.dart';
+import '../providers/inputs.dart';
 import '../utils/colors.dart';
 import '../widgets/cupertino_keyboard.dart';
 
@@ -61,7 +61,7 @@ class _Inputs extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final codeProvider = inputProvider(InputClan.pinCode);
+    final codeProvider = textInputProvider(TextInputClan.pinCode);
     ref.listen(codeProvider, (_, code) {
       if (code.length == count) {
         onSubmitted(code);
@@ -93,7 +93,7 @@ class _Keyboard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final codeProvider = inputProvider(InputClan.pinCode);
+    final codeProvider = textInputProvider(TextInputClan.pinCode);
     return CupertinoNumberKeyboard2(
       onInput: (char) {
         if (locked) {

@@ -100,7 +100,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                   children: [
                     Image.asset('assets/flag_cn.png'),
                     Expanded(
-                      child: InputText(
+                      child: AppTextInput(
                         inputProvider: thunesWithdrawAmountProvider,
                         inputFormatters: [
                           digitsLimitedDecimalTextInputFormatter(10, withdrawConfig?.importScale ?? 2),

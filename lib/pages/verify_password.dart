@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
-import '../providers/values.dart';
+import '../providers/inputs.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
@@ -26,12 +26,12 @@ enum VerifyPasswordReason {
     VerifyPasswordReason.changePinCode => t.pin.change,
   };
 
-  InputProvider get passwordProvider => switch (this) {
-    VerifyPasswordReason.changePassword => inputProvider(
-      InputClan.changePassword,
+  TextInputProvider get passwordProvider => switch (this) {
+    VerifyPasswordReason.changePassword => textInputProvider(
+      TextInputClan.changePassword,
     ),
-    VerifyPasswordReason.changePinCode => inputProvider(
-      InputClan.changePinCode,
+    VerifyPasswordReason.changePinCode => textInputProvider(
+      TextInputClan.changePinCode,
     ),
   };
 }
@@ -88,7 +88,7 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
                   return Row(
                     children: [
                       Expanded(
-                        child: InputText(
+                        child: AppTextInput(
                           inputProvider: widget.reason.passwordProvider,
                           isDense: true,
                           obscureText: !showPlainPassword,

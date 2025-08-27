@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../extensions/sign_mixin.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
@@ -12,10 +13,10 @@ import '../widgets/buttons.dart';
 import '../widgets/views.dart';
 
 mixin _Providers {
-  InputProvider get nameProvider => inputProvider(InputClan.name);
+  TextInputProvider get nameProvider => textInputProvider(TextInputClan.name);
   StringValueProvider get nameErrorProvider =>
       stringValueProvider(StringValueClan.nameError);
-  InputProvider get passwordProvider => inputProvider(InputClan.password);
+  TextInputProvider get passwordProvider => textInputProvider(TextInputClan.password);
   StringValueProvider get passwordErrorProvider =>
       stringValueProvider(StringValueClan.passwordError);
   BoolValueProvider get visibleProvider =>

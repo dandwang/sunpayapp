@@ -10,6 +10,7 @@ import '../i18n/strings.g.dart';
 import '../models/exchange.dart';
 import '../providers/apis.dart';
 import '../providers/exchange.dart';
+import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
@@ -419,6 +420,6 @@ class _SummaryTile extends StatelessWidget {
 }
 
 mixin _Providers {
-  InputProvider get amountProvider => inputProvider(InputClan.rechargePhoneNumber);
+  TextInputProvider get amountProvider => textInputProvider(TextInputClan.rechargePhoneNumber);
   StringValueProvider get errorProvider => stringValueProvider(StringValueClan.exchangeError);
 }

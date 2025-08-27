@@ -9,6 +9,7 @@ import '../i18n/strings.g.dart';
 import '../models/transfer.dart';
 import '../pages/customer_service.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/pin_code_auth_type.dart';
 import '../providers/shared_preferences.dart';
 import '../providers/values.dart';
@@ -220,7 +221,7 @@ class OtcPinCodeContentView extends PinCodeContentView {
 }
 
 mixin _Providers {
-  InputProvider get codeProvider => inputProvider(InputClan.pinCode);
+  TextInputProvider get codeProvider => textInputProvider(TextInputClan.pinCode);
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.pinCodeError);
   BoolValueProvider get loadingProvider =>
@@ -367,7 +368,7 @@ class _Inputs extends ConsumerWidget with _Providers {
     } catch (e) {
       ref.read(errorProvider.notifier).set(e.errorMessage ?? t.error.common.network);
       ref.read(loadingProvider.notifier).set(false);
-      ref.read(inputProvider(InputClan.pinCode).notifier).set('');
+      ref.read(textInputProvider(TextInputClan.pinCode).notifier).set('');
     }
   }
 

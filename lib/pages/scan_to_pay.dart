@@ -12,6 +12,7 @@ import '../models/payee.dart';
 import '../models/transfer.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/me.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
@@ -39,7 +40,7 @@ class ScanToPayPage extends ConsumerStatefulWidget {
 mixin _Providers {
   StringValueProvider get amountProvider =>
       stringValueProvider(StringValueClan.scanQrcodeAmount);
-  InputProvider get remarkProvider => inputProvider(InputClan.remark);
+  TextInputProvider get remarkProvider => textInputProvider(TextInputClan.remark);
 }
 
 class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
@@ -190,7 +191,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
             ),
           ),
           const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16)),
-          InputText(
+          AppTextInput(
             inputProvider: remarkProvider,
             isDense: true,
             prefixIcon: Row(

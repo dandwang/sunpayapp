@@ -10,6 +10,7 @@ import '../models/cost_of_living.dart';
 import '../pages/payment_process.dart';
 import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/me.dart';
 import '../providers/pay_crypto.dart';
 import '../providers/cost_of_living.dart';
@@ -471,11 +472,11 @@ class _SummaryTile extends StatelessWidget {
 }
 
 mixin _Providers {
-  InputProvider get telNoProvider =>
-      inputProvider(InputClan.rechargePhoneNumber);
+  TextInputProvider get telNoProvider =>
+      textInputProvider(TextInputClan.rechargePhoneNumber);
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.rechargeError);
-  InputProvider get favoriteRemarkProvider => inputProvider(InputClan.remark);
+  TextInputProvider get favoriteRemarkProvider => textInputProvider(TextInputClan.remark);
   BoolValueProvider get isFavoriteProvider =>
       boolValueProvider(BoolValueClan.addFavorite);
   BoolValueProvider get loadingProvider =>

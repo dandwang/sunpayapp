@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -14,10 +15,10 @@ import '../widgets/cupertino_keyboard.dart';
 mixin _Providers {
   BoolValueProvider get isSecondInputProvider =>
       boolValueProvider(BoolValueClan.setPinCodeFirst);
-  InputProvider get firstInputProvider =>
-      inputProvider(InputClan.setPinCodeFirst);
-  InputProvider get secondInputProvider =>
-      inputProvider(InputClan.setPinCodeAgain);
+  TextInputProvider get firstInputProvider =>
+      textInputProvider(TextInputClan.setPinCodeFirst);
+  TextInputProvider get secondInputProvider =>
+      textInputProvider(TextInputClan.setPinCodeAgain);
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.setPincodeError);
   BoolValueProvider get loadingProvider =>

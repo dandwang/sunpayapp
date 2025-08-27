@@ -4,8 +4,8 @@ import 'package:flutter_svg/svg.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
+import '../providers/inputs.dart';
 import '../providers/me.dart';
-import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
@@ -62,7 +62,7 @@ class SetPasswordPage extends ConsumerWidget {
                   return Row(
                     children: [
                       Expanded(
-                        child: InputText(
+                        child: AppTextInput(
                           inputProvider: _passwordProvider,
                           isDense: _isDense,
                           obscureText: !showPlainPassword,
@@ -95,7 +95,7 @@ class SetPasswordPage extends ConsumerWidget {
                   return Row(
                     children: [
                       Expanded(
-                        child: InputText(
+                        child: AppTextInput(
                           inputProvider: _confirmedPasswordProvider,
                           isDense: _isDense,
                           obscureText: !showPlainPassword,
@@ -171,7 +171,7 @@ class SetPasswordPage extends ConsumerWidget {
     }
   }
 
-  InputProvider get _passwordProvider => inputProvider(InputClan.password);
-  InputProvider get _confirmedPasswordProvider =>
-      inputProvider(InputClan.confirmPassword);
+  TextInputProvider get _passwordProvider => textInputProvider(TextInputClan.password);
+  TextInputProvider get _confirmedPasswordProvider =>
+      textInputProvider(TextInputClan.confirmPassword);
 }
