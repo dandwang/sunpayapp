@@ -440,7 +440,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               );
               return result;
             } catch (e) {
-              showErrorToast(e);
+              if (ref.context.mounted) {
+                showErrorToast(e);
+              }
               return ColBillResult.failed(orderId, PaymentType.elecBill);
             }
           },

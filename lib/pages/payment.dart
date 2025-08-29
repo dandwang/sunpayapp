@@ -143,7 +143,9 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
             amount: widget.amount,
           );
         } catch (e) {
-          showErrorToast(e);
+          if (ref.context.mounted) {
+            showErrorToast(e);
+          }
           return OtcPaymentResult(
             orderId: widget.orderId,
             status: PaymentStatus.failed,

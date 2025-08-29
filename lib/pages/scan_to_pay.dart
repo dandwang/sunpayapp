@@ -341,7 +341,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
                 );
                 return result;
               } catch (e) {
-                showErrorToast(e);
+                if (ref.context.mounted) {
+                  showErrorToast(e);
+                }
                 return ScanToPayResult.failed(order?.bakongNo ?? account);
               }
             },

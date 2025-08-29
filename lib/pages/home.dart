@@ -21,6 +21,7 @@ import '../widgets/text.dart';
 import 'customer_service.dart';
 import 'kyc.dart';
 import 'pin_code_verify.dart';
+import '../models/assets.dart';
 
 /// 蓝通
 class HomePage extends ConsumerWidget {
@@ -85,12 +86,39 @@ class _Logo extends ConsumerWidget {
 class _AssetWithBakongQrCode extends ConsumerWidget {
   const _AssetWithBakongQrCode();
 
+  Widget buildAssetTextLabel(AssetsInfo? assetsInfo, bool visible, bool loading) {
+    Widget textLabel = AppText(
+      visible ? '\$${assetsInfo?.totalBalance ?? "--"}' : '******',
+      color: Colors.white,
+      fontSize: 24,
+      weight: AppFontWeight.semiBold,
+    );
+    if (loading) {
+      textLabel = Row(
+        spacing: 5,
+        children: [
+          textLabel,
+          CircularProgressIndicator(
+            strokeWidth: 1,
+            constraints: BoxConstraints.tight(const Size(10, 10)),
+          ),
+        ],
+      );
+    }
+    return textLabel;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
     final assetVisibleProvider = boolValueProvider(BoolValueClan.assetVisible);
     final assetVisible = ref.watch(assetVisibleProvider);
-    final assetsInfo = ref.watch(apiGetAssetsInfoProvider).valueOrNull;
+    final assetsInfo = ref.watch(apiGetAssetsInfoProvider);
+    final assetsTextLabel = switch (assetsInfo) {
+      AsyncValue(isLoading: true, :final value) => buildAssetTextLabel(value, assetVisible, true),
+      AsyncValue(:final value) => buildAssetTextLabel(value, assetVisible, false),
+    };
+
     final assetView = Container(
       height: 172,
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -198,14 +226,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  AppText(
-                    assetVisible
-                        ? '\$${assetsInfo?.totalBalance ?? "--"}'
-                        : '******',
-                    color: Colors.white,
-                    fontSize: 24,
-                    weight: AppFontWeight.semiBold,
-                  ),
+                  assetsTextLabel,
                 ],
               ),
             ],

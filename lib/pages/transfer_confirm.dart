@@ -246,7 +246,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             final result = await ref.read(getTransferOrderProvider(order['transferCode']).future);
             return result;
           } catch (e) {
-            showErrorToast(e);
+            if (ref.context.mounted) {
+              showErrorToast(e);
+            }
             return TransferPaymentResult.failed(orderId ?? data.user.id);
           }
         }
@@ -301,14 +303,18 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             final result = await ref.read(getTransferOrderProvider(order['bakongNo']).future);
             return result;
           } catch (e) {
-            showErrorToast(e);
+            if (ref.context.mounted) {
+              showErrorToast(e);
+            }
             return TransferPaymentResult.failed(orderId ?? data.user.id);
           }
         }
       );
     } catch (e) {
-      showErrorToast(e);
-      ref.read(loadingProvider.notifier).set(false);
+      if (ref.context.mounted) {
+        showErrorToast(e);
+        ref.read(loadingProvider.notifier).set(false);
+      }
     }
   }
 

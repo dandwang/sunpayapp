@@ -147,7 +147,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             final detail = await ref.read(getExchangeOrderProvider(order['bizNo']).future);
             return detail;
           } catch (e) {
-            showErrorToast('$e');
+            if (ref.context.mounted) {
+              showErrorToast(e);
+            }
             return ExchangePaymentResult.failed(orderId ?? hintText);
           }
         }

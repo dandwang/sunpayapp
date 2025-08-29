@@ -254,7 +254,9 @@ class ThunesPaymentPage extends ConsumerWidget {
                           rate: order.calculateRate,
                         );
                       } catch (e) {
-                        showErrorToast(e);
+                        if (ref.context.mounted) {
+                          showErrorToast(e);
+                        }
                         return ThunesTransferResult.failed(order.id);
                       }
                     },
