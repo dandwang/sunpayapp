@@ -1,3 +1,4 @@
+import 'package:lanton/providers/me.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/thunes.dart';
@@ -74,10 +75,10 @@ class StringValue extends _$StringValue {
   String build(StringValueClan clan) {
     logRef(ref, 'StringValueProvider $clan');
     return switch (clan) {
-      StringValueClan.countryCode ||
+      StringValueClan.countryCode => '855',
       StringValueClan.countryCodeOnVerifyPhoneNumber ||
       StringValueClan.countryCodeOnVerifyOldPhoneNumber ||
-      StringValueClan.countryCodeOnVerifyNewPhoneNumber => '855',
+      StringValueClan.countryCodeOnVerifyNewPhoneNumber => ref.read(meProvider).valueOrNull?.countryCode ?? '855',
       StringValueClan.thunesSelectedCurrencyCode => 'CNY',
       StringValueClan.thunesSelectedCountryCode => ThunesCountry.china.countryCode,
       StringValueClan.thunesPayerNationalityCode => ThunesCountry.china.countryCode,
