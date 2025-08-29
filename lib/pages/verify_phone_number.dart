@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/widgets/sms_verify.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
@@ -134,6 +135,14 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                     phoneNumber,
                   );
                   if (!passed) return;
+                }
+                final canNext = await startSMSVerify(
+                  context,
+                  telNo: phoneNumber,
+                  telCode: countryCode,
+                );
+                if (canNext != true) {
+                  return;
                 }
                 final verificationCode = await showVerificationCodePage(
                   context,
