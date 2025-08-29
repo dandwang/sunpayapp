@@ -110,8 +110,10 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
       );
       ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
     } catch (e) {
-      EasyLoading.showToast('$e');
-      ref.read(loadingProvider.notifier).set(false);
+      if (ref.context.mounted) {
+        EasyLoading.showToast('$e');
+        ref.read(loadingProvider.notifier).set(false);
+      }
     }
   }
 

@@ -51,7 +51,9 @@ class _PaymentInProcessPageState extends State<PaymentInProcessPage> {
 
   asyncRun() async {
     final result = await widget.asyncPayment();
-    context.goNamed(AppRoute.paymentResult.name, extra: result);
+    if (mounted) {
+      context.goNamed(AppRoute.paymentResult.name, extra: result);
+    }
   }
 
   @override

@@ -366,9 +366,11 @@ class _Inputs extends ConsumerWidget with _Providers {
         Navigator.of(ref.context, rootNavigator: true).pop(code);
       }
     } catch (e) {
-      ref.read(errorProvider.notifier).set(e.errorMessage ?? t.error.common.network);
-      ref.read(loadingProvider.notifier).set(false);
-      ref.read(textInputProvider(TextInputClan.pinCode).notifier).set('');
+      if (ref.context.mounted) {
+        ref.read(errorProvider.notifier).set(e.errorMessage ?? t.error.common.network);
+        ref.read(loadingProvider.notifier).set(false);
+        ref.read(textInputProvider(TextInputClan.pinCode).notifier).set('');
+      }
     }
   }
 

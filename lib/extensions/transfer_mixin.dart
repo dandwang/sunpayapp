@@ -152,8 +152,10 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
         ref.read(accountLoadingProvider.notifier).set(false);
         ref.read(accountProvider(widget.initValue).notifier).setUser(user.copyWith(id: accountId));
       } catch (e) {
-        ref.read(accountErrorProvider.notifier).set(t.transfer.notExist);
-        ref.read(accountLoadingProvider.notifier).set(false);
+        if (mounted) {
+          ref.read(accountErrorProvider.notifier).set(t.transfer.notExist);
+          ref.read(accountLoadingProvider.notifier).set(false);
+        }
       }
     });
   }

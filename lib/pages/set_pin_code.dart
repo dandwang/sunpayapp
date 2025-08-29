@@ -191,7 +191,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       Navigator.of(ref.context).pop(true);
     } catch (e) {
       showErrorToast(e);
-      _reset(ref);
+      if (ref.context.mounted) {
+        _reset(ref);
+      }
     }
   }
 

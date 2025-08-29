@@ -64,6 +64,7 @@ enum BoolValueClan {
   transferUserLoading,
   rechargeLoading,
   thunesSaveToRecentContacts,
+  confirmLoading,
 }
 
 

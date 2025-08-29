@@ -115,7 +115,9 @@ class _ListTile extends ConsumerWidget {
           }
           ref.context.pushNamed(AppRoute.waterBill.name);
         } catch (e) {
-          prevent(ref.context);
+          if (ref.context.mounted) {
+            prevent(ref.context);
+          }
         } finally {
           hideLoading();
         }
