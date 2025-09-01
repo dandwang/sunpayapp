@@ -43,6 +43,10 @@ void showErrorToast(
   // do nothing if there is no msg. 
   // for example: api returns error code 401
   if (msg == null) return;  
+  /// Ingore 'Bad State: xxx'
+  if (msg.toLowerCase().startsWith('bad state')) {
+    return;
+  }
   showToast(msg, context: context, duration: duration);
 }
 
