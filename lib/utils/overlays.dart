@@ -44,7 +44,7 @@ void showErrorToast(
   // for example: api returns error code 401
   if (msg == null) return;  
   /// Ingore 'Bad State: xxx'
-  if (msg.toLowerCase().startsWith('bad state')) {
+  if (e is StateError) {
     return;
   }
   showToast(msg, context: context, duration: duration);
