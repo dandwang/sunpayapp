@@ -21,13 +21,13 @@ class PayCryptoInstance extends _$PayCryptoInstance {
   /// 
   /// case false: 直接签名并返回签名内容
   Future<String> sign(String content) async {
-    bool pass = await ref.watch(verifySecretProvider(state.publicKeyText).future);
+    bool pass = await ref.read(verifySecretProvider(state.publicKeyText).future);
     if (!pass) {
       state.reset();
-      final response = await ref.watch(publicKeyExchangeProvider(state.publicKeyText).future);
+      final response = await ref.read(publicKeyExchangeProvider(state.publicKeyText).future);
       final remotePublicKey = response['pubKeyStr'];
       state.encrypt(remotePublicKey);
-      await ref.watch(pushPublicKeyProvider(state.safePublicKeyText).future);
+      await ref.read(pushPublicKeyProvider(state.safePublicKeyText).future);
     }
     return state.sign(content);
   }
