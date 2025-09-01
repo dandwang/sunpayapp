@@ -78,12 +78,11 @@ import '../widgets/text.dart';
 import 'access_token.dart';
 import 'apis.dart';
 import 'me.dart';
-import 'values.dart';
 
 part 'router.g.dart';
 
-var _homeCount = 0;
 GoRouterState? _lastState;
+const shellRouteName = 'shell';
 
 // for testing scan code directly
 const _qrcode = '';
@@ -96,9 +95,9 @@ GoRouter router(Ref ref) {
   final accessToken = ref.read(accessTokenProvider);
   final rootRoutePath = accessToken == null ? '/' : '/${AppRoute.home.name}';
   return GoRouter(
-    // debugLogDiagnostics: kDebugMode,
     navigatorKey: rootNavigatorKey,
     initialLocation: '/${AppRoute.splashScreen.name}',
+    observers: [_RouteObserver(ref)],
     routes: [
       GoRoute(
         name: AppRoute.splashScreen.name,
@@ -184,14 +183,17 @@ GoRouter router(Ref ref) {
                 CoinedBillListPage(asset: state.extra as BillAsset),
       ),
       StatefulShellRoute.indexedStack(
-        builder:
-            (context, state, navigationShell) => Scaffold(
-              body: navigationShell,
-              extendBody: true,
-              bottomNavigationBar: _BottomAppBar(navigationShell),
-              floatingActionButton: const _CenterButton(),
-              floatingActionButtonLocation:
-                  FloatingActionButtonLocation.centerDocked,
+        pageBuilder:
+            (context, state, navigationShell) => MaterialPage(
+              name: shellRouteName,
+              child: Scaffold(
+                body: navigationShell,
+                extendBody: true,
+                bottomNavigationBar: _BottomAppBar(navigationShell),
+                floatingActionButton: const _CenterButton(),
+                floatingActionButtonLocation:
+                    FloatingActionButtonLocation.centerDocked,
+              ),
             ),
         branches: _branches,
       ),
@@ -201,16 +203,6 @@ GoRouter router(Ref ref) {
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = await _handleDeepLink(ref, state.uri);
-      }
-      final location = state.matchedLocation;
-      if (location == '/${AppRoute.home.name}') {
-        if (_homeCount != 0) {
-          // refresh home page
-          ref
-              .read(intValueProvider(IntValueClan.refreshHome).notifier)
-              .increase();
-        }
-        _homeCount++;
       }
       _lastState = state;
       return redirectedUri?.toString();
@@ -760,3 +752,17 @@ GoRoute _costOfLivingRoute = GoRoute(
     ),
   ],
 );
+
+class _RouteObserver extends NavigatorObserver {
+  final Ref ref;
+
+  _RouteObserver(this.ref);
+
+  @override
+  void didChangeTop(Route topRoute, Route? previousTopRoute) {
+    super.didChangeTop(topRoute, previousTopRoute);
+    if (topRoute.settings.name == shellRouteName) {
+      ref.invalidate(apiGetAssetsInfoProvider);
+    }
+  }
+}

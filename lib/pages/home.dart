@@ -29,10 +29,6 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(intValueProvider(IntValueClan.refreshHome), (_, __) {
-      // refresh assets only when switchign to home page
-      ref.invalidate(apiGetAssetsInfoProvider);
-    });
     return Scaffold(
       // WORKROUND: need an AppBar to set the status bar style when poped from other styled page
       appBar: AppBar(toolbarHeight: 0),
