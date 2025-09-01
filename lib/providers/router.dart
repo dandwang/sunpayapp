@@ -301,15 +301,15 @@ class _CenterButton extends ConsumerWidget {
   }
 }
 
-class _BottomAppBar extends StatelessWidget {
+class _BottomAppBar extends ConsumerWidget {
   final StatefulNavigationShell navigationShell;
   const _BottomAppBar(this.navigationShell);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final bars = List.generate(
       _barItems(context).length,
-      (int i) => _bar(context, i),
+      (int i) => _bar(context, ref, i),
     );
     bars.insert(bars.length >> 1, centerPlaceholder());
     return BottomAppBar(
@@ -324,7 +324,7 @@ class _BottomAppBar extends StatelessWidget {
   Widget centerPlaceholder() =>
       const Expanded(flex: 1, child: SizedBox.expand());
 
-  Widget _bar(BuildContext context, int index) {
+  Widget _bar(BuildContext context, WidgetRef ref, int index) {
     final barItem = _barItems(context)[index];
     final selected = index == navigationShell.currentIndex;
     return Expanded(
@@ -340,6 +340,12 @@ class _BottomAppBar extends StatelessWidget {
         alignment: Alignment.center,
         onPressed: () {
           navigationShell.goBranch(index);
+          switch (index) {
+            case 0:
+              // enter home page
+              ref.invalidate(apiGetAssetsInfoProvider);
+            default:
+          }
         },
       ),
     );
