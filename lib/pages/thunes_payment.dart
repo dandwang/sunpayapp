@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../providers/pay_crypto.dart';
 import '../extensions/date_time.dart';
 import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
@@ -220,11 +221,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                     asyncPayment: () async {
                       try {
                         // sign order
-                        final signature = await ref.read(
-                          apiClientSignProvider(
-                            clientSign: order.clientSign,
-                          ).future,
-                        );
+                        final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order.clientSign);
                         // pay order
                         await ref.read(
                           apiThunesPayOrderProvider(

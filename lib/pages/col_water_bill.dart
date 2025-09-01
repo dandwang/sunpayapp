@@ -17,7 +17,6 @@ import '../providers/pay_crypto.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
-import '../utils/pay_crypto.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
@@ -431,9 +430,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           asyncPayment: () async {
             String orderId = order['orderNo'];
             try {
-              final cryptoObj = PayCrypto();
-              await ref.read(guardSafeProvider(cryptoObj).future);
-              order['clientSign'] = cryptoObj.sign(order['clientSign']);
+              final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+              order['clientSign'] = signature;
               order['payPassword'] = pinCode;
               await ref.read(payWaterBillOrderProvider(order).future);
               final result = await ref.read(

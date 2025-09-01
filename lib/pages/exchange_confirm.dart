@@ -10,7 +10,6 @@ import '../providers/pay_crypto.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
-import '../utils/pay_crypto.dart';
 import '../widgets/buttons.dart';
 
 class ExchangeConfirmPage extends StatelessWidget {
@@ -140,9 +139,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               'password': pinCode,
               'bizNo': order['bizNo']
             };
-            final cryptoObj = PayCrypto();
-            await ref.read(guardSafeProvider(cryptoObj).future);
-            order['clientSign'] = cryptoObj.sign(order['clientSign']);
+            final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+            order['clientSign'] = signature;
             await ref.read(payExchangeOrderProvider(order).future);
             final detail = await ref.read(getExchangeOrderProvider(order['bizNo']).future);
             return detail;

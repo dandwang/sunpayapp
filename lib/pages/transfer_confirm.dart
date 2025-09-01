@@ -239,9 +239,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               'payPassword': pinCode,
               'transferCode': order['transferCode']
             };
-            final cryptoObj = PayCrypto();
-            await ref.read(guardSafeProvider(cryptoObj).future);
-            order['clientSign'] = cryptoObj.sign(order['clientSign']);
+            final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+            order['clientSign'] = signature;
             await ref.read(payTransferOrderProvider(order).future);
             final result = await ref.read(getTransferOrderProvider(order['transferCode']).future);
             return result;
@@ -296,9 +295,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               'payPassword': pinCode,
               'bakongNo': order['bakongNo']
             };
-            final cryptoObj = PayCrypto();
-            await ref.read(guardSafeProvider(cryptoObj).future);
-            order['clientSign'] = cryptoObj.sign(order['clientSign']);
+            final signContent = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+            order['clientSign'] = signContent;
             await ref.read(payTransfer2BakongBankOrderProvider(order).future);
             final result = await ref.read(getTransferOrderProvider(order['bakongNo']).future);
             return result;

@@ -336,43 +336,6 @@ Future<User> apiGetUserInfo(Ref ref, {required String userId}) async {
   return User.fromJson(response.apiData);
 }
 
-@riverpod
-Future<String> apiClientSign(Ref ref, {required String clientSign}) async {
-  void checkResponse(Response response) {
-    final apiResponse = APIResponse<()>.fromJson(response.data, (_) => ());
-    if (!apiResponse.success) {
-      throw DioException(
-        requestOptions: response.requestOptions,
-        message: apiResponse.msg,
-      );
-    }
-  }
-
-  final crypto = PayCrypto();
-  final dio = ref.watch(dioProvider);
-  var response = await dio.post(
-    '/user/risk/secretExchange',
-    data: {'publicKey': crypto.publicKeyText},
-  );
-  checkResponse(response);
-
-  final remotePublicKey = response.data['data']['pubKeyStr'];
-  crypto.encrypt(remotePublicKey);
-  response = await dio.post(
-    '/user/risk/pushPubKeyStr',
-    data: {'publicKey': crypto.safePublicKeyText},
-  );
-  checkResponse(response);
-
-  response = await dio.post(
-    '/user/risk/verify',
-    data: {'publicKey': crypto.publicKeyText},
-  );
-  checkResponse(response);
-
-  return crypto.sign(clientSign);
-}
-
 /// 查询用户是否存在
 @riverpod
 Future<void> apiCheckUserExist(

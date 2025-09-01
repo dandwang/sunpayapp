@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../providers/pay_crypto.dart';
 import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
@@ -325,9 +326,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
                   ).future,
                 );
                 // sign order
-                final signature = await ref.read(
-                  apiClientSignProvider(clientSign: order!.clientSign).future,
-                );
+                final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order!.clientSign);
                 // pay order
                 await ref.read(
                   apiPayBakongQrcodeOrderProvider(

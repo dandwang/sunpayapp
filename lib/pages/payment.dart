@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../providers/pay_crypto.dart';
 import '../i18n/strings.g.dart';
 import '../models/otc.dart';
 import '../models/payment.dart';
@@ -121,9 +122,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
             apiConfirmOtcOrderProvider(orderId: widget.orderId).future,
           );
           // sign order
-          final signature = await ref.read(
-            apiClientSignProvider(clientSign: order.clientSign).future,
-          );
+          final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order.clientSign);
           // pay order
           await ref.read(
             apiPayOtcOrderProvider(

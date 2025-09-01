@@ -46,15 +46,15 @@ class KeyPair {
 
 class PayCrypto {
   PayCrypto() {
-    ec = getP256();
-    _keyPair1 = KeyPair(privateKey: ec.generatePrivateKey());
+    _ec = getP256();
+    _keyPair1 = KeyPair(privateKey: _ec.generatePrivateKey());
   }
 
   /// ecc instance
-  late final EllipticCurve ec;
+  late EllipticCurve _ec;
 
   /// keypair 用于交换公钥
-  late final KeyPair _keyPair1;
+  late KeyPair _keyPair1;
 
   /// final keypair 用于真正的签名
   KeyPair? _keyPair2;
@@ -62,6 +62,12 @@ class PayCrypto {
   /// 获取公钥
   String get publicKeyText => _keyPair2?.publicKeyText ?? _keyPair1.publicKeyText;
   String get safePublicKeyText => _keyPair2?.safePublicKeyText ?? _keyPair1.safePublicKeyText;
+
+  /// 重新生成曲线和密钥对
+  void reset() {
+    _ec = getP256();
+    _keyPair1 = KeyPair(privateKey: _ec.generatePrivateKey());
+  }
 
   /// Verify
   bool guard(String msg, String str) {
@@ -83,14 +89,14 @@ class PayCrypto {
   /// 使用该函数创建贡献密钥
   void _createShare(Curve curve, String remoteKey) {
     final hex = _base64ToHex(remoteKey);
-    final publicKey = ec.hexToPublicKey(hex.substring(hex.length - 130));
+    final publicKey = _ec.hexToPublicKey(hex.substring(hex.length - 130));
     _keyPair2!._shared = computeSecretHex(_keyPair1.privateKey, publicKey);
   }
 
   /// 加密公钥
   void encrypt(String remotePublicKey) {
-    _keyPair2 = KeyPair(privateKey: ec.generatePrivateKey());
-    _createShare(ec, remotePublicKey);
+    _keyPair2 = KeyPair(privateKey: _ec.generatePrivateKey());
+    _createShare(_ec, remotePublicKey);
   }
 }
 

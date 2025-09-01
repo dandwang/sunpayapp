@@ -6,20 +6,31 @@ import '../utils/pay_crypto.dart';
 
 part 'pay_crypto.g.dart';
 
-/// 安全三步走
-///
-/// step1: [publicKeyExchange]
-///
-/// step2: [pushPublicKey]
-///
-/// step3: [verifySecret]
-@riverpod
-Future<bool> guardSafe(Ref ref, PayCrypto crypto) async {
-  final resp1 = await ref.watch(publicKeyExchangeProvider(crypto.publicKeyText).future);
-  final remotePublicKey = resp1['pubKeyStr'];
-  crypto.encrypt(remotePublicKey);
-  await ref.watch(pushPublicKeyProvider(crypto.safePublicKeyText).future);
-  return await ref.watch(verifySecretProvider(crypto.publicKeyText).future);
+@Riverpod(keepAlive: true)
+class PayCryptoInstance extends _$PayCryptoInstance {
+  @override
+  PayCrypto build() {
+    return PayCrypto();
+  }
+
+  /// 签名
+  /// 
+  /// 判断密钥是否过期
+  /// 
+  /// case true: 重新交换密钥并返回签名内容
+  /// 
+  /// case false: 直接签名并返回签名内容
+  Future<String> sign(String content) async {
+    bool pass = await ref.watch(verifySecretProvider(state.publicKeyText).future);
+    if (!pass) {
+      state.reset();
+      final response = await ref.watch(publicKeyExchangeProvider(state.publicKeyText).future);
+      final remotePublicKey = response['pubKeyStr'];
+      state.encrypt(remotePublicKey);
+      await ref.watch(pushPublicKeyProvider(state.safePublicKeyText).future);
+    }
+    return state.sign(content);
+  }
 }
 
 /// 密钥交换

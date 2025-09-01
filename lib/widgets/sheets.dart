@@ -1,14 +1,10 @@
 import 'dart:io';
 import 'dart:math';
-
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lanton/models/cost_of_living.dart';
-import 'package:lanton/models/payment.dart';
-import 'package:lanton/providers/cost_of_living.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/extensions/iterable.dart';
@@ -33,6 +29,10 @@ import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
+import '../models/cost_of_living.dart';
+import '../models/payment.dart';
+import '../providers/cost_of_living.dart';
+import '../providers/pay_crypto.dart';
 import 'cupertino_keyboard.dart';
 import 'images.dart';
 import 'saved_to_album.dart';
@@ -673,9 +673,7 @@ class BillDetailSheet extends ConsumerWidget {
             final orderId = billModel.orderId;
             try {
               // sign order
-              final signature = await ref.read(
-                apiClientSignProvider(clientSign: billModel.clientSign!).future,
-              );
+              final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(billModel.clientSign!);
               // pay order
               await ref.read(
                 apiPayMobileRechargeOrderProvider(
