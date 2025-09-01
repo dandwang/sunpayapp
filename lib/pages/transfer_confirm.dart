@@ -11,7 +11,6 @@ import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
-import '../utils/pay_crypto.dart';
 import '../widgets/buttons.dart';
 
 /// 转账确认

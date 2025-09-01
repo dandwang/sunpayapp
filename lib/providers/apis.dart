@@ -20,7 +20,6 @@ import '../models/thunes.dart';
 import '../models/user.dart';
 import '../pages/country_picker.dart';
 import '../providers/access_token.dart';
-import '../utils/pay_crypto.dart';
 import 'dio.dart';
 
 part 'apis.g.dart';
