@@ -111,8 +111,8 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
     final assetVisible = ref.watch(assetVisibleProvider);
     final assetsInfo = ref.watch(apiGetAssetsInfoProvider);
     final assetsTextLabel = switch (assetsInfo) {
-      AsyncValue(isLoading: true, :final value) => buildAssetTextLabel(value, assetVisible, true),
-      AsyncValue(:final value) => buildAssetTextLabel(value, assetVisible, false),
+      AsyncValue(isLoading: true) => buildAssetTextLabel(null, assetVisible, true),
+      AsyncValue(:final valueOrNull) => buildAssetTextLabel(valueOrNull, assetVisible, false),
     };
 
     final assetView = Container(
