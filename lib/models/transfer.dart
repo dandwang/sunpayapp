@@ -28,6 +28,14 @@ class TransferUser {
     );
   }
 
+  factory TransferUser.fromBank(Map object) {
+    return TransferUser(
+      id: object['account'],
+      name: object['accountName'],
+      isKyced: object['kycStatus'] == 1,
+    );
+  }
+
   TransferUser copyWith({String? id, String? name}) {
     return TransferUser(
       id: id ?? this.id,

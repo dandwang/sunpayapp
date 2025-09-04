@@ -113,6 +113,7 @@ class TextInputView extends StatelessWidget {
     this.errorText,
     this.leading,
     this.trailing,
+    this.focusNode,
     this.controller,
     this.readOnly = false,
     this.obscureText = false,
@@ -138,6 +139,7 @@ class TextInputView extends StatelessWidget {
   final Widget? trailing;
 
   /// Others
+  final FocusNode? focusNode;
   final TextEditingController? controller;
   final bool readOnly;
   final bool obscureText;
@@ -172,6 +174,7 @@ class TextInputView extends StatelessWidget {
           if (leading != null) leading!,
           Expanded(
             child: CupertinoTextField(
+              focusNode: focusNode,
               controller: controller,
               readOnly: readOnly,
               obscureText: obscureText,

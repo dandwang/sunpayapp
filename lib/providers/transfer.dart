@@ -24,6 +24,15 @@ Future<TransferUser> checkTransferExist(Ref ref, String accountId) async {
   return TransferUser.from(response.data['data']);
 }
 
+/// 查询bakong银行账户是否存在
+@riverpod
+Future<TransferUser> checkBakongTransferExist(Ref ref, String bankId, String accountId) async {
+  final dio = ref.read(dioProvider);
+  final data = { 'accountNumber': accountId, 'participantCode': bankId };
+  final response = await dio.post('/mini/bakong/checkBankUserAccountInfo', data: data);
+  return TransferUser.fromBank(response.data['data']['accountData']);
+}
+
 /// 创建账单
 @riverpod
 Future<Map> createTransferOrder(Ref ref, Map options) async {

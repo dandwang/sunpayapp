@@ -127,18 +127,31 @@ class _AccountInput extends ConsumerStatefulWidget {
 }
 
 class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin {
+  FocusNode? focusNode;
+  TextEditingController? controller;
   Timer? timer;
 
+  @override
+  initState() {
+    super.initState();
+    switch (widget.mode) {
+      case TransferMode.bakongBank:
+        controller = TextEditingController(text: widget.initValue);
+        focusNode = FocusNode();
+        focusNode!.addListener(() {
+          if (!focusNode!.hasFocus) {
+            final accountId = controller!.text.trim();
+            if (accountId.isNotEmpty) {
+              onAccountFetch(accountId);
+            }
+          }
+        });
+        break;
+      default:
+    }
+  }
+
   onAccountFetch(String accountId) {
-    if (widget.mode == TransferMode.bakongBank) {
-      final user = TransferUser(id: accountId, isKyced: true);
-      ref.read(accountProvider(widget.initValue).notifier).setUser(user);
-      return;
-    }
-    if (accountId.length < 9) {
-      ref.invalidate(accountProvider(widget.initValue));
-      return;
-    }
     if (timer != null) {
       timer?.cancel();
     }
@@ -147,10 +160,21 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
         return;
       }
       try {
+        final checkProvider = switch (widget.mode) {
+          TransferMode.lantonPay => checkTransferExistProvider(accountId),
+          TransferMode.bakongBank when ref.read(transferSelectedBankProvider) != null => checkBakongTransferExistProvider(
+            ref.read(transferSelectedBankProvider)!.id,
+            accountId,
+          ),
+          _ => null,
+        };
+        if (checkProvider == null) {
+          return;
+        }
         ref.read(accountLoadingProvider.notifier).set(true);
-        final user = await ref.read(checkTransferExistProvider(accountId).future);
+        final user = await ref.read(checkProvider.future);
         ref.read(accountLoadingProvider.notifier).set(false);
-        ref.read(accountProvider(widget.initValue).notifier).setUser(user.copyWith(id: accountId));
+        ref.read(accountProvider(widget.initValue).notifier).setUser(user);
       } catch (e) {
         if (mounted) {
           ref.read(accountErrorProvider.notifier).set(t.transfer.notExist);
@@ -174,6 +198,8 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
       _ => 24,
     };
     return TextInputView(
+      focusNode: focusNode,
+      controller: controller,
       title: widget.title,
       placeholder: t.transfer.pAccount, 
       readOnly: widget.initValue != null && widget.initValue!.isNotEmpty,
@@ -187,7 +213,9 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
         : null,
       onChanged: (text) {
         ref.read(accountErrorProvider.notifier).set('');
-        onAccountFetch(text);
+        if (widget.mode == TransferMode.lantonPay && text.length >= 9) {
+          onAccountFetch(text);
+        }
       },
       inputFormatters: [
         FilteringTextInputFormatter.allow(regExp)
