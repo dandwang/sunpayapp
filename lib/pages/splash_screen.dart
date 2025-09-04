@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class SplashScreenPage extends StatefulWidget {
-  const SplashScreenPage({ super.key, required this.rootRoutePath, });
+  const SplashScreenPage({super.key, required this.rootRoutePath});
 
   final String rootRoutePath;
 
@@ -17,12 +17,13 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
   void initState() {
     super.initState();
     Future.delayed(Duration(seconds: keepSeconds), () {
+      if (!mounted) return;
       context.go(widget.rootRoutePath);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset('assets/splash.jpeg', fit: BoxFit.fill,);
+    return Image.asset('assets/splash.jpeg', fit: BoxFit.fill);
   }
 }

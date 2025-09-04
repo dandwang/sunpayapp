@@ -39,8 +39,8 @@ void main() {
         ),
       );
     },
-    (e, _) {
-      logger.e(e);
+    (e, st) {
+      logger.e('Global Exception Handler: ${e.runtimeType}, e: $e, st: $st');
       showErrorToast(e);
     },
   );
