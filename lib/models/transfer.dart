@@ -2,6 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../common/regular_expressions.dart';
 import '../extensions/date_time.dart';
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -262,6 +263,22 @@ abstract class TransferCoin with _$TransferCoin {
       return outerFeeValue;
     }
     return (Decimal.parse(amount) * Decimal.parse(outerFeeValue!)).toString();
+  }
+
+  bool get allowInputDecimalPoint {
+    return switch (currencyCode) {
+      'KHR' => false,
+      _ => true,
+    };
+  }
+
+  RegExp get regExpForInput {
+    final m = switch (currencyCode) {
+      'USD' => 2,
+      'KHR' => 0,
+      _ => 8,
+    };
+    return regexDigitsLimitedDecimal(13, m);
   }
 }
 

@@ -63,9 +63,16 @@ Future<ScanToPayResult> getScanToPayOrder(Ref ref, String orderId) async {
 
 /// 获取转账配置详情
 @riverpod
-Future<List<TransferCoin>> getTransferConfig(Ref ref) async {
+Future<List<TransferCoin>> getTransferConfig(Ref ref, {
+  String? bizType,
+  int? dr,
+}) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.get('/mini/transfer/getConfigDetail');
+  final queryParams = {
+    if (bizType != null) 'bizType': bizType,
+    if (dr != null) 'dr': dr,
+  };
+  final response = await dio.get('/mini/transfer/getConfigDetail', queryParameters: queryParams);
   final data = response.data['data']['configDetails'];
   return data.map<TransferCoin>((e) => TransferCoin.fromJson(e)).toList();
 }
@@ -149,7 +156,7 @@ class SelectedLantonPayCoin extends _$SelectedLantonPayCoin {
   @override
   Future<TransferCoin?> build({ String? coin }) async {
     try {
-      final coins = await ref.watch(getTransferConfigProvider.future);
+      final coins = await ref.watch(getTransferConfigProvider().future);
       final index = coins.indexWhere((e) => e.currencyCode == coin);
       if (index >= 0) {
         return coins[index];

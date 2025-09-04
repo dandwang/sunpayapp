@@ -606,7 +606,8 @@
     "cannotRecognize": "Unrecognized",
     "dontPayForMyself": "You cannot transfer to yourself.",
     "torch": "Flashlight",
-    "uploadQR": "Upload QR Code"
+    "uploadQR": "Upload QR Code",
+    "switchToCoin": "Insufficient balance, switch to $coin payment?"
   },
   "setName": {
     "limitHintText": "Please set a name the range of 2~16 characters",

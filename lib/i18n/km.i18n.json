@@ -606,7 +606,8 @@
     "cannotRecognize": "មិនស្គាល់",
     "dontPayForMyself": "មិនអាចផ្ទេរប្រាក់ទៅខ្លួនឯងបានទេ",
     "torch": "ពន្លឺ",
-    "uploadQR": "ជ្រើសរើស QR"
+    "uploadQR": "ជ្រើសរើស QR",
+    "switchToCoin": "សមតុល្យមិនគ្រប់គ្រាន់ ប្តូរទៅការទូទាត់ $coin?"
   },
   "setName": {
     "limitHintText": "សូមបញ្ចូលឈ្មោះមានតួអក្សរចាប់ពី 2 ដល់ 16 តួ",

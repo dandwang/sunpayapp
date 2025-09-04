@@ -223,7 +223,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
 
   onCoinPick(WidgetRef ref) async {
     final transferCoins = switch (widget.mode) {
-      TransferMode.lantonPay => ref.read(getTransferConfigProvider).value!,
+      TransferMode.lantonPay => ref.read(getTransferConfigProvider()).value!,
       _ => ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).value!
     };
     final coin = switch (widget.mode) {

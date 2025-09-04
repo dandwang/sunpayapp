@@ -25,3 +25,17 @@ abstract class Payee with _$Payee {
     return symbol == '840' ? Coin.usd : Coin.khr;
   }
 }
+
+@freezed
+abstract class Scan2PayCal with _$Scan2PayCal {
+  const Scan2PayCal._();
+
+  const factory Scan2PayCal({
+    @JsonKey(name: 'balanceSufficient') required bool enough,
+    required String payAmount,
+    required String payCurrency,
+    required String rate,
+  }) = _Scan2PayCal;
+
+  factory Scan2PayCal.fromJson(Map<String, dynamic> json) => _$Scan2PayCalFromJson(json);
+}
