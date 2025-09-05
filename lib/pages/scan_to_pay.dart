@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
@@ -108,7 +109,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
             ),
           ),
           Expanded(child: _Keyboard(payee: widget.payee, config: value,)),
-          Container(height: 54),
+          Container(height: 20),
         ],
       ),
       _ => const SizedBox(),
@@ -383,6 +384,7 @@ class _Keyboard extends _Scan2PayWrapper {
     final amountProvider = scan2PayAmountProvider(payee.amount);
     return CupertinoNumberKeyboard2(
       showDot: coin.allowInputDecimalPoint,
+      padding: const EdgeInsets.symmetric(horizontal: 44),
       onInput: (value) {
         final inputText = ref.read(amountProvider);
         final target = '$inputText$value';
@@ -516,15 +518,18 @@ class _SubmitButton extends _Scan2PayWrapper with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final coin = ref.watch(scan2PayBillCoinProvider(initCoin));
+    final coin = ref.watch(scan2PayCoinProvider(initCoin));
+    final billCoin = ref.watch(scan2PayBillCoinProvider(initCoin));
     final amount = ref.watch(scan2PayAmountProvider(payee.amount));
     ButtonState buttonState;
     if (amount.isEmpty || amount == '0') {
       buttonState = ButtonState.disabled;
-    } else {
+    } else if (coin.currencyCode == billCoin.currencyCode) {
       buttonState = isAvailable(coin.transferMin, coin.transferMax, amount)
         ? ButtonState.enabled
         : ButtonState.disabled;
+    } else {
+      buttonState = ButtonState.enabled;
     }
     return Container(
       width: double.infinity,
