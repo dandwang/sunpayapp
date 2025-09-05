@@ -21,8 +21,11 @@ abstract class Payee with _$Payee {
   factory Payee.fromJson(Map<String, dynamic> json) => _$PayeeFromJson(json);
 
   Coin? get coin {
-    if (symbol == null) return null;
-    return symbol == '840' ? Coin.usd : Coin.khr;
+    return switch (symbol) {
+      '840' => Coin.usd,
+      '116' => Coin.khr,
+      _ => null,
+    };
   }
 }
 

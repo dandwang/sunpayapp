@@ -1,4 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +15,7 @@ import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
+import '../providers/transfer.dart';
 
 class ScanPage extends ConsumerStatefulWidget {
   const ScanPage({super.key});
@@ -27,6 +29,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
   bool _torchOn = false;
 
   bool _processing = false;
+  final configProvider = getTransferConfigProvider(bizType: 'TRANSFER_WALLET', dr: 1);
 
   @override
   void initState() {
@@ -42,6 +45,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(configProvider);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -195,6 +199,16 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final payee = await ref.read(
         apiParseQrcodeProvider(qrcode: qrcode).future,
       );
+      if (payee.coin == null) {
+        showToast(t.scanQrcode.cannotRecognize);
+        return;
+      }
+      final config = await ref.watch(configProvider.future);
+      final findCoin = config.firstWhereOrNull((e) => e.currencyCode == payee.coin!.symbol);
+      if (findCoin == null) {
+        showToast(t.scanQrcode.cannotRecognize);
+        return;
+      }
       if (me!.account == payee.account) {
         showToast(t.scanQrcode.dontPayForMyself);
         return;
