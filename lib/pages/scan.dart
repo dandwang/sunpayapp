@@ -195,7 +195,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final qrcode = codes[0].rawValue!;
       logger.d('Detected Qrcode: $qrcode');
       await _beep();
-      showLoading();
+      showLoading(userInteraction: false);
       final payee = await ref.read(
         apiParseQrcodeProvider(qrcode: qrcode).future,
       );
