@@ -50,7 +50,7 @@ void showErrorToast(
   showToast(msg, context: context, duration: duration);
 }
 
-void showLoading({ bool userInteraction = true, }) {
+void showLoading({ bool userInteraction = false, }) {
   // rootNavigatorKey.currentContext!.loaderOverlay.show();
   EasyLoading.show(
     maskType: userInteraction ? null : EasyLoadingMaskType.clear,
