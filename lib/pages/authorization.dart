@@ -134,7 +134,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                                             '$h5DocBaseURL/setting/doc?type=2&lang=$lang';
                                         context.pushNamed(
                                           AppRoute.web.name,
-                                          extra: Web(
+                                          extra: WebInfo(
                                             title:
                                                 context
                                                     .t

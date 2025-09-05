@@ -1,17 +1,18 @@
-import 'package:flutter/material.dart' show Color;
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'web.freezed.dart';
 
 @freezed
-abstract class Web with _$Web {
-  const Web._();
+abstract class WebInfo with _$WebInfo {
+  const WebInfo._();
 
-  const factory Web({
-    required String title,
-    required String url,
+  const factory WebInfo({
+    String? title,
+    String? url,
+    String? html,
     Color? backgroundColor,
-  }) = _Web;
+  }) = _WebInfo;
 
   // WORKROUND: GoRouter requires the extra data is serializable when it is stored in browser
   Map<String, Object?> toJson() => {};

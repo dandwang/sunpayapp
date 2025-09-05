@@ -1,12 +1,17 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/advertisement.dart';
 import '../models/user.dart';
+import '../models/web.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
@@ -40,16 +45,17 @@ class HomePage extends ConsumerWidget {
               ..invalidate(meProvider)
               ..invalidate(apiGetAssetsInfoProvider)
               ..invalidate(apiGetPermissionsProvider)
-              ..invalidate(apiGetAdvertisementProvider);
+              ..invalidate(apiGetHomeAdvertisementsProvider);
           },
           child: ListView(
             shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             children: [
               const _Logo(),
               const _AssetWithBakongQrCode(),
               const _MainButtons(),
               const SizedBox(height: 4),
-              const _Banner(),
+              const _CarouselBanners(),
             ],
           ),
         ),
@@ -64,7 +70,7 @@ class _Logo extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 16),
       alignment: Alignment.centerLeft,
       child: Row(
         children: [
@@ -82,7 +88,11 @@ class _Logo extends ConsumerWidget {
 class _AssetWithBakongQrCode extends ConsumerWidget {
   const _AssetWithBakongQrCode();
 
-  Widget buildAssetTextLabel(AssetsInfo? assetsInfo, bool visible, bool loading) {
+  Widget buildAssetTextLabel(
+    AssetsInfo? assetsInfo,
+    bool visible,
+    bool loading,
+  ) {
     Widget textLabel = AppText(
       visible ? '\$${assetsInfo?.totalBalance ?? "--"}' : '******',
       color: Colors.white,
@@ -111,13 +121,20 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
     final assetVisible = ref.watch(assetVisibleProvider);
     final assetsInfo = ref.watch(apiGetAssetsInfoProvider);
     final assetsTextLabel = switch (assetsInfo) {
-      AsyncValue(isLoading: true) => buildAssetTextLabel(null, assetVisible, true),
-      AsyncValue(:final valueOrNull) => buildAssetTextLabel(valueOrNull, assetVisible, false),
+      AsyncValue(isLoading: true) => buildAssetTextLabel(
+        null,
+        assetVisible,
+        true,
+      ),
+      AsyncValue(:final valueOrNull) => buildAssetTextLabel(
+        valueOrNull,
+        assetVisible,
+        false,
+      ),
     };
 
     final assetView = Container(
       height: 172,
-      margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.only(left: 16),
       decoration: const BoxDecoration(
         image: DecorationImage(
@@ -251,7 +268,6 @@ class _BakongQrCode extends ConsumerWidget {
     final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
     final child = Container(
       height: 96,
-      margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: const BoxDecoration(
         image: DecorationImage(
           image: AssetImage('assets/home_bk_bg.png'),
@@ -394,34 +410,31 @@ class _MainButtons extends ConsumerWidget {
         showCustomerService(context);
       },
     );
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(child: transferButton),
-              verticalLine,
-              Expanded(child: exchangeButton),
-              verticalLine,
-              Expanded(child: thunesButton),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [horizontalLine, horizontalLine, horizontalLine],
-          ),
-          Row(
-            children: [
-              Expanded(child: rechargeButton),
-              verticalLine,
-              Expanded(child: billButton),
-              verticalLine,
-              Expanded(child: serviceButton),
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(child: transferButton),
+            verticalLine,
+            Expanded(child: exchangeButton),
+            verticalLine,
+            Expanded(child: thunesButton),
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [horizontalLine, horizontalLine, horizontalLine],
+        ),
+        Row(
+          children: [
+            Expanded(child: rechargeButton),
+            verticalLine,
+            Expanded(child: billButton),
+            verticalLine,
+            Expanded(child: serviceButton),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -459,25 +472,104 @@ class _GridButton extends StatelessWidget {
   }
 }
 
-class _Banner extends ConsumerWidget {
-  const _Banner();
+// class _Banner extends ConsumerWidget {
+//   const _Banner();
+
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) {
+//     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
+//     return Container(
+//       margin: const EdgeInsets.all(16),
+//       decoration: BoxDecoration(
+//         color: AppColors.background2,
+//         borderRadius: BorderRadius.circular(10),
+//       ),
+//       clipBehavior: Clip.hardEdge,
+//       child: AspectRatio(
+//         aspectRatio: 3 / 1,
+//         child: FittedBox(
+//           fit: BoxFit.fill,
+//           child: ad != null ? UriImage(ad.imageUrl) : null,
+//         ),
+//       ),
+//     );
+//   }
+// }
+class _CarouselBanners extends ConsumerStatefulWidget {
+  const _CarouselBanners();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
-    return Container(
-      margin: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.background2,
-        borderRadius: BorderRadius.circular(10),
-      ),
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _CarouselBannersState();
+}
+
+class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
+  var activeIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final ads = ref.watch(apiGetHomeAdvertisementsProvider).valueOrNull;
+    return ads?.isNotEmpty ?? false ? _banners(ads!) : const SizedBox.shrink();
+  }
+
+  Widget _banners(List<Advertisement> ads) {
+    final scrollable = ads.length > 1;
+    final carousel = Container(
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(14)),
       clipBehavior: Clip.hardEdge,
-      child: AspectRatio(
-        aspectRatio: 3 / 1,
-        child: FittedBox(
-          fit: BoxFit.fill,
-          child: ad != null ? UriImage(ad.imageUrl) : null,
+      child: CarouselSlider(
+        options: CarouselOptions(
+          height: 100,
+          viewportFraction: 1,
+          enableInfiniteScroll: scrollable,
+          autoPlay: scrollable,
+          onPageChanged: (index, _) {
+            setState(() {
+              activeIndex = index;
+            });
+          },
         ),
+        items: ads.map((ad) => _advertisement(ad)).toList(),
+      ),
+    );
+    final dotIndicator = Positioned(
+      left: 0,
+      right: 0,
+      bottom: 6,
+      child: Center(
+        child: AnimatedSmoothIndicator(
+          activeIndex: activeIndex,
+          count: ads.length,
+          effect: const ExpandingDotsEffect(
+            expansionFactor: 2,
+            dotWidth: 8,
+            dotHeight: 8,
+            activeDotColor: Colors.white,
+          ),
+        ),
+      ),
+    );
+    return scrollable ? Stack(children: [carousel, dotIndicator]) : carousel;
+  }
+
+  Widget _advertisement(Advertisement ad) {
+    return InkWell(
+      onTap: () async {
+        final jumpUriString = ad.jumpUrl;
+        final html = ad.content;
+        if (jumpUriString != null && jumpUriString.isNotEmpty) {
+          final uri = Uri.parse(jumpUriString);
+          launchUrl(uri);
+        } else if (html != null && html.isNotEmpty) {
+          context.pushNamed(
+            AppRoute.web.name,
+            extra: WebInfo(title: ad.title, html: html),
+          );
+        }
+      },
+      child: SizedBox(
+        width: double.infinity,
+        child: FittedBox(fit: BoxFit.fill, child: UriImage(ad.imageUrl)),
       ),
     );
   }

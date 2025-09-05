@@ -173,7 +173,7 @@ GoRouter router(Ref ref) {
       GoRoute(
         name: AppRoute.web.name,
         path: '/${AppRoute.web.name}',
-        builder: (context, state) => WebPage(state.extra as Web),
+        builder: (context, state) => WebPage(state.extra as WebInfo),
       ),
       GoRoute(
         name: AppRoute.coinedBillList.name,

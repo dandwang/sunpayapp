@@ -171,7 +171,7 @@ class _Agreement extends ConsumerWidget with _Providers {
                       final url = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
                       context.pushNamed(
                         AppRoute.web.name, 
-                        extra: Web(
+                        extra: WebInfo(
                           title: context.t.sign.policyPrivacy, 
                           url: url,
                         ),
