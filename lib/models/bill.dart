@@ -279,10 +279,10 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     final status = OrderDetailItem(t.bill.status, localizedStatus);
     final bizNo = OrderDetailItem(t.bill.bizNo, orderId, copyText: orderId);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
-    final reciprocalNickname = OrderDetailItem(
-      reciprocalNameField,
-      nickname ?? '--',
-    );
+    final reciprocalNickname =
+        nickname != null
+            ? OrderDetailItem(reciprocalNameField, nickname!)
+            : null;
     final reciprocalAccount = OrderDetailItem(
       t.bill.reciprocalAccount,
       bakongAccount?.displayedAccount ?? '--',
@@ -337,7 +337,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         if (bizType == BizType.transferIn && fee != null)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
-        reciprocalNickname,
+        if (reciprocalNickname != null) reciprocalNickname,
         reciprocalCompany,
         createdDate,
         completedDate,
@@ -353,7 +353,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         if (bizType == BizType.transferOut && fee != null)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
-        reciprocalNickname,
+        if (reciprocalNickname != null) reciprocalNickname,
         reciprocalCompany,
         createdDate,
         completedDate,
