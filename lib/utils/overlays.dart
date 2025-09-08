@@ -47,6 +47,7 @@ void showErrorToast(
   if (e is StateError) {
     return;
   }
+  hideLoading();
   showToast(msg, context: context, duration: duration);
 }
 

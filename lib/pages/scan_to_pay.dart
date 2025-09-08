@@ -107,7 +107,8 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
               ],
             ),
           ),
-          Expanded(child: _Keyboard(payee: widget.payee, config: value,)),
+          if (widget.payee.amount == null)
+            Expanded(child: _Keyboard(payee: widget.payee, config: value,)),
           Container(height: 20),
         ],
       ),
@@ -427,7 +428,7 @@ class _SubmitButton extends _Scan2PayWrapper with _Providers {
     final coin = ref.read(scan2PayCoinProvider(initCoin));
     final billCoin = ref.read(scan2PayBillCoinProvider(initCoin));
     try {
-      showLoading(userInteraction: false);
+      showLoading();
       final provider = scan2PayCalsProvider(
         billCurrency: billCoin.currencyCode,
         receiveAmount: amount,
