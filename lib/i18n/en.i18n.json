@@ -595,6 +595,7 @@
   "receiveQrcode": {
     "hint": "Use this QR code to receive payment",
     "payeeAccount": "Recipient Account",
+    "self": "QR Code",
     "slogon": "Scan · Pay · Done"
   },
   "redPackageDetail": {
@@ -605,9 +606,9 @@
   "scanQrcode": {
     "cannotRecognize": "Unrecognized",
     "dontPayForMyself": "You cannot transfer to yourself.",
+    "switchToCoin": "Insufficient balance, switch to $coin payment?",
     "torch": "Flashlight",
-    "uploadQR": "Upload QR Code",
-    "switchToCoin": "Insufficient balance, switch to $coin payment?"
+    "uploadQR": "Upload QR Code"
   },
   "setName": {
     "limitHintText": "Please set a name the range of 2~16 characters",

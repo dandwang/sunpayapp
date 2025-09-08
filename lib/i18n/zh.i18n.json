@@ -595,6 +595,7 @@
   "receiveQrcode": {
     "hint": "使用此二维码收款",
     "payeeAccount": "收款人账号",
+    "self": "收款码",
     "slogon": "扫码.支付.完成"
   },
   "redPackageDetail": {
@@ -605,9 +606,9 @@
   "scanQrcode": {
     "cannotRecognize": "无法识别",
     "dontPayForMyself": "不能给自己转账",
+    "switchToCoin": "余额不足, 是否切换$coin付款?",
     "torch": "手电筒",
-    "uploadQR": "上传QR",
-    "switchToCoin": "余额不足, 是否切换$coin付款?"
+    "uploadQR": "上传QR"
   },
   "setName": {
     "limitHintText": "请输入2～16位字符的名称",

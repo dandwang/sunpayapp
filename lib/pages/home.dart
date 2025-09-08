@@ -280,14 +280,17 @@ class _BakongQrCode extends ConsumerWidget {
           const Expanded(child: SizedBox()),
           Expanded(
             child: Row(
-              spacing: 5,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset('assets/home_bk_icon.png'),
-                const AppText(
-                  'KHQR',
-                  size: AppFontSize.mediumLarge,
-                  weight: AppFontWeight.bold,
+                Image.asset('assets/home_receive_qrcode.png'),
+                const SizedBox(width: 8),
+                Text(
+                  t.receiveQrcode.self,
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
