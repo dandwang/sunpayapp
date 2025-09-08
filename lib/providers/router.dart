@@ -81,11 +81,12 @@ import 'me.dart';
 
 part 'router.g.dart';
 
-GoRouterState? _lastState;
-const shellRouteName = 'shell';
-
 // for testing scan code directly
 const _qrcode = '';
+
+GoRouterState? _lastState;
+const _shellRouteName = 'shell';
+final _shellNavigatorKey = GlobalKey<StatefulNavigationShellState>();
 
 @riverpod
 GoRouter router(Ref ref) {
@@ -183,9 +184,10 @@ GoRouter router(Ref ref) {
                 CoinedBillListPage(asset: state.extra as BillAsset),
       ),
       StatefulShellRoute.indexedStack(
+        key: _shellNavigatorKey,
         pageBuilder:
             (context, state, navigationShell) => MaterialPage(
-              name: shellRouteName,
+              name: _shellRouteName,
               child: Scaffold(
                 body: navigationShell,
                 extendBody: true,
@@ -342,8 +344,11 @@ class _BottomAppBar extends ConsumerWidget {
           navigationShell.goBranch(index);
           switch (index) {
             case 0:
-              // enter home page
+              // switch to home page
               ref.invalidate(apiGetAssetsInfoProvider);
+            case 1:
+              // switch to me page
+              ref.invalidate(meProvider);
             default:
           }
         },
@@ -767,8 +772,19 @@ class _RouteObserver extends NavigatorObserver {
   @override
   void didChangeTop(Route topRoute, Route? previousTopRoute) {
     super.didChangeTop(topRoute, previousTopRoute);
-    if (topRoute.settings.name == shellRouteName) {
-      ref.invalidate(apiGetAssetsInfoProvider);
+    if (topRoute.settings.name == _shellRouteName) {
+      final currentIndex = _shellNavigatorKey.currentState?.currentIndex;
+      if (currentIndex != null) {
+        switch (currentIndex) {
+          case 0:
+            // back to home page
+            ref.invalidate(apiGetAssetsInfoProvider);
+          case 1:
+            // back to me page
+            ref.invalidate(meProvider);
+          default:
+        }
+      }
     }
   }
 }
