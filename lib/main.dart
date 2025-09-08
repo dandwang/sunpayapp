@@ -28,21 +28,18 @@ import 'utils/logger.dart';
 import 'utils/overlays.dart';
 import 'widgets/overlays.dart';
 
-void main() {
-  runZonedGuarded(
-    () async {
-      WidgetsFlutterBinding.ensureInitialized();
-      runApp(
-        ProviderScope(
-          overrides: await _overrides(),
-          child: TranslationProvider(child: _overlay(child: const _App())),
-        ),
-      );
-    },
-    (e, st) {
-      logger.e('Global Exception Handler: ${e.runtimeType}, e: $e, st: $st');
-      showErrorToast(e);
-    },
+Future<void> main() async {
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    logger.e('Uncaught Exception: $error, stack: $stack');
+    showErrorToast(error);
+    return true;
+  };
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    ProviderScope(
+      overrides: await _overrides(),
+      child: TranslationProvider(child: _overlay(child: const _App())),
+    ),
   );
 }
 
