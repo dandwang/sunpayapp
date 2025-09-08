@@ -31,6 +31,7 @@ mixin TransferMixin {
   SelectedBakongCoinProvider bakongCoinProvider(String? value) => selectedBakongCoinProvider(value);
   StringValueProvider get feeProvider => stringValueProvider(StringValueClan.transferFees);
   TextInputProvider get remarkProvider => textInputProvider(TextInputClan.remark);
+  TextInputProvider get remarkWarningProvider => textInputProvider(TextInputClan.remarkWarning);
   TextInputProvider get favoriteRemarkProvider => textInputProvider(TextInputClan.remark);
   BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
   BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.transferLoading);
@@ -417,11 +418,26 @@ class _RemarkInput extends ConsumerWidget with TransferMixin {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(remarkProvider, (_, __) {});
+    ref.listen(remarkProvider, (_, text) {
+      if (isRequired) {
+        if (text.isEmpty) {
+          ref.invalidate(remarkWarningProvider);
+        } else if (text.length < 2 || text.length > 255) {
+          ref.read(remarkWarningProvider.notifier).set(t.transfer.pRequiredRemark);
+        } else {
+          ref.invalidate(remarkWarningProvider);
+        }
+      }
+    });
+    String? error;
+    if (isRequired) {
+      error = ref.watch(remarkWarningProvider);
+    }
     return TextInputView(
       title: t.transfer.remark,
       placeholder: isRequired ? t.transfer.pRequiredRemark : t.transfer.pRemark, 
       maxLength: isRequired ? 255 : 50,
+      errorText: (error == null || error.isEmpty) ? null : error,
       onChanged: (text) {
         ref.read(remarkProvider.notifier).set(text);
       }

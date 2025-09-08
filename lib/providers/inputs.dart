@@ -18,6 +18,7 @@ enum TextInputClan {
   countryCode,
   changeNickname,
   remark,
+  remarkWarning,
   pinCode,
   exchange,
   rechargePhoneNumber,
