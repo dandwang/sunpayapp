@@ -595,7 +595,7 @@
   "receiveQrcode": {
     "hint": "ទទួលប្រាក់ដោយកូដ QR នេះ",
     "payeeAccount": "គណនីអ្នកទទួលប្រាក់",
-    "self": "កូដទទួលប្រាក់",
+    "self": "KHQR",
     "slogon": "ស្កេនកូដ · បង់ប្រាក់ · សម្រេច"
   },
   "redPackageDetail": {

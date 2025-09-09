@@ -595,7 +595,7 @@
   "receiveQrcode": {
     "hint": "Use this QR code to receive payment",
     "payeeAccount": "Recipient Account",
-    "self": "QR Code",
+    "self": "KHQR",
     "slogon": "Scan · Pay · Done"
   },
   "redPackageDetail": {
