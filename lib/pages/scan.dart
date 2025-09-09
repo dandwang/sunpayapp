@@ -159,8 +159,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
   Future<void> _pickQrcodeFromAlbum() async {
     final imageFile = await ImagePicker().pickImage(
       source: ImageSource.gallery,
-      maxWidth: 600,
-      maxHeight: 800,
     );
     if (imageFile == null) {
       return;
