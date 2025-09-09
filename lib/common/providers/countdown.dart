@@ -8,7 +8,7 @@ class Countdown extends _$Countdown {
   CountdownTimer? _countdownTimer;
 
   @override
-  Duration? build() {
+  Duration? build([String id = '']) {
     ref.onDispose(() {
       stop();
     });

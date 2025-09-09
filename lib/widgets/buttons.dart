@@ -4,8 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../common/extensions/duration.dart';
-import '../common/providers/countdown.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -37,34 +35,34 @@ class ActionButton extends StatelessWidget {
   }
 }
 
-class VerificationCodeButton extends ConsumerWidget {
-  final Future<bool> Function() preCountdownHandler;
-  const VerificationCodeButton({super.key, required this.preCountdownHandler});
+// class VerificationCodeButton extends ConsumerWidget {
+//   final Future<bool> Function() preCountdownHandler;
+//   const VerificationCodeButton({super.key, required this.preCountdownHandler});
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(
-    countdownProvider,
-  )) {
-    final remainingDuration? => Padding(
-      padding: const EdgeInsets.only(right: 16),
-      child: Text('${remainingDuration.inRoundedSeconds}s'),
-    ),
-    null => Padding(
-      padding: const EdgeInsets.only(right: 4),
-      child: TextButton(
-        onPressed: () async {
-          final shouldStartCountdown = await preCountdownHandler.call();
-          if (shouldStartCountdown) {
-            ref
-                .read(countdownProvider.notifier)
-                .start(const Duration(seconds: 60));
-          }
-        },
-        child: Text(t.sms.send),
-      ),
-    ),
-  };
-}
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(
+//     countdownProvider,
+//   )) {
+//     final remainingDuration? => Padding(
+//       padding: const EdgeInsets.only(right: 16),
+//       child: Text('${remainingDuration.inRoundedSeconds}s'),
+//     ),
+//     null => Padding(
+//       padding: const EdgeInsets.only(right: 4),
+//       child: TextButton(
+//         onPressed: () async {
+//           final shouldStartCountdown = await preCountdownHandler.call();
+//           if (shouldStartCountdown) {
+//             ref
+//                 .read(countdownProvider.notifier)
+//                 .start(const Duration(seconds: 60));
+//           }
+//         },
+//         child: Text(t.sms.send),
+//       ),
+//     ),
+//   };
+// }
 
 class ColumnButton extends StatelessWidget {
   final Widget? icon;
