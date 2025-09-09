@@ -135,21 +135,20 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
   @override
   initState() {
     super.initState();
-    // switch (widget.mode) {
-    //   case TransferMode.bakongBank:
-    //     controller = TextEditingController(text: widget.initValue);
-    //     focusNode = FocusNode();
-    //     focusNode!.addListener(() {
-    //       if (!focusNode!.hasFocus) {
-    //         final accountId = controller!.text.trim();
-    //         if (accountId.isNotEmpty) {
-    //           onAccountFetch(accountId);
-    //         }
-    //       }
-    //     });
-    //     break;
-    //   default:
-    // }
+    switch (widget.mode) {
+      case TransferMode.bakongBank:
+        focusNode = FocusNode();
+        focusNode!.addListener(() {
+          if (!focusNode!.hasFocus) {
+            final accountId = controller.text.trim();
+            if (accountId.isNotEmpty) {
+              onAccountFetch(accountId);
+            }
+          }
+        });
+        break;
+      default:
+    }
   }
 
   onAccountFetch(String accountId) {
@@ -223,8 +222,6 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
         ref.invalidate(accountProvider(widget.initValue));
         if (widget.mode == TransferMode.lantonPay && text.length >= 9) {
           onAccountFetch(text);
-        } else {
-          onAccountFetch(text);
         }
       },
       inputFormatters: [
@@ -236,6 +233,8 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
   @override
   void dispose() {
     timer?.cancel();
+    focusNode?.dispose();
+    controller.dispose();
     super.dispose();
   }
 }
