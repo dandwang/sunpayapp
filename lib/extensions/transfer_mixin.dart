@@ -129,7 +129,7 @@ class _AccountInput extends ConsumerStatefulWidget {
 
 class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin {
   FocusNode? focusNode;
-  TextEditingController? controller;
+  late final controller = TextEditingController(text: widget.initValue);
   Timer? timer;
 
   @override
@@ -189,6 +189,11 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
   @override
   Widget build(BuildContext context) {
     ref.listen(accountProvider(widget.initValue), (_, __) {});
+    if (widget.mode == TransferMode.bakongBank) {
+      ref.listen(transferSelectedBankProvider, (_, __) {
+        onAccountFetch(controller.text);
+      });
+    }
     final error = ref.watch(accountErrorProvider);
     final loading = ref.watch(accountLoadingProvider);
     final regExp = switch (widget.mode) {
