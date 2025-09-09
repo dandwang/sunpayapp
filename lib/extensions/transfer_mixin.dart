@@ -270,6 +270,10 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         } else {
           final config = ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).valueOrNull;
           if (config != null) {
+            if (config.isEmpty) {
+              ref.read(accountErrorProvider.notifier).set(t.transfer.unsupport);
+              return;
+            }
             final coin = config.firstWhereOrNull((e) => e.currencyCode == user.currency);
             if (coin != null) {
               ref.read(bakongCoinProvider(null).notifier).set(coin);
@@ -576,7 +580,6 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     ref.listen(accountProvider(widget.initAccount), (_, __) {
-      ref.read(accountErrorProvider.notifier).set('');
       fetchFees();
     });
     if (widget.mode == TransferMode.lantonPay) {
