@@ -15,7 +15,12 @@ part 'transfer.g.dart';
 
 /// 转账用户
 class TransferUser {
-  TransferUser({required this.id, this.name, required this.isKyced});
+  TransferUser({
+    required this.id,
+    this.name,
+    required this.isKyced,
+    this.currency,
+  });
 
   factory TransferUser.from(Map object) {
     return TransferUser(
@@ -33,6 +38,7 @@ class TransferUser {
       id: object['account'],
       name: object['accountName'],
       isKyced: object['kycStatus'] == 1,
+      currency: object['accountCurrency']
     );
   }
 
@@ -47,6 +53,7 @@ class TransferUser {
   final String? name;
   final String id;
   final bool isKyced;
+  final String? currency; /// support bakong bank only
 }
 
 class TransferBank {

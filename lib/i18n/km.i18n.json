@@ -775,7 +775,8 @@
     "toBakongBankHintText": "ផ្ញើប្រាក់ពីបាគងទៅធនាគារក្នុងស្រុក",
     "toBakongWallet": "ផ្ទេរប្រាក់ទៅគណនីបាគងណាមួយ",
     "toOthers": "ផ្ទេរប្រាក់ទៅអ្នកប្រើប្រាស់ LantonPay",
-    "toOthersHintText": "ផ្ទេរប្រាក់ទៅគណនី LantonPay"
+    "toOthersHintText": "ផ្ទេរប្រាក់ទៅគណនី LantonPay",
+    "unsupport": "ការផ្ទេរមិនត្រូវបានគាំទ្រទេ។"
   },
   "user": {
     "account": "ID គណនី",

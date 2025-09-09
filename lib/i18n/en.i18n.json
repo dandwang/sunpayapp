@@ -775,7 +775,8 @@
     "toBakongBankHintText": "Bakong Transfer to Local Bank",
     "toBakongWallet": "Transfer money to any Bakong account",
     "toOthers": "Transfer money to other LantonPay customers",
-    "toOthersHintText": "Transfer to other LantonPay Account"
+    "toOthersHintText": "Transfer to other LantonPay Account",
+    "unsupport": "Transfer is not supported"
   },
   "user": {
     "account": "Account ID",

@@ -193,10 +193,8 @@ class SelectedBakongCoin extends _$SelectedBakongCoin {
       if (index >= 0) {
         return coins[index];
       }
-      if (coins.isNotEmpty) {
-        return coins[0];
-      }
     } catch (_) {
+      rethrow;
     }
     return null;
   }

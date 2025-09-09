@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -258,6 +259,30 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   Timer? timer;
   late final inputController = TextEditingController(text: widget.initAmount);
 
+  @override
+  initState() {
+    super.initState();
+    if (widget.mode == TransferMode.bakongBank) {
+      ref.listenManual(accountProvider(null), (_, user) {
+        if (user == null) {
+          ref.read(amountErrorProvider.notifier).set('');
+          ref.invalidate(bakongCoinProvider(null));
+        } else {
+          final config = ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).valueOrNull;
+          if (config != null) {
+            final coin = config.firstWhereOrNull((e) => e.currencyCode == user.currency);
+            if (coin != null) {
+              ref.read(bakongCoinProvider(null).notifier).set(coin);
+              ref.read(amountErrorProvider.notifier).set('');
+            } else {
+              ref.read(accountErrorProvider.notifier).set(t.transfer.unsupport);
+            }
+          }
+        }
+      });
+    }
+  }
+
   onCoinPick(WidgetRef ref) async {
     final transferCoins = switch (widget.mode) {
       TransferMode.lantonPay => ref.read(getTransferConfigProvider()).value!,
@@ -363,10 +388,22 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         padding: EdgeInsets.only(right: 10),
         child: CupertinoActivityIndicator(radius: 8),
       ),
-      AsyncData(:final value) when value != null => _CoinPickButton(
-        coin: value,
-        onPressed: () => onCoinPick(ref),
-      ),
+      AsyncData(:final value) => switch(widget.mode) {
+        TransferMode.lantonPay when value != null => _CoinPickButton(
+          coin: value,
+          onPressed: () => onCoinPick(ref),
+        ),
+        _ => switch (value) {
+          != null => Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Text(
+              value.currencyCode,
+              style: const TextStyle(color: AppColors.grey8F, fontSize: 14),
+            ),
+          ),
+          _ => const SizedBox(),
+        },
+      },
       _ => IconButton(
         onPressed: () {
           if (widget.mode == TransferMode.lantonPay) {
@@ -558,14 +595,14 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
     final fees = ref.watch(feeProvider);
     final amount = ref.watch(amountProvider(widget.initAmount));
     
-    final amountText = amount != null
+    final amountText = amount != null && currency != null
       ? '$amount $currency'
       : '--';
-    final feesText = fees.isNotEmpty
+    final feesText = fees.isNotEmpty && currency != null
       ? '$fees $currency'
       : '--';
     var billAmountText = '--';
-    if (amount != null && amount.isNotEmpty && fees.isNotEmpty) {
+    if (amount != null && amount.isNotEmpty && fees.isNotEmpty && currency != null) {
       final billAmount = Decimal.parse(amount) + Decimal.parse(fees);
       billAmountText = '$billAmount $currency';
     }

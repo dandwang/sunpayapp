@@ -224,6 +224,11 @@ class _DebitAmountState extends ConsumerState<_DebitAmount> {
           return;
         }
         final amount = ref.read(scan2PayAmountProvider(widget.payee.amount));
+        final decimalAmount = Decimal.tryParse(amount);
+        if (decimalAmount == null || decimalAmount == Decimal.zero) {
+          ref.read(scan2PayDebitAmountProvider.notifier).set('');
+          return;
+        }
         final provider = scan2PayCalsProvider(
           billCurrency: billCoin.currencyCode,
           receiveAmount: amount,
@@ -234,7 +239,8 @@ class _DebitAmountState extends ConsumerState<_DebitAmount> {
         final debitAmount = '${t.transfer.debitAmount}: ${'${cal.payAmount} ${cal.payCurrency} (${cal.rate})'}';
         ref.read(scan2PayDebitAmountProvider.notifier).set(debitAmount);
       } catch (e) {
-        ref.read(scan2PayDebitAmountProvider.notifier).set('$e');
+        showErrorToast(e);
+        ref.read(scan2PayDebitAmountProvider.notifier).set('');
       }
     });
   }
@@ -387,6 +393,13 @@ class _Keyboard extends _Scan2PayWrapper {
       padding: const EdgeInsets.symmetric(horizontal: 44),
       onInput: (value) {
         final inputText = ref.read(amountProvider);
+        if (inputText.isEmpty && value == '.') {
+          return;
+        }
+        if (inputText == '0' && value != '0' && value != '.') {
+          ref.read(amountProvider.notifier).set(value);
+          return;
+        }
         final target = '$inputText$value';
         if (target.canBeInput(coin.regExpForInput)) {
           ref.read(amountProvider.notifier).set(target);

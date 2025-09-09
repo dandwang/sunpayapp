@@ -775,7 +775,8 @@
     "toBakongBankHintText": "Bakong 汇款至本地银行",
     "toBakongWallet": "向任意 Bakong 账户转账",
     "toOthers": "向其他 LantonPay 客户转账",
-    "toOthersHintText": "向其他 LantonPay 账号转账"
+    "toOthersHintText": "向其他 LantonPay 账号转账",
+    "unsupport": "不支持转账"
   },
   "user": {
     "account": "账户ID",
