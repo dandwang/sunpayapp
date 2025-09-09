@@ -1,11 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
-import '../models/apis.dart';
 import '../models/user.dart';
-import '../utils/lock_screen.dart';
+import '../utils/dialogs.dart';
+import '../utils/local_auth.dart';
 import '../utils/logger.dart';
-import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import 'access_token.dart';
 import 'apis.dart';
@@ -28,27 +28,16 @@ class Me extends _$Me {
     return me;
   }
 
-  Future<void> signup(SignupParams params) async {
-    try {
-      state = const AsyncLoading();
-      final accessToken = await ref.read(apiSignupProvider(params).future);
-      showToast(t.pinCodeTwice.signupSucceed);
-      ref.read(routerProvider).goNamed(AppRoute.home.name);
-      ref.read(accessTokenProvider.notifier).set(accessToken);
-    } catch (e) {
-      rethrow;
-    } finally {}
-  }
-
-  Future<void> login(SigninParams params) async {
-    try {
-      state = const AsyncLoading();
-      final accessToken = await ref.read(apiLoginProvider(params).future);
-      ref.read(routerProvider).goNamed(AppRoute.home.name);
-      ref.read(accessTokenProvider.notifier).set(accessToken);
-    } catch (e) {
-      rethrow;
-    } finally {}
+  Future<void> askToLogout(BuildContext context) async {
+    final confirmed = await showAppDialog(
+      context: context,
+      titleText: t.common.tips,
+      contentText: t.localAuth.pattern.tips.logout,
+      confirmButtonText: t.common.confirm,
+    );
+    if (confirmed ?? false) {
+      logout();
+    }
   }
 
   Future<void> logout({String? reason}) async {
@@ -62,7 +51,7 @@ class Me extends _$Me {
           },
         );
     ref.read(accessTokenProvider.notifier).set(null);
-    unlockAppScreen();
+    unlockScreen();
   }
 
   void setKycLevel(int kycLevel) async {

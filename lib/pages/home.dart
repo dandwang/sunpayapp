@@ -13,10 +13,12 @@ import '../models/advertisement.dart';
 import '../models/user.dart';
 import '../models/web.dart';
 import '../providers/apis.dart';
+import '../providers/local_auth.dart';
 import '../providers/me.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
+import '../utils/local_auth.dart';
 import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
@@ -28,12 +30,29 @@ import 'kyc.dart';
 import 'pin_code_verify.dart';
 import '../models/assets.dart';
 
-/// 蓝通
-class HomePage extends ConsumerWidget {
+class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _HomePageState();
+}
+
+class _HomePageState extends ConsumerState<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+
+    Future(() async {
+      final appLockEnabled = await ref.read(appLockEnabledProvider.future);
+      final shouldAuth = ref.read(shouldAuthOnHomePageProvider);
+      if (appLockEnabled && shouldAuth) {
+        lockScreen();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       // WORKROUND: need an AppBar to set the status bar style when poped from other styled page
       appBar: AppBar(toolbarHeight: 0),

@@ -13,6 +13,7 @@ import '../pages/verification_code.dart';
 import '../providers/access_token.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
+import '../providers/local_auth.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
@@ -25,10 +26,12 @@ import '../widgets/views.dart';
 mixin _Providers {
   StringValueProvider get telCodeProvider =>
       stringValueProvider(StringValueClan.countryCode);
-  TextInputProvider get telNoProvider => textInputProvider(TextInputClan.loginPhoneNumber);
+  TextInputProvider get telNoProvider =>
+      textInputProvider(TextInputClan.loginPhoneNumber);
   BoolValueProvider get showPasswordProvider =>
       boolValueProvider(BoolValueClan.signinShowPassword);
-  TextInputProvider get passwordProvider => textInputProvider(TextInputClan.loginPassword);
+  TextInputProvider get passwordProvider =>
+      textInputProvider(TextInputClan.loginPassword);
   BoolValueProvider get passwordVisible =>
       boolValueProvider(BoolValueClan.signinPasswordVisible);
   BoolValueProvider get loadingProvider =>
@@ -228,6 +231,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     var telCode = ref.read(telCodeProvider);
     telCode = telCode.replaceAll('+', '');
     final telNo = ref.read(telNoProvider);
+
     /// always `false`
     final showPassword = ref.read(showPasswordProvider);
 
@@ -306,6 +310,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         succeed = await showPinCodeSetting(ref.context, token: token!);
       }
       if (succeed == true) {
+        ref.read(shouldAuthOnHomePageProvider.notifier).set(false);
         ref.read(accessTokenProvider.notifier).set(token!);
         ref.context.goNamed(AppRoute.home.name);
       }
@@ -331,6 +336,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         telNo: telNo,
       );
       if (pinCode != null) {
+        ref.read(shouldAuthOnHomePageProvider.notifier).set(false);
         ref.read(accessTokenProvider.notifier).set(token);
         ref.context.goNamed(AppRoute.home.name);
       }

@@ -305,12 +305,14 @@
     "authorize": "Authorize",
     "blankContent": "No Content",
     "cancel": "Cancel",
+    "close": "Close",
     "comingSoon": "Coming Soon",
     "confirm": "Confirm",
     "contactUs": "Contact Us",
     "done": "Done",
     "download": "Download",
     "failure": "Failed",
+    "goSettings": "Go to Settings",
     "next": "Next",
     "ok": "OK",
     "option": "Option",
@@ -321,10 +323,12 @@
     "repeat": "Repeat",
     "retry": "Retry",
     "save": "Save",
+    "sbHello": "Hi, $name",
     "scan": "Scan",
     "search": "Search",
     "select": "Select",
     "share": "Share",
+    "sthEnabled": "$name enabled",
     "submit": "Submit",
     "success": "Success",
     "summary": "Summary",
@@ -384,6 +388,7 @@
   "customerService": {
     "call": "Call Us",
     "chat": "Support Chat",
+    "nickName": "Help",
     "self": "Customer Service"
   },
   "error": {
@@ -528,6 +533,37 @@
     "system": "Follow the system",
     "vi": "Vietnamese",
     "zh": "Simplified Chinese"
+  },
+  "localAuth": {
+    "biometricHint": "Verify ID",
+    "clickToAuth": "Tap to verify",
+    "enableSystemSettingsFirst": "Please set up face/fingerprint ID first",
+    "others": "Other unlocking options",
+    "pattern": {
+      "clear": "Clear and disable gesture lock? (Requires resetup next time)",
+      "description": "Set pattern to verify identity",
+      "error": {
+        "fourDotsRequired": "Connect at least 4 points",
+        "locked": "Locked. Please try again after $time or use another verification method.",
+        "mismatch": "Two gestures do not match.",
+        "remaining": "Incorrect gesture. $times attempts remaining before lockout."
+      },
+      "self": "Gesture Verification",
+      "tips": {
+        "draw": "Enable after setting unlock pattern",
+        "drawAgain": "Please draw the unlock pattern again.",
+        "logout": "Do you confirm to log out?"
+      },
+      "use": "Use gesture to unlock"
+    },
+    "reason": "Authentication is required to log in, as the app has enabled identity verification.",
+    "self": "Unlock Verification",
+    "signInTitle": "Log in to the app",
+    "switchAccount": "Switch account / Register",
+    "system": {
+      "description": "Verify identity via Face/Fingerprint",
+      "self": "Identity verification login"
+    }
   },
   "me": {
     "contactUs": "Contact Us",
@@ -708,6 +744,11 @@
     "totalPaymentAmount": "Total Payment Amount",
     "withdrawAmount": "Transfer Amount",
     "withdrawCurrency": "Withdrawal Currency"
+  },
+  "time": {
+    "hours": "$hours Hours",
+    "minutes": "$minutes Minutes",
+    "seconds": "$seconds Seconds"
   },
   "transfer": {
     "account": "Account",

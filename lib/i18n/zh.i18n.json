@@ -305,12 +305,14 @@
     "authorize": "授权",
     "blankContent": "内容为空",
     "cancel": "取消",
+    "close": "关闭",
     "comingSoon": "即将开放",
     "confirm": "确认",
     "contactUs": "联系我们",
     "done": "完成",
     "download": "下载",
     "failure": "失败",
+    "goSettings": "去设置",
     "next": "下一步",
     "ok": "确定",
     "option": "可选",
@@ -321,10 +323,12 @@
     "repeat": "重复",
     "retry": "重试",
     "save": "保存",
+    "sbHello": "你好，$name",
     "scan": "扫码",
     "search": "搜索",
     "select": "选择",
     "share": "分享",
+    "sthEnabled": "$name已开启",
     "submit": "提交",
     "success": "成功",
     "summary": "摘要",
@@ -384,6 +388,7 @@
   "customerService": {
     "call": "电话联系",
     "chat": "联系客服",
+    "nickName": "帮助",
     "self": "客服中心"
   },
   "error": {
@@ -528,6 +533,37 @@
     "system": "跟随系统",
     "vi": "越南语",
     "zh": "简体中文"
+  },
+  "localAuth": {
+    "biometricHint": "验证身份",
+    "clickToAuth": "点击验证",
+    "enableSystemSettingsFirst": "请先设置系统的人脸/指纹识别",
+    "others": "其他解锁方式",
+    "pattern": {
+      "clear": "清除并关闭手势验证？\n（下次开启需要重新设置手势）",
+      "description": "设置九宫格图案确认身份",
+      "error": {
+        "fourDotsRequired": "至少连接四个点",
+        "locked": "已锁定，$time后解锁，请使用其他验证方式",
+        "mismatch": "两次手势不一致",
+        "remaining": "手势错误，剩余$times次错误后锁定"
+      },
+      "self": "手势验证",
+      "tips": {
+        "draw": "设置解锁图案后开启",
+        "drawAgain": "请再次绘制解锁图案",
+        "logout": "是否确认退出登录"
+      },
+      "use": "请使用手势解锁"
+    },
+    "reason": "应用开启了身份验证，需要身份验证后才能登录",
+    "self": "解锁验证",
+    "signInTitle": "登录应用",
+    "switchAccount": "切换账号/注册",
+    "system": {
+      "description": "通过人脸/指纹确认身份",
+      "self": "生物识别"
+    }
   },
   "me": {
     "contactUs": "联系我们",
@@ -708,6 +744,11 @@
     "totalPaymentAmount": "总支付金额",
     "withdrawAmount": "转账金额",
     "withdrawCurrency": "提现币种"
+  },
+  "time": {
+    "hours": "$hours 小时",
+    "minutes": "$minutes 分",
+    "seconds": "$seconds 秒"
   },
   "transfer": {
     "account": "账户",

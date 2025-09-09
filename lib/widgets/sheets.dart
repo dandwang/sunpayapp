@@ -21,10 +21,11 @@ import '../pages/payment_process.dart';
 import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
 import '../providers/coin.dart';
+import '../providers/local_auth.dart';
 import '../providers/locale.dart';
 import '../providers/me.dart';
-import '../providers/pin_code_auth_type.dart';
 import '../utils/colors.dart';
+import '../utils/local_auth.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../widgets/tiles.dart';
@@ -673,7 +674,9 @@ class BillDetailSheet extends ConsumerWidget {
             final orderId = billModel.orderId;
             try {
               // sign order
-              final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(billModel.clientSign!);
+              final signature = await ref
+                  .read(payCryptoInstanceProvider.notifier)
+                  .sign(billModel.clientSign!);
               // pay order
               await ref.read(
                 apiPayMobileRechargeOrderProvider(
@@ -760,8 +763,8 @@ class ListTileSheet extends StatelessWidget {
   }
 }
 
-class PinCodeSheet extends ConsumerWidget {
-  const PinCodeSheet({super.key});
+class BackgroundLockLatencySheet extends ConsumerWidget {
+  const BackgroundLockLatencySheet({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -775,20 +778,16 @@ class PinCodeSheet extends ConsumerWidget {
     );
   }
 
-  void _setPinCodeAuthType(WidgetRef ref, PinCodeAuth type) async {
-    ref.read(pinCodeAuthTypeProvider.notifier).set(type);
-  }
-
   List<Widget> _tiles(BuildContext context, WidgetRef ref) {
-    final authType = ref.watch(pinCodeAuthTypeProvider);
-    return PinCodeAuth.values
+    final backgroundLockLatency = ref.watch(backgroundLockLatencyEnumProvider);
+    return BackgroundLockLatency.values
         .map(
           (e) => _tile(
             e,
-            selected: e == authType,
+            selected: e == backgroundLockLatency,
             onTap: () {
               Navigator.of(context).pop();
-              _setPinCodeAuthType(ref, e);
+              ref.read(backgroundLockLatencyEnumProvider.notifier).set(e);
             },
           ),
         )
@@ -797,13 +796,13 @@ class PinCodeSheet extends ConsumerWidget {
   }
 
   Widget _tile(
-    PinCodeAuth authType, {
+    BackgroundLockLatency backgroundLockLatency, {
     required bool selected,
     VoidCallback? onTap,
   }) => ListTile(
     title: Text(
-      authType.description,
-      style: TextStyle(color: selected ? AppColors.red : AppColors.text),
+      backgroundLockLatency.description,
+      style: TextStyle(color: selected ? AppColors.primary : AppColors.text),
       textAlign: TextAlign.center,
     ),
     onTap: onTap,
@@ -864,6 +863,58 @@ class _SelectDateSheetState extends State<SelectDateSheet> {
             ),
           ),
         ),
+        const SheetBottom(),
+      ],
+    );
+  }
+}
+
+class LocalAuthSheet extends ConsumerStatefulWidget {
+  const LocalAuthSheet({super.key});
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _LocalAuthSheetState();
+}
+
+class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final systemEnabled =
+        ref.watch(localAuthSystemEnabledProvider).valueOrNull ?? false;
+    return ListView(
+      shrinkWrap: true,
+      padding: MediaQuery.of(context).viewInsets,
+      children: [
+        SheetTitle(titleText: t.common.select),
+        if (systemEnabled)
+          ListTile(
+            leading: const Icon(Icons.key, color: AppColors.primary),
+            title: Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: Text(
+                t.localAuth.system.self,
+              ),
+            ),
+            onTap: () {
+              Navigator.of(context).pop();
+              authenticateLocally(ref);
+            },
+          ),
+        ListTile(
+            leading: const Icon(Icons.logout, color: AppColors.primary),
+            title: Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: Text(t.localAuth.switchAccount),
+            ),
+            onTap: () {
+              Navigator.of(context).pop();
+              ref.read(meProvider.notifier).askToLogout(context);
+            }),
         const SheetBottom(),
       ],
     );

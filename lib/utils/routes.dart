@@ -55,6 +55,7 @@ enum AppRoute {
   thunesContactList,
   thunesOrderList,
   splashScreen,
+  setPatternLock,
 }
 
 enum AppRoutePathParameter {

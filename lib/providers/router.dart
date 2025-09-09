@@ -31,6 +31,7 @@ import '../pages/home.dart';
 import '../pages/kyc.dart';
 import '../pages/language_settings.dart';
 import '../pages/me.dart';
+import '../pages/pattern_lock.dart';
 import '../pages/payment.dart';
 import '../pages/payment_process.dart';
 import '../pages/payment_result.dart';
@@ -608,6 +609,14 @@ List<StatefulShellBranch> _branches = [
             name: AppRoute.securitySettings.name,
             path: '/${AppRoute.securitySettings.name}',
             builder: (context, state) => const SecuritySettingsPage(),
+            routes: [
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                name: AppRoute.setPatternLock.name,
+                path: '/${AppRoute.setPatternLock.name}',
+                builder: (context, state) => const SetPatternLockPage(),
+              ),
+            ],
           ),
           GoRoute(
             parentNavigatorKey: rootNavigatorKey,

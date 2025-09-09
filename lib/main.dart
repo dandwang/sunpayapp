@@ -12,18 +12,17 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../pages/pin_code_verify.dart';
-import '../providers/pin_code_auth_type.dart';
 import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
+import 'pages/pattern_lock.dart';
 import 'providers/app_info.dart';
+import 'providers/local_auth.dart';
 import 'providers/locale.dart';
-import 'providers/me.dart';
 import 'providers/router.dart';
 import 'providers/shared_preferences.dart';
 import 'providers/theme.dart';
 import 'utils/constants.dart';
-import 'utils/lock_screen.dart';
+import 'utils/local_auth.dart';
 import 'utils/logger.dart';
 import 'utils/overlays.dart';
 import 'widgets/overlays.dart';
@@ -56,23 +55,26 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
 
-    ref.listenManual(meProvider, (_, asyncMe) {
-      final me = asyncMe.valueOrNull;
-      logger.i('APP LISTEN ME --- >>> $me');
-      final enabled = me?.isRegisteredUser ?? false;
-      setAppLockEnabled(enabled);
-      if (enabled) {
-        final pinCodeAuth = ref.read(pinCodeAuthTypeProvider);
-        setAppLockBackgroundLockLatency(pinCodeAuth.duration);
-      } else {
-        unlockAppScreen();
+    ref.listenManual(appLockEnabledProvider, (_, asyncValue) async {
+      logger.i('APP LISTEN appLockEnabledProvider ---> $asyncValue');
+      if (asyncValue.isLoading || !asyncValue.hasValue) return;
+      final enabled = asyncValue.requireValue;
+      logger.i('app lock enabled $enabled');
+      setLockScreenEnabled(enabled);
+      if (!enabled) {
+        // if we are in lock screen
+        // and we have system auth enabled only
+        // when user disables system auth out of app
+        // we should unlock screen
+        unlockScreen();
+        // ref.read(meProvider.notifier).checkAppUpdate();
       }
-    }, fireImmediately: true);
+    });
 
-    ref.listenManual(pinCodeAuthTypeProvider, (_, pinCodeAuth) {
-      logger.i('APP LISTEN PINCODEAUTH --- >>> $pinCodeAuth');
-      setAppLockBackgroundLockLatency(pinCodeAuth.duration);
-    }, fireImmediately: true);
+    ref.listenManual(backgroundLockLatencyProvider, (_, duration) {
+      logger.i('APP LISTEN backgroundLockLatencyProvider ---> $duration');
+      setLockScreenBackgroundLockLatency(duration);
+    });
 
     // keep locale provider alive through the app life
     ref.listenManual(localeProvider, (_, __) {});
@@ -86,11 +88,15 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) async {
-    if (state == AppLifecycleState.resumed) {}
+    if (state == AppLifecycleState.resumed) {
+      // get the latest local auth status
+      ref.invalidate(localAuthProvider);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(shouldAuthOnHomePageProvider);
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: appName,
@@ -108,18 +114,15 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
           return AppLock(
             key: appLockKey,
             builder: (_, __) => child!,
-            lockScreenBuilder: (context) {
-              return MaterialApp(
-                home: PinCodeVerifyPage(
-                  key: lockScreenPageKey,
-                  contentView: const DefaultPinCodeContentView(),
-                  force: true,
+            lockScreenBuilder:
+                (context) => MaterialApp(
+                  home: PatternLockPage(key: patternLockPageKey),
+                  theme: ref.watch(themeProvider),
                 ),
-                theme: ref.watch(themeProvider),
-              );
-            },
             initiallyEnabled: false,
-            initialBackgroundLockLatency: const Duration(minutes: 3),
+            initialBackgroundLockLatency: ref.read(
+              backgroundLockLatencyProvider,
+            ),
           );
         },
       ),

@@ -1,5 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:quiver/async.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'countdown.g.dart';
 
@@ -23,14 +23,15 @@ class Countdown extends _$Countdown {
     state = duration;
     // create countdown timer and listen to its changes
     _countdownTimer?.cancel();
-    _countdownTimer = CountdownTimer(duration, increment)..listen(
-      (timer) {
-        state = timer.remaining;
-      },
-      onDone: () {
-        state = null;
-      },
-    );
+    _countdownTimer = CountdownTimer(duration, increment)
+      ..listen(
+        (timer) {
+          state = timer.remaining;
+        },
+        onDone: () {
+          state = null;
+        },
+      );
   }
 
   void stop() {

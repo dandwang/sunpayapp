@@ -10,6 +10,7 @@ class AppColors {
   static const background2 = Color(0xFFF0F0F0);
   static const backgroundInputReadOnly = Color(0xFFD5D5D5);
   static const backgroundInput = Color(0xFFE5E5E5);
+  static const dashline = Color(0xFFEEEEEE);
   static const divider = Color(0xFFDEDEDE);
   static const grey21 = Color(0xFF212121);
   static const grey77 = Color(0xFF777777);

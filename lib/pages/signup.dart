@@ -14,6 +14,7 @@ import '../pages/verification_code.dart';
 import '../providers/access_token.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
+import '../providers/local_auth.dart';
 import '../providers/locale.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
@@ -25,10 +26,14 @@ import '../widgets/sms_verify.dart';
 import '../widgets/views.dart';
 
 mixin _Providers {
-  StringValueProvider get telCodeProvider => stringValueProvider(StringValueClan.countryCode);
-  TextInputProvider get telNoProvider => textInputProvider(TextInputClan.signupPhoneNumber);
-  BoolValueProvider get agreementProvider => boolValueProvider(BoolValueClan.userAgreementChecked);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.signupLoading);
+  StringValueProvider get telCodeProvider =>
+      stringValueProvider(StringValueClan.countryCode);
+  TextInputProvider get telNoProvider =>
+      textInputProvider(TextInputClan.signupPhoneNumber);
+  BoolValueProvider get agreementProvider =>
+      boolValueProvider(BoolValueClan.userAgreementChecked);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.signupLoading);
 }
 
 class SignupPage extends StatelessWidget with SignMixin {
@@ -41,7 +46,7 @@ class SignupPage extends StatelessWidget with SignMixin {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        actions: [languageButton,],
+        actions: [languageButton],
       ),
       backgroundColor: Colors.white,
       body: GestureDetector(
@@ -70,7 +75,7 @@ class SignupPage extends StatelessWidget with SignMixin {
             ),
           ),
         ),
-      )
+      ),
     );
   }
 }
@@ -92,12 +97,11 @@ class _SignupLogo extends StatelessWidget {
 }
 
 class _PhoneNumberInput extends ConsumerWidget with _Providers {
-
   onCountryPick(WidgetRef ref) async {
     final countryCode = ref.read(telCodeProvider);
     final country = await showCountryPicker(
       context: ref.context,
-      selectedCountry: countryCode
+      selectedCountry: countryCode,
     );
     if (country != null) {
       ref.read(telCodeProvider.notifier).set(country.code);
@@ -110,23 +114,30 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
     final countryCode = ref.watch(telCodeProvider);
     return TextInputView(
       title: context.t.sign.phoneNumber,
-      placeholder: context.t.sign.pPhoneNumber, 
+      placeholder: context.t.sign.pPhoneNumber,
       keyboardType: TextInputType.phone,
       ignoreError: true,
       autofocus: true,
       maxLength: 15,
       leading: TextButton(
-        onPressed: () => onCountryPick(ref), 
+        onPressed: () => onCountryPick(ref),
         child: Row(
           children: [
-            Text('+$countryCode', style: Theme.of(context).textTheme.bodyMedium,),
-            const Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.text,)
+            Text(
+              '+$countryCode',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const Icon(
+              Icons.keyboard_arrow_down,
+              size: 18,
+              color: AppColors.text,
+            ),
           ],
         ),
       ),
       onChanged: (text) {
         ref.read(telNoProvider.notifier).set(text);
-      }
+      },
     );
   }
 }
@@ -134,21 +145,22 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
 class _Agreement extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
-      color: AppColors.grey8F
-    );
+    final textStyle = Theme.of(
+      context,
+    ).textTheme.bodySmall?.copyWith(color: AppColors.grey8F);
     final loading = ref.watch(loadingProvider);
     final agreed = ref.watch(agreementProvider);
     final color = agreed ? AppColors.primary : AppColors.grey8F;
     return Row(
       children: [
-        const SizedBox(width: 15,),
+        const SizedBox(width: 15),
         CupertinoButton(
           padding: EdgeInsets.zero,
           sizeStyle: CupertinoButtonSize.small,
-          child: agreed
-            ? Icon(Icons.check_circle, size: 14, color: color,)
-            : Icon(Icons.circle_outlined, size: 14, color: color,),
+          child:
+              agreed
+                  ? Icon(Icons.check_circle, size: 14, color: color)
+                  : Icon(Icons.circle_outlined, size: 14, color: color),
           onPressed: () {
             if (loading) {
               return;
@@ -165,18 +177,21 @@ class _Agreement extends ConsumerWidget with _Providers {
                 TextSpan(
                   text: '《${context.t.sign.policyPrivacy}》',
                   style: textStyle?.copyWith(color: AppColors.primary),
-                  recognizer: TapGestureRecognizer()
-                    ..onTap = () {
-                      final lang = LocaleSettings.currentLocale.languageRegionCode;
-                      final url = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
-                      context.pushNamed(
-                        AppRoute.web.name, 
-                        extra: WebInfo(
-                          title: context.t.sign.policyPrivacy, 
-                          url: url,
-                        ),
-                      );
-                    }
+                  recognizer:
+                      TapGestureRecognizer()
+                        ..onTap = () {
+                          final lang =
+                              LocaleSettings.currentLocale.languageRegionCode;
+                          final url =
+                              '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
+                          context.pushNamed(
+                            AppRoute.web.name,
+                            extra: WebInfo(
+                              title: context.t.sign.policyPrivacy,
+                              url: url,
+                            ),
+                          );
+                        },
                 ),
               ],
             ),
@@ -188,27 +203,36 @@ class _Agreement extends ConsumerWidget with _Providers {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-
   onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
     final telCode = ref.read(telCodeProvider);
     final telNo = ref.read(telNoProvider);
     try {
       ref.read(loadingProvider.notifier).set(true);
-      await ref.read(apiCheckUserExistProvider(telCode: telCode, telNo: telNo).future);
+      await ref.read(
+        apiCheckUserExistProvider(telCode: telCode, telNo: telNo).future,
+      );
       ref.read(loadingProvider.notifier).set(false);
-      final verified = await startSMSVerify(ref.context, telNo: telNo, telCode: telCode);
+      final verified = await startSMSVerify(
+        ref.context,
+        telNo: telNo,
+        telCode: telCode,
+      );
       if (verified != true) {
         return;
       }
       String? token;
       final smsCode = await showVerificationCodePage(
-        ref.context, 
-        telCode: telCode, 
+        ref.context,
+        telCode: telCode,
         telNo: telNo,
         syncCallAfterVerified: (smsCode) async {
           try {
-            final params = SignupParams(telCode: telCode, telNo: telNo, smsCode: smsCode);
+            final params = SignupParams(
+              telCode: telCode,
+              telNo: telNo,
+              smsCode: smsCode,
+            );
             token = await ref.read(apiSignupProvider(params).future);
             showToast(ref.context.t.pinCodeTwice.signupSucceed);
             return true;
@@ -216,7 +240,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             showErrorToast(e);
             return false;
           }
-        }
+        },
       );
       if (smsCode == null) {
         return;
@@ -227,6 +251,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       // }
       var succeed = await showPinCodeSetting(ref.context, token: token!);
       if (succeed == true) {
+        ref.read(shouldAuthOnHomePageProvider.notifier).set(false);
         ref.read(accessTokenProvider.notifier).set(token!);
         ref.context.goNamed(AppRoute.home.name);
       }
@@ -243,11 +268,12 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final loading = ref.watch(loadingProvider);
 
     final isEmpty = telNo.length < 6 || !agreed;
-    final state = loading
-      ? ButtonState.loading
-      : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
+    final state =
+        loading
+            ? ButtonState.loading
+            : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
     return StateButton(
-      label: context.t.common.next, 
+      label: context.t.common.next,
       state: state,
       onPressed: () => onSubmit(ref),
     );

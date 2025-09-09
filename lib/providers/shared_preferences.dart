@@ -9,6 +9,9 @@ const _languageKey = 'language';
 const _pinCodeAuthTimeKey = 'pinCodeAuthTime';
 const _pinCodeKey = 'piCode';
 const _pinCodeLastSeenDateKey = 'pinCodeLastSeenDate';
+const _localAuthSystemEnabledKey = 'localAuthSystemEnabled';
+const _localAuthPatternKey = 'localAuthPattern';
+const _backgroundLockLatencyKey = 'backgroundLockLatency';
 
 @riverpod
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
@@ -36,6 +39,28 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
   Future<void> savePinCodeLastSeenDate(String? value) =>
       _saveString(_pinCodeLastSeenDateKey, value);
 
+  bool? get localAuthSystemEnabled => _readBool(_localAuthSystemEnabledKey);
+  Future<void> setLocalAuthSystemEnabled(bool? value) =>
+      _saveBool(_localAuthSystemEnabledKey, value);
+
+  List<int>? get localAuthPattern {
+    final list = getStringList(_localAuthPatternKey);
+    return list?.map((x) => int.parse(x)).toList();
+  }
+
+  Future<void> setLocalAuthPattern(List<int>? values) async {
+    if (values != null) {
+      final list = values.map((x) => x.toString()).toList();
+      await setStringList(_localAuthPatternKey, list);
+    } else {
+      await remove(_localAuthPatternKey);
+    }
+  }
+
+  int? get backgroundLockLatencyIndex => _readInt(_backgroundLockLatencyKey);
+  Future<void> saveBackgroundLockLatencyIndex(int? value) =>
+      _saveInt(_backgroundLockLatencyKey, value);
+
   String? _readString(String key) => getString(key);
   Future<void> _saveString(String key, String? value) => switch (value) {
     final value? => setString(key, value),
@@ -45,6 +70,12 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
   int? _readInt(String key) => getInt(key);
   Future<void> _saveInt(String key, int? value) => switch (value) {
     final value? => setInt(key, value),
+    null => remove(key),
+  };
+
+  bool? _readBool(String key) => getBool(key);
+  Future<void> _saveBool(String key, bool? value) => switch (value) {
+    final value? => setBool(key, value),
     null => remove(key),
   };
 }

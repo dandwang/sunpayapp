@@ -10,12 +10,11 @@ import '../models/transfer.dart';
 import '../pages/customer_service.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
-import '../providers/pin_code_auth_type.dart';
 import '../providers/shared_preferences.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/globals.dart';
-import '../utils/lock_screen.dart';
+import '../utils/local_auth.dart';
 import '../utils/routes.dart';
 import '../widgets/pin_code_input.dart';
 
@@ -361,7 +360,7 @@ class _Inputs extends ConsumerWidget with _Providers {
       await ref.read(provider.future);
       _savePinCode(ref, code);
       if (forceVerify) {
-        unlockAppScreen();
+        unlockScreen();
       } else {
         Navigator.of(ref.context, rootNavigator: true).pop(code);
       }
@@ -422,8 +421,7 @@ String? _readPinCode(WidgetRef ref) {
   if (lastSeenDateString == null) return null;
   final lastSeenDate = DateTime.parse(lastSeenDateString);
   final duration = DateTime.now().difference(lastSeenDate);
-  final threshold = ref.read(pinCodeAuthTypeProvider).duration;
-  if (duration > threshold) {
+  if (duration > const Duration(minutes: 5)) {
     return null;
   }
   return prefs.pinCode;
