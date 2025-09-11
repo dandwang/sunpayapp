@@ -56,10 +56,8 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
 
     ref.listenManual(appLockEnabledProvider, (_, asyncValue) async {
-      logger.i('APP LISTEN appLockEnabledProvider ---> $asyncValue');
       if (asyncValue.isLoading || !asyncValue.hasValue) return;
       final enabled = asyncValue.requireValue;
-      logger.i('app lock enabled $enabled');
       setLockScreenEnabled(enabled);
       if (!enabled) {
         // if we are in lock screen
@@ -72,7 +70,6 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     });
 
     ref.listenManual(backgroundLockLatencyProvider, (_, duration) {
-      logger.i('APP LISTEN backgroundLockLatencyProvider ---> $duration');
       setLockScreenBackgroundLockLatency(duration);
     });
 
