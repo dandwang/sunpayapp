@@ -55,7 +55,9 @@ enum AppRoute {
   thunesContactList,
   thunesOrderList,
   splashScreen,
-  setPatternLock,
+  setPatternLock;
+
+  String get path => '/$name';
 }
 
 enum AppRoutePathParameter {

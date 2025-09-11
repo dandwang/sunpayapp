@@ -95,15 +95,16 @@ GoRouter router(Ref ref) {
   // NOTE: use ref.read here instead of ref.watch
   // because we need the state only on app launching
   final accessToken = ref.read(accessTokenProvider);
-  final rootRoutePath = accessToken == null ? '/' : '/${AppRoute.home.name}';
+  final rootRoutePath =
+      accessToken == null ? AppRoute.login.path : AppRoute.home.path;
   return GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: '/${AppRoute.splashScreen.name}',
+    initialLocation: AppRoute.splashScreen.path,
     observers: [_RouteObserver(ref)],
     routes: [
       GoRoute(
         name: AppRoute.splashScreen.name,
-        path: '/${AppRoute.splashScreen.name}',
+        path: AppRoute.splashScreen.path,
         builder: (context, state) {
           return SplashScreenPage(rootRoutePath: rootRoutePath);
         },
@@ -111,7 +112,7 @@ GoRouter router(Ref ref) {
       _signRoute,
       GoRoute(
         name: AppRoute.pinCodeVerify.name,
-        path: '/${AppRoute.pinCodeVerify.name}',
+        path: AppRoute.pinCodeVerify.path,
         builder: (context, state) {
           final parameters = state.uri.queryParameters;
           final countryCode =
@@ -127,12 +128,12 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(
         name: AppRoute.customerService.name,
-        path: '/${AppRoute.customerService.name}',
+        path: AppRoute.customerService.path,
         builder: (context, state) => const CustomerServicePage(),
       ),
       GoRoute(
         name: AppRoute.setName.name,
-        path: '/${AppRoute.setName.name}',
+        path: AppRoute.setName.path,
         builder: (context, state) {
           final parameters = state.uri.queryParameters;
           final token = parameters[AppRouteQueryParameter.token.name]!;
@@ -141,14 +142,14 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(
         name: AppRoute.setPassword2.name,
-        path: '/${AppRoute.setPassword2.name}',
+        path: AppRoute.setPassword2.path,
         builder: (context, state) {
           return SetPassword2Page(options: state.extra as Map);
         },
       ),
       GoRoute(
         name: AppRoute.setPinCode.name,
-        path: '/${AppRoute.setPinCode.name}',
+        path: AppRoute.setPinCode.path,
         builder: (context, state) {
           final parameters = state.uri.queryParameters;
           final token = parameters[AppRouteQueryParameter.token.name];
@@ -157,7 +158,7 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(
         name: AppRoute.verificationCode.name,
-        path: '/${AppRoute.verificationCode.name}',
+        path: AppRoute.verificationCode.path,
         builder: (context, state) {
           final parameters = state.uri.queryParameters;
           final countryCode =
@@ -174,12 +175,12 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(
         name: AppRoute.web.name,
-        path: '/${AppRoute.web.name}',
+        path: AppRoute.web.path,
         builder: (context, state) => WebPage(state.extra as WebInfo),
       ),
       GoRoute(
         name: AppRoute.coinedBillList.name,
-        path: '/${AppRoute.coinedBillList.name}',
+        path: AppRoute.coinedBillList.path,
         builder:
             (context, state) =>
                 CoinedBillListPage(asset: state.extra as BillAsset),
@@ -206,6 +207,7 @@ GoRouter router(Ref ref) {
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = await _handleDeepLink(ref, state.uri);
+        logger.i('redirectedUri $redirectedUri');
       }
       _lastState = state;
       return redirectedUri?.toString();
@@ -218,7 +220,7 @@ Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
   if (accessToken == null) {
     // user is not logged in, redirect to login page with reason
     return Uri(
-      path: '/',
+      path: AppRoute.login.path,
       queryParameters: {
         AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
       },
@@ -230,7 +232,7 @@ Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
     if (!me.isRegisteredUser) {
       // user is not logged in, redirect to login page with reason
       return Uri(
-        path: '/',
+        path: AppRoute.login.path,
         queryParameters: {
           AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
         },
@@ -238,15 +240,15 @@ Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
     }
     if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
       return Uri(
-        path: '/${AppRoute.home.name}/${AppRoute.authorization.name}',
+        path: '${AppRoute.home.path}${AppRoute.authorization.path}',
         queryParameters: uri.queryParameters,
       );
     } else if (uri.path == AppRoutePathParameter.requestPay.name) {
       if (!me.isKYCed) {
-        return Uri(path: '/${AppRoute.home.name}/${AppRoute.kyc.name}');
+        return Uri(path: '${AppRoute.home.path}${AppRoute.kyc.path}');
       }
       return Uri(
-        path: '/${AppRoute.home.name}/${AppRoute.payment.name}',
+        path: '${AppRoute.home.path}${AppRoute.payment.path}',
         queryParameters: uri.queryParameters,
       );
     }
@@ -376,24 +378,24 @@ List<StatefulShellBranch> _branches = [
     routes: [
       GoRoute(
         name: AppRoute.home.name,
-        path: '/${AppRoute.home.name}',
+        path: AppRoute.home.path,
         builder: (context, state) => const HomePage(),
         routes: [
           GoRoute(
             name: AppRoute.thunes.name,
-            path: '/${AppRoute.thunes.name}',
+            path: AppRoute.thunes.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const ThunesPage(),
             routes: [
               GoRoute(
                 name: AppRoute.thunesInputAmount.name,
-                path: '/${AppRoute.thunesInputAmount.name}',
+                path: AppRoute.thunesInputAmount.path,
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const ThunesInputAmountPage(),
                 routes: [
                   GoRoute(
                     name: AppRoute.thunesPayment.name,
-                    path: '/${AppRoute.thunesPayment.name}',
+                    path: AppRoute.thunesPayment.path,
                     parentNavigatorKey: rootNavigatorKey,
                     builder:
                         (context, state) => ThunesPaymentPage(
@@ -404,13 +406,13 @@ List<StatefulShellBranch> _branches = [
               ),
               GoRoute(
                 name: AppRoute.thunesContactList.name,
-                path: '/${AppRoute.thunesContactList.name}',
+                path: AppRoute.thunesContactList.path,
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const ThunesContactListPage(),
               ),
               GoRoute(
                 name: AppRoute.thunesOrderList.name,
-                path: '/${AppRoute.thunesOrderList.name}',
+                path: AppRoute.thunesOrderList.path,
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const ThunesOrderListPage(),
               ),
@@ -418,7 +420,7 @@ List<StatefulShellBranch> _branches = [
           ),
           GoRoute(
             name: AppRoute.kyc.name,
-            path: '/${AppRoute.kyc.name}',
+            path: AppRoute.kyc.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) {
               final parameters = state.uri.queryParameters;
@@ -432,20 +434,20 @@ List<StatefulShellBranch> _branches = [
             routes: [
               GoRoute(
                 name: AppRoute.kycAuth.name,
-                path: '/${AppRoute.kycAuth.name}',
+                path: AppRoute.kycAuth.path,
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const KycAuthPage(),
               ),
               GoRoute(
                 name: AppRoute.kycCardImages.name,
-                path: '/${AppRoute.kycCardImages.name}',
+                path: AppRoute.kycCardImages.path,
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (context, state) => const KycCardImagesPage(),
               ),
             ],
           ),
           GoRoute(
-            path: '/${AppRoute.authorization.name}',
+            path: AppRoute.authorization.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) {
               final parameters = state.uri.queryParameters;
@@ -466,7 +468,7 @@ List<StatefulShellBranch> _branches = [
             },
           ),
           GoRoute(
-            path: '/${AppRoute.payment.name}',
+            path: AppRoute.payment.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) {
               final parameters = state.uri.queryParameters;
@@ -487,16 +489,16 @@ List<StatefulShellBranch> _branches = [
           _exchangeRoute,
           _costOfLivingRoute,
           GoRoute(
-            path: AppRoute.paymentResult.name,
             name: AppRoute.paymentResult.name,
+            path: AppRoute.paymentResult.path,
             parentNavigatorKey: rootNavigatorKey,
             builder:
                 (_, state) =>
                     PaymentResultPage(data: state.extra as PaymentResult),
           ),
           GoRoute(
-            path: AppRoute.paymentInProgress.name,
             name: AppRoute.paymentInProgress.name,
+            path: AppRoute.paymentInProgress.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (_, state) {
               final parameters = state.uri.queryParameters;
@@ -509,20 +511,20 @@ List<StatefulShellBranch> _branches = [
             },
           ),
           GoRoute(
-            path: AppRoute.assetList.name,
             name: AppRoute.assetList.name,
+            path: AppRoute.assetList.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (_, state) => const AssetListPage(),
           ),
           GoRoute(
             name: AppRoute.scan.name,
-            path: '/${AppRoute.scan.name}',
+            path: AppRoute.scan.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const ScanPage(),
           ),
           GoRoute(
             name: AppRoute.scanToPay.name,
-            path: '/${AppRoute.scanToPay.name}',
+            path: AppRoute.scanToPay.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) {
               final (qrcode, payee) = state.extra as (String, Payee);
@@ -531,13 +533,13 @@ List<StatefulShellBranch> _branches = [
           ),
           GoRoute(
             name: AppRoute.cards.name,
-            path: '/${AppRoute.cards.name}',
+            path: AppRoute.cards.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const CardsPage(),
           ),
           GoRoute(
             name: AppRoute.billList.name,
-            path: '/${AppRoute.billList.name}',
+            path: AppRoute.billList.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const BillListPage(),
           ),
@@ -549,37 +551,37 @@ List<StatefulShellBranch> _branches = [
     routes: [
       GoRoute(
         name: AppRoute.me.name,
-        path: '/${AppRoute.me.name}',
+        path: AppRoute.me.path,
         builder: (context, state) => const MePage(),
         routes: [
           GoRoute(
             parentNavigatorKey: rootNavigatorKey,
             name: AppRoute.profileSettings.name,
-            path: '/${AppRoute.profileSettings.name}',
+            path: AppRoute.profileSettings.path,
             builder: (context, state) => const ProfileSettingsPage(),
             routes: [
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
                 name: AppRoute.changeAvatar.name,
-                path: '/${AppRoute.changeAvatar.name}',
+                path: AppRoute.changeAvatar.path,
                 builder: (context, state) => const ChangeAvatarPage(),
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
                 name: AppRoute.changeNickname.name,
-                path: '/${AppRoute.changeNickname.name}',
+                path: AppRoute.changeNickname.path,
                 builder: (context, state) => const ChangeNicknamePage(),
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
                 name: AppRoute.phoneNumber.name,
-                path: '/${AppRoute.phoneNumber.name}',
+                path: AppRoute.phoneNumber.path,
                 builder: (context, state) => PhoneNumberPage(),
                 routes: [
                   GoRoute(
                     parentNavigatorKey: rootNavigatorKey,
                     name: AppRoute.verifyPhoneNumber.name,
-                    path: '/${AppRoute.verifyPhoneNumber.name}',
+                    path: AppRoute.verifyPhoneNumber.path,
                     builder:
                         (context, state) => VerifyPhoneNumberPage(
                           reason: state.extra as VerifyPhoneNumberReason,
@@ -590,7 +592,7 @@ List<StatefulShellBranch> _branches = [
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
                 name: AppRoute.verifyPassword.name,
-                path: '/${AppRoute.verifyPassword.name}',
+                path: AppRoute.verifyPassword.path,
                 builder:
                     (context, state) => VerifyPasswordPage(
                       reason: state.extra as VerifyPasswordReason,
@@ -599,7 +601,7 @@ List<StatefulShellBranch> _branches = [
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
                 name: AppRoute.setPassword.name,
-                path: '/${AppRoute.setPassword.name}',
+                path: AppRoute.setPassword.path,
                 builder: (context, state) => SetPasswordPage(),
               ),
             ],
@@ -607,13 +609,13 @@ List<StatefulShellBranch> _branches = [
           GoRoute(
             parentNavigatorKey: rootNavigatorKey,
             name: AppRoute.securitySettings.name,
-            path: '/${AppRoute.securitySettings.name}',
+            path: AppRoute.securitySettings.path,
             builder: (context, state) => const SecuritySettingsPage(),
             routes: [
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
                 name: AppRoute.setPatternLock.name,
-                path: '/${AppRoute.setPatternLock.name}',
+                path: AppRoute.setPatternLock.path,
                 builder: (context, state) => const SetPatternLockPage(),
               ),
             ],
@@ -621,19 +623,19 @@ List<StatefulShellBranch> _branches = [
           GoRoute(
             parentNavigatorKey: rootNavigatorKey,
             name: AppRoute.languageSettings.name,
-            path: '/${AppRoute.languageSettings.name}',
+            path: AppRoute.languageSettings.path,
             builder: (context, state) => const LanguageSettingsPage(),
           ),
           GoRoute(
             parentNavigatorKey: rootNavigatorKey,
             name: AppRoute.contactUs.name,
-            path: '/${AppRoute.contactUs.name}',
+            path: AppRoute.contactUs.path,
             builder: (context, state) => const ContactUsPage(),
           ),
           GoRoute(
             parentNavigatorKey: rootNavigatorKey,
             name: AppRoute.settings.name,
-            path: '/${AppRoute.settings.name}',
+            path: AppRoute.settings.path,
             builder: (context, state) => const SettingsPage(),
           ),
         ],
@@ -644,7 +646,7 @@ List<StatefulShellBranch> _branches = [
 
 GoRoute _signRoute = GoRoute(
   name: AppRoute.login.name,
-  path: '/',
+  path: AppRoute.login.path,
   builder: (context, state) {
     final reason =
         state.uri.queryParameters[AppRouteQueryParameter.reason.name];
@@ -653,60 +655,60 @@ GoRoute _signRoute = GoRoute(
   routes: [
     GoRoute(
       name: AppRoute.signup.name,
-      path: '/${AppRoute.signup.name}',
+      path: AppRoute.signup.path,
       builder: (context, state) => const SignupPage(),
       pageBuilder: (_, __) => const CupertinoPage(child: SignupPage()),
     ),
     GoRoute(
       name: AppRoute.forgotPassword.name,
-      path: '/${AppRoute.forgotPassword.name}',
+      path: AppRoute.forgotPassword.path,
       builder: (context, state) => const ForgotPasswordPage(),
     ),
   ],
 );
 
 GoRoute _receiveQrcodeRoute = GoRoute(
-  path: AppRoute.receiveQrcode.name,
   name: AppRoute.receiveQrcode.name,
+  path: AppRoute.receiveQrcode.path,
   parentNavigatorKey: rootNavigatorKey,
   builder: (context, state) => const ReceiveQrcodePage(),
 );
 
 GoRoute _transferRoute = GoRoute(
-  path: AppRoute.transfer.name,
   name: AppRoute.transfer.name,
+  path: AppRoute.transfer.path,
   parentNavigatorKey: rootNavigatorKey,
   pageBuilder: (_, __) {
     return const CupertinoPage(child: TransferEntryPage());
   },
   routes: [
     GoRoute(
-      path: AppRoute.transfer2Lantonpay.name,
       name: AppRoute.transfer2Lantonpay.name,
+      path: AppRoute.transfer2Lantonpay.path,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, __) {
         return const CupertinoPage(child: Transfer2LantonPayPage());
       },
     ),
     GoRoute(
-      path: AppRoute.transfer2BakongBank.name,
       name: AppRoute.transfer2BakongBank.name,
+      path: AppRoute.transfer2BakongBank.path,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, __) {
         return const CupertinoPage(child: Transfer2BakongBankPage());
       },
     ),
     GoRoute(
-      path: AppRoute.transfer2BakongWallet.name,
       name: AppRoute.transfer2BakongWallet.name,
+      path: AppRoute.transfer2BakongWallet.path,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, __) {
         return const CupertinoPage(child: Transfer2BakongWalletPage());
       },
     ),
     GoRoute(
-      path: AppRoute.transferConfirm.name,
       name: AppRoute.transferConfirm.name,
+      path: AppRoute.transferConfirm.path,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, state) {
         return CupertinoPage(
@@ -718,16 +720,16 @@ GoRoute _transferRoute = GoRoute(
 );
 
 GoRoute _exchangeRoute = GoRoute(
-  path: AppRoute.exchange.name,
   name: AppRoute.exchange.name,
+  path: AppRoute.exchange.path,
   parentNavigatorKey: rootNavigatorKey,
   pageBuilder: (_, __) {
     return const CupertinoPage(child: ExchangePage());
   },
   routes: [
     GoRoute(
-      path: AppRoute.exchangeConfirm.name,
       name: AppRoute.exchangeConfirm.name,
+      path: AppRoute.exchangeConfirm.path,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, state) {
         return CupertinoPage(
@@ -739,32 +741,32 @@ GoRoute _exchangeRoute = GoRoute(
 );
 
 GoRoute _costOfLivingRoute = GoRoute(
-  path: AppRoute.costOfLiving.name,
   name: AppRoute.costOfLiving.name,
+  path: AppRoute.costOfLiving.path,
   parentNavigatorKey: rootNavigatorKey,
   pageBuilder: (_, __) {
     return const CupertinoPage(child: CostOfLivingPage());
   },
   routes: [
     GoRoute(
-      path: AppRoute.phoneBill.name,
       name: AppRoute.phoneBill.name,
+      path: AppRoute.phoneBill.path,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, __) {
         return const CupertinoPage(child: PhoneBillPage());
       },
     ),
     GoRoute(
-      path: AppRoute.waterBill.name,
       name: AppRoute.waterBill.name,
+      path: AppRoute.waterBill.path,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, __) {
         return const CupertinoPage(child: WaterBillPage());
       },
     ),
     GoRoute(
-      path: AppRoute.elecBill.name,
       name: AppRoute.elecBill.name,
+      path: AppRoute.elecBill.path,
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, __) {
         return const CupertinoPage(child: ElecBillPage());
