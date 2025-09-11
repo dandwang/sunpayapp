@@ -7,20 +7,35 @@ import 'shared_preferences.dart';
 
 part 'locale.g.dart';
 
-enum SupportedLanguageCode {
+// two-letter code
+enum SupportedLanguage {
   zh,
   en,
   // vi,
   km;
 
-  static SupportedLanguageCode named(String name) =>
-      SupportedLanguageCode.values.byName(name);
+  static SupportedLanguage fromName(String name) =>
+      SupportedLanguage.values.byName(name);
 
-  String get languageRegionCode => switch (this) {
-    SupportedLanguageCode.zh => 'zh-CN',
-    SupportedLanguageCode.en => 'en-US',
-    // SupportedLanguageCode.vi => 'vi-VN',
-    SupportedLanguageCode.km => 'km-KH',
+  String get regionCode => switch (this) {
+    SupportedLanguage.zh => 'zh-CN',
+    SupportedLanguage.en => 'en-US',
+    // SupportedLanguage.vi => 'vi-VN',
+    SupportedLanguage.km => 'km-KH',
+  };
+
+  String get nativeDisplayName => switch (this) {
+    SupportedLanguage.zh => '简体中文',
+    SupportedLanguage.en => 'English',
+    // SupportedLanguage.vi => 'Tiếng Việt',
+    SupportedLanguage.km => 'ខ្មែរ',
+  };
+
+  String get localizedDisplayName => switch (this) {
+    SupportedLanguage.zh => t.languageSettings.zh,
+    SupportedLanguage.en => t.languageSettings.en,
+    // SupportedLanguage.vi => t.languageSettings.vi,
+    SupportedLanguage.km => t.languageSettings.km,
   };
 }
 
@@ -51,7 +66,7 @@ Stream<AppLocale> locale(Ref ref) {
 
 extension AppLocaleExtension on AppLocale {
   String get languageRegionCode =>
-      SupportedLanguageCode.named(languageCode).languageRegionCode;
+      SupportedLanguage.fromName(languageCode).regionCode;
 }
 
 Future<void> setLocaleSettings(String? languageCode) async {

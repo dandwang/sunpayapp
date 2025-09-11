@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/common/extensions/iterable.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/locale.dart';
@@ -13,10 +14,6 @@ class LanguageSettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(languageProvider);
-    final titleStyle = Theme.of(context).textTheme.bodyLarge;
-    final subtitleStyle = Theme.of(
-      context,
-    ).textTheme.bodySmall!.copyWith(color: AppColors.text2);
     return Scaffold(
       appBar: AppBar(title: Text(t.languageSettings.self)),
       body: ListView(
@@ -36,64 +33,43 @@ class LanguageSettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 20),
-          _boxWrapper(
-            child: Column(
-              children: [
-                ListTile(
-                  title: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('简体中文', style: titleStyle),
-                      Text(t.languageSettings.zh, style: subtitleStyle),
-                    ],
-                  ),
-                  trailing:
-                      language == 'zh'
-                          ? Image.asset('assets/checked.png')
-                          : const SizedBox.shrink(),
-                  onTap: () {
-                    ref.read(languageProvider.notifier).set('zh');
-                  },
-                ),
-                _divider,
-                ListTile(
-                  title: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('English', style: titleStyle),
-                      Text(t.languageSettings.en, style: subtitleStyle),
-                    ],
-                  ),
-                  trailing:
-                      language == 'en'
-                          ? Image.asset('assets/checked.png')
-                          : const SizedBox.shrink(),
-                  onTap: () {
-                    ref.read(languageProvider.notifier).set('en');
-                  },
-                ),
-                _divider,
-                ListTile(
-                  title: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('ខ្មែរ', style: titleStyle),
-                      Text(t.languageSettings.km, style: subtitleStyle),
-                    ],
-                  ),
-                  trailing:
-                      language == 'km'
-                          ? Image.asset('assets/checked.png')
-                          : const SizedBox.shrink(),
-                  onTap: () {
-                    ref.read(languageProvider.notifier).set('km');
-                  },
-                ),
-              ],
-            ),
-          ),
+          _boxWrapper(child: Column(children: _languageTiles(context, ref))),
         ],
       ),
+    );
+  }
+
+  List<Widget> _languageTiles(BuildContext context, WidgetRef ref) =>
+      List.generate(
+        SupportedLanguage.values.length,
+        (i) => _languageTile(context, ref, SupportedLanguage.values[i]),
+      ).joinAny(_divider).toList();
+
+  Widget _languageTile(
+    BuildContext context,
+    WidgetRef ref,
+    SupportedLanguage lang,
+  ) {
+    final selectedLanguage = ref.watch(languageProvider);
+    final titleStyle = Theme.of(context).textTheme.bodyLarge;
+    final subtitleStyle = Theme.of(
+      context,
+    ).textTheme.bodySmall!.copyWith(color: AppColors.grey77);
+    return ListTile(
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(lang.nativeDisplayName, style: titleStyle),
+          Text(lang.localizedDisplayName, style: subtitleStyle),
+        ],
+      ),
+      trailing:
+          selectedLanguage == lang.name
+              ? Image.asset('assets/checked.png')
+              : const SizedBox.shrink(),
+      onTap: () {
+        ref.read(languageProvider.notifier).set(lang.name);
+      },
     );
   }
 

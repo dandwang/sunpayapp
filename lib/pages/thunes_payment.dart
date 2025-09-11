@@ -273,7 +273,7 @@ class ThunesPaymentPage extends ConsumerWidget {
     return TextStyle(
       color: Colors.white,
       fontWeight: FontWeight.bold,
-      fontSize: langCode == SupportedLanguageCode.zh.name ? 34 : 18,
+      fontSize: langCode == SupportedLanguage.zh.name ? 34 : 18,
     );
   }
 

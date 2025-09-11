@@ -106,7 +106,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
         GlobalCupertinoLocalizations.delegate,
         DefaultWidgetsLocalizations.delegate,
       ],
-      supportedLocales: SupportedLanguageCode.values.map((e) => Locale(e.name)),
+      supportedLocales: SupportedLanguage.values.map((e) => Locale(e.name)),
       theme: ref.watch(themeProvider),
       routerConfig: ref.watch(routerProvider),
       builder: EasyLoading.init(
