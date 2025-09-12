@@ -206,7 +206,7 @@ GoRouter router(Ref ref) {
       logger.i('LantonPay redirect to: ${state.uri}');
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
-        redirectedUri = await _handleDeepLink(ref, state.uri);
+        redirectedUri = await _redirectForDeepLink(ref, state.uri);
         logger.i('redirectedUri $redirectedUri');
       }
       _lastState = state;
@@ -215,7 +215,8 @@ GoRouter router(Ref ref) {
   );
 }
 
-Future<Uri?> _handleDeepLink(Ref ref, Uri uri) async {
+// redirected uri path must start with '/'
+Future<Uri?> _redirectForDeepLink(Ref ref, Uri uri) async {
   final accessToken = ref.read(accessTokenProvider);
   if (accessToken == null) {
     // user is not logged in, redirect to login page with reason
