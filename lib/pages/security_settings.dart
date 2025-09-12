@@ -42,24 +42,17 @@ class SecuritySettingsPage extends ConsumerWidget {
                       );
                     },
                   ),
-                  _divider,
-                  const _ScreenLock(),
+                  // _divider,
+                  //
                 ],
               ),
             ),
+            const _ScreenLock(),
           ],
         ),
       ),
     );
   }
-
-  Widget _boxWrapper({required Widget child}) => BoxWrapper(
-    margin: const EdgeInsets.symmetric(horizontal: 16),
-    child: child,
-  );
-
-  Widget get _divider =>
-      const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
 }
 
 class _ScreenLock extends ConsumerStatefulWidget {
@@ -82,78 +75,108 @@ class _ScreenLockState extends ConsumerState<_ScreenLock> {
         ref.watch(localAuthSystemEnabledProvider).valueOrNull ?? false;
     final patternEnabled = ref.watch(localAuthPatternEnabledProvider);
     const padding = EdgeInsets.symmetric(horizontal: 16, vertical: 4);
-    const dashLine = Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
-      child: DottedLine(dashColor: AppColors.dashline),
-    );
     // const divider = AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
     return ListView(
       shrinkWrap: true,
       children: [
-        AppListTile(titleText: t.localAuth.self),
-        dashLine,
         AppListTile(
-          titleText: t.pin.authTime.self,
-          trailingText: backgroundLockLatency.description,
-          hasDetail: true,
-          onTap: () {
-            showAppSheet(
-              context,
-              builder: (_) => const BackgroundLockLatencySheet(),
-            );
-          },
+          horizontalTitleGap: 0,
+          leading: Image.asset('assets/local_auth_lock.png'),
+          titleText: t.localAuth.self,
         ),
-        dashLine,
-        ListTile(
-          contentPadding: padding,
-          title: Column(
+        _boxWrapper(
+          child: ListView(
+            shrinkWrap: true,
             children: [
-              Row(children: [Text(t.localAuth.system.self)]),
-              Row(
-                children: [
-                  Text(
-                    t.localAuth.system.description,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium!.copyWith(color: AppColors.greyBB),
-                  ),
-                ],
+              AppListTile(
+                titleText: t.pin.authTime.self,
+                trailingText: backgroundLockLatency.description,
+                hasDetail: true,
+                onTap: () {
+                  showAppSheet(
+                    context,
+                    builder: (_) => const BackgroundLockLatencySheet(),
+                  );
+                },
+              ),
+              _divider,
+              ListTile(
+                contentPadding: padding,
+                title: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Image.asset('assets/local_auth_biometric.png'),
+                        const SizedBox(width: 8),
+                        Text(t.localAuth.system.self),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Text(
+                          t.localAuth.system.description,
+                          style: Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(color: AppColors.greyBB),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                trailing: CupertinoSwitch(
+                  value: systemEnabled,
+                  onChanged: (bool value) async {
+                    await ref
+                        .read(localAuthSystemEnabledProvider.notifier)
+                        .toggle();
+                  },
+                ),
+              ),
+              _divider,
+              ListTile(
+                contentPadding: padding,
+                title: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Image.asset('assets/local_auth_pattern.png'),
+                        const SizedBox(width: 8),
+                        Text(t.localAuth.pattern.self),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Text(
+                          t.localAuth.pattern.description,
+                          style: Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(color: AppColors.greyBB),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                trailing: CupertinoSwitch(
+                  value: patternEnabled,
+                  onChanged: (bool value) async {
+                    await ref
+                        .read(localAuthPatternEnabledProvider.notifier)
+                        .toggle();
+                  },
+                ),
               ),
             ],
-          ),
-          trailing: CupertinoSwitch(
-            value: systemEnabled,
-            onChanged: (bool value) async {
-              await ref.read(localAuthSystemEnabledProvider.notifier).toggle();
-            },
-          ),
-        ),
-        dashLine,
-        ListTile(
-          contentPadding: padding,
-          title: Column(
-            children: [
-              Row(children: [Text(t.localAuth.pattern.self)]),
-              Row(
-                children: [
-                  Text(
-                    t.localAuth.pattern.description,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium!.copyWith(color: AppColors.greyBB),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          trailing: CupertinoSwitch(
-            value: patternEnabled,
-            onChanged: (bool value) async {
-              await ref.read(localAuthPatternEnabledProvider.notifier).toggle();
-            },
           ),
         ),
       ],
     );
   }
 }
+
+Widget _boxWrapper({required Widget child}) => BoxWrapper(
+  margin: const EdgeInsets.symmetric(horizontal: 16),
+  child: child,
+);
+
+Widget get _divider =>
+    const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));

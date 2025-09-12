@@ -444,6 +444,7 @@ class AppListTile extends StatelessWidget {
   final Widget? trailing;
   final String? trailingText;
   final bool? hasDetail;
+  final double? horizontalTitleGap;
   final VoidCallback? onTap;
 
   const AppListTile({
@@ -455,6 +456,7 @@ class AppListTile extends StatelessWidget {
     this.trailing,
     this.trailingText,
     this.hasDetail,
+    this.horizontalTitleGap,
     this.onTap,
   });
 
@@ -463,6 +465,7 @@ class AppListTile extends StatelessWidget {
     final hasTrailingText = trailingText?.isNotEmpty ?? false;
     final hasTrailingDetail = hasDetail ?? false;
     return ListTile(
+      horizontalTitleGap: horizontalTitleGap,
       leading:
           leading ??
           ((leadingImage?.isNotEmpty ?? false)
