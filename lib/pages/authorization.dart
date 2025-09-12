@@ -158,6 +158,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                       SizedBox(
                         width: double.infinity,
                         child: ActionButton(
+                          margin: EdgeInsets.zero,
                           onPressed: () async {
                             await _submit();
                           },
