@@ -2,6 +2,7 @@ import 'package:better_pattern_lock/better_pattern_lock.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lottie/lottie.dart';
 
 import '../common/providers/countdown.dart';
 import '../extensions/duration.dart';
@@ -288,8 +289,11 @@ class _PatternLockPageState extends ConsumerState<PatternLockPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Image.asset('assets/local_auth.png'),
-                        const SizedBox(height: 10),
+                        LottieBuilder.asset(
+                          'assets/local_auth.json',
+                          width: 160,
+                          height: 160,
+                        ),
                         Text(
                           t.localAuth.clickToAuth,
                           style: Theme.of(context).textTheme.bodyMedium,
