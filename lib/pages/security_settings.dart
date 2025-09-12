@@ -1,4 +1,3 @@
-import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/cupertino.dart' show CupertinoSwitch;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,8 +41,6 @@ class SecuritySettingsPage extends ConsumerWidget {
                       );
                     },
                   ),
-                  // _divider,
-                  //
                 ],
               ),
             ),
@@ -75,7 +72,6 @@ class _ScreenLockState extends ConsumerState<_ScreenLock> {
         ref.watch(localAuthSystemEnabledProvider).valueOrNull ?? false;
     final patternEnabled = ref.watch(localAuthPatternEnabledProvider);
     const padding = EdgeInsets.symmetric(horizontal: 16, vertical: 4);
-    // const divider = AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
     return ListView(
       shrinkWrap: true,
       children: [
