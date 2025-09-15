@@ -170,7 +170,12 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                         child: TextButton(
                           onPressed: () {
                             context.goNamed(AppRoute.home.name);
-                            launchUrl(Uri(scheme: paipayUrlScheme));
+                            launchUrl(
+                              Uri(
+                                scheme: paipayUrlScheme,
+                                path: AppRoutePathParameter.open.name,
+                              ),
+                            );
                           },
                           child: Text(t.common.reject),
                         ),

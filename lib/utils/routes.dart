@@ -62,6 +62,7 @@ enum AppRoute {
 
 enum AppRoutePathParameter {
   id,
+  open,
   requestAuthorize,
   responseAuthorize,
   requestPay,

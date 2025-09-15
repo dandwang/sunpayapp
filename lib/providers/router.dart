@@ -207,7 +207,7 @@ GoRouter router(Ref ref) {
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = await _redirectForDeepLink(ref, state.uri);
-        logger.i('LantonApp did redirect to $redirectedUri');
+        logger.i('LantonApp did redirect to: $redirectedUri');
       }
       _lastState = state;
       return redirectedUri?.toString();
@@ -258,7 +258,7 @@ Future<Uri?> _redirectForDeepLink(Ref ref, Uri uri) async {
   } finally {
     hideLoading();
   }
-  // no matched path: stay on current page if any or go home page
+  // no matched path: stay on current page if any or go to home page
   return _lastState?.uri ?? Uri(path: AppRoute.home.path);
 }
 

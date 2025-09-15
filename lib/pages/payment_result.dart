@@ -15,6 +15,7 @@ import '../models/payment.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/overlays.dart';
+import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/overlays.dart';
 import '../widgets/saved_to_album.dart';
@@ -48,7 +49,12 @@ class PaymentResultPage extends StatelessWidget {
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: AppColors.primary),
                 onPressed: () {
-                  launchUrl(Uri(scheme: paipayUrlScheme));
+                  launchUrl(
+                    Uri(
+                      scheme: paipayUrlScheme,
+                      path: AppRoutePathParameter.open.name,
+                    ),
+                  );
                 },
                 child: Text(
                   t.finance.returnToMerchant,
