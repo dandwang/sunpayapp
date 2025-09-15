@@ -203,11 +203,11 @@ GoRouter router(Ref ref) {
       ),
     ],
     redirect: (context, state) async {
-      logger.i('LantonPay redirect to: ${state.uri}');
+      logger.i('LantonApp will redirect to: ${state.uri}');
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = await _redirectForDeepLink(ref, state.uri);
-        logger.i('redirectedUri $redirectedUri');
+        logger.i('LantonApp did redirect to $redirectedUri');
       }
       _lastState = state;
       return redirectedUri?.toString();
@@ -258,7 +258,8 @@ Future<Uri?> _redirectForDeepLink(Ref ref, Uri uri) async {
   } finally {
     hideLoading();
   }
-  return _lastState?.uri;
+  // no matched path: stay on current page if any or go home page
+  return _lastState?.uri ?? Uri(path: AppRoute.home.path);
 }
 
 class _CenterButton extends ConsumerWidget {
@@ -452,7 +453,6 @@ List<StatefulShellBranch> _branches = [
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) {
               final parameters = state.uri.queryParameters;
-              logger.i('authorization page paramters $parameters');
               final appCode = parameters[AppRouteQueryParameter.appCode.name]!;
               final authAppId =
                   parameters[AppRouteQueryParameter.authAppId.name]!;

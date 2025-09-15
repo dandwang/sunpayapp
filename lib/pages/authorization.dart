@@ -205,7 +205,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
           AppRouteQueryParameter.authCode.name: authCode,
         },
       );
-      logger.i('LantonPay launch: $callbackUri');
+      logger.i('LantonApp launch: $callbackUri');
       context.goNamed(AppRoute.home.name);
       await launchUrl(callbackUri);
     } catch (e) {
