@@ -94,7 +94,7 @@ class _ListTile extends ConsumerWidget {
         break;
       case ColMode.elec:
         try {
-          showLoading(userInteraction: false);
+          showLoading();
           final config = await ref.refresh(getElecBillConfigProvider.future);
           if (!config.status) {
             return prevent(ref.context);

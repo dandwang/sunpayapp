@@ -162,7 +162,7 @@ class EditAvatarSheet extends StatelessWidget {
   Future<void> _updateAvatar(XFile? image) async {
     if (image == null) return;
     try {
-      showLoading(userInteraction: false);
+      showLoading();
       final avatarUrl = await ref.read(
         apiUploadFileProvider(file: File(image.path)).future,
       );
