@@ -57,7 +57,7 @@ void showToast(
           padding: const EdgeInsets.all(16),
           constraints: const BoxConstraints(minWidth: 120, maxWidth: 240),
           decoration: BoxDecoration(
-            color: Colors.black.withAlpha(205),
+            color: Colors.black87,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
