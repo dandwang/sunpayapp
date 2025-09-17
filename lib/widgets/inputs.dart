@@ -14,19 +14,19 @@ import 'wrappers.dart';
 class AppTextInput extends ConsumerStatefulWidget {
   final String? id;
 
-  /// NOTE: inputProvider should be watched before passed to InputWidget
+  /// sync input text with inputProvider
   final TextInputProvider inputProvider;
 
-  /// reset the state of inputProvider when resetProvider changes
+  /// reset the input text by resetProvider
   final TextResetProvider? resetProvider;
 
-  /// the initial text in TextFormField
+  /// the initial text
   final String? initialText;
 
-  /// update the state of inputProvider when text changes
+  /// update the state of inputProvider when input text changes
   final bool updateInputProviderOnChanged;
 
-  /// scroll the text to the end when init
+  /// scroll the text to the end on init
   final bool scrollToEndOnInit;
 
   // the following arguments will be passed to TextFormField directly
@@ -96,14 +96,14 @@ class _InputTextState extends ConsumerState<AppTextInput> {
     super.initState();
     assert(
       ref.exists(widget.inputProvider),
-      'InputProvider must be watched before passed to InputWidget',
+      'InputProvider must be watched before passed to AppTextInput',
     );
-    // InputText may be disposed by flutter at any time
-    // read the initial text from widget.initialText or
+    // AppTextInput may be disposed by flutter at any time
+    // we should recover the state by reading the initial text 
+    // from widget.initialText or
     // from the last survived InputProvider
     _textEditingController = TextEditingController(
-      text: widget.initialText ?? ref.read(widget.inputProvider),
-    );
+        text: widget.initialText ?? ref.read(widget.inputProvider));
     Future(() {
       if (widget.initialText case final initialText?) {
         // sync initial text with InputProvider
@@ -128,19 +128,17 @@ class _InputTextState extends ConsumerState<AppTextInput> {
 
   @override
   Widget build(BuildContext context) {
-    final suffixIcon = switch (widget.readOnly) {
-      true => null,
-      _ => switch (_textEditingController.text.isEmpty) {
-        true => widget.suffixIcon,
-        _ => IconButton(
-          icon: const Icon(Icons.cancel_outlined),
-          color: Colors.grey,
-          onPressed: () {
-            _setText('');
-          },
-        ),
-      },
-    };
+    final suffixIcon = widget.readOnly
+        ? null
+        : _textEditingController.text.isEmpty
+            ? widget.suffixIcon
+            : IconButton(
+                icon: const Icon(Icons.cancel_outlined),
+                color: Colors.grey,
+                onPressed: () {
+                  _setText('');
+                },
+              );
     return Focus(
       onFocusChange: (focused) {
         if (!focused) {
@@ -166,7 +164,7 @@ class _InputTextState extends ConsumerState<AppTextInput> {
           contentPadding: widget.contentPadding,
           suffixIcon: suffixIcon,
         ),
-        readOnly: widget.readOnly,
+        enabled: !widget.readOnly,
         cursorColor: widget.cursorColor,
         maxLength: widget.maxLength,
         inputFormatters: widget.inputFormatters,
