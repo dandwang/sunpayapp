@@ -13,7 +13,7 @@ class ChangeAvatarPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(

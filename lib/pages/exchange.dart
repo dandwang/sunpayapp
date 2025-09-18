@@ -96,7 +96,7 @@ class _ToCurrencyPickerView extends ConsumerWidget with _Providers {
   final List<ExchangeCurrencyPair> pairs;
   final TextEditingController controller;
 
-  onCoinPick(WidgetRef ref) async {
+  void onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.read(exchangeToCurrencyProvider);
     final pairs = ref.read(getExchangeCoinsProvider).value!;
     final coin = await showAppSheet<String>(
@@ -143,7 +143,7 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
   final List<ExchangeCurrencyPair> pairs;
   final TextEditingController controller;
 
-  onCoinPick(WidgetRef ref) async {
+  void onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.read(exchangeFromCurrencyProvider);
     var availablePairs = ref.read(getExchangeCoinsProvider).value!;
     final toCurrency = ref.read(exchangeToCurrencyProvider);
@@ -240,7 +240,7 @@ class _AmountInput extends ConsumerWidget with _Providers {
     ref.listen(amountProvider, (_, text) {
       final balance = switch (fromCurrency) {
         null => null,
-        _ => ref.read(apiGetBalanceProvider(fromCurrency.symbol)).valueOrNull,
+        _ => ref.read(apiGetBalanceProvider(fromCurrency.symbol)).value,
       };
       if (currencyPair == null || balance == null || text.isEmpty) {
         ref.read(errorProvider.notifier).set('');

@@ -120,16 +120,16 @@ class _BillNumberInput extends ConsumerWidget with _Providers {
   const _BillNumberInput(this.data);
   final WaterBillConfig data;
 
-  showDemoImage({required BuildContext context, required String url}) {
+  void showDemoImage({required BuildContext context, required String url}) {
     showGeneralDialog(
       context: context,
-      pageBuilder: (context, _, __) {
+      pageBuilder: (context, _, _) {
         return PhotoView(
           imageProvider: NetworkImage(url),
           maxScale: PhotoViewComputedScale.contained * 2,
           minScale: PhotoViewComputedScale.contained,
           backgroundDecoration: const BoxDecoration(color: Colors.black),
-          onTapUp: (_, __, ___) {
+          onTapUp: (_, _, _) {
             Navigator.of(context).pop();
           },
         );
@@ -180,9 +180,9 @@ class _BillNumberInput extends ConsumerWidget with _Providers {
 }
 
 class _CoinSelector extends ConsumerWidget {
-  onCoinPick(WidgetRef ref) async {
+  void onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.watch(colSelectedCoinProvider);
-    final config = ref.read(getWaterBillConfigProvider).valueOrNull!;
+    final config = ref.read(getWaterBillConfigProvider).value!;
     final coin = await showAppSheet<String>(
       ref.context,
       builder:
@@ -283,7 +283,7 @@ class _Summary extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
-    final currencies = ref.watch(apiGetCurrenciesProvider).valueOrNull;
+    final currencies = ref.watch(apiGetCurrenciesProvider).value;
     final coin = ref.watch(colSelectedCoinProvider);
     final amount = ref.watch(amountProvider);
     String billAmount = '--';
@@ -386,7 +386,7 @@ class _BottonHints extends ConsumerWidget {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     final config = ref.read(getWaterBillConfigProvider).value!;
     final amount = ref.read(amountProvider);
     final dAmount = Decimal.parse(amount);
@@ -401,7 +401,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       return;
     }
 
-    final allCurrencies = ref.read(apiGetCurrenciesProvider).valueOrNull;
+    final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
     if (allCurrencies != null) {
       final m =
           allCurrencies.firstWhere((e) => e.currency == config.coin).displayDecimals;

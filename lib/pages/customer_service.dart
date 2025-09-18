@@ -10,7 +10,7 @@ import '../providers/apis.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 
-showCustomerService(BuildContext context) {
+void showCustomerService(BuildContext context) {
   context.pushNamed(AppRoute.customerService.name);
 }
 
@@ -58,7 +58,7 @@ class _ServicesListView extends ConsumerWidget {
         itemBuilder: (context, index) {
           return _ServicerTile(data: value[index]);
         },
-        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        separatorBuilder: (_, _) => const SizedBox(height: 10),
         itemCount: value.length,
       ),
       AsyncError(:final error) => Text('$error'),
@@ -72,7 +72,7 @@ class _ServicerTile extends StatelessWidget {
   const _ServicerTile({required this.data});
   final CustomerService data;
 
-  onTap() async {
+  void onTap() async {
     if (data.content.startsWith('http')) {
       if (await canLaunchUrlString(data.content)) {
         launchUrlString(data.content, mode: LaunchMode.inAppBrowserView);

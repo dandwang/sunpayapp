@@ -69,7 +69,7 @@ class _ScreenLockState extends ConsumerState<_ScreenLock> {
   Widget build(BuildContext context) {
     final backgroundLockLatency = ref.watch(backgroundLockLatencyEnumProvider);
     final systemEnabled =
-        ref.watch(localAuthSystemEnabledProvider).valueOrNull ?? false;
+        ref.watch(localAuthSystemEnabledProvider).value ?? false;
     final patternEnabled = ref.watch(localAuthPatternEnabledProvider);
     const padding = EdgeInsets.symmetric(horizontal: 16, vertical: 4);
     return ListView(

@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -28,7 +27,7 @@ Dio dio(Ref ref) {
   }, fireImmediately: true);
   ref.listen(localeProvider, (_, asyncLocale) {
     logger.d('DioProvider listen locale -> $asyncLocale');
-    if (asyncLocale.valueOrNull case final locale?) {
+    if (asyncLocale.value case final locale?) {
       dio.setLanguage(locale.languageRegionCode);
     }
   }, fireImmediately: true);

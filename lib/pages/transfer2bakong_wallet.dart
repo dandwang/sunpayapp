@@ -66,7 +66,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         final data = TransferPreview(
           user: account!,
           amount: amount!,
-          coin: coin.valueOrNull?.currencyCode ?? '--',
+          coin: coin.value?.currencyCode ?? '--',
         );
         context.pushNamed(AppRoute.transferConfirm.name, extra: data);
       },

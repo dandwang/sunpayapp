@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../utils/globals.dart';
@@ -74,7 +75,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     });
 
     // keep locale provider alive through the app life
-    ref.listenManual(localeProvider, (_, __) {});
+    ref.listenManual(localeProvider, (_, _) {});
   }
 
   @override
@@ -110,7 +111,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
         builder: (context, child) {
           return AppLock(
             key: appLockKey,
-            builder: (_, __) => child!,
+            builder: (_, _) => child!,
             lockScreenBuilder:
                 (context) => MaterialApp(
                   home: PatternLockPage(key: patternLockPageKey),

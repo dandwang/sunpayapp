@@ -181,8 +181,8 @@ class _ScanPageState extends ConsumerState<ScanPage> {
     }
     try {
       _processing = true;
-      final permission = ref.read(apiGetPermissionsProvider).valueOrNull;
-      final me = ref.read(meProvider).valueOrNull;
+      final permission = ref.read(apiGetPermissionsProvider).value;
+      final me = ref.read(meProvider).value;
       final isReady = checkIfUserPermissionReady(me, permission);
       if (!isReady) return;
       if (!permission!.bakongEgress) {

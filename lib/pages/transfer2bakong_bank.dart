@@ -75,7 +75,7 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
 }
 
 class _SelectBank extends ConsumerWidget {
-  onBankPick(WidgetRef ref) async {
+  Future<void> onBankPick(WidgetRef ref) async {
     final bank = await showAppSheet<TransferBank>(
       ref.context,
       isScrollControlled: false,
@@ -88,7 +88,7 @@ class _SelectBank extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(getBakongBanksProvider, (_, __) {});
+    ref.listen(getBakongBanksProvider, (_, _) {});
     final bank = ref.watch(transferSelectedBankProvider);
     return SelectorView(
       title: t.transfer.bankName,
@@ -100,7 +100,7 @@ class _SelectBank extends ConsumerWidget {
 }
 
 class _SubmitButton extends ConsumerWidget with TransferMixin {
-  onSubmit(
+  Future<void> onSubmit(
     WidgetRef ref,
     String amount,
     String coin,
@@ -108,7 +108,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     TransferBank bank,
   ) async {
     try {
-      final allCurrencies = ref.read(apiGetCurrenciesProvider).valueOrNull;
+      final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
       if (allCurrencies != null) {
         final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
         final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);

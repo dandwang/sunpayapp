@@ -87,7 +87,7 @@ class _Qrcode extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     final coin = ref.watch(_coinProvider)!;
     final amount = ref.watch(_amountProvider);
     final asyncQrcode = ref.watch(
@@ -239,7 +239,7 @@ class _ReceiveTo extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     return Text.rich(
       textAlign: TextAlign.center,
       TextSpan(
@@ -263,8 +263,8 @@ class _ReceiveTo extends ConsumerWidget {
 class _CoinAmountButtons extends ConsumerWidget {
   const _CoinAmountButtons();
 
-  onCoinPick(WidgetRef ref) async {
-    final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).unwrapPrevious().valueOrNull!;
+  void onCoinPick(WidgetRef ref) async {
+    final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).unwrapPrevious().value!;
     final coin = ref.read(_coinProvider);
     final selectedCoin = await showAppSheet<String?>(
       ref.context, 
@@ -325,7 +325,7 @@ class _DownloadShareButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     final coin = ref.watch(_coinProvider)!;
     final amount = ref.watch(_amountProvider);
     final asyncValue = ref.watch(

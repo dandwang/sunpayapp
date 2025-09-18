@@ -207,11 +207,11 @@ class _DebitAmountState extends ConsumerState<_DebitAmount> {
   @override
   void initState() {
     super.initState();
-    ref.listenManual(scan2PayAmountProvider(widget.payee.amount), (_, __) => fetchCals());
-    ref.listenManual(scan2PayBillCoinProvider(widget.initCoin), (_, __) => fetchCals());
+    ref.listenManual(scan2PayAmountProvider(widget.payee.amount), (_, _) => fetchCals());
+    ref.listenManual(scan2PayBillCoinProvider(widget.initCoin), (_, _) => fetchCals());
   }
 
-  fetchCals() {
+  void fetchCals() {
     if (timer != null) {
       timer?.cancel();
     }
@@ -299,7 +299,7 @@ class _LimitAmount extends _Scan2PayWrapper {
 class _BillAccount extends _Scan2PayWrapper {
   _BillAccount({ required super.payee, required super.config,});
 
-  onPickCoin(WidgetRef ref) async {
+  void onPickCoin(WidgetRef ref) async {
     final coin = ref.read(scan2PayBillCoinProvider(initCoin));
     final selectedCoin = await showAppSheet<String?>(
       ref.context, 
@@ -319,7 +319,7 @@ class _BillAccount extends _Scan2PayWrapper {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     final billCoin = ref.watch(scan2PayBillCoinProvider(initCoin));
     final billCoinView = GestureDetector(
       onTap: () => onPickCoin(ref),
@@ -361,7 +361,7 @@ class _BillAccount extends _Scan2PayWrapper {
 class _Remark extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(remarkProvider, (_, __) {});
+    ref.listen(remarkProvider, (_, _) {});
     const iconSize = 16.0;
     const prefixSpacing = 16.0;
     return AppTextInput(
@@ -436,7 +436,7 @@ class _SubmitButton extends _Scan2PayWrapper with _Providers {
     return true;
   }
 
-  onSubmitted(WidgetRef ref) async {
+  void onSubmitted(WidgetRef ref) async {
     final amount = ref.read(scan2PayAmountProvider(payee.amount));
     final coin = ref.read(scan2PayCoinProvider(initCoin));
     final billCoin = ref.read(scan2PayBillCoinProvider(initCoin));

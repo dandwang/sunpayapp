@@ -108,7 +108,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   const _SubmitButton(this.data);
   final ExchangePreview data;
 
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     try {
       final options = {
         'acceptAmount': data.outAmount,

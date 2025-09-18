@@ -49,7 +49,7 @@ class _PaymentInProcessPageState extends State<PaymentInProcessPage> {
     asyncRun();
   }
 
-  asyncRun() async {
+  void asyncRun() async {
     final result = await widget.asyncPayment();
     if (mounted) {
       context.goNamed(AppRoute.paymentResult.name, extra: result);
@@ -102,7 +102,7 @@ class _AnimationWidgetState extends State<_AnimationWidget> {
     Future(() => start());
   }
 
-  start() {
+  void start() {
     timer = Timer.periodic(const Duration(milliseconds: 500), (_) {
       final first = assetNames.removeAt(0);
       assetNames.add(first);

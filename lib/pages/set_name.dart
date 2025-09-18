@@ -75,7 +75,7 @@ class SetNamePage extends StatelessWidget {
 class _NameInput extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(nameProvider, (_, __) {});
+    ref.listen(nameProvider, (_, _) {});
     final error = ref.watch(nameErrorProvider);
     final loading = ref.watch(loadingProvider);
     return TextInputView(
@@ -95,7 +95,7 @@ class _NameInput extends ConsumerWidget with _Providers {
 class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(passwordProvider, (_, __) {});
+    ref.listen(passwordProvider, (_, _) {});
     final visible = ref.watch(visibleProvider);
     final loading = ref.watch(loadingProvider);
     final error = ref.watch(passwordErrorProvider);
@@ -123,7 +123,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   const _SubmitButton({required this.token});
   final String token;
 
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
     final name = ref.read(nameProvider);
     if (name.length < 2 || name.length > 16) {

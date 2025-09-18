@@ -92,7 +92,7 @@ class _TitleText extends StatelessWidget {
 class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(passwordProvider, (_, __) {});
+    ref.listen(passwordProvider, (_, _) {});
     final visible = ref.watch(visibleProvider);
 
     return TextInputView(
@@ -115,7 +115,7 @@ class _PasswordInput extends ConsumerWidget with _Providers, SignMixin {
 class _ConfirmPasswordInput extends ConsumerWidget with _Providers, SignMixin {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(confirmPasswordProvider, (_, __) {});
+    ref.listen(confirmPasswordProvider, (_, _) {});
     final visible = ref.watch(confirmVisibleProvider);
 
     return TextInputView(
@@ -139,7 +139,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   const _SubmitButton({this.options});
   final Map? options;
 
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     final pwd = ref.read(passwordProvider);
     final confirmPwd = ref.read(confirmPasswordProvider);
     if (pwd != confirmPwd) {

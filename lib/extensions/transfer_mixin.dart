@@ -22,59 +22,64 @@ import '../providers/apis.dart';
 
 mixin TransferMixin {
   /// Providers
-  TransferAccountProvider accountProvider(String? value) => transferAccountProvider(value);
-  StringValueProvider get accountIdProvider => stringValueProvider(StringValueClan.transferUser);
-  StringValueProvider get accountErrorProvider => stringValueProvider(StringValueClan.transferAccountError);
-  BoolValueProvider get accountLoadingProvider => boolValueProvider(BoolValueClan.transferUserLoading);
-  TransferAmountProvider amountProvider(String? value) => transferAmountProvider(value);
-  StringValueProvider get amountErrorProvider => stringValueProvider(StringValueClan.transferAmountError);
-  SelectedLantonPayCoinProvider lantonPayCoinProvider(String? value) => selectedLantonPayCoinProvider(coin: value);
-  SelectedBakongCoinProvider bakongCoinProvider(String? value) => selectedBakongCoinProvider(value);
-  StringValueProvider get feeProvider => stringValueProvider(StringValueClan.transferFees);
-  TextInputProvider get remarkProvider => textInputProvider(TextInputClan.remark);
-  TextInputProvider get remarkWarningProvider => textInputProvider(TextInputClan.remarkWarning);
-  TextInputProvider get favoriteRemarkProvider => textInputProvider(TextInputClan.remark);
-  BoolValueProvider get isFavoriteProvider => boolValueProvider(BoolValueClan.addFavorite);
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.transferLoading);
+  TransferAccountProvider accountProvider(String? value) =>
+      transferAccountProvider(value);
+  StringValueProvider get accountIdProvider =>
+      stringValueProvider(StringValueClan.transferUser);
+  StringValueProvider get accountErrorProvider =>
+      stringValueProvider(StringValueClan.transferAccountError);
+  BoolValueProvider get accountLoadingProvider =>
+      boolValueProvider(BoolValueClan.transferUserLoading);
+  TransferAmountProvider amountProvider(String? value) =>
+      transferAmountProvider(value);
+  StringValueProvider get amountErrorProvider =>
+      stringValueProvider(StringValueClan.transferAmountError);
+  SelectedLantonPayCoinProvider lantonPayCoinProvider(String? value) =>
+      selectedLantonPayCoinProvider(coin: value);
+  SelectedBakongCoinProvider bakongCoinProvider(String? value) =>
+      selectedBakongCoinProvider(value);
+  StringValueProvider get feeProvider =>
+      stringValueProvider(StringValueClan.transferFees);
+  TextInputProvider get remarkProvider =>
+      textInputProvider(TextInputClan.remark);
+  TextInputProvider get remarkWarningProvider =>
+      textInputProvider(TextInputClan.remarkWarning);
+  TextInputProvider get favoriteRemarkProvider =>
+      textInputProvider(TextInputClan.remark);
+  BoolValueProvider get isFavoriteProvider =>
+      boolValueProvider(BoolValueClan.addFavorite);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.transferLoading);
 
   /// Widgets
-  Widget buildHeader({
-    required String assetName,
-    required String title
-  }) => _Header(assetName: assetName, title: title);
+  Widget buildHeader({required String assetName, required String title}) =>
+      _Header(assetName: assetName, title: title);
 
   Widget buildAccount({
     required String title,
     String? account,
     TransferMode mode = TransferMode.lantonPay,
-  }) => _AccountInput(
-    title: title, 
-    initValue: account,
-    mode: mode,
-  );
+  }) => _AccountInput(title: title, initValue: account, mode: mode);
 
   Widget buildAmount({
     String? amount,
     String? coin,
     TransferMode mode = TransferMode.lantonPay,
-  }) => _AmountInput(
-    initAmount: amount, 
-    initCoin: coin, 
-    mode: mode,
-  );
+  }) => _AmountInput(initAmount: amount, initCoin: coin, mode: mode);
 
-  Widget buildRemark({ bool isRequired = false, }) => _RemarkInput(isRequired: isRequired,);
+  Widget buildRemark({bool isRequired = false}) =>
+      _RemarkInput(isRequired: isRequired);
 
   Widget buildFavorite() => _AddToFavorite();
 
-  Widget buildSummary({ 
+  Widget buildSummary({
     TransferMode mode = TransferMode.lantonPay,
     String? initAmount,
     String? initCoin,
     String? initAccount,
   }) => _Summary(
-    mode: mode, 
-    initAmount: initAmount, 
+    mode: mode,
+    initAmount: initAmount,
     initCoin: initCoin,
     initAccount: initAccount,
   );
@@ -82,10 +87,7 @@ mixin TransferMixin {
 
 /// Header
 class _Header extends StatelessWidget {
-  const _Header({
-    required this.assetName,
-    required this.title
-  });
+  const _Header({required this.assetName, required this.title});
   final String assetName;
   final String title;
   @override
@@ -96,10 +98,7 @@ class _Header extends StatelessWidget {
           leading: Image.asset('assets/$assetName'),
           title: Text(
             title,
-            style: const TextStyle(
-              fontSize: 16, 
-              fontWeight: FontWeight.w500,
-            ),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
           ),
         ),
         const Divider(
@@ -107,7 +106,7 @@ class _Header extends StatelessWidget {
           endIndent: 15,
           color: AppColors.greyEE,
           thickness: 0.5,
-        )
+        ),
       ],
     );
   }
@@ -115,7 +114,7 @@ class _Header extends StatelessWidget {
 
 /// Account
 class _AccountInput extends ConsumerStatefulWidget {
-  const _AccountInput({ 
+  const _AccountInput({
     required this.title,
     this.initValue,
     this.mode = TransferMode.lantonPay,
@@ -128,7 +127,8 @@ class _AccountInput extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _AccountInputState();
 }
 
-class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin {
+class _AccountInputState extends ConsumerState<_AccountInput>
+    with TransferMixin {
   FocusNode? focusNode;
   late final controller = TextEditingController(text: widget.initValue);
   Timer? timer;
@@ -152,7 +152,7 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
     }
   }
 
-  onAccountFetch(String accountId) {
+  void onAccountFetch(String accountId) {
     if (timer != null) {
       timer?.cancel();
     }
@@ -163,17 +163,18 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
       try {
         final checkProvider = switch (widget.mode) {
           TransferMode.lantonPay => checkTransferExistProvider(accountId),
-          TransferMode.bakongBank when ref.read(transferSelectedBankProvider) != null => checkBakongTransferExistProvider(
-            ref.read(transferSelectedBankProvider)!.id,
-            accountId,
-          ),
+          TransferMode.bakongBank
+              when ref.read(transferSelectedBankProvider) != null =>
+            checkBakongTransferExistProvider(
+              ref.read(transferSelectedBankProvider)!.id,
+              accountId,
+            ),
           _ => null,
         };
-        if (checkProvider == null) {
-          return;
-        }
+        if (checkProvider == null) return;
+        final user = ref.read(checkProvider).value;
+        if (user == null) return;
         ref.read(accountLoadingProvider.notifier).set(true);
-        final user = await ref.read(checkProvider.future);
         ref.read(accountLoadingProvider.notifier).set(false);
         ref.read(accountProvider(widget.initValue).notifier).setUser(user);
       } catch (e) {
@@ -188,9 +189,9 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(accountProvider(widget.initValue), (_, __) {});
+    ref.listen(accountProvider(widget.initValue), (_, _) {});
     if (widget.mode == TransferMode.bakongBank) {
-      ref.listen(transferSelectedBankProvider, (_, __) {
+      ref.listen(transferSelectedBankProvider, (_, _) {
         onAccountFetch(controller.text);
       });
     }
@@ -208,16 +209,17 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
       focusNode: focusNode,
       controller: controller,
       title: widget.title,
-      placeholder: t.transfer.pAccount, 
+      placeholder: t.transfer.pAccount,
       readOnly: widget.initValue != null && widget.initValue!.isNotEmpty,
       errorText: error.isEmpty ? null : error,
       maxLength: maxLength,
-      trailing: loading
-        ? const Padding(
-            padding: EdgeInsets.only(right: 15),
-            child: CupertinoActivityIndicator(radius: 8,),
-          )
-        : null,
+      trailing:
+          loading
+              ? const Padding(
+                padding: EdgeInsets.only(right: 15),
+                child: CupertinoActivityIndicator(radius: 8),
+              )
+              : null,
       onChanged: (text) {
         ref.read(accountErrorProvider.notifier).set('');
         ref.invalidate(accountProvider(widget.initValue));
@@ -225,9 +227,7 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
           onAccountFetch(text);
         }
       },
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(regExp)
-      ],
+      inputFormatters: [FilteringTextInputFormatter.allow(regExp)],
     );
   }
 
@@ -242,11 +242,7 @@ class _AccountInputState extends ConsumerState<_AccountInput> with TransferMixin
 
 /// Amount with Coin
 class _AmountInput extends ConsumerStatefulWidget {
-  const _AmountInput({ 
-    this.initAmount,
-    this.initCoin,
-    required this.mode,
-  });
+  const _AmountInput({this.initAmount, this.initCoin, required this.mode});
   final String? initAmount;
   final String? initCoin;
   final TransferMode mode;
@@ -268,13 +264,16 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           ref.read(amountErrorProvider.notifier).set('');
           ref.invalidate(bakongCoinProvider(null));
         } else {
-          final config = ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).valueOrNull;
+          final config =
+              ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).value;
           if (config != null) {
             if (config.isEmpty) {
               ref.read(accountErrorProvider.notifier).set(t.transfer.unsupport);
               return;
             }
-            final coin = config.firstWhereOrNull((e) => e.currencyCode == user.currency);
+            final coin = config.firstWhereOrNull(
+              (e) => e.currencyCode == user.currency,
+            );
             if (coin != null) {
               ref.read(bakongCoinProvider(null).notifier).set(coin);
               ref.read(amountErrorProvider.notifier).set('');
@@ -287,36 +286,44 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     }
   }
 
-  onCoinPick(WidgetRef ref) async {
+  void onCoinPick(WidgetRef ref) async {
     final transferCoins = switch (widget.mode) {
       TransferMode.lantonPay => ref.read(getTransferConfigProvider()).value!,
-      _ => ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).value!
+      _ => ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).value!,
     };
     final coin = switch (widget.mode) {
-      TransferMode.lantonPay => ref.read(lantonPayCoinProvider(widget.initCoin)),
+      TransferMode.lantonPay => ref.read(
+        lantonPayCoinProvider(widget.initCoin),
+      ),
       _ => ref.read(bakongCoinProvider(widget.initCoin)),
     };
     final selectedCoin = await showAppSheet<String?>(
-      ref.context, 
+      ref.context,
       builder: (_) {
         return ListTileSheet(
           title: t.transfer.pickCoin,
           items: transferCoins.map((e) => e.currencyCode).toList(),
           selectedItem: coin.value?.currencyCode,
         );
-      }
+      },
     );
     if (selectedCoin != null) {
       if (selectedCoin == coin.value?.currencyCode) {
         return;
       }
-      final transferCoin = transferCoins.firstWhere((e) => e.currencyCode == selectedCoin);
+      final transferCoin = transferCoins.firstWhere(
+        (e) => e.currencyCode == selectedCoin,
+      );
       switch (widget.mode) {
         case TransferMode.lantonPay:
-          ref.read(lantonPayCoinProvider(widget.initCoin).notifier).set(transferCoin);
+          ref
+              .read(lantonPayCoinProvider(widget.initCoin).notifier)
+              .set(transferCoin);
           break;
         default:
-          ref.read(bakongCoinProvider(widget.initCoin).notifier).set(transferCoin);
+          ref
+              .read(bakongCoinProvider(widget.initCoin).notifier)
+              .set(transferCoin);
       }
       inputController.text = '';
       ref.read(amountErrorProvider.notifier).set('');
@@ -324,12 +331,12 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     }
   }
 
-  onAmountAvailable(WidgetRef ref) {
+  void onAmountAvailable(WidgetRef ref) {
     if (timer != null) {
       timer?.cancel();
     }
     timer = Timer(const Duration(milliseconds: 500), () {
-      final amount =  ref.read(amountProvider(widget.initAmount));
+      final amount = ref.read(amountProvider(widget.initAmount));
       if (amount == null || amount.isEmpty) {
         return;
       }
@@ -340,23 +347,27 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       TransferCoin? coin;
       switch (widget.mode) {
         case TransferMode.lantonPay:
-          coin = ref.read(lantonPayCoinProvider(widget.initCoin)).valueOrNull;
+          coin = ref.read(lantonPayCoinProvider(widget.initCoin)).value;
           break;
         case TransferMode.bakongBank:
-          coin = ref.read(bakongCoinProvider(widget.initCoin)).valueOrNull;
+          coin = ref.read(bakongCoinProvider(widget.initCoin)).value;
           break;
         default:
       }
       if (coin == null) {
         return;
       }
-      if (coin.transferMin != null && decimalAmount < Decimal.parse(coin.transferMin!)) {
-        final error = '${t.transfer.minAmount} ${coin.transferMin} ${coin.currencyCode}';
+      if (coin.transferMin != null &&
+          decimalAmount < Decimal.parse(coin.transferMin!)) {
+        final error =
+            '${t.transfer.minAmount} ${coin.transferMin} ${coin.currencyCode}';
         ref.read(amountErrorProvider.notifier).set(error);
         return;
       }
-      if (coin.transferMax != null && decimalAmount > Decimal.parse(coin.transferMax!)) {
-        final error = '${t.transfer.maxAmount} ${coin.transferMax} ${coin.currencyCode}';
+      if (coin.transferMax != null &&
+          decimalAmount > Decimal.parse(coin.transferMax!)) {
+        final error =
+            '${t.transfer.maxAmount} ${coin.transferMax} ${coin.currencyCode}';
         ref.read(amountErrorProvider.notifier).set(error);
         return;
       }
@@ -366,8 +377,8 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   @override
   Widget build(BuildContext context) {
     ref.listen(
-      amountProvider(widget.initAmount), 
-      (_, __) => onAmountAvailable(ref),
+      amountProvider(widget.initAmount),
+      (_, _) => onAmountAvailable(ref),
     );
     final error = ref.watch(amountErrorProvider);
     AsyncValue<TransferCoin?>? coin;
@@ -381,9 +392,10 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       default:
     }
     final placeholder = switch (coin) {
-      AsyncData(:final value) when value != null => value.transferMin == null
-        ? t.transfer.pAmount
-        : '${value.transferMin} ~ ${value.transferMax}',
+      AsyncData(:final value) when value != null =>
+        value.transferMin == null
+            ? t.transfer.pAmount
+            : '${value.transferMin} ~ ${value.transferMax}',
       _ => t.transfer.pAmount,
     };
 
@@ -392,7 +404,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         padding: EdgeInsets.only(right: 10),
         child: CupertinoActivityIndicator(radius: 8),
       ),
-      AsyncData(:final value) => switch(widget.mode) {
+      AsyncData(:final value) => switch (widget.mode) {
         TransferMode.lantonPay when value != null => _CoinPickButton(
           coin: value,
           onPressed: () => onCoinPick(ref),
@@ -424,9 +436,12 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     final allCurrencies = ref.watch(apiGetCurrenciesProvider);
     switch (allCurrencies) {
       case AsyncData(:final value):
-        final coin_ = coin?.valueOrNull;
+        final coin_ = coin?.value;
         if (coin_ != null) {
-          final m = value.firstWhere((e) => e.currency == coin_.currencyCode).displayDecimals;
+          final m =
+              value
+                  .firstWhere((e) => e.currency == coin_.currencyCode)
+                  .displayDecimals;
           inputFormatter = digitsLimitedDecimalTextInputFormatter(13, m);
         }
         break;
@@ -458,7 +473,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
 
 /// Remark
 class _RemarkInput extends ConsumerWidget with TransferMixin {
-  _RemarkInput({ required this.isRequired, });
+  _RemarkInput({required this.isRequired});
   final bool isRequired;
 
   @override
@@ -468,7 +483,9 @@ class _RemarkInput extends ConsumerWidget with TransferMixin {
         if (text.isEmpty) {
           ref.invalidate(remarkWarningProvider);
         } else if (text.length < 2 || text.length > 255) {
-          ref.read(remarkWarningProvider.notifier).set(t.transfer.pRequiredRemark);
+          ref
+              .read(remarkWarningProvider.notifier)
+              .set(t.transfer.pRequiredRemark);
         } else {
           ref.invalidate(remarkWarningProvider);
         }
@@ -480,12 +497,12 @@ class _RemarkInput extends ConsumerWidget with TransferMixin {
     }
     return TextInputView(
       title: t.transfer.remark,
-      placeholder: isRequired ? t.transfer.pRequiredRemark : t.transfer.pRemark, 
+      placeholder: isRequired ? t.transfer.pRequiredRemark : t.transfer.pRemark,
       maxLength: isRequired ? 255 : 50,
       errorText: (error == null || error.isEmpty) ? null : error,
       onChanged: (text) {
         ref.read(remarkProvider.notifier).set(text);
-      }
+      },
     );
   }
 }
@@ -496,7 +513,7 @@ class _AddToFavorite extends ConsumerWidget with TransferMixin {
   Widget build(BuildContext context, WidgetRef ref) {
     final added = ref.watch(isFavoriteProvider);
     if (added) {
-      ref.listen(favoriteRemarkProvider, (_, __) {});
+      ref.listen(favoriteRemarkProvider, (_, _) {});
     }
     return Container(
       height: 44,
@@ -508,21 +525,21 @@ class _AddToFavorite extends ConsumerWidget with TransferMixin {
             Expanded(
               child: TextInputView(
                 margin: const EdgeInsets.only(right: 15),
-                placeholder: t.transfer.pName, 
+                placeholder: t.transfer.pName,
                 ignoreError: true,
                 onChanged: (text) {},
               ),
             )
           else
             Text(
-              t.transfer.addToFavorite, 
+              t.transfer.addToFavorite,
               style: const TextStyle().mediumLarge(),
             ),
           CupertinoSwitch(
-            value: added, 
+            value: added,
             onChanged: (_) {
               ref.read(isFavoriteProvider.notifier).set(!added);
-            }
+            },
           ),
         ],
       ),
@@ -532,7 +549,7 @@ class _AddToFavorite extends ConsumerWidget with TransferMixin {
 
 /// Summary
 class _Summary extends ConsumerStatefulWidget {
-  const _Summary({ 
+  const _Summary({
     required this.mode,
     this.initAccount,
     this.initAmount,
@@ -548,7 +565,7 @@ class _Summary extends ConsumerStatefulWidget {
 }
 
 class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
-  fetchFees() async {
+  void fetchFees() async {
     final amount = ref.read(amountProvider(widget.initAmount));
     if (amount == null || amount.isEmpty) {
       ref.invalidate(feeProvider);
@@ -561,10 +578,10 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
     TransferCoin? coin;
     switch (widget.mode) {
       case TransferMode.lantonPay:
-        coin = ref.read(lantonPayCoinProvider(widget.initCoin)).valueOrNull;
+        coin = ref.read(lantonPayCoinProvider(widget.initCoin)).value;
         break;
       case TransferMode.bakongBank:
-        coin = ref.read(bakongCoinProvider(widget.initCoin)).valueOrNull;
+        coin = ref.read(bakongCoinProvider(widget.initCoin)).value;
         break;
       default:
         break;
@@ -579,33 +596,39 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    ref.listen(accountProvider(widget.initAccount), (_, __) {
+    ref.listen(accountProvider(widget.initAccount), (_, _) {
       fetchFees();
     });
     if (widget.mode == TransferMode.lantonPay) {
-      ref.listen(lantonPayCoinProvider(widget.initCoin), (_, __) => fetchFees());
+      ref.listen(
+        lantonPayCoinProvider(widget.initCoin),
+        (_, _) => fetchFees(),
+      );
     } else {
-      ref.listen(bakongCoinProvider(widget.initCoin), (_, __) => fetchFees());
+      ref.listen(bakongCoinProvider(widget.initCoin), (_, _) => fetchFees());
     }
 
     String? currency;
     if (widget.mode == TransferMode.lantonPay) {
-      currency = ref.watch(lantonPayCoinProvider(widget.initCoin)).valueOrNull?.currencyCode;
+      currency =
+          ref.watch(lantonPayCoinProvider(widget.initCoin)).value?.currencyCode;
     } else {
-      currency = ref.watch(bakongCoinProvider(widget.initCoin)).valueOrNull?.currencyCode;
+      currency =
+          ref.watch(bakongCoinProvider(widget.initCoin)).value?.currencyCode;
     }
-    ref.listen(amountProvider(widget.initAmount), (_, __) => fetchFees());
+    ref.listen(amountProvider(widget.initAmount), (_, _) => fetchFees());
     final fees = ref.watch(feeProvider);
     final amount = ref.watch(amountProvider(widget.initAmount));
-    
-    final amountText = amount != null && currency != null
-      ? '$amount $currency'
-      : '--';
-    final feesText = fees.isNotEmpty && currency != null
-      ? '$fees $currency'
-      : '--';
+
+    final amountText =
+        amount != null && currency != null ? '$amount $currency' : '--';
+    final feesText =
+        fees.isNotEmpty && currency != null ? '$fees $currency' : '--';
     var billAmountText = '--';
-    if (amount != null && amount.isNotEmpty && fees.isNotEmpty && currency != null) {
+    if (amount != null &&
+        amount.isNotEmpty &&
+        fees.isNotEmpty &&
+        currency != null) {
       final billAmount = Decimal.parse(amount) + Decimal.parse(fees);
       billAmountText = '$billAmount $currency';
     }
@@ -614,16 +637,16 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(t.common.summary, style: textTheme.bodyLarge,),
+        Text(t.common.summary, style: textTheme.bodyLarge),
         _SummaryTile(
-          isPrimary: false, 
-          title: '${t.transfer.amount}: ', 
-          subtitle: amountText
+          isPrimary: false,
+          title: '${t.transfer.amount}: ',
+          subtitle: amountText,
         ),
         _SummaryTile(
-          isPrimary: false, 
-          title: '${t.transfer.receivedAmount}: ', 
-          subtitle: amountText
+          isPrimary: false,
+          title: '${t.transfer.receivedAmount}: ',
+          subtitle: amountText,
         ),
         _SummaryTile(
           isPrimary: false,
@@ -631,9 +654,9 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
           subtitle: feesText,
         ),
         _SummaryTile(
-          isPrimary: true, 
-          title: '${t.transfer.debitAmount}:', 
-          subtitle: billAmountText
+          isPrimary: true,
+          title: '${t.transfer.debitAmount}:',
+          subtitle: billAmountText,
         ),
       ],
     );
@@ -645,10 +668,7 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
 }
 
 class _CoinPickButton extends StatelessWidget {
-  const _CoinPickButton({
-    required this.coin,
-    required this.onPressed
-  });
+  const _CoinPickButton({required this.coin, required this.onPressed});
   final TransferCoin coin;
   final VoidCallback onPressed;
 
@@ -657,15 +677,14 @@ class _CoinPickButton extends StatelessWidget {
     final assetName = switch (coin.currencyCode) {
       'USD' => 'assets/coin_usd.png',
       'KHR' => 'assets/coin_khr.png',
-      _ => null
+      _ => null,
     };
     return CupertinoButton(
       padding: const EdgeInsets.only(right: 5),
       onPressed: onPressed,
       child: Row(
         children: [
-          if (assetName != null)
-            Image.asset(assetName, height: 25),
+          if (assetName != null) Image.asset(assetName, height: 25),
           const SizedBox(width: 5),
           Text(
             coin.currencyCode,
@@ -679,7 +698,7 @@ class _CoinPickButton extends StatelessWidget {
 }
 
 class _SummaryTile extends StatelessWidget {
-  const _SummaryTile({ 
+  const _SummaryTile({
     required this.isPrimary,
     required this.title,
     required this.subtitle,
@@ -690,17 +709,18 @@ class _SummaryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var textStyle = isPrimary 
-      ? Theme.of(context).textTheme.bodyMedium
-      : Theme.of(context).textTheme.bodySmall;
+    var textStyle =
+        isPrimary
+            ? Theme.of(context).textTheme.bodyMedium
+            : Theme.of(context).textTheme.bodySmall;
     textStyle = textStyle?.copyWith(
       color: isPrimary ? AppColors.primary : AppColors.grey8F,
     );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title, style: textStyle,),
-        Text(subtitle, style: textStyle,),
+        Text(title, style: textStyle),
+        Text(subtitle, style: textStyle),
       ],
     );
   }

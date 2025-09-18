@@ -124,7 +124,7 @@ class _Inputs extends _ConsumerWidget {
   });
   final Future<bool> Function(String)? syncCallAfterVerified;
 
-  onVerify(WidgetRef ref) async {
+  Future<void> onVerify(WidgetRef ref) async {
     final code = ref.read(codeProvider);
     final data = {'mobileArea': telCode, 'mobileNo': telNo, 'verifyCode': code};
     try {
@@ -198,7 +198,7 @@ class _CoundownState extends ConsumerState<_Coundown> {
     startCountDown();
   }
 
-  startCountDown() {
+  void startCountDown() {
     countdownTimer = CountdownTimer(
       const Duration(seconds: 60),
       const Duration(seconds: 1),
@@ -209,7 +209,7 @@ class _CoundownState extends ConsumerState<_Coundown> {
     });
   }
 
-  onResend(WidgetRef ref) async {
+  Future<void> onResend(WidgetRef ref) async {
     final verified = await startSMSVerify(
       context,
       telNo: widget.telNo,

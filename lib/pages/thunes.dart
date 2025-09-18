@@ -137,7 +137,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
   }
 
   Widget _top(BuildContext context, WidgetRef ref) {
-    final country = ref.watch(thunesSelectedCountryProvider).valueOrNull;
+    final country = ref.watch(thunesSelectedCountryProvider).value;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -259,7 +259,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
       // keep the selected payee
       ..watch(thunesSelectedPayeeProvider);
     final creditCardNumberValid =
-        ref.watch(thunesPayeeCreditCardNumberValidProvider).valueOrNull;
+        ref.watch(thunesPayeeCreditCardNumberValidProvider).value;
     final saveAsRecentContacts = ref.watch(thunesSaveToRecentContactsProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -392,7 +392,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
     ref.watch(thunesPayerAddressProvider);
     ref.watch(thunesPayerIdCardNumberProvider);
     final payerNationality =
-        ref.watch(thunesPayerNationalityProvider).valueOrNull;
+        ref.watch(thunesPayerNationalityProvider).value;
     final payerBirthday = ref.watch(thunesPayerBirthdayProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),

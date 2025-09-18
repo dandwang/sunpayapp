@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/kyc.dart';
@@ -90,7 +89,7 @@ class KycImages extends _$KycImages {
 class KycEnabledNextStep extends _$KycEnabledNextStep {
   @override
   bool build() {
-    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final kycData = ref.read(kycDataProvider).value;
     final firstNameC = ref.watch(kycFirstNameProvider(kycData?.firstName));
     final lastNameC = ref.watch(kycLastNameProvider(kycData?.lastName));
     final cardType = ref.watch(kycCardProvider(kycData?.cardType));
@@ -110,8 +109,8 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     return true;
   }
 
-  _onTextChanged() {
-    final kycData = ref.read(kycDataProvider).valueOrNull;
+  void _onTextChanged() {
+    final kycData = ref.read(kycDataProvider).value;
     final firstNameC = ref.read(kycFirstNameProvider(kycData?.firstName));
     final lastNameC = ref.read(kycLastNameProvider(kycData?.lastName));
     final cardType = ref.read(kycCardProvider(kycData?.cardType));

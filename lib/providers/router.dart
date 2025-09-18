@@ -267,8 +267,8 @@ class _CenterButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
-    final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
+    final permissions = ref.watch(apiGetPermissionsProvider).value;
     return IconButton(
       onPressed: () async {
         if (kDebugMode && _qrcode.isNotEmpty) {
@@ -658,7 +658,7 @@ GoRoute _signRoute = GoRoute(
       name: AppRoute.signup.name,
       path: AppRoute.signup.path,
       builder: (context, state) => const SignupPage(),
-      pageBuilder: (_, __) => const CupertinoPage(child: SignupPage()),
+      pageBuilder: (_, _) => const CupertinoPage(child: SignupPage()),
     ),
     GoRoute(
       name: AppRoute.forgotPassword.name,
@@ -679,7 +679,7 @@ GoRoute _transferRoute = GoRoute(
   name: AppRoute.transfer.name,
   path: AppRoute.transfer.path,
   parentNavigatorKey: rootNavigatorKey,
-  pageBuilder: (_, __) {
+  pageBuilder: (_, _) {
     return const CupertinoPage(child: TransferEntryPage());
   },
   routes: [
@@ -687,7 +687,7 @@ GoRoute _transferRoute = GoRoute(
       name: AppRoute.transfer2Lantonpay.name,
       path: AppRoute.transfer2Lantonpay.path,
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, __) {
+      pageBuilder: (_, _) {
         return const CupertinoPage(child: Transfer2LantonPayPage());
       },
     ),
@@ -695,7 +695,7 @@ GoRoute _transferRoute = GoRoute(
       name: AppRoute.transfer2BakongBank.name,
       path: AppRoute.transfer2BakongBank.path,
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, __) {
+      pageBuilder: (_, _) {
         return const CupertinoPage(child: Transfer2BakongBankPage());
       },
     ),
@@ -703,7 +703,7 @@ GoRoute _transferRoute = GoRoute(
       name: AppRoute.transfer2BakongWallet.name,
       path: AppRoute.transfer2BakongWallet.path,
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, __) {
+      pageBuilder: (_, _) {
         return const CupertinoPage(child: Transfer2BakongWalletPage());
       },
     ),
@@ -724,7 +724,7 @@ GoRoute _exchangeRoute = GoRoute(
   name: AppRoute.exchange.name,
   path: AppRoute.exchange.path,
   parentNavigatorKey: rootNavigatorKey,
-  pageBuilder: (_, __) {
+  pageBuilder: (_, _) {
     return const CupertinoPage(child: ExchangePage());
   },
   routes: [
@@ -745,7 +745,7 @@ GoRoute _costOfLivingRoute = GoRoute(
   name: AppRoute.costOfLiving.name,
   path: AppRoute.costOfLiving.path,
   parentNavigatorKey: rootNavigatorKey,
-  pageBuilder: (_, __) {
+  pageBuilder: (_, _) {
     return const CupertinoPage(child: CostOfLivingPage());
   },
   routes: [
@@ -753,7 +753,7 @@ GoRoute _costOfLivingRoute = GoRoute(
       name: AppRoute.phoneBill.name,
       path: AppRoute.phoneBill.path,
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, __) {
+      pageBuilder: (_, _) {
         return const CupertinoPage(child: PhoneBillPage());
       },
     ),
@@ -761,7 +761,7 @@ GoRoute _costOfLivingRoute = GoRoute(
       name: AppRoute.waterBill.name,
       path: AppRoute.waterBill.path,
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, __) {
+      pageBuilder: (_, _) {
         return const CupertinoPage(child: WaterBillPage());
       },
     ),
@@ -769,7 +769,7 @@ GoRoute _costOfLivingRoute = GoRoute(
       name: AppRoute.elecBill.name,
       path: AppRoute.elecBill.path,
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, __) {
+      pageBuilder: (_, _) {
         return const CupertinoPage(child: ElecBillPage());
       },
     ),

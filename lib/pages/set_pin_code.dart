@@ -120,8 +120,8 @@ class _Inputs extends ConsumerWidget with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(firstInputProvider, (_, __) {});
-    ref.listen(secondInputProvider, (_, __) {});
+    ref.listen(firstInputProvider, (_, _) {});
+    ref.listen(secondInputProvider, (_, _) {});
 
     final isSecondTimes = ref.watch(isSecondInputProvider);
     final provider = isSecondTimes ? secondInputProvider : firstInputProvider;
@@ -165,7 +165,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   const _SubmitButton({this.token});
   final String? token;
 
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     final isSecondTimes = ref.read(isSecondInputProvider);
     if (!isSecondTimes) {
       ref.read(isSecondInputProvider.notifier).toggle();

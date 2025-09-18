@@ -126,7 +126,7 @@ class _SigninLogo extends StatelessWidget {
 }
 
 class _PhoneNumberInput extends ConsumerWidget with _Providers {
-  onCountryPick(WidgetRef ref) async {
+  void onCountryPick(WidgetRef ref) async {
     final countryCode = ref.read(telCodeProvider);
     final country = await showCountryPicker(
       context: ref.context,
@@ -139,7 +139,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(telNoProvider, (_, __) {
+    ref.listen(telNoProvider, (_, _) {
       ref.read(showPasswordProvider.notifier).set(false);
     });
     final readOnly = ref.watch(loadingProvider);
@@ -183,7 +183,7 @@ class _PasswordInputState extends ConsumerState with _Providers, SignMixin {
   @override
   void initState() {
     super.initState();
-    ref.listenManual(telNoProvider, (_, __) {
+    ref.listenManual(telNoProvider, (_, _) {
       textController.text = '';
       ref.read(passwordProvider.notifier).set('');
     });
@@ -191,7 +191,7 @@ class _PasswordInputState extends ConsumerState with _Providers, SignMixin {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(passwordProvider, (_, __) {});
+    ref.listen(passwordProvider, (_, _) {});
     final showPassword = ref.watch(showPasswordProvider);
     final readOnly = ref.watch(loadingProvider);
     final visible = ref.watch(passwordVisible);
@@ -226,7 +226,7 @@ class _PasswordInputState extends ConsumerState with _Providers, SignMixin {
 
 class _SubmitButton extends ConsumerWidget with _Providers {
   /// 验证码登录
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
     var telCode = ref.read(telCodeProvider);
     telCode = telCode.replaceAll('+', '');
@@ -265,7 +265,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   }
 
   /// case1: 走验证码登录逻辑
-  goVerifyRoutes(
+  void goVerifyRoutes(
     WidgetRef ref,
     String telCode,
     String telNo,
@@ -318,7 +318,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   }
 
   /// case2: 走密码登录逻辑
-  goPasswordRoutes(WidgetRef ref, String telCode, String telNo) async {
+  void goPasswordRoutes(WidgetRef ref, String telCode, String telNo) async {
     final password = ref.read(passwordProvider);
     final params = SigninParams(
       telCode: telCode.replaceAll('+', ''),

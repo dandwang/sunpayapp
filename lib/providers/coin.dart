@@ -13,7 +13,7 @@ class SelectedCoin extends _$SelectedCoin {
   @override
   Coin? build(SelectedCoinClan clan) {
     logRef(ref, 'SelectedCoinProvider $clan');
-    final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).valueOrNull!;
+    final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).value!;
     return Coin(symbol: coins[0].currencyCode);
   }
 

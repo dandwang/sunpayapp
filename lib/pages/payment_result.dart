@@ -161,7 +161,7 @@ class _ExtraButtons extends StatelessWidget {
   const _ExtraButtons({required this.data});
   final PaymentResult data;
 
-  onAction(BuildContext context, {bool isDownload = true}) async {
+  void onAction(BuildContext context, {bool isDownload = true}) async {
     final name = switch (data.type) {
       PaymentType.exchange => 'EXCHANGE',
       PaymentType.transfer || PaymentType.scanToPay => 'TRANSFER',
@@ -244,7 +244,7 @@ class _Tile extends StatelessWidget {
   }
 }
 
-_showAnimator(
+void _showAnimator(
   BuildContext context, {
   required Widget child,
   required bool forDownload,
@@ -317,7 +317,7 @@ class _AnimatorViewState extends State<_AnimatorView>
     });
   }
 
-  runNextAction() async {
+  void runNextAction() async {
     final file = await widget.file;
     final fileName = file.path.substring(file.path.lastIndexOf('/') + 1);
     if (widget.forDownload) {

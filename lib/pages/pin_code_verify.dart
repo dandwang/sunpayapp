@@ -284,7 +284,7 @@ class _ErrorText extends ConsumerWidget with _Providers {
   const _ErrorText({required this.forceVerify});
   final bool forceVerify;
 
-  onContact(WidgetRef ref) async {
+  void onContact(WidgetRef ref) async {
     if (forceVerify) {
       showCustomerService(lockScreenPageKey.currentContext!);
     } else {
@@ -348,7 +348,7 @@ class _Inputs extends ConsumerWidget with _Providers {
   final bool forceVerify;
   final VoidCallback? dismissWhenForceVerified;
 
-  onSubmit(WidgetRef ref, String code) async {
+  void onSubmit(WidgetRef ref, String code) async {
     ref.read(errorProvider.notifier).set('');
     ref.read(loadingProvider.notifier).set(true);
     try {

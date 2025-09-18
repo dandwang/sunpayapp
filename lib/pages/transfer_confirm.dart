@@ -195,7 +195,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   const _SubmitButton({ required this.data });
   final TransferPreview data;
 
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     switch (data.mode) {
       case TransferMode.lantonPay:
         onSubmitLantonPay(ref);
@@ -207,7 +207,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     }
   }
 
-  onSubmitLantonPay(WidgetRef ref) async {
+  void onSubmitLantonPay(WidgetRef ref) async {
     try {
       final options = {
         'amount': data.amount,
@@ -259,7 +259,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     }
   }
 
-  onSumbitBakongBank(WidgetRef ref) async {
+  void onSumbitBakongBank(WidgetRef ref) async {
     try {
       final options = {
         'amount': data.amount,

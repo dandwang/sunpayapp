@@ -37,6 +37,5 @@ class Countdown extends _$Countdown {
   void stop() {
     _countdownTimer?.cancel();
     _countdownTimer = null;
-    state = null;
   }
 }

@@ -31,8 +31,8 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
 
   @override
   Widget build(BuildContext context) {
-    final me = ref.watch(meProvider).valueOrNull;
-    final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
+    final permissions = ref.watch(apiGetPermissionsProvider).value;
     return Scaffold(
       backgroundColor: AppColors.greyF5,
       appBar: AppBar(

@@ -78,7 +78,7 @@ class StringValue extends _$StringValue {
       StringValueClan.countryCode => '855',
       StringValueClan.countryCodeOnVerifyPhoneNumber ||
       StringValueClan.countryCodeOnVerifyOldPhoneNumber ||
-      StringValueClan.countryCodeOnVerifyNewPhoneNumber => ref.read(meProvider).valueOrNull?.countryCode ?? '855',
+      StringValueClan.countryCodeOnVerifyNewPhoneNumber => ref.read(meProvider).value?.countryCode ?? '855',
       StringValueClan.thunesSelectedCurrencyCode => 'CNY',
       StringValueClan.thunesSelectedCountryCode => ThunesCountry.china.countryCode,
       StringValueClan.thunesPayerNationalityCode => ThunesCountry.china.countryCode,

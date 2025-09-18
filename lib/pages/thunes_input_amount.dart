@@ -51,11 +51,11 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
 
   @override
   Widget build(BuildContext context) {
-    final balance = ref.watch(thunesBalanceProvider).valueOrNull;
-    final currencyConfig = ref.watch(thunesCurrencyConfigProvider).valueOrNull;
-    final withdrawConfig = ref.watch(thunesWithdrawConfigProvider).valueOrNull;
-    final rate = ref.watch(thunesRateProvider).valueOrNull;
-    final fee = ref.watch(thunesFeeProvider).valueOrNull;
+    final balance = ref.watch(thunesBalanceProvider).value;
+    final currencyConfig = ref.watch(thunesCurrencyConfigProvider).value;
+    final withdrawConfig = ref.watch(thunesWithdrawConfigProvider).value;
+    final rate = ref.watch(thunesRateProvider).value;
+    final fee = ref.watch(thunesFeeProvider).value;
     final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
     final enabled =
         balance != null &&

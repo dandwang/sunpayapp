@@ -1,10 +1,8 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/cost_of_living.dart';
-import '../providers/dio.dart';
 import '../models/payment.dart';
+import '../providers/dio.dart';
 
 part 'cost_of_living.g.dart';
 

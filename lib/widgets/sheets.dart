@@ -114,7 +114,7 @@ class EditAvatarSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -350,7 +350,7 @@ class LanguageSheet extends ConsumerWidget {
 class ContactUsSheet extends StatelessWidget {
   const ContactUsSheet({super.key});
 
-  onCall(String telNo) async {
+  Future<void> onCall(String telNo) async {
     final uri = Uri(scheme: 'tel', path: telNo);
     launchUrlString(uri.toString());
   }
@@ -496,7 +496,7 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                               transferType: 'TRANSFER_WALLET',
                             ),
                           )
-                          .valueOrNull;
+                          .value;
                   if (limits != null) {
                     final minAmount = Decimal.tryParse(limits['minAmount']);
                     final maxAmount = Decimal.tryParse(limits['maxAmount']);
@@ -885,7 +885,7 @@ class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
   @override
   Widget build(BuildContext context) {
     final systemEnabled =
-        ref.watch(localAuthSystemEnabledProvider).valueOrNull ?? false;
+        ref.watch(localAuthSystemEnabledProvider).value ?? false;
     return ListView(
       shrinkWrap: true,
       padding: MediaQuery.of(context).viewInsets,

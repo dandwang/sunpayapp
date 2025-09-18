@@ -81,11 +81,11 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
   final String? initAmount;
   final String? initCoin;
 
-  onSubmitted(WidgetRef ref) async {
+  Future<void> onSubmitted(WidgetRef ref) async {
     try {
       final coin = ref.read(lantonPayCoinProvider(initCoin)).value!.currencyCode;
       final amount = ref.read(amountProvider(initAmount))!;
-      final allCurrencies = ref.read(apiGetCurrenciesProvider).valueOrNull;
+      final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
       if (allCurrencies != null) {
         final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
         final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);

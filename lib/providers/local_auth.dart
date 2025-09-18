@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:open_settings_plus/core/open_settings_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

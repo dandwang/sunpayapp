@@ -75,7 +75,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     final countryCode = ref.watch(reason.countryCodeProvider);
     final phoneNumber = ref.watch(reason.phoneNumberProvider);
     return Scaffold(

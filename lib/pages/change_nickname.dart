@@ -15,7 +15,7 @@ class ChangeNicknamePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     final nicknameProvider = textInputProvider(TextInputClan.changeNickname);
     final nickname = ref.watch(nicknameProvider);
     return Scaffold(

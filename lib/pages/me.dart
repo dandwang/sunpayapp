@@ -18,7 +18,7 @@ class MePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(t.me.self)),
       body: SafeArea(

@@ -124,14 +124,14 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
   void initState() {
     super.initState();
     Future(() {
-      final me = ref.read(meProvider).valueOrNull;
+      final me = ref.read(meProvider).value;
       controller.text = me?.phoneNumber ?? '';
       ref.read(telNoProvider.notifier).set(controller.text);
       isValidate(controller.text);
     });
   }
 
-  isValidate(String telNo) {
+  void isValidate(String telNo) {
     if (telNo.isEmpty) {
       ref.read(errorProvider.notifier).set('');
       return;
@@ -177,9 +177,9 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
 }
 
 class _CoinSelector extends ConsumerWidget {
-  onCoinPick(WidgetRef ref) async {
+  void onCoinPick(WidgetRef ref) async {
     final selectedCoin = ref.watch(colSelectedCoinProvider);
-    final config = ref.read(getPhoneBillConfigProvider).valueOrNull!;
+    final config = ref.read(getPhoneBillConfigProvider).value!;
     final coin = await showAppSheet<String>(
       ref.context,
       builder:
@@ -210,7 +210,7 @@ class _AmountSelector extends ConsumerWidget with _Providers {
   const _AmountSelector({required this.data});
   final PhoneBillConfig data;
 
-  onProductPick(WidgetRef ref) async {
+  void onProductPick(WidgetRef ref) async {
     final telNo = ref.watch(telNoProvider);
     final selectedProduct = ref.read(selectedPhoneBillProductProvider);
     if (!telNo.startsWith('0') && telNo.length < 2) {
@@ -320,7 +320,7 @@ class _Summary extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
-    final currencies = ref.watch(apiGetCurrenciesProvider).valueOrNull;
+    final currencies = ref.watch(apiGetCurrenciesProvider).value;
     final coin = ref.watch(colSelectedCoinProvider);
     final product = ref.watch(selectedPhoneBillProductProvider);
     String billAmount = '--';
@@ -376,7 +376,7 @@ class _Summary extends ConsumerWidget with _Providers {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     final telNo = ref.read(telNoProvider);
     final coin = ref.read(colSelectedCoinProvider);
     final product = ref.read(selectedPhoneBillProductProvider);

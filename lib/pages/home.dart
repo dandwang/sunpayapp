@@ -135,7 +135,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     final assetVisibleProvider = boolValueProvider(BoolValueClan.assetVisible);
     final assetVisible = ref.watch(assetVisibleProvider);
     final assetsInfo = ref.watch(apiGetAssetsInfoProvider);
@@ -145,8 +145,8 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
         assetVisible,
         true,
       ),
-      AsyncValue(:final valueOrNull) => buildAssetTextLabel(
-        valueOrNull,
+      AsyncValue(:final value) => buildAssetTextLabel(
+        value,
         assetVisible,
         false,
       ),
@@ -283,8 +283,8 @@ class _BakongQrCode extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
-    final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
+    final permissions = ref.watch(apiGetPermissionsProvider).value;
     final child = Container(
       height: 96,
       decoration: const BoxDecoration(
@@ -346,8 +346,8 @@ class _MainButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).valueOrNull;
-    final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
+    final permissions = ref.watch(apiGetPermissionsProvider).value;
     final itemWidth = ((MediaQuery.of(context).size.width - 32) / 3) * 0.8;
     final verticalLine = DottedLine(
       direction: Axis.vertical,
@@ -406,7 +406,7 @@ class _MainButtons extends ConsumerWidget {
     final rechargeButton = _GridButton(
       label: context.t.costOfLiving.self,
       assetName: 'home_recharge',
-      onPressed: () {
+      onPressed: () async {
         if (me == null) {
           showToast(context.t.error.common.network);
           return;
@@ -530,7 +530,7 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
 
   @override
   Widget build(BuildContext context) {
-    final ads = ref.watch(apiGetHomeAdvertisementsProvider).valueOrNull;
+    final ads = ref.watch(apiGetHomeAdvertisementsProvider).value;
     return ads?.isNotEmpty ?? false ? _banners(ads!) : const SizedBox.shrink();
   }
 

@@ -21,7 +21,7 @@ mixin SignMixin {
 class _ContactUsButton extends ConsumerWidget {
   const _ContactUsButton();
 
-  onTap(WidgetRef ref) async {
+  void onTap(WidgetRef ref) async {
     showAppSheet(ref.context, builder: (_) => const ContactUsSheet());
   }
 
@@ -45,7 +45,7 @@ class _ContactUsButton extends ConsumerWidget {
 class _LanguageButton extends ConsumerWidget {
   const _LanguageButton();
 
-  onLanguagePick(BuildContext context) {
+  void onLanguagePick(BuildContext context) {
     showAppSheet(
       context, 
       builder: (_) => const LanguageSheet()

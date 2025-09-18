@@ -28,7 +28,7 @@ import '../widgets/views.dart';
 const _kb = 1024;
 const _mb = 1024 * _kb;
 
-showKycAuth(BuildContext context) {
+void showKycAuth(BuildContext context) {
   context.pushNamed(AppRoute.kyc.name);
 }
 
@@ -48,7 +48,7 @@ class _KycPageState extends ConsumerState<KycPage> {
     if (widget.shouldPopup ?? false) {
       /// show popup only when status is [KycStatus.none]
       ref.listenManual(kycDataProvider, (_, data) {
-        final value = data.valueOrNull;
+        final value = data.value;
         if (value != null && value.status == KycStatus.none) {
           _showPopup();
         }
@@ -106,7 +106,7 @@ class _KysStatus extends ConsumerWidget {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
     final kycData = ref.watch(kycDataProvider);
     ref.listen(kycDataProvider, (_, asyncKycData) {
-      if (asyncKycData.valueOrNull case final data?) {
+      if (asyncKycData.value case final data?) {
         final kycLevel = data.status == KycStatus.succeed ? 1 : 0;
         ref.read(meProvider.notifier).setKycLevel(kycLevel);
       }
@@ -206,7 +206,7 @@ class _KysStatus extends ConsumerWidget {
     );
   }
 
-  onTap(BuildContext context, KycData data) {
+  void onTap(BuildContext context, KycData data) {
     switch (data.status) {
       case KycStatus.audit:
         _showKycAuthStatus(
@@ -365,7 +365,7 @@ class KycAuthPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
-    final kycData = ref.watch(kycDataProvider).valueOrNull;
+    final kycData = ref.watch(kycDataProvider).value;
     final contentView = SingleChildScrollView(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -450,14 +450,14 @@ class _CardTypeSelector extends ConsumerWidget {
   const _CardTypeSelector({this.initValue});
   final KycCardType? initValue;
 
-  onSelect(WidgetRef ref) async {
+  void onSelect(WidgetRef ref) async {
     final cardType = await showAppSheet<KycCardType>(
       ref.context,
       builder: (_) {
         return _CardTypePickerView();
       },
     );
-    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final kycData = ref.read(kycDataProvider).value;
     final previous = ref.read(kycCardProvider(initValue));
     if (cardType != null && cardType != previous) {
       ref.read(kycCardNumberProvider(kycData?.cardNunber).notifier).set('');
@@ -520,7 +520,7 @@ class KycCardImagesPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final kycData = ref.read(kycDataProvider).value;
     final textTheme = Theme.of(context).textTheme;
     final cardType = ref.watch(kycCardProvider(kycData?.cardType));
     final contentView = SingleChildScrollView(
@@ -574,7 +574,7 @@ class _UploadPassportImage extends ConsumerWidget
     with _ImagePickerBuilder, _ImagePicker {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final kycData = ref.read(kycDataProvider).value;
     final images = ref.watch(kycImagesProvider(kycData?.images));
     debugPrint('-----> $images');
     return GestureDetector(
@@ -604,7 +604,7 @@ class _UploadIdImages extends ConsumerWidget
     with _ImagePickerBuilder, _ImagePicker {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final kycData = ref.read(kycDataProvider).value;
     final images = ref.watch(kycImagesProvider(kycData?.images));
     debugPrint('-----> $images');
     return Column(
@@ -657,8 +657,8 @@ class _UploadIdImages extends ConsumerWidget
 
 class _SubmitButton extends ConsumerWidget {
   /// 提交认证资料
-  onSubmitted(WidgetRef ref) async {
-    final kycData = ref.read(kycDataProvider).valueOrNull;
+  void onSubmitted(WidgetRef ref) async {
+    final kycData = ref.read(kycDataProvider).value;
     final firstName = ref.read(kycFirstNameProvider(kycData?.firstName)).text;
     final lastName = ref.read(kycLastNameProvider(kycData?.lastName)).text;
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
@@ -697,7 +697,7 @@ class _SubmitButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final kycData = ref.read(kycDataProvider).valueOrNull;
+    final kycData = ref.read(kycDataProvider).value;
     final images = ref.watch(kycImagesProvider(kycData?.images));
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
     var state = ButtonState.disabled;

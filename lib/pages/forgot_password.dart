@@ -60,7 +60,7 @@ class ForgotPasswordPage extends StatelessWidget {
 }
 
 class _PhoneNumberInput extends ConsumerWidget with _Providers {
-  onCountryPick(WidgetRef ref) async {
+  void onCountryPick(WidgetRef ref) async {
     final countryCode = ref.read(telCodeProvider);
     final country = await showCountryPicker(
       context: ref.context,
@@ -73,7 +73,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(telNoProvider, (_, __) {});
+    ref.listen(telNoProvider, (_, _) {});
     final loading = ref.watch(loadingProvider);
     final countryCode = ref.watch(telCodeProvider);
     return TextInputView(
@@ -99,7 +99,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
 
 class _SubmitButton extends ConsumerWidget with _Providers {
 
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
     var telCode = ref.read(telCodeProvider);
     final telNo = ref.read(telNoProvider);

@@ -24,7 +24,7 @@ Future<bool?> startSMSVerify(BuildContext context, {
     context: context, 
     barrierLabel: 'Dismiss',
     barrierDismissible: true,
-    pageBuilder: (context, _, __) => _ImageAuthWidget(telCode, telNo)
+    pageBuilder: (context, _, _) => _ImageAuthWidget(telCode, telNo)
   );
 }
 
@@ -103,7 +103,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
   }
 
   /// 获取图片素材
-  onRequestAuthImages() async {
+  Future<void> onRequestAuthImages() async {
     try {
       final dio = ref.watch(dioProvider);
       final response = await dio.get('/security/slider/generate');
@@ -119,7 +119,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
   }
 
   /// 获取验证码
-  onRequestSMSCode() async {
+  Future<void> onRequestSMSCode() async {
     try {
       final range = authImages!.bg.width - authImages!.temp.width;
       final trackInfo = records
@@ -151,7 +151,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
   }
 
   /// 刷新
-  onRefresh() {
+  void onRefresh() {
     if (mounted) {
       setState(() {
         errMsg = null;
@@ -161,14 +161,14 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
   }
 
   /// 开始滑动
-  onStartSliding(double value) {
+  void onStartSliding(double value) {
     startDate = DateTime.now();
     records.clear();
     records.add((0, 0));
   }
 
   /// 滑动
-  onSliding(double value) {
+  void onSliding(double value) {
     final now = DateTime.now();
     final deltaTime = now.millisecondsSinceEpoch - startDate!.millisecondsSinceEpoch;
     records.add((value, deltaTime));
@@ -179,7 +179,7 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
   }
 
   /// 滑动结束
-  onEndSlide(double value) {
+  void onEndSlide(double value) {
     setState(() {
       isVerifying = true;
     });

@@ -202,10 +202,10 @@ class _PatternLockPageState extends ConsumerState<PatternLockPage> {
 
   @override
   Widget build(BuildContext context) {
-    final me = ref.watch(meProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
     final patternEnabled = ref.watch(localAuthPatternEnabledProvider);
     final systemEnabled =
-        ref.watch(localAuthSystemEnabledProvider).valueOrNull ?? false;
+        ref.watch(localAuthSystemEnabledProvider).value ?? false;
     final remainingDuration = ref.watch(_countdownProvider);
     if (remainingDuration == null) {
       _remainingTimes.value = maxRetryCount;

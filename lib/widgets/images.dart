@@ -18,7 +18,7 @@ class UriImage extends StatelessWidget {
           width: size,
           height: size,
           fit: fit,
-          errorWidget: (_, __, ___) => SizedBox(width: size, height: size),
+          errorWidget: (_, _, _) => SizedBox(width: size, height: size),
         )
         : Image.asset(uri!, width: size, height: size, fit: fit);
   }
