@@ -76,16 +76,14 @@ void showErrorToast(
   BuildContext? context,
   Duration duration = const Duration(seconds: 2),
 }) {
+  /// Ingore 'Bad State: xxx'
+  if (e is StateError) return;
+  
   final msg = e.errorMessage;
   // do nothing if there is no msg.
   // for example: api returns error code 401
   if (msg == null) return;
 
-  /// Ingore 'Bad State: xxx'
-  if (e is StateError) {
-    return;
-  }
-  hideLoading();
   showToast(msg, context: context, duration: duration);
 }
 
