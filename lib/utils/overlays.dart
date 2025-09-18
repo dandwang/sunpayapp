@@ -94,6 +94,7 @@ void _addOverlay({BuildContext? context, required WidgetBuilder builder}) {
   _overlayEntry = OverlayEntry(builder: builder);
   Overlay.of(
     context ?? rootNavigatorKey.currentContext!,
+    rootOverlay: true,
   ).insert(_overlayEntry!);
 }
 
