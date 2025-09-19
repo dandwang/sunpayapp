@@ -68,7 +68,6 @@ enum BoolValueClan {
   confirmLoading,
 }
 
-
 @riverpod
 class StringValue extends _$StringValue {
   @override
@@ -78,10 +77,13 @@ class StringValue extends _$StringValue {
       StringValueClan.countryCode => '855',
       StringValueClan.countryCodeOnVerifyPhoneNumber ||
       StringValueClan.countryCodeOnVerifyOldPhoneNumber ||
-      StringValueClan.countryCodeOnVerifyNewPhoneNumber => ref.read(meProvider).value?.countryCode ?? '855',
+      StringValueClan.countryCodeOnVerifyNewPhoneNumber =>
+        ref.read(meProvider).value?.countryCode ?? '855',
       StringValueClan.thunesSelectedCurrencyCode => 'CNY',
-      StringValueClan.thunesSelectedCountryCode => ThunesCountry.china.countryCode,
-      StringValueClan.thunesPayerNationalityCode => ThunesCountry.china.countryCode,
+      StringValueClan.thunesSelectedCountryCode =>
+        ThunesCountry.china.countryCode,
+      StringValueClan.thunesPayerNationalityCode =>
+        ThunesCountry.china.countryCode,
       StringValueClan.thunesSelectedWithdrawWayId =>
         isEnvProd ? '2136' : '2067',
       _ => '',
@@ -192,13 +194,13 @@ class NullableBoolValue extends _$NullableBoolValue {
 enum ObjectClan { selectedThunesPayee }
 
 @riverpod
-class AnyObject extends _$AnyObject {
+class Object<T> extends _$Object<T> {
   @override
-  dynamic build(ObjectClan clan) {
+  T? build(ObjectClan clan) {
     return null;
   }
 
-  void set(dynamic value) {
+  void set(T? value) {
     state = value;
   }
 }

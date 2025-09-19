@@ -285,7 +285,7 @@ class ThunesPaymentPage extends ConsumerWidget {
     final creditInfo = ref.read(thunesCreditInfoProvider);
     final payeeInfo = ref.read(thunesPayeeInfoProvider);
     final payerInfo = ref.read(thunesPayerInfoProvider);
-    final selectedPayee = ref.read(thunesSelectedPayeeProvider) as ThunesContact?;
+    final selectedPayee = ref.read(thunesSelectedPayeeProvider);
     await ref.read(
       apiThunesUpdateTemplateProvider(
         id: selectedPayee?.id,
