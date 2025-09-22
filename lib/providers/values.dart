@@ -194,7 +194,7 @@ class NullableBoolValue extends _$NullableBoolValue {
 enum ObjectClan { selectedThunesPayee }
 
 @riverpod
-class Object<T> extends _$Object<T> {
+class Obj<T> extends _$Obj<T> {
   @override
   T? build(ObjectClan clan) {
     return null;

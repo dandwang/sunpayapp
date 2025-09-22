@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -152,6 +153,22 @@ class _AccountInputState extends ConsumerState<_AccountInput>
     }
   }
 
+  Future<TransferUser?> fetchUser(String accountId) async {
+    switch (widget.mode) {
+      case TransferMode.lantonPay:
+        return ref.read(checkTransferExistProvider(accountId).future);
+      case TransferMode.bakongBank:
+        if (ref.read(transferSelectedBankProvider)
+            case final TransferBank bank) {
+          return ref.read(
+            checkBakongTransferExistProvider(bank.id, accountId).future,
+          );
+        }
+      default:
+    }
+    return null;
+  }
+
   void onAccountFetch(String accountId) {
     if (timer != null) {
       timer?.cancel();
@@ -161,22 +178,13 @@ class _AccountInputState extends ConsumerState<_AccountInput>
         return;
       }
       try {
-        final checkProvider = switch (widget.mode) {
-          TransferMode.lantonPay => checkTransferExistProvider(accountId),
-          TransferMode.bakongBank
-              when ref.read(transferSelectedBankProvider) != null =>
-            checkBakongTransferExistProvider(
-              ref.read(transferSelectedBankProvider)!.id,
-              accountId,
-            ),
-          _ => null,
-        };
-        if (checkProvider == null) return;
-        final user = ref.read(checkProvider).value;
-        if (user == null) return;
+        if (widget.mode == TransferMode.bakongBank && ref.read(transferSelectedBankProvider) == null) {
+          return;
+        }
         ref.read(accountLoadingProvider.notifier).set(true);
+        final user = await fetchUser(accountId);
         ref.read(accountLoadingProvider.notifier).set(false);
-        ref.read(accountProvider(widget.initValue).notifier).setUser(user);
+        ref.read(accountProvider(widget.initValue).notifier).setUser(user!);
       } catch (e) {
         if (mounted) {
           ref.read(accountErrorProvider.notifier).set(t.transfer.notExist);
@@ -197,6 +205,7 @@ class _AccountInputState extends ConsumerState<_AccountInput>
     }
     final error = ref.watch(accountErrorProvider);
     final loading = ref.watch(accountLoadingProvider);
+    debugPrint('-----> loading: $loading');
     final regExp = switch (widget.mode) {
       TransferMode.lantonPay => RegExp(r'[a-zA-Z0-9]'),
       _ => RegExp(r'[0-9]'),

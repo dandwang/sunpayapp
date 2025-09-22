@@ -155,8 +155,8 @@ class TextInputView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.bodyMedium;
-    final greyTextStyle = textStyle?.copyWith(color: AppColors.grey8F);
+    final textStyle = TextStyle(fontSize: 14);
+    final greyTextStyle = textStyle.copyWith(color: AppColors.grey8F);
 
     Widget child = Container(
       height: 44,
@@ -173,7 +173,9 @@ class TextInputView extends StatelessWidget {
         children: [
           if (leading != null) leading!,
           Expanded(
-            child: CupertinoTextField(
+            child: SizedBox(
+              height: 44,
+              child: CupertinoTextField(
               focusNode: focusNode,
               controller: controller,
               readOnly: readOnly,
@@ -188,9 +190,10 @@ class TextInputView extends StatelessWidget {
               textInputAction: textInputAction,
               keyboardType: keyboardType,
               maxLength: maxLength,
-              padding: EdgeInsets.zero,
+              padding: const EdgeInsets.only(top: 7),
               inputFormatters: inputFormatters,
             ),
+            )
           ),
           if (trailing != null) trailing! else const SizedBox(width: 5),
         ],
