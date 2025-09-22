@@ -155,7 +155,7 @@ class TextInputView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = TextStyle(fontSize: 14);
+    final textStyle = const TextStyle(fontSize: 14);
     final greyTextStyle = textStyle.copyWith(color: AppColors.grey8F);
 
     Widget child = Container(
@@ -214,7 +214,7 @@ class TextInputView extends StatelessWidget {
                 errorText != null
                     ? Text(
                       errorText!,
-                      style: textStyle?.copyWith(
+                      style: textStyle.copyWith(
                         fontSize: 12,
                         color: Colors.red,
                       ),

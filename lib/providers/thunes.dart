@@ -94,7 +94,7 @@ final thunesSelectedCountryCodeProvider = stringValueProvider(
 final thunesSelectedWithdrawWayIdProvider = stringValueProvider(
   StringValueClan.thunesSelectedWithdrawWayId,
 );
-final thunesSelectedPayeeProvider = objProvider<ThunesContact>(
+final thunesSelectedPayeeProvider = objectProvider<ThunesContact>(
   ObjectClan.selectedThunesPayee,
 );
 
