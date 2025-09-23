@@ -22,7 +22,8 @@ class AppTextInput extends ConsumerStatefulWidget {
 
   /// desensitize the input text
   final String Function(String)? desensitizer;
-  /// the desensitized text widget that covers input text
+
+  /// the desensitization widget covers input text to display the desensitized text
   final Widget Function(String)? desensitizationWidget;
 
   /// the initial text
