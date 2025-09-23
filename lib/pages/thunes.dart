@@ -498,6 +498,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             child: AppTextInput(
               inputProvider: thunesPayerIdCardNumberProvider,
               resetProvider: thunesPayerIdCardNumberResetProvider,
+              desensitizer: (text) => text.desensitized(4, 4),
+              desensitizedTextWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.input,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: chinaIdCardNumberValidator,
