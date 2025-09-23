@@ -321,7 +321,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayeeIdCardNumberProvider,
               resetProvider: thunesPayeeIdCardNumberResetProvider,
               desensitizer: (text) => text.desensitized(4, 4),
-              desensitizationWidget: (text) => _DesensitizationWidget(text),
+              desensitizedTextWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.input,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: chinaIdCardNumberValidator,
@@ -336,7 +336,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
               inputProvider: thunesPayeeCreditCardNumberProvider,
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
               desensitizer: (text) => text.desensitized(4, 4),
-              desensitizationWidget: (text) => _DesensitizationWidget(text),
+              desensitizedTextWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.input,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: (value) =>
