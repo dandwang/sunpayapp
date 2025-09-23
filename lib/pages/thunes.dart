@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/extensions/string.dart';
 
+import '../common/extensions/string.dart';
 import '../extensions/date_time.dart';
+import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../models/thunes.dart';
 import '../providers/thunes.dart';
@@ -258,8 +259,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
       ..watch(thunesPayeeCreditCardNumberProvider)
       // keep the selected payee
       ..watch(thunesSelectedPayeeProvider);
-    final creditCardNumberValid =
-        ref.watch(thunesPayeeCreditCardNumberValidProvider).value;
+    final creditCardNumberValid = ref
+        .watch(thunesPayeeCreditCardNumberValidProvider)
+        .value;
     final saveAsRecentContacts = ref.watch(thunesSaveToRecentContactsProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -318,6 +320,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             child: AppTextInput(
               inputProvider: thunesPayeeIdCardNumberProvider,
               resetProvider: thunesPayeeIdCardNumberResetProvider,
+              desensitizer: (text) => text.desensitized(4, 4),
+              desensitizationWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.input,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: chinaIdCardNumberValidator,
@@ -331,11 +335,12 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             child: AppTextInput(
               inputProvider: thunesPayeeCreditCardNumberProvider,
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
+              desensitizer: (text) => text.desensitized(4, 4),
+              desensitizationWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.input,
               autovalidateMode: AutovalidateMode.onUserInteraction,
-              validator:
-                  (value) =>
-                      _creditCardNumberValidator(value, creditCardNumberValid),
+              validator: (value) =>
+                  _creditCardNumberValidator(value, creditCardNumberValid),
               keyboardType: TextInputType.number,
             ),
           ),
@@ -357,15 +362,15 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
                   children: [
                     saveAsRecentContacts
                         ? const Icon(
-                          size: 18,
-                          Icons.check_circle,
-                          color: AppColors.green,
-                        )
+                            size: 18,
+                            Icons.check_circle,
+                            color: AppColors.green,
+                          )
                         : const Icon(
-                          size: 18,
-                          Icons.circle_outlined,
-                          color: AppColors.greyBB,
-                        ),
+                            size: 18,
+                            Icons.circle_outlined,
+                            color: AppColors.greyBB,
+                          ),
                     const SizedBox(width: 4),
                     Text(
                       t.thunes.saveAsContacts,
@@ -391,8 +396,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
     ref.watch(thunesPayerCityProvider);
     ref.watch(thunesPayerAddressProvider);
     ref.watch(thunesPayerIdCardNumberProvider);
-    final payerNationality =
-        ref.watch(thunesPayerNationalityProvider).value;
+    final payerNationality = ref.watch(thunesPayerNationalityProvider).value;
     final payerBirthday = ref.watch(thunesPayerBirthdayProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -520,10 +524,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
                   Text(
                     payerBirthday?.yyyyMMdd ?? t.thunes.hint.birthday,
                     style: TextStyle(
-                      color:
-                          payerBirthday != null
-                              ? Colors.black
-                              : AppColors.greyBB,
+                      color: payerBirthday != null
+                          ? Colors.black
+                          : AppColors.greyBB,
                       fontSize: 15,
                     ),
                   ),
@@ -546,4 +549,25 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
     if (valid == null) return null;
     return valid ? null : t.error.input.invalidCreditCardNumber;
   }
+}
+
+class _DesensitizationWidget extends StatelessWidget {
+  final String text;
+
+  const _DesensitizationWidget(this.text);
+
+  @override
+  Widget build(BuildContext context) => Positioned(
+    left: 4,
+    right: 48,
+    top: 10,
+    child: IgnorePointer(
+      child: Container(
+        height: 44,
+        padding: const EdgeInsets.all(8),
+        color: Colors.white,
+        child: Text(text),
+      ),
+    ),
+  );
 }

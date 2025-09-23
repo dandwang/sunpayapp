@@ -14,11 +14,16 @@ import 'wrappers.dart';
 class AppTextInput extends ConsumerStatefulWidget {
   final String? id;
 
-  /// sync input text with inputProvider
+  /// sync with the input text
   final TextInputProvider inputProvider;
 
-  /// reset the input text by resetProvider
+  /// reset the input text
   final TextResetProvider? resetProvider;
+
+  /// desensitize the input text
+  final String Function(String)? desensitizer;
+  /// the desensitized text widget that covers input text
+  final Widget Function(String)? desensitizationWidget;
 
   /// the initial text
   final String? initialText;
@@ -57,6 +62,8 @@ class AppTextInput extends ConsumerStatefulWidget {
     this.id,
     required this.inputProvider,
     this.resetProvider,
+    this.desensitizer,
+    this.desensitizationWidget,
     this.initialText,
     this.updateInputProviderOnChanged = false,
     this.scrollToEndOnInit = false,
@@ -88,8 +95,10 @@ class AppTextInput extends ConsumerStatefulWidget {
 }
 
 class _InputTextState extends ConsumerState<AppTextInput> {
-  late final TextEditingController _textEditingController;
+  late final TextEditingController _inputController;
   final _scrollController = ScrollController();
+  var _focused = false;
+  var _desensitizedText = '';
 
   @override
   void initState() {
@@ -99,11 +108,12 @@ class _InputTextState extends ConsumerState<AppTextInput> {
       'InputProvider must be watched before passed to AppTextInput',
     );
     // AppTextInput may be disposed by flutter at any time
-    // we should recover the state by reading the initial text 
+    // we should recover the state by reading the initial text
     // from widget.initialText or
     // from the last survived InputProvider
-    _textEditingController = TextEditingController(
-        text: widget.initialText ?? ref.read(widget.inputProvider));
+    _inputController = TextEditingController(
+      text: widget.initialText ?? ref.read(widget.inputProvider),
+    );
     Future(() {
       if (widget.initialText case final initialText?) {
         // sync initial text with InputProvider
@@ -122,71 +132,90 @@ class _InputTextState extends ConsumerState<AppTextInput> {
 
   @override
   void dispose() {
-    _textEditingController.dispose();
+    _inputController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final showDesensitizedText = _desensitizedText.isNotEmpty && !_focused;
     final suffixIcon = widget.readOnly
         ? null
-        : _textEditingController.text.isEmpty
-            ? widget.suffixIcon
-            : IconButton(
-                icon: const Icon(Icons.cancel_outlined),
-                color: Colors.grey,
-                onPressed: () {
-                  _setText('');
-                },
-              );
+        : _inputController.text.isEmpty
+        ? widget.suffixIcon
+        : IconButton(
+            icon: const Icon(Icons.cancel_outlined),
+            color: Colors.grey,
+            onPressed: () {
+              _setText('');
+            },
+          );
     return Focus(
       onFocusChange: (focused) {
         if (!focused) {
-          ref
-              .read(widget.inputProvider.notifier)
-              .set(_textEditingController.text);
+          _setText(_inputController.text);
         }
+        // setState until keyboard show/hide animation completes
+        Future.delayed(
+          const Duration(milliseconds: 300),
+          () => setState(() {
+            _focused = focused;
+          }),
+        );
       },
-      child: TextFormField(
-        controller: _textEditingController,
-        scrollController: _scrollController,
-        decoration: InputDecoration(
-          isDense: widget.isDense,
-          hintText: widget.hintText,
-          hintStyle: widget.hintStyle,
-          errorText: widget.errorText,
-          error: widget.error,
-          prefixIcon: widget.prefixIcon,
-          prefixIconConstraints: widget.prefixIconConstraints,
-          suffixIconConstraints: widget.suffixIconConstraints,
-          filled: widget.fillColor != null,
-          fillColor: widget.fillColor,
-          contentPadding: widget.contentPadding,
-          suffixIcon: suffixIcon,
-        ),
-        enabled: !widget.readOnly,
-        cursorColor: widget.cursorColor,
-        maxLength: widget.maxLength,
-        inputFormatters: widget.inputFormatters,
-        keyboardType: widget.keyboardType,
-        onChanged: (value) {
-          if (widget.updateInputProviderOnChanged) {
-            ref.read(widget.inputProvider.notifier).set(value);
-          }
-        },
-        onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
-        obscureText: widget.obscureText,
-        autovalidateMode: widget.autovalidateMode,
-        validator: widget.validator,
-        maxLines: widget.maxLines,
-        style: widget.style,
+      child: Stack(
+        children: [
+          TextFormField(
+            controller: _inputController,
+            scrollController: _scrollController,
+            decoration: InputDecoration(
+              isDense: widget.isDense,
+              hintText: widget.hintText,
+              hintStyle: widget.hintStyle,
+              errorText: widget.errorText,
+              error: widget.error,
+              prefixIcon: widget.prefixIcon,
+              prefixIconConstraints: widget.prefixIconConstraints,
+              suffixIconConstraints: widget.suffixIconConstraints,
+              filled: widget.fillColor != null,
+              fillColor: widget.fillColor,
+              contentPadding: widget.contentPadding,
+              suffixIcon: suffixIcon,
+            ),
+            enabled: !widget.readOnly,
+            cursorColor: widget.cursorColor,
+            maxLength: widget.maxLength,
+            inputFormatters: widget.inputFormatters,
+            keyboardType: widget.keyboardType,
+            onChanged: (value) {
+              if (widget.updateInputProviderOnChanged) {
+                ref.read(widget.inputProvider.notifier).set(value);
+              }
+            },
+            onTapOutside: (event) =>
+                FocusManager.instance.primaryFocus?.unfocus(),
+            obscureText: widget.obscureText,
+            autovalidateMode: widget.autovalidateMode,
+            validator: widget.validator,
+            maxLines: widget.maxLines,
+            style: widget.style,
+          ),
+          if (showDesensitizedText && widget.desensitizationWidget != null)
+            widget.desensitizationWidget!(_desensitizedText),
+        ],
       ),
     );
   }
 
   void _setText(String text) {
+    _inputController.text = text;
     ref.read(widget.inputProvider.notifier).set(text);
-    _textEditingController.text = text;
+    if (widget.desensitizer case final desensitizer?) {
+      setState(() {
+        _desensitizedText = desensitizer(text);
+      });
+    }
   }
 }
 
@@ -209,10 +238,9 @@ class InputPhoneNumber extends ConsumerWidget {
     final countryCode = ref.watch(countryCodeProvider);
     return BoxWrapper(
       padding: const EdgeInsets.only(left: 16),
-      backgroundColor:
-          readOnly
-              ? AppColors.backgroundInputReadOnly
-              : AppColors.backgroundInput,
+      backgroundColor: readOnly
+          ? AppColors.backgroundInputReadOnly
+          : AppColors.backgroundInput,
       child: Row(
         children: [
           AbsorbPointer(
