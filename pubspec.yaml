@@ -97,30 +97,22 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   
-  riverpod_generator: ^3.0.0
-  build_runner: ^2.7.1
-  flutter_lints: ^6.0.0
-  custom_lint: ^0.8.0
-  freezed: ^3.2.3
-  json_serializable: ^6.11.1
-  slang_build_runner: ^4.8.1
-  change_app_package_name: ^1.5.0
-
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  # flutter_lints: ^5.0.0
-  # # To change your app package name, run
-  # # dart run change_app_package_name:main com.new.package.name
-  # change_app_package_name: ^1.5.0
-  # custom_lint: ^0.8.0
-  # build_runner: ^2.7.1
-  # riverpod_generator: ^3.0.0
-  # freezed: ^3.0.6
-  # json_serializable: ^6.9.5
-  # slang_build_runner: ^4.7.0
+  flutter_lints: ^6.0.0
+  riverpod_generator: ^3.0.0
+  build_runner: ^2.7.1
+  custom_lint: ^0.8.0
+  freezed: ^3.2.3
+  json_serializable: ^6.11.1
+  slang_build_runner: ^4.8.1
+
+  # To change your app package name, run
+  # dart run change_app_package_name:main com.new.package.name
+  change_app_package_name: ^1.5.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
