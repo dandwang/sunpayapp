@@ -2,6 +2,7 @@ import 'dart:convert' as convert;
 
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lanton/common/extensions/string.dart';
 import 'package:lanton/extensions/date_time.dart';
 import 'package:lanton/extensions/map.dart';
 
@@ -82,7 +83,11 @@ abstract class ThunesContact with _$ThunesContact {
   String get creditCardNumber => credit.creditCardNumber!;
 
   String get fullName => makeFullName(firstName, lastName);
+  String get desensitizedFullName =>
+      makeFullName(firstName.desensitized(1, 0), lastName.desensitized(1, 0));
   String get account => '$withdrawWayName $creditCardNumber';
+  String get desensitizedAccount =>
+      '$withdrawWayName ${creditCardNumber.desensitized(4, 4)}';
 }
 
 @freezed

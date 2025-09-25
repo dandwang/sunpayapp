@@ -283,6 +283,9 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
                   child: AppTextInput(
                     inputProvider: thunesPayeeLastNameProvider,
                     resetProvider: thunesPayeeLastNameResetProvider,
+                    desensitizer: (text) => text.desensitized(1, 0),
+                    desensitizedTextWidget: (text) =>
+                        _DesensitizationWidget(text),
                     hintText: t.thunes.hint.name,
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: thunesPersonNameValidator,
@@ -306,6 +309,8 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             child: AppTextInput(
               inputProvider: thunesPayeeFirstNameProvider,
               resetProvider: thunesPayeeFirstNameResetProvider,
+              desensitizer: (text) => text.desensitized(1, 0),
+              desensitizedTextWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.name,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: thunesPersonNameValidator,
@@ -498,8 +503,6 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             child: AppTextInput(
               inputProvider: thunesPayerIdCardNumberProvider,
               resetProvider: thunesPayerIdCardNumberResetProvider,
-              desensitizer: (text) => text.desensitized(4, 4),
-              desensitizedTextWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.input,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: chinaIdCardNumberValidator,

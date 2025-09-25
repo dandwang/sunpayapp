@@ -233,7 +233,7 @@ class ThunesContactTile extends ConsumerWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(contact.fullName), Text(contact.account)],
+                    children: [Text(contact.desensitizedFullName), Text(contact.desensitizedAccount)],
                   ),
                 ),
                 Row(
