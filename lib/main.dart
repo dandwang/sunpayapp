@@ -4,7 +4,6 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app_lock/flutter_app_lock.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -107,22 +106,15 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
       supportedLocales: SupportedLanguage.values.map((e) => Locale(e.name)),
       theme: ref.watch(themeProvider),
       routerConfig: ref.watch(routerProvider),
-      builder: EasyLoading.init(
-        builder: (context, child) {
-          return AppLock(
-            key: appLockKey,
-            builder: (_, _) => child!,
-            lockScreenBuilder:
-                (context) => MaterialApp(
-                  home: PatternLockPage(key: patternLockPageKey),
-                  theme: ref.watch(themeProvider),
-                ),
-            initiallyEnabled: false,
-            initialBackgroundLockLatency: ref.read(
-              backgroundLockLatencyProvider,
-            ),
-          );
-        },
+      builder: (context, child) => AppLock(
+        key: appLockKey,
+        builder: (_, _) => child!,
+        lockScreenBuilder: (context) => MaterialApp(
+          home: PatternLockPage(key: patternLockPageKey),
+          theme: ref.watch(themeProvider),
+        ),
+        initiallyEnabled: false,
+        initialBackgroundLockLatency: ref.read(backgroundLockLatencyProvider),
       ),
     );
   }

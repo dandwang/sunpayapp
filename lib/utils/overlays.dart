@@ -11,8 +11,6 @@ void showLoading({
   BuildContext? context,
   Color? backgroundColor = Colors.transparent,
 }) {
-  // rootNavigatorKey.currentContext!.loaderOverlay.show();
-  // EasyLoading.show(maskType: EasyLoadingMaskType.clear);
   showOverlay(
     const LoadingOverlay(),
     context: context,
@@ -37,8 +35,6 @@ void showOverlay(
 }
 
 void hideOverlay() {
-  // rootNavigatorKey.currentContext!.loaderOverlay.hide();
-  // EasyLoading.dismiss();
   _removeOverlay();
 }
 
