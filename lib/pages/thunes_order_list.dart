@@ -30,19 +30,19 @@ class _ListView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final asyncPagination = ref.watch(_paginationProvider);
+    final asyncPagination = ref.watch(_paginationProvider).unwrapPrevious();
     return switch (asyncPagination) {
-      AsyncValue(isLoading: true) => const LoadingView(),
+      AsyncLoading() => const LoadingView(),
       AsyncData(value: final pagination) =>
         pagination.items.isEmpty
             ? RefreshIndicator(
-              color: AppColors.primary,
-              onRefresh: () => ref.refresh(_paginationProvider.future),
-              child: Stack(children: [ListView(), const BlankView()]),
-            )
+                color: AppColors.primary,
+                onRefresh: () => ref.refresh(_paginationProvider.future),
+                child: Stack(children: [ListView(), const BlankView()]),
+              )
             : _listView(ref, pagination),
-      AsyncValue(:final error) => ErrorView(
-        error: error?.errorMessage ?? t.error.common.network,
+      AsyncError(:final error) => ErrorView(
+        error: error.errorMessage ?? t.error.common.network,
         onPressed: () => ref.invalidate(_paginationProvider),
       ),
     };
@@ -51,10 +51,10 @@ class _ListView extends ConsumerWidget {
   Widget _listView(WidgetRef ref, Pagination<ThunesOrder> pagination) {
     final items = pagination.items;
     return LoadMoreListView.separated(
-      itemBuilder:
-          (BuildContext context, int index) => ThunesOrderTile(items[index]),
-      separatorBuilder:
-          (BuildContext context, int index) => const SizedBox(height: 16),
+      itemBuilder: (BuildContext context, int index) =>
+          ThunesOrderTile(items[index]),
+      separatorBuilder: (BuildContext context, int index) =>
+          const SizedBox(height: 16),
       itemCount: items.length,
       hasMoreItem: pagination.hasMoreItems,
       loadMoreWidget: const LoadMoreTile(),

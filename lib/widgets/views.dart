@@ -176,24 +176,24 @@ class TextInputView extends StatelessWidget {
             child: SizedBox(
               height: 44,
               child: CupertinoTextField(
-              focusNode: focusNode,
-              controller: controller,
-              readOnly: readOnly,
-              obscureText: obscureText,
-              autofocus: autofocus,
-              decoration: null,
-              onChanged: onChanged,
-              placeholder: placeholder,
-              placeholderStyle: greyTextStyle,
-              style: textStyle,
-              clearButtonMode: OverlayVisibilityMode.editing,
-              textInputAction: textInputAction,
-              keyboardType: keyboardType,
-              maxLength: maxLength,
-              padding: const EdgeInsets.only(top: 7),
-              inputFormatters: inputFormatters,
+                focusNode: focusNode,
+                controller: controller,
+                readOnly: readOnly,
+                obscureText: obscureText,
+                autofocus: autofocus,
+                decoration: null,
+                onChanged: onChanged,
+                placeholder: placeholder,
+                placeholderStyle: greyTextStyle,
+                style: textStyle,
+                clearButtonMode: OverlayVisibilityMode.editing,
+                textInputAction: textInputAction,
+                keyboardType: keyboardType,
+                maxLength: maxLength,
+                padding: const EdgeInsets.only(top: 7),
+                inputFormatters: inputFormatters,
+              ),
             ),
-            )
           ),
           if (trailing != null) trailing! else const SizedBox(width: 5),
         ],
@@ -210,17 +210,13 @@ class TextInputView extends StatelessWidget {
           SizedBox(
             height: 20,
             width: double.infinity,
-            child:
-                errorText != null
-                    ? Text(
-                      errorText!,
-                      style: textStyle.copyWith(
-                        fontSize: 12,
-                        color: Colors.red,
-                      ),
-                      textAlign: TextAlign.right,
-                    )
-                    : null,
+            child: errorText != null
+                ? Text(
+                    errorText!,
+                    style: textStyle.copyWith(fontSize: 12, color: Colors.red),
+                    textAlign: TextAlign.right,
+                  )
+                : null,
           ),
       ],
     );
@@ -323,19 +319,19 @@ class BillListView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final asyncPagination = ref.watch(_provider);
+    final asyncPagination = ref.watch(_provider).unwrapPrevious();
     return switch (asyncPagination) {
-      AsyncValue(isLoading: true) => const LoadingView(),
+      AsyncLoading() => const LoadingView(),
       AsyncData(value: final pagination) =>
         pagination.items.isEmpty
             ? RefreshIndicator(
-              color: AppColors.primary,
-              onRefresh: () => ref.refresh(_provider.future),
-              child: Stack(children: [ListView(), const BlankView()]),
-            )
+                color: AppColors.primary,
+                onRefresh: () => ref.refresh(_provider.future),
+                child: Stack(children: [ListView(), const BlankView()]),
+              )
             : _listView(ref, pagination),
-      AsyncValue(:final error) => ErrorView(
-        error: error?.errorMessage ?? t.error.common.network,
+      AsyncError(:final error) => ErrorView(
+        error: error.errorMessage ?? t.error.common.network,
         onPressed: () => ref.invalidate(_provider),
       ),
     };
@@ -346,11 +342,10 @@ class BillListView extends ConsumerWidget {
   Widget _listView(WidgetRef ref, Pagination<Bill> pagination) {
     final dailyBills = makeDailyBillsList(pagination.items);
     return LoadMoreListView.separated(
-      itemBuilder:
-          (BuildContext context, int index) =>
-              DailyBillsTile(dailyBills[index]),
-      separatorBuilder:
-          (BuildContext context, int index) => const SizedBox(height: 16),
+      itemBuilder: (BuildContext context, int index) =>
+          DailyBillsTile(dailyBills[index]),
+      separatorBuilder: (BuildContext context, int index) =>
+          const SizedBox(height: 16),
       itemCount: dailyBills.length,
       hasMoreItem: pagination.hasMoreItems,
       loadMoreWidget: const LoadMoreTile(),

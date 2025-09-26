@@ -30,9 +30,9 @@ class _ListView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final asyncPagination = ref.watch(_paginationProvider);
+    final asyncPagination = ref.watch(_paginationProvider).unwrapPrevious();
     return switch (asyncPagination) {
-      AsyncValue(isLoading: true) => const LoadingView(),
+      AsyncLoading() => const LoadingView(),
       AsyncData(value: final pagination) =>
         pagination.items.isEmpty
             ? RefreshIndicator(
@@ -41,8 +41,8 @@ class _ListView extends ConsumerWidget {
               child: Stack(children: [ListView(), const BlankView()]),
             )
             : _listView(ref, pagination),
-      AsyncValue(:final error) => ErrorView(
-        error: error?.errorMessage ?? t.error.common.network,
+      AsyncError(:final error) => ErrorView(
+        error: error.errorMessage ?? t.error.common.network,
         onPressed: () => ref.invalidate(_paginationProvider),
       ),
     };
