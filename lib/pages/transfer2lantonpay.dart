@@ -1,17 +1,17 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../common/regular_expressions.dart';
 import '../extensions/transfer_mixin.dart';
 import '../i18n/strings.g.dart';
 import '../models/transfer.dart';
+import '../providers/apis.dart';
 import '../providers/transfer.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
-import '../providers/apis.dart';
-import '../common/regular_expressions.dart';
 
 
 class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
@@ -111,7 +111,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
       ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
     } catch (e) {
       if (ref.context.mounted) {
-        EasyLoading.showToast('$e');
+        showErrorToast(e);
         ref.read(loadingProvider.notifier).set(false);
       }
     }
