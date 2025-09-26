@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app_lock/flutter_app_lock.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
@@ -25,7 +24,6 @@ import 'utils/constants.dart';
 import 'utils/local_auth.dart';
 import 'utils/logger.dart';
 import 'utils/overlays.dart';
-import 'widgets/overlays.dart';
 
 Future<void> main() async {
   PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
@@ -37,7 +35,7 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: await _overrides(),
-      child: TranslationProvider(child: _overlay(child: const _App())),
+      child: TranslationProvider(child: const _App()),
     ),
   );
 }
@@ -119,14 +117,6 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     );
   }
 }
-
-Widget _overlay({required Widget child}) => GlobalLoaderOverlay(
-  overlayWidgetBuilder: (_) => const LoadingOverlay(),
-  overlayColor: Colors.black38,
-  duration: overlayAnimationDuration,
-  reverseDuration: overlayAnimationDuration,
-  child: child,
-);
 
 Future<List<Override>> _overrides() async {
   final overrides = <Override>[];
