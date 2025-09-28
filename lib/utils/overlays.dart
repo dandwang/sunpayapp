@@ -40,11 +40,11 @@ void hideOverlay() {
 
 void showToast(
   String msg, {
-  BuildContext? context,
+  BuildContext? context, // necessary for non-root navigator
   Duration duration = const Duration(seconds: 2),
 }) async {
   toastification.showCustom(
-    context: context ?? rootNavigatorKey.currentContext,
+    context: context,
     alignment: const Alignment(0, 0),
     autoCloseDuration: duration,
     builder: (context, item) {

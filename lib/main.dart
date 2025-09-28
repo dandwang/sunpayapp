@@ -10,6 +10,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toastification/toastification.dart' show ToastificationWrapper;
 
 import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
@@ -35,7 +36,9 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: await _overrides(),
-      child: TranslationProvider(child: const _App()),
+      child: TranslationProvider(
+        child: const ToastificationWrapper(child: _App()),
+      ),
     ),
   );
 }
