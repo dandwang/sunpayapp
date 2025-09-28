@@ -68,12 +68,10 @@ class _SetPatternLockPageState extends ConsumerState<SetPatternLockPage> {
                     ),
                     child: ValueListenableBuilder(
                       valueListenable: _lastPattern,
-                      builder:
-                          (context, pattern, _) => DotGrid(
-                            selectedIndices:
-                                pattern ?? List.generate(9, (i) => i),
-                            spacing: constraints.maxWidth / 12,
-                          ),
+                      builder: (context, pattern, _) => DotGrid(
+                        selectedIndices: pattern ?? List.generate(9, (i) => i),
+                        spacing: constraints.maxWidth / 12,
+                      ),
                     ),
                   );
                 },
@@ -82,16 +80,14 @@ class _SetPatternLockPageState extends ConsumerState<SetPatternLockPage> {
             const SizedBox(height: 24),
             ValueListenableBuilder(
               valueListenable: _text,
-              builder:
-                  (context, text, _) => ValueListenableBuilder(
-                    valueListenable: _textColor,
-                    builder:
-                        (context, textColor, _) => Text(
-                          text,
-                          style: TextStyle(color: textColor),
-                          textAlign: TextAlign.center,
-                        ),
-                  ),
+              builder: (context, text, _) => ValueListenableBuilder(
+                valueListenable: _textColor,
+                builder: (context, textColor, _) => Text(
+                  text,
+                  style: TextStyle(color: textColor),
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ),
             const SizedBox(height: 24),
             FractionallySizedBox(
@@ -99,45 +95,43 @@ class _SetPatternLockPageState extends ConsumerState<SetPatternLockPage> {
               child: PatternLock(
                 width: 3,
                 height: 3,
-                cellBuilder:
-                    (ctx, ind, anim) => LayoutBuilder(
-                      builder: (context, constraints) {
-                        final cellSize = constraints.maxHeight;
-                        final innerCellSize = cellSize / 2.8;
-                        final padding = cellSize / 8.0;
-                        return Container(
-                          margin: EdgeInsets.all(padding),
+                cellBuilder: (ctx, ind, anim) => LayoutBuilder(
+                  builder: (context, constraints) {
+                    final cellSize = constraints.maxHeight;
+                    final innerCellSize = cellSize / 2.8;
+                    final padding = cellSize / 8.0;
+                    return Container(
+                      margin: EdgeInsets.all(padding),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(cellSize / 2),
+                        ),
+                        color: Color.lerp(
+                          Colors.white,
+                          AppColors.lightPrimary,
+                          anim,
+                        ),
+                        border: Border.all(color: _greyDD),
+                      ),
+                      child: Center(
+                        child: Container(
+                          width: innerCellSize,
+                          height: innerCellSize,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.all(
-                              Radius.circular(cellSize / 2),
+                              Radius.circular(innerCellSize / 2),
                             ),
                             color: Color.lerp(
                               Colors.white,
-                              AppColors.lightPrimary,
+                              AppColors.primary,
                               anim,
-                            ),
-                            border: Border.all(color: _greyDD),
+                            )!,
                           ),
-                          child: Center(
-                            child: Container(
-                              width: innerCellSize,
-                              height: innerCellSize,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(innerCellSize / 2),
-                                ),
-                                color:
-                                    Color.lerp(
-                                      Colors.white,
-                                      AppColors.primary,
-                                      anim,
-                                    )!,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
                 linkPainter: const PatternLockLinkColorPainter(
                   color: AppColors.primary,
                   width: 4,
@@ -267,12 +261,11 @@ class _PatternLockPageState extends ConsumerState<PatternLockPage> {
               else
                 ValueListenableBuilder(
                   valueListenable: _text,
-                  builder:
-                      (context, text, _) => Text(
-                        text,
-                        style: const TextStyle(color: AppColors.red),
-                        textAlign: TextAlign.center,
-                      ),
+                  builder: (context, text, _) => Text(
+                    text,
+                    style: const TextStyle(color: AppColors.red),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
             ] else if (systemEnabled) ...[
               Text(t.localAuth.self, textAlign: TextAlign.center),
@@ -328,85 +321,81 @@ class _PatternLockPageState extends ConsumerState<PatternLockPage> {
 
   Widget _pattern() => ValueListenableBuilder(
     valueListenable: _remainingTimes,
-    builder:
-        (context, remainingTimes, _) => AbsorbPointer(
-          absorbing: remainingTimes == 0,
-          child: PatternLock(
-            width: 3,
-            height: 3,
-            cellBuilder:
-                (ctx, ind, anim) => LayoutBuilder(
-                  builder: (context, constraints) {
-                    final cellSize = constraints.maxHeight;
-                    final innerCellSize = cellSize / 2.8;
-                    final padding = cellSize / 8.0;
-                    return remainingTimes == 0
-                        ? Container(
-                          margin: EdgeInsets.all(padding),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(cellSize / 2),
-                            ),
-                            color: _greyDD,
+    builder: (context, remainingTimes, _) => AbsorbPointer(
+      absorbing: remainingTimes == 0,
+      child: PatternLock(
+        width: 3,
+        height: 3,
+        cellBuilder: (ctx, ind, anim) => LayoutBuilder(
+          builder: (context, constraints) {
+            final cellSize = constraints.maxHeight;
+            final innerCellSize = cellSize / 2.8;
+            final padding = cellSize / 8.0;
+            return remainingTimes == 0
+                ? Container(
+                    margin: EdgeInsets.all(padding),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(cellSize / 2),
+                      ),
+                      color: _greyDD,
+                    ),
+                  )
+                : Container(
+                    margin: EdgeInsets.all(padding),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(cellSize / 2),
+                      ),
+                      color: Color.lerp(
+                        Colors.white,
+                        AppColors.lightPrimary,
+                        anim,
+                      ),
+                      border: Border.all(color: _greyDD),
+                    ),
+                    child: Center(
+                      child: Container(
+                        width: innerCellSize,
+                        height: innerCellSize,
+                        // color: Colors.blue,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(innerCellSize / 2),
                           ),
-                        )
-                        : Container(
-                          margin: EdgeInsets.all(padding),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(cellSize / 2),
-                            ),
-                            color: Color.lerp(
-                              Colors.white,
-                              AppColors.lightPrimary,
-                              anim,
-                            ),
-                            border: Border.all(color: _greyDD),
-                          ),
-                          child: Center(
-                            child: Container(
-                              width: innerCellSize,
-                              height: innerCellSize,
-                              // color: Colors.blue,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(innerCellSize / 2),
-                                ),
-                                color:
-                                    Color.lerp(
-                                      Colors.white,
-                                      AppColors.primary,
-                                      anim,
-                                    )!,
-                              ),
-                            ),
-                          ),
-                        );
-                  },
-                ),
-            linkPainter: const PatternLockLinkColorPainter(
-              color: AppColors.primary,
-              width: 4,
-            ),
-            onEntered: (pattern) {
-              final savedPattern =
-                  ref.read(sharedPrefsProvider).localAuthPattern!;
-              if (savedPattern.equals(pattern)) {
-                unlockScreen();
-                // ref.read(meProvider.notifier).checkAppUpdate();
-              } else {
-                _remainingTimes.value--;
-                _text.value = t.localAuth.pattern.error.remaining(
-                  times: _remainingTimes.value,
-                );
-                if (_remainingTimes.value == 0) {
-                  //start countdown
-                  ref.read(_countdownProvider.notifier).start(lockDuration);
-                }
-              }
-            },
-          ),
+                          color: Color.lerp(
+                            Colors.white,
+                            AppColors.primary,
+                            anim,
+                          )!,
+                        ),
+                      ),
+                    ),
+                  );
+          },
         ),
+        linkPainter: const PatternLockLinkColorPainter(
+          color: AppColors.primary,
+          width: 4,
+        ),
+        onEntered: (pattern) {
+          final savedPattern = ref.read(sharedPrefsProvider).localAuthPattern!;
+          if (savedPattern.equals(pattern)) {
+            unlockScreen();
+            // ref.read(meProvider.notifier).checkAppUpdate();
+          } else {
+            _remainingTimes.value--;
+            _text.value = t.localAuth.pattern.error.remaining(
+              times: _remainingTimes.value,
+            );
+            if (_remainingTimes.value == 0) {
+              //start countdown
+              ref.read(_countdownProvider.notifier).start(lockDuration);
+            }
+          }
+        },
+      ),
+    ),
   );
 
   void _tryToAuthenticateLocally() {
