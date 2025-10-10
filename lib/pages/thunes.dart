@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../common/extensions/string.dart';
 import '../extensions/date_time.dart';
 import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
@@ -283,7 +282,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
                   child: AppTextInput(
                     inputProvider: thunesPayeeLastNameProvider,
                     resetProvider: thunesPayeeLastNameResetProvider,
-                    desensitizer: (text) => text.desensitized(1, 0),
+                    desensitizer: (text) => text.desensitizedThunesPersonName,
                     desensitizedTextWidget: (text) =>
                         _DesensitizationWidget(text),
                     hintText: t.thunes.hint.name,
@@ -309,7 +308,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             child: AppTextInput(
               inputProvider: thunesPayeeFirstNameProvider,
               resetProvider: thunesPayeeFirstNameResetProvider,
-              desensitizer: (text) => text.desensitized(1, 0),
+              desensitizer: (text) => text.desensitizedThunesPersonName,
               desensitizedTextWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.name,
               autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -325,7 +324,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             child: AppTextInput(
               inputProvider: thunesPayeeIdCardNumberProvider,
               resetProvider: thunesPayeeIdCardNumberResetProvider,
-              desensitizer: (text) => text.desensitized(4, 4),
+              desensitizer: (text) => text.desensitizedThunesIdCardNumber,
               desensitizedTextWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.input,
               autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -340,7 +339,7 @@ class _ThunesPageState extends ConsumerState<ThunesPage> {
             child: AppTextInput(
               inputProvider: thunesPayeeCreditCardNumberProvider,
               resetProvider: thunesPayeeCreditCardNumberResetProvider,
-              desensitizer: (text) => text.desensitized(4, 4),
+              desensitizer: (text) => text.desensitizedThunesCreditCardNumber,
               desensitizedTextWidget: (text) => _DesensitizationWidget(text),
               hintText: t.thunes.hint.input,
               autovalidateMode: AutovalidateMode.onUserInteraction,

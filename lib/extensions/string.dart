@@ -2,9 +2,10 @@ import '../common/extensions/string.dart';
 import '../i18n/strings.g.dart';
 
 extension StringExtension on String {
-  String get desensitizedPhoneNumber {
-    return desensitized(2, 4);
-  }
+  String get desensitizedPhoneNumber => desensitized(2, 4);
+  String get desensitizedThunesPersonName => desensitized(1, 0);
+  String get desensitizedThunesIdCardNumber => desensitized(4, 4);
+  String get desensitizedThunesCreditCardNumber => desensitized(4, 4);
 
   bool canBeInput(RegExp? regExp) {
     if (regExp == null) return true;
