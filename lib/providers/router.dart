@@ -95,8 +95,9 @@ GoRouter router(Ref ref) {
   // NOTE: use ref.read here instead of ref.watch
   // because we need the state only on app launching
   final accessToken = ref.read(accessTokenProvider);
-  final rootRoutePath =
-      accessToken == null ? AppRoute.login.path : AppRoute.home.path;
+  final rootRoutePath = accessToken == null
+      ? AppRoute.login.path
+      : AppRoute.home.path;
   return GoRouter(
     navigatorKey: rootNavigatorKey,
     initialLocation: AppRoute.splashScreen.path,
@@ -181,29 +182,33 @@ GoRouter router(Ref ref) {
       GoRoute(
         name: AppRoute.coinedBillList.name,
         path: AppRoute.coinedBillList.path,
-        builder:
-            (context, state) =>
-                CoinedBillListPage(asset: state.extra as BillAsset),
+        builder: (context, state) =>
+            CoinedBillListPage(asset: state.extra as BillAsset),
       ),
       StatefulShellRoute.indexedStack(
         key: _shellNavigatorKey,
-        pageBuilder:
-            (context, state, navigationShell) => MaterialPage(
-              name: _shellRouteName,
-              child: Scaffold(
-                body: navigationShell,
-                extendBody: true,
-                bottomNavigationBar: _BottomAppBar(navigationShell),
-                floatingActionButton: const _CenterButton(),
-                floatingActionButtonLocation:
-                    FloatingActionButtonLocation.centerDocked,
-              ),
-            ),
+        pageBuilder: (context, state, navigationShell) => MaterialPage(
+          name: _shellRouteName,
+          child: Scaffold(
+            body: navigationShell,
+            extendBody: true,
+            bottomNavigationBar: _BottomAppBar(navigationShell),
+            floatingActionButton: const _CenterButton(),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerDocked,
+          ),
+        ),
         branches: _branches,
       ),
     ],
     redirect: (context, state) async {
       logger.i('LantonApp will redirect to: ${state.uri}');
+      if (_lastState == null) {
+        // if the first redirect is deeplink
+        // make sure that home page is already in navigation stack
+        _lastState = state;
+        return AppRoute.home.path;
+      }
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = await _redirectForDeepLink(ref, state.uri);
@@ -399,10 +404,9 @@ List<StatefulShellBranch> _branches = [
                     name: AppRoute.thunesPayment.name,
                     path: AppRoute.thunesPayment.path,
                     parentNavigatorKey: rootNavigatorKey,
-                    builder:
-                        (context, state) => ThunesPaymentPage(
-                          order: state.extra as ThunesResponsedOrder,
-                        ),
+                    builder: (context, state) => ThunesPaymentPage(
+                      order: state.extra as ThunesResponsedOrder,
+                    ),
                   ),
                 ],
               ),
@@ -429,8 +433,9 @@ List<StatefulShellBranch> _branches = [
               final shouldPopup =
                   parameters[AppRouteQueryParameter.shouldDo.name];
               return KycPage(
-                shouldPopup:
-                    shouldPopup != null ? bool.tryParse(shouldPopup) : false,
+                shouldPopup: shouldPopup != null
+                    ? bool.tryParse(shouldPopup)
+                    : false,
               );
             },
             routes: [
@@ -493,9 +498,8 @@ List<StatefulShellBranch> _branches = [
             name: AppRoute.paymentResult.name,
             path: AppRoute.paymentResult.path,
             parentNavigatorKey: rootNavigatorKey,
-            builder:
-                (_, state) =>
-                    PaymentResultPage(data: state.extra as PaymentResult),
+            builder: (_, state) =>
+                PaymentResultPage(data: state.extra as PaymentResult),
           ),
           GoRoute(
             name: AppRoute.paymentInProgress.name,
@@ -583,10 +587,9 @@ List<StatefulShellBranch> _branches = [
                     parentNavigatorKey: rootNavigatorKey,
                     name: AppRoute.verifyPhoneNumber.name,
                     path: AppRoute.verifyPhoneNumber.path,
-                    builder:
-                        (context, state) => VerifyPhoneNumberPage(
-                          reason: state.extra as VerifyPhoneNumberReason,
-                        ),
+                    builder: (context, state) => VerifyPhoneNumberPage(
+                      reason: state.extra as VerifyPhoneNumberReason,
+                    ),
                   ),
                 ],
               ),
@@ -594,10 +597,9 @@ List<StatefulShellBranch> _branches = [
                 parentNavigatorKey: rootNavigatorKey,
                 name: AppRoute.verifyPassword.name,
                 path: AppRoute.verifyPassword.path,
-                builder:
-                    (context, state) => VerifyPasswordPage(
-                      reason: state.extra as VerifyPasswordReason,
-                    ),
+                builder: (context, state) => VerifyPasswordPage(
+                  reason: state.extra as VerifyPasswordReason,
+                ),
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
