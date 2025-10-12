@@ -33,6 +33,7 @@ class BillPagination extends _$BillPagination {
         _paginationProvider(
           pageNumber: lastPagination.pageNumber + 1,
           pageSize: _pageSize,
+          symbol: symbol,
         ).future,
       );
       state = AsyncData(pagination.mergeLastItems(lastPagination.items));
