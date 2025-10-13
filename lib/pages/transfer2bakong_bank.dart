@@ -38,6 +38,7 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
           const SizedBox(height: 20),
           buildAccount(
             title: t.transfer.bankAccount,
+            showAccountName: true,
             mode: TransferMode.bakongBank,
           ),
           const SizedBox(height: 15),

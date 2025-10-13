@@ -131,15 +131,7 @@ class _BottomView extends _Widget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    var safeName = data.user.name;
-    if (safeName != null && data.user.isKyced) {
-      if (safeName.length <= 2) {
-        safeName = safeName.replaceRange(1, safeName.length, '*');
-      } else {
-        final count = safeName.length - 2;
-        safeName = safeName.replaceRange(1, safeName.length - 1, '*' * count);
-      }
-    }
+    final accountName = data.user.name;
     return Column(
       spacing: 10,
       children: [
@@ -150,9 +142,9 @@ class _BottomView extends _Widget {
               color: AppColors.grey8F,
             ),
           ),
-        if (safeName != null)
+        if (accountName != null)
           Text(
-            safeName, 
+            accountName, 
             style: const TextStyle().size(24).w500(),
           ),
         if (!data.user.isKyced)

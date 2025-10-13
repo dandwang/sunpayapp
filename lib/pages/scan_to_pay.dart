@@ -526,6 +526,8 @@ class _SubmitButton extends _Scan2PayWrapper with _Providers {
       );
     } catch (e) {
       showErrorToast(e);
+    } finally {
+      hideLoading();
     }
   }
 

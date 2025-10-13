@@ -60,6 +60,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     @JsonKey(name: 'outCurrencyCode') String? outSymbol,
     @JsonKey(name: 'outSideAccount') String? outAccount,
     @JsonKey(name: 'outSideBankOrCompany') String? outBankOrCompany,
+    @JsonKey(name: 'originalCurrencyCode') String? originalSymbol,
+    String? originalAmount,
     String? bakongAccount,
     String? bakongHash,
     required String groupTime,
@@ -101,7 +103,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     return bizType.amountPrefix;
   }
 
-  bool get isDifferentSymbol => outSymbol != null && outSymbol != symbol;
+  bool get isDifferentSymbol => originalSymbol != null && originalSymbol != symbol;
   String get localizedBizType => switch (bizType) {
     BizType.transferOut =>
       '${t.transfer.self} - ${t.extraTransferType.nativeOut}',
@@ -364,8 +366,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         if (bizType == BizType.transferOut && fee != null)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         if (bizType == BizType.pay && isDifferentSymbol) ...[
-          OrderDetailItem(t.thunes.arrivalCurrency, outSymbol!),
-          OrderDetailItem(t.thunes.arrivalAmount, outAmount!),
+          OrderDetailItem(t.thunes.arrivalCurrency, originalSymbol!),
+          OrderDetailItem(t.thunes.arrivalAmount, originalAmount!),
         ],
         reciprocalAccount,
         if (reciprocalNickname != null) reciprocalNickname,
