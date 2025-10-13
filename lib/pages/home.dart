@@ -494,29 +494,6 @@ class _GridButton extends StatelessWidget {
   }
 }
 
-// class _Banner extends ConsumerWidget {
-//   const _Banner();
-
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final ad = ref.watch(apiGetAdvertisementProvider).valueOrNull;
-//     return Container(
-//       margin: const EdgeInsets.all(16),
-//       decoration: BoxDecoration(
-//         color: AppColors.background2,
-//         borderRadius: BorderRadius.circular(10),
-//       ),
-//       clipBehavior: Clip.hardEdge,
-//       child: AspectRatio(
-//         aspectRatio: 3 / 1,
-//         child: FittedBox(
-//           fit: BoxFit.fill,
-//           child: ad != null ? UriImage(ad.imageUrl) : null,
-//         ),
-//       ),
-//     );
-//   }
-// }
 class _CarouselBanners extends ConsumerStatefulWidget {
   const _CarouselBanners();
 
@@ -531,10 +508,13 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
   @override
   Widget build(BuildContext context) {
     final ads = ref.watch(apiGetHomeAdvertisementsProvider).value;
-    return ads?.isNotEmpty ?? false ? _banners(ads!) : const SizedBox.shrink();
+    final interval = ref.watch(apiGetHomeAdvertisementIntervalProvider).value;
+    return ads?.isNotEmpty ?? false
+        ? _banners(ads!, interval)
+        : const SizedBox.shrink();
   }
 
-  Widget _banners(List<Advertisement> ads) {
+  Widget _banners(List<Advertisement> ads, Duration? interval) {
     final scrollable = ads.length > 1;
     final carousel = Container(
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(14)),
@@ -545,6 +525,7 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
           viewportFraction: 1,
           enableInfiniteScroll: scrollable,
           autoPlay: scrollable,
+          autoPlayInterval: interval ?? const Duration(seconds: 1),
           onPageChanged: (index, _) {
             setState(() {
               activeIndex = index;

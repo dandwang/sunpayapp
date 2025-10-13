@@ -7,8 +7,6 @@ import '../i18n/strings.g.dart';
 import '../providers/local_auth.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
-import '../utils/sheets.dart';
-import '../widgets/sheets.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'verify_phone_number.dart';
@@ -67,7 +65,7 @@ class _ScreenLockState extends ConsumerState<_ScreenLock> {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundLockLatency = ref.watch(backgroundLockLatencyEnumProvider);
+    // final backgroundLockLatency = ref.watch(backgroundLockLatencyEnumProvider);
     final systemEnabled =
         ref.watch(localAuthSystemEnabledProvider).value ?? false;
     final patternEnabled = ref.watch(localAuthPatternEnabledProvider);

@@ -1,6 +1,7 @@
 import 'dart:convert' as convert;
 import 'dart:io';
 
+import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -157,6 +158,18 @@ Future<List<Advertisement>> apiGetHomeAdvertisements(Ref ref) async {
   );
   final list = response.apiData['rows'] as List;
   return list.map((e) => Advertisement.fromJson(e)).toList();
+}
+
+@riverpod
+Future<Duration?> apiGetHomeAdvertisementInterval(Ref ref) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post('/advertisement/queryCarouselTime', data: {});
+  final time = response.apiData['time'] as String?;
+  if (time == null) return null;
+  final decimal = Decimal.tryParse(time);
+  if (decimal == null) return null;
+  final milliseconds = (decimal * Decimal.parse('1000')).toDouble().toInt();
+  return Duration(milliseconds: milliseconds);
 }
 
 @riverpod
