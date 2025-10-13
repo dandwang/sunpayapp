@@ -61,10 +61,9 @@ Future<String> apiSignup(Ref ref, SignupParams params) async {
 @riverpod
 Future<String> apiLogin(Ref ref, SigninParams params) async {
   final dio = ref.watch(dioProvider);
-  final path =
-      params.password != null
-          ? '/entrance/login'
-          : '/entrance/loginByVerifyCode';
+  final path = params.password != null
+      ? '/entrance/login'
+      : '/entrance/loginByVerifyCode';
   final response = await dio.post(path, data: params.toJson());
   return response.apiData['token'];
 }
@@ -149,12 +148,7 @@ Future<List<Advertisement>> apiGetHomeAdvertisements(Ref ref) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
     '/advertisement/list',
-    data: {
-      'pageIndex': 1,
-      'pageSize': 20,
-      'status': 1,
-      'type': 2,
-    },
+    data: {'pageIndex': 1, 'pageSize': 20, 'status': 1, 'type': 2},
   );
   final list = response.apiData['rows'] as List;
   return list.map((e) => Advertisement.fromJson(e)).toList();
@@ -238,6 +232,8 @@ Future<Payee> apiParseQrcode(Ref ref, {required String qrcode}) async {
 @riverpod
 Future<BakongOrder> apiCreateBakongQrcodeOrder(
   Ref ref, {
+  String? originalSymbol,
+  String? originalAmount,
   required String symbol,
   required String amount,
   required String qrcode,
@@ -247,6 +243,8 @@ Future<BakongOrder> apiCreateBakongQrcodeOrder(
   final response = await dio.post(
     '/mini/bakong/create',
     data: {
+      'originCurrency': originalSymbol,
+      'originAmount': originalAmount,
       'currency': symbol,
       'amount': amount,
       'qrCode': qrcode,
@@ -430,10 +428,9 @@ Future<void> apiPinCodeVerify(
   required String code,
 }) async {
   final token = ref.read(accessTokenProvider);
-  final path =
-      (token != null)
-          ? '/user/center/checkCommonPinCode'
-          : '/password/checkPinCode';
+  final path = (token != null)
+      ? '/user/center/checkCommonPinCode'
+      : '/password/checkPinCode';
   final options = {
     'payPassword': code,
     if (telCode != null && telCode.isNotEmpty) 'mobileArea': telCode,
@@ -474,10 +471,9 @@ Future<UserSecurity> apiCheckUserSecurityWithToken(
   String token,
 ) async {
   final uniqueDio = ref.read(dioProvider);
-  final dio =
-      Dio()
-        ..options = uniqueDio.options
-        ..options.headers['app-token'] = token;
+  final dio = Dio()
+    ..options = uniqueDio.options
+    ..options.headers['app-token'] = token;
   final response = await dio.get('/user/center/queryUserSetPassword');
   return UserSecurity.from(response.apiData);
 }
@@ -491,10 +487,9 @@ Future<void> apiSetNameAndPassword(
   required String token,
 }) async {
   final uniqueDio = ref.read(dioProvider);
-  final dio =
-      Dio()
-        ..options = uniqueDio.options
-        ..options.headers['app-token'] = token;
+  final dio = Dio()
+    ..options = uniqueDio.options
+    ..options.headers['app-token'] = token;
   await dio.post(
     '/user/center/setLoginPassword',
     data: {'userName': userName, 'loginPassword': password},
@@ -509,10 +504,9 @@ Future<void> apiSetPinCode(
   required String token,
 }) async {
   final uniqueDio = ref.read(dioProvider);
-  final dio =
-      Dio()
-        ..options = uniqueDio.options
-        ..options.headers['app-token'] = token;
+  final dio = Dio()
+    ..options = uniqueDio.options
+    ..options.headers['app-token'] = token;
   await dio.post('/user/center/setPayPassword', data: {'payPassword': code});
 }
 
