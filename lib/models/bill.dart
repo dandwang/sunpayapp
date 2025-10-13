@@ -289,7 +289,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
     final txHash = OrderDetailItem(
       t.bill.txHash,
-      bakongHash ?? '',
+      bakongHash?.desensitizedTxHash ?? '',
       copyText: bakongHash,
     );
 

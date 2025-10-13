@@ -19,7 +19,7 @@ Future<File> savePngImageDataToFile(
   Uint8List imageData;
   File file;
   if (fileType == FileType.jpg) {
-    imageData = img.encodeJpg(img.decodeImage(pngImageData)!);
+    imageData = img.encodeJpg(img.decodeImage(pngImageData)!, quality: 80);
     file = File('${appDocumentsDir.path}/$fileBaseName.jpg');
   } else {
     imageData = pngImageData;

@@ -62,11 +62,10 @@ class DailyBillsTile extends StatelessWidget {
     );
   }
 
-  List<Widget> _tiles(BuildContext context) =>
-      List.generate(
-        dailyBills.bills.length,
-        (i) => _tile(context, dailyBills.bills[i]),
-      ).joinAny(const AppDivider()).toList();
+  List<Widget> _tiles(BuildContext context) => List.generate(
+    dailyBills.bills.length,
+    (i) => _tile(context, dailyBills.bills[i]),
+  ).joinAny(const AppDivider()).toList();
 
   Widget _tile(BuildContext context, Bill bill) {
     final amountColor = bill.amountColor;
@@ -76,34 +75,37 @@ class DailyBillsTile extends StatelessWidget {
       leading: bill.titleImage(),
       title: Text(bill.title),
       subtitle: Text(bill.translatedStatus(context.t)),
-      trailing:
-          bill.bizType == BizType.exchangeSub
-              ? Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  AppText(
-                    '$symbolLetter${bill.amount}',
-                    color: AppColors.text,
-                    size: AppFontSize.large,
-                    weight: AppFontWeight.semiBold,
-                  ),
-                  AppText(
-                    '-${getSymbolLetter(bill.outSymbol!)}${bill.outAmount}',
-                    color: const Color(0xFFFF4E53),
-                    size: AppFontSize.large,
-                    weight: AppFontWeight.semiBold,
-                  ),
-                ],
-              )
-              : AppText(
-                '$amountPrefix$symbolLetter${bill.amount}',
-                color: amountColor,
-                size: AppFontSize.large,
-                weight: AppFontWeight.semiBold,
-              ),
+      trailing: bill.bizType == BizType.exchangeSub
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                AppText(
+                  '$symbolLetter${bill.amount}',
+                  color: AppColors.text,
+                  size: AppFontSize.large,
+                  weight: AppFontWeight.semiBold,
+                ),
+                AppText(
+                  '-${getSymbolLetter(bill.outSymbol!)}${bill.outAmount}',
+                  color: const Color(0xFFFF4E53),
+                  size: AppFontSize.large,
+                  weight: AppFontWeight.semiBold,
+                ),
+              ],
+            )
+          : AppText(
+              '$amountPrefix$symbolLetter${bill.amount}',
+              color: amountColor,
+              size: AppFontSize.large,
+              weight: AppFontWeight.semiBold,
+            ),
       onTap: () {
-        showAppSheet(context, builder: (_) => BillDetailSheet(bill: bill));
+        showAppSheet(
+          context,
+          isScrollControlled: false,
+          builder: (_) => BillDetailSheet(bill: bill),
+        );
       },
     );
   }
@@ -233,7 +235,10 @@ class ThunesContactTile extends ConsumerWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(contact.desensitizedFullName), Text(contact.desensitizedAccount)],
+                    children: [
+                      Text(contact.desensitizedFullName),
+                      Text(contact.desensitizedAccount),
+                    ],
                   ),
                 ),
                 Row(
@@ -290,10 +295,7 @@ class ThunesOrderTile extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: InkWell(
         onTap: () {
-          showAppSheet(
-            context,
-            builder: (_) => BillDetailSheet(bill: order),
-          );
+          showAppSheet(context, builder: (_) => BillDetailSheet(bill: order));
         },
         child: Column(
           children: [
@@ -423,15 +425,14 @@ class DetailTile extends StatelessWidget {
           fontWeight: FontWeight.w500,
         ),
       ),
-      right:
-          (copy != null)
-              ? Row(
-                children: [
-                  Expanded(child: rightText),
-                  CopyToClipboardButton(copy!, color: AppColors.primary),
-                ],
-              )
-              : rightText,
+      right: (copy != null)
+          ? Row(
+              children: [
+                Expanded(child: rightText),
+                CopyToClipboardButton(copy!, color: AppColors.primary),
+              ],
+            )
+          : rightText,
     );
   }
 }
@@ -477,13 +478,13 @@ class AppListTile extends StatelessWidget {
           trailing ??
           (hasTrailingText || hasTrailingDetail
               ? Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (hasTrailingText)
-                    AppText(trailingText!, size: AppFontSize.mediumSmall),
-                  if (hasTrailingDetail) const TileTrailingArrow(),
-                ],
-              )
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (hasTrailingText)
+                      AppText(trailingText!, size: AppFontSize.mediumSmall),
+                    if (hasTrailingDetail) const TileTrailingArrow(),
+                  ],
+                )
               : null),
       onTap: onTap,
     );

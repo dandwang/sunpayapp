@@ -6,7 +6,8 @@ extension StringExtension on String {
   String get desensitizedThunesPersonName => desensitized(1, 0);
   String get desensitizedThunesIdCardNumber => desensitized(4, 4);
   String get desensitizedThunesCreditCardNumber => desensitized(4, 4);
-
+  String get desensitizedTxHash => desensitized(2, 6);
+  
   bool canBeInput(RegExp? regExp) {
     if (regExp == null) return true;
     return regExp.stringMatch(this) != null;

@@ -91,15 +91,6 @@ class TransferPinCodeContentView extends PinCodeContentView {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    var safeName = data.user.name;
-    if (safeName != null && data.user.isKyced) {
-      if (safeName.length <= 2) {
-        safeName = safeName.replaceRange(1, safeName.length, '*');
-      } else {
-        final count = safeName.length - 2;
-        safeName = safeName.replaceRange(1, safeName.length - 1, '*' * count);
-      }
-    }
     return Column(
       spacing: 5,
       children: [
@@ -141,7 +132,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
                 style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
               ),
               Text(
-                safeName ?? data.user.id,
+                data.user.name ?? data.user.id,
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.text,
                   fontSize: 18,

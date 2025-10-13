@@ -237,17 +237,15 @@ class _SelectCoinSheetState extends State<SelectCoinSheet> {
 
   Widget _listView(List<Coin> coins) => ListView.separated(
     shrinkWrap: true,
-    itemBuilder:
-        (BuildContext context, int index) => ValueListenableBuilder(
-          valueListenable: _selectedCoinNotifier,
-          builder:
-              (context, coin, _) => _tile(
-                widget.coins[index],
-                coin?.symbol == widget.coins[index].symbol,
-              ),
-        ),
-    separatorBuilder:
-        (BuildContext context, int index) => const SizedBox(height: 4),
+    itemBuilder: (BuildContext context, int index) => ValueListenableBuilder(
+      valueListenable: _selectedCoinNotifier,
+      builder: (context, coin, _) => _tile(
+        widget.coins[index],
+        coin?.symbol == widget.coins[index].symbol,
+      ),
+    ),
+    separatorBuilder: (BuildContext context, int index) =>
+        const SizedBox(height: 4),
     itemCount: widget.coins.length,
   );
 
@@ -298,10 +296,9 @@ class LanguageSheet extends ConsumerWidget {
           leading: Image.asset('assets/lang_en.png'),
           title: Text(context.t.languageSettings.en),
           subtitle: const Text('English'),
-          trailing:
-              langCode == 'en'
-                  ? Image.asset('assets/checked.png', color: AppColors.primary)
-                  : null,
+          trailing: langCode == 'en'
+              ? Image.asset('assets/checked.png', color: AppColors.primary)
+              : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('en');
             Navigator.of(context).pop();
@@ -311,10 +308,9 @@ class LanguageSheet extends ConsumerWidget {
           leading: Image.asset('assets/lang_km.png'),
           title: Text(context.t.languageSettings.km),
           subtitle: const Text('ខ្មែរ'),
-          trailing:
-              langCode == 'km'
-                  ? Image.asset('assets/checked.png', color: AppColors.primary)
-                  : null,
+          trailing: langCode == 'km'
+              ? Image.asset('assets/checked.png', color: AppColors.primary)
+              : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('km');
             Navigator.of(context).pop();
@@ -324,10 +320,9 @@ class LanguageSheet extends ConsumerWidget {
           leading: Image.asset('assets/lang_zh.png'),
           title: Text(context.t.languageSettings.zh),
           subtitle: const Text('简体中文'),
-          trailing:
-              langCode == 'zh'
-                  ? Image.asset('assets/checked.png', color: AppColors.primary)
-                  : null,
+          trailing: langCode == 'zh'
+              ? Image.asset('assets/checked.png', color: AppColors.primary)
+              : null,
           onTap: () {
             ref.read(languageProvider.notifier).set('zh');
             Navigator.of(context).pop();
@@ -391,8 +386,9 @@ class ContactUsSheet extends StatelessWidget {
               _ => const SizedBox(),
             };
             return CupertinoButton(
-              onPressed:
-                  telNo.value != null ? () => onCall(telNo.value!) : null,
+              onPressed: telNo.value != null
+                  ? () => onCall(telNo.value!)
+                  : null,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -442,8 +438,9 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final selectedCoin =
-        ref.watch(selectedCoinProvider(SelectedCoinClan.receiveQrcode))!;
+    final selectedCoin = ref.watch(
+      selectedCoinProvider(SelectedCoinClan.receiveQrcode),
+    )!;
     return ValueListenableBuilder(
       valueListenable: _inputNumberNotifier,
       builder: (context, inputText, _) {
@@ -487,16 +484,15 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
               child: ActionButton(
                 text: t.common.ok,
                 onPressed: () {
-                  final limits =
-                      ref
-                          .read(
-                            apiBakongQrcodeAmountLimitProvider(
-                              coin: selectedCoin.symbol,
-                              payType: 0,
-                              transferType: 'TRANSFER_WALLET',
-                            ),
-                          )
-                          .value;
+                  final limits = ref
+                      .read(
+                        apiBakongQrcodeAmountLimitProvider(
+                          coin: selectedCoin.symbol,
+                          payType: 0,
+                          transferType: 'TRANSFER_WALLET',
+                        ),
+                      )
+                      .value;
                   if (limits != null) {
                     final minAmount = Decimal.tryParse(limits['minAmount']);
                     final maxAmount = Decimal.tryParse(limits['maxAmount']);
@@ -541,17 +537,25 @@ class BillDetailSheet extends ConsumerWidget {
     final tiles = bill.buildDetailItemTiles();
     final items = bill.detailItems();
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      // mainAxisSize: MainAxisSize.min,
       children: [
         SheetTitle(title: title, titleText: t.bill.detail, showBar: showBar),
         if (header != null) header,
         const SizedBox(height: 16),
         const AppDivider(),
         const SizedBox(height: 8),
-        if (tiles != null)
-          ...tiles
-        else
-          ...items?.map((item) => _detailItemTile(item)) ?? [],
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                if (tiles != null)
+                  ...tiles
+                else
+                  ...items?.map((item) => _detailItemTile(item)) ?? [],
+              ],
+            ),
+          ),
+        ),
         const SizedBox(height: 8),
         const AppDivider(),
         const SizedBox(height: 16),
@@ -584,18 +588,14 @@ class BillDetailSheet extends ConsumerWidget {
         color: AppColors.text2,
         size: AppFontSize.mediumLarge,
       ),
-      right:
-          item.copyText == null
-              ? rightText
-              : Row(
-                children: [
-                  Expanded(child: rightText),
-                  CopyToClipboardButton(
-                    item.copyText!,
-                    color: AppColors.primary,
-                  ),
-                ],
-              ),
+      right: item.copyText == null
+          ? rightText
+          : Row(
+              children: [
+                Expanded(child: rightText),
+                CopyToClipboardButton(item.copyText!, color: AppColors.primary),
+              ],
+            ),
     );
   }
 
@@ -737,10 +737,9 @@ class ListTileSheet extends StatelessWidget {
               children: List.generate(items.length, (index) {
                 return ListTile(
                   title: Text(items[index]),
-                  trailing:
-                      items[index] == selectedItem
-                          ? Image.asset('assets/checked.png')
-                          : null,
+                  trailing: items[index] == selectedItem
+                      ? Image.asset('assets/checked.png')
+                      : null,
                   onTap: () {
                     Navigator.of(context).pop(items[index]);
                   },
@@ -896,9 +895,7 @@ class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
             leading: const Icon(Icons.key, color: AppColors.primary),
             title: Padding(
               padding: const EdgeInsets.only(left: 8),
-              child: Text(
-                t.localAuth.system.self,
-              ),
+              child: Text(t.localAuth.system.self),
             ),
             onTap: () {
               Navigator.of(context).pop();
@@ -906,15 +903,16 @@ class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
             },
           ),
         ListTile(
-            leading: const Icon(Icons.logout, color: AppColors.primary),
-            title: Padding(
-              padding: const EdgeInsets.only(left: 8),
-              child: Text(t.localAuth.switchAccount),
-            ),
-            onTap: () {
-              Navigator.of(context).pop();
-              ref.read(meProvider.notifier).askToLogout(context);
-            }),
+          leading: const Icon(Icons.logout, color: AppColors.primary),
+          title: Padding(
+            padding: const EdgeInsets.only(left: 8),
+            child: Text(t.localAuth.switchAccount),
+          ),
+          onTap: () {
+            Navigator.of(context).pop();
+            ref.read(meProvider.notifier).askToLogout(context);
+          },
+        ),
         const SheetBottom(),
       ],
     );
