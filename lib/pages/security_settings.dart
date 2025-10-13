@@ -84,18 +84,18 @@ class _ScreenLockState extends ConsumerState<_ScreenLock> {
           child: ListView(
             shrinkWrap: true,
             children: [
-              AppListTile(
-                titleText: t.pin.authTime.self,
-                trailingText: backgroundLockLatency.description,
-                hasDetail: true,
-                onTap: () {
-                  showAppSheet(
-                    context,
-                    builder: (_) => const BackgroundLockLatencySheet(),
-                  );
-                },
-              ),
-              _divider,
+              // AppListTile(
+              //   titleText: t.pin.authTime.self,
+              //   trailingText: backgroundLockLatency.description,
+              //   hasDetail: true,
+              //   onTap: () {
+              //     showAppSheet(
+              //       context,
+              //       builder: (_) => const BackgroundLockLatencySheet(),
+              //     );
+              //   },
+              // ),
+              // _divider,
               ListTile(
                 contentPadding: padding,
                 title: Column(

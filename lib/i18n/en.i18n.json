@@ -261,6 +261,7 @@
     },
     "symbol": "Currency",
     "txDetail": "Transaction Details",
+    "txHash": "Transaction Hash",
     "txNo": "Transaction ID",
     "types(map)": {
       "BATCH_TRANSFER": "Batch Transfer",

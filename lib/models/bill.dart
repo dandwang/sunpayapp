@@ -55,8 +55,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     @JsonKey(name: 'billStatus') required String status,
     required String subType,
     required String amount,
-    String? outAmount,
     @JsonKey(name: 'currencyCode') required String symbol,
+    String? outAmount,
     @JsonKey(name: 'outCurrencyCode') String? outSymbol,
     @JsonKey(name: 'outSideAccount') String? outAccount,
     @JsonKey(name: 'outSideBankOrCompany') String? outBankOrCompany,
@@ -101,6 +101,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     return bizType.amountPrefix;
   }
 
+  bool get isDifferentSymbol => outSymbol != null && outSymbol != symbol;
   String get localizedBizType => switch (bizType) {
     BizType.transferOut =>
       '${t.transfer.self} - ${t.extraTransferType.nativeOut}',
@@ -199,8 +200,12 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     final image = titleImage();
     return image != null
         ? Column(
-          children: [image, const SizedBox(height: 4), Text(localizedBizType)],
-        )
+            children: [
+              image,
+              const SizedBox(height: 4),
+              Text(localizedBizType),
+            ],
+          )
         : Text(localizedBizType);
   }
 
@@ -279,10 +284,15 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     final status = OrderDetailItem(t.bill.status, localizedStatus);
     final bizNo = OrderDetailItem(t.bill.bizNo, orderId, copyText: orderId);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
-    final reciprocalNickname =
-        nickname != null
-            ? OrderDetailItem(reciprocalNameField, nickname!)
-            : null;
+    final txHash = OrderDetailItem(
+      t.bill.txHash,
+      bakongHash ?? '',
+      copyText: bakongHash,
+    );
+
+    final reciprocalNickname = nickname != null
+        ? OrderDetailItem(reciprocalNameField, nickname!)
+        : null;
     final reciprocalAccount = OrderDetailItem(
       t.bill.reciprocalAccount,
       bakongAccount?.displayedAccount ?? '--',
@@ -339,6 +349,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         reciprocalAccount,
         if (reciprocalNickname != null) reciprocalNickname,
         reciprocalCompany,
+        if (bizType == BizType.receive) txHash,
         createdDate,
         completedDate,
         remark,
@@ -352,9 +363,14 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         OrderDetailItem(t.bill.paymentAmount, amount),
         if (bizType == BizType.transferOut && fee != null)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
+        if (bizType == BizType.pay && isDifferentSymbol) ...[
+          OrderDetailItem(t.thunes.arrivalCurrency, outSymbol!),
+          OrderDetailItem(t.thunes.arrivalAmount, outAmount!),
+        ],
         reciprocalAccount,
         if (reciprocalNickname != null) reciprocalNickname,
         reciprocalCompany,
+        if (bizType == BizType.pay) txHash,
         createdDate,
         completedDate,
         remark,

@@ -261,6 +261,7 @@
     },
     "symbol": "币种",
     "txDetail": "交易详情",
+    "txHash": "交易哈希",
     "txNo": "交易单号",
     "types(map)": {
       "BATCH_TRANSFER": "批量转账",
