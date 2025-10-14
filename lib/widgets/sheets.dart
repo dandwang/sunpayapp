@@ -608,22 +608,32 @@ class BillDetailSheet extends ConsumerWidget {
             iconString: 'assets/bill_download.png',
             labelString: t.common.download,
             onPressed: () async {
-              showLoading();
-              await _saveToAlbum(context);
-              hideLoading();
-              showToast(t.system.savedToAlbum);
-              Navigator.of(context).pop();
+              try {
+                showLoading();
+                await _saveToAlbum(context);
+                showToast(t.system.savedToAlbum);
+                Navigator.of(context).pop();
+              } catch (e) {
+                showErrorToast(e);
+              } finally {
+                hideLoading();
+              }
             },
           ),
           _button(
             iconString: 'assets/bill_share.png',
             labelString: t.common.share,
             onPressed: () async {
-              showLoading();
-              final file = await _saveToAlbum(context);
-              hideLoading();
-              Navigator.of(context).pop();
-              shareFile(file);
+              try {
+                showLoading();
+                final file = await _saveToAlbum(context);
+                Navigator.of(context).pop();
+                shareFile(file);
+              } catch (e) {
+                showErrorToast(e);
+              } finally {
+                hideLoading();
+              }
             },
           ),
         ],
