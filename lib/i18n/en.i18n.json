@@ -830,9 +830,13 @@
     "tokenExpired": "Your session has expired. Please log in again."
   },
   "verificationCode": {
+    "changePassword": "Change payment password verification",
     "countDown": "Resend in $seconds",
+    "forgetPassword": "Forgot payment password verification",
     "hintText": "Please check the phone $number SMS information",
+    "login": "Login Verification",
     "resend": "Resend",
-    "self": "Verification Code"
+    "self": "Verification Code",
+    "signup": "Registration Verification"
   }
 }

@@ -830,9 +830,13 @@
     "tokenExpired": "您的登录已过期，请重新登录"
   },
   "verificationCode": {
+    "changePassword": "修改支付密码验证",
     "countDown": "$seconds秒后重新发送",
+    "forgetPassword": "忘记支付密码验证",
     "hintText": "请注意发送到 $number 手机号的信息",
+    "login": "登录验证",
     "resend": "重新发送",
-    "self": "验证码"
+    "self": "验证码",
+    "signup": "注册验证"
   }
 }

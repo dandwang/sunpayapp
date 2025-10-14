@@ -107,10 +107,10 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
               phoneNumberProvider: reason.phoneNumberProvider,
               initialPhoneNumber:
                   reason ==
-                          VerifyPhoneNumberReason
-                              .changePhoneNumberVerifyNewPhoneNumber
-                      ? ''
-                      : me?.phoneNumber ?? '',
+                      VerifyPhoneNumberReason
+                          .changePhoneNumberVerifyNewPhoneNumber
+                  ? ''
+                  : me?.phoneNumber ?? '',
               readOnly: reason.readOnly,
             ),
             Align(
@@ -146,7 +146,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                 }
                 final verificationCode = await showVerificationCodePage(
                   context,
-                  title: t.pin.change,
+                  title: t.verificationCode.changePassword,
                   telCode: countryCode,
                   telNo: phoneNumber,
                 );
@@ -157,9 +157,8 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                     // changePhoneNumber step 2: verify new phone number
                     context.pushNamed(
                       AppRoute.verifyPhoneNumber.name,
-                      extra:
-                          VerifyPhoneNumberReason
-                              .changePhoneNumberVerifyNewPhoneNumber,
+                      extra: VerifyPhoneNumberReason
+                          .changePhoneNumberVerifyNewPhoneNumber,
                     );
                   case VerifyPhoneNumberReason
                       .changePhoneNumberVerifyNewPhoneNumber:
