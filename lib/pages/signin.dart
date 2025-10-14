@@ -280,6 +280,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       String? token;
       final smsCode = await showVerificationCodePage(
         ref.context,
+        title: t.sign.signin,
         telCode: telCode,
         telNo: telNo,
         syncCallAfterVerified: (smsCode) async {

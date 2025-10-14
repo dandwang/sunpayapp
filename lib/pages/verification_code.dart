@@ -17,7 +17,8 @@ import '../widgets/sms_verify.dart';
 import '../widgets/views.dart';
 
 mixin _Providers {
-  TextInputProvider get codeProvider => textInputProvider(TextInputClan.verificationCode);
+  TextInputProvider get codeProvider =>
+      textInputProvider(TextInputClan.verificationCode);
   BoolValueProvider get loadingProvider =>
       boolValueProvider(BoolValueClan.setNameLoading);
 }
@@ -31,6 +32,7 @@ mixin _Providers {
 /// 验证码验证成功后退出并返回当前验证码, 失败后停留页面不返回
 Future<String?> showVerificationCodePage(
   BuildContext context, {
+  required String title,
   required String telCode,
   required String telNo,
   Future<bool> Function(String)? syncCallAfterVerified,
@@ -39,6 +41,7 @@ Future<String?> showVerificationCodePage(
   return context.pushNamed(
     AppRoute.verificationCode.name,
     queryParameters: {
+      AppRouteQueryParameter.title.name: title,
       AppRouteQueryParameter.countryCode.name: telCode,
       AppRouteQueryParameter.phoneNumber.name: telNo,
     },
@@ -49,10 +52,12 @@ Future<String?> showVerificationCodePage(
 class VerificationCodePage extends StatelessWidget {
   const VerificationCodePage({
     super.key,
+    required this.title,
     required this.telCode,
     required this.telNo,
     this.syncCallAfterVerified,
   });
+  final String title;
   final String telCode;
   final String telNo;
   final Future<bool> Function(String)? syncCallAfterVerified;
@@ -78,11 +83,16 @@ class VerificationCodePage extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(backgroundColor: Colors.white),
+      appBar: AppBar(title: Text(title), backgroundColor: Colors.white),
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: SafeArea(
-        child: Column(children: [Expanded(child: contentView), _Keyboard()]),
+        child: Column(
+          children: [
+            Expanded(child: contentView),
+            _Keyboard(),
+          ],
+        ),
       ),
     );
   }
@@ -166,10 +176,9 @@ class _Inputs extends _ConsumerWidget {
         children: List.generate(6, (index) {
           return Expanded(
             child: _InputTile(
-              char:
-                  text.isEmpty
-                      ? null
-                      : (index < text.length ? text[index] : null),
+              char: text.isEmpty
+                  ? null
+                  : (index < text.length ? text[index] : null),
               hasFocus: text.length == index,
               loading: false,
             ),
@@ -199,14 +208,13 @@ class _CoundownState extends ConsumerState<_Coundown> {
   }
 
   void startCountDown() {
-    countdownTimer = CountdownTimer(
-      const Duration(seconds: 60),
-      const Duration(seconds: 1),
-    )..listen((_) {
-      if (mounted) {
-        setState(() {});
-      }
-    });
+    countdownTimer =
+        CountdownTimer(const Duration(seconds: 60), const Duration(seconds: 1))
+          ..listen((_) {
+            if (mounted) {
+              setState(() {});
+            }
+          });
   }
 
   Future<void> onResend(WidgetRef ref) async {
@@ -286,20 +294,16 @@ class _InputTile extends StatelessWidget {
       aspectRatio: 1,
       child: Container(
         decoration: BoxDecoration(
-          color:
-              loading
-                  ? AppColors.greyBB
-                  : (hasFocus
-                      ? AppColors.primary.withValues(alpha: 0.1)
-                      : AppColors.greyF6),
+          color: loading
+              ? AppColors.greyBB
+              : (hasFocus
+                    ? AppColors.primary.withValues(alpha: 0.1)
+                    : AppColors.greyF6),
           borderRadius: BorderRadius.circular(6),
         ),
-        child:
-            char != null
-                ? Center(
-                  child: Text(char!, style: const TextStyle(fontSize: 22)),
-                )
-                : null,
+        child: char != null
+            ? Center(child: Text(char!, style: const TextStyle(fontSize: 22)))
+            : null,
       ),
     );
   }

@@ -82,9 +82,9 @@ import 'me.dart';
 
 part 'router.g.dart';
 
-// lanton-uat KHQR: TEL: +855 1234567, 3000 KHR 
+// lanton-uat KHQR: TEL: +855 1234567, 3000 KHR
 // const _qrcode = '00020101021229440013testkhqr@lant01099691000720210Lanton Pay520459995303116540430005802KH5911855-12345676010PHNOM PENH62290302PX071919533786964802887699917001317603423809746304B01F';
-// lanton-uat KHQR: TEL: +855 1234567, 0 USD 
+// lanton-uat KHQR: TEL: +855 1234567, 0 USD
 // const _qrcode = '00020101021129440013testkhqr@lant01099691000720210Lanton Pay5204599953038405802KH5911855-12345676010PHNOM PENH62290302PX071919533786964802887699917001317604100744706304E7E0';
 const _qrcode = '';
 
@@ -165,11 +165,13 @@ GoRouter router(Ref ref) {
         path: AppRoute.verificationCode.path,
         builder: (context, state) {
           final parameters = state.uri.queryParameters;
+          final title = parameters[AppRouteQueryParameter.title.name]!;
           final countryCode =
               parameters[AppRouteQueryParameter.countryCode.name]!;
           final phoneNumber =
               parameters[AppRouteQueryParameter.phoneNumber.name]!;
           return VerificationCodePage(
+            title: title,
             telCode: countryCode,
             telNo: phoneNumber,
             syncCallAfterVerified:

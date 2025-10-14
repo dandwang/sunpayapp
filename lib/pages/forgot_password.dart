@@ -121,6 +121,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       }
       var code = await showVerificationCodePage(
         ref.context,
+        title: t.sign.forgetPassword,
         telCode: telCode,
         telNo: telNo,
       );

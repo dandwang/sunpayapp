@@ -146,6 +146,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                 }
                 final verificationCode = await showVerificationCodePage(
                   context,
+                  title: t.pin.change,
                   telCode: countryCode,
                   telNo: phoneNumber,
                 );
