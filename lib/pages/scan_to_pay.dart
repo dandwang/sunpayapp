@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/common/extensions/context.dart';
 
 import '../utils/dialogs.dart';
 import '../extensions/text_style.dart';
@@ -125,7 +126,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       appBar: AppBar(title: Image.asset('assets/scan2pay_title.png')),
       body: SafeArea(child: contentView),
       bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(bottom: 20),
+        padding: EdgeInsets.only(bottom: context.bottomPadding),
         child: submitButton,
       ),
     );
