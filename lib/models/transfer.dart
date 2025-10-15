@@ -73,7 +73,19 @@ class TransferBank {
 }
 
 /// 转账信息
-enum TransferMode { lantonPay, bakongBank, bakongWallet }
+enum TransferMode { 
+  lantonPay, 
+  bakongBank, 
+  bakongWallet;
+
+  String get bizType {
+    return switch(this) {
+      lantonPay => 'TRANSFER',
+      bakongBank => 'TRANSFER_BANK',
+      bakongWallet => 'TRANSFER_WALLET',
+    };
+  }
+}
 
 class TransferPreview {
   TransferPreview({

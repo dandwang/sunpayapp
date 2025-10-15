@@ -15,7 +15,7 @@ Future<List> getTransferSwitchConfig(Ref ref) async {
   return response.data['data'];
 }
 
-/// 查询用户是否存在
+/// 查询Lanton账号是否存在
 @riverpod
 Future<TransferUser> checkTransferExist(Ref ref, String accountId) async {
   final dio = ref.read(dioProvider);
@@ -25,10 +25,22 @@ Future<TransferUser> checkTransferExist(Ref ref, String accountId) async {
 
 /// 查询bakong银行账户是否存在
 @riverpod
-Future<TransferUser> checkBakongTransferExist(Ref ref, String bankId, String accountId) async {
+Future<TransferUser> checkBakongBankTransferExist(Ref ref, String bankId, String accountId) async {
   final dio = ref.read(dioProvider);
   final data = { 'accountNumber': accountId, 'participantCode': bankId };
   final response = await dio.post('/mini/bakong/checkBankUserAccountInfo', data: data);
+  return TransferUser.fromBank(response.data['data']['accountData']);
+}
+
+/// 查询bakong钱包账户是否存在
+@riverpod
+Future<TransferUser> checkBakongWalletTransferExist(Ref ref, {
+  required String mobileArea,
+  required String mobile,
+}) async {
+  final dio = ref.read(dioProvider);
+  final data = { 'mobileArea': mobileArea, 'mobile': mobile };
+  final response = await dio.post('/mini/bakong/queryAccountByMobile', data: data);
   return TransferUser.fromBank(response.data['data']['accountData']);
 }
 
@@ -160,40 +172,21 @@ class TransferAmount extends _$TransferAmount {
 }
 
 @riverpod
-class SelectedLantonPayCoin extends _$SelectedLantonPayCoin {
+class TransferSelectedCoin extends _$TransferSelectedCoin {
+
+  /// [bizType] TRANSFER | TRANSFER_BANK | TRANSFER_WALLET
   @override
-  Future<TransferCoin?> build({ String? coin }) async {
-    try {
-      final coins = await ref.watch(getTransferConfigProvider().future);
-      final index = coins.indexWhere((e) => e.currencyCode == coin);
-      if (index >= 0) {
-        return coins[index];
-      }
-      if (coins.isNotEmpty) {
-        return coins[0];
-      }
-    } catch (_) {
+  Future<TransferCoin?> build({ required String bizType, String? coin }) async {
+    final coins = switch (bizType) {
+      'TRANSFER' => await ref.read(getTransferConfigProvider().future),
+      _ => await ref.read(getBakongTransferConfigProvider(bizType).future)
+    };
+    final index = coins.indexWhere((e) => e.currencyCode == coin);
+    if (index >= 0) {
+      return coins[index];
     }
-    return null;
-  }
-
-  void set(TransferCoin value) {
-    state = AsyncData(value);
-  }
-}
-
-@riverpod
-class SelectedBakongCoin extends _$SelectedBakongCoin {
-  @override
-  Future<TransferCoin?> build(String? coin) async {
-    try {
-      final coins = await ref.watch(getBakongTransferConfigProvider('TRANSFER_BANK').future);
-      final index = coins.indexWhere((e) => e.currencyCode == coin);
-      if (index >= 0) {
-        return coins[index];
-      }
-    } catch (_) {
-      rethrow;
+    if (bizType == 'TRANSFER' && coins.isNotEmpty) {
+      return coins[0];
     }
     return null;
   }
@@ -210,10 +203,7 @@ class TransferEnabledSubmit extends _$TransferEnabledSubmit {
   bool build(String? initUser, String? initAmount, String? initCoin, TransferMode mode) {
     final user = ref.watch(transferAccountProvider(initUser));
     final amount = ref.watch(transferAmountProvider(initAmount));
-    final coin = switch (mode) {
-      TransferMode.lantonPay => ref.watch(selectedLantonPayCoinProvider(coin: initCoin)),
-      _ => ref.watch(selectedBakongCoinProvider(initCoin)),
-    };
+    final coin = ref.watch(transferSelectedCoinProvider(bizType: mode.bizType));
     if (user == null) {
       return false;
     }

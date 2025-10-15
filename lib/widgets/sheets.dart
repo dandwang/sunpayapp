@@ -774,7 +774,7 @@ class BillDetailSheet extends ConsumerWidget {
                 'payPassword': pinCode,
               };
               await ref.read(payTransferOrderProvider(payOptions).future);
-              final result = await ref.read(
+              final result = await ref.refresh(
                 getBatchTransferDetailProvider(orderId).future,
               );
               return result;

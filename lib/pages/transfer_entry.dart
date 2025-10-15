@@ -76,23 +76,23 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
               context.pushNamed(AppRoute.transfer2BakongBank.name);
             },
           ),
-          // _Tile(
-          //   assetName: 'transfer_bakong.png',
-          //   title: t.transfer.bakongWallet,
-          //   subtitle: t.transfer.toBakongWallet,
-          //   onTap: () async {
-          //     final isReady = checkIfUserPermissionReady(me, permissions);
-          //     if (!isReady) return;
-          //     final passed = await checkKycPermission(
-          //       context,
-          //       me!,
-          //       UserOperation.transferBakongWallet,
-          //       permissions!,
-          //     );
-          //     if (!passed) return;
-          //     context.pushNamed(AppRoute.transfer2BakongWallet.name);
-          //   },
-          // ),
+          _Tile(
+            assetName: 'transfer_bakong.png',
+            title: t.transfer.bakongWallet,
+            subtitle: t.transfer.toBakongWallet,
+            onTap: () async {
+              final isReady = checkIfUserPermissionReady(me, permissions);
+              if (!isReady) return;
+              final passed = await checkKycPermission(
+                context,
+                me!,
+                UserOperation.transferBakongWallet,
+                permissions!,
+              );
+              if (!passed) return;
+              context.pushNamed(AppRoute.transfer2BakongWallet.name);
+            },
+          ),
         ],
       ),
     );

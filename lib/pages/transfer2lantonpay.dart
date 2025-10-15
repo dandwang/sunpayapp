@@ -83,7 +83,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
 
   Future<void> onSubmitted(WidgetRef ref) async {
     try {
-      final coin = ref.read(lantonPayCoinProvider(initCoin)).value!.currencyCode;
+      final coin = ref.read(selectedCoinProvider('TRANSFER')).value!.currencyCode;
       final amount = ref.read(amountProvider(initAmount))!;
       final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
       if (allCurrencies != null) {

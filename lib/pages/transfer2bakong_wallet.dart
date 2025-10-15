@@ -26,14 +26,19 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
           children: [
             buildHeader(
               assetName: 'transfer_bakong.png',
-              title: 'Bakong Send to Local Banks',
+              title: 'Bakong Send to Wallet',
             ),
             const SizedBox(height: 10),
-            buildAccount(title: t.transfer.bakongAccount),
+            buildAccount(
+              title: t.transfer.bakongAccount,
+              showAccountName: true,
+              mode: TransferMode.bakongWallet,
+            ),
             const SizedBox(height: 15),
             buildAmount(mode: TransferMode.bakongWallet),
-            buildRemark(),
-            buildFavorite(),
+            const SizedBox(height: 15),
+            buildRemark(isRequired: true),
+            // buildFavorite(),
             const SizedBox(height: 10),
             const Divider(
               indent: 15,
@@ -56,7 +61,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
   Widget build(BuildContext context, WidgetRef ref) {
     final account = ref.watch(accountProvider(null));
     final amount = ref.watch(amountProvider(null));
-    final coin = ref.watch(bakongCoinProvider(null));
+    final coin = ref.watch(selectedCoinProvider('TRANSFER_WALLET'));
     final disabled = account == null || amount == null;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(

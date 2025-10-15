@@ -165,7 +165,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         onSubmit(
           ref,
           ref.read(amountProvider(null))!,
-          ref.read(bakongCoinProvider(null)).value!.currencyCode,
+          ref.read(selectedCoinProvider('TRANSFER_BANK')).value!.currencyCode,
           ref.read(accountProvider(null))!,
           bank!,
         );

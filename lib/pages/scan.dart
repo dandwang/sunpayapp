@@ -197,7 +197,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final uri = Uri.parse(qrcode);
       /// 授权登录
       if (uri.queryParameters.containsKey('loginCode')) {
-        _processing = false;
         final String loginCode = uri.queryParameters['loginCode']!;
         context.pushReplacementNamed(
           AppRoute.webLoginAuth.name,
@@ -208,7 +207,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
 
       /// 批量转账
       if (uri.path.startsWith('/transfer/detail/')) {
-        _processing = false;
         context.pushReplacementNamed(
           AppRoute.batchTransfer.name,
           extra: {'id': uri.pathSegments[2]},
