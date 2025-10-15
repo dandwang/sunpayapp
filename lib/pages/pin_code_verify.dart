@@ -210,6 +210,46 @@ class OtcPinCodeContentView extends PinCodeContentView {
   }
 }
 
+class BatchTransferContentView extends PinCodeContentView {
+  final String symbol;
+  final String amount;
+
+  const BatchTransferContentView({
+    super.key,
+    required this.symbol,
+    required this.amount,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: 5,
+      children: [
+        Image.asset('assets/batch_transfer.png'),
+        const SizedBox(height: 4),
+        Text(t.batchTransfer.hintText),
+        Text.rich(
+          TextSpan(
+            text: amount,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+            children: [
+              const WidgetSpan(child: SizedBox(width: 4)),
+              TextSpan(
+                text: symbol,
+                style: const TextStyle(
+                  color: AppColors.text2,
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 mixin _Providers {
   TextInputProvider get codeProvider => textInputProvider(TextInputClan.pinCode);
   StringValueProvider get errorProvider =>

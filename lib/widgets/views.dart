@@ -190,7 +190,6 @@ class TextInputView extends StatelessWidget {
                 textInputAction: textInputAction,
                 keyboardType: keyboardType,
                 maxLength: maxLength,
-                padding: const EdgeInsets.only(top: 7),
                 inputFormatters: inputFormatters,
               ),
             ),

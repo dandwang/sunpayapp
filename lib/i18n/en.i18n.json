@@ -9,6 +9,19 @@
     "requireMobile": "Access your nickname and phone number",
     "requirePermissions": "Request the following permissions"
   },
+  "batchTransfer": {
+    "fees": "Handling Fees",
+    "hintText": "You are performing a batch transfer",
+    "mobile": "Mobile Number",
+    "outSymbol": "Currency to be transferred",
+    "receiverCount": "Number of recipients",
+    "receiversDetail": "Recipient Details",
+    "self": "Batch Transfer",
+    "status": "Status",
+    "symbol": "Amount ($symbol)",
+    "totalAmount": "Transfer Amount",
+    "usersDetail": "Recipient Details"
+  },
   "bill": {
     "amount": "Amount",
     "bizNo": "Business Order Number",
@@ -802,6 +815,18 @@
       "BAKONG_TRANSFER_PAY_SUCCESS": "Transfer Successful",
       "BAKONG_TRANSFER_TRANSFERRED": "Received",
       "BAKONG_TRANSFER_WAIT_PAY": "Pending Payment",
+      "BATCH_TRANSFER_COMPLETE": "Completed",
+      "BATCH_TRANSFER_DISCARD": "Canceled",
+      "BATCH_TRANSFER_IN_TRANSFER": "Transferring",
+      "BATCH_TRANSFER_PAYING": "Payment in Progress",
+      "BATCH_TRANSFER_PAY_CANCEL": "Payment Canceled",
+      "BATCH_TRANSFER_PAY_EXPIRE": "Payment Timeout Closed",
+      "BATCH_TRANSFER_PAY_FAIL": "Payment Failed",
+      "BATCH_TRANSFER_PAY_SUCCESS": "Pending Transfer",
+      "BATCH_TRANSFER_REFUNDED": "Refunded",
+      "BATCH_TRANSFER_TRANSFERRED": "Received",
+      "BATCH_TRANSFER_WAIT_PAY": "Pending Payment",
+      "BATCH_TRANSFER_WAIT_REFUND": "Refund Pending",
       "TRANSFER_PAYING": "Transferring",
       "TRANSFER_PAY_CANCEL": "Payment Canceled",
       "TRANSFER_PAY_EXPIRE": "Payment Timeout Closed",
@@ -839,5 +864,10 @@
     "resend": "Resend",
     "self": "Verification Code",
     "signup": "Registration Verification"
+  },
+  "webLoginAuth": {
+    "desc": "Authorize login to the batch transfer backend",
+    "reject": "Reject",
+    "self": "Login"
   }
 }

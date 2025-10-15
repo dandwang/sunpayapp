@@ -806,3 +806,10 @@ Future<String> apiGetAmountRemains(
   );
   return response.apiData['remainAmount'];
 }
+
+/// Web 授权登录
+@riverpod
+Future<void> apiWebLogin(Ref ref, String code) async {
+  final dio = ref.read(dioProvider);
+  await dio.post('/batchTransfer/authLogin', data: { 'loginCode': code });
+}

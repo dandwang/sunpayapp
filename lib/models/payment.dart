@@ -27,6 +27,9 @@ enum PaymentType {
   /// 电费充值
   elecBill,
   thunes,
+
+  /// 批量转转
+  batchTransfer,
 }
 
 abstract class PaymentResult extends IOrderDetailView {

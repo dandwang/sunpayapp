@@ -1,10 +1,12 @@
 import 'dart:io';
 import 'dart:math';
 import 'package:decimal/decimal.dart';
+import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:loadmore_listview/loadmore_listview.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/extensions/iterable.dart';
@@ -34,6 +36,11 @@ import '../models/cost_of_living.dart';
 import '../models/payment.dart';
 import '../providers/cost_of_living.dart';
 import '../providers/pay_crypto.dart';
+import '../models/batch_transfer.dart';
+import '../providers/batch_transfer.dart';
+import '../widgets/views.dart';
+import '../providers/transfer.dart';
+import '../utils/sheets.dart';
 import 'cupertino_keyboard.dart';
 import 'images.dart';
 import 'saved_to_album.dart';
@@ -551,7 +558,7 @@ class BillDetailSheet extends ConsumerWidget {
                 if (tiles != null)
                   ...tiles
                 else
-                  ...items?.map((item) => _detailItemTile(item)) ?? [],
+                  ...items?.map((item) => _detailItemTile(item, context: context)) ?? [],
               ],
             ),
           ),
@@ -575,12 +582,44 @@ class BillDetailSheet extends ConsumerWidget {
     );
   }
 
-  Widget _detailItemTile(OrderDetailItem item) {
-    final rightText = Text(
+  Widget _detailItemTile(OrderDetailItem item, { required BuildContext context, }) {
+    Widget rightText = Text(
       item.rightText,
       style: makeTextStyle(size: AppFontSize.mediumLarge),
       textAlign: TextAlign.end,
     );
+    if (item.rightTextExtra != null) {
+      rightText = Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          rightText,
+          const SizedBox(width: 10,),
+          Flexible(
+            child: GestureDetector(
+              onTap: () {
+                if (item.rightTextExtra == t.batchTransfer.receiversDetail) {
+                  final orderId = (bill as Bill).orderId;
+                  showAppSheet(
+                    context,
+                    useSafeArea: true,
+                    builder: (_) => BatchTransferUserSheet(orderId: orderId,),
+                  );
+                }
+              },
+              child: Text(
+                item.rightTextExtra!,
+                style: makeTextStyle(
+                  color: AppColors.primary,
+                  size: AppFontSize.mediumLarge,
+                  weight: AppFontWeight.bold,
+                ),
+              ),
+            )
+          )
+        ],
+      );
+    }
+
     return LeftRightTile(
       padding: const EdgeInsets.fromLTRB(16, 8, 24, 8),
       left: AppText(
@@ -667,7 +706,8 @@ class BillDetailSheet extends ConsumerWidget {
   bool get _hasPaymentButton {
     if (bill is! Bill) return false;
     final billModel = bill as Bill;
-    return billModel.billStatus == BillStatus.billMobileRechargePendingPay;
+    return billModel.billStatus == BillStatus.billMobileRechargePendingPay ||
+        billModel.billStatus == BillStatus.billBatchTransferWaitPay;
   }
 
   Future<void> _pay(WidgetRef ref) async {
@@ -707,6 +747,44 @@ class BillDetailSheet extends ConsumerWidget {
             }
           },
         );
+        break;
+      case BillStatus.billBatchTransferWaitPay:
+        final pinCode = await showPinCodeVerify(
+          ref,
+          contentView: BatchTransferContentView(
+            symbol: billModel.symbol,
+            amount: billModel.amount,
+          ),
+        );
+        if (pinCode == null) return;
+        showPaymentProcess(
+          context: ref.context,
+          accountId: '${t.batchTransfer.self}: ${billModel.amount} ${billModel.symbol}',
+          asyncPayment: () async {
+            final orderId = billModel.orderId;
+            try {
+              // sign order
+              final signature = await ref
+                  .read(payCryptoInstanceProvider.notifier)
+                  .sign(billModel.clientSign!);
+              // pay order
+              final payOptions = {
+                'transferCode': orderId,
+                'clientSign': signature,
+                'payPassword': pinCode,
+              };
+              await ref.read(payTransferOrderProvider(payOptions).future);
+              final result = await ref.read(
+                getBatchTransferDetailProvider(orderId).future,
+              );
+              return result;
+            } catch (e) {
+              showErrorToast(e);
+              return BatchTransferResult.failed(orderId);
+            }
+          },
+        );
+        break;
       default:
     }
   }
@@ -925,6 +1003,114 @@ class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
         ),
         const SheetBottom(),
       ],
+    );
+  }
+}
+
+/// 批量转账人列表
+class BatchTransferUserSheet extends StatelessWidget {
+  const BatchTransferUserSheet({ super.key, required this.orderId,});
+  final String orderId;
+
+  Widget buildHeader() {
+    final textStyle = const TextStyle().size(14).colored(AppColors.grey77);
+    return Row(
+      children: [
+        Expanded(child: Text(t.batchTransfer.mobile, style: textStyle)),
+        Expanded(
+          child: Text(t.batchTransfer.symbol(symbol: 'USD'), style: textStyle, textAlign: TextAlign.center),
+        ),
+        Expanded(
+          child: Text(t.batchTransfer.status, style: textStyle, textAlign: TextAlign.right),
+        ),
+      ],
+    );
+  }
+
+  Widget buildRow(List<String> texts, Color color) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+          texts[0],
+          style: const TextStyle().size(14).colored(AppColors.grey77),
+        )),
+        Expanded(
+          child: Text(
+          texts[1],
+          style: const TextStyle().size(14).colored(Colors.black),
+          textAlign: TextAlign.center,
+        )),
+        Expanded(
+            child: Text(
+          texts[2],
+          style: const TextStyle().size(14).colored(color),
+          textAlign: TextAlign.right,
+        )),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Text(t.batchTransfer.usersDetail),
+        backgroundColor: Colors.white,
+        actions: const [CloseButton()],
+      ),
+      backgroundColor: Colors.white,
+      body: Column(
+        children: [
+          Container(
+            height: 40,
+            margin: const EdgeInsets.symmetric(horizontal: 15),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: buildHeader(),
+          ),
+          const DottedLine(dashColor: AppColors.dashline),
+          Expanded(
+            child: Consumer(
+              builder: (_, ref, _) {
+                final provider = batchTransferUserPaginationProvider(orderId);
+                final pagination = ref.watch(provider);
+                return switch (pagination) {
+                  AsyncValue(isLoading: true) => const Center(
+                    child: CupertinoActivityIndicator(),
+                  ),
+                  AsyncData(:final value) => LoadMoreListView.builder(
+                    onLoadMore: () async {
+                      await ref.read(provider.notifier,).loadMore(orderId);
+                    },
+                    hasMoreItem: value.hasMoreItems,
+                    itemCount: value.items.length,
+                    itemBuilder: (_, index) {
+                      final e = value.items[index];
+                      return Container(
+                        height: 40,
+                        margin: const EdgeInsets.symmetric(horizontal: 15),
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: buildRow([
+                          e.userPhone,
+                          e.amount,
+                          e.statusText,
+                        ], e.statusColor),
+                      );
+                    },
+                  ),
+                  AsyncValue(:final error) => ErrorView(
+                    error: error!,
+                    onPressed: () {
+                      ref.invalidate(provider);
+                    },
+                  ),
+                };
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

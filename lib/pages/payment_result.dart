@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
@@ -19,6 +21,10 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/overlays.dart';
 import '../widgets/saved_to_album.dart';
+import '../models/order.dart';
+import '../utils/sheets.dart';
+import '../widgets/sheets.dart';
+import '../models/batch_transfer.dart';
 
 class PaymentResultPage extends StatelessWidget {
   const PaymentResultPage({super.key, required this.data});
@@ -87,6 +93,7 @@ class _ContentView extends StatelessWidget {
       PaymentType.waterBill => t.costOfLiving.payment,
       PaymentType.elecBill => t.costOfLiving.payment,
       PaymentType.thunes => t.thunes.self,
+      PaymentType.batchTransfer => t.batchTransfer.self
     };
     final statusText = switch (data.status) {
       PaymentStatus.processing => t.paymentResult.processing,
@@ -138,6 +145,17 @@ class _DetailView extends ConsumerWidget {
   const _DetailView(this.data);
   final PaymentResult data;
 
+  void onTapExtra(BuildContext context, { required String extra}) {
+    if (extra == t.batchTransfer.receiversDetail) {
+              final orderId = (data as BatchTransferResult).billData!.orderId;
+              showAppSheet(
+                context,
+                useSafeArea: true,
+                builder: (_) => BatchTransferUserSheet(orderId: orderId),
+              );
+            }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tiles = data.buildDetailItemTiles();
@@ -147,10 +165,14 @@ class _DetailView extends ConsumerWidget {
     final items = data.detailItems()!;
     return Column(
       children: List.generate(items.length, (index) {
-        final labelValue = items[index];
+        final item = items[index];
+        void Function()? func;
+        if (item.rightTextExtra != null) {
+          func = () => onTapExtra(context, extra: item.rightTextExtra!);
+        }
         return _Tile(
-          title: labelValue.leftText,
-          subtitle: labelValue.rightText,
+          item: item,
+          onTap: func,
         );
       }),
     );
@@ -169,6 +191,7 @@ class _ExtraButtons extends StatelessWidget {
       PaymentType.waterBill => 'RECHARGE',
       PaymentType.elecBill => 'RECHARGE',
       PaymentType.thunes => 'THUNES',
+      PaymentType.batchTransfer => 'BATCH_TRANSFER'
     };
     final widget = AlbumBillDetail(bill: data);
     _showAnimator(
@@ -216,31 +239,77 @@ class _ExtraButtons extends StatelessWidget {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({required this.title, required this.subtitle});
-  final String title;
-  final String subtitle;
+  const _Tile({required this.item, this.onTap});
+  final OrderDetailItem item;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
-    return ConstrainedBox(
+    Widget rightTextLabel = Text(
+      item.rightText,
+      style: textStyle,
+      maxLines: null,
+      textAlign: TextAlign.right,
+    );
+    if (item.copyText != null) {
+      rightTextLabel = Row(
+        spacing: 5,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          rightTextLabel,
+          SvgPicture.asset(
+            'assets/copy_to_clipboard.svg',
+            colorFilter: const ColorFilter.mode(
+              AppColors.primary,
+              BlendMode.srcIn,
+            ),
+          ),
+        ],
+      );
+    }
+
+    Widget contentView = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 35),
       child: Row(
         spacing: 10,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: textStyle?.copyWith(color: AppColors.grey8F)),
+          Text(item.leftText, style: textStyle?.copyWith(color: AppColors.grey8F)),
           Flexible(
-            child: Text(
-              subtitle,
-              style: textStyle,
-              maxLines: null,
-              textAlign: TextAlign.right,
+            child: Row(
+              spacing: 10,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Flexible(child: rightTextLabel,),
+                if (item.rightTextExtra != null)
+                  GestureDetector(
+                    onTap: onTap,
+                    child: Text(
+                      item.rightTextExtra!,
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ],
       ),
     );
+    if (item.copyText != null) {
+      contentView = GestureDetector(
+        child: contentView,
+        onTap: () {
+          Clipboard.setData(ClipboardData(text: item.copyText!));
+          showToast(t.system.copiedToClipboard);
+        },
+      );
+    }
+    return contentView;
   }
 }
 

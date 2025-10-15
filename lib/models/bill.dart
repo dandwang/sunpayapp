@@ -83,6 +83,12 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     // signature
     String? clientSign,
     String? merchantName,
+    /// batch transfer
+    int? successNumber,
+    String? totalAmount,
+    int? transferPeopleNumber,
+    String? transferTotalAmount,
+    int? direction,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -123,6 +129,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
       extraTransferType == ExtraTransferType.khqr
           ? extraTransferType.localizedName(false)
           : '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
+    BizType.batchTransfer => t.batchTransfer.self,
     _ => bizType.localizedName,
   };
 
@@ -171,6 +178,11 @@ abstract class Bill with _$Bill implements IOrderDetailView {
       ),
       BizType.mobileRecharge => Image.asset(
         'assets/mobile.png',
+        width: size,
+        height: size,
+      ),
+      BizType.batchTransfer => Image.asset(
+        'assets/batch_transfer.png',
         width: size,
         height: size,
       ),
@@ -412,6 +424,23 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           t.bill.completedDate,
           txCompletedDate?.ymdhm ?? t.bill.notCompleted,
         ),
+      ],
+      BizType.batchTransfer => [
+        type,
+        status,
+        OrderDetailItem(
+          t.batchTransfer.receiverCount,
+          '$successNumber/$transferPeopleNumber',
+          rightTextExtra: t.batchTransfer.receiversDetail,
+        ),
+        OrderDetailItem(t.batchTransfer.outSymbol, symbol),
+        OrderDetailItem(t.batchTransfer.totalAmount, '$totalAmount $symbol'),
+        OrderDetailItem(t.batchTransfer.fees, '${fee ?? '--'} $symbol'),
+        bizNo,
+        txNo,
+        remark,
+        createdDate,
+        completedDate,
       ],
       _ => [
         type,

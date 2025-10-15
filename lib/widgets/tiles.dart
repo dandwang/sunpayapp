@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lanton/extensions/date_time.dart';
 import 'package:lanton/providers/apis.dart';
+import 'package:lanton/providers/batch_transfer.dart';
 import 'package:lanton/utils/overlays.dart';
 
 import '../common/extensions/iterable.dart';
@@ -40,13 +41,13 @@ class LoadMoreTile extends StatelessWidget {
   }
 }
 
-class DailyBillsTile extends StatelessWidget {
+class DailyBillsTile extends ConsumerWidget {
   final DailyBills dailyBills;
 
   const DailyBillsTile(this.dailyBills, {super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       children: [
         Container(
@@ -56,25 +57,25 @@ class DailyBillsTile extends StatelessWidget {
         ),
         BoxWrapper(
           margin: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(children: _tiles(context)),
+          child: Column(children: _tiles(ref)),
         ),
       ],
     );
   }
 
-  List<Widget> _tiles(BuildContext context) => List.generate(
+  List<Widget> _tiles(WidgetRef ref) => List.generate(
     dailyBills.bills.length,
-    (i) => _tile(context, dailyBills.bills[i]),
+    (i) => _tile(ref, dailyBills.bills[i]),
   ).joinAny(const AppDivider()).toList();
 
-  Widget _tile(BuildContext context, Bill bill) {
+  Widget _tile(WidgetRef ref, Bill bill) {
     final amountColor = bill.amountColor;
     final amountPrefix = bill.amountPrefix;
     final symbolLetter = getSymbolLetter(bill.symbol);
     return ListTile(
       leading: bill.titleImage(),
       title: Text(bill.title),
-      subtitle: Text(bill.translatedStatus(context.t)),
+      subtitle: Text(bill.translatedStatus(ref.context.t)),
       trailing: bill.bizType == BizType.exchangeSub
           ? Column(
               mainAxisSize: MainAxisSize.min,
@@ -100,9 +101,20 @@ class DailyBillsTile extends StatelessWidget {
               size: AppFontSize.large,
               weight: AppFontWeight.semiBold,
             ),
-      onTap: () {
+      onTap: () async {
+        if (bill.subType == BizType.batchTransfer.id) {
+          try {
+            showLoading();
+            final detail = await ref.read(getBatchTransferDetailProvider(bill.orderId).future);
+            bill = detail.billData!;
+          } catch (e) {
+            return showErrorToast(e);
+          } finally {
+            hideLoading();
+          }
+        }
         showAppSheet(
-          context,
+          ref.context,
           isScrollControlled: false,
           builder: (_) => BillDetailSheet(bill: bill),
         );

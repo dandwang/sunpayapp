@@ -17,10 +17,11 @@ abstract class Order with _$Order {
 }
 
 class OrderDetailItem {
-  OrderDetailItem(this.leftText, this.rightText, {this.copyText});
+  OrderDetailItem(this.leftText, this.rightText, {this.copyText, this.rightTextExtra});
   final String leftText;
   final String rightText;
   final String? copyText;
+  final String? rightTextExtra;
 }
 
 abstract class IOrderDetailView {

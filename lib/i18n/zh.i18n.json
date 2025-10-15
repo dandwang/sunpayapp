@@ -9,6 +9,19 @@
     "requireMobile": "获取你的昵称和手机号码",
     "requirePermissions": "获取以下权限"
   },
+  "batchTransfer": {
+    "fees": "手续费",
+    "hintText": "你正在进行批量转账",
+    "mobile": "手机号",
+    "outSymbol": "转出币种",
+    "receiverCount": "收款人数",
+    "receiversDetail": "收款人详情",
+    "self": "批量转账",
+    "status": "状态",
+    "symbol": "金额($symbol)",
+    "totalAmount": "转账金额",
+    "usersDetail": "收款人详情"
+  },
   "bill": {
     "amount": "金额",
     "bizNo": "业务单号",
@@ -802,6 +815,18 @@
       "BAKONG_TRANSFER_PAY_SUCCESS": "转账成功",
       "BAKONG_TRANSFER_TRANSFERRED": "已到账",
       "BAKONG_TRANSFER_WAIT_PAY": "待支付",
+      "BATCH_TRANSFER_COMPLETE": "完成",
+      "BATCH_TRANSFER_DISCARD": "已废除",
+      "BATCH_TRANSFER_IN_TRANSFER": "转账中",
+      "BATCH_TRANSFER_PAYING": "支付中",
+      "BATCH_TRANSFER_PAY_CANCEL": "支付取消",
+      "BATCH_TRANSFER_PAY_EXPIRE": "支付超时关闭",
+      "BATCH_TRANSFER_PAY_FAIL": "支付失败",
+      "BATCH_TRANSFER_PAY_SUCCESS": "待转账",
+      "BATCH_TRANSFER_REFUNDED": "已退款",
+      "BATCH_TRANSFER_TRANSFERRED": "已到账",
+      "BATCH_TRANSFER_WAIT_PAY": "待支付",
+      "BATCH_TRANSFER_WAIT_REFUND": "待退款",
       "TRANSFER_PAYING": "转账中",
       "TRANSFER_PAY_CANCEL": "支付取消",
       "TRANSFER_PAY_EXPIRE": "支付超时关闭",
@@ -839,5 +864,10 @@
     "resend": "重新发送",
     "self": "验证码",
     "signup": "注册验证"
+  },
+  "webLoginAuth": {
+    "desc": "授权登录批量转账后台",
+    "reject": "拒绝",
+    "self": "登录授权"
   }
 }

@@ -36,6 +36,10 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: await _overrides(),
+      retry: (count, error) {
+        if (count > 3) return null;
+        return Duration(seconds: count * 2);
+      },
       child: TranslationProvider(
         child: const ToastificationWrapper(child: _App()),
       ),

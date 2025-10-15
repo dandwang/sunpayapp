@@ -172,10 +172,10 @@ class TransferPaymentResult extends PaymentResult {
   List<OrderDetailItem> detailItems() {
     return switch (status) {
       PaymentStatus.failed => [
-        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.orderId, orderId, copyText: orderId),
       ],
       _ => [
-        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.orderId, orderId, copyText: orderId),
         if (!isBankong)
           OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
         OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),

@@ -87,12 +87,8 @@ class VerificationCodePage extends StatelessWidget {
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(child: contentView),
-            _Keyboard(),
-          ],
-        ),
+        bottom: false,
+        child: Column(children: [Expanded(child: contentView), _Keyboard()]),
       ),
     );
   }

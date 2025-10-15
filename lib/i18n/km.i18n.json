@@ -9,6 +9,19 @@
     "requireMobile": "ទាញយកឈ្មោះហៅក្រៅ និងលេខទូរស័ព្ទរបស់អ្នក",
     "requirePermissions": "ទាញយកសិទ្ធិដូចខាងក្រោម"
   },
+  "batchTransfer": {
+    "fees": "ថ្លៃសេវា",
+    "hintText": "អ្នក​កំពុង​ធ្វើ​ការ​ផ្ទេរ​ជា​បាច់",
+    "mobile": "លេខទូរស័ព្ទ",
+    "outSymbol": "រូបិយប័ណ្ណដែលត្រូវផ្ទេរ",
+    "receiverCount": "ចំនួនអ្នកទទួល",
+    "receiversDetail": "ព័ត៌មានលម្អិតអ្នកទទួល",
+    "self": "ការផ្ទេរជាបាច់",
+    "status": "ស្ថានភាព",
+    "symbol": "ចំនួនទឹកប្រាក់ ($symbol)",
+    "totalAmount": "ចំនួនទឹកប្រាក់ផ្ទេរ",
+    "usersDetail": "ព័ត៌មានលម្អិតអ្នកទទួល"
+  },
   "bill": {
     "amount": "ចំនួនប្រាក់",
     "bizNo": "លេខប្រតិបត្តិការ",
@@ -802,6 +815,18 @@
       "BAKONG_TRANSFER_PAY_SUCCESS": "ផ្ទេរជោគជ័យ",
       "BAKONG_TRANSFER_TRANSFERRED": "បានទទួល",
       "BAKONG_TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់",
+      "BATCH_TRANSFER_COMPLETE": "ជោគជ័យ",
+      "BATCH_TRANSFER_DISCARD": "ត្រូវបានលុបចោល",
+      "BATCH_TRANSFER_IN_TRANSFER": "កំពុងផ្ទេរ",
+      "BATCH_TRANSFER_PAYING": "កំពុងទូទាត់",
+      "BATCH_TRANSFER_PAY_CANCEL": "បោះបង់ទូទាត់",
+      "BATCH_TRANSFER_PAY_EXPIRE": "ពេលវេលាទូទាត់ហួសពេលត្រូវបានបិទ",
+      "BATCH_TRANSFER_PAY_FAIL": "បរាជ័យ",
+      "BATCH_TRANSFER_PAY_SUCCESS": "រង់ចាំផ្ទេរ",
+      "BATCH_TRANSFER_REFUNDED": "បានបង្វិលប្រាក់",
+      "BATCH_TRANSFER_TRANSFERRED": "បានទទួល",
+      "BATCH_TRANSFER_WAIT_PAY": "កំពុងរង់ចាំទូទាត់",
+      "BATCH_TRANSFER_WAIT_REFUND": "រង់ចាំបង្វិលប្រាក់",
       "TRANSFER_PAYING": "កំពុងផ្ទេរ",
       "TRANSFER_PAY_CANCEL": "បោះបង់ទូទាត់",
       "TRANSFER_PAY_EXPIRE": "ពេលវេលាទូទាត់ហួសពេលត្រូវបានបិទ",
@@ -839,5 +864,10 @@
     "resend": "បញ្ជូនម្តងទៀត",
     "self": "កូដផ្ទៀងផ្ទាត់",
     "signup": "ការផ្ទៀងផ្ទាត់ការចុះឈ្មោះ"
+  },
+  "webLoginAuth": {
+    "desc": "អនុញ្ញាត​ការ​ចូល​ទៅ​កាន់​ផ្នែក​ខាង​ក្រោយ​នៃ​ការ​ផ្ទេរ​បាច់",
+    "reject": "បដិសេធ",
+    "self": "ការអនុញ្ញាតចូល"
   }
 }

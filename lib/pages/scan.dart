@@ -193,6 +193,30 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final qrcode = codes[0].rawValue!;
       logger.d('Detected Qrcode: $qrcode');
       await _beep();
+
+      final uri = Uri.parse(qrcode);
+      /// 授权登录
+      if (uri.queryParameters.containsKey('loginCode')) {
+        _processing = false;
+        final String loginCode = uri.queryParameters['loginCode']!;
+        context.pushReplacementNamed(
+          AppRoute.webLoginAuth.name,
+          extra: loginCode,
+        );
+        return;
+      }
+
+      /// 批量转账
+      if (uri.path.startsWith('/transfer/detail/')) {
+        _processing = false;
+        context.pushReplacementNamed(
+          AppRoute.batchTransfer.name,
+          extra: {'id': uri.pathSegments[2]},
+        );
+        return;
+      }
+
+
       showLoading();
       final payee = await ref.read(
         apiParseQrcodeProvider(qrcode: qrcode).future,

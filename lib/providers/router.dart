@@ -3,8 +3,6 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/pages/col_entry.dart';
-import 'package:lanton/models/thunes.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -66,6 +64,9 @@ import '../pages/col_phone_bill.dart';
 import '../pages/col_water_bill.dart';
 import '../pages/col_elec_bill.dart';
 import '../pages/splash_screen.dart';
+import '../pages/col_entry.dart';
+import '../pages/web_login_auth.dart';
+import '../pages/batch_transfer.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/dialogs.dart';
@@ -76,6 +77,7 @@ import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
+import '../models/thunes.dart';
 import 'access_token.dart';
 import 'apis.dart';
 import 'me.dart';
@@ -552,6 +554,24 @@ List<StatefulShellBranch> _branches = [
             path: AppRoute.billList.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const BillListPage(),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.webLoginAuth.name,
+            path: AppRoute.webLoginAuth.path,
+            pageBuilder: (context, state) {
+              final code = state.extra as String;
+              return CupertinoPage(child: WebLoginAuth(code: code));
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.batchTransfer.name,
+            path: AppRoute.batchTransfer.path,
+            pageBuilder: (context, state) {
+              final orderId = (state.extra as Map)['id']!;
+              return CupertinoPage(child: BatchTransferPage(orderId: orderId));
+            },
           ),
         ],
       ),
