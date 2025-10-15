@@ -100,7 +100,7 @@ void _printResponse(Response r) {
 }
 
 void _printError(DioException e) {
-  logger.d('${"*" * _charLength} API Request ${"*" * _charLength}');
+  logger.d('${"*" * _charLength} API Request Error ${"*" * _charLength}');
   logger.i('${e.requestOptions.method}: ${e.requestOptions.uri}');
   logger.d('Headers: ${e.requestOptions.headers}');
   logger.d('Body: ${e.requestOptions.data}');
