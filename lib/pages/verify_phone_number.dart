@@ -146,7 +146,11 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                 }
                 final verificationCode = await showVerificationCodePage(
                   context,
-                  title: t.verificationCode.changePassword,
+                  title:
+                      reason ==
+                          VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber
+                      ? t.verificationCode.changePassword
+                      : t.verificationCode.changePhoneNumber,
                   telCode: countryCode,
                   telNo: phoneNumber,
                 );
