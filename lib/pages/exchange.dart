@@ -13,6 +13,7 @@ import '../providers/exchange.dart';
 import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/geometries.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
@@ -47,7 +48,7 @@ class _ExchangePageState extends ConsumerState<ExchangePage> {
           _Summary(value),
           const Spacer(),
           _SubmitButton(value),
-          const SizedBox(height: 24),
+          SizedBox(height: bottomPadding + 16),
         ],
       ),
       AsyncValue(:final error) => Center(
@@ -127,10 +128,9 @@ class _ToCurrencyPickerView extends ConsumerWidget with _Providers {
     };
     return SelectorView(
       title: t.exchange.toCoin,
-      leading:
-          assetName != null
-              ? SizedBox(height: 25, child: Image.asset(assetName))
-              : null,
+      leading: assetName != null
+          ? SizedBox(height: 25, child: Image.asset(assetName))
+          : null,
       value: coin?.symbol,
       placeholder: t.common.select,
       onTap: () => onCoinPick(ref),
@@ -148,8 +148,9 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
     var availablePairs = ref.read(getExchangeCoinsProvider).value!;
     final toCurrency = ref.read(exchangeToCurrencyProvider);
     if (toCurrency != null) {
-      availablePairs =
-          pairs.where((e) => e.toCurrency.symbol == toCurrency.symbol).toList();
+      availablePairs = pairs
+          .where((e) => e.toCurrency.symbol == toCurrency.symbol)
+          .toList();
     }
 
     final coin = await showAppSheet<String>(
@@ -157,8 +158,10 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
       builder: (_) {
         return ListTileSheet(
           title: t.exchange.selectCoin,
-          items:
-              availablePairs.map((e) => e.fromCurrency.symbol).toSet().toList(),
+          items: availablePairs
+              .map((e) => e.fromCurrency.symbol)
+              .toSet()
+              .toList(),
           selectedItem: selectedCoin?.symbol,
         );
       },
@@ -207,10 +210,9 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
       children: [
         SelectorView(
           title: t.exchange.fromCoin,
-          leading:
-              assetName != null
-                  ? SizedBox(height: 25, child: Image.asset(assetName))
-                  : null,
+          leading: assetName != null
+              ? SizedBox(height: 25, child: Image.asset(assetName))
+              : null,
           value: coin?.symbol,
           placeholder: t.common.select,
           onTap: () => onCoinPick(ref),
@@ -275,17 +277,15 @@ class _AmountInput extends ConsumerWidget with _Providers {
       controller: controller,
       title: t.exchange.receivedAmount,
       errorText: error.isEmpty ? null : error,
-      placeholder:
-          currencyPair != null
-              ? currencyPair.rangeText(showCurrency: false)
-              : t.exchange.pAmount,
-      trailing:
-          toCurrency != null
-              ? Padding(
-                padding: const EdgeInsets.only(right: 10),
-                child: Text(toCurrency.symbol),
-              )
-              : null,
+      placeholder: currencyPair != null
+          ? currencyPair.rangeText(showCurrency: false)
+          : t.exchange.pAmount,
+      trailing: toCurrency != null
+          ? Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: Text(toCurrency.symbol),
+            )
+          : null,
       onChanged: (text) {
         ref.read(amountProvider.notifier).set(text);
       },
@@ -315,15 +315,14 @@ class _Summary extends ConsumerWidget with _Providers {
       );
     }
 
-    final receiveAmount =
-        amount.isNotEmpty && toCurrency != null
-            ? '$amount ${toCurrency.symbol}'
-            : '--';
+    final receiveAmount = amount.isNotEmpty && toCurrency != null
+        ? '$amount ${toCurrency.symbol}'
+        : '--';
 
     final lossAmount =
         amount.isNotEmpty && fromCurrency != null && currencyPair != null
-            ? '${currencyPair.outAmountBase(amount)} ${fromCurrency.symbol}'
-            : '--';
+        ? '${currencyPair.outAmountBase(amount)} ${fromCurrency.symbol}'
+        : '--';
 
     Widget child = Column(
       spacing: 10,
@@ -439,10 +438,9 @@ class _SummaryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var textStyle =
-        isPrimary
-            ? Theme.of(context).textTheme.bodyMedium
-            : Theme.of(context).textTheme.bodySmall;
+    var textStyle = isPrimary
+        ? Theme.of(context).textTheme.bodyMedium
+        : Theme.of(context).textTheme.bodySmall;
     textStyle = textStyle?.copyWith(
       color: isPrimary ? AppColors.primary : AppColors.grey8F,
     );
