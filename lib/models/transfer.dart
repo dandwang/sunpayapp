@@ -20,6 +20,9 @@ class TransferUser {
     this.name,
     required this.isKyced,
     this.currency,
+    this.mobileArea,
+    this.mobileNo,
+    this.bankName,
   });
 
   factory TransferUser.from(Map object) {
@@ -42,6 +45,17 @@ class TransferUser {
     );
   }
 
+  factory TransferUser.fromWallet(Map object) {
+    return TransferUser(
+      id: object['accountId'],
+      name: object['accountName'],
+      isKyced: object['kycStatus'] == 'PARTIAL_KYC',
+      mobileArea: object['mobileArea'],
+      mobileNo: object['mobile'],
+      bankName: object['bankName']
+    );
+  }
+
   TransferUser copyWith({String? id, String? name}) {
     return TransferUser(
       id: id ?? this.id,
@@ -54,6 +68,12 @@ class TransferUser {
   final String id;
   final bool isKyced;
   final String? currency; /// support bakong bank only
+
+  /// spec fields for bakong wallet
+  final String? mobileArea;
+  final String? mobileNo;
+  final String? bankName;
+  String get phone => '$mobileArea$mobileNo';
 }
 
 class TransferBank {
@@ -82,7 +102,7 @@ enum TransferMode {
     return switch(this) {
       lantonPay => 'TRANSFER',
       bakongBank => 'TRANSFER_BANK',
-      bakongWallet => 'TRANSFER_WALLET',
+      bakongWallet => 'TRANSFER_BAKONG_WALLET',
     };
   }
 }

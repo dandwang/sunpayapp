@@ -24,7 +24,10 @@ class TransferConfirmPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+      ),
+      backgroundColor: Colors.white,
       body: Column(
         spacing: 20,
         children: [
@@ -132,9 +135,17 @@ class _BottomView extends _Widget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final accountName = data.user.name;
+    final bool isBakongWallet = data.mode == TransferMode.bakongWallet;
     return Column(
       spacing: 10,
       children: [
+        if (isBakongWallet)
+          Text(
+            'Bakong Wallet', 
+            style: textTheme.bodyMedium?.copyWith(
+              color: AppColors.grey8F,
+            ),
+          ),
         if (data.bank?.name != null)
           Text(
             data.bank!.name, 
@@ -171,13 +182,22 @@ class _BottomView extends _Widget {
               )
             ],
           ),
-        Text(
-          data.user.id, 
-          style: const TextStyle(
-            fontSize: 18,
-            color: AppColors.text
+        if (isBakongWallet)
+          Text(
+            '${data.user.mobileArea} ${data.user.mobileNo}', 
+            style: const TextStyle(
+              fontSize: 18,
+              color: AppColors.text
+            ),
+          )
+        else
+          Text(
+            data.user.id, 
+            style: const TextStyle(
+              fontSize: 18,
+              color: AppColors.text
+            ),
           ),
-        ),
       ],
     );
   }
@@ -196,6 +216,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         onSumbitBakongBank(ref);
         break;
       default:
+        onSubmitBakongWallet(ref);
     }
   }
 
@@ -288,8 +309,64 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             };
             final signContent = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
             order['clientSign'] = signContent;
-            await ref.read(payTransfer2BakongBankOrderProvider(order).future);
+            await ref.read(payTransfer2BakongOrderProvider(order).future);
             final result = await ref.read(getTransferOrderProvider(order['bakongNo']).future);
+            return result;
+          } catch (e) {
+            if (ref.context.mounted) {
+              showErrorToast(e);
+            }
+            return TransferPaymentResult.failed(orderId ?? data.user.id);
+          }
+        }
+      );
+    } catch (e) {
+      if (ref.context.mounted) {
+        showErrorToast(e);
+        ref.read(loadingProvider.notifier).set(false);
+      }
+    }
+  }
+
+  void onSubmitBakongWallet(WidgetRef ref) async {
+    try {
+      final options = {
+        'amount': data.amount,
+        'remark': data.remark,
+        'currency': data.coin,
+        'receiverMobileArea': data.user.mobileArea,
+        'receiverMobileNo': data.user.mobileNo,
+        'receiverAccountName': data.user.name,
+        'receiverAccountId': data.user.id,
+        'receiverAccountNo': data.user.phone,
+        'receiverUser': data.user.phone,
+        'receiverBankName': data.user.bankName,
+      };
+      ref.read(loadingProvider.notifier).set(true);
+      var order = await ref.read(createTransfer2BakongWalletOrderProvider(options).future);
+      ref.read(loadingProvider.notifier).set(false);
+      final pinCode = await showPinCodeVerify(
+        ref,
+        contentView: TransferPinCodeContentView(data: data),
+      );
+      if (pinCode == null) {
+        return;
+      }
+      showPaymentProcess(
+        context: ref.context, 
+        accountId: data.user.name!, 
+        asyncPayment: () async {
+          String? orderId = order['bakongNo'];
+          try {
+            order = {
+              'clientSign': order['clientSign'],
+              'payPassword': pinCode,
+              'bakongNo': orderId
+            };
+            final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+            order['clientSign'] = signature;
+            await ref.read(payTransfer2BakongOrderProvider(order).future);
+            final result = await ref.read(getTransferOrderProvider(orderId!).future);
             return result;
           } catch (e) {
             if (ref.context.mounted) {

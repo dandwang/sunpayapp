@@ -336,7 +336,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   void onCoinPick(WidgetRef ref) async {
     final transferCoins = switch (widget.mode) {
       TransferMode.lantonPay => ref.read(getTransferConfigProvider()).value!,
-      _ => ref.read(getBakongTransferConfigProvider('TRANSFER_BANK')).value!,
+      _ => ref.read(getBakongTransferConfigProvider(widget.mode.bizType)).value!,
     };
     final coin = ref.read(coinProvider);
     final selectedCoin = await showAppSheet<String?>(
@@ -418,22 +418,10 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         padding: EdgeInsets.only(right: 10),
         child: CupertinoActivityIndicator(radius: 8),
       ),
-      AsyncData(:final value) => switch (widget.mode) {
-        TransferMode.lantonPay when value != null => _CoinPickButton(
-          coin: value,
-          onPressed: () => onCoinPick(ref),
-        ),
-        _ => switch (value) {
-          != null => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Text(
-              value.currencyCode,
-              style: const TextStyle(color: AppColors.grey8F, fontSize: 14),
-            ),
-          ),
-          _ => const SizedBox(),
-        },
-      },
+      AsyncData(:final value) when value != null => _CoinPickButton(
+        coin: value,
+        onPressed: () => onCoinPick(ref),
+      ),
       _ => IconButton(
         onPressed: () {
           ref.invalidate(coinProvider);

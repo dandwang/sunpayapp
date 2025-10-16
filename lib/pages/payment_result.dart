@@ -93,7 +93,7 @@ class _ContentView extends StatelessWidget {
       PaymentType.waterBill => t.costOfLiving.payment,
       PaymentType.elecBill => t.costOfLiving.payment,
       PaymentType.thunes => t.thunes.self,
-      PaymentType.batchTransfer => t.batchTransfer.self
+      PaymentType.batchTransfer => t.common.pay
     };
     final statusText = switch (data.status) {
       PaymentStatus.processing => t.paymentResult.processing,

@@ -41,7 +41,10 @@ Future<TransferUser> checkBakongWalletTransferExist(Ref ref, {
   final dio = ref.read(dioProvider);
   final data = { 'mobileArea': mobileArea, 'mobile': mobile };
   final response = await dio.post('/mini/bakong/queryAccountByMobile', data: data);
-  return TransferUser.fromBank(response.data['data']['accountData']);
+  return TransferUser.fromWallet({
+    ...response.data['data'],
+    ...data
+  });
 }
 
 /// 创建账单
@@ -99,7 +102,7 @@ Future<List<TransferCoin>> getTransferConfig(Ref ref, {
 
 /// 获取bakong转账配置详情
 /// 
-/// [bizType] TRANSFER_BANK|TRANSFER_WALLET
+/// [bizType] TRANSFER_BANK|TRANSFER_WALLET|TRANSFER_BAKONG_WALLET
 @riverpod
 Future<List<TransferCoin>> getBakongTransferConfig(Ref ref, String bizType) async {
   final dio = ref.watch(dioProvider);
@@ -124,13 +127,22 @@ Future<Map> createTransfer2BakongBankOrder(Ref ref, Map options) async {
   return response.data['data'];
 }
 
-/// 支付Bakong银行订单
+/// 创建bakong wallet订单
 @riverpod
-Future<Map> payTransfer2BakongBankOrder(Ref ref, Map options) async {
+Future<Map> createTransfer2BakongWalletOrder(Ref ref, Map options) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/mini/bakong/create/casa2wallet', data: options);
+  return response.data['data'];
+}
+
+/// 支付Bakong订单
+@riverpod
+Future<Map> payTransfer2BakongOrder(Ref ref, Map options) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post('/mini/bakong/pay', data: options);
   return response.data['data'];
 }
+
 
 @riverpod
 class TransferSelectedBank extends _$TransferSelectedBank {
@@ -178,14 +190,14 @@ class TransferSelectedCoin extends _$TransferSelectedCoin {
   @override
   Future<TransferCoin?> build({ required String bizType, String? coin }) async {
     final coins = switch (bizType) {
-      'TRANSFER' => await ref.read(getTransferConfigProvider().future),
-      _ => await ref.read(getBakongTransferConfigProvider(bizType).future)
+      'TRANSFER' => await ref.watch(getTransferConfigProvider().future),
+      _ => await ref.watch(getBakongTransferConfigProvider(bizType).future)
     };
     final index = coins.indexWhere((e) => e.currencyCode == coin);
     if (index >= 0) {
       return coins[index];
     }
-    if (bizType == 'TRANSFER' && coins.isNotEmpty) {
+    if (coins.isNotEmpty) {
       return coins[0];
     }
     return null;

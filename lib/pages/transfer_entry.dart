@@ -33,6 +33,13 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
   Widget build(BuildContext context) {
     final me = ref.watch(meProvider).value;
     final permissions = ref.watch(apiGetPermissionsProvider).value;
+    bool showBakongWallet = switch (permissions) {
+      != null => switch(me) {
+        != null => permissions.kycPermissions[me.kycLevel].transferBakongWallet,
+        _ => false,
+      },
+      _ => false,
+    };
     return Scaffold(
       backgroundColor: AppColors.greyF5,
       appBar: AppBar(
@@ -76,23 +83,24 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
               context.pushNamed(AppRoute.transfer2BakongBank.name);
             },
           ),
-          _Tile(
-            assetName: 'transfer_bakong.png',
-            title: t.transfer.bakongWallet,
-            subtitle: t.transfer.toBakongWallet,
-            onTap: () async {
-              final isReady = checkIfUserPermissionReady(me, permissions);
-              if (!isReady) return;
-              final passed = await checkKycPermission(
-                context,
-                me!,
-                UserOperation.transferBakongWallet,
-                permissions!,
-              );
-              if (!passed) return;
-              context.pushNamed(AppRoute.transfer2BakongWallet.name);
-            },
-          ),
+          if (showBakongWallet)
+            _Tile(
+              assetName: 'transfer_bakong.png',
+              title: t.transfer.bakongWallet,
+              subtitle: t.transfer.toBakongWallet,
+              onTap: () async {
+                final isReady = checkIfUserPermissionReady(me, permissions);
+                if (!isReady) return;
+                final passed = await checkKycPermission(
+                  context,
+                  me!,
+                  UserOperation.transferBakongWallet,
+                  permissions!,
+                );
+                if (!passed) return;
+                context.pushNamed(AppRoute.transfer2BakongWallet.name);
+              },
+            ),
         ],
       ),
     );

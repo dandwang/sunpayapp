@@ -98,6 +98,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   ExtraTransferType get extraTransferType => switch (bankIcon) {
     'QRCODE' => ExtraTransferType.khqr,
     'BANK' => ExtraTransferType.bakong,
+    'WALLET' => ExtraTransferType.bakong,
     _ => ExtraTransferType.native,
   };
 
