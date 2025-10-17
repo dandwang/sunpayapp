@@ -29,7 +29,7 @@ import 'utils/overlays.dart';
 Future<void> main() async {
   PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
     logger.e('Uncaught Exception: $error, stack: $stack');
-    showErrorToast(error);
+    if (kDebugMode) showErrorToast(error);
     return true;
   };
   WidgetsFlutterBinding.ensureInitialized();
