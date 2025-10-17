@@ -17,6 +17,8 @@ final _apiBaseURL = switch (const String.fromEnvironment('ENV')) {
   _ => 'https://dev-lantonpay-api.paiops.com/app/wallet-app',
 };
 
+const _accessTokenKey = 'app-token';
+
 @riverpod
 Dio dio(Ref ref) {
   logRef(ref, 'DioProvider');
@@ -56,8 +58,11 @@ Dio dio(Ref ref) {
       onError: (error, handler) {
         if (kDebugMode) _printError(error);
         if (error.response?.statusCode == 401) {
-          // access token expired, force user to logout
-          ref.read(meProvider.notifier).logout(reason: t.user.tokenExpired);
+          // access token is missing or expired, force user to logout
+          final reason = error.requestOptions.headers[_accessTokenKey] != null
+              ? t.user.tokenExpired
+              : null;
+          ref.read(meProvider.notifier).logout(reason: reason);
           handler.reject(DioException(requestOptions: error.requestOptions));
         } else {
           /// Always showing network error
@@ -76,11 +81,10 @@ Dio dio(Ref ref) {
 
 extension on Dio {
   void setAccessToken(String? accessToken) {
-    const accessTokenKey = 'app-token';
     if (accessToken != null) {
-      options.headers[accessTokenKey] = accessToken;
+      options.headers[_accessTokenKey] = accessToken;
     } else {
-      options.headers.remove(accessTokenKey);
+      options.headers.remove(_accessTokenKey);
     }
   }
 
