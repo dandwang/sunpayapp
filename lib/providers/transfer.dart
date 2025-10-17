@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/transfer.dart';
 import '../providers/dio.dart';
+import '../i18n/strings.g.dart';
 
 part 'transfer.g.dart';
 
@@ -41,10 +42,17 @@ Future<TransferUser> checkBakongWalletTransferExist(Ref ref, {
   final dio = ref.read(dioProvider);
   final data = { 'mobileArea': mobileArea, 'mobile': mobile };
   final response = await dio.post('/mini/bakong/queryAccountByMobile', data: data);
-  return TransferUser.fromWallet({
-    ...response.data['data'],
-    ...data
-  });
+  final user = response.data['data'];
+  if (user == null) {
+    throw t.transfer.notExist;
+  }
+  if (user['frozen'] == true) {
+    throw t.transfer.userFrozen;
+  }
+  if (user['accountStatus'].toLowerCase() == 'deactivated') {
+    throw t.transfer.userDeactived;
+  }
+  return TransferUser.fromWallet({...user, ...data});
 }
 
 /// 创建账单

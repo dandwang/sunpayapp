@@ -843,7 +843,9 @@
     "toBakongWallet": "向任意 Bakong 账户转账",
     "toOthers": "向其他 LantonPay 客户转账",
     "toOthersHintText": "向其他 LantonPay 账号转账",
-    "unsupport": "不支持转账"
+    "unsupport": "不支持转账",
+    "userDeactived": "目标账户已被停用",
+    "userFrozen": "目标账户已被封锁"
   },
   "user": {
     "account": "账户ID",

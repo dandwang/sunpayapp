@@ -843,7 +843,9 @@
     "toBakongWallet": "Transfer money to any Bakong account",
     "toOthers": "Transfer money to other LantonPay customers",
     "toOthersHintText": "Transfer to other LantonPay Account",
-    "unsupport": "Transfer is not supported"
+    "unsupport": "Transfer is not supported",
+    "userDeactived": "The destination account is deactivated",
+    "userFrozen": "The destination account is blocked"
   },
   "user": {
     "account": "Account ID",
