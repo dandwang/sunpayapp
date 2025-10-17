@@ -192,7 +192,7 @@ class _BottomView extends _Widget {
           )
         else
           Text(
-            data.user.accountId ?? data.user.id, 
+            data.user.id, 
             style: const TextStyle(
               fontSize: 18,
               color: AppColors.text
