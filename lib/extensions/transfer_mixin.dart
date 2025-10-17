@@ -202,7 +202,7 @@ class _AccountInputState extends ConsumerState<_AccountInput>
         ref.read(accountProvider(widget.initValue).notifier).setUser(user!);
       } catch (e) {
         if (mounted) {
-          ref.read(accountErrorProvider.notifier).set(t.transfer.notExist);
+          ref.read(accountErrorProvider.notifier).set('$e');
           ref.read(accountLoadingProvider.notifier).set(false);
           ref.invalidate(accountProvider(widget.initValue));
         }
