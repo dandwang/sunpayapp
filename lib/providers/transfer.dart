@@ -214,6 +214,16 @@ class TransferSelectedCoin extends _$TransferSelectedCoin {
   void set(TransferCoin value) {
     state = AsyncData(value);
   }
+
+  void reload() {
+    switch (bizType) {
+      case 'TRANSFER': 
+        ref.invalidate(getTransferConfigProvider);
+        break;
+      default:
+        ref.invalidate(getBakongTransferConfigProvider);
+    }
+  }
 }
 
 @riverpod

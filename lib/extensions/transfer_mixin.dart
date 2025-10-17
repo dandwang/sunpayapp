@@ -202,7 +202,11 @@ class _AccountInputState extends ConsumerState<_AccountInput>
         ref.read(accountProvider(widget.initValue).notifier).setUser(user!);
       } catch (e) {
         if (mounted) {
-          ref.read(accountErrorProvider.notifier).set('$e');
+          if (widget.mode == TransferMode.bakongWallet) {
+            ref.read(accountErrorProvider.notifier).set('$e');
+          } else {
+            ref.read(accountErrorProvider.notifier).set(t.transfer.notExist);
+          }
           ref.read(accountLoadingProvider.notifier).set(false);
           ref.invalidate(accountProvider(widget.initValue));
         }
@@ -424,7 +428,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       ),
       _ => IconButton(
         onPressed: () {
-          ref.invalidate(coinProvider);
+          ref.read(coinProvider.notifier).reload();
         },
         icon: const Icon(Icons.refresh, color: AppColors.grey8F),
       ),

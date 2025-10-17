@@ -19,6 +19,7 @@ class TransferUser {
     required this.id,
     this.name,
     required this.isKyced,
+    this.accountId,
     this.currency,
     this.mobileArea,
     this.mobileNo,
@@ -33,6 +34,7 @@ class TransferUser {
               ? (object['nickName'] ?? object['userName'])
               : '${object['lastName']}${object['firstName']}',
       isKyced: object['kyc'] == 1,
+      accountId: object['accountNo']
     );
   }
 
@@ -67,7 +69,12 @@ class TransferUser {
   final String? name;
   final String id;
   final bool isKyced;
-  final String? currency; /// support bakong bank only
+
+  /// account id (9 digits)
+  final String? accountId;
+
+  /// support bakong bank only
+  final String? currency;
 
   /// spec fields for bakong wallet
   final String? mobileArea;
@@ -271,8 +278,8 @@ abstract class TransferCoin with _$TransferCoin {
 
   factory TransferCoin({
     required String currencyCode,
-    required String currencyId,
-    required int currencyType,
+    String? currencyId,
+    int? currencyType,
     int? feeType,
     String? feeValue,
     String? transferMax,

@@ -88,7 +88,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
       ref.read(loadingProvider.notifier).set(true);
       final remainAmount = await ref.read(
         apiGetAmountRemainsProvider(
-          bizType: 'TRANSFER_WALLET',
+          bizType: 'TRANSFER_BAKONG_WALLET',
           coin: coin,
         ).future,
       );
@@ -125,7 +125,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     final coin = ref.watch(selectedCoinProvider(TransferMode.bakongWallet.bizType));
     final loading = ref.watch(loadingProvider);
     final remark = ref.watch(remarkProvider);
-    final disabled = account == null || amount == null || remark.length < 2;
+    final disabled = account == null || amount == null || coin.value == null || remark.length < 2;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(
       label: t.transfer.self,
