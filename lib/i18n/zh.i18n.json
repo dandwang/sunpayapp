@@ -435,7 +435,7 @@
     "balance": "余额",
     "debitAmount": "借记金额",
     "fromCoin": "付款币种",
-    "hintText": "你正在进行外汇兑换",
+    "hintText": "你正在进行同名转账",
     "lessBalance": "付款币种余额不足",
     "limitAmount": "限额",
     "loss": "付款",

@@ -435,7 +435,7 @@
     "balance": "Balance",
     "debitAmount": "Debit Amount",
     "fromCoin": "Payment Currency",
-    "hintText": "You are making a currency exchange",
+    "hintText": "You are making a own wallet transfer",
     "lessBalance": "Insufficient balance in payment currency",
     "limitAmount": "Limit",
     "loss": "Payment",
