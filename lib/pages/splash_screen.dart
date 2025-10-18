@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class SplashScreenPage extends StatefulWidget {
-  const SplashScreenPage({super.key, required this.rootRoutePath});
+import '../providers/router.dart';
+import '../utils/routes.dart';
 
+class SplashScreenPage extends ConsumerStatefulWidget {
   final String rootRoutePath;
 
+  const SplashScreenPage({super.key, required this.rootRoutePath});
+
   @override
-  State<StatefulWidget> createState() => _SplashScreenPageState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _SplashScreenPageState();
 }
 
-class _SplashScreenPageState extends State<SplashScreenPage> {
+class _SplashScreenPageState extends ConsumerState<SplashScreenPage> {
   int keepSeconds = 2;
 
   @override
@@ -18,7 +23,10 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
     super.initState();
     Future.delayed(Duration(seconds: keepSeconds), () {
       if (!mounted) return;
-      context.go(widget.rootRoutePath);
+      final router = ref.read(routerProvider);
+      if (router.state.name == AppRoute.splashScreen.name) {
+        context.go(widget.rootRoutePath);
+      }
     });
   }
 

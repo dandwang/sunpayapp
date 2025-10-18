@@ -90,7 +90,6 @@ part 'router.g.dart';
 // const _qrcode = '00020101021129440013testkhqr@lant01099691000720210Lanton Pay5204599953038405802KH5911855-12345676010PHNOM PENH62290302PX071919533786964802887699917001317604100744706304E7E0';
 const _qrcode = '';
 
-GoRouterState? _lastState;
 const _shellRouteName = 'shell';
 final _shellNavigatorKey = GlobalKey<StatefulNavigationShellState>();
 
@@ -210,18 +209,11 @@ GoRouter router(Ref ref) {
     ],
     redirect: (context, state) async {
       logger.i('LantonApp will redirect to: ${state.uri}');
-      if (_lastState == null) {
-        // if the first redirect is deeplink
-        // make sure that home page is already in navigation stack
-        _lastState = state;
-        return AppRoute.home.path;
-      }
       Uri? redirectedUri;
       if (state.uri.scheme == appUriScheme) {
         redirectedUri = await _redirectForDeepLink(ref, state.uri);
-        logger.i('LantonApp did redirect to: $redirectedUri');
       }
-      _lastState = state;
+      logger.i('LantonApp did redirect to: $redirectedUri');
       return redirectedUri?.toString();
     },
   );
@@ -270,8 +262,7 @@ Future<Uri?> _redirectForDeepLink(Ref ref, Uri uri) async {
   } finally {
     hideLoading();
   }
-  // no matched path: stay on current page if any or go to home page
-  return _lastState?.uri ?? Uri(path: AppRoute.home.path);
+  return null;
 }
 
 class _CenterButton extends ConsumerWidget {
