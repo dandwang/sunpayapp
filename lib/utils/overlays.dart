@@ -74,16 +74,15 @@ void showErrorToast(
 }) {
   /// Ingore 'Bad State: xxx'
   if (e is StateError) return;
-  
   final msg = e.errorMessage;
   // do nothing if there is no msg.
   // for example: api returns error code 401
   if (msg == null) return;
-
   showToast(msg, context: context, duration: duration);
 }
 
 void _addOverlay({BuildContext? context, required WidgetBuilder builder}) {
+  if (rootNavigatorKey.currentContext == null) return;
   _removeOverlay();
   _overlayEntry = OverlayEntry(builder: builder);
   Overlay.of(
