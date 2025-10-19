@@ -803,18 +803,23 @@ class _RouteObserver extends NavigatorObserver {
   void didChangeTop(Route topRoute, Route? previousTopRoute) {
     super.didChangeTop(topRoute, previousTopRoute);
     if (topRoute.settings.name == _shellRouteName) {
-      final currentIndex = _shellNavigatorKey.currentState?.currentIndex;
-      if (currentIndex != null) {
-        switch (currentIndex) {
-          case 0:
-            // back to home page
-            ref.invalidate(apiGetAssetsInfoProvider);
-          case 1:
-            // back to me page
-            ref.invalidate(meProvider);
-          default:
-        }
+      final index = _shellNavigatorKey.currentState?.currentIndex;
+      if (index != null) {
+        Future(() => _refreshTabView(ref, index));
       }
+    }
+  }
+
+  void _refreshTabView(Ref ref, int index) {
+    logger.d('Router: back to tab $index');
+    switch (index) {
+      case 0:
+        // back to home page
+        Future(() => ref.invalidate(apiGetAssetsInfoProvider));
+      case 3:
+        // back to me page
+        Future(() => ref.invalidate(meProvider));
+      default:
     }
   }
 }
