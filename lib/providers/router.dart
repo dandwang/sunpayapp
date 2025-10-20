@@ -815,10 +815,10 @@ class _RouteObserver extends NavigatorObserver {
     switch (index) {
       case 0:
         // back to home page
-        Future(() => ref.invalidate(apiGetAssetsInfoProvider));
+        ref.invalidate(apiGetAssetsInfoProvider);
       case 3:
         // back to me page
-        Future(() => ref.invalidate(meProvider));
+        ref.invalidate(meProvider);
       default:
     }
   }
