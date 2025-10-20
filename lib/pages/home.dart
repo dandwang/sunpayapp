@@ -525,7 +525,7 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
           viewportFraction: 1,
           enableInfiniteScroll: scrollable,
           autoPlay: scrollable,
-          autoPlayInterval: interval ?? const Duration(seconds: 1),
+          autoPlayInterval: interval ?? const Duration(seconds: 2),
           onPageChanged: (index, _) {
             setState(() {
               activeIndex = index;
