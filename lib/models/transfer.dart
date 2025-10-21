@@ -2,6 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../common/regular_expressions.dart';
 import '../extensions/date_time.dart';
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -14,7 +15,16 @@ part 'transfer.g.dart';
 
 /// 转账用户
 class TransferUser {
-  TransferUser({required this.id, this.name, required this.isKyced});
+  TransferUser({
+    required this.id,
+    this.name,
+    required this.isKyced,
+    this.accountId,
+    this.currency,
+    this.mobileArea,
+    this.mobileNo,
+    this.bankName,
+  });
 
   factory TransferUser.from(Map object) {
     return TransferUser(
@@ -24,6 +34,27 @@ class TransferUser {
               ? (object['nickName'] ?? object['userName'])
               : '${object['lastName']}${object['firstName']}',
       isKyced: object['kyc'] == 1,
+      accountId: object['accountNo']
+    );
+  }
+
+  factory TransferUser.fromBank(Map object) {
+    return TransferUser(
+      id: object['account'],
+      name: object['accountName'],
+      isKyced: object['kycStatus'] == 1,
+      currency: object['accountCurrency']
+    );
+  }
+
+  factory TransferUser.fromWallet(Map object) {
+    return TransferUser(
+      id: object['accountId'],
+      name: object['accountName'],
+      isKyced: object['kycStatus'] == 'PARTIAL_KYC',
+      mobileArea: object['mobileArea'],
+      mobileNo: object['mobile'],
+      bankName: object['bankName']
     );
   }
 
@@ -38,6 +69,18 @@ class TransferUser {
   final String? name;
   final String id;
   final bool isKyced;
+
+  /// account id (9 digits)
+  final String? accountId;
+
+  /// support bakong bank only
+  final String? currency;
+
+  /// spec fields for bakong wallet
+  final String? mobileArea;
+  final String? mobileNo;
+  final String? bankName;
+  String get phone => '$mobileArea$mobileNo';
 }
 
 class TransferBank {
@@ -57,11 +100,23 @@ class TransferBank {
 }
 
 /// 转账信息
-enum TransferMode { sunpay, bakongBank, bakongWallet }
+enum TransferMode { 
+  lantonPay, 
+  bakongBank, 
+  bakongWallet;
+
+  String get bizType {
+    return switch(this) {
+      lantonPay => 'TRANSFER',
+      bakongBank => 'TRANSFER_BANK',
+      bakongWallet => 'TRANSFER_BAKONG_WALLET',
+    };
+  }
+}
 
 class TransferPreview {
   TransferPreview({
-    this.mode = TransferMode.sunpay,
+    this.mode = TransferMode.lantonPay,
     required this.user,
     required this.amount,
     required this.coin,
@@ -156,10 +211,10 @@ class TransferPaymentResult extends PaymentResult {
   List<OrderDetailItem> detailItems() {
     return switch (status) {
       PaymentStatus.failed => [
-        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.orderId, orderId, copyText: orderId),
       ],
       _ => [
-        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.orderId, orderId, copyText: orderId),
         if (!isBankong)
           OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
         OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),
@@ -188,7 +243,7 @@ class TransferPaymentResult extends PaymentResult {
   }
 
   @override
-  Widget buildHeader() {
+  Widget? buildHeader() {
     if (status == PaymentStatus.failed) {
       return Text(
         t.error.common.network,
@@ -206,7 +261,7 @@ class TransferPaymentResult extends PaymentResult {
             '-$amount',
             style: const TextStyle(
               fontSize: 34,
-              color: AppColors.primary,
+              color: AppColors.red,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -223,8 +278,8 @@ abstract class TransferCoin with _$TransferCoin {
 
   factory TransferCoin({
     required String currencyCode,
-    required String currencyId,
-    required int currencyType,
+    String? currencyId,
+    int? currencyType,
     int? feeType,
     String? feeValue,
     String? transferMax,
@@ -262,6 +317,22 @@ abstract class TransferCoin with _$TransferCoin {
       return outerFeeValue;
     }
     return (Decimal.parse(amount) * Decimal.parse(outerFeeValue!)).toString();
+  }
+
+  bool get allowInputDecimalPoint {
+    return switch (currencyCode) {
+      'KHR' => false,
+      _ => true,
+    };
+  }
+
+  RegExp get regExpForInput {
+    final m = switch (currencyCode) {
+      'USD' => 2,
+      'KHR' => 0,
+      _ => 8,
+    };
+    return regexDigitsLimitedDecimal(13, m);
   }
 }
 
@@ -363,7 +434,7 @@ class ScanToPayResult extends PaymentResult {
   }
 
   @override
-  Widget buildHeader() {
+  Widget? buildHeader() {
     if (status == PaymentStatus.failed) {
       return Text(
         t.error.common.network,
@@ -381,7 +452,7 @@ class ScanToPayResult extends PaymentResult {
             '-$amount',
             style: const TextStyle(
               fontSize: 34,
-              color: AppColors.primary,
+              color: AppColors.red,
               fontWeight: FontWeight.w600,
             ),
           ),

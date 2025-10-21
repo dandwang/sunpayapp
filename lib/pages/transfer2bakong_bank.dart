@@ -1,10 +1,10 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../common/regular_expressions.dart';
 import '../extensions/text_style.dart';
 import '../extensions/transfer_mixin.dart';
 import '../i18n/strings.g.dart';
@@ -13,6 +13,7 @@ import '../providers/apis.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
@@ -24,49 +25,58 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
 
   @override
   Widget build(BuildContext context) {
+    final child = SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 24),
+      child: Column(
+        children: [
+          buildHeader(
+            assetName: 'transfer_bakong.png',
+            title: t.transfer.toBakongBankHintText,
+          ),
+          const SizedBox(height: 10),
+          _SelectBank(),
+          const SizedBox(height: 20),
+          buildAccount(
+            title: t.transfer.bankAccount,
+            showAccountName: true,
+            mode: TransferMode.bakongBank,
+          ),
+          const SizedBox(height: 15),
+          buildAmount(mode: TransferMode.bakongBank),
+          buildRemark(isRequired: true),
+          // buildFavorite(),
+          const Divider(
+            indent: 15,
+            endIndent: 15,
+            color: AppColors.greyEE,
+            thickness: 0.5,
+          ),
+          buildSummary(mode: TransferMode.bakongBank),
+          const SizedBox(height: 20),
+          _SubmitButton(),
+        ],
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text(t.transfer.self),
       ),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 24),
-        child: Column(
-          children: [
-            buildHeader(
-              assetName: 'transfer_bakong.png',
-              title: t.transfer.toBakongBankHintText,
-            ),
-            const SizedBox(height: 10),
-            _SelectBank(),
-            const SizedBox(height: 20),
-            buildAccount(
-              title: t.transfer.bankAccount,
-              mode: TransferMode.bakongBank,
-            ),
-            const SizedBox(height: 15),
-            buildAmount(mode: TransferMode.bakongBank),
-            buildRemark(isRequired: true),
-            // buildFavorite(),
-            const Divider(
-              indent: 15,
-              endIndent: 15,
-              color: AppColors.greyEE,
-              thickness: 0.5,
-            ),
-            buildSummary(mode: TransferMode.bakongBank),
-            const SizedBox(height: 20),
-            _SubmitButton(),
-          ],
-        ),
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: child,
       ),
     );
   }
 }
 
 class _SelectBank extends ConsumerWidget {
-  onBankPick(WidgetRef ref) async {
+  Future<void> onBankPick(WidgetRef ref) async {
     final bank = await showAppSheet<TransferBank>(
       ref.context,
       isScrollControlled: false,
@@ -79,7 +89,7 @@ class _SelectBank extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(getBakongBanksProvider, (_, __) {});
+    ref.listen(getBakongBanksProvider, (_, _) {});
     final bank = ref.watch(transferSelectedBankProvider);
     return SelectorView(
       title: t.transfer.bankName,
@@ -91,7 +101,7 @@ class _SelectBank extends ConsumerWidget {
 }
 
 class _SubmitButton extends ConsumerWidget with TransferMixin {
-  onSubmit(
+  Future<void> onSubmit(
     WidgetRef ref,
     String amount,
     String coin,
@@ -99,6 +109,16 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     TransferBank bank,
   ) async {
     try {
+      final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
+      if (allCurrencies != null) {
+        final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+        final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
+        if (!hasMatch) {
+          ref.read(amountErrorProvider.notifier).set(t.transfer.amountPrecision(m: m));
+          return;
+        }
+      }
+
       ref.read(loadingProvider.notifier).set(true);
       final remainAmount = await ref.read(apiGetAmountRemainsProvider(bizType: 'TRANSFER_BANK', coin: coin).future);
       if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
@@ -121,8 +141,10 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
       );
       ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
     } catch (e) {
-      EasyLoading.showToast('$e');
-      ref.read(loadingProvider.notifier).set(false);
+      if (ref.context.mounted) {
+        showErrorToast(e);
+        ref.read(loadingProvider.notifier).set(false);
+      }
     }
   }
 
@@ -143,7 +165,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         onSubmit(
           ref,
           ref.read(amountProvider(null))!,
-          ref.read(bakongCoinProvider(null)).value!.currencyCode,
+          ref.read(selectedCoinProvider('TRANSFER_BANK')).value!.currencyCode,
           ref.read(accountProvider(null))!,
           bank!,
         );

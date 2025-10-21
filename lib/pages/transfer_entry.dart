@@ -31,8 +31,15 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
 
   @override
   Widget build(BuildContext context) {
-    final me = ref.watch(meProvider).valueOrNull;
-    final permissions = ref.watch(apiGetPermissionsProvider).valueOrNull;
+    final me = ref.watch(meProvider).value;
+    final permissions = ref.watch(apiGetPermissionsProvider).value;
+    bool showBakongWallet = switch (permissions) {
+      != null => switch(me) {
+        != null => permissions.kycPermissions[me.kycLevel].transferBakongWallet,
+        _ => false,
+      },
+      _ => false,
+    };
     return Scaffold(
       backgroundColor: AppColors.greyF5,
       appBar: AppBar(
@@ -43,7 +50,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
         spacing: 10,
         children: [
           _Tile(
-            assetName: 'transfer_sunpay.png',
+            assetName: 'transfer_lanton.png',
             title: t.transfer.appAccount,
             subtitle: t.transfer.toOthers,
             onTap: () async {
@@ -76,23 +83,24 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
               context.pushNamed(AppRoute.transfer2BakongBank.name);
             },
           ),
-          // _Tile(
-          //   assetName: 'transfer_bakong.png',
-          //   title: t.transfer.bakongWallet,
-          //   subtitle: t.transfer.toBakongWallet,
-          //   onTap: () async {
-          //     final isReady = checkIfUserPermissionReady(me, permissions);
-          //     if (!isReady) return;
-          //     final passed = await checkKycPermission(
-          //       context,
-          //       me!,
-          //       UserOperation.transferBakongWallet,
-          //       permissions!,
-          //     );
-          //     if (!passed) return;
-          //     context.pushNamed(AppRoute.transfer2BakongWallet.name);
-          //   },
-          // ),
+          if (showBakongWallet)
+            _Tile(
+              assetName: 'transfer_bakong.png',
+              title: t.transfer.bakongWallet,
+              subtitle: t.transfer.toBakongWallet,
+              onTap: () async {
+                final isReady = checkIfUserPermissionReady(me, permissions);
+                if (!isReady) return;
+                final passed = await checkKycPermission(
+                  context,
+                  me!,
+                  UserOperation.transferBakongWallet,
+                  permissions!,
+                );
+                if (!passed) return;
+                context.pushNamed(AppRoute.transfer2BakongWallet.name);
+              },
+            ),
         ],
       ),
     );

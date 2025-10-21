@@ -11,7 +11,6 @@ import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
-import '../utils/pay_crypto.dart';
 import '../widgets/buttons.dart';
 
 /// 转账确认
@@ -25,7 +24,10 @@ class TransferConfirmPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+      ),
+      backgroundColor: Colors.white,
       body: Column(
         spacing: 20,
         children: [
@@ -132,18 +134,18 @@ class _BottomView extends _Widget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    var safeName = data.user.name;
-    if (safeName != null && data.user.isKyced) {
-      if (safeName.length <= 2) {
-        safeName = safeName.replaceRange(1, safeName.length, '*');
-      } else {
-        final count = safeName.length - 2;
-        safeName = safeName.replaceRange(1, safeName.length - 1, '*' * count);
-      }
-    }
+    final accountName = data.user.name;
+    final bool isBakongWallet = data.mode == TransferMode.bakongWallet;
     return Column(
       spacing: 10,
       children: [
+        if (isBakongWallet)
+          Text(
+            'Bakong Wallet', 
+            style: textTheme.bodyMedium?.copyWith(
+              color: AppColors.grey8F,
+            ),
+          ),
         if (data.bank?.name != null)
           Text(
             data.bank!.name, 
@@ -151,9 +153,9 @@ class _BottomView extends _Widget {
               color: AppColors.grey8F,
             ),
           ),
-        if (safeName != null)
+        if (accountName != null)
           Text(
-            safeName, 
+            accountName, 
             style: const TextStyle().size(24).w500(),
           ),
         if (!data.user.isKyced)
@@ -180,13 +182,22 @@ class _BottomView extends _Widget {
               )
             ],
           ),
-        Text(
-          data.user.id, 
-          style: const TextStyle(
-            fontSize: 18,
-            color: AppColors.text
+        if (isBakongWallet)
+          Text(
+            '${data.user.mobileArea} ${data.user.mobileNo}', 
+            style: const TextStyle(
+              fontSize: 18,
+              color: AppColors.text
+            ),
+          )
+        else
+          Text(
+            data.user.id, 
+            style: const TextStyle(
+              fontSize: 18,
+              color: AppColors.text
+            ),
           ),
-        ),
       ],
     );
   }
@@ -196,19 +207,20 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   const _SubmitButton({ required this.data });
   final TransferPreview data;
 
-  onSubmit(WidgetRef ref) async {
+  void onSubmit(WidgetRef ref) async {
     switch (data.mode) {
-      case TransferMode.sunpay:
-        onSubmitSunpay(ref);
+      case TransferMode.lantonPay:
+        onSubmitLantonPay(ref);
         break;
       case TransferMode.bakongBank:
         onSumbitBakongBank(ref);
         break;
       default:
+        onSubmitBakongWallet(ref);
     }
   }
 
-  onSubmitSunpay(WidgetRef ref) async {
+  void onSubmitLantonPay(WidgetRef ref) async {
     try {
       final options = {
         'amount': data.amount,
@@ -239,25 +251,28 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               'payPassword': pinCode,
               'transferCode': order['transferCode']
             };
-            final cryptoObj = PayCrypto();
-            await ref.read(guardSafeProvider(cryptoObj).future);
-            order['clientSign'] = cryptoObj.sign(order['clientSign']);
+            final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+            order['clientSign'] = signature;
             await ref.read(payTransferOrderProvider(order).future);
             final result = await ref.read(getTransferOrderProvider(order['transferCode']).future);
             return result;
           } catch (e) {
-            showErrorToast(e);
+            if (ref.context.mounted) {
+              showErrorToast(e);
+            }
             return TransferPaymentResult.failed(orderId ?? data.user.id);
           }
         }
       );
     } catch (e) {
-      showErrorToast(e);
-      ref.read(loadingProvider.notifier).set(false);
+      if (ref.context.mounted) {
+        showErrorToast(e);
+        ref.read(loadingProvider.notifier).set(false);
+      }
     }
   }
 
-  onSumbitBakongBank(WidgetRef ref) async {
+  void onSumbitBakongBank(WidgetRef ref) async {
     try {
       final options = {
         'amount': data.amount,
@@ -292,21 +307,80 @@ class _SubmitButton extends ConsumerWidget with _Providers {
               'payPassword': pinCode,
               'bakongNo': order['bakongNo']
             };
-            final cryptoObj = PayCrypto();
-            await ref.read(guardSafeProvider(cryptoObj).future);
-            order['clientSign'] = cryptoObj.sign(order['clientSign']);
-            await ref.read(payTransfer2BakongBankOrderProvider(order).future);
+            final signContent = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+            order['clientSign'] = signContent;
+            await ref.read(payTransfer2BakongOrderProvider(order).future);
             final result = await ref.read(getTransferOrderProvider(order['bakongNo']).future);
             return result;
           } catch (e) {
-            showErrorToast(e);
+            if (ref.context.mounted) {
+              showErrorToast(e);
+            }
             return TransferPaymentResult.failed(orderId ?? data.user.id);
           }
         }
       );
     } catch (e) {
-      showErrorToast(e);
+      if (ref.context.mounted) {
+        showErrorToast(e);
+        ref.read(loadingProvider.notifier).set(false);
+      }
+    }
+  }
+
+  void onSubmitBakongWallet(WidgetRef ref) async {
+    try {
+      final options = {
+        'amount': data.amount,
+        'remark': data.remark,
+        'currency': data.coin,
+        'receiverMobileArea': data.user.mobileArea,
+        'receiverMobileNo': data.user.mobileNo,
+        'receiverAccountName': data.user.name,
+        'receiverAccountId': data.user.id,
+        'receiverAccountNo': data.user.phone,
+        'receiverUser': data.user.phone,
+        'receiverBankName': data.user.bankName,
+      };
+      ref.read(loadingProvider.notifier).set(true);
+      var order = await ref.read(createTransfer2BakongWalletOrderProvider(options).future);
       ref.read(loadingProvider.notifier).set(false);
+      final pinCode = await showPinCodeVerify(
+        ref,
+        contentView: TransferPinCodeContentView(data: data),
+      );
+      if (pinCode == null) {
+        return;
+      }
+      showPaymentProcess(
+        context: ref.context, 
+        accountId: data.user.name!, 
+        asyncPayment: () async {
+          String? orderId = order['bakongNo'];
+          try {
+            order = {
+              'clientSign': order['clientSign'],
+              'payPassword': pinCode,
+              'bakongNo': orderId
+            };
+            final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+            order['clientSign'] = signature;
+            await ref.read(payTransfer2BakongOrderProvider(order).future);
+            final result = await ref.read(getTransferOrderProvider(orderId!).future);
+            return result;
+          } catch (e) {
+            if (ref.context.mounted) {
+              showErrorToast(e);
+            }
+            return TransferPaymentResult.failed(orderId ?? data.user.id);
+          }
+        }
+      );
+    } catch (e) {
+      if (ref.context.mounted) {
+        showErrorToast(e);
+        ref.read(loadingProvider.notifier).set(false);
+      }
     }
   }
 
@@ -328,5 +402,5 @@ abstract class _Widget extends StatelessWidget {
 }
 
 mixin _Providers {
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.transferLoading);
+  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.confirmLoading);
 }
