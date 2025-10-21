@@ -1,16 +1,17 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../extensions/transfer_mixin.dart';
 import '../i18n/strings.g.dart';
 import '../models/transfer.dart';
-import '../providers/transfer.dart';
-import '../utils/routes.dart';
-import '../widgets/buttons.dart';
 import '../providers/apis.dart';
+import '../providers/transfer.dart';
+import '../utils/overlays.dart';
+import '../utils/routes.dart';
+import '../utils/regular_expressions.dart';
+import '../widgets/buttons.dart';
 
 
 class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
@@ -27,39 +28,44 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
 
   @override
   Widget build(BuildContext context) {
+    final child = SingleChildScrollView(
+      child: Column(
+        children: [
+          buildHeader(
+            assetName: 'transfer_lanton.png',
+            title: t.transfer.toOthersHintText,
+          ),
+          const SizedBox(height: 10),
+          buildAccount(title: t.transfer.account, account: account),
+          buildAmount(amount: amount, coin: coin),
+          buildRemark(),
+          buildSummary(
+            initAccount: account,
+            initAmount: amount,
+            initCoin: coin,
+          ),
+          const SizedBox(height: 50),
+          _SubmitButton(
+            initAccount: account,
+            initAmount: amount,
+            initCoin: coin,
+          ),
+        ],
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text(t.transfer.self),
       ),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            buildHeader(
-              assetName: 'transfer_sunpay.png', 
-              title: t.transfer.toOthersHintText,
-            ),
-            const SizedBox(height: 10,),
-            buildAccount(
-              title: t.transfer.account, 
-              account: account,
-            ),
-            buildAmount(amount: amount, coin: coin,),
-            buildRemark(),
-            buildSummary(
-              initAccount: account, 
-              initAmount: amount, 
-              initCoin: coin,
-            ),
-            const SizedBox(height: 50,),
-            _SubmitButton(
-              initAccount: account,
-              initAmount: amount,
-              initCoin: coin,
-            ),
-          ],
-        ),
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: child,
       ),
     );
   }
@@ -75,11 +81,21 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
   final String? initAmount;
   final String? initCoin;
 
-  onSubmitted(WidgetRef ref) async {
+  Future<void> onSubmitted(WidgetRef ref) async {
     try {
-      ref.read(loadingProvider.notifier).set(true);
-      final coin = ref.read(sunpayCoinProvider(initCoin)).value!.currencyCode;
+      final coin = ref.read(selectedCoinProvider('TRANSFER')).value!.currencyCode;
       final amount = ref.read(amountProvider(initAmount))!;
+      final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
+      if (allCurrencies != null) {
+        final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+        final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
+        if (!hasMatch) {
+          ref.read(amountErrorProvider.notifier).set(t.transfer.amountPrecision(m: m));
+          return;
+        }
+      }
+
+      ref.read(loadingProvider.notifier).set(true);
       final remainAmount = await ref.read(apiGetAmountRemainsProvider(bizType: 'TRANSFER', coin: coin).future);
       if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
         throw t.transfer.amountRemain(amount: '$remainAmount $coin');
@@ -94,8 +110,10 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
       );
       ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
     } catch (e) {
-      EasyLoading.showToast('$e');
-      ref.read(loadingProvider.notifier).set(false);
+      if (ref.context.mounted) {
+        showErrorToast(e);
+        ref.read(loadingProvider.notifier).set(false);
+      }
     }
   }
 

@@ -2,13 +2,13 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../common/regular_expressions.dart';
 import '../extensions/date_time.dart';
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
 import '../models/order.dart';
 import '../models/payment.dart';
 import '../utils/colors.dart';
+import '../utils/regular_expressions.dart';
 
 part 'transfer.freezed.dart';
 part 'transfer.g.dart';
@@ -101,13 +101,13 @@ class TransferBank {
 
 /// 转账信息
 enum TransferMode { 
-  lantonPay, 
+  sunpay, 
   bakongBank, 
   bakongWallet;
 
   String get bizType {
     return switch(this) {
-      lantonPay => 'TRANSFER',
+      sunpay => 'TRANSFER',
       bakongBank => 'TRANSFER_BANK',
       bakongWallet => 'TRANSFER_BAKONG_WALLET',
     };
@@ -116,7 +116,7 @@ enum TransferMode {
 
 class TransferPreview {
   TransferPreview({
-    this.mode = TransferMode.lantonPay,
+    this.mode = TransferMode.sunpay,
     required this.user,
     required this.amount,
     required this.coin,

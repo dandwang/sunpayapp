@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sunpay/utils/regular_expressions.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -17,7 +18,6 @@ import '../utils/colors.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
-import '../common/text_input_formatters.dart';
 import '../providers/apis.dart';
 
 mixin TransferMixin {
@@ -57,7 +57,7 @@ mixin TransferMixin {
     required String title,
     bool? showAccountName,
     String? account,
-    TransferMode mode = TransferMode.lantonPay,
+    TransferMode mode = TransferMode.sunpay,
   }) => _AccountInput(
     title: title,
     showAccountName: showAccountName,
@@ -68,7 +68,7 @@ mixin TransferMixin {
   Widget buildAmount({
     String? amount,
     String? coin,
-    TransferMode mode = TransferMode.lantonPay,
+    TransferMode mode = TransferMode.sunpay,
   }) => _AmountInput(initAmount: amount, initCoin: coin, mode: mode);
 
   Widget buildRemark({bool isRequired = false}) =>
@@ -77,7 +77,7 @@ mixin TransferMixin {
   Widget buildFavorite() => _AddToFavorite();
 
   Widget buildSummary({
-    TransferMode mode = TransferMode.lantonPay,
+    TransferMode mode = TransferMode.sunpay,
     String? initAmount,
     String? initCoin,
     String? initAccount,
@@ -122,7 +122,7 @@ class _AccountInput extends ConsumerStatefulWidget {
     required this.title,
     this.showAccountName,
     this.initValue,
-    this.mode = TransferMode.lantonPay,
+    this.mode = TransferMode.sunpay,
   });
   final String title;
   final bool? showAccountName;
@@ -163,7 +163,7 @@ class _AccountInputState extends ConsumerState<_AccountInput>
 
   Future<TransferUser?> fetchUser(String accountId) async {
     switch (widget.mode) {
-      case TransferMode.lantonPay:
+      case TransferMode.sunpay:
         return ref.read(checkTransferExistProvider(accountId).future);
       case TransferMode.bakongBank:
         if (ref.read(transferSelectedBankProvider)
@@ -230,11 +230,11 @@ class _AccountInputState extends ConsumerState<_AccountInput>
     final error = ref.watch(accountErrorProvider);
     final loading = ref.watch(accountLoadingProvider);
     final regExp = switch (widget.mode) {
-      TransferMode.lantonPay => RegExp(r'[a-zA-Z0-9]'),
+      TransferMode.sunpay => RegExp(r'[a-zA-Z0-9]'),
       _ => RegExp(r'[0-9]'),
     };
     final maxLength = switch (widget.mode) {
-      TransferMode.lantonPay => null,
+      TransferMode.sunpay => null,
       _ => 24,
     };
     return Stack(
@@ -257,7 +257,7 @@ class _AccountInputState extends ConsumerState<_AccountInput>
           onChanged: (text) {
             ref.read(accountErrorProvider.notifier).set('');
             ref.invalidate(accountProvider(widget.initValue));
-            if (widget.mode == TransferMode.lantonPay && text.length >= 9) {
+            if (widget.mode == TransferMode.sunpay && text.length >= 9) {
               onAccountFetch(text);
             }
             debugPrint('-------> ${kmMobileReg.hasMatch(text)}');
@@ -339,7 +339,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
 
   void onCoinPick(WidgetRef ref) async {
     final transferCoins = switch (widget.mode) {
-      TransferMode.lantonPay => ref.read(getTransferConfigProvider()).value!,
+      TransferMode.sunpay => ref.read(getTransferConfigProvider()).value!,
       _ => ref.read(getBakongTransferConfigProvider(widget.mode.bizType)).value!,
     };
     final coin = ref.read(coinProvider);
@@ -443,12 +443,12 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           final m = value
               .firstWhere((e) => e.currency == coin_.currencyCode)
               .displayDecimals;
-          inputFormatter = digitsLimitedDecimalTextInputFormatter(13, m);
+          inputFormatter = FilteringTextInputFormatter.allow(regexDigitsLimitedDecimal(13, m));
         }
         break;
       default:
     }
-    inputFormatter ??= digitsLimitedDecimalTextInputFormatter(13, 0);
+    inputFormatter ??= FilteringTextInputFormatter.allow(regexDigitsLimitedDecimal(13, 0));
 
     return TextInputView(
       controller: inputController,

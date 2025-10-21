@@ -8,8 +8,8 @@ import '../i18n/strings.g.dart';
 import '../models/transfer.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
+import '../utils/regular_expressions.dart';
 import '../widgets/buttons.dart';
-import '../common/regular_expressions.dart';
 import '../providers/apis.dart';
 import '../utils/overlays.dart';
 

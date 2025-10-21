@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../common/regular_expressions.dart';
 import '../extensions/text_style.dart';
 import '../extensions/transfer_mixin.dart';
 import '../i18n/strings.g.dart';
@@ -16,6 +15,7 @@ import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
+import '../utils/regular_expressions.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';

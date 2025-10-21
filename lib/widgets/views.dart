@@ -122,6 +122,7 @@ class TextInputView extends StatelessWidget {
     this.textInputAction,
     this.maxLength,
     this.inputFormatters,
+    this.focusNode,
     this.onChanged,
   });
 
@@ -147,6 +148,7 @@ class TextInputView extends StatelessWidget {
   final TextInputType? keyboardType;
   final int? maxLength;
   final List<TextInputFormatter>? inputFormatters;
+  final FocusNode? focusNode;
 
   /// Callbacks
   final ValueChanged<String>? onChanged;
@@ -172,6 +174,7 @@ class TextInputView extends StatelessWidget {
           if (leading != null) leading!,
           Expanded(
             child: CupertinoTextField(
+              focusNode: focusNode,
               controller: controller,
               readOnly: readOnly,
               obscureText: obscureText,

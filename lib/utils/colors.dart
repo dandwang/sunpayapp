@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const primary = Color(0xFFEB5E1B);
+  static const primary = Color(0xFF8DC666);
+  static const lightPrimary = Color(0xFFF2F8ED);
   static const text = Colors.black;
   static const text2 = Color(0xFF797979);
   static const hintText = Color(0xFFC5C5C5);
@@ -9,8 +10,10 @@ class AppColors {
   static const background2 = Color(0xFFF0F0F0);
   static const backgroundInputReadOnly = Color(0xFFD5D5D5);
   static const backgroundInput = Color(0xFFE5E5E5);
+  static const dashline = Color(0xFFEEEEEE);
   static const divider = Color(0xFFDEDEDE);
   static const grey21 = Color(0xFF212121);
+  static const grey77 = Color(0xFF777777);
   static const grey8F = Color(0xFF8F8F8F);
   static const greyA3 = Color(0xFFA3A3A3);
   static const greyBB = Color(0xFFBBBBBB);
@@ -23,4 +26,5 @@ class AppColors {
   static const orange = Color(0xFFF37337);
   static const red = Color(0xFFE21A1A);
   static const blue = Color(0xFF005EFF);
+  static const green = Color(0xFF2BA588);
 }

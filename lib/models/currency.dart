@@ -13,6 +13,7 @@ abstract class Currency with _$Currency {
     required String currency,
     required String liveRate,
     String? pic,
+    required int displayDecimals,
   }) = _Currency;
 
   factory Currency.fromJson(Map<String, dynamic> json) => _$CurrencyFromJson(json);
