@@ -50,7 +50,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
         spacing: 10,
         children: [
           _Tile(
-            assetName: 'transfer_lanton.png',
+            assetName: 'transfer_sunpay.png',
             title: t.transfer.appAccount,
             subtitle: t.transfer.toOthers,
             onTap: () async {

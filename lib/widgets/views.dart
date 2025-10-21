@@ -166,10 +166,11 @@ class TextInputView extends StatelessWidget {
         border: errorText != null ? Border.all(color: Colors.red) : null,
       ),
       padding: EdgeInsets.only(
-        left: leading != null ? 0 : 12,
+        left: 10,
         right: trailing != null ? 0 : 12,
       ),
       child: Row(
+        spacing: 5,
         children: [
           if (leading != null) leading!,
           Expanded(

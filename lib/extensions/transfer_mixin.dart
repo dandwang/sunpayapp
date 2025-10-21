@@ -224,7 +224,7 @@ class _AccountInputState extends ConsumerState<_AccountInput>
       });
     }
     final leading = switch (widget.mode) {
-      TransferMode.bakongWallet => const Text('  855'),
+      TransferMode.bakongWallet => const Text('855'),
       _ => null,
     };
     final error = ref.watch(accountErrorProvider);
