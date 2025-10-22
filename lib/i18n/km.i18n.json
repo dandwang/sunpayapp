@@ -11,6 +11,7 @@
   },
   "bill": {
     "amount": "ចំនួនប្រាក់",
+    "bakongHash": "Bakong Hash",
     "bizNo": "លេខប្រតិបត្តិការ",
     "bizType": "ប្រភេទសេវាកម្ម",
     "completedDate": "ពេលវេលាបញ្ចប់",

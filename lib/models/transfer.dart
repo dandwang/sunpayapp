@@ -155,6 +155,7 @@ class TransferPaymentResult extends PaymentResult {
     this.dateTime,
     this.stateType,
     this.state,
+    this.bakongHash,
   }) : super(type: PaymentType.transfer);
 
   factory TransferPaymentResult.from(Map object) {
@@ -178,6 +179,7 @@ class TransferPaymentResult extends PaymentResult {
       stateType: object['type'],
       state: object['status'],
       status: PaymentStatus.succeed,
+      bakongHash: object['bakongHash']
     );
   }
 
@@ -198,6 +200,7 @@ class TransferPaymentResult extends PaymentResult {
   final DateTime? dateTime;
   final String? stateType;
   final String? state;
+  final String? bakongHash;
   String? get stateText {
     if (state == null || stateType == null) {
       return null;
@@ -215,6 +218,8 @@ class TransferPaymentResult extends PaymentResult {
       ],
       _ => [
         OrderDetailItem(t.transfer.orderId, orderId, copyText: orderId),
+        if (bakongHash != null)
+          OrderDetailItem(t.bill.bakongHash, bakongHash!, copyText: bakongHash),
         if (!isBankong)
           OrderDetailItem(t.transfer.paidAccount, payUser ?? '--'),
         OrderDetailItem(t.transfer.receiveAccount, receiveUser ?? '--'),

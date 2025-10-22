@@ -345,6 +345,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         status,
         bizNo,
         txNo,
+        if (bakongHash != null)
+          OrderDetailItem(t.bill.bakongHash, bakongHash!, copyText: bakongHash),
         OrderDetailItem(t.bill.paymentSymbol, symbol),
         OrderDetailItem(t.bill.paymentAmount, amount),
         if (bizType == BizType.transferOut)

@@ -11,6 +11,7 @@
   },
   "bill": {
     "amount": "金额",
+    "bakongHash": "Bakong Hash",
     "bizNo": "业务单号",
     "bizType": "业务类型",
     "completedDate": "完成时间",
