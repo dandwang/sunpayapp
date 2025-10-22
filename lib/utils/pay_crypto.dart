@@ -67,6 +67,7 @@ class PayCrypto {
   void reset() {
     _ec = getP256();
     _keyPair1 = KeyPair(privateKey: _ec.generatePrivateKey());
+    _keyPair2 = null;
   }
 
   /// Verify
