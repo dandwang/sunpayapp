@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
@@ -18,6 +20,7 @@ import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../widgets/overlays.dart';
 import '../widgets/saved_to_album.dart';
+import '../models/order.dart';
 
 class PaymentResultPage extends StatelessWidget {
   const PaymentResultPage({super.key, required this.data});
@@ -136,14 +139,11 @@ class _DetailView extends ConsumerWidget {
     if (tiles != null) {
       return Column(children: tiles);
     }
-    final items = data.detailItems()!;
+    final items = data.detailItems();
     return Column(
-      children: List.generate(items.length, (index) {
-        final labelValue = items[index];
-        return _Tile(
-          title: labelValue.leftText,
-          subtitle: labelValue.rightText,
-        );
+      children: List.generate(items?.length ?? 0, (index) {
+        final labelValue = items![index];
+        return _Tile(data: labelValue,);
       }),
     );
   }
@@ -205,31 +205,55 @@ class _ExtraButtons extends StatelessWidget {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({required this.title, required this.subtitle});
-  final String title;
-  final String subtitle;
+  const _Tile({required this.data});
+  final OrderDetailItem data;
 
   @override
   Widget build(BuildContext context) {
     final textStyle = Theme.of(context).textTheme.bodyMedium;
-    return ConstrainedBox(
+    final copyIcon = switch (data.copyText) {
+      != null => SvgPicture.asset(
+        'assets/copy_to_clipboard.svg',
+        colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+      ),
+      _ => const SizedBox(),
+    };
+    Widget contentView = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 35),
       child: Row(
         spacing: 10,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: textStyle?.copyWith(color: AppColors.grey8F)),
+          Text(data.leftText, style: textStyle?.copyWith(color: AppColors.grey8F)),
           Flexible(
-            child: Text(
-              subtitle,
-              style: textStyle,
-              maxLines: null,
-              textAlign: TextAlign.right,
-            ),
+            child: Row(
+              spacing: 5,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  data.rightText,
+                  style: textStyle,
+                  maxLines: null,
+                  textAlign: TextAlign.right,
+                ),
+                copyIcon,
+              ],
+            )
           ),
         ],
       ),
     );
+    if (data.copyText != null) {
+      contentView = GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          Clipboard.setData(ClipboardData(text: data.copyText!));
+          showToast(t.system.copiedToClipboard);
+        },
+        child: contentView,
+      );
+    }
+    return contentView;
   }
 }
 

@@ -32,7 +32,7 @@ class Transfer2SunpayPage extends StatelessWidget with TransferMixin {
       child: Column(
         children: [
           buildHeader(
-            assetName: 'transfer_lanton.png',
+            assetName: 'transfer_sunpay.png',
             title: t.transfer.toOthersHintText,
           ),
           const SizedBox(height: 10),

@@ -250,14 +250,19 @@ class ExchangePaymentResult extends PaymentResult {
   final int? state;
 
   @override
-  List<OrderDetailItem> detailItems() => [
-    OrderDetailItem(t.exchange.orderId, orderId),
-    OrderDetailItem(t.exchange.transactionDate, dateTime?.formatted(week: false) ?? ''),
-    OrderDetailItem(t.exchange.taskId, billNo!),
-    OrderDetailItem(t.exchange.receivedAmount, '$inAmount $inCoin'),
-    OrderDetailItem(t.exchange.transferAmount, '$outAmount $outCoin'),
-    OrderDetailItem(t.exchange.rate, rate!),
-  ];
+  List<OrderDetailItem> detailItems() {
+    if (status == PaymentStatus.failed) {
+      return [OrderDetailItem(t.exchange.orderId, orderId, copyText: orderId)];
+    }
+    return [
+      OrderDetailItem(t.exchange.orderId, orderId, copyText: orderId),
+      OrderDetailItem(t.exchange.transactionDate, dateTime?.formatted(week: false) ?? ''),
+      OrderDetailItem(t.exchange.taskId, billNo!, copyText: billNo),
+      OrderDetailItem(t.exchange.receivedAmount, '$inAmount $inCoin'),
+      OrderDetailItem(t.exchange.transferAmount, '$outAmount $outCoin'),
+      OrderDetailItem(t.exchange.rate, rate!),
+    ];
+  }
 
   @override
   Widget buildHeader() {
