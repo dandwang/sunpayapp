@@ -24,6 +24,7 @@
   },
   "bill": {
     "amount": "Amount",
+    "bakongHash": "Bakong Hash",
     "bizNo": "Business Order Number",
     "bizType": "Business Type",
     "completedDate": "Completion Time",
