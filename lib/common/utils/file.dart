@@ -38,9 +38,11 @@ Future<File> saveWidgeteToFile(
   final controller = ScreenshotController();
 
   /// Use the given context, or logo will be blurred
+  final mediaWidth = MediaQuery.of(context).size.width;
   final pngImageData = await controller.captureFromWidget(
     widget,
     context: context,
+    targetSize: Size(mediaWidth, 800)
   );
   final file = await savePngImageDataToFile(pngImageData, fileBaseName);
   if (saveToAlbum) {
