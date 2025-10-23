@@ -1,8 +1,18 @@
 import '../common/extensions/string.dart';
 
 extension StringExtension on String {
-  String get desensitizedPhoneNumber {
-    return desensitized(2, 4);
+
+  String get desensitizedPhoneNumber => desensitized(2, 4);
+  String get desensitizedThunesPersonName => desensitized(1, 0);
+  String get desensitizedThunesIdCardNumber => desensitized(4, 4);
+  String get desensitizedThunesCreditCardNumber => desensitized(4, 4);
+  String get desensitizedTxHash => desensitized(2, 6);
+
+  DateTime extractBirthday() {
+    final year = int.parse(substring(6, 10));
+    final month = int.parse(substring(10, 12));
+    final day = int.parse(substring(12, 14));
+    return DateTime(year, month, day);
   }
 
   bool canBeInput(RegExp? regExp) {
