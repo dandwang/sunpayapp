@@ -7,15 +7,16 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../common/text_input_formatters.dart';
+import '../common/widgets/inputs.dart';
 import '../i18n/strings.g.dart';
-import '../models/thunes.dart';
+import '../models/thunes/client.dart';
+import '../models/thunes/fields.dart';
 import '../providers/apis.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
-import '../widgets/inputs.dart';
 import '../widgets/scaffold.dart';
 
 const _hintTextColor = Color(0xFFCCE4CC);
@@ -52,8 +53,12 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
   @override
   Widget build(BuildContext context) {
     final balance = ref.watch(thunesBalanceProvider).value;
-    final currencyConfig = ref.watch(thunesCurrencyConfigProvider).value;
-    final withdrawConfig = ref.watch(thunesWithdrawConfigProvider).value;
+    final currencyConfig = ref
+        .watch(thunesSelectedCurrencyConfigProvider)
+        .value;
+    final withdrawConfig = ref
+        .watch(thunesSelectedWithdrawConfigProvider)
+        .value;
     final rate = ref.watch(thunesRateProvider).value;
     final fee = ref.watch(thunesFeeProvider).value;
     final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
@@ -62,6 +67,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
         currencyConfig != null &&
         rate != null &&
         fee != null &&
+        withdrawAmount != null &&
         withdrawAmount.isNotEmpty;
     return AppScaffold(
       appBar: AppBar(
@@ -98,12 +104,14 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                 ),
                 child: Row(
                   children: [
-                    Image.asset('assets/flag_cn.png'),
                     Expanded(
-                      child: AppTextInput(
+                      child: TextFieldInput(
                         inputProvider: thunesWithdrawAmountProvider,
                         inputFormatters: [
-                          digitsLimitedDecimalTextInputFormatter(10, withdrawConfig?.importScale ?? 2),
+                          digitsLimitedDecimalTextInputFormatter(
+                            10,
+                            withdrawConfig?.importScale ?? 2,
+                          ),
                         ],
                         style: const TextStyle(
                           fontSize: 38,
@@ -112,8 +120,8 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                         hintText: t.finance.inputAmount,
                         hintStyle: const TextStyle(color: _hintTextColor),
                         autovalidateMode: AutovalidateMode.onUserInteraction,
-                        validator:
-                            (value) => _amountValidator(value, withdrawConfig),
+                        validator: (value) =>
+                            _amountValidator(value, withdrawConfig),
                       ),
                     ),
                     const DottedLine(
@@ -125,7 +133,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      ref.watch(thunesSelectedCurrencyCodeProvider),
+                      ref.watch(thunesSelectedCurrencyCodeProvider)!,
                       style: const TextStyle(
                         fontSize: 34,
                         fontWeight: FontWeight.bold,
@@ -281,46 +289,51 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
         width: double.infinity,
         child: ActionButton(
           text: t.thunes.confirmToTransfer,
-          onPressed:
-              enabled
-                  ? () async {
-                    final creditInfo = ref.read(thunesCreditInfoProvider);
-                    final payeeInfo = ref.read(thunesPayeeInfoProvider);
-                    final payerInfo = ref.read(thunesPayerInfoProvider);
-                    try {
-                      showLoading();
-                      final withdraw = await ref.read(
-                        thunesWithdrawConfigProvider.future,
-                      );
-                      if (withdraw == null) return;
-                      final order = await ref.read(
-                        apiThunesCreateOrderProvider(
-                          creditInfo: creditInfo,
-                          payerInfo: payerInfo,
-                          receiverInfo: payeeInfo,
-                          calculateRate: rate.calculateRate,
-                          detailConfigCode: withdraw.detailConfigCode,
-                          payAmount: fee.payAmount,
-                          feeAmount: fee.feeAmount,
-                          withdrawAmount: withdrawAmount,
-                          withdrawCountryCode: withdraw.countryCode,
-                          withdrawCountryName: withdraw.countryName,
-                          withdrawCurrencyCode: withdraw.currencyCode,
-                          withdrawWayId: withdraw.withdrawWayId,
-                          withdrawWayName: withdraw.withdrawWayName,
-                        ).future,
-                      );
-                      context.pushNamed(
-                        AppRoute.thunesPayment.name,
-                        extra: order,
-                      );
-                    } catch (e) {
-                      showErrorToast(e);
-                    } finally {
-                      hideLoading();
-                    }
+          onPressed: enabled
+              ? () async {
+                  final creditInfo = ref.read(
+                    thunesEditingFieldInfoProvider(ThunesFieldType.credit),
+                  );
+                  final beneficiaryInfo = ref.read(
+                    thunesEditingFieldInfoProvider(ThunesFieldType.beneficiary),
+                  );
+                  final senderInfo = ref.read(
+                    thunesEditingFieldInfoProvider(ThunesFieldType.sender),
+                  );
+                  try {
+                    showLoading();
+                    final withdraw = await ref.read(
+                      thunesSelectedWithdrawConfigProvider.future,
+                    );
+                    if (withdraw == null) return;
+                    final order = await ref.read(
+                      apiThunesCreateOrderProvider(
+                        creditInfo: creditInfo,
+                        senderInfo: senderInfo,
+                        beneficiaryInfo: beneficiaryInfo,
+                        calculateRate: rate.calculateRate,
+                        detailConfigCode: withdraw.detailConfigCode,
+                        payAmount: fee.payAmount,
+                        feeAmount: fee.feeAmount,
+                        withdrawAmount: withdrawAmount,
+                        withdrawCountryCode: withdraw.countryCode,
+                        withdrawCountryName: withdraw.countryName,
+                        withdrawCurrencyCode: withdraw.currencyCode,
+                        withdrawWayId: withdraw.withdrawWayId,
+                        withdrawWayName: withdraw.withdrawWayName,
+                      ).future,
+                    );
+                    context.pushNamed(
+                      AppRoute.thunesPayment.name,
+                      extra: order,
+                    );
+                  } catch (e) {
+                    showErrorToast(e);
+                  } finally {
+                    hideLoading();
                   }
-                  : null,
+                }
+              : null,
         ),
       ),
     );

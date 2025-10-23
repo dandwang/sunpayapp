@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/common/extensions/iterable.dart';
 
+import '../common/extensions/iterable.dart';
 import '../i18n/strings.g.dart';
 import '../providers/locale.dart';
 import '../utils/colors.dart';

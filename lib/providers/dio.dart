@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:lanton/providers/utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/apis.dart';
 import '../providers/locale.dart';
-import '../providers/me.dart';
 import '../utils/logger.dart';
 import 'access_token.dart';
 
@@ -62,8 +62,8 @@ Dio dio(Ref ref) {
           final reason = error.requestOptions.headers[_accessTokenKey] != null
               ? t.user.tokenExpired
               : null;
-          ref.read(meProvider.notifier).logout(reason: reason);
           handler.reject(DioException(requestOptions: error.requestOptions));
+          ref.read(utilsProvider.notifier).logout(reason: reason);
         } else {
           /// Always showing network error
           handler.reject(

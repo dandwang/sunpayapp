@@ -61,7 +61,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           color: AppColors.primary,
           onRefresh: () async {
             ref
-              ..invalidate(meProvider)
+              ..read(meProvider.notifier).reload()
               ..invalidate(apiGetAssetsInfoProvider)
               ..invalidate(apiGetPermissionsProvider)
               ..invalidate(apiGetHomeAdvertisementsProvider);
@@ -400,7 +400,7 @@ class _MainButtons extends ConsumerWidget {
           permissions!,
         );
         if (!passed) return;
-        context.pushNamed(AppRoute.thunes.name);
+        context.pushNamed(AppRoute.thunesEntry.name);
       },
     );
     final rechargeButton = _GridButton(

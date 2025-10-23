@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
-import '../models/thunes.dart';
+import '../models/thunes/client.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
 import '../utils/colors.dart';
@@ -40,7 +40,7 @@ class _CountryPickerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title:  Text(t.thunes.selectNationality),
+        title:  Text(t.thunes.selectCountry),
         automaticallyImplyLeading: false,
         forceMaterialTransparency: false,
         surfaceTintColor: Colors.white,

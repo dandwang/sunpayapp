@@ -318,38 +318,67 @@ class BillListView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final asyncPagination = ref.watch(_provider).unwrapPrevious();
-    return switch (asyncPagination) {
-      AsyncLoading() => const LoadingView(),
-      AsyncData(value: final pagination) =>
-        pagination.items.isEmpty
-            ? RefreshIndicator(
-                color: AppColors.primary,
-                onRefresh: () => ref.refresh(_provider.future),
-                child: Stack(children: [ListView(), const BlankView()]),
-              )
-            : _listView(ref, pagination),
-      AsyncError(:final error) => ErrorView(
-        error: error.errorMessage ?? t.error.common.network,
-        onPressed: () => ref.invalidate(_provider),
-      ),
-    };
+    final provider = billPaginationProvider(asset?.symbol);
+    final asyncPagination = ref.watch(provider);
+    return PaginationView<Bill, DailyBills>(
+      modelsToItems: makeDailyBillsList,
+      asyncPagination: asyncPagination,
+      itemBuilder: (context, item) => DailyBillsTile(item),
+      separatorBuilder: (context, index) => const SizedBox(height: 16),
+      onRefresh: () => ref.refresh(provider.future),
+      onLoadMore: () => ref.read(provider.notifier).loadMore(),
+      onReload: () => ref.invalidate(provider, asReload: true),
+    );
   }
+}
 
-  BillPaginationProvider get _provider => billPaginationProvider(asset?.symbol);
+class PaginationView<Model, Item> extends StatelessWidget {
+  final List<Item> Function(List<Model>) modelsToItems;
+  final AsyncValue<Pagination<Model>> asyncPagination;
+  final Widget Function(BuildContext, Item) itemBuilder;
+  final Widget Function(BuildContext, int) separatorBuilder;
+  final Future<void> Function() onRefresh;
+  final Future<void> Function() onLoadMore;
+  final void Function() onReload;
+  const PaginationView({
+    super.key,
+    required this.modelsToItems,
+    required this.asyncPagination,
+    required this.itemBuilder,
+    required this.separatorBuilder,
+    required this.onRefresh,
+    required this.onLoadMore,
+    required this.onReload,
+  });
 
-  Widget _listView(WidgetRef ref, Pagination<Bill> pagination) {
-    final dailyBills = makeDailyBillsList(pagination.items);
+  @override
+  Widget build(BuildContext context) => switch (asyncPagination) {
+    AsyncLoading() => const LoadingView(),
+    AsyncData(value: final pagination) =>
+      pagination.items.isEmpty
+          ? RefreshIndicator(
+              color: AppColors.primary,
+              onRefresh: onRefresh,
+              child: Stack(children: [ListView(), const BlankView()]),
+            )
+          : _listView(pagination),
+    AsyncError(:final error) => ErrorView(
+      error: error.errorMessage ?? t.error.common.network,
+      onPressed: onReload,
+    ),
+  };
+
+  Widget _listView(Pagination<Model> pagination) {
+    final items = modelsToItems(pagination.items);
     return LoadMoreListView.separated(
-      itemBuilder: (BuildContext context, int index) =>
-          DailyBillsTile(dailyBills[index]),
-      separatorBuilder: (BuildContext context, int index) =>
-          const SizedBox(height: 16),
-      itemCount: dailyBills.length,
+      itemBuilder: (context, index) => itemBuilder(context, items[index]),
+      separatorBuilder: separatorBuilder,
+      itemCount: items.length,
       hasMoreItem: pagination.hasMoreItems,
       loadMoreWidget: const LoadMoreTile(),
-      onLoadMore: () => ref.read(_provider.notifier).loadMore(),
-      onRefresh: () => ref.refresh(_provider.future),
+      onLoadMore: onLoadMore,
+      onRefresh: onRefresh,
+      refreshBackgroundColor: AppColors.primary,
     );
   }
 }

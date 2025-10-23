@@ -4,7 +4,7 @@ import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
 import '../models/order.dart';
 import '../utils/colors.dart';
-import 'thunes.dart';
+import '../models/thunes/client.dart';
 
 enum PaymentStatus { processing, succeed, failed }
 

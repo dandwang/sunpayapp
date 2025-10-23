@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/app_info.dart';
-import '../providers/me.dart';
+import '../providers/utils.dart';
 import '../widgets/buttons.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -28,7 +28,7 @@ class SettingsPage extends ConsumerWidget {
               ActionButton(
                 text: t.user.logout,
                 onPressed: () {
-                  ref.read(meProvider.notifier).logout();
+                  ref.read(utilsProvider.notifier).askToLogout();
                 },
               ),
             ],

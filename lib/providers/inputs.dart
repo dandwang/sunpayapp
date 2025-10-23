@@ -29,10 +29,16 @@ enum TextInputClan {
   changePinCode,
   wwps,
   wwpsAmount,
-  thunesPayeeFirstName,
-  thunesPayeeLastName,
-  thunesPayeeCreditCardNumber,
-  thunesPayeeIdCardNumber,
+
+  thunesBeneficiaryFirstName,
+  thunesBeneficiaryLastName,
+  thunesBeneficiaryIdNumber,
+
+  thunesCreditBankAccountNumber,
+  thunesCreditCardNumber,
+  thunesCreditPhoneNumber,
+  thunesCreditEmail,
+
   thunesPayerFirstName,
   thunesPayerLastName,
   thunesPayerCity,
@@ -44,10 +50,16 @@ enum TextInputClan {
 
 enum TextResetClan {
   huioneTransferAmount,
-  thunesPayeeFirstName,
-  thunesPayeeLastName,
-  thunesPayeeIdCardNumber,
-  thunesPayeeCreditCardNumber,
+
+  thunesBeneficiaryFirstName,
+  thunesBeneficiaryLastName,
+  thunesBeneficiaryIdNumber,
+
+  thunesCreditBankAccountNumber,
+  thunesCreditCardNumber,
+  thunesCreditPhoneNumber,
+  thunesCreditEmail,
+
   thunesPayerFirstName,
   thunesPayerLastName,
   thunesPayerIdCardNumber,

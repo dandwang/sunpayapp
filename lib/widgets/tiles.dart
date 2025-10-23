@@ -3,22 +3,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/extensions/date_time.dart';
-import 'package:lanton/providers/apis.dart';
-import 'package:lanton/providers/batch_transfer.dart';
-import 'package:lanton/utils/overlays.dart';
 
 import '../common/extensions/iterable.dart';
+import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
-import '../models/thunes.dart';
+import '../models/thunes/client.dart';
+import '../models/thunes/fields.dart';
+import '../models/thunes/triple.dart';
 import '../pages/pin_code_verify.dart';
+import '../providers/apis.dart';
+import '../providers/batch_transfer.dart';
 import '../providers/paginations.dart';
 import '../providers/thunes.dart';
 import '../utils/coins.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import 'buttons.dart';
@@ -76,7 +78,7 @@ class DailyBillsTile extends ConsumerWidget {
       leading: bill.titleImage(),
       title: Text(bill.title),
       subtitle: Text(bill.translatedStatus(ref.context.t)),
-      trailing: bill.bizType == BizType.exchangeSub
+      trailing: bill.bizType.id == BizType.exchangeSub
           ? Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -102,10 +104,12 @@ class DailyBillsTile extends ConsumerWidget {
               weight: AppFontWeight.semiBold,
             ),
       onTap: () async {
-        if (bill.subType == BizType.batchTransfer.id) {
+        if (bill.subType == BizType.batchTransfer) {
           try {
             showLoading();
-            final detail = await ref.read(getBatchTransferDetailProvider(bill.orderId).future);
+            final detail = await ref.read(
+              getBatchTransferDetailProvider(bill.orderId).future,
+            );
             bill = detail.billData!;
           } catch (e) {
             return showErrorToast(e);
@@ -219,22 +223,22 @@ class ThunesContactTile extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: InkWell(
         onTap: () {
-          ref
-            // reset fields
-            ..read(
-              thunesPayeeCreditCardNumberResetProvider.notifier,
-            ).set(contact.creditCardNumber)
-            ..read(
-              thunesPayeeFirstNameResetProvider.notifier,
-            ).set(contact.firstName)
-            ..read(
-              thunesPayeeLastNameResetProvider.notifier,
-            ).set(contact.lastName)
-            ..read(
-              thunesPayeeIdCardNumberResetProvider.notifier,
-            ).set(contact.idCardNumber)
-            // set selected payee
-            ..read(thunesSelectedPayeeProvider.notifier).set(contact);
+          // autofill beneficiary and credit fields
+          final beneficiary = ThunesBeneficiary.fromString(
+            contact.receiverInfo,
+          );
+          final credit = ThunesCredit.fromString(contact.creditInfo);
+          ref.read(thunesUtilsProvider.notifier)
+            ..setAllFields(
+              ThunesFieldType.beneficiary,
+              beneficiary.toJson(),
+            )
+            ..setAllFields(
+              ThunesFieldType.credit,
+              credit.toJson(),
+            );
+          // set selected contact
+          ref.read(thunesSelectedContactProvider.notifier).set(contact);
           Navigator.of(context).pop();
         },
         child: Column(
@@ -248,8 +252,8 @@ class ThunesContactTile extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(contact.desensitizedFullName),
-                      Text(contact.desensitizedAccount),
+                      Text(contact.beneficiaryFullName),
+                      Text(contact.creditAccount),
                     ],
                   ),
                 ),
@@ -260,7 +264,7 @@ class ThunesContactTile extends ConsumerWidget {
                       onTap: () async {
                         final confirmed = await showAppDialog(
                           titleText: t.common.tips,
-                          contentText: '是否确认删除${contact.fullName}',
+                          contentText: t.common.confirmToDelete,
                         );
                         if (confirmed ?? false) {
                           try {
@@ -280,10 +284,6 @@ class ThunesContactTile extends ConsumerWidget {
                       },
                       child: Image.asset('assets/thunes_trash.png'),
                     ),
-                    // InkWell(
-                    //   onTap: () {},
-                    //   child: Image.asset('assets/thunes_edit.png'),
-                    // ),
                   ],
                 ),
               ],
@@ -327,10 +327,12 @@ class ThunesOrderTile extends ConsumerWidget {
                       Row(
                         spacing: 8,
                         children: [
-                          Text(order.withdrawWayName),
-                          Text(
-                            order.payeeFullName,
-                            style: const TextStyle(color: AppColors.grey77),
+                          Expanded(child: Text(order.withdrawWayName)),
+                          Expanded(
+                            child: Text(
+                              order.beneficiary.fullName,
+                              style: const TextStyle(color: AppColors.grey77),
+                            ),
                           ),
                         ],
                       ),
@@ -358,7 +360,7 @@ class ThunesOrderTile extends ConsumerWidget {
                   style: const TextStyle(color: AppColors.greyBB),
                 ),
                 Text(
-                  order.statusStr,
+                  order.localizedStatusText,
                   style: TextStyle(color: order.statusColor),
                 ),
               ],

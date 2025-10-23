@@ -16,7 +16,7 @@ import '../models/order.dart';
 import '../models/paginations.dart';
 import '../models/payee.dart';
 import '../models/qrcode.dart';
-import '../models/thunes.dart';
+import '../models/thunes/client.dart';
 import '../models/user.dart';
 import '../pages/country_picker.dart';
 import '../providers/access_token.dart';
@@ -206,15 +206,17 @@ Future<String> apiGetBalance(Ref ref, String coin) async {
 @riverpod
 Future<String> apiGenerateReceiveQrcode(
   Ref ref, {
-  required ReceiveQrcode receiveQrcode,
+  required ReceiveQrcodeType receiveQrcode,
   String? amount,
   String? symbol,
+  bool? forDownload,
 }) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
     '/user/createQr',
     data: {
       'codeType': receiveQrcode.type,
+      if (forDownload != null) 'download': forDownload,
       if (amount != null) 'amount': amount,
       if (symbol != null) 'currency': symbol,
     },
@@ -605,8 +607,8 @@ Future<void> apiThunesUpdateTemplate(
   Ref ref, {
   String? id,
   required Map creditInfo,
-  required Map receiverInfo,
-  required Map payerInfo,
+  required Map beneficiaryInfo,
+  required Map senderInfo,
   required String withdrawCurrencyCode,
   required String withdrawCountryCode,
   required String withdrawCountryName,
@@ -619,8 +621,8 @@ Future<void> apiThunesUpdateTemplate(
     data: {
       'templateCode': id,
       'creditInfo': convert.jsonEncode(creditInfo),
-      'receiverInfo': convert.jsonEncode(receiverInfo),
-      'payerInfo': payerInfo,
+      'receiverInfo': convert.jsonEncode(beneficiaryInfo),
+      'payerInfo': senderInfo,
       'withdrawCountryCode': withdrawCountryCode,
       'withdrawCountryName': withdrawCountryName,
       'withdrawCurrencyCode': withdrawCurrencyCode,
@@ -641,11 +643,16 @@ Future<Pagination<ThunesContact>> apiThunesGetContactPagination(
   Ref ref, {
   required int pageNumber,
   required int pageSize,
+  String? withdrawWayId,
 }) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
     '/withdrawThunesTemplate/queryTemplate',
-    data: {'pageIndex': pageNumber, 'pageSize': pageSize},
+    data: {
+      'pageIndex': pageNumber,
+      'pageSize': pageSize,
+      'withdrawWayId': withdrawWayId,
+    },
   );
   return Pagination<ThunesContact>.fromJson(
     response.apiData,
@@ -654,7 +661,7 @@ Future<Pagination<ThunesContact>> apiThunesGetContactPagination(
 }
 
 @riverpod
-Future<ThunesPayer?> apiThunesGetPayer(
+Future<ThunesSavedSender?> apiThunesGetSavedSender(
   Ref ref, {
   required String withdrawWayId,
 }) async {
@@ -664,7 +671,7 @@ Future<ThunesPayer?> apiThunesGetPayer(
     data: {'withdrawWayId': withdrawWayId},
   );
   if (response.apiData == null) return null;
-  return ThunesPayer.fromJson(response.apiData);
+  return ThunesSavedSender.fromJson(response.apiData);
 }
 
 @riverpod
@@ -709,8 +716,8 @@ Future<ThunesFee> apiThunesGetFee(
 Future<ThunesResponsedOrder> apiThunesCreateOrder(
   Ref ref, {
   required Map creditInfo,
-  required Map payerInfo,
-  required Map receiverInfo,
+  required Map senderInfo,
+  required Map beneficiaryInfo,
   required String calculateRate,
   required String detailConfigCode,
   required String payAmount,
@@ -727,8 +734,8 @@ Future<ThunesResponsedOrder> apiThunesCreateOrder(
     '/withdrawThunesSubmit/createOrder',
     data: {
       'creditInfo': convert.jsonEncode(creditInfo),
-      'payerInfo': convert.jsonEncode(payerInfo),
-      'receiverInfo': convert.jsonEncode(receiverInfo),
+      'payerInfo': convert.jsonEncode(senderInfo),
+      'receiverInfo': convert.jsonEncode(beneficiaryInfo),
       'calculateRate': calculateRate,
       'detailConfigCode': detailConfigCode,
       'payAmount': payAmount,
@@ -786,10 +793,6 @@ Future<Pagination<ThunesOrder>> apiThunesGetOrderPagination(
   );
 }
 
-extension on Response {
-  dynamic get apiData => data['data'];
-}
-
 /// 查询用户转账额度
 ///
 /// [bizType] TRANSFER_WALLET | TRANSFER | TRANSFER_BANK
@@ -811,5 +814,9 @@ Future<String> apiGetAmountRemains(
 @riverpod
 Future<void> apiWebLogin(Ref ref, String code) async {
   final dio = ref.read(dioProvider);
-  await dio.post('/batchTransfer/authLogin', data: { 'loginCode': code });
+  await dio.post('/batchTransfer/authLogin', data: {'loginCode': code});
+}
+
+extension on Response {
+  dynamic get apiData => data['data'];
 }

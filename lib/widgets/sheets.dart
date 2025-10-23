@@ -26,6 +26,7 @@ import '../providers/coin.dart';
 import '../providers/local_auth.dart';
 import '../providers/locale.dart';
 import '../providers/me.dart';
+import '../providers/utils.dart';
 import '../utils/colors.dart';
 import '../utils/local_auth.dart';
 import '../utils/overlays.dart';
@@ -174,7 +175,7 @@ class EditAvatarSheet extends StatelessWidget {
         apiUploadFileProvider(file: File(image.path)).future,
       );
       await ref.read(apiUpdateMyAvatarProvider(avatarUrl: avatarUrl).future);
-      ref.invalidate(meProvider);
+      ref.read(meProvider.notifier).reload();
     } catch (e) {
       showErrorToast(e);
     } finally {
@@ -558,7 +559,10 @@ class BillDetailSheet extends ConsumerWidget {
                 if (tiles != null)
                   ...tiles
                 else
-                  ...items?.map((item) => _detailItemTile(item, context: context)) ?? [],
+                  ...items?.map(
+                        (item) => _detailItemTile(item, context: context),
+                      ) ??
+                      [],
               ],
             ),
           ),
@@ -582,7 +586,10 @@ class BillDetailSheet extends ConsumerWidget {
     );
   }
 
-  Widget _detailItemTile(OrderDetailItem item, { required BuildContext context, }) {
+  Widget _detailItemTile(
+    OrderDetailItem item, {
+    required BuildContext context,
+  }) {
     Widget rightText = Text(
       item.rightText,
       style: makeTextStyle(size: AppFontSize.mediumLarge),
@@ -593,7 +600,7 @@ class BillDetailSheet extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           rightText,
-          const SizedBox(width: 10,),
+          const SizedBox(width: 10),
           Flexible(
             child: GestureDetector(
               onTap: () {
@@ -602,7 +609,7 @@ class BillDetailSheet extends ConsumerWidget {
                   showAppSheet(
                     context,
                     useSafeArea: true,
-                    builder: (_) => BatchTransferUserSheet(orderId: orderId,),
+                    builder: (_) => BatchTransferUserSheet(orderId: orderId),
                   );
                 }
               },
@@ -614,8 +621,8 @@ class BillDetailSheet extends ConsumerWidget {
                   weight: AppFontWeight.bold,
                 ),
               ),
-            )
-          )
+            ),
+          ),
         ],
       );
     }
@@ -706,14 +713,15 @@ class BillDetailSheet extends ConsumerWidget {
   bool get _hasPaymentButton {
     if (bill is! Bill) return false;
     final billModel = bill as Bill;
-    return billModel.billStatus == BillStatus.billMobileRechargePendingPay ||
-        billModel.billStatus == BillStatus.billBatchTransferWaitPay;
+    final status = billModel.billStatus.id;
+    return status == BillStatus.billMobileRechargePendingPay ||
+        status == BillStatus.billBatchTransferWaitPay;
   }
 
   Future<void> _pay(WidgetRef ref) async {
     if (bill is! Bill) return;
     final billModel = bill as Bill;
-    switch (billModel.billStatus) {
+    switch (billModel.billStatus.id) {
       case BillStatus.billMobileRechargePendingPay:
         final pinCode = await showPinCodeVerify(ref);
         if (pinCode == null) return;
@@ -759,7 +767,8 @@ class BillDetailSheet extends ConsumerWidget {
         if (pinCode == null) return;
         showPaymentProcess(
           context: ref.context,
-          accountId: '${t.batchTransfer.self}: ${billModel.amount} ${billModel.symbol}',
+          accountId:
+              '${t.batchTransfer.self}: ${billModel.amount} ${billModel.symbol}',
           asyncPayment: () async {
             final orderId = billModel.orderId;
             try {
@@ -899,9 +908,10 @@ class BackgroundLockLatencySheet extends ConsumerWidget {
 }
 
 class SelectDateSheet extends StatefulWidget {
+  final String? title;
   final DateTime? initialDate;
 
-  const SelectDateSheet({super.key, this.initialDate});
+  const SelectDateSheet({super.key, this.title, this.initialDate});
 
   @override
   State<SelectDateSheet> createState() => _SelectDateSheetState();
@@ -921,7 +931,7 @@ class _SelectDateSheetState extends State<SelectDateSheet> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SheetTitle(titleText: t.thunes.selectBirthday),
+        SheetTitle(titleText: widget.title ?? t.thunes.selectDate),
         SizedBox(
           height: 200,
           child: CupertinoDatePicker(
@@ -998,7 +1008,7 @@ class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
           ),
           onTap: () {
             Navigator.of(context).pop();
-            ref.read(meProvider.notifier).askToLogout(context);
+            ref.read(utilsProvider.notifier).askToLogout();
           },
         ),
         const SheetBottom(),
@@ -1009,7 +1019,7 @@ class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
 
 /// 批量转账人列表
 class BatchTransferUserSheet extends StatelessWidget {
-  const BatchTransferUserSheet({ super.key, required this.orderId,});
+  const BatchTransferUserSheet({super.key, required this.orderId});
   final String orderId;
 
   Widget buildHeader() {
@@ -1018,10 +1028,18 @@ class BatchTransferUserSheet extends StatelessWidget {
       children: [
         Expanded(child: Text(t.batchTransfer.mobile, style: textStyle)),
         Expanded(
-          child: Text(t.batchTransfer.symbol(symbol: 'USD'), style: textStyle, textAlign: TextAlign.center),
+          child: Text(
+            t.batchTransfer.symbol(symbol: 'USD'),
+            style: textStyle,
+            textAlign: TextAlign.center,
+          ),
         ),
         Expanded(
-          child: Text(t.batchTransfer.status, style: textStyle, textAlign: TextAlign.right),
+          child: Text(
+            t.batchTransfer.status,
+            style: textStyle,
+            textAlign: TextAlign.right,
+          ),
         ),
       ],
     );
@@ -1032,21 +1050,24 @@ class BatchTransferUserSheet extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-          texts[0],
-          style: const TextStyle().size(14).colored(AppColors.grey77),
-        )),
+            texts[0],
+            style: const TextStyle().size(14).colored(AppColors.grey77),
+          ),
+        ),
         Expanded(
           child: Text(
-          texts[1],
-          style: const TextStyle().size(14).colored(Colors.black),
-          textAlign: TextAlign.center,
-        )),
+            texts[1],
+            style: const TextStyle().size(14).colored(Colors.black),
+            textAlign: TextAlign.center,
+          ),
+        ),
         Expanded(
-            child: Text(
-          texts[2],
-          style: const TextStyle().size(14).colored(color),
-          textAlign: TextAlign.right,
-        )),
+          child: Text(
+            texts[2],
+            style: const TextStyle().size(14).colored(color),
+            textAlign: TextAlign.right,
+          ),
+        ),
       ],
     );
   }
@@ -1081,7 +1102,7 @@ class BatchTransferUserSheet extends StatelessWidget {
                   ),
                   AsyncData(:final value) => LoadMoreListView.builder(
                     onLoadMore: () async {
-                      await ref.read(provider.notifier,).loadMore(orderId);
+                      await ref.read(provider.notifier).loadMore(orderId);
                     },
                     hasMoreItem: value.hasMoreItems,
                     itemCount: value.items.length,

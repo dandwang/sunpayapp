@@ -60,7 +60,7 @@ class ChangeNicknamePage extends ConsumerWidget {
     try {
       showLoading();
       await ref.read(apiUpdateMyNicknameProvider(nickname: nickname).future);
-      ref.invalidate(meProvider);
+      ref.read(meProvider.notifier).reload();
     } catch (e) {
       showErrorToast(e);
     } finally {

@@ -1,18 +1,18 @@
-import 'dart:convert' as convert;
-
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lanton/extensions/date_time.dart';
-import 'package:lanton/extensions/map.dart';
 
-import '../common/json_converters.dart';
-import '../extensions/string.dart';
-import '../i18n/strings.g.dart';
-import '../utils/colors.dart';
-import 'order.dart';
+import '../../common/json_converters.dart';
+import '../../extensions/date_time.dart';
+import '../../i18n/strings.g.dart';
+import '../../utils/colors.dart';
+import '../../utils/constants.dart';
+import '../order.dart';
+import 'fields.dart';
+import 'keys.dart';
+import 'triple.dart';
 
-part 'thunes.freezed.dart';
-part 'thunes.g.dart';
+part 'client.freezed.dart';
+part 'client.g.dart';
 
 const thunesFiatCurrencyCode = 'USD';
 
@@ -20,7 +20,7 @@ const thunesFiatCurrencyCode = 'USD';
 abstract class ThunesCountry with _$ThunesCountry {
   const ThunesCountry._();
 
-  factory ThunesCountry({
+  const factory ThunesCountry({
     required String countryCode,
     required String countryName,
     String? countryNameCn,
@@ -31,7 +31,7 @@ abstract class ThunesCountry with _$ThunesCountry {
   factory ThunesCountry.fromJson(Map<String, dynamic> json) =>
       _$ThunesCountryFromJson(json);
 
-  static final china = ThunesCountry(
+  static final china = const ThunesCountry(
     countryCode: 'CHN',
     countryName: 'China',
     countryNameCn: '中国',
@@ -57,7 +57,7 @@ abstract class ThunesCountry with _$ThunesCountry {
 abstract class ThunesContact with _$ThunesContact {
   const ThunesContact._();
 
-  factory ThunesContact({
+  const factory ThunesContact({
     @JsonKey(name: 'templateCode') String? id,
     required String creditInfo,
     required String receiverInfo,
@@ -72,54 +72,34 @@ abstract class ThunesContact with _$ThunesContact {
   factory ThunesContact.fromJson(Map<String, dynamic> json) =>
       _$ThunesContactFromJson(json);
 
-  Map get credit => convert.jsonDecode(creditInfo);
-  Map get receiver => convert.jsonDecode(receiverInfo);
-  Map get payer => payerInfo != null ? convert.jsonDecode(payerInfo!) : {};
+  ThunesCredit get credit => ThunesCredit.fromString(creditInfo);
+  ThunesBeneficiary get beneficiary =>
+      ThunesBeneficiary.fromString(receiverInfo);
 
-  String get firstName => receiver.firstName!;
-  String get lastName => receiver.lastName!;
-  String get idCardNumber => receiver.idCardNumber!;
-  String get creditCardNumber => credit.creditCardNumber!;
-
-  String get fullName => makeFullName(firstName, lastName);
-  String get desensitizedFullName =>
-      makeFullName(firstName.desensitizedThunesPersonName, lastName.desensitizedThunesPersonName);
-  String get account => '$withdrawWayName $creditCardNumber';
-  String get desensitizedAccount =>
-      '$withdrawWayName ${creditCardNumber.desensitizedThunesCreditCardNumber}';
+  String get beneficiaryFullName => beneficiary.desensitizedFullName;
+  String get creditAccount =>
+      '$withdrawWayName ${credit.desensitizedRecipient}';
 }
 
 @freezed
-abstract class ThunesPayer with _$ThunesPayer {
-  const ThunesPayer._();
+abstract class ThunesSavedSender with _$ThunesSavedSender {
+  const ThunesSavedSender._();
 
-  factory ThunesPayer({
+  const factory ThunesSavedSender({
     required String payerInfo,
     required String withdrawWayId,
     required String withdrawWayName,
-  }) = _ThunesPayer;
+  }) = _ThunesSavedSender;
 
-  factory ThunesPayer.fromJson(Map<String, dynamic> json) =>
-      _$ThunesPayerFromJson(json);
-
-  Map get payer => convert.jsonDecode(payerInfo);
-
-  String get firstName => payer.firstName!;
-  String get lastName => payer.lastName!;
-  String get idCardNumber => payer.idCardNumber!;
-  String get city => payer.city!;
-  String get address => payer.address!;
-  String get nationality => payer.nationality!;
-  DateTime get dateOfBirth => payer.dateOfBirth!;
-
-  String get fullName => makeFullName(firstName, lastName);
+  factory ThunesSavedSender.fromJson(Map<String, dynamic> json) =>
+      _$ThunesSavedSenderFromJson(json);
 }
 
 @freezed
 abstract class ThunesRate with _$ThunesRate {
   const ThunesRate._();
 
-  factory ThunesRate({
+  const factory ThunesRate({
     required String calculateRate,
     required String sourceRate,
     required String volatilityRate,
@@ -134,7 +114,7 @@ abstract class ThunesRate with _$ThunesRate {
 abstract class ThunesFee with _$ThunesFee {
   const ThunesFee._();
 
-  factory ThunesFee({
+  const factory ThunesFee({
     required String withdrawAmount,
     required String payAmount,
     required String feeAmount,
@@ -150,35 +130,53 @@ abstract class ThunesFee with _$ThunesFee {
 abstract class ThunesCurrencyConfig with _$ThunesCurrencyConfig {
   const ThunesCurrencyConfig._();
 
-  factory ThunesCurrencyConfig({
+  const factory ThunesCurrencyConfig({
     required String currencyCode,
     required String document,
-    required List<ThunesCountryConfig> enableCountryList,
+    @JsonKey(name: 'enableCountryList')
+    required List<ThunesCountryConfig> countries,
   }) = _ThunesCurrencyConfig;
 
   factory ThunesCurrencyConfig.fromJson(Map<String, dynamic> json) =>
       _$ThunesCurrencyConfigFromJson(json);
+
+  List<DropdownMenuEntry<String>> get countryEntries => countries
+      .map(
+        (e) => DropdownMenuEntry(
+          value: e.countryCode,
+          label: e.countryName ?? e.countryCode,
+        ),
+      )
+      .toList();
 }
 
 @freezed
 abstract class ThunesCountryConfig with _$ThunesCountryConfig {
   const ThunesCountryConfig._();
 
-  factory ThunesCountryConfig({
+  const factory ThunesCountryConfig({
     required String countryCode,
     String? countryName,
-    required List<ThunesWithdrawWayConfig> enableTypeList,
+    @JsonKey(name: 'enableTypeList')
+    required List<ThunesWithdrawWayConfig> withdrawWays,
   }) = _ThunesCountryConfig;
 
   factory ThunesCountryConfig.fromJson(Map<String, dynamic> json) =>
       _$ThunesCountryConfigFromJson(json);
+
+  List<DropdownMenuEntry<String>> get widthwarWayEntries => withdrawWays
+      .map(
+        (e) =>
+            DropdownMenuEntry(value: e.withdrawWayId, label: e.withdrawWayName),
+      )
+      .toList();
 }
 
 @freezed
 abstract class ThunesWithdrawWayConfig with _$ThunesWithdrawWayConfig {
   const ThunesWithdrawWayConfig._();
 
-  factory ThunesWithdrawWayConfig({
+  const factory ThunesWithdrawWayConfig({
     required String withdrawWayId,
     required String withdrawWayName,
     required ThunesWithdrawConfig detail,
@@ -209,13 +207,36 @@ abstract class ThunesWithdrawConfig with _$ThunesWithdrawConfig {
 
   factory ThunesWithdrawConfig.fromJson(Map<String, dynamic> json) =>
       _$ThunesWithdrawConfigFromJson(json);
+
+  List<List<ThunesField>> fieldsList({required ThunesFieldType type}) {
+    final twoDArrayString = switch (type) {
+      ThunesFieldType.credit => creditInfo,
+      ThunesFieldType.beneficiary => receiverInfo,
+      ThunesFieldType.sender => payerInfo,
+    };
+    final list = ThunesField.fieldsListFrom2DArrayString(
+      type: type,
+      twoDArrayString: twoDArrayString,
+    );
+    if (type == ThunesFieldType.credit) {
+      final alipayWithdrawId = isEnvProd ? '3541' : '3460';
+      final isAlipay = withdrawWayId == alipayWithdrawId;
+      if (isAlipay) {
+        // remove email
+        list.removeWhere(
+          (fields) => fields.contains(const ThunesCreditField(ThunesKey.email)),
+        );
+      }
+    }
+    return list;
+  }
 }
 
 @freezed
 abstract class ThunesResponsedOrder with _$ThunesResponsedOrder {
   const ThunesResponsedOrder._();
 
-  factory ThunesResponsedOrder({
+  const factory ThunesResponsedOrder({
     @JsonKey(name: 'withdrawCode') required String id,
     required String clientSign,
     required String calculateRate,
@@ -235,9 +256,9 @@ abstract class ThunesResponsedOrder with _$ThunesResponsedOrder {
 
 @freezed
 abstract class ThunesOrder extends IOrderDetailView with _$ThunesOrder {
-  ThunesOrder._();
+  const ThunesOrder._();
 
-  factory ThunesOrder({
+  const factory ThunesOrder({
     @JsonKey(name: 'withdrawCode') required String id,
     required String billCode,
     required String status,
@@ -265,15 +286,17 @@ abstract class ThunesOrder extends IOrderDetailView with _$ThunesOrder {
   factory ThunesOrder.fromJson(Map<String, dynamic> json) =>
       _$ThunesOrderFromJson(json);
 
-  Map get credit => convert.jsonDecode(creditInfo);
-  Map get payee => convert.jsonDecode(receiverInfo);
-  Map get payer => convert.jsonDecode(payerInfo);
+  ThunesCredit get credit => ThunesCredit.fromString(creditInfo);
+  ThunesBeneficiary get beneficiary =>
+      ThunesBeneficiary.fromString(receiverInfo);
+  ThunesSender get sender => ThunesSender.fromString(payerInfo);
 
-  String get payeeFullName => makeFullName(payee.firstName, payee.lastName);
   String get countryCurrency =>
       '${withdrawCountryName ?? ""} | $withdrawCurrencyCode';
-  String get wayAndName => '$withdrawWayName | $payeeFullName';
+  String get wayAndName => '$withdrawWayName | ${beneficiary.fullName}';
 
+  String get localizedStatusText =>
+      t.bill.statuses['bill_fiat_withdraw_$status'] ?? '';
   Color get statusColor => switch (status) {
     'refunded' => AppColors.green,
     'init' ||
@@ -330,18 +353,22 @@ abstract class ThunesOrder extends IOrderDetailView with _$ThunesOrder {
   List<OrderDetailItem>? detailItems() {
     return [
       OrderDetailItem(t.costOfLiving.taskType, t.thunes.self),
-      OrderDetailItem(t.bill.status, statusStr),
+      OrderDetailItem(t.bill.status, localizedStatusText),
       OrderDetailItem(t.bill.bizNo, id, copyText: id),
       OrderDetailItem(t.thunes.billId, billCode, copyText: id),
-      OrderDetailItem(t.thunes.bankAcount, credit.creditCardNumber ?? '--'),
+      OrderDetailItem(t.thunes.account, credit.recipient ?? '--'),
+      OrderDetailItem(
+        t.thunes.countryOrRegion,
+        withdrawCountryName ?? withdrawCountryCode,
+      ),
       OrderDetailItem(t.thunes.bankOrWallet, withdrawWayName),
       OrderDetailItem(t.thunes.payCurrency, thunesFiatCurrencyCode),
       OrderDetailItem(t.thunes.payAmount, payAmount),
-      OrderDetailItem(t.thunes.fee, feeAmount),
-      OrderDetailItem(t.thunes.arrivalCurrency, withdrawCountryCode),
+      OrderDetailItem(t.thunes.fee, '$feeAmount $thunesFiatCurrencyCode'),
+      OrderDetailItem(t.thunes.arrivalCurrency, withdrawCurrencyCode),
       OrderDetailItem(t.thunes.arrivalAmount, withdrawAmount),
-      OrderDetailItem(t.thunes.receiver, payee.fullName),
-      OrderDetailItem(t.thunes.payer, payer.fullName),
+      OrderDetailItem(t.thunes.receiver, beneficiary.fullName),
+      OrderDetailItem(t.thunes.payer, sender.fullName),
       OrderDetailItem(t.thunes.orderedDate, createdDate.ymdhm),
       OrderDetailItem(t.thunes.completedDate, completedDate?.ymdhm ?? '--'),
     ];

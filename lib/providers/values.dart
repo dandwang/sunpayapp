@@ -1,9 +1,6 @@
-import 'package:lanton/providers/me.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../models/thunes.dart';
-import '../utils/constants.dart' show isEnvProd;
-import '../utils/logger.dart';
+import '../providers/me.dart';
 
 part 'values.g.dart';
 
@@ -31,10 +28,6 @@ enum StringValueClan {
   nameError,
   passwordError,
   transferBank,
-  thunesSelectedCurrencyCode,
-  thunesSelectedCountryCode,
-  thunesSelectedWithdrawWayId,
-  thunesPayerNationalityCode,
 }
 
 enum IntValueClan { general, cardType, refreshHome }
@@ -64,7 +57,6 @@ enum BoolValueClan {
   exchangeLoading,
   transferUserLoading,
   rechargeLoading,
-  thunesSaveToRecentContacts,
   confirmLoading,
 }
 
@@ -72,20 +64,12 @@ enum BoolValueClan {
 class StringValue extends _$StringValue {
   @override
   String build(StringValueClan clan) {
-    logRef(ref, 'StringValueProvider $clan');
     return switch (clan) {
       StringValueClan.countryCode => '855',
       StringValueClan.countryCodeOnVerifyPhoneNumber ||
       StringValueClan.countryCodeOnVerifyOldPhoneNumber ||
       StringValueClan.countryCodeOnVerifyNewPhoneNumber =>
         ref.read(meProvider).value?.countryCode ?? '855',
-      StringValueClan.thunesSelectedCurrencyCode => 'CNY',
-      StringValueClan.thunesSelectedCountryCode =>
-        ThunesCountry.china.countryCode,
-      StringValueClan.thunesPayerNationalityCode =>
-        ThunesCountry.china.countryCode,
-      StringValueClan.thunesSelectedWithdrawWayId =>
-        isEnvProd ? '2136' : '2067',
       _ => '',
     };
   }
@@ -99,8 +83,9 @@ class StringValue extends _$StringValue {
 class NullableStringValue extends _$NullableStringValue {
   @override
   String? build(StringValueClan clan) {
-    logRef(ref, 'NullableStringValueProvider $clan');
-    return null;
+    return switch (clan) {
+      _ => null,
+    };
   }
 
   void set(String? value) {
@@ -112,7 +97,6 @@ class NullableStringValue extends _$NullableStringValue {
 class IntValue extends _$IntValue {
   @override
   int build(IntValueClan clan) {
-    logRef(ref, 'IntValueProvider $clan');
     return 0;
   }
 
@@ -133,7 +117,6 @@ class IntValue extends _$IntValue {
 class NullableIntValue extends _$NullableIntValue {
   @override
   int? build(IntValueClan clan) {
-    logRef(ref, 'NullableIntValueProvider $clan');
     return null;
   }
 
@@ -156,9 +139,7 @@ class NullableIntValue extends _$NullableIntValue {
 class BoolValue extends _$BoolValue {
   @override
   bool build(BoolValueClan clan) {
-    logRef(ref, 'BoolValueProvider $clan');
     return switch (clan) {
-      BoolValueClan.thunesSaveToRecentContacts => true,
       _ => false,
     };
   }
@@ -176,7 +157,6 @@ class BoolValue extends _$BoolValue {
 class NullableBoolValue extends _$NullableBoolValue {
   @override
   bool? build(BoolValueClan clan) {
-    logRef(ref, 'NullableBoolValueProvider $clan');
     return null;
   }
 
@@ -191,10 +171,18 @@ class NullableBoolValue extends _$NullableBoolValue {
   bool get _value => state ?? false;
 }
 
-enum ObjectClan { selectedThunesPayee }
+enum ObjectClan {
+  thunesSelectedContact,
+  thunesBeneficiaryBirthDate,
+  thunesBeneficiaryIdDeliveryDate,
+  thunesBeneficiaryIdExpirationDate,
+  thunesSenderBirthDate,
+  thunesSenderIdDeliveryDate,
+  thunesSenderIdExpirationDate,
+}
 
-@Riverpod(name: 'objectProvider')
-class ObjectProvider<T> extends _$ObjectProvider<T> {
+@riverpod
+class ObjectValue<T> extends _$ObjectValue<T> {
   @override
   T? build(ObjectClan clan) {
     return null;

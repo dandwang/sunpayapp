@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/widgets/sms_verify.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
 import '../providers/me.dart';
+import '../providers/utils.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
@@ -16,6 +16,7 @@ import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/inputs.dart';
 import '../widgets/sheets.dart';
+import '../widgets/sms_verify.dart';
 import '../widgets/text.dart';
 import 'pin_code_verify.dart';
 import 'set_pin_code.dart';
@@ -183,7 +184,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                       contentText: t.phone.changeSucceeded,
                     );
                     if (confirmed ?? false) {
-                      ref.read(meProvider.notifier).logout();
+                      ref.read(utilsProvider.notifier).logout();
                     }
                   case VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber:
                     // changePinCode step 2: set pin code
@@ -236,7 +237,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
           phoneNumber: phoneNumber,
         ).future,
       );
-      ref.invalidate(meProvider);
+      ref.read(meProvider.notifier).reload();
       return true;
     } catch (e) {
       showErrorToast(e);

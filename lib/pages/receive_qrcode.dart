@@ -26,7 +26,6 @@ import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 import '../providers/transfer.dart';
 
-const _receiveQrcode = ReceiveQrcode.bakong;
 final _coinProvider = selectedCoinProvider(SelectedCoinClan.receiveQrcode);
 final _amountProvider = stringValueProvider(
   StringValueClan.receiveQrcodeAmount,
@@ -41,7 +40,9 @@ class ReceiveQrcodePage extends ConsumerWidget {
     final hidden = ref.watch(_viewHiddenProvider);
     final coins = ref.watch(getBakongTransferConfigProvider('TRANSFER_WALLET'));
     final contentView = switch (coins) {
-      AsyncValue(isLoading: true) => const Center(child: CupertinoActivityIndicator(),),
+      AsyncValue(isLoading: true) => const Center(
+        child: CupertinoActivityIndicator(),
+      ),
       AsyncData(:final value) when value.isNotEmpty => Visibility.maintain(
         visible: !hidden,
         child: ListView(
@@ -61,22 +62,20 @@ class ReceiveQrcodePage extends ConsumerWidget {
       ),
       AsyncValue(:final error) => Column(
         children: [
-          Text('$error', style: const TextStyle(color: AppColors.grey8F),),
+          Text('$error', style: const TextStyle(color: AppColors.grey8F)),
           FilledButton.icon(
             onPressed: () {
               ref.invalidate(getBakongTransferConfigProvider);
             },
             label: Text(t.common.reload),
             icon: const Icon(Icons.refresh),
-          )
+          ),
         ],
       ),
     };
     return Scaffold(
       appBar: AppBar(title: Image.asset('assets/receive_title.png')),
-      body: SafeArea(
-        child: contentView
-      ),
+      body: SafeArea(child: contentView),
     );
   }
 }
@@ -92,7 +91,7 @@ class _Qrcode extends ConsumerWidget {
     final amount = ref.watch(_amountProvider);
     final asyncQrcode = ref.watch(
       apiGenerateReceiveQrcodeProvider(
-        receiveQrcode: _receiveQrcode,
+        receiveQrcode: ReceiveQrcodeType.bakong,
         amount: amount,
         symbol: coin.symbol,
       ),
@@ -112,9 +111,9 @@ class _Qrcode extends ConsumerWidget {
             '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${coin.symbol}',
             style: const TextStyle(color: AppColors.primary),
           ),
-        )
+        ),
       ),
-      _ => const SizedBox(height: 20,),
+      _ => const SizedBox(height: 20),
     };
     return Container(
       margin: margin,
@@ -264,17 +263,20 @@ class _CoinAmountButtons extends ConsumerWidget {
   const _CoinAmountButtons();
 
   void onCoinPick(WidgetRef ref) async {
-    final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).unwrapPrevious().value!;
+    final coins = ref
+        .read(getBakongTransferConfigProvider('TRANSFER_WALLET'))
+        .unwrapPrevious()
+        .value!;
     final coin = ref.read(_coinProvider);
     final selectedCoin = await showAppSheet<String?>(
-      ref.context, 
+      ref.context,
       builder: (_) {
         return ListTileSheet(
           title: t.transfer.pickCoin,
           items: coins.map((e) => e.currencyCode).toList(),
           selectedItem: coin?.symbol,
         );
-      }
+      },
     );
     if (selectedCoin != null) {
       ref.read(_coinProvider.notifier).set(Coin(symbol: selectedCoin));
@@ -291,10 +293,7 @@ class _CoinAmountButtons extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 20,
         children: [
-          _button(
-            text: t.finance.setCoin,
-            onPressed: () => onCoinPick(ref),
-          ),
+          _button(text: t.finance.setCoin, onPressed: () => onCoinPick(ref)),
           _button(
             text: t.finance.setAmount,
             onPressed: () async {
@@ -330,7 +329,8 @@ class _DownloadShareButtons extends ConsumerWidget {
     final amount = ref.watch(_amountProvider);
     final asyncValue = ref.watch(
       apiGenerateReceiveQrcodeProvider(
-        receiveQrcode: _receiveQrcode,
+        receiveQrcode: ReceiveQrcodeType.bakong,
+        forDownload: true,
         amount: amount,
         symbol: coin.symbol,
       ),
@@ -480,11 +480,10 @@ Future<void> _handleEnterAmount(
 ) async {
   final amount = await showAppSheet<String>(
     context,
-    builder:
-        (_) => InputNumberSheet(
-          showDot: coin.allowInputDecimalPoint,
-          regExp: coin.regExpForInput,
-        ),
+    builder: (_) => InputNumberSheet(
+      showDot: coin.allowInputDecimalPoint,
+      regExp: coin.regExpForInput,
+    ),
   );
   if (amount != null) {
     ref.read(_amountProvider.notifier).set(amount);

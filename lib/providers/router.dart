@@ -46,7 +46,7 @@ import '../pages/set_pin_code.dart';
 import '../pages/settings.dart';
 import '../pages/signin.dart';
 import '../pages/signup.dart';
-import '../pages/thunes.dart';
+import '../pages/thunes_entry.dart';
 import '../pages/thunes_contact_list.dart';
 import '../pages/thunes_input_amount.dart';
 import '../pages/thunes_order_list.dart';
@@ -77,7 +77,7 @@ import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
-import '../models/thunes.dart';
+import '../models/thunes/client.dart';
 import 'access_token.dart';
 import 'apis.dart';
 import 'me.dart';
@@ -262,7 +262,8 @@ Future<Uri?> _redirectForDeepLink(Ref ref, Uri uri) async {
   } finally {
     hideLoading();
   }
-  return null;
+  // don't return null for deeplink or got no route error
+  return Uri(path: AppRoute.home.path);
 }
 
 class _CenterButton extends ConsumerWidget {
@@ -356,7 +357,7 @@ class _BottomAppBar extends ConsumerWidget {
               ref.invalidate(apiGetAssetsInfoProvider);
             case 1:
               // switch to me page
-              ref.invalidate(meProvider);
+              ref.read(meProvider.notifier).reload();
             default:
           }
         },
@@ -387,10 +388,10 @@ List<StatefulShellBranch> _branches = [
         builder: (context, state) => const HomePage(),
         routes: [
           GoRoute(
-            name: AppRoute.thunes.name,
-            path: AppRoute.thunes.path,
+            name: AppRoute.thunesEntry.name,
+            path: AppRoute.thunesEntry.path,
             parentNavigatorKey: rootNavigatorKey,
-            builder: (context, state) => const ThunesPage(),
+            builder: (context, state) => const ThunesEntryPage(),
             routes: [
               GoRoute(
                 name: AppRoute.thunesInputAmount.name,
@@ -412,7 +413,12 @@ List<StatefulShellBranch> _branches = [
                 name: AppRoute.thunesContactList.name,
                 path: AppRoute.thunesContactList.path,
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (context, state) => const ThunesContactListPage(),
+                builder: (context, state) {
+                  final parameters = state.uri.queryParameters;
+                  final withdrawWayId =
+                      parameters[AppRouteQueryParameter.id.name];
+                  return ThunesContactListPage(withdrawWayId: withdrawWayId);
+                },
               ),
               GoRoute(
                 name: AppRoute.thunesOrderList.name,
@@ -821,7 +827,7 @@ class _RouteObserver extends NavigatorObserver {
         ref.invalidate(apiGetAssetsInfoProvider);
       case 1:
         // back to me page
-        ref.invalidate(meProvider);
+        ref.read(meProvider.notifier).reload();
       default:
     }
   }

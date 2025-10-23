@@ -1,13 +1,13 @@
  import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lanton/common/json_converters.dart';
-import 'package:lanton/extensions/text_style.dart';
-import 'package:lanton/i18n/strings.g.dart';
-import 'package:lanton/utils/colors.dart';
 
-import './payment.dart';
-import './order.dart';
+import '../common/json_converters.dart';
+import '../extensions/text_style.dart';
+import '../i18n/strings.g.dart';
+import '../utils/colors.dart';
 import './bill.dart';
+import './order.dart';
+import './payment.dart';
 
 part 'batch_transfer.freezed.dart';
 part 'batch_transfer.g.dart';

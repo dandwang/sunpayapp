@@ -1,5 +1,5 @@
 extension StringExtension on String {
-  String desensitized(int leading, int trailing, [String mask = '****']) {
+  String desensitized(int leading, int trailing, [String mask = '***']) {
     if (isEmpty) return '';
     if (length <= leading + trailing) {
       return mask;
@@ -23,5 +23,24 @@ extension StringExtension on String {
       list.add(sub);
     }
     return list;
+  }
+
+  String camel2AllCase({String separator = '_', bool allLowerCase = false}) {
+    final s = replaceAllMapped(
+      RegExp(r'([a-z])([A-Z])'),
+      (Match m) => '${m[1]}$separator${m[2]}',
+    );
+    return allLowerCase ? s.toLowerCase() : s.toUpperCase();
+  }
+
+  String trimStart(String s) => startsWith(s) ? substring(s.length) : this;
+  String trimEnd(String s) =>
+      endsWith(s) ? substring(0, length - s.length) : this;
+
+  (String?, String?) get extractCountryDialCodeAndPhoneNumber {
+    final list = trim().split(' ');
+    if (list.isEmpty) return (null, null);
+    if (list.length == 1) return (null, list[0]);
+    return (list[0].trimStart('+'), list[1]);
   }
 }

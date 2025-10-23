@@ -14,7 +14,8 @@ class ISO8601DateTimeConverter implements JsonConverter<DateTime, String> {
   const ISO8601DateTimeConverter();
 
   @override
-  DateTime fromJson(String json) => DateTime.tryParse(json) ?? DateTime.fromMillisecondsSinceEpoch(0);
+  DateTime fromJson(String json) =>
+      DateTime.tryParse(json) ?? DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
   String toJson(DateTime object) => object.toIso8601String();

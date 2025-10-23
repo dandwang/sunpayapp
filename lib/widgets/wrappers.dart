@@ -3,6 +3,8 @@ import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class BoxWrapper extends StatelessWidget {
   final Widget? label;
+  final double? width;
+  final double? height;
   final EdgeInsets? margin;
   final EdgeInsets? padding;
   final Color? backgroundColor;
@@ -14,6 +16,8 @@ class BoxWrapper extends StatelessWidget {
   const BoxWrapper({
     super.key,
     this.label,
+    this.width,
+    this.height,
     this.margin,
     this.padding,
     this.backgroundColor = Colors.white,
@@ -26,32 +30,35 @@ class BoxWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Container(
+      width: width,
+      height: height,
       margin: margin,
       padding: padding,
       decoration: BoxDecoration(
         color: backgroundColor,
         border: Border.all(color: borderColor, width: borderWidth),
-        borderRadius:
-            borderRadius != null ? BorderRadius.circular(borderRadius!) : null,
+        borderRadius: borderRadius != null
+            ? BorderRadius.circular(borderRadius!)
+            : null,
       ),
       child: child,
     );
     return label != null
         ? Stack(
-          clipBehavior: Clip.none,
-          children: [
-            content,
-            Positioned(
-              left: 20,
-              top: -10,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                color: backgroundColor,
-                child: label,
+            clipBehavior: Clip.none,
+            children: [
+              content,
+              Positioned(
+                left: 20 + (margin?.left ?? 0),
+                top: -10 + (margin?.top ?? 0),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  color: backgroundColor,
+                  child: label,
+                ),
               ),
-            ),
-          ],
-        )
+            ],
+          )
         : content;
   }
 }
@@ -59,16 +66,11 @@ class BoxWrapper extends StatelessWidget {
 class KeyboardVisibilityWrapper extends StatelessWidget {
   final Widget child;
 
-  const KeyboardVisibilityWrapper({
-    super.key,
-    required this.child,
-  });
+  const KeyboardVisibilityWrapper({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) => KeyboardVisibilityBuilder(
-        builder: (context, keyboardVisible) => Visibility(
-          visible: !keyboardVisible,
-          child: child,
-        ),
-      );
+    builder: (context, keyboardVisible) =>
+        Visibility(visible: !keyboardVisible, child: child),
+  );
 }

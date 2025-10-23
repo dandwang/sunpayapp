@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../providers/pay_crypto.dart';
 import '../extensions/date_time.dart';
-import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../models/payment.dart';
-import '../models/thunes.dart';
+import '../models/thunes/client.dart';
+import '../models/thunes/fields.dart';
 import '../providers/apis.dart';
 import '../providers/locale.dart';
+import '../providers/pay_crypto.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
@@ -26,6 +26,10 @@ class ThunesPaymentPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final credit = ref.watch(thunesEditingCreditProvider);
+    final beneficiary = ref.watch(thunesEditingBeneficiaryProvider);
+    final sender = ref.watch(thunesEditingSenderProvider);
+    final recipient = credit.recipient;
     return AppScaffold(
       appBar: AppBar(
         title: Text(
@@ -69,10 +73,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            makeFullName(
-                              ref.watch(thunesPayerFirstNameProvider),
-                              ref.watch(thunesPayerLastNameProvider),
-                            ),
+                            sender.fullName,
                             style: const TextStyle(
                               color: Color(0xFF050505),
                               fontWeight: FontWeight.w500,
@@ -123,10 +124,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            makeFullName(
-                              ref.watch(thunesPayeeFirstNameProvider),
-                              ref.watch(thunesPayeeLastNameProvider),
-                            ),
+                            beneficiary.fullName,
                             style: const TextStyle(
                               color: Color(0xFF050505),
                               fontWeight: FontWeight.w500,
@@ -134,7 +132,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            ref.watch(thunesPayeeCreditCardNumberProvider),
+                            recipient!,
                             style: const TextStyle(
                               color: Color(0xFF050505),
                               fontWeight: FontWeight.w500,
@@ -217,11 +215,13 @@ class ThunesPaymentPage extends ConsumerWidget {
                   if (pinCode == null) return;
                   await showPaymentProcess(
                     context: context,
-                    accountId: ref.read(thunesPayeeCreditCardNumberProvider)!,
+                    accountId: recipient,
                     asyncPayment: () async {
                       try {
                         // sign order
-                        final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order.clientSign);
+                        final signature = await ref
+                            .read(payCryptoInstanceProvider.notifier)
+                            .sign(order.clientSign);
                         // pay order
                         await ref.read(
                           apiThunesPayOrderProvider(
@@ -230,17 +230,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                             clientSign: signature,
                           ).future,
                         );
-                        final save = ref.read(
-                          thunesSaveToRecentContactsProvider,
-                        );
-                        if (save) {
-                          final withdraw = await ref.read(
-                            thunesWithdrawConfigProvider.future,
-                          );
-                          if (withdraw != null) {
-                            _saveToContacts(ref, withdraw);
-                          }
-                        }
+                        _saveToContacts(ref);
                         return ThunesTransferResult(
                           orderId: order.id,
                           status: PaymentStatus.succeed,
@@ -281,17 +271,27 @@ class ThunesPaymentPage extends ConsumerWidget {
       DetailTile(left, right, dense: true);
   Widget get _divider => Container(color: AppColors.lightPrimary, height: 10);
 
-  Future<void> _saveToContacts(WidgetRef ref, ThunesWithdrawConfig withdraw) async {
-    final creditInfo = ref.read(thunesCreditInfoProvider);
-    final payeeInfo = ref.read(thunesPayeeInfoProvider);
-    final payerInfo = ref.read(thunesPayerInfoProvider);
-    final selectedPayee = ref.read(thunesSelectedPayeeProvider);
+  Future<void> _saveToContacts(WidgetRef ref) async {
+    final shouldSave = ref.read(thunesSaveToContactsProvider);
+    if (!shouldSave) return;
+    final withdraw = ref.read(thunesSelectedWithdrawConfigProvider).value;
+    if (withdraw == null) return;
+    final creditInfo = ref.read(
+      thunesEditingFieldInfoProvider(ThunesFieldType.credit),
+    );
+    final beneficiaryInfo = ref.read(
+      thunesEditingFieldInfoProvider(ThunesFieldType.beneficiary),
+    );
+    final senderInfo = ref.read(
+      thunesEditingFieldInfoProvider(ThunesFieldType.sender),
+    );
+    final selectedContact = ref.read(thunesSelectedContactProvider);
     await ref.read(
       apiThunesUpdateTemplateProvider(
-        id: selectedPayee?.id,
+        id: selectedContact?.id,
         creditInfo: creditInfo,
-        receiverInfo: payeeInfo,
-        payerInfo: payerInfo,
+        beneficiaryInfo: beneficiaryInfo,
+        senderInfo: senderInfo,
         withdrawCurrencyCode: withdraw.currencyCode,
         withdrawCountryCode: withdraw.countryCode,
         withdrawCountryName: withdraw.countryName,

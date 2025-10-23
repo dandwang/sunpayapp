@@ -29,7 +29,7 @@ ThemeData theme(Ref ref) {
         fontSize: 18,
         fontWeight: FontWeight.bold,
       ),
-      systemOverlayStyle: SystemUiOverlayStyle.dark
+      systemOverlayStyle: SystemUiOverlayStyle.dark,
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
@@ -78,6 +78,12 @@ ThemeData theme(Ref ref) {
         color: AppColors.text,
         fontSize: 13,
         fontWeight: FontWeight.w400,
+      ),
+    ),
+    dropdownMenuTheme: const DropdownMenuThemeData(
+      menuStyle: MenuStyle(
+        backgroundColor: WidgetStatePropertyAll(AppColors.background),
+        maximumSize: WidgetStatePropertyAll(Size.infinite),
       ),
     ),
   );

@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/bill.dart';
 import '../models/paginations.dart';
-import '../models/thunes.dart';
+import '../models/thunes/client.dart';
 import '../utils/misc.dart' show delayThrowingException;
 import 'apis.dart';
 
@@ -46,11 +46,12 @@ class ThunesContactPagination extends _$ThunesContactPagination {
   final _paginationProvider = apiThunesGetContactPaginationProvider;
 
   @override
-  Future<Pagination<ThunesContact>> build() async {
+  Future<Pagination<ThunesContact>> build(String? withdrawWayId) async {
     final pagination = await ref.read(
       _paginationProvider(
         pageNumber: 1,
         pageSize: _pageSize,
+        withdrawWayId: withdrawWayId,
       ).future,
     );
     return pagination;
@@ -63,6 +64,7 @@ class ThunesContactPagination extends _$ThunesContactPagination {
         _paginationProvider(
           pageNumber: lastPagination.pageNumber + 1,
           pageSize: _pageSize,
+          withdrawWayId: withdrawWayId,
         ).future,
       );
       state = AsyncData(pagination.mergeLastItems(lastPagination.items));

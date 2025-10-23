@@ -49,7 +49,7 @@ enum AppRoute {
   phoneBill,
   waterBill,
   elecBill,
-  thunes,
+  thunesEntry,
   thunesInputAmount,
   thunesPayment,
   thunesContactList,
@@ -71,6 +71,7 @@ enum AppRoutePathParameter {
 }
 
 enum AppRouteQueryParameter {
+  id,
   shouldDo,
   reason,
   appCode,

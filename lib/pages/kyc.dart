@@ -142,7 +142,7 @@ class _KysStatus extends ConsumerWidget {
       _ => IconButton(
         onPressed: () {
           ref.invalidate(kycDataProvider);
-          ref.invalidate(meProvider);
+          ref.read(meProvider.notifier).reload();
         },
         icon: const Icon(Icons.refresh, size: 18),
       ),
@@ -176,7 +176,10 @@ class _KysStatus extends ConsumerWidget {
           padding: EdgeInsets.only(left: 16, right: paddingRight),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [Text(t.kyc.statusText, style: textStyle), kycStatusText],
+            children: [
+              Text(t.kyc.statusText, style: textStyle),
+              kycStatusText,
+            ],
           ),
         ),
       ],
@@ -335,18 +338,16 @@ class _ComparisonTile extends StatelessWidget {
         ),
         Expanded(
           child: Center(
-            child:
-                middle is Widget
-                    ? middle as Widget
-                    : Text(middle.toString(), style: textStyle),
+            child: middle is Widget
+                ? middle as Widget
+                : Text(middle.toString(), style: textStyle),
           ),
         ),
         Expanded(
           child: Center(
-            child:
-                trailing is Widget
-                    ? trailing as Widget
-                    : Text(trailing.toString(), style: textStyle),
+            child: trailing is Widget
+                ? trailing as Widget
+                : Text(trailing.toString(), style: textStyle),
           ),
         ),
       ],
@@ -678,7 +679,7 @@ class _SubmitButton extends ConsumerWidget {
       await ref.read(submitKycAuthProvider(userData).future);
       ref.invalidate(kycDataProvider);
       ref.invalidate(kycImagesProvider(kycData?.images));
-      ref.invalidate(meProvider);
+      ref.read(meProvider.notifier).reload();
       hideOverlay();
       await _showKycAuthStatus(
         context: ref.context,
@@ -737,9 +738,7 @@ mixin _ImagePickerBuilder {
     }
     DecorationImage? decorationImage;
     if (url == null) {
-      decorationImage = DecorationImage(
-        image: AssetImage('assets/$assetName'),
-      );
+      decorationImage = DecorationImage(image: AssetImage('assets/$assetName'));
     }
     Widget? image;
     if (url != null) {
@@ -760,7 +759,10 @@ mixin _ImagePickerBuilder {
     if (url != null) {
       child = Stack(
         alignment: const Alignment(0.9, -0.9),
-        children: [child, buildCloseButton(onTap: onDelete)],
+        children: [
+          child,
+          buildCloseButton(onTap: onDelete),
+        ],
       );
     } else {
       child = Stack(

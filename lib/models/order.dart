@@ -17,7 +17,12 @@ abstract class Order with _$Order {
 }
 
 class OrderDetailItem {
-  OrderDetailItem(this.leftText, this.rightText, {this.copyText, this.rightTextExtra});
+  OrderDetailItem(
+    this.leftText,
+    this.rightText, {
+    this.copyText,
+    this.rightTextExtra,
+  });
   final String leftText;
   final String rightText;
   final String? copyText;
@@ -25,6 +30,8 @@ class OrderDetailItem {
 }
 
 abstract class IOrderDetailView {
+  const IOrderDetailView();
+
   Widget? buildTitle() => null;
   Widget? buildHeader() => null;
   List<OrderDetailItem>? detailItems() => null;

@@ -6,6 +6,6 @@ TextInputFormatter digitsLimitedDecimalTextInputFormatter(int n, int m) =>
     TextInputFormatter.withFunction(
       (TextEditingValue oldValue, TextEditingValue newValue) =>
           regexDigitsLimitedDecimal(n, m).hasMatch(newValue.text)
-              ? newValue
-              : oldValue,
+          ? newValue
+          : oldValue,
     );

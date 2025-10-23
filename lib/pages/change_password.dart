@@ -5,7 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
-import '../providers/me.dart';
+import '../providers/utils.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
@@ -132,7 +132,7 @@ class SetPasswordPage extends ConsumerWidget {
                   contentText: t.password.changeSucceeded,
                 );
                 if (confirmed ?? false) {
-                  ref.read(meProvider.notifier).logout();
+                  ref.read(utilsProvider.notifier).logout();
                 }
               },
             ),

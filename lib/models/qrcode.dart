@@ -1,8 +1,3 @@
-// import 'package:freezed_annotation/freezed_annotation.dart';
-
-// part 'qrcode.freezed.dart';
-// part 'qrcode.g.dart';
-
 import 'package:flutter/material.dart';
 
 import '../extensions/text_style.dart';
@@ -12,14 +7,14 @@ import '../widgets/images.dart';
 import 'order.dart';
 import 'payment.dart';
 
-enum ReceiveQrcode {
+enum ReceiveQrcodeType {
   personal(type: 'RCP'),
   bakong(type: 'BKT');
 
   final String type;
-  const ReceiveQrcode({required this.type});
-  factory ReceiveQrcode.fromString(String type) =>
-      ReceiveQrcode.values.firstWhere((x) => x.type == type);
+  const ReceiveQrcodeType({required this.type});
+  factory ReceiveQrcodeType.fromString(String type) =>
+      ReceiveQrcodeType.values.firstWhere((x) => x.type == type);
 }
 
 class QrcodePaymentResult extends PaymentResult {

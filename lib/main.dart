@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app_lock/flutter_app_lock.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/providers/utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
@@ -98,6 +99,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(utilsProvider);
     ref.watch(shouldAuthOnHomePageProvider);
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
@@ -144,7 +146,7 @@ Future<List<Override>> _overrides() async {
     cacheOptions: const SharedPreferencesWithCacheOptions(),
   );
   if (kDebugMode) {
-    // const token = 'MGJlZGQ5NjMtYzE2Yy00NWQ2LTlmZDQtZjIzMDg4YzUwMzVm';
+    // const token = 'NDcwM2Q3NTktYTQwZi00NDFmLWE3YWUtNjJhNzE5NGY3Njc3';
     // await sharedPrefs.saveAccessToken(token);
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));

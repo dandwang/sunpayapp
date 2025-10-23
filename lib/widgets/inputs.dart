@@ -24,7 +24,7 @@ class AppTextInput extends ConsumerStatefulWidget {
   final String Function(String)? desensitizer;
 
   /// the widget covers input text to display the desensitized text
-  final Widget Function(String)? desensitizedTextWidget;
+  final Widget Function(String)? desensitizedTextCover;
 
   /// the initial text
   final String? initialText;
@@ -64,7 +64,7 @@ class AppTextInput extends ConsumerStatefulWidget {
     required this.inputProvider,
     this.resetProvider,
     this.desensitizer,
-    this.desensitizedTextWidget,
+    this.desensitizedTextCover,
     this.initialText,
     this.updateInputProviderOnChanged = false,
     this.scrollToEndOnInit = false,
@@ -202,8 +202,8 @@ class _InputTextState extends ConsumerState<AppTextInput> {
             maxLines: widget.maxLines,
             style: widget.style,
           ),
-          if (showDesensitizedText && widget.desensitizedTextWidget != null)
-            widget.desensitizedTextWidget!(_desensitizedText),
+          if (showDesensitizedText && widget.desensitizedTextCover != null)
+            widget.desensitizedTextCover!(_desensitizedText),
         ],
       ),
     );
