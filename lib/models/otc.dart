@@ -9,12 +9,14 @@ import 'payment.dart';
 class OtcPaymentResult extends PaymentResult {
   final String? symbol;
   final String? amount;
+  final String? callbackLaunchUrl;
 
   OtcPaymentResult({
     required super.orderId,
     required super.status,
     this.symbol,
     this.amount,
+    this.callbackLaunchUrl,
   }) : super(type: PaymentType.transfer);
 
   factory OtcPaymentResult.failed(String orderId) {

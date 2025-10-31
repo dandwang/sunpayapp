@@ -64,7 +64,6 @@ enum AppRoute {
 
 enum AppRoutePathParameter {
   id,
-  open,
   requestAuthorize,
   responseAuthorize,
   requestPay,
@@ -84,6 +83,7 @@ enum AppRouteQueryParameter {
   amount,
   from,
   to,
+  appReturnUrl,
   title,
   countryCode,
   phoneNumber,

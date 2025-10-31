@@ -123,27 +123,22 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                                   color: AppColors.orange,
                                   fontWeight: FontWeight.w500,
                                 ),
-                                recognizer:
-                                    TapGestureRecognizer()
-                                      ..onTap = () {
-                                        final lang =
-                                            LocaleSettings
-                                                .currentLocale
-                                                .languageRegionCode;
-                                        final url =
-                                            '$h5DocBaseURL/setting/doc?type=2&lang=$lang';
-                                        context.pushNamed(
-                                          AppRoute.web.name,
-                                          extra: WebInfo(
-                                            title:
-                                                context
-                                                    .t
-                                                    .authorization
-                                                    .agreement,
-                                            url: url,
-                                          ),
-                                        );
-                                      },
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    final lang = LocaleSettings
+                                        .currentLocale
+                                        .languageRegionCode;
+                                    final url =
+                                        '$h5DocBaseURL/setting/doc?type=2&lang=$lang';
+                                    context.pushNamed(
+                                      AppRoute.web.name,
+                                      extra: WebInfo(
+                                        title:
+                                            context.t.authorization.agreement,
+                                        url: url,
+                                      ),
+                                    );
+                                  },
                               ),
                             ],
                           ),
@@ -170,12 +165,7 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                         child: TextButton(
                           onPressed: () {
                             context.goNamed(AppRoute.home.name);
-                            launchUrl(
-                              Uri(
-                                scheme: paipayUrlScheme,
-                                path: AppRoutePathParameter.open.name,
-                              ),
-                            );
+                            launchUrl(Uri(scheme: paipayUrlScheme));
                           },
                           child: Text(t.common.reject),
                         ),

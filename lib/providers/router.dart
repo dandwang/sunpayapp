@@ -480,11 +480,14 @@ List<StatefulShellBranch> _branches = [
               final symbol = parameters[AppRouteQueryParameter.symbol.name]!;
               final amount = parameters[AppRouteQueryParameter.amount.name]!;
               final to = parameters[AppRouteQueryParameter.to.name]!;
+              final callbackLaunchUrl =
+                  parameters[AppRouteQueryParameter.appReturnUrl.name];
               return PaymentPage(
                 orderId: orderId,
                 symbol: symbol,
                 amount: amount,
                 to: to,
+                callbackLaunchUrl: callbackLaunchUrl,
               );
             },
           ),

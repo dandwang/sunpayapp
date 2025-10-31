@@ -17,6 +17,7 @@ class PaymentPage extends ConsumerStatefulWidget {
   final String symbol;
   final String amount;
   final String to;
+  final String? callbackLaunchUrl;
 
   const PaymentPage({
     super.key,
@@ -24,6 +25,7 @@ class PaymentPage extends ConsumerStatefulWidget {
     required this.symbol,
     required this.amount,
     required this.to,
+    this.callbackLaunchUrl,
   });
 
   @override
@@ -122,7 +124,9 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
             apiConfirmOtcOrderProvider(orderId: widget.orderId).future,
           );
           // sign order
-          final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order.clientSign);
+          final signature = await ref
+              .read(payCryptoInstanceProvider.notifier)
+              .sign(order.clientSign);
           // pay order
           await ref.read(
             apiPayOtcOrderProvider(
@@ -140,6 +144,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
             status: PaymentStatus.succeed,
             symbol: widget.symbol,
             amount: widget.amount,
+            callbackLaunchUrl: widget.callbackLaunchUrl,
           );
         } catch (e) {
           if (ref.context.mounted) {
@@ -150,6 +155,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
             status: PaymentStatus.failed,
             symbol: widget.symbol,
             amount: widget.amount,
+            callbackLaunchUrl: widget.callbackLaunchUrl,
           );
         }
       },

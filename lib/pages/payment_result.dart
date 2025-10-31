@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/utils/file.dart';
 import '../i18n/strings.g.dart';
@@ -17,7 +18,6 @@ import '../models/payment.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/overlays.dart';
-import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/overlays.dart';
 import '../widgets/saved_to_album.dart';
@@ -55,12 +55,12 @@ class PaymentResultPage extends StatelessWidget {
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: AppColors.primary),
                 onPressed: () {
-                  launchUrl(
-                    Uri(
-                      scheme: paipayUrlScheme,
-                      path: AppRoutePathParameter.open.name,
-                    ),
-                  );
+                  final result = data as OtcPaymentResult;
+                  if (result.callbackLaunchUrl != null) {
+                    launchUrlString(result.callbackLaunchUrl!);
+                  } else {
+                    launchUrl(Uri(scheme: paipayUrlScheme));
+                  }
                 },
                 child: Text(
                   t.finance.returnToMerchant,
@@ -93,7 +93,7 @@ class _ContentView extends StatelessWidget {
       PaymentType.waterBill => t.costOfLiving.payment,
       PaymentType.elecBill => t.costOfLiving.payment,
       PaymentType.thunes => t.thunes.self,
-      PaymentType.batchTransfer => t.common.pay
+      PaymentType.batchTransfer => t.common.pay,
     };
     final statusText = switch (data.status) {
       PaymentStatus.processing => t.paymentResult.processing,
@@ -145,15 +145,15 @@ class _DetailView extends ConsumerWidget {
   const _DetailView(this.data);
   final PaymentResult data;
 
-  void onTapExtra(BuildContext context, { required String extra}) {
+  void onTapExtra(BuildContext context, {required String extra}) {
     if (extra == t.batchTransfer.receiversDetail) {
-              final orderId = (data as BatchTransferResult).billData!.orderId;
-              showAppSheet(
-                context,
-                useSafeArea: true,
-                builder: (_) => BatchTransferUserSheet(orderId: orderId),
-              );
-            }
+      final orderId = (data as BatchTransferResult).billData!.orderId;
+      showAppSheet(
+        context,
+        useSafeArea: true,
+        builder: (_) => BatchTransferUserSheet(orderId: orderId),
+      );
+    }
   }
 
   @override
@@ -170,10 +170,7 @@ class _DetailView extends ConsumerWidget {
         if (item.rightTextExtra != null) {
           func = () => onTapExtra(context, extra: item.rightTextExtra!);
         }
-        return _Tile(
-          item: item,
-          onTap: func,
-        );
+        return _Tile(item: item, onTap: func);
       }),
     );
   }
@@ -191,7 +188,7 @@ class _ExtraButtons extends StatelessWidget {
       PaymentType.waterBill => 'RECHARGE',
       PaymentType.elecBill => 'RECHARGE',
       PaymentType.thunes => 'THUNES',
-      PaymentType.batchTransfer => 'BATCH_TRANSFER'
+      PaymentType.batchTransfer => 'BATCH_TRANSFER',
     };
     final widget = AlbumBillDetail(bill: data);
     _showAnimator(
@@ -275,13 +272,16 @@ class _Tile extends StatelessWidget {
         spacing: 10,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(item.leftText, style: textStyle?.copyWith(color: AppColors.grey8F)),
+          Text(
+            item.leftText,
+            style: textStyle?.copyWith(color: AppColors.grey8F),
+          ),
           Flexible(
             child: Row(
               spacing: 10,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Flexible(child: rightTextLabel,),
+                Flexible(child: rightTextLabel),
                 if (item.rightTextExtra != null)
                   GestureDetector(
                     onTap: onTap,
