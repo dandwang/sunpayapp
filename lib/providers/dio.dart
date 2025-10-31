@@ -13,7 +13,7 @@ import 'access_token.dart';
 part 'dio.g.dart';
 
 final _apiBaseURL = switch (const String.fromEnvironment('ENV')) {
-  'prod' => '',
+  'prod' => 'https://sunpay-api.usentus.com/wallet-app',
   'uat' => 'https://sunpay-api.nppuat.com/app/wallet-app/',
   _ => 'https://dev-sunpay-api.paiops.com/app/wallet-app/',
 };
