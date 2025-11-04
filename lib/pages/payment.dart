@@ -9,6 +9,7 @@ import '../providers/apis.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
+import '../widgets/tiles.dart';
 import 'payment_process.dart';
 import 'pin_code_verify.dart';
 
@@ -67,29 +68,29 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
                   ],
                 ),
               ),
-              // const SizedBox(height: 24),
-              // const Row(
-              //   children: [
-              //     Expanded(child: AppDivider()),
-              //     Text(
-              //       'to',
-              //       style: TextStyle(
-              //         color: AppColors.text2,
-              //         fontSize: 14,
-              //         fontWeight: FontWeight.normal,
-              //       ),
-              //     ),
-              //     Expanded(child: AppDivider()),
-              //   ],
-              // ),
-              // const SizedBox(height: 24),
-              // Text(
-              //   widget.to,
-              //   style: const TextStyle(
-              //     fontSize: 18,
-              //     fontWeight: FontWeight.w500,
-              //   ),
-              // ),
+              const SizedBox(height: 24),
+              const Row(
+                children: [
+                  Expanded(child: AppDivider()),
+                  Text(
+                    'To',
+                    style: TextStyle(
+                      color: AppColors.text2,
+                      fontSize: 14,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                  Expanded(child: AppDivider()),
+                ],
+              ),
+              const SizedBox(height: 24),
+              Text(
+                widget.to,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
               const Spacer(),
               SizedBox(
                 width: double.infinity,
