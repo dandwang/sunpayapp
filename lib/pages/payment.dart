@@ -68,29 +68,31 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
-              const Row(
-                children: [
-                  Expanded(child: AppDivider()),
-                  Text(
-                    'To',
-                    style: TextStyle(
-                      color: AppColors.text2,
-                      fontSize: 14,
-                      fontWeight: FontWeight.normal,
+              if (widget.to.isNotEmpty) ...[
+                const SizedBox(height: 24),
+                const Row(
+                  children: [
+                    Expanded(child: AppDivider()),
+                    Text(
+                      'To',
+                      style: TextStyle(
+                        color: AppColors.text2,
+                        fontSize: 14,
+                        fontWeight: FontWeight.normal,
+                      ),
                     ),
-                  ),
-                  Expanded(child: AppDivider()),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Text(
-                widget.to,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w500,
+                    Expanded(child: AppDivider()),
+                  ],
                 ),
-              ),
+                const SizedBox(height: 24),
+                Text(
+                  widget.to,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
               const Spacer(),
               SizedBox(
                 width: double.infinity,
