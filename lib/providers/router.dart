@@ -819,7 +819,7 @@ class _RouteObserver extends NavigatorObserver {
       case 0:
         // back to home page
         ref.invalidate(apiGetAssetsInfoProvider);
-      case 3:
+      case 1:
         // back to me page
         ref.invalidate(meProvider);
       default:
