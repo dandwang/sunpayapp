@@ -34,6 +34,7 @@
     "exchangeOutSymbol": "Currency Out",
     "exchangeRate": "Rate",
     "fee": "Fee",
+    "merchantId": "Merchant ID",
     "needToPay": "Payment Amount",
     "notCompleted": "Payment is expected to be credited within 3 days; the actual time of credit shall prevail",
     "operator": "Operator",

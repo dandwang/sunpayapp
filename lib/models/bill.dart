@@ -82,7 +82,9 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     String? fee,
     // signature
     String? clientSign,
+    String? merchantId,
     String? merchantName,
+
     /// batch transfer
     int? successNumber,
     String? totalAmount,
@@ -411,7 +413,9 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         reciprocalCompany,
         createdDate,
         completedDate,
-        OrderDetailItem(t.bill.txDetail, merchantName ?? '--'),
+        if (merchantId != null) OrderDetailItem(t.bill.merchantId, merchantId!),
+        if (merchantName != null)
+          OrderDetailItem(t.bill.txDetail, merchantName!),
       ],
       BizType.water || BizType.electric => [
         type,

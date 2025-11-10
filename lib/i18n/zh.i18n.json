@@ -34,6 +34,7 @@
     "exchangeOutSymbol": "兑出币种",
     "exchangeRate": "汇率",
     "fee": "手续费",
+    "merchantId": "商户ID",
     "needToPay": "缴费金额",
     "notCompleted": "预计3日内缴费到账，具体以到账时间为准",
     "operator": "运营商",
