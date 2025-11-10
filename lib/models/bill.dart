@@ -397,19 +397,25 @@ abstract class Bill with _$Bill implements IOrderDetailView {
       BizType.merchantDownReceive ||
       BizType.merchantCollection ||
       BizType.merchantPayment ||
+      BizType.merchantTransferIn ||
+      BizType.merchantTransferOut ||
       BizType.merchantRefund => [
         type,
         status,
         bizNo,
         txNo,
-        if (bizType == BizType.merchantUpPay ||
-            bizType == BizType.merchantPayment) ...[
-          OrderDetailItem(t.bill.paymentSymbol, symbol),
-          OrderDetailItem(t.bill.paymentAmount, amount),
-        ] else ...[
-          OrderDetailItem(t.bill.receiveSymbol, symbol),
-          OrderDetailItem(t.bill.receiveAmount, amount),
-        ],
+        ...switch (bizType) {
+          BizType.merchantUpPay ||
+          BizType.merchantPayment ||
+          BizType.merchantTransferOut => [
+            OrderDetailItem(t.bill.paymentSymbol, symbol),
+            OrderDetailItem(t.bill.paymentAmount, amount),
+          ],
+          _ => [
+            OrderDetailItem(t.bill.receiveSymbol, symbol),
+            OrderDetailItem(t.bill.receiveAmount, amount),
+          ],
+        },
         reciprocalCompany,
         createdDate,
         completedDate,
@@ -492,6 +498,8 @@ enum BizType {
   merchantDownReceive('MERCHANT_DOWN_RECEIVE'),
   merchantPayment('MERCHANT_PAYMENT'),
   merchantTransfer('MERCHANT_TRANSFER'),
+  merchantTransferIn('MERCHANT_TRANSFER_IN'),
+  merchantTransferOut('MERCHANT_TRANSFER_OUT'),
   merchantUpPay('MERCHANT_UP_PAY'),
   merchantRefund('MERCHANT_REFUND'),
   mobileRecharge('MOBILE_RECHARGE'),
@@ -524,6 +532,7 @@ enum BizType {
     finTerm ||
     merchantPayment ||
     merchantTransfer ||
+    merchantTransferOut ||
     merchantUpPay ||
     mobileRecharge ||
     passwordTransferOut ||
@@ -545,6 +554,7 @@ enum BizType {
     finTerm ||
     merchantPayment ||
     merchantTransfer ||
+    merchantTransferOut ||
     merchantUpPay ||
     mobileRecharge ||
     passwordTransferOut ||
@@ -565,6 +575,7 @@ enum BizType {
     finTerm ||
     merchantPayment ||
     merchantTransfer ||
+    merchantTransferOut ||
     merchantUpPay ||
     mobileRecharge ||
     passwordTransferOut ||
