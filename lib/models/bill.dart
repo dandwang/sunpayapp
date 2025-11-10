@@ -520,7 +520,7 @@ enum BizType {
     return values.firstWhere((e) => e.id == id);
   }
 
-  String get localizedName => t.bill.types[id]!;
+  String get localizedName => t.bill.types[id] ?? id;
 
   TransferDirection get transferDirection => switch (this) {
     batchTransfer ||
@@ -863,6 +863,6 @@ enum BillStatus {
     return values.firstWhere((e) => e.id == id);
   }
 
-  String get localizedName => t.bill.statuses[id]!;
-  String translatedName(Translations t) => t.bill.statuses[id]!;
+  String get localizedName => t.bill.statuses[id] ?? id;
+  String translatedName(Translations t) => t.bill.statuses[id] ?? id;
 }
