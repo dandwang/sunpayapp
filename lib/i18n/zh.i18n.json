@@ -300,6 +300,8 @@
       "MERCHANT_PAYMENT": "支付",
       "MERCHANT_REFUND": "退款",
       "MERCHANT_TRANSFER": "划转",
+      "MERCHANT_TRANSFER_IN": "转入",
+      "MERCHANT_TRANSFER_OUT": "转出",
       "MERCHANT_UP_PAY": "支付",
       "MOBILE_RECHARGE": "话费-充值",
       "PASSWORD_TRANSFER_IN": "加密转账转入",

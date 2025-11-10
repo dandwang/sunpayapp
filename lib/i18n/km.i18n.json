@@ -300,6 +300,8 @@
       "MERCHANT_PAYMENT": "ទូទាត់",
       "MERCHANT_REFUND": "បង្វិលប្រាក់វិញ",
       "MERCHANT_TRANSFER": "ផ្ទេរប្រាក់",
+      "MERCHANT_TRANSFER_IN": "ផ្ទេរ",
+      "MERCHANT_TRANSFER_OUT": "ផ្ទេរចេញ",
       "MERCHANT_UP_PAY": "ទូទាត់",
       "MOBILE_RECHARGE": "បញ្ចូលលុយទូរស័ព្ទ - បញ្ចូលប្រាក់",
       "PASSWORD_TRANSFER_IN": "ផ្ទេរដោយពាក្យសម្ងាត់បានចូល",

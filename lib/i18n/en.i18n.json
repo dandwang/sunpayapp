@@ -300,6 +300,8 @@
       "MERCHANT_PAYMENT": "Payment",
       "MERCHANT_REFUND": "Refund",
       "MERCHANT_TRANSFER": "Transfer",
+      "MERCHANT_TRANSFER_IN": "Transfer In",
+      "MERCHANT_TRANSFER_OUT": "Transfer Out",
       "MERCHANT_UP_PAY": "Payment",
       "MOBILE_RECHARGE": "Mobile Top Up",
       "PASSWORD_TRANSFER_IN": "Crypto transfer in",
