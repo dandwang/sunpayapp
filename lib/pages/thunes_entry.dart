@@ -670,8 +670,8 @@ class _FieldListSelectionState extends ConsumerState<_FieldListSelection> {
   @override
   Widget build(BuildContext context) {
     final index = ref.watch(_selectedIndexOfFieldsListProvider);
-    final entry = widget.entries.firstWhereOrNull((e) => e.value == index);
-    _controller.text = entry?.label ?? '';
+    final selectedEntry = widget.entries.firstWhereOrNull((e) => e.value == index);
+    _controller.text = selectedEntry?.label ?? '';
     return _Box(
       title: t.thunes.selectRequiredFields,
       child: LayoutBuilder(
@@ -931,21 +931,39 @@ class _DropdownMenuState extends ConsumerState<_DropdownMenu> {
   Widget build(BuildContext context) {
     final provider = widget.field.selectedValueProvider;
     final value = ref.watch(provider);
-    final entry = widget.entries.firstWhereOrNull((e) => e.value == value);
-    _controller.text = entry?.label ?? '';
-    return _Box(
-      title: widget.field.localizedKeyName,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return DropdownMenu<String>(
-            controller: _controller,
-            width: constraints.maxWidth,
-            hintText: t.thunes.hint.select,
-            inputDecorationTheme: const InputDecorationTheme(
-              contentPadding: EdgeInsets.only(left: 12),
+    final selectedEntry = widget.entries.firstWhereOrNull((e) => e.value == value);
+    _controller.text = selectedEntry?.label ?? '';
+    return FormField(
+      validator: nonNullValidator,
+      builder: (FormFieldState fieldState) => Consumer(
+        builder: (context, ref, _) {
+          ref.listen(provider, (_, newValue) {
+            fieldState
+              ..reset()
+              ..didChange(newValue);
+          });
+          return _Box(
+            title: widget.field.localizedKeyName,
+            child: Column(
+              children: [
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    return DropdownMenu<String>(
+                      controller: _controller,
+                      width: constraints.maxWidth,
+                      hintText: t.thunes.hint.select,
+                      inputDecorationTheme: const InputDecorationTheme(
+                        contentPadding: EdgeInsets.only(left: 12),
+                      ),
+                      dropdownMenuEntries: widget.entries,
+                      onSelected: (value) =>
+                          ref.read(provider.notifier).set(value),
+                    );
+                  },
+                ),
+                if (fieldState.hasError) _ErrorText(fieldState.errorText!),
+              ],
             ),
-            dropdownMenuEntries: widget.entries,
-            onSelected: (value) => ref.read(provider.notifier).set(value),
           );
         },
       ),
