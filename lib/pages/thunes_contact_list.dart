@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/utils/misc.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/thunes/client.dart';
@@ -31,8 +32,8 @@ class _ListView extends ConsumerWidget {
     final provider = thunesContactPaginationProvider(withdrawWayId);
     final asyncPagination = ref.watch(provider);
     return PaginationView<ThunesContact, ThunesContact>(
-      modelsToItems: (models) => models,
       asyncPagination: asyncPagination,
+      modelsToItems: passThrough,
       itemBuilder: (context, item) => ThunesContactTile(item),
       separatorBuilder: (context, index) => const SizedBox(height: 16),
       onRefresh: () => ref.refresh(provider.future),

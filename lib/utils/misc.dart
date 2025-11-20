@@ -10,3 +10,5 @@ Future<void> delayThrowingException<T>(Future<void> Function() future) async {
     Future(() => throw (e));
   }
 }
+
+T passThrough<T>(T arg) => arg;

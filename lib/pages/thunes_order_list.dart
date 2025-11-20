@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../i18n/strings.g.dart';
 import '../models/thunes/client.dart';
 import '../providers/paginations.dart';
+import '../utils/misc.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 
@@ -27,8 +28,8 @@ class _ListView extends ConsumerWidget {
     final provider = thunesOrderPaginationProvider;
     final asyncPagination = ref.watch(provider);
     return PaginationView<ThunesOrder, ThunesOrder>(
-      modelsToItems: (models) => models,
       asyncPagination: asyncPagination,
+      modelsToItems: passThrough,
       itemBuilder: (context, item) => ThunesOrderTile(item),
       separatorBuilder: (context, index) => const SizedBox(height: 16),
       onRefresh: () => ref.refresh(provider.future),

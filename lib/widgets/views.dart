@@ -321,8 +321,8 @@ class BillListView extends ConsumerWidget {
     final provider = billPaginationProvider(asset?.symbol);
     final asyncPagination = ref.watch(provider);
     return PaginationView<Bill, DailyBills>(
-      modelsToItems: makeDailyBillsList,
       asyncPagination: asyncPagination,
+      modelsToItems: makeDailyBillsList,
       itemBuilder: (context, item) => DailyBillsTile(item),
       separatorBuilder: (context, index) => const SizedBox(height: 16),
       onRefresh: () => ref.refresh(provider.future),
@@ -333,8 +333,8 @@ class BillListView extends ConsumerWidget {
 }
 
 class PaginationView<Model, Item> extends StatelessWidget {
-  final List<Item> Function(List<Model>) modelsToItems;
   final AsyncValue<Pagination<Model>> asyncPagination;
+  final List<Item> Function(List<Model>) modelsToItems;
   final Widget Function(BuildContext, Item) itemBuilder;
   final Widget Function(BuildContext, int) separatorBuilder;
   final Future<void> Function() onRefresh;
@@ -342,8 +342,8 @@ class PaginationView<Model, Item> extends StatelessWidget {
   final void Function() onReload;
   const PaginationView({
     super.key,
-    required this.modelsToItems,
     required this.asyncPagination,
+    required this.modelsToItems,
     required this.itemBuilder,
     required this.separatorBuilder,
     required this.onRefresh,
