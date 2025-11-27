@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../common/extensions/string.dart';
+import '../common/providers/debounce.dart';
 import '../common/providers/simple_states.dart';
 import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
@@ -168,7 +169,9 @@ Future<ThunesRate?> thunesRate(Ref ref) async {
 
 @riverpod
 Future<ThunesFee?> thunesFee(Ref ref) async {
-  final withdrawAmount = ref.watch(thunesWithdrawAmountProvider);
+  final withdrawAmount = ref
+      .watch(debounceProvider(ref.watch(thunesWithdrawAmountProvider)))
+      .value;
   if (withdrawAmount == null || withdrawAmount.isEmpty) return null;
   final withdraw = await ref.watch(thunesSelectedWithdrawConfigProvider.future);
   if (withdraw == null) return null;

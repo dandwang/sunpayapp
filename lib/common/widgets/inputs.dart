@@ -22,9 +22,6 @@ class TextFieldInput extends ConsumerStatefulWidget {
   /// the initial text
   final String? initialText;
 
-  /// update the state of inputProvider when input text changes
-  final bool updateInputProviderOnChanged;
-
   /// scroll the text to the end on init
   final bool scrollToEndOnInit;
 
@@ -60,7 +57,6 @@ class TextFieldInput extends ConsumerStatefulWidget {
     this.desensitizer,
     this.desensitizedTextCover,
     this.initialText,
-    this.updateInputProviderOnChanged = false,
     this.scrollToEndOnInit = false,
     this.isDense = false,
     this.readOnly = false,
@@ -105,6 +101,8 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
   void initState() {
     super.initState();
 
+    _inputController.addListener(_inputListener);
+
     Future(() {
       _setText(_initialText);
       if (widget.scrollToEndOnInit) {
@@ -115,6 +113,7 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
 
   @override
   void dispose() {
+    _inputController.removeListener(_inputListener);
     _inputController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -129,7 +128,7 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
 
     if (widget.resetProvider case final resetProvider?) {
       ref.listen(resetProvider, (_, newText) {
-        _setText(newText);
+        _setText(newText ?? '');
         setState(() {
           // only apply autovalidate mode on non-empty text
           _autovalidateMode = (newText?.isNotEmpty ?? false)
@@ -141,7 +140,7 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
     return Focus(
       onFocusChange: (focused) {
         if (!focused) {
-          _setText(_inputController.text);
+          setState(() {});
         }
         // only use autovalidate mode on focus to prevent showing error text after reset
         setState(() {
@@ -180,9 +179,6 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
             inputFormatters: widget.inputFormatters,
             keyboardType: widget.keyboardType,
             onChanged: (value) {
-              if (widget.updateInputProviderOnChanged) {
-                ref.read(widget.inputProvider.notifier).set(value);
-              }
               // sync suffix icon state with controller's text
               setState(() {});
             },
@@ -202,23 +198,27 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
     );
   }
 
-  void _setText(String? text) {
-    ref.read(widget.inputProvider.notifier).set(text);
-    setState(() {
-      _inputController.text = text ?? '';
-      if (widget.desensitizer case final desensitizer?) {
-        _desensitizedText = desensitizer(text);
-      }
-    });
+  void _inputListener() {
+    final newText = _inputController.text;
+    ref.read(widget.inputProvider.notifier).set(newText);
+    if (widget.desensitizer case final desensitizer?) {
+      setState(() {
+        _desensitizedText = desensitizer(newText);
+      });
+    }
   }
 
-  String? get _initialText {
+  void _setText(String text) {
+    _inputController.text = text;
+  }
+
+  String get _initialText {
     // NOTE: the priority: inputProvider > resetProvider > widget.initialText
     if (ref.read(widget.inputProvider) case final text?) return text;
     if (widget.resetProvider case final resetProvider?) {
       if (ref.read(resetProvider) case final text?) return text;
     }
-    return widget.initialText;
+    return widget.initialText ?? '';
   }
 
   bool get _shouldShowDesensitizedText =>

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../common/providers/debounce.dart';
 import '../common/providers/simple_states.dart';
 import '../common/widgets/inputs.dart';
 import '../common/extensions/async_value.dart';
@@ -588,7 +589,9 @@ class _ThunesField extends ConsumerWidget {
     // china union pay card number
     ThunesKey.cardNumber => Consumer(
       builder: (context, ref, _) {
-        final cardNumber = ref.watch(field.inputTextProvider);
+        final cardNumber = ref
+            .watch(debounceProvider(ref.watch(field.inputTextProvider)))
+            .value;
         final forceErrorText = ref
             .watch(
               thunesChinaUnionPayCardNumberForceErrorTextProvider(cardNumber),
@@ -670,7 +673,9 @@ class _FieldListSelectionState extends ConsumerState<_FieldListSelection> {
   @override
   Widget build(BuildContext context) {
     final index = ref.watch(_selectedIndexOfFieldsListProvider);
-    final selectedEntry = widget.entries.firstWhereOrNull((e) => e.value == index);
+    final selectedEntry = widget.entries.firstWhereOrNull(
+      (e) => e.value == index,
+    );
     _controller.text = selectedEntry?.label ?? '';
     return _Box(
       title: t.thunes.selectRequiredFields,
@@ -931,7 +936,9 @@ class _DropdownMenuState extends ConsumerState<_DropdownMenu> {
   Widget build(BuildContext context) {
     final provider = widget.field.selectedValueProvider;
     final value = ref.watch(provider);
-    final selectedEntry = widget.entries.firstWhereOrNull((e) => e.value == value);
+    final selectedEntry = widget.entries.firstWhereOrNull(
+      (e) => e.value == value,
+    );
     _controller.text = selectedEntry?.label ?? '';
     return FormField(
       validator: nonNullValidator,
