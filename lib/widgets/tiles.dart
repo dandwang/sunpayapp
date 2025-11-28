@@ -96,6 +96,7 @@ class DailyBillsTile extends StatelessWidget {
       onTap: () {
         showAppSheet(
           context,
+          useSafeArea: true,
           builder: (_) => BillDetailSheet(bill: bill),
         );
       },

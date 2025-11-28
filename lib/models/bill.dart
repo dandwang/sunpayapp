@@ -352,7 +352,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         if (bizType == BizType.transferOut)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         reciprocalAccount,
-        if (nickname != null) reciprocalNickname,
+        if (extraTransferType != ExtraTransferType.khqr && nickname != null)
+          reciprocalNickname,
         reciprocalCompany,
         createdDate,
         completedDate,

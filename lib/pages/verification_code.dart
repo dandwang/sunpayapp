@@ -130,13 +130,14 @@ class _Inputs extends _ConsumerWidget {
     try {
       showLoading();
       ref.read(loadingProvider.notifier).set(true);
-      await ref.read(apiVerifySmsCodeProvider(data).future);
       if (syncCallAfterVerified != null) {
         final succeed = await syncCallAfterVerified?.call(code);
         if (succeed != true) {
           ref.read(loadingProvider.notifier).set(false);
           return;
         }
+      } else {
+        await ref.read(apiVerifySmsCodeProvider(data).future);
       }
       hideLoading();
       ref.read(loadingProvider.notifier).set(false);
