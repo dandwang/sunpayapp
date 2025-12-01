@@ -293,7 +293,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             token = await ref.read(apiLoginProvider(params).future);
             return true;
           } catch (e) {
-            // showErrorToast(e);
+            showErrorToast(e);
             return false;
           }
         },
