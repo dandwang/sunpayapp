@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../common/extensions/string.dart';
 import '../common/providers/debounce.dart';
-import '../common/providers/simple_states.dart';
+import '../common/providers/values.dart';
 import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
 import '../models/thunes/client.dart';
@@ -18,7 +18,7 @@ import 'apis.dart';
 
 part 'thunes.g.dart';
 
-enum ThunesSimpleState {
+enum ThunesValueType {
   selectedCurrencyCode,
   selectedCountryCode,
   selectedWithdrawWayId,
@@ -30,29 +30,30 @@ enum ThunesSimpleState {
 }
 
 // selected currency code
-final thunesSelectedCurrencyCodeProvider = simpleStateProvider<String>(
-  ThunesSimpleState.selectedCurrencyCode.id,
+final thunesSelectedCurrencyCodeProvider = nullableValueProvider<String>(
+  ThunesValueType.selectedCurrencyCode.id,
 );
 // selected country code
-final thunesSelectedCountryCodeProvider = simpleStateProvider<String>(
-  ThunesSimpleState.selectedCountryCode.id,
+final thunesSelectedCountryCodeProvider = nullableValueProvider<String>(
+  ThunesValueType.selectedCountryCode.id,
 );
 // selected withdraw way id
-final thunesSelectedWithdrawWayIdProvider = simpleStateProvider<String>(
-  ThunesSimpleState.selectedWithdrawWayId.id,
+final thunesSelectedWithdrawWayIdProvider = nullableValueProvider<String>(
+  ThunesValueType.selectedWithdrawWayId.id,
 );
 // whether or not save as recent contacts
-final thunesSaveToContactsProvider = simpleStateTProvider<bool>(
-  ThunesSimpleState.saveToRecentContacts.id,
+final thunesSaveToContactsProvider = valueProvider<bool>(
+  ThunesValueType.saveToRecentContacts.id,
   initialValue: true,
 );
 // withdraw amount
-final thunesWithdrawAmountProvider = simpleStateProvider<String>(
-  ThunesSimpleState.withdrawAmount.id,
+final thunesWithdrawAmountProvider = valueProvider<String>(
+  ThunesValueType.withdrawAmount.id,
+  initialValue: '',
 );
 // selected contact from contact list
-final thunesSelectedContactProvider = simpleStateProvider<ThunesContact>(
-  ThunesSimpleState.selectedContact.id,
+final thunesSelectedContactProvider = nullableValueProvider<ThunesContact>(
+  ThunesValueType.selectedContact.id,
 );
 
 @riverpod
@@ -333,7 +334,7 @@ class ThunesUtils extends _$ThunesUtils {
 
   String? _readFullPhoneNumber(ThunesField field) {
     final countryDialCode = ref.read(field.selectedValueProvider) ?? '';
-    final phoneNumber = ref.read(field.inputTextProvider) ?? '';
+    final phoneNumber = ref.read(field.inputTextProvider);
     if (countryDialCode.isEmpty && phoneNumber.isEmpty) return '';
     final countryDialCodeWithoutPlus = countryDialCode.trimStart('+');
     return '+$countryDialCodeWithoutPlus $phoneNumber';
@@ -350,12 +351,12 @@ class ThunesUtils extends _$ThunesUtils {
   void _setFullPhoneNumber(ThunesField field, String? fullPhoneNumber) {
     if (fullPhoneNumber == null) {
       ref.read(field.selectedValueProvider.notifier).set(null);
-      ref.read(field.resetInputProvider.notifier).set(null);
+      ref.read(field.resetInputProvider.notifier).set('');
     } else {
       final (countryDialCode, phoneNumber) =
           fullPhoneNumber.extractCountryDialCodeAndPhoneNumber;
       ref.read(field.selectedValueProvider.notifier).set(countryDialCode);
-      ref.read(field.resetInputProvider.notifier).set(phoneNumber);
+      ref.read(field.resetInputProvider.notifier).set(phoneNumber ?? '');
     }
   }
 
@@ -364,7 +365,7 @@ class ThunesUtils extends _$ThunesUtils {
   }
 
   void _setInputTextValue(ThunesField field, String? fieldValue) {
-    ref.read(field.resetInputProvider.notifier).set(fieldValue);
+    ref.read(field.resetInputProvider.notifier).set(fieldValue ?? '');
   }
 }
 

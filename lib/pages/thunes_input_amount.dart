@@ -67,7 +67,6 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
         currencyConfig != null &&
         rate != null &&
         fee != null &&
-        withdrawAmount != null &&
         withdrawAmount.isNotEmpty;
     return AppScaffold(
       appBar: AppBar(

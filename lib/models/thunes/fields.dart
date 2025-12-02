@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 import '../../common/extensions/string.dart';
-import '../../common/providers/simple_states.dart';
+import '../../common/providers/values.dart';
 import '../../common/regular_expressions.dart';
 import '../../i18n/strings.g.dart';
 import 'keys.dart';
@@ -96,7 +96,7 @@ sealed class ThunesField {
   static const selectedIndexOfFieldsListProviderIdSuffix =
       'selectedIndexOfFieldsList';
 
-  static SimpleStateProvider<int> selectedIndexOfFieldsListProvider(
+  static NullableValueProvider<int> selectedIndexOfFieldsListProvider(
     ThunesFieldType type,
   ) => switch (type) {
     ThunesFieldType.credit =>
@@ -107,15 +107,15 @@ sealed class ThunesField {
       ThunesSenderField.selectedIndexOfFieldsListProvider,
   };
 
-  SimpleStateProvider<String> get inputTextProvider =>
-      simpleStateProvider<String>('$runtimeType.${key.name}.input');
-  SimpleStateProvider<String> get resetInputProvider =>
-      simpleStateProvider<String>(
-        '$runtimeType.${key.name}.reset',
-        alwaysUpdateState: true,
-      );
-  SimpleStateProvider<String> get selectedValueProvider =>
-      simpleStateProvider('$runtimeType.${key.name}.select');
+  ValueProvider<String> get inputTextProvider =>
+      valueProvider<String>('$runtimeType.${key.name}.input', initialValue: '');
+  ValueProvider<String> get resetInputProvider => valueProvider<String>(
+    '$runtimeType.${key.name}.reset',
+    initialValue: '',
+    alwaysUpdateState: true,
+  );
+  NullableValueProvider<String> get selectedValueProvider =>
+      nullableValueProvider('$runtimeType.${key.name}.select');
 
   @override
   bool operator ==(Object other) =>
@@ -133,8 +133,8 @@ class ThunesCreditField extends ThunesField {
 
   const ThunesCreditField(this.thunesKey);
 
-  static SimpleStateProvider<int> selectedIndexOfFieldsListProvider =
-      simpleStateProvider<int>(
+  static NullableValueProvider<int> selectedIndexOfFieldsListProvider =
+      nullableValueProvider<int>(
         'credit.${ThunesField.selectedIndexOfFieldsListProviderIdSuffix}',
         alwaysUpdateState: true,
       );
@@ -152,8 +152,8 @@ class ThunesBeneficiaryField extends ThunesField {
 
   const ThunesBeneficiaryField(this.thunesKey);
 
-  static SimpleStateProvider<int> selectedIndexOfFieldsListProvider =
-      simpleStateProvider<int>(
+  static NullableValueProvider<int> selectedIndexOfFieldsListProvider =
+      nullableValueProvider<int>(
         'beneficiary.${ThunesField.selectedIndexOfFieldsListProviderIdSuffix}',
         alwaysUpdateState: true,
       );
@@ -171,8 +171,8 @@ class ThunesSenderField extends ThunesField {
 
   const ThunesSenderField(this.thunesKey);
 
-  static SimpleStateProvider<int> selectedIndexOfFieldsListProvider =
-      simpleStateProvider<int>(
+  static NullableValueProvider<int> selectedIndexOfFieldsListProvider =
+      nullableValueProvider<int>(
         'sender.${ThunesField.selectedIndexOfFieldsListProviderIdSuffix}',
         alwaysUpdateState: true,
       );

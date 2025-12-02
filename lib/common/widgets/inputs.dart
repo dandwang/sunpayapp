@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../providers/simple_states.dart';
+import '../providers/values.dart';
 
 class TextFieldInput extends ConsumerStatefulWidget {
   final String? id;
 
   /// sync with the input text
-  final SimpleStateProvider<String> inputProvider;
+  final ValueProvider<String> inputProvider;
 
   /// reset the input text
-  final SimpleStateProvider<String>? resetProvider;
+  final ValueProvider<String>? resetProvider;
 
   /// desensitize the input text
   final String? Function(String?)? desensitizer;
@@ -104,7 +104,8 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
     _inputController.addListener(_inputListener);
 
     Future(() {
-      _setText(_initialText);
+      final currentText = ref.read(widget.inputProvider);
+      _setText(widget.initialText ?? currentText);
       if (widget.scrollToEndOnInit) {
         _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
       }
@@ -128,10 +129,10 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
 
     if (widget.resetProvider case final resetProvider?) {
       ref.listen(resetProvider, (_, newText) {
-        _setText(newText ?? '');
+        _setText(newText);
         setState(() {
           // only apply autovalidate mode on non-empty text
-          _autovalidateMode = (newText?.isNotEmpty ?? false)
+          _autovalidateMode = newText.isNotEmpty
               ? widget.autovalidateMode
               : null;
         });
@@ -212,14 +213,14 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
     _inputController.text = text;
   }
 
-  String get _initialText {
-    // NOTE: the priority: inputProvider > resetProvider > widget.initialText
-    if (ref.read(widget.inputProvider) case final text?) return text;
-    if (widget.resetProvider case final resetProvider?) {
-      if (ref.read(resetProvider) case final text?) return text;
-    }
-    return widget.initialText ?? '';
-  }
+  // String get _initialText {
+  //   // NOTE: the priority: inputProvider > resetProvider > widget.initialText
+  //   if (ref.read(widget.inputProvider) case final text?) return text;
+  //   if (widget.resetProvider case final resetProvider?) {
+  //     if (ref.read(resetProvider) case final text?) return text;
+  //   }
+  //   return widget.initialText ?? '';
+  // }
 
   bool get _shouldShowDesensitizedText =>
       !_focused &&
@@ -240,9 +241,9 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
 }
 
 class PhoneNumberInput extends ConsumerStatefulWidget {
-  final SimpleStateProvider<String> countryDialCodeProvider;
-  final SimpleStateProvider<String> phoneNumberInputProvider;
-  final SimpleStateProvider<String>? phoneNumberResetProvider;
+  final NullableValueProvider<String> countryDialCodeProvider;
+  final ValueProvider<String> phoneNumberInputProvider;
+  final ValueProvider<String>? phoneNumberResetProvider;
   final String? initialCountryDialCode;
   final String? initialPhoneNumber;
   final AutovalidateMode? autovalidateMode;

@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../common/providers/debounce.dart';
-import '../common/providers/simple_states.dart';
+import '../common/providers/values.dart';
 import '../common/widgets/inputs.dart';
 import '../common/extensions/async_value.dart';
 import '../extensions/date_time.dart';
@@ -703,7 +703,7 @@ class _FieldListSelectionState extends ConsumerState<_FieldListSelection> {
     super.dispose();
   }
 
-  SimpleStateProvider<int> get _selectedIndexOfFieldsListProvider =>
+  NullableValueProvider<int> get _selectedIndexOfFieldsListProvider =>
       ThunesField.selectedIndexOfFieldsListProvider(widget.type);
 }
 
@@ -780,7 +780,7 @@ class _PhoneNumberField extends ConsumerWidget {
     );
   }
 
-  SimpleStateProvider<String> get _countryDialCodeProvider =>
+  NullableValueProvider<String> get _countryDialCodeProvider =>
       field.selectedValueProvider;
 }
 
