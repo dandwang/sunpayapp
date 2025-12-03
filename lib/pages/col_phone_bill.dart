@@ -142,10 +142,9 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
     if (telNo.startsWith('0') && telNo.length < 3) {
       return;
     }
-    final prefix =
-        telNo.startsWith('0')
-            ? telNo.substring(0, 3)
-            : '0${telNo.substring(0, 2)}';
+    final prefix = telNo.startsWith('0')
+        ? telNo.substring(0, 3)
+        : '0${telNo.substring(0, 2)}';
     final products = widget.data.findProducts(prefix);
     if (products != null && products.isNotEmpty) {
       ref.read(errorProvider.notifier).set('');
@@ -182,12 +181,11 @@ class _CoinSelector extends ConsumerWidget {
     final config = ref.read(getPhoneBillConfigProvider).value!;
     final coin = await showAppSheet<String>(
       ref.context,
-      builder:
-          (_) => ListTileSheet(
-            title: t.transfer.pickCoin,
-            items: config.availableCoins,
-            selectedItem: selectedCoin,
-          ),
+      builder: (_) => ListTileSheet(
+        title: t.transfer.pickCoin,
+        items: config.availableCoins,
+        selectedItem: selectedCoin,
+      ),
     );
     if (coin != null) {
       ref.read(colSelectedCoinProvider.notifier).set(coin);
@@ -219,10 +217,9 @@ class _AmountSelector extends ConsumerWidget with _Providers {
     if (telNo.startsWith('0') && telNo.length < 3) {
       return;
     }
-    final prefix =
-        telNo.startsWith('0')
-            ? telNo.substring(0, 3)
-            : '0${telNo.substring(0, 2)}';
+    final prefix = telNo.startsWith('0')
+        ? telNo.substring(0, 3)
+        : '0${telNo.substring(0, 2)}';
     final products = data.findProducts(prefix);
     if (products == null || products.isEmpty) {
       showToast(t.costOfLiving.toast.unsupport);
@@ -255,10 +252,9 @@ class _AmountSelector extends ConsumerWidget with _Providers {
         ref.invalidate(selectedPhoneBillProductProvider);
         return;
       }
-      final prefix =
-          telNo.startsWith('0')
-              ? telNo.substring(0, 3)
-              : '0${telNo.substring(0, 2)}';
+      final prefix = telNo.startsWith('0')
+          ? telNo.substring(0, 3)
+          : '0${telNo.substring(0, 2)}';
       final products = data.findProducts(prefix);
       if (products != null && products.isNotEmpty) {
         final index = products.indexWhere((e) => e.id == selectedProduct.id);
@@ -342,8 +338,9 @@ class _Summary extends ConsumerWidget with _Providers {
         _SummaryTile(
           isPrimary: false,
           title: '${t.costOfLiving.amount}: ',
-          subtitle:
-              product != null ? '${product.amount} ${product.coin}' : '--',
+          subtitle: product != null
+              ? '${product.amount} ${product.coin}'
+              : '--',
         ),
         if (coin != null && coin != product?.coin)
           Column(
@@ -391,6 +388,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       var order = await ref.read(createPhoneBillOrderProvider(data).future);
       ref.read(loadingProvider.notifier).set(false);
       final pinCode = await showPinCodeVerify(ref);
+      if (!ref.context.mounted) return;
       if (pinCode != null) {
         showPaymentProcess(
           context: ref.context,
@@ -398,7 +396,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           asyncPayment: () async {
             String orderId = order['orderNo'];
             try {
-              final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+              final signature = await ref
+                  .read(payCryptoInstanceProvider.notifier)
+                  .sign(order['clientSign']);
               order['clientSign'] = signature;
               order['payPassword'] = pinCode;
               await ref.read(payPhoneBillOrderProvider(order).future);
@@ -429,10 +429,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final coin = ref.watch(colSelectedCoinProvider);
     final product = ref.watch(selectedPhoneBillProductProvider);
     final loading = ref.watch(loadingProvider);
-    var state =
-        coin == null || product == null
-            ? ButtonState.disabled
-            : ButtonState.enabled;
+    var state = coin == null || product == null
+        ? ButtonState.disabled
+        : ButtonState.enabled;
     if (telNo.length < 6) {
       state = ButtonState.disabled;
     }
@@ -456,10 +455,9 @@ class _SummaryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var textStyle =
-        isPrimary
-            ? Theme.of(context).textTheme.bodyMedium
-            : Theme.of(context).textTheme.bodySmall;
+    var textStyle = isPrimary
+        ? Theme.of(context).textTheme.bodyMedium
+        : Theme.of(context).textTheme.bodySmall;
     textStyle = textStyle?.copyWith(
       color: isPrimary ? AppColors.primary : AppColors.grey8F,
     );
@@ -478,7 +476,8 @@ mixin _Providers {
       textInputProvider(TextInputClan.rechargePhoneNumber);
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.rechargeError);
-  TextInputProvider get favoriteRemarkProvider => textInputProvider(TextInputClan.remark);
+  TextInputProvider get favoriteRemarkProvider =>
+      textInputProvider(TextInputClan.remark);
   BoolValueProvider get isFavoriteProvider =>
       boolValueProvider(BoolValueClan.addFavorite);
   BoolValueProvider get loadingProvider =>

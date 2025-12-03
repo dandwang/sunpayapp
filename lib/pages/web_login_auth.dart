@@ -21,9 +21,7 @@ class WebLoginAuth extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Text(
         t.webLoginAuth.desc,
-        style: textTheme.bodyLarge?.copyWith(
-          fontSize: 18,
-        ),
+        style: textTheme.bodyLarge?.copyWith(fontSize: 18),
         textAlign: TextAlign.center,
       ),
     );
@@ -39,6 +37,7 @@ class WebLoginAuth extends ConsumerWidget {
             showLoading();
             try {
               await ref.read(apiWebLoginProvider(code).future);
+              if (!context.mounted) return;
               context.pop();
             } catch (e) {
               showErrorToast(e);

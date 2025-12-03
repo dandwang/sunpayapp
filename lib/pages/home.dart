@@ -384,6 +384,7 @@ class _MainButtons extends ConsumerWidget {
           permissions!,
         );
         if (!passed) return;
+        if (!context.mounted) return;
         context.pushNamed(AppRoute.exchange.name);
       },
     );
@@ -400,6 +401,7 @@ class _MainButtons extends ConsumerWidget {
           permissions!,
         );
         if (!passed) return;
+        if (!context.mounted) return;
         context.pushNamed(AppRoute.thunesEntry.name);
       },
     );

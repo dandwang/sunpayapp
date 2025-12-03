@@ -111,26 +111,34 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     try {
       final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
       if (allCurrencies != null) {
-        final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+        final m = allCurrencies
+            .firstWhere((e) => e.currency == coin)
+            .displayDecimals;
         final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
         if (!hasMatch) {
-          ref.read(amountErrorProvider.notifier).set(t.transfer.amountPrecision(m: m));
+          ref
+              .read(amountErrorProvider.notifier)
+              .set(t.transfer.amountPrecision(m: m));
           return;
         }
       }
 
       ref.read(loadingProvider.notifier).set(true);
-      final remainAmount = await ref.read(apiGetAmountRemainsProvider(bizType: 'TRANSFER_BANK', coin: coin).future);
+      final remainAmount = await ref.read(
+        apiGetAmountRemainsProvider(
+          bizType: 'TRANSFER_BANK',
+          coin: coin,
+        ).future,
+      );
       if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
         throw t.transfer.amountRemain(amount: '$remainAmount $coin');
       }
       final balance = await ref.read(apiGetBalanceProvider(coin).future);
-      ref.read(loadingProvider.notifier).set(false);
+      if (!ref.context.mounted) return;
       if (Decimal.parse(amount) > Decimal.parse(balance)) {
         ref.read(amountErrorProvider.notifier).set(t.transfer.lessBalance);
         return;
       }
-
       final data = TransferPreview(
         mode: TransferMode.bakongBank,
         user: account,
@@ -143,8 +151,9 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     } catch (e) {
       if (ref.context.mounted) {
         showErrorToast(e);
-        ref.read(loadingProvider.notifier).set(false);
       }
+    } finally {
+      ref.read(loadingProvider.notifier).set(false);
     }
   }
 
@@ -188,12 +197,11 @@ class _BankSheetView extends ConsumerWidget {
       ),
       AsyncData(:final value) => Builder(
         builder: (_) {
-          final banks =
-              value
-                  .where(
-                    (e) => e.name.toLowerCase().contains(keyword.toLowerCase()),
-                  )
-                  .toList();
+          final banks = value
+              .where(
+                (e) => e.name.toLowerCase().contains(keyword.toLowerCase()),
+              )
+              .toList();
           return SingleChildScrollView(
             child: Column(
               children: [

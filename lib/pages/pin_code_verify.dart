@@ -251,7 +251,8 @@ class BatchTransferContentView extends PinCodeContentView {
 }
 
 mixin _Providers {
-  TextInputProvider get codeProvider => textInputProvider(TextInputClan.pinCode);
+  TextInputProvider get codeProvider =>
+      textInputProvider(TextInputClan.pinCode);
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.pinCodeError);
   BoolValueProvider get loadingProvider =>
@@ -342,8 +343,8 @@ class _ErrorText extends ConsumerWidget with _Providers {
                     color: AppColors.blue,
                     fontWeight: FontWeight.bold,
                   ),
-                  recognizer:
-                      TapGestureRecognizer()..onTap = () => onContact(ref),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () => onContact(ref),
                 ),
               ],
             ),
@@ -393,11 +394,14 @@ class _Inputs extends ConsumerWidget with _Providers {
       if (forceVerify) {
         unlockScreen();
       } else {
+        if (!ref.context.mounted) return;
         Navigator.of(ref.context, rootNavigator: true).pop(code);
       }
     } catch (e) {
       if (ref.context.mounted) {
-        ref.read(errorProvider.notifier).set(e.errorMessage ?? t.error.common.network);
+        ref
+            .read(errorProvider.notifier)
+            .set(e.errorMessage ?? t.error.common.network);
         ref.read(loadingProvider.notifier).set(false);
         ref.read(textInputProvider(TextInputClan.pinCode).notifier).set('');
       }

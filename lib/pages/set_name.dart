@@ -16,7 +16,8 @@ mixin _Providers {
   TextInputProvider get nameProvider => textInputProvider(TextInputClan.name);
   StringValueProvider get nameErrorProvider =>
       stringValueProvider(StringValueClan.nameError);
-  TextInputProvider get passwordProvider => textInputProvider(TextInputClan.password);
+  TextInputProvider get passwordProvider =>
+      textInputProvider(TextInputClan.password);
   StringValueProvider get passwordErrorProvider =>
       stringValueProvider(StringValueClan.passwordError);
   BoolValueProvider get visibleProvider =>
@@ -146,6 +147,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           token: token,
         ).future,
       );
+      if (!ref.context.mounted) return;
       Navigator.of(ref.context).pop(true);
     } catch (e) {
       if (ref.context.mounted) {

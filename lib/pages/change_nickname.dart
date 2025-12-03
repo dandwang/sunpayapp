@@ -31,6 +31,7 @@ class ChangeNicknamePage extends ConsumerWidget {
           TextButton(
             onPressed: () async {
               await _updateNickname(ref, nickname);
+              if (!context.mounted) return;
               Navigator.of(context).pop();
             },
             child: Text(t.common.save),

@@ -150,15 +150,14 @@ class _Inputs extends _ConsumerWidget {
       } else {
         await ref.read(apiVerifySmsCodeProvider(data).future);
       }
-      hideLoading();
-      ref.read(loadingProvider.notifier).set(false);
+      if (!ref.context.mounted) return;
       Navigator.of(ref.context).pop(code);
     } catch (e) {
       showErrorToast(e);
-      ref.read(loadingProvider.notifier).set(false);
       ref.read(codeProvider.notifier).set('');
     } finally {
       hideLoading();
+      ref.read(loadingProvider.notifier).set(false);
     }
   }
 

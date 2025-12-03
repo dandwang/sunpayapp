@@ -29,7 +29,10 @@ class _ScanPageState extends ConsumerState<ScanPage> {
   bool _torchOn = false;
 
   bool _processing = false;
-  final configProvider = getTransferConfigProvider(bizType: 'TRANSFER_WALLET', dr: 1);
+  final configProvider = getTransferConfigProvider(
+    bizType: 'TRANSFER_WALLET',
+    dr: 1,
+  );
 
   @override
   void initState() {
@@ -100,10 +103,9 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         spacing: 20,
         children: [
           _cameraButton(
-            icon:
-                _torchOn
-                    ? 'assets/camera_flash_on.png'
-                    : 'assets/camera_flash.png',
+            icon: _torchOn
+                ? 'assets/camera_flash_on.png'
+                : 'assets/camera_flash.png',
             text: t.scanQrcode.torch,
             textColor: _torchOn ? Colors.black : textColor,
             backgroundColor: _torchOn ? Colors.white : backgroundColor,
@@ -193,8 +195,9 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       final qrcode = codes[0].rawValue!;
       logger.d('Detected Qrcode: $qrcode');
       await _beep();
-
+      if (!mounted) return;
       final uri = Uri.parse(qrcode);
+
       /// 授权登录
       if (uri.queryParameters.containsKey('loginCode')) {
         final String loginCode = uri.queryParameters['loginCode']!;
@@ -214,7 +217,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         return;
       }
 
-
       showLoading();
       final payee = await ref.read(
         apiParseQrcodeProvider(qrcode: qrcode).future,
@@ -224,7 +226,10 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         return;
       }
       final config = await ref.watch(configProvider.future);
-      final findCoin = config.firstWhereOrNull((e) => e.currencyCode == payee.coin!.symbol);
+      if (!mounted) return;
+      final findCoin = config.firstWhereOrNull(
+        (e) => e.currencyCode == payee.coin!.symbol,
+      );
       if (findCoin == null) {
         showToast(t.scanQrcode.cannotRecognize);
         return;

@@ -157,10 +157,9 @@ class _Agreement extends ConsumerWidget with _Providers {
         CupertinoButton(
           padding: EdgeInsets.zero,
           sizeStyle: CupertinoButtonSize.small,
-          child:
-              agreed
-                  ? Icon(Icons.check_circle, size: 14, color: color)
-                  : Icon(Icons.circle_outlined, size: 14, color: color),
+          child: agreed
+              ? Icon(Icons.check_circle, size: 14, color: color)
+              : Icon(Icons.circle_outlined, size: 14, color: color),
           onPressed: () {
             if (loading) {
               return;
@@ -177,21 +176,19 @@ class _Agreement extends ConsumerWidget with _Providers {
                 TextSpan(
                   text: '《${context.t.sign.policyPrivacy}》',
                   style: textStyle?.copyWith(color: AppColors.primary),
-                  recognizer:
-                      TapGestureRecognizer()
-                        ..onTap = () {
-                          final lang =
-                              LocaleSettings.currentLocale.languageRegionCode;
-                          final url =
-                              '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
-                          context.pushNamed(
-                            AppRoute.web.name,
-                            extra: WebInfo(
-                              title: context.t.sign.policyPrivacy,
-                              url: url,
-                            ),
-                          );
-                        },
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () {
+                      final lang =
+                          LocaleSettings.currentLocale.languageRegionCode;
+                      final url = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
+                      context.pushNamed(
+                        AppRoute.web.name,
+                        extra: WebInfo(
+                          title: context.t.sign.policyPrivacy,
+                          url: url,
+                        ),
+                      );
+                    },
                 ),
               ],
             ),
@@ -212,15 +209,14 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       await ref.read(
         apiCheckUserExistProvider(telCode: telCode, telNo: telNo).future,
       );
-      ref.read(loadingProvider.notifier).set(false);
+      if (!ref.context.mounted) return;
       final verified = await startSMSVerify(
         ref.context,
         telNo: telNo,
         telCode: telCode,
       );
-      if (verified != true) {
-        return;
-      }
+      if (verified != true) return;
+      if (!ref.context.mounted) return;
       String? token;
       final smsCode = await showVerificationCodePage(
         ref.context,
@@ -243,15 +239,15 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           }
         },
       );
-      if (smsCode == null) {
-        return;
-      }
+      if (smsCode == null) return;
+      if (!ref.context.mounted) return;
       // var succeed = await showNameSetting(ref.context, token: token!);
       // if (succeed != true) {
       //   return;
       // }
       var succeed = await showPinCodeSetting(ref.context, token: token!);
       if (succeed == true) {
+        if (!ref.context.mounted) return;
         ref.read(shouldAuthOnHomePageProvider.notifier).set(false);
         ref.read(accessTokenProvider.notifier).set(token!);
         ref.context.goNamed(AppRoute.home.name);
@@ -269,10 +265,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final loading = ref.watch(loadingProvider);
 
     final isEmpty = telNo.length < 6 || !agreed;
-    final state =
-        loading
-            ? ButtonState.loading
-            : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
+    final state = loading
+        ? ButtonState.loading
+        : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
     return StateButton(
       label: context.t.common.next,
       state: state,

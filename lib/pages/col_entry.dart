@@ -14,10 +14,7 @@ import '../utils/dialogs.dart';
 ///
 /// 话费-水费-电费
 class CostOfLivingPage extends StatelessWidget {
-  const CostOfLivingPage({
-    super.key,
-    this.automaticallyImplyLeading = true,
-  });
+  const CostOfLivingPage({super.key, this.automaticallyImplyLeading = true});
   final bool automaticallyImplyLeading;
 
   @override
@@ -33,7 +30,7 @@ class CostOfLivingPage extends StatelessWidget {
           children: [
             _ListTile(ColMode.phone),
             _ListTile(ColMode.elec),
-            _ListTile(ColMode.water)
+            _ListTile(ColMode.water),
           ],
         ),
       ),
@@ -58,23 +55,22 @@ class _ListTile extends ConsumerWidget {
     final assetName = switch (mode) {
       ColMode.phone => 'phone_bill.png',
       ColMode.elec => 'elec_bill.png',
-      ColMode.water => 'water_bill.png'
+      ColMode.water => 'water_bill.png',
     };
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.background)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.background),
+      ),
       child: ListTile(
         leading: Image.asset('assets/$assetName'),
         title: Text(config.title ?? '--', style: textTheme.bodyLarge),
         subtitle: Text(
           config.description ?? '--',
-          style: textTheme.bodyMedium?.copyWith(
-            color: AppColors.grey21,
-          ),
+          style: textTheme.bodyMedium?.copyWith(color: AppColors.grey21),
         ),
         trailing: const Icon(
           Icons.arrow_forward_ios,
@@ -96,6 +92,7 @@ class _ListTile extends ConsumerWidget {
         try {
           showLoading();
           final config = await ref.refresh(getElecBillConfigProvider.future);
+          if (!ref.context.mounted) return;
           if (!config.status) {
             return prevent(ref.context);
           }
@@ -110,6 +107,7 @@ class _ListTile extends ConsumerWidget {
         try {
           showLoading();
           final config = await ref.refresh(getWaterBillConfigProvider.future);
+          if (!ref.context.mounted) return;
           if (!config.status) {
             return prevent(ref.context);
           }

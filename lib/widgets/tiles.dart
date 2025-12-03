@@ -110,6 +110,7 @@ class DailyBillsTile extends ConsumerWidget {
             final detail = await ref.read(
               getBatchTransferDetailProvider(bill.orderId).future,
             );
+            if (!ref.context.mounted) return;
             bill = detail.billData!;
           } catch (e) {
             return showErrorToast(e);
@@ -138,9 +139,8 @@ class AssetTile extends ConsumerWidget {
     return InkWell(
       onTap: () async {
         final pinCode = await showPinCodeVerify(ref, isViewMode: true);
-        if (pinCode == null) {
-          return;
-        }
+        if (pinCode == null) return;
+        if (!context.mounted) return;
         context.pushNamed(AppRoute.coinedBillList.name, extra: asset);
       },
       child: BoxWrapper(
@@ -229,14 +229,8 @@ class ThunesContactTile extends ConsumerWidget {
           );
           final credit = ThunesCredit.fromString(contact.creditInfo);
           ref.read(thunesUtilsProvider.notifier)
-            ..setAllFields(
-              ThunesFieldType.beneficiary,
-              beneficiary.toJson(),
-            )
-            ..setAllFields(
-              ThunesFieldType.credit,
-              credit.toJson(),
-            );
+            ..setAllFields(ThunesFieldType.beneficiary, beneficiary.toJson())
+            ..setAllFields(ThunesFieldType.credit, credit.toJson());
           // set selected contact
           ref.read(thunesSelectedContactProvider.notifier).set(contact);
           Navigator.of(context).pop();

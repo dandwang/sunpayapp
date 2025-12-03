@@ -57,16 +57,16 @@ Future<bool?> showAppDialog({
             children: [
               isFilledButton
                   ? FilledButton(
-                    onPressed: onPressed,
-                    child: Text(confirmButtonText ?? t.common.ok),
-                  )
+                      onPressed: onPressed,
+                      child: Text(confirmButtonText ?? t.common.ok),
+                    )
                   : TextButton(
-                    onPressed: onPressed,
-                    child: AppText(
-                      confirmButtonText ?? t.common.ok,
-                      color: AppColors.primary,
+                      onPressed: onPressed,
+                      child: AppText(
+                        confirmButtonText ?? t.common.ok,
+                        color: AppColors.primary,
+                      ),
                     ),
-                  ),
             ],
           ),
         ],
@@ -82,6 +82,7 @@ Future<void> showGoKycDialog(BuildContext context) async {
     contentText: t.kyc.tipsRequired,
     confirmButtonText: t.kyc.go,
   );
+  if (!context.mounted) return;
   if (confirmed ?? false) {
     showKycAuth(context);
   }

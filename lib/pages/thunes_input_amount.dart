@@ -322,6 +322,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                         withdrawWayName: withdraw.withdrawWayName,
                       ).future,
                     );
+                    if (!context.mounted) return;
                     context.pushNamed(
                       AppRoute.thunesPayment.name,
                       extra: order,

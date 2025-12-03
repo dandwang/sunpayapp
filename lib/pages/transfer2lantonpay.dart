@@ -13,14 +13,14 @@ import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 
-
 class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
-  const Transfer2LantonPayPage({ 
+  const Transfer2LantonPayPage({
     super.key,
     this.account,
     this.amount,
-    this.coin
+    this.coin,
   });
+
   /// 可能是扫码过来，带入金额和币种
   final String? account;
   final String? amount;
@@ -72,35 +72,39 @@ class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
 }
 
 class _SubmitButton extends ConsumerWidget with TransferMixin {
-  const _SubmitButton({
-    this.initAccount,
-    this.initAmount,
-    this.initCoin
-  });
+  const _SubmitButton({this.initAccount, this.initAmount, this.initCoin});
   final String? initAccount;
   final String? initAmount;
   final String? initCoin;
 
   Future<void> onSubmitted(WidgetRef ref) async {
     try {
-      final coin = ref.read(selectedCoinProvider('TRANSFER')).value!.currencyCode;
+      final coin = ref
+          .read(selectedCoinProvider('TRANSFER'))
+          .value!
+          .currencyCode;
       final amount = ref.read(amountProvider(initAmount))!;
       final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
       if (allCurrencies != null) {
-        final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+        final m = allCurrencies
+            .firstWhere((e) => e.currency == coin)
+            .displayDecimals;
         final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
         if (!hasMatch) {
-          ref.read(amountErrorProvider.notifier).set(t.transfer.amountPrecision(m: m));
+          ref
+              .read(amountErrorProvider.notifier)
+              .set(t.transfer.amountPrecision(m: m));
           return;
         }
       }
-
       ref.read(loadingProvider.notifier).set(true);
-      final remainAmount = await ref.read(apiGetAmountRemainsProvider(bizType: 'TRANSFER', coin: coin).future);
+      final remainAmount = await ref.read(
+        apiGetAmountRemainsProvider(bizType: 'TRANSFER', coin: coin).future,
+      );
       if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
         throw t.transfer.amountRemain(amount: '$remainAmount $coin');
       }
-      ref.read(loadingProvider.notifier).set(false);
+      if (!ref.context.mounted) return;
       final data = TransferPreview(
         user: ref.read(accountProvider(initAccount))!,
         amount: amount,
@@ -112,8 +116,9 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     } catch (e) {
       if (ref.context.mounted) {
         showErrorToast(e);
-        ref.read(loadingProvider.notifier).set(false);
       }
+    } finally {
+      ref.read(loadingProvider.notifier).set(false);
     }
   }
 
@@ -128,11 +133,13 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
       ),
     );
     final loading = ref.watch(loadingProvider);
-    final state = loading 
-      ? ButtonState.loading
-      : enabled ? ButtonState.enabled : ButtonState.disabled;
+    final state = loading
+        ? ButtonState.loading
+        : enabled
+        ? ButtonState.enabled
+        : ButtonState.disabled;
     return StateButton(
-      label: t.transfer.self, 
+      label: t.transfer.self,
       state: state,
       onPressed: () => onSubmitted(ref),
     );

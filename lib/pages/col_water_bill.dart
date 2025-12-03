@@ -185,12 +185,11 @@ class _CoinSelector extends ConsumerWidget {
     final config = ref.read(getWaterBillConfigProvider).value!;
     final coin = await showAppSheet<String>(
       ref.context,
-      builder:
-          (_) => ListTileSheet(
-            title: t.transfer.pickCoin,
-            items: config.coins,
-            selectedItem: selectedCoin,
-          ),
+      builder: (_) => ListTileSheet(
+        title: t.transfer.pickCoin,
+        items: config.coins,
+        selectedItem: selectedCoin,
+      ),
     );
     if (coin != null) {
       ref.read(colSelectedCoinProvider.notifier).set(coin);
@@ -217,11 +216,10 @@ class _AmountInput extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final allCurrencies = ref.watch(apiGetCurrenciesProvider);
     final inputFormater = switch (allCurrencies) {
-      AsyncData(:final value) =>
-        digitsLimitedDecimalTextInputFormatter(
-          13,
-          value.firstWhere((e) => e.currency == data.coin).displayDecimals,
-        ),
+      AsyncData(:final value) => digitsLimitedDecimalTextInputFormatter(
+        13,
+        value.firstWhere((e) => e.currency == data.coin).displayDecimals,
+      ),
       _ => digitsLimitedDecimalTextInputFormatter(13, 0),
     };
 
@@ -403,8 +401,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 
     final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
     if (allCurrencies != null) {
-      final m =
-          allCurrencies.firstWhere((e) => e.currency == config.coin).displayDecimals;
+      final m = allCurrencies
+          .firstWhere((e) => e.currency == config.coin)
+          .displayDecimals;
       final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
       if (!hasMatch) {
         showToast(t.transfer.amountPrecision(m: m));
@@ -423,6 +422,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       var order = await ref.read(createWaterBillOrderProvider(data).future);
       ref.read(loadingProvider.notifier).set(false);
       final pinCode = await showPinCodeVerify(ref);
+      if (!ref.context.mounted) return;
       if (pinCode != null) {
         showPaymentProcess(
           context: ref.context,
@@ -430,7 +430,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           asyncPayment: () async {
             String orderId = order['orderNo'];
             try {
-              final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+              final signature = await ref
+                  .read(payCryptoInstanceProvider.notifier)
+                  .sign(order['clientSign']);
               order['clientSign'] = signature;
               order['payPassword'] = pinCode;
               await ref.read(payWaterBillOrderProvider(order).future);
@@ -461,10 +463,9 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final billNo = ref.watch(billNoProvider);
     final coin = ref.watch(colSelectedCoinProvider);
     final loading = ref.watch(loadingProvider);
-    var state =
-        coin == null || billNo.isEmpty
-            ? ButtonState.disabled
-            : ButtonState.enabled;
+    var state = coin == null || billNo.isEmpty
+        ? ButtonState.disabled
+        : ButtonState.enabled;
     if (config.minLen > billNo.length) {
       state = ButtonState.disabled;
     }
@@ -488,10 +489,9 @@ class _SummaryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var textStyle =
-        isPrimary
-            ? Theme.of(context).textTheme.bodyMedium
-            : Theme.of(context).textTheme.bodySmall;
+    var textStyle = isPrimary
+        ? Theme.of(context).textTheme.bodyMedium
+        : Theme.of(context).textTheme.bodySmall;
     textStyle = textStyle?.copyWith(
       color: isPrimary ? AppColors.primary : AppColors.grey8F,
     );
@@ -507,10 +507,12 @@ class _SummaryTile extends StatelessWidget {
 
 mixin _Providers {
   TextInputProvider get billNoProvider => textInputProvider(TextInputClan.wwps);
-  TextInputProvider get amountProvider => textInputProvider(TextInputClan.wwpsAmount);
+  TextInputProvider get amountProvider =>
+      textInputProvider(TextInputClan.wwpsAmount);
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.rechargeError);
-  TextInputProvider get favoriteRemarkProvider => textInputProvider(TextInputClan.remark);
+  TextInputProvider get favoriteRemarkProvider =>
+      textInputProvider(TextInputClan.remark);
   BoolValueProvider get isFavoriteProvider =>
       boolValueProvider(BoolValueClan.addFavorite);
   BoolValueProvider get loadingProvider =>

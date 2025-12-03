@@ -305,6 +305,7 @@ class _CenterButton extends ConsumerWidget {
     String qrcode,
   ) async {
     final payee = await ref.read(apiParseQrcodeProvider(qrcode: qrcode).future);
+    if (!context.mounted) return;
     context.pushReplacementNamed(
       AppRoute.scanToPay.name,
       extra: (qrcode, payee),

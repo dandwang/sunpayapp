@@ -136,15 +136,15 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                     phoneNumber,
                   );
                   if (!passed) return;
+                  if (!context.mounted) return;
                 }
                 final canNext = await startSMSVerify(
                   context,
                   telNo: phoneNumber,
                   telCode: countryCode,
                 );
-                if (canNext != true) {
-                  return;
-                }
+                if (canNext != true) return;
+                if (!context.mounted) return;
                 final verificationCode = await showVerificationCodePage(
                   context,
                   title:
@@ -156,6 +156,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                   telNo: phoneNumber,
                 );
                 if (verificationCode == null) return;
+                if (!context.mounted) return;
                 switch (reason) {
                   case VerifyPhoneNumberReason
                       .changePhoneNumberVerifyOldPhoneNumber:
@@ -189,9 +190,10 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                   case VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber:
                     // changePinCode step 2: set pin code
                     final succeeded = await showPinCodeSetting(context);
+                    if (!context.mounted) return;
                     if (succeeded ?? false) {
                       showToast(t.common.xxxSucceeded(xxx: t.pin.change));
-                      ref.context.goNamed(AppRoute.home.name);
+                      context.goNamed(AppRoute.home.name);
                     }
                 }
               },

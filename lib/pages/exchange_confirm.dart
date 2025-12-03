@@ -13,22 +13,20 @@ import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 
 class ExchangeConfirmPage extends StatelessWidget {
-  const ExchangeConfirmPage({ super.key, required this.data, });
+  const ExchangeConfirmPage({super.key, required this.data});
   final ExchangePreview data;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-      ),
+      appBar: AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
       body: Column(
         children: [
           _TopView(data: data),
           const Spacer(),
           _SubmitButton(data),
-          const SizedBox(height: 24,),
+          const SizedBox(height: 24),
         ],
       ),
     );
@@ -36,7 +34,7 @@ class ExchangeConfirmPage extends StatelessWidget {
 }
 
 class _TopView extends StatelessWidget {
-  const _TopView({ required this.data });
+  const _TopView({required this.data});
   final ExchangePreview data;
 
   @override
@@ -48,9 +46,7 @@ class _TopView extends StatelessWidget {
         Image.asset('assets/exchange_confirm.png'),
         Text(
           t.exchange.hintText,
-          style: textTheme.bodyMedium?.copyWith(
-            color: AppColors.text
-          ),
+          style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
         ),
         SizedBox(
           height: 25,
@@ -60,7 +56,7 @@ class _TopView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '${t.exchange.loss} ${data.outAmount}', 
+                '${t.exchange.loss} ${data.outAmount}',
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.text,
                   fontSize: 20,
@@ -68,14 +64,12 @@ class _TopView extends StatelessWidget {
               ),
               Text(
                 data.outCoin,
-                style: textTheme.bodyMedium?.copyWith(
-                  color: AppColors.grey8F,
-                ),
+                style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 20,),
+        const SizedBox(height: 20),
         SizedBox(
           height: 25,
           child: Row(
@@ -84,7 +78,7 @@ class _TopView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '${t.exchange.obtain}: ${data.inAmount}', 
+                '${t.exchange.obtain}: ${data.inAmount}',
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.primary,
                   fontSize: 20,
@@ -92,9 +86,7 @@ class _TopView extends StatelessWidget {
               ),
               Text(
                 data.inCoin,
-                style: textTheme.bodyMedium?.copyWith(
-                  color: AppColors.grey8F,
-                ),
+                style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
               ),
             ],
           ),
@@ -118,7 +110,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         'cashSymbol': data.inCoin,
         'displayExchangeRate': data.displayRate,
         'exchangeRate': data.rate,
-        'out': false
+        'out': false,
       };
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createExchangeOrderProvider(options).future);
@@ -127,22 +119,27 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (pinCode == null) {
         return;
       }
+      if (!ref.context.mounted) return;
       final hintText = '${data.outCoin} - ${data.inCoin}';
       showPaymentProcess(
-        context: ref.context, 
-        accountId: hintText, 
+        context: ref.context,
+        accountId: hintText,
         asyncPayment: () async {
           String? orderId = order['bizNo'];
           try {
             order = {
               'clientSign': order['clientSign'],
               'password': pinCode,
-              'bizNo': order['bizNo']
+              'bizNo': order['bizNo'],
             };
-            final signature = await ref.read(payCryptoInstanceProvider.notifier).sign(order['clientSign']);
+            final signature = await ref
+                .read(payCryptoInstanceProvider.notifier)
+                .sign(order['clientSign']);
             order['clientSign'] = signature;
             await ref.read(payExchangeOrderProvider(order).future);
-            final detail = await ref.read(getExchangeOrderProvider(order['bizNo']).future);
+            final detail = await ref.read(
+              getExchangeOrderProvider(order['bizNo']).future,
+            );
             return detail;
           } catch (e) {
             if (ref.context.mounted) {
@@ -150,7 +147,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
             }
             return ExchangePaymentResult.failed(orderId ?? hintText);
           }
-        }
+        },
       );
     } catch (e) {
       if (ref.context.mounted) {
@@ -173,5 +170,6 @@ class _SubmitButton extends ConsumerWidget with _Providers {
 }
 
 mixin _Providers {
-  BoolValueProvider get loadingProvider => boolValueProvider(BoolValueClan.exchangeLoading);
+  BoolValueProvider get loadingProvider =>
+      boolValueProvider(BoolValueClan.exchangeLoading);
 }

@@ -34,7 +34,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
     final me = ref.watch(meProvider).value;
     final permissions = ref.watch(apiGetPermissionsProvider).value;
     bool showBakongWallet = switch (permissions) {
-      != null => switch(me) {
+      != null => switch (me) {
         != null => permissions.kycPermissions[me.kycLevel].transferBakongWallet,
         _ => false,
       },
@@ -63,6 +63,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
                 permissions!,
               );
               if (!passed) return;
+              if (!context.mounted) return;
               context.pushNamed(AppRoute.transfer2Lantonpay.name);
             },
           ),
@@ -80,6 +81,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
                 permissions!,
               );
               if (!passed) return;
+              if (!context.mounted) return;
               context.pushNamed(AppRoute.transfer2BakongBank.name);
             },
           ),
@@ -98,6 +100,7 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
                   permissions!,
                 );
                 if (!passed) return;
+                if (!context.mounted) return;
                 context.pushNamed(AppRoute.transfer2BakongWallet.name);
               },
             ),

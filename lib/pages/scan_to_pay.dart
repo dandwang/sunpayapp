@@ -468,6 +468,7 @@ class _SubmitButton extends _Scan2PayWrapper with _Providers {
         if (firstEnouth == null) {
           throw t.transfer.lessBalance;
         } else {
+          if (!ref.context.mounted) return;
           showAppDialog(
             context: ref.context,
             titleText: t.common.tips,
@@ -508,6 +509,7 @@ class _SubmitButton extends _Scan2PayWrapper with _Providers {
 
       final pinCode = await showPinCodeVerify(ref);
       if (pinCode == null) return;
+      if (!ref.context.mounted) return;
       BakongOrder? order;
       await showPaymentProcess(
         context: ref.context,

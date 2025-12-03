@@ -415,6 +415,7 @@ class _DownloadShareButtons extends ConsumerWidget {
       await Future.delayed(const Duration(milliseconds: 500));
       hideOverlay();
       await Future.delayed(overlayAnimationWaitingDuration);
+      if (!context.mounted) return;
       // save widget to album
       showLoading();
       await saveWidgeteToFile(

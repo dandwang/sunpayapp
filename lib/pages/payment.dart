@@ -117,6 +117,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
     );
     final pinCode = await showPinCodeVerify(ref, contentView: contentView);
     if (pinCode == null) return;
+    if (!mounted) return;
     await showPaymentProcess(
       context: context,
       accountId: widget.to,

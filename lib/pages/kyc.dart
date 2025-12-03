@@ -94,6 +94,7 @@ class _KycPageState extends ConsumerState<KycPage> {
       ),
       confirmButtonText: t.kyc.go,
     );
+    if (!mounted) return;
     if (confirmed ?? false) {
       context.pushNamed(AppRoute.kycAuth.name);
     }
@@ -681,12 +682,14 @@ class _SubmitButton extends ConsumerWidget {
       ref.invalidate(kycImagesProvider(kycData?.images));
       ref.read(meProvider.notifier).reload();
       hideOverlay();
+      if (!ref.context.mounted) return;
       await _showKycAuthStatus(
         context: ref.context,
         statusText: KycStatus.audit.label,
         statusAssetName: 'kyc_audit.png',
         buttonLabel: t.common.ok,
       );
+      if (!ref.context.mounted) return;
       Navigator.of(ref.context).pop();
       Navigator.of(ref.context).pop();
     } catch (e) {

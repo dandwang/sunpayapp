@@ -276,6 +276,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       telNo: telNo,
       telCode: telCode,
     );
+    if (!ref.context.mounted) return;
     if (verified == true) {
       String? token;
       final smsCode = await showVerificationCodePage(
@@ -298,9 +299,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
           }
         },
       );
-      if (smsCode == null) {
-        return;
-      }
+      if (smsCode == null) return;
+      if (!ref.context.mounted) return;
       // if (!userSecurity.existLoginPassword) {
       //   var succeed = await showNameSetting(ref.context, token: token!);
       //   if (succeed != true) {
@@ -311,6 +311,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (!userSecurity.existPayPassword) {
         succeed = await showPinCodeSetting(ref.context, token: token!);
       }
+      if (!ref.context.mounted) return;
       if (succeed == true) {
         ref.read(shouldAuthOnHomePageProvider.notifier).set(false);
         ref.read(accessTokenProvider.notifier).set(token!);
@@ -337,6 +338,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         telCode: telCode,
         telNo: telNo,
       );
+      if (!ref.context.mounted) return;
       if (pinCode != null) {
         ref.read(shouldAuthOnHomePageProvider.notifier).set(false);
         ref.read(accessTokenProvider.notifier).set(token);
@@ -354,14 +356,12 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final phoneNumber = ref.watch(telNoProvider);
     final password = ref.watch(passwordProvider);
     final loading = ref.watch(loadingProvider);
-    final isEmpty =
-        showPassword
-            ? phoneNumber.isEmpty || password.isEmpty
-            : phoneNumber.isEmpty;
-    final state =
-        loading
-            ? ButtonState.loading
-            : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
+    final isEmpty = showPassword
+        ? phoneNumber.isEmpty || password.isEmpty
+        : phoneNumber.isEmpty;
+    final state = loading
+        ? ButtonState.loading
+        : (isEmpty ? ButtonState.disabled : ButtonState.enabled);
     return StateButton(
       label: showPassword ? context.t.sign.signin : context.t.common.next,
       state: state,

@@ -188,6 +188,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         // update pin code
         await ref.read(apiUpdatePinCodeProvider(pinCode: secondInput).future);
       }
+      if (!ref.context.mounted) return;
       Navigator.of(ref.context).pop(true);
     } catch (e) {
       showErrorToast(e);
@@ -270,22 +271,17 @@ class _InputTile extends StatelessWidget {
       aspectRatio: 1,
       child: Container(
         decoration: BoxDecoration(
-          color:
-              hasFocus
-                  ? AppColors.primary.withValues(alpha: 0.1)
-                  : AppColors.greyF6,
+          color: hasFocus
+              ? AppColors.primary.withValues(alpha: 0.1)
+              : AppColors.greyF6,
           borderRadius: BorderRadius.circular(6),
-          border:
-              error
-                  ? Border.all(color: const Color(0xFFD70000))
-                  : (hasFocus ? Border.all(color: AppColors.primary) : null),
+          border: error
+              ? Border.all(color: const Color(0xFFD70000))
+              : (hasFocus ? Border.all(color: AppColors.primary) : null),
         ),
-        child:
-            char != null
-                ? Center(
-                  child: Text(char!, style: const TextStyle(fontSize: 22)),
-                )
-                : null,
+        child: char != null
+            ? Center(child: Text(char!, style: const TextStyle(fontSize: 22)))
+            : null,
       ),
     );
   }

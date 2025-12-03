@@ -127,14 +127,16 @@ class _VerifyPasswordPageState extends ConsumerState<VerifyPasswordPage> {
               onPressed: () async {
                 final passed = await _checkPassword(ref, password);
                 if (!passed) return;
+                if (!context.mounted) return;
                 switch (widget.reason) {
                   case VerifyPasswordReason.changePassword:
                     context.pushNamed(AppRoute.setPassword.name);
                   case VerifyPasswordReason.changePinCode:
                     final succeeded = await showPinCodeSetting(context);
+                    if (!context.mounted) return;
                     if (succeeded ?? false) {
                       showToast(t.common.xxxSucceeded(xxx: t.pin.change));
-                      ref.context.goNamed(AppRoute.home.name);
+                      context.goNamed(AppRoute.home.name);
                     }
                 }
               },

@@ -658,6 +658,7 @@ class BillDetailSheet extends ConsumerWidget {
                 showLoading();
                 await _saveToAlbum(context);
                 showToast(t.system.savedToAlbum);
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               } catch (e) {
                 showErrorToast(e);
@@ -673,6 +674,7 @@ class BillDetailSheet extends ConsumerWidget {
               try {
                 showLoading();
                 final file = await _saveToAlbum(context);
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
                 shareFile(file);
               } catch (e) {
@@ -725,6 +727,7 @@ class BillDetailSheet extends ConsumerWidget {
       case BillStatus.billMobileRechargePendingPay:
         final pinCode = await showPinCodeVerify(ref);
         if (pinCode == null) return;
+        if (!ref.context.mounted) return;
         showPaymentProcess(
           context: ref.context,
           accountId: billModel.outAccount!,
@@ -765,6 +768,7 @@ class BillDetailSheet extends ConsumerWidget {
           ),
         );
         if (pinCode == null) return;
+        if (!ref.context.mounted) return;
         showPaymentProcess(
           context: ref.context,
           accountId:

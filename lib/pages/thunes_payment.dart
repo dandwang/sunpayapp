@@ -213,6 +213,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                 onPressed: () async {
                   final pinCode = await showPinCodeVerify(ref);
                   if (pinCode == null) return;
+                  if (!context.mounted) return;
                   await showPaymentProcess(
                     context: context,
                     accountId: recipient,

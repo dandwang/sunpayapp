@@ -11,47 +11,40 @@ import '../providers/apis.dart';
 import '../providers/dio.dart';
 
 /// 图片验证成功后, 自动发送验证码
-/// 
+///
 /// [telNo] 手机号
 /// [telCode] 区号
-/// 
+///
 /// 如果请求成功, 返回 true , 其它返回null或false
-Future<bool?> startSMSVerify(BuildContext context, {
+Future<bool?> startSMSVerify(
+  BuildContext context, {
   required String telNo,
-  required String telCode
+  required String telCode,
 }) async {
   return showGeneralDialog(
-    context: context, 
+    context: context,
     barrierLabel: 'Dismiss',
     barrierDismissible: true,
-    pageBuilder: (context, _, _) => _ImageAuthWidget(telCode, telNo)
+    pageBuilder: (context, _, _) => _ImageAuthWidget(telCode, telNo),
   );
 }
 
 /// 图片素材
 class _AuthImages {
-  _AuthImages({
-    required this.bg,
-    required this.temp,
-    required this.seqNo
-  });
+  _AuthImages({required this.bg, required this.temp, required this.seqNo});
 
   factory _AuthImages.from(Map object) {
     final bg = _AuthImage(
-      bytes: base64Decode(object['backgroundImage']), 
-      height: object['backgroundImageHeight'], 
-      width: object['backgroundImageWidth']
+      bytes: base64Decode(object['backgroundImage']),
+      height: object['backgroundImageHeight'],
+      width: object['backgroundImageWidth'],
     );
     final temp = _AuthImage(
-      bytes: base64Decode(object['templateImage']), 
-      height: object['templateImageHeight'], 
-      width: object['templateImageWidth']
+      bytes: base64Decode(object['templateImage']),
+      height: object['templateImageHeight'],
+      width: object['templateImageWidth'],
     );
-    return _AuthImages(
-      bg: bg, 
-      temp: temp, 
-      seqNo: object['seqNo']
-    );
+    return _AuthImages(bg: bg, temp: temp, seqNo: object['seqNo']);
   }
 
   final _AuthImage bg;
@@ -61,11 +54,7 @@ class _AuthImages {
 
 /// 图片
 class _AuthImage {
-  _AuthImage({
-    required this.bytes,
-    required this.height,
-    required this.width
-  });
+  _AuthImage({required this.bytes, required this.height, required this.width});
 
   final Uint8List bytes;
   final int height;
@@ -78,11 +67,11 @@ class _ImageAuthWidget extends ConsumerStatefulWidget {
   final String telCode;
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _ImageAuthWidgetState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _ImageAuthWidgetState();
 }
 
 class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
-
   _AuthImages? authImages;
   String? errMsg;
   final ratio = 602 / 362;
@@ -123,17 +112,17 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
     try {
       final range = authImages!.bg.width - authImages!.temp.width;
       final trackInfo = records
-        .map((e) => { 'relativeTime': e.$2, 'x': (range * e.$1).toInt(), 'y': 0 })
-        .toList();
+          .map(
+            (e) => {'relativeTime': e.$2, 'x': (range * e.$1).toInt(), 'y': 0},
+          )
+          .toList();
       final body = {
         'mobileArea': widget.telCode,
         'mobileNo': widget.telNo,
-        'sliderVerifyReq': {
-          'seqNo': authImages!.seqNo,
-          'trackInfo': trackInfo
-        }
+        'sliderVerifyReq': {'seqNo': authImages!.seqNo, 'trackInfo': trackInfo},
       };
       await ref.read(apiGetSmsCodeProvider(body).future);
+      if (!mounted) return;
       Navigator.of(context).pop(true);
     } on DioException catch (e) {
       if (mounted) {
@@ -170,7 +159,8 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
   /// 滑动
   void onSliding(double value) {
     final now = DateTime.now();
-    final deltaTime = now.millisecondsSinceEpoch - startDate!.millisecondsSinceEpoch;
+    final deltaTime =
+        now.millisecondsSinceEpoch - startDate!.millisecondsSinceEpoch;
     records.add((value, deltaTime));
     setState(() {
       slideValue = value;
@@ -188,15 +178,12 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
 
   @override
   Widget build(BuildContext context) {
-
     final titleTextView = SizedBox(
       height: 50,
       child: Center(
         child: Text(
           t.smsVerify.slideToComplete,
-          style: const TextStyle(
-            fontSize: 16,
-          ),
+          style: const TextStyle(fontSize: 16),
         ),
       ),
     );
@@ -205,25 +192,24 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
     if (authImages == null && errMsg == null) {
       imageView = ColoredBox(
         color: Colors.grey.shade300,
-        child: const Center(
-          child: CupertinoActivityIndicator(), 
-        )
+        child: const Center(child: CupertinoActivityIndicator()),
       );
     } else if (errMsg != null) {
       imageView = ColoredBox(
         color: Colors.grey.shade300,
         child: Center(
-          child: IconButton(onPressed: onRefresh, icon: const Icon(Icons.refresh)), 
-        )
+          child: IconButton(
+            onPressed: onRefresh,
+            icon: const Icon(Icons.refresh),
+          ),
+        ),
       );
     } else {
       imageView = Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: Colors.grey.shade300,
-          image: DecorationImage(
-            image: MemoryImage(authImages!.bg.bytes)
-          )
+          image: DecorationImage(image: MemoryImage(authImages!.bg.bytes)),
         ),
         child: Align(
           alignment: align,
@@ -239,28 +225,25 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
         titleTextView,
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: AspectRatio(
-            aspectRatio: ratio,
-            child: imageView,
-          ),
+          child: AspectRatio(aspectRatio: ratio, child: imageView),
         ),
         Container(
           height: 35,
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-            vErrMsg ?? '', 
+            vErrMsg ?? '',
             style: const TextStyle(color: Colors.red, fontSize: 12),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
         ),
         Slider(
-          value: slideValue, 
+          value: slideValue,
           onChangeStart: disabledSlide ? null : onStartSliding,
           onChanged: disabledSlide ? null : onSliding,
           onChangeEnd: disabledSlide ? null : onEndSlide,
         ),
-        const SizedBox(height: 20,)
+        const SizedBox(height: 20),
       ],
     );
 
@@ -268,22 +251,20 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
       margin: const EdgeInsets.symmetric(horizontal: 15),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(5)
+        borderRadius: BorderRadius.circular(5),
       ),
       foregroundDecoration: isVerifying
-        ? BoxDecoration(
-            color: Colors.white60,
-            borderRadius: BorderRadius.circular(5)
-          )
-        : null,
+          ? BoxDecoration(
+              color: Colors.white60,
+              borderRadius: BorderRadius.circular(5),
+            )
+          : null,
       child: contentView,
     );
 
     return Material(
       type: MaterialType.transparency,
-      child: Center(
-        child: contentView,
-      )
+      child: Center(child: contentView),
     );
   }
 }

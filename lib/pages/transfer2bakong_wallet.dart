@@ -62,7 +62,7 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
           FocusManager.instance.primaryFocus?.unfocus();
         },
         child: contentView,
-      )
+      ),
     );
   }
 }
@@ -77,10 +77,14 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     try {
       final allCurrencies = ref.read(apiGetCurrenciesProvider).value;
       if (allCurrencies != null) {
-        final m = allCurrencies.firstWhere((e) => e.currency == coin).displayDecimals;
+        final m = allCurrencies
+            .firstWhere((e) => e.currency == coin)
+            .displayDecimals;
         final hasMatch = regexDigitsLimitedDecimal(13, m).hasMatch(amount);
         if (!hasMatch) {
-          ref.read(amountErrorProvider.notifier).set(t.transfer.amountPrecision(m: m));
+          ref
+              .read(amountErrorProvider.notifier)
+              .set(t.transfer.amountPrecision(m: m));
           return;
         }
       }
@@ -96,7 +100,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         throw t.transfer.amountRemain(amount: '$remainAmount $coin');
       }
       final balance = await ref.read(apiGetBalanceProvider(coin).future);
-      ref.read(loadingProvider.notifier).set(false);
+      if (!ref.context.mounted) return;
       if (Decimal.parse(amount) > Decimal.parse(balance)) {
         ref.read(amountErrorProvider.notifier).set(t.transfer.lessBalance);
         return;
@@ -113,8 +117,9 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
     } catch (e) {
       if (ref.context.mounted) {
         showErrorToast(e);
-        ref.read(loadingProvider.notifier).set(false);
       }
+    } finally {
+      ref.read(loadingProvider.notifier).set(false);
     }
   }
 
@@ -122,10 +127,16 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
   Widget build(BuildContext context, WidgetRef ref) {
     final account = ref.watch(accountProvider(null));
     final amount = ref.watch(amountProvider(null));
-    final coin = ref.watch(selectedCoinProvider(TransferMode.bakongWallet.bizType));
+    final coin = ref.watch(
+      selectedCoinProvider(TransferMode.bakongWallet.bizType),
+    );
     final loading = ref.watch(loadingProvider);
     final remark = ref.watch(remarkProvider);
-    final disabled = account == null || amount == null || coin.value == null || remark.length < 2;
+    final disabled =
+        account == null ||
+        amount == null ||
+        coin.value == null ||
+        remark.length < 2;
     final state = disabled ? ButtonState.disabled : ButtonState.enabled;
     return StateButton(
       label: t.transfer.self,

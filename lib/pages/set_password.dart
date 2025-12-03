@@ -14,7 +14,8 @@ import '../widgets/buttons.dart';
 import '../widgets/views.dart';
 
 mixin _Providers {
-  TextInputProvider get passwordProvider => textInputProvider(TextInputClan.password);
+  TextInputProvider get passwordProvider =>
+      textInputProvider(TextInputClan.password);
   TextInputProvider get confirmPasswordProvider =>
       textInputProvider(TextInputClan.confirmPassword);
   BoolValueProvider get visibleProvider =>
@@ -154,6 +155,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       } else {
         await ref.read(apiSetPasswordProvider(pwd).future);
       }
+      if (!ref.context.mounted) return;
       showToast(t.setPassword.succeed);
       Navigator.of(ref.context).pop(true);
     } catch (e) {
