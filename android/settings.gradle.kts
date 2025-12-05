@@ -21,7 +21,7 @@ plugins {
     // NOTE: Don't confuse AGP version with Gradle version
     // AGP version: https://developer.android.com/build/releases/gradle-plugin
     id("com.android.application") version "8.12.2" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
+    id("org.jetbrains.kotlin.android") version "2.2.21" apply false
 }
 
 include(":app")
