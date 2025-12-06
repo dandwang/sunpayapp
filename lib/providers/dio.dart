@@ -91,6 +91,53 @@ extension on Dio {
   void setLanguage(String languageRegionCode) {
     options.headers['lang'] = languageRegionCode;
   }
+
+  Dio cloned({
+    String? method,
+    String? baseUrl,
+    Map<String, dynamic>? queryParameters,
+    String? path,
+    Duration? connectTimeout,
+    Duration? receiveTimeout,
+    Duration? sendTimeout,
+    Map<String, Object?>? extra,
+    Map<String, Object?>? headers,
+    bool? preserveHeaderCase,
+    ResponseType? responseType,
+    String? contentType,
+    bool Function(int?)? validateStatus,
+    bool? receiveDataWhenStatusError,
+    bool? followRedirects,
+    int? maxRedirects,
+    bool? persistentConnection,
+    FutureOr<List<int>> Function(String, RequestOptions)? requestEncoder,
+    FutureOr<String?> Function(List<int>, RequestOptions, ResponseBody)?
+    responseDecoder,
+    ListFormat? listFormat,
+  }) => clone(
+    options: options.copyWith(
+      method: method,
+      baseUrl: baseUrl,
+      queryParameters: queryParameters,
+      path: path,
+      connectTimeout: connectTimeout,
+      receiveTimeout: receiveTimeout,
+      sendTimeout: sendTimeout,
+      extra: extra,
+      headers: headers,
+      preserveHeaderCase: preserveHeaderCase,
+      responseType: responseType,
+      contentType: contentType,
+      validateStatus: validateStatus,
+      receiveDataWhenStatusError: receiveDataWhenStatusError,
+      followRedirects: followRedirects,
+      maxRedirects: maxRedirects,
+      persistentConnection: persistentConnection,
+      requestEncoder: requestEncoder,
+      responseDecoder: responseDecoder,
+      listFormat: listFormat,
+    ),
+  );
 }
 
 const _charLength = 20;
