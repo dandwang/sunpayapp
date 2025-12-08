@@ -79,7 +79,7 @@ Dio dio(Ref ref) {
   return dio;
 }
 
-extension on Dio {
+extension DioExtension on Dio {
   void setAccessToken(String? accessToken) {
     if (accessToken != null) {
       options.headers[_accessTokenKey] = accessToken;

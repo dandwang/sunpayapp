@@ -532,7 +532,7 @@ Future<String> apiUploadFile(
   required File file,
   Function(int, int)? onProgress,
 }) async {
-  final dio = ref.watch(dioProvider);
+  final dio = ref.watch(dioProvider).cloned(connectTimeout: const Duration(seconds: 42));
   final fileName = file.path.substring(file.path.lastIndexOf('/') + 1);
   final formData = FormData.fromMap({
     'file': [await MultipartFile.fromFile(file.path, filename: fileName)],
