@@ -62,20 +62,14 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
       _setIntValue(_backgroundLockLatencyKey, value);
 
   String? _stringValue(String key) => getString(key);
-  Future<void> _setStringValue(String key, String? value) => switch (value) {
-    final value? => setString(key, value),
-    null => remove(key),
-  };
+  Future<void> _setStringValue(String key, String? value) =>
+      value != null ? setString(key, value) : remove(key);
 
   int? _intValue(String key) => getInt(key);
-  Future<void> _setIntValue(String key, int? value) => switch (value) {
-    final value? => setInt(key, value),
-    null => remove(key),
-  };
+  Future<void> _setIntValue(String key, int? value) =>
+      value != null ? setInt(key, value) : remove(key);
 
   bool? _boolValue(String key) => getBool(key);
-  Future<void> _setBoolValue(String key, bool? value) => switch (value) {
-    final value? => setBool(key, value),
-    null => remove(key),
-  };
+  Future<void> _setBoolValue(String key, bool? value) =>
+      value != null ? setBool(key, value) : remove(key);
 }
