@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/order.dart';
+import '../models/qrcode.dart';
 import '../models/user.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
@@ -66,6 +67,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
   final String symbol;
   final String amount;
   final String qrcode;
+  final QrcodeInfo qrcodeInfo;
 
   const AlbumReceiveQrcode({
     super.key,
@@ -73,6 +75,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
     required this.symbol,
     required this.amount,
     required this.qrcode,
+    required this.qrcodeInfo,
   });
 
   @override
@@ -150,7 +153,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
                 FractionallySizedBox(
                   widthFactor: 0.4,
                   child: Text(
-                    me.nickname,
+                    qrcodeInfo.isMerchant ? qrcodeInfo.userName! : me.nickname,
                     style: makeTextStyle(
                       size: AppFontSize.large,
                       weight: AppFontWeight.bold,
@@ -162,7 +165,9 @@ class AlbumReceiveQrcode extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 AppText(
-                  me.displayedAccount,
+                  qrcodeInfo.isMerchant
+                      ? '${t.bill.merchantId}: ${me.displayedAccount}'
+                      : me.displayedAccount,
                   color: AppColors.text2,
                   fontSize: 10,
                   weight: AppFontWeight.bold,

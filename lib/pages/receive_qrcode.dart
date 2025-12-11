@@ -327,14 +327,23 @@ class _DownloadShareButtons extends ConsumerWidget {
     final me = ref.watch(meProvider).value;
     final coin = ref.watch(_coinProvider)!;
     final amount = ref.watch(_amountProvider);
-    final asyncValue = ref.watch(
-      apiGenerateReceiveQrcodeProvider(
-        receiveQrcode: ReceiveQrcodeType.bakong,
-        forDownload: true,
-        amount: amount,
-        symbol: coin.symbol,
-      ),
-    );
+    final qrcode = ref
+        .watch(
+          apiGenerateReceiveQrcodeProvider(
+            receiveQrcode: ReceiveQrcodeType.bakong,
+            forDownload: true,
+            amount: amount,
+            symbol: coin.symbol,
+          ),
+        )
+        .value;
+    final qrcodeInfo = ref
+        .watch(
+          apiGetReceiveQrcodeInfoProvider(
+            receiveQrcode: ReceiveQrcodeType.bakong,
+          ),
+        )
+        .value;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -344,14 +353,15 @@ class _DownloadShareButtons extends ConsumerWidget {
             iconString: 'assets/receive_download.png',
             labelString: t.common.download,
             onPressed: () async {
-              final isReady = _isReady(me, asyncValue);
+              final isReady = _isReady(me, qrcode, qrcodeInfo);
               if (!isReady) return;
               await _download(
                 context,
                 me: me!,
                 symbol: coin.symbol,
                 amount: amount,
-                qrcode: asyncValue.requireValue,
+                qrcode: qrcode!,
+                qrcodeInfo: qrcodeInfo!,
               );
             },
           ),
@@ -359,14 +369,15 @@ class _DownloadShareButtons extends ConsumerWidget {
             iconString: 'assets/receive_share.png',
             labelString: t.common.share,
             onPressed: () async {
-              final passed = _isReady(me, asyncValue);
-              if (!passed) return;
+              final isReady = _isReady(me, qrcode, qrcodeInfo);
+              if (!isReady) return;
               await _share(
                 context,
                 me: me!,
                 symbol: coin.symbol,
                 amount: amount,
-                qrcode: asyncValue.requireValue,
+                qrcode: qrcode!,
+                qrcodeInfo: qrcodeInfo!,
               );
             },
           ),
@@ -394,6 +405,7 @@ class _DownloadShareButtons extends ConsumerWidget {
     required String symbol,
     required String amount,
     required String qrcode,
+    required QrcodeInfo qrcodeInfo,
   }) async {
     try {
       // show widget
@@ -402,6 +414,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         symbol: symbol,
         amount: amount,
         qrcode: qrcode,
+        qrcodeInfo: qrcodeInfo,
       );
       showOverlay(
         Container(
@@ -439,6 +452,7 @@ class _DownloadShareButtons extends ConsumerWidget {
     required String symbol,
     required String amount,
     required String qrcode,
+    required QrcodeInfo qrcodeInfo,
   }) async {
     try {
       showLoading();
@@ -449,6 +463,7 @@ class _DownloadShareButtons extends ConsumerWidget {
           symbol: symbol,
           amount: amount,
           qrcode: qrcode,
+          qrcodeInfo: qrcodeInfo,
         ),
         'qrcode_download',
       );
@@ -461,13 +476,13 @@ class _DownloadShareButtons extends ConsumerWidget {
     }
   }
 
-  bool _isReady(User? me, AsyncValue<String> asyncValue) {
+  bool _isReady(User? me, String? qrcode, QrcodeInfo? info) {
     if (me == null) {
-      showToast(t.error.common.network);
+      showToast(t.error.common.tryLater);
       return false;
     }
-    if (asyncValue.hasError || !asyncValue.hasValue) {
-      showToast(t.error.common.network);
+    if (qrcode == null || info == null) {
+      showToast(t.error.common.tryLater);
       return false;
     }
     return true;

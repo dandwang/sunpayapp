@@ -225,6 +225,19 @@ Future<String> apiGenerateReceiveQrcode(
 }
 
 @riverpod
+Future<QrcodeInfo> apiGetReceiveQrcodeInfo(
+  Ref ref, {
+  required ReceiveQrcodeType receiveQrcode,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/user/qrCodeExtInfo',
+    data: {'codeType': receiveQrcode.type},
+  );
+  return QrcodeInfo.fromJson(response.apiData);
+}
+
+@riverpod
 Future<Payee> apiParseQrcode(Ref ref, {required String qrcode}) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post('/user/get', data: {'code': qrcode});
@@ -532,7 +545,9 @@ Future<String> apiUploadFile(
   required File file,
   Function(int, int)? onProgress,
 }) async {
-  final dio = ref.watch(dioProvider).cloned(connectTimeout: const Duration(seconds: 42));
+  final dio = ref
+      .watch(dioProvider)
+      .cloned(connectTimeout: const Duration(seconds: 42));
   final fileName = file.path.substring(file.path.lastIndexOf('/') + 1);
   final formData = FormData.fromMap({
     'file': [await MultipartFile.fromFile(file.path, filename: fileName)],
