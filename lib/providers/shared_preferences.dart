@@ -16,14 +16,17 @@ const _backgroundLockLatencyKey = 'backgroundLockLatency';
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
 
 extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
+  // accessToken
   String? get accessToken => _stringValue(_accessTokenKey);
   Future<void> setAccessToken(String? value) =>
       _setStringValue(_accessTokenKey, value);
 
+  // language
   String? get language => _stringValue(_languageKey);
   Future<void> setLanguage(String? value) =>
       _setStringValue(_languageKey, value);
 
+  // pinCodeAuthTime
   Duration? get pinCodeAuthTime {
     final seconds = _intValue(_pinCodeAuthTimeKey);
     return seconds != null ? Duration(seconds: seconds) : null;
@@ -32,35 +35,34 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
   Future<void> setPinCodeAuthTime(Duration? value) =>
       _setIntValue(_pinCodeAuthTimeKey, value?.inSeconds);
 
+  // pinCode
   String? get pinCode => _stringValue(_pinCodeKey);
   Future<void> setPinCode(String? value) => _setStringValue(_pinCodeKey, value);
 
+  // pinCodeLastSeenDate
   String? get pinCodeLastSeenDate => _stringValue(_pinCodeLastSeenDateKey);
   Future<void> setPinCodeLastSeenDate(String? value) =>
       _setStringValue(_pinCodeLastSeenDateKey, value);
 
+  // localAuthSystemEnabled
   bool? get localAuthSystemEnabled => _boolValue(_localAuthSystemEnabledKey);
   Future<void> setLocalAuthSystemEnabled(bool? value) =>
       _setBoolValue(_localAuthSystemEnabledKey, value);
 
-  List<int>? get localAuthPattern {
-    final list = getStringList(_localAuthPatternKey);
-    return list?.map((x) => int.parse(x)).toList();
-  }
+  // localAuthPattern
+  List<int>? get localAuthPattern =>
+      _stringListValue(_localAuthPatternKey)?.map((x) => int.parse(x)).toList();
+  Future<void> setLocalAuthPattern(List<int>? values) => _setStringListValue(
+    _localAuthPatternKey,
+    values?.map((x) => x.toString()).toList(),
+  );
 
-  Future<void> setLocalAuthPattern(List<int>? values) async {
-    if (values != null) {
-      final list = values.map((x) => x.toString()).toList();
-      await setStringList(_localAuthPatternKey, list);
-    } else {
-      await remove(_localAuthPatternKey);
-    }
-  }
-
+  // backgroundLockLatencyIndex
   int? get backgroundLockLatencyIndex => _intValue(_backgroundLockLatencyKey);
   Future<void> setBackgroundLockLatencyIndex(int? value) =>
       _setIntValue(_backgroundLockLatencyKey, value);
 
+  // private
   String? _stringValue(String key) => getString(key);
   Future<void> _setStringValue(String key, String? value) =>
       value != null ? setString(key, value) : remove(key);
@@ -72,4 +74,8 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
   bool? _boolValue(String key) => getBool(key);
   Future<void> _setBoolValue(String key, bool? value) =>
       value != null ? setBool(key, value) : remove(key);
+
+  List<String>? _stringListValue(String key) => getStringList(key);
+  Future<void> _setStringListValue(String key, List<String>? value) =>
+      value != null ? setStringList(key, value) : remove(key);
 }
