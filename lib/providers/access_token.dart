@@ -17,6 +17,6 @@ class AccessToken extends _$AccessToken {
 
   void set(String? value) {
     state = value;
-    ref.read(sharedPrefsProvider).saveAccessToken(value);
+    ref.read(sharedPrefsProvider).setAccessToken(value);
   }
 }

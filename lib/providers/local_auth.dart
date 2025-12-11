@@ -180,7 +180,7 @@ class BackgroundLockLatencyEnum extends _$BackgroundLockLatencyEnum {
   }
 
   void set(BackgroundLockLatency value) {
-    _prefs.saveBackgroundLockLatencyIndex(value.index);
+    _prefs.setBackgroundLockLatencyIndex(value.index);
     state = value;
   }
 

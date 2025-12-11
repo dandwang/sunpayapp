@@ -51,7 +51,7 @@ class Language extends _$Language {
 
   void set(String? langCode) {
     state = langCode;
-    ref.read(sharedPrefsProvider).saveLanguage(langCode);
+    ref.read(sharedPrefsProvider).setLanguage(langCode);
   }
 }
 

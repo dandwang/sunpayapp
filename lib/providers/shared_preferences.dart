@@ -16,31 +16,32 @@ const _backgroundLockLatencyKey = 'backgroundLockLatency';
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
 
 extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
-  String? get accessToken => _readString(_accessTokenKey);
-  Future<void> saveAccessToken(String? value) =>
-      _saveString(_accessTokenKey, value);
+  String? get accessToken => _stringValue(_accessTokenKey);
+  Future<void> setAccessToken(String? value) =>
+      _setStringValue(_accessTokenKey, value);
 
-  String? get language => _readString(_languageKey);
-  Future<void> saveLanguage(String? value) => _saveString(_languageKey, value);
+  String? get language => _stringValue(_languageKey);
+  Future<void> setLanguage(String? value) =>
+      _setStringValue(_languageKey, value);
 
   Duration? get pinCodeAuthTime {
-    final seconds = _readInt(_pinCodeAuthTimeKey);
+    final seconds = _intValue(_pinCodeAuthTimeKey);
     return seconds != null ? Duration(seconds: seconds) : null;
   }
 
-  Future<void> savePinCodeAuthTime(Duration? value) =>
-      _saveInt(_pinCodeAuthTimeKey, value?.inSeconds);
+  Future<void> setPinCodeAuthTime(Duration? value) =>
+      _setIntValue(_pinCodeAuthTimeKey, value?.inSeconds);
 
-  String? get pinCode => _readString(_pinCodeKey);
-  Future<void> savePinCode(String? value) => _saveString(_pinCodeKey, value);
+  String? get pinCode => _stringValue(_pinCodeKey);
+  Future<void> setPinCode(String? value) => _setStringValue(_pinCodeKey, value);
 
-  String? get pinCodeLastSeenDate => _readString(_pinCodeLastSeenDateKey);
-  Future<void> savePinCodeLastSeenDate(String? value) =>
-      _saveString(_pinCodeLastSeenDateKey, value);
+  String? get pinCodeLastSeenDate => _stringValue(_pinCodeLastSeenDateKey);
+  Future<void> setPinCodeLastSeenDate(String? value) =>
+      _setStringValue(_pinCodeLastSeenDateKey, value);
 
-  bool? get localAuthSystemEnabled => _readBool(_localAuthSystemEnabledKey);
+  bool? get localAuthSystemEnabled => _boolValue(_localAuthSystemEnabledKey);
   Future<void> setLocalAuthSystemEnabled(bool? value) =>
-      _saveBool(_localAuthSystemEnabledKey, value);
+      _setBoolValue(_localAuthSystemEnabledKey, value);
 
   List<int>? get localAuthPattern {
     final list = getStringList(_localAuthPatternKey);
@@ -56,24 +57,24 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
     }
   }
 
-  int? get backgroundLockLatencyIndex => _readInt(_backgroundLockLatencyKey);
-  Future<void> saveBackgroundLockLatencyIndex(int? value) =>
-      _saveInt(_backgroundLockLatencyKey, value);
+  int? get backgroundLockLatencyIndex => _intValue(_backgroundLockLatencyKey);
+  Future<void> setBackgroundLockLatencyIndex(int? value) =>
+      _setIntValue(_backgroundLockLatencyKey, value);
 
-  String? _readString(String key) => getString(key);
-  Future<void> _saveString(String key, String? value) => switch (value) {
+  String? _stringValue(String key) => getString(key);
+  Future<void> _setStringValue(String key, String? value) => switch (value) {
     final value? => setString(key, value),
     null => remove(key),
   };
 
-  int? _readInt(String key) => getInt(key);
-  Future<void> _saveInt(String key, int? value) => switch (value) {
+  int? _intValue(String key) => getInt(key);
+  Future<void> _setIntValue(String key, int? value) => switch (value) {
     final value? => setInt(key, value),
     null => remove(key),
   };
 
-  bool? _readBool(String key) => getBool(key);
-  Future<void> _saveBool(String key, bool? value) => switch (value) {
+  bool? _boolValue(String key) => getBool(key);
+  Future<void> _setBoolValue(String key, bool? value) => switch (value) {
     final value? => setBool(key, value),
     null => remove(key),
   };

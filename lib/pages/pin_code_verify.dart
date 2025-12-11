@@ -446,8 +446,8 @@ class _Inputs extends ConsumerWidget with _Providers {
 
 void _savePinCode(WidgetRef ref, String pinCode) {
   final prefs = ref.read(sharedPrefsProvider);
-  prefs.savePinCode(pinCode);
-  prefs.savePinCodeLastSeenDate(DateTime.now().toIso8601String());
+  prefs.setPinCode(pinCode);
+  prefs.setPinCodeLastSeenDate(DateTime.now().toIso8601String());
 }
 
 String? _readPinCode(WidgetRef ref) {
