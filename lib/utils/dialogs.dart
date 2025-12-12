@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lanton/utils/routes.dart';
 
 import '../i18n/strings.g.dart';
 import '../pages/kyc.dart';
@@ -85,5 +87,30 @@ Future<void> showGoKycDialog(BuildContext context) async {
   if (!context.mounted) return;
   if (confirmed ?? false) {
     showKycAuth(context);
+  }
+}
+
+Future<void> showRiskDialog(BuildContext context) async {
+  final confirmed = await showAppDialog(
+    context: context,
+    titleText: t.common.tips,
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Image.asset('assets/alert.png'),
+        const SizedBox(height: 16),
+        const Text(
+          'ss该资产存在安全风险如有疑问请联系客服资产存在安全风险如有疑问请联系客服',
+          style: TextStyle(fontWeight: FontWeight.w600),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 4),
+      ],
+    ),
+    confirmButtonText: t.customerService.chat,
+  );
+  if (!context.mounted) return;
+  if (confirmed ?? false) {
+    context.pushNamed(AppRoute.customerService.name);
   }
 }
