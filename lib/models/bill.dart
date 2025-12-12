@@ -364,17 +364,17 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         status,
         bizNo,
         txNo,
+        OrderDetailItem(t.bill.receiveCompany, 'Lanton Pay'),
         OrderDetailItem(t.bill.receiveSymbol, symbol),
         OrderDetailItem(t.bill.receiveAmount, amount),
         if (bizType.id == BizType.transferIn && fee != null)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
-        // reciprocalAccount,
-        // if (reciprocalNickname != null) reciprocalNickname,
-        if (meUserName != null)
-          OrderDetailItem(t.bill.receiveAccount, meUserName!),
-        if (payUserName != null)
-          OrderDetailItem(t.bill.reciprocalAccount, payUserName!),
-        reciprocalCompany,
+        if (meUserName != null) OrderDetailItem(t.bill.payee, meUserName!),
+        OrderDetailItem(t.bill.paymentCompany, outBankOrCompany ?? ''),
+        if (nickname != null)
+          OrderDetailItem(t.bill.payer, nickname!)
+        else if (payUserName != null)
+          OrderDetailItem(t.bill.payer, payUserName!),
         if (bizType.id == BizType.receive) txHash,
         createdDate,
         completedDate,
@@ -385,6 +385,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         status,
         bizNo,
         txNo,
+        OrderDetailItem(t.bill.paymentCompany, 'Lanton Pay'),
         OrderDetailItem(t.bill.paymentSymbol, symbol),
         OrderDetailItem(t.bill.paymentAmount, amount),
         if (bizType.id == BizType.transferOut && fee != null)
@@ -393,13 +394,12 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           OrderDetailItem(t.thunes.arrivalCurrency, originalSymbol ?? ''),
           OrderDetailItem(t.thunes.arrivalAmount, originalAmount ?? ''),
         ],
-        // reciprocalAccount,
-        // if (reciprocalNickname != null) reciprocalNickname,
-        if (meUserName != null)
-          OrderDetailItem(t.bill.paymentAccount, meUserName!),
-        if (receiveUserName != null)
-          OrderDetailItem(t.bill.reciprocalAccount, receiveUserName!),
-        reciprocalCompany,
+        if (meUserName != null) OrderDetailItem(t.bill.payer, meUserName!),
+        OrderDetailItem(t.bill.receiveCompany, outBankOrCompany ?? ''),
+        if (nickname != null)
+          OrderDetailItem(t.bill.payee, nickname!)
+        else if (receiveUserName != null)
+          OrderDetailItem(t.bill.payee, receiveUserName!),
         if (bizType.id == BizType.pay) txHash,
         createdDate,
         completedDate,
@@ -422,16 +422,14 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           BizType.merchantTransferOut => [
             OrderDetailItem(t.bill.paymentSymbol, symbol),
             OrderDetailItem(t.bill.paymentAmount, amount),
-            if (meUserName != null)
-              OrderDetailItem(t.bill.paymentAccount, meUserName!),
+            if (meUserName != null) OrderDetailItem(t.bill.payer, meUserName!),
             if (receiveUserName != null)
               OrderDetailItem(t.bill.reciprocalAccount, receiveUserName!),
           ],
           _ => [
             OrderDetailItem(t.bill.receiveSymbol, symbol),
             OrderDetailItem(t.bill.receiveAmount, amount),
-            if (meUserName != null)
-              OrderDetailItem(t.bill.receiveAccount, meUserName!),
+            if (meUserName != null) OrderDetailItem(t.bill.payee, meUserName!),
             if (payUserName != null)
               OrderDetailItem(t.bill.reciprocalAccount, payUserName!),
           ],

@@ -146,8 +146,8 @@ Future<List<Override>> _overrides() async {
     cacheOptions: const SharedPreferencesWithCacheOptions(),
   );
   if (kDebugMode) {
-    // const token = 'NDcwM2Q3NTktYTQwZi00NDFmLWE3YWUtNjJhNzE5NGY3Njc3';
-    // await sharedPrefs.saveAccessToken(token);
+    const token = 'ODE2N2M3NmUtN2M0MS00Zjk2LThjYmMtOWYzZmEzZDdlNmFh';
+    await sharedPrefs.setAccessToken(token);
   }
   overrides.add(sharedPrefsProvider.overrideWithValue(sharedPrefs));
 
