@@ -100,7 +100,7 @@ Future<void> showFreezeDialog(BuildContext context) async {
         Image.asset('assets/alert.png'),
         const SizedBox(height: 16),
         Text(
-          t.finance.asset.freezeHelp,
+          t.finance.asset.freezeDesc,
           style: const TextStyle(fontWeight: FontWeight.w600),
           textAlign: TextAlign.center,
         ),

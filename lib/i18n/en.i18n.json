@@ -477,9 +477,9 @@
   "finance": {
     "asset": {
       "convertedBalance": "Equivalent Balance (USD)",
-      "freezeHelp": "",
+      "freezeDesc": "This asset involves security risks.\nIf you have any questions, please contact customer support.",
       "self": "Assets",
-      "unavailable": ""
+      "unavailable": "is unavailable"
     },
     "balance": "Balance",
     "card": "Bank Card",
