@@ -477,7 +477,9 @@
   "finance": {
     "asset": {
       "convertedBalance": "余额折合（USD）",
-      "self": "资产"
+      "freezeHelp": "该资产存在安全风险如有疑问请联系客服",
+      "self": "资产",
+      "unavailable": "不可用"
     },
     "balance": "余额",
     "card": "银行卡",

@@ -147,9 +147,27 @@ class AssetTile extends ConsumerWidget {
         margin: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
-            ListTile(
-              leading: UriImage(asset.icon, size: 36),
-              title: Text(asset.symbol),
+            Row(
+              children: [
+                Expanded(
+                  child: ListTile(
+                    leading: UriImage(asset.icon, size: 36),
+                    title: Text(asset.symbol),
+                  ),
+                ),
+                if (asset.hasFrozenAmount) ...[
+                  Text(
+                    '${asset.frozenAmount} ${asset.symbol} ${t.finance.asset.unavailable}',
+                    style: const TextStyle(color: AppColors.greyBB),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      showFreezeDialog(context);
+                    },
+                    icon: const Icon(Icons.help_outline),
+                  ),
+                ],
+              ],
             ),
             ValueListenableBuilder(
               valueListenable: _showBalanceNotifier,

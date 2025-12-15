@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'assets.freezed.dart';
@@ -11,10 +12,18 @@ abstract class BillAsset with _$BillAsset {
     @JsonKey(name: 'currency') required String symbol,
     String? icon,
     @JsonKey(name: 'amount') String? balance,
+    @JsonKey(name: 'freezeBalance') String? frozenAmount,
   }) = _BillAsset;
 
   factory BillAsset.fromJson(Map<String, dynamic> json) =>
       _$BillAssetFromJson(json);
+
+  bool get hasFrozenAmount {
+    if (frozenAmount == null || frozenAmount!.isEmpty) return false;
+    final decimal = Decimal.tryParse(frozenAmount!);
+    if (decimal == null || decimal == Decimal.zero) return false;
+    return true;
+  }
 }
 
 @freezed

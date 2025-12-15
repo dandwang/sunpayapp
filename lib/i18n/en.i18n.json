@@ -477,7 +477,9 @@
   "finance": {
     "asset": {
       "convertedBalance": "Equivalent Balance (USD)",
-      "self": "Assets"
+      "freezeHelp": "",
+      "self": "Assets",
+      "unavailable": ""
     },
     "balance": "Balance",
     "card": "Bank Card",

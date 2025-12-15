@@ -90,7 +90,7 @@ Future<void> showGoKycDialog(BuildContext context) async {
   }
 }
 
-Future<void> showRiskDialog(BuildContext context) async {
+Future<void> showFreezeDialog(BuildContext context) async {
   final confirmed = await showAppDialog(
     context: context,
     titleText: t.common.tips,
@@ -99,9 +99,9 @@ Future<void> showRiskDialog(BuildContext context) async {
       children: [
         Image.asset('assets/alert.png'),
         const SizedBox(height: 16),
-        const Text(
-          'ss该资产存在安全风险如有疑问请联系客服资产存在安全风险如有疑问请联系客服',
-          style: TextStyle(fontWeight: FontWeight.w600),
+        Text(
+          t.finance.asset.freezeHelp,
+          style: const TextStyle(fontWeight: FontWeight.w600),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 4),

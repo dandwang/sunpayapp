@@ -477,7 +477,9 @@
   "finance": {
     "asset": {
       "convertedBalance": "សមតុល្យ (បម្លែងជាUSD)",
-      "self": "ទ្រព្យសម្បត្តិ"
+      "freezeHelp": "",
+      "self": "ទ្រព្យសម្បត្តិ",
+      "unavailable": ""
     },
     "balance": "សមតុល្យ",
     "card": "កាតធនាគារ",
