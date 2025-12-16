@@ -143,36 +143,39 @@ class AssetTile extends ConsumerWidget {
         if (!context.mounted) return;
         context.pushNamed(AppRoute.coinedBillList.name, extra: asset);
       },
-      child: BoxWrapper(
-        margin: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          children: [
-            Row(
+      child: ValueListenableBuilder(
+        valueListenable: _showBalanceNotifier,
+        builder: (_, showBalance, _) {
+          return BoxWrapper(
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
               children: [
-                Expanded(
-                  child: ListTile(
-                    leading: UriImage(asset.icon, size: 36),
-                    title: Text(asset.symbol),
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ListTile(
+                        leading: UriImage(asset.icon, size: 36),
+                        title: Text(asset.symbol),
+                      ),
+                    ),
+                    if (showBalance && asset.hasFrozenAmount) ...[
+                      Text(
+                        '${asset.frozenAmount} ${asset.symbol} ${t.finance.asset.unavailable}',
+                        style: const TextStyle(color: AppColors.greyBB),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          showFreezeDialog(context);
+                        },
+                        icon: const Icon(
+                          Icons.help_outline,
+                          color: AppColors.grey77,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
-                if (asset.hasFrozenAmount) ...[
-                  Text(
-                    '${asset.frozenAmount} ${asset.symbol} ${t.finance.asset.unavailable}',
-                    style: const TextStyle(color: AppColors.greyBB),
-                  ),
-                  IconButton(
-                    onPressed: () {
-                      showFreezeDialog(context);
-                    },
-                    icon: const Icon(Icons.help_outline),
-                  ),
-                ],
-              ],
-            ),
-            ValueListenableBuilder(
-              valueListenable: _showBalanceNotifier,
-              builder: (_, showBalance, _) {
-                return ListTile(
+                ListTile(
                   title: Text.rich(
                     TextSpan(
                       text: '${t.finance.balance}: ',
@@ -219,11 +222,11 @@ class AssetTile extends ConsumerWidget {
                           : 'assets/eye_closed.svg',
                     ),
                   ),
-                );
-              },
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
