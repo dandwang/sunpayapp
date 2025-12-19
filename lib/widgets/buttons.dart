@@ -261,8 +261,10 @@ class StateButton extends StatelessWidget {
 
     Widget contentView = Container(
       width: double.infinity,
-      height: height,
       margin: margin,
+      constraints: BoxConstraints(
+        minHeight: height
+      ),
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(6),

@@ -155,11 +155,11 @@ class TextInputView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = const TextStyle(fontSize: 14);
+    final textStyle = const TextStyle(fontSize: 14, height: 1.2);
     final greyTextStyle = textStyle.copyWith(color: AppColors.grey8F);
 
     Widget child = Container(
-      height: 44,
+      constraints: const BoxConstraints(minHeight: 44),
       decoration: BoxDecoration(
         color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),
@@ -173,8 +173,8 @@ class TextInputView extends StatelessWidget {
         children: [
           if (leading != null) leading!,
           Expanded(
-            child: SizedBox(
-              height: 44,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
               child: CupertinoTextField(
                 focusNode: focusNode,
                 controller: controller,
@@ -192,7 +192,7 @@ class TextInputView extends StatelessWidget {
                 maxLength: maxLength,
                 inputFormatters: inputFormatters,
               ),
-            ),
+            )
           ),
           if (trailing != null) trailing! else const SizedBox(width: 5),
         ],
@@ -203,12 +203,14 @@ class TextInputView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (title != null)
-          SizedBox(height: 25, child: Text(title!, style: textStyle)),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 25),
+            child: Text(title!, style: textStyle),
+          ),
         child,
         if (!ignoreError)
-          SizedBox(
-            height: 20,
-            width: double.infinity,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 20),
             child: errorText != null
                 ? Text(
                     errorText!,
@@ -272,7 +274,7 @@ class SelectorView extends StatelessWidget {
     }
 
     Widget child = Container(
-      height: 44,
+      constraints: const BoxConstraints(minHeight: 44),
       decoration: BoxDecoration(
         color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),
@@ -301,7 +303,10 @@ class SelectorView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (title != null)
-          SizedBox(height: 25, child: Text(title!, style: textStyle)),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 25),
+            child: Text(title!, style: textStyle),
+          ),
         child,
       ],
     );
