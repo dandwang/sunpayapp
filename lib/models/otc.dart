@@ -37,22 +37,16 @@ class OtcPaymentResult extends PaymentResult {
 
   @override
   Widget? buildHeader() {
-    return SizedBox(
-      height: 42,
-      child: Row(
-        spacing: 5,
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    return Text.rich(
+      TextSpan(
+        text: '-$amount',
+        style: const TextStyle(
+          fontSize: 34,
+          color: AppColors.red,
+          fontWeight: FontWeight.w600,
+        ),
         children: [
-          Text(
-            '-$amount',
-            style: const TextStyle(
-              fontSize: 34,
-              color: AppColors.red,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          Text(symbol!, style: const TextStyle().large().grey8F()),
+          TextSpan(text: ' $symbol', style: const TextStyle().large().grey8F()),
         ],
       ),
     );

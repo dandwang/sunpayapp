@@ -386,43 +386,29 @@ class ExchangePaymentResult extends PaymentResult {
         style: const TextStyle().grey8F(),
       );
     }
-    final outView = SizedBox(
-      height: 42,
-      child: Row(
-        spacing: 5,
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    final outView = Text.rich(
+      TextSpan(
+        text: '-$outAmount',
+        style: const TextStyle(
+          fontSize: 34,
+          color: AppColors.red,
+          fontWeight: FontWeight.w600,
+        ),
         children: [
-          Text(
-            '-$outAmount',
-            style: const TextStyle().size(20).bold().colored(AppColors.red),
-          ),
-          Text(
-            outCoin!, 
-            style: const TextStyle().size(14).grey8F(),
-          ),
+          TextSpan(text: ' $outCoin', style: const TextStyle().large().grey8F()),
         ],
       ),
     );
-    final inView = SizedBox(
-      height: 42,
-      child: Row(
-        spacing: 5,
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    final inView = Text.rich(
+      TextSpan(
+        text: '$inAmount',
+        style: const TextStyle(
+          fontSize: 34,
+          color: AppColors.text,
+          fontWeight: FontWeight.w600,
+        ),
         children: [
-          Text(
-            '+$inAmount',
-            style: const TextStyle(
-              fontSize: 34,
-              color: AppColors.text,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          Text(
-            inCoin!, 
-            style: const TextStyle().size(16).grey8F(),
-          ),
+          TextSpan(text: ' $inCoin', style: const TextStyle().large().grey8F()),
         ],
       ),
     );

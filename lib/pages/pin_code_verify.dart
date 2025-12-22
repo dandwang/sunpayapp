@@ -99,46 +99,34 @@ class TransferPinCodeContentView extends PinCodeContentView {
           t.transfer.hintText,
           style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
         ),
-        SizedBox(
-          height: 25,
-          child: Row(
-            spacing: 5,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
+        Text.rich(
+          TextSpan(
+            text: data.payAmount ?? data.amount,
+            style: textTheme.titleLarge?.copyWith(
+              color: AppColors.text,
+              fontSize: 20,
+            ),
             children: [
-              Text(
-                data.payAmount ?? data.amount,
-                style: textTheme.titleLarge?.copyWith(
-                  color: AppColors.text,
-                  fontSize: 20,
-                ),
-              ),
-              Text(
-                data.coin,
+              TextSpan(
+                text: ' ${data.coin}',
                 style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
-              ),
-            ],
+              )
+            ]
           ),
         ),
-        SizedBox(
-          height: 25,
-          child: Row(
-            spacing: 5,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
+        Text.rich(
+          TextSpan(
+            text: 'to ',
+            style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
             children: [
-              Text(
-                'to',
-                style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
-              ),
-              Text(
-                data.user.name ?? data.user.id,
+              TextSpan(
+                text: data.user.name ?? data.user.id,
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.text,
                   fontSize: 18,
                 ),
-              ),
-            ],
+              )
+            ]
           ),
         ),
       ],

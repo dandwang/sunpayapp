@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/models/payment.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -52,25 +53,19 @@ class _TopView extends _Widget {
           t.transfer.hintText,
           style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
         ),
-        SizedBox(
-          height: 25,
-          child: Row(
-            spacing: 5,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
+        Text.rich(
+          TextSpan(
+            text: data.amount,
+            style: textTheme.titleLarge?.copyWith(
+              color: AppColors.text,
+              fontSize: 20,
+            ),
             children: [
-              Text(
-                data.amount,
-                style: textTheme.titleLarge?.copyWith(
-                  color: AppColors.text,
-                  fontSize: 20,
-                ),
-              ),
-              Text(
-                data.coin,
+              TextSpan(
+                text: ' ${data.coin}',
                 style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
-              ),
-            ],
+              )
+            ]
           ),
         ),
         if (data.fees != null)

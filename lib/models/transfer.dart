@@ -255,22 +255,16 @@ class TransferPaymentResult extends PaymentResult {
         style: const TextStyle().grey8F(),
       );
     }
-    return SizedBox(
-      height: 42,
-      child: Row(
-        spacing: 5,
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    return Text.rich(
+      TextSpan(
+        text: '-$amount',
+        style: const TextStyle(
+          fontSize: 34,
+          color: AppColors.red,
+          fontWeight: FontWeight.w600,
+        ),
         children: [
-          Text(
-            '-$amount',
-            style: const TextStyle(
-              fontSize: 34,
-              color: AppColors.red,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          Text(coin!, style: const TextStyle().large().grey8F()),
+          TextSpan(text: ' $coin', style: const TextStyle().large().grey8F()),
         ],
       ),
     );
@@ -446,22 +440,16 @@ class ScanToPayResult extends PaymentResult {
         style: const TextStyle().grey8F(),
       );
     }
-    return SizedBox(
-      height: 42,
-      child: Row(
-        spacing: 5,
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    return Text.rich(
+      TextSpan(
+        text: '-$amount',
+        style: const TextStyle(
+          fontSize: 34,
+          color: AppColors.red,
+          fontWeight: FontWeight.w600,
+        ),
         children: [
-          Text(
-            '-$amount',
-            style: const TextStyle(
-              fontSize: 34,
-              color: AppColors.red,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          Text(coin!, style: const TextStyle().large().grey8F()),
+          TextSpan(text: ' $coin', style: const TextStyle().large().grey8F()),
         ],
       ),
     );

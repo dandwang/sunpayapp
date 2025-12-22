@@ -42,22 +42,16 @@ class BatchTransferResult extends PaymentResult {
         style: const TextStyle().grey8F(),
       );
     }
-    return SizedBox(
-      height: 42,
-      child: Row(
-        spacing: 5,
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    return Text.rich(
+      TextSpan(
+        text: '-${data!.amount}',
+        style: const TextStyle(
+          fontSize: 34,
+          color: AppColors.red,
+          fontWeight: FontWeight.w600,
+        ),
         children: [
-          Text(
-            '-${data!.amount}',
-            style: const TextStyle(
-              fontSize: 34,
-              color: AppColors.red,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          Text(data!.currencyCode, style: const TextStyle().large().grey8F()),
+          TextSpan(text: ' ${data!.currencyCode}', style: const TextStyle().large().grey8F()),
         ],
       ),
     );

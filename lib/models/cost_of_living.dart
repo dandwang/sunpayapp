@@ -237,22 +237,16 @@ class ColBillResult extends PaymentResult {
         style: const TextStyle().grey8F(),
       );
     }
-    return SizedBox(
-      height: 42,
-      child: Row(
-        spacing: 5,
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    return Text.rich(
+      TextSpan(
+        text: '-$payAmount',
+        style: const TextStyle(
+          fontSize: 34,
+          color: AppColors.red,
+          fontWeight: FontWeight.w600,
+        ),
         children: [
-          Text(
-            '-$payAmount',
-            style: const TextStyle(
-              fontSize: 34,
-              color: AppColors.red,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          Text(payCurrency!, style: const TextStyle().large().grey8F()),
+          TextSpan(text: ' $payCurrency', style: const TextStyle().large().grey8F()),
         ],
       ),
     );
