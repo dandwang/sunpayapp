@@ -87,7 +87,6 @@ class _Qrcode extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final kycData = ref.watch(kycDataProvider).value;
     final me = ref.watch(meProvider).value;
     final coin = ref.watch(_coinProvider)!;
     final amount = ref.watch(_amountProvider);
@@ -146,7 +145,7 @@ class _Qrcode extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(32, 16, 32, 4),
                   child: Text(
-                    kycData?.fullName ?? me?.nickname ?? '',
+                    me?.nickname ?? '',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
