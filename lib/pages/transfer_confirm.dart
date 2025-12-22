@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/models/payment.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
