@@ -3,10 +3,13 @@ import '../i18n/strings.g.dart';
 enum KycStatus {
   /// 未认证
   none,
+
   /// 审核
   audit,
+
   /// 成功
   succeed,
+
   /// 失败
   failed;
 
@@ -27,7 +30,7 @@ enum KycCardType {
   String get label {
     return switch (this) {
       id => t.kyc.idCard,
-      _ => t.kyc.passport
+      _ => t.kyc.passport,
     };
   }
 }
@@ -84,7 +87,27 @@ class KycData {
   final String? rearImage;
   final KycStatus? status;
   late final List<String?>? images = [frontImage, rearImage];
-  
+
+  String? get fullName {
+    final left = firstName;
+    final right = lastName;
+    final hasLeft = left?.isNotEmpty ?? false;
+    final hasRight = right?.isNotEmpty ?? false;
+    if (hasLeft) {
+      if (hasRight) {
+        return '$left $right';
+      } else {
+        return left!;
+      }
+    } else {
+      if (hasRight) {
+        return right!;
+      } else {
+        return null;
+      }
+    }
+  }
+
   Map toJson() {
     return {
       'firstName': firstName,
