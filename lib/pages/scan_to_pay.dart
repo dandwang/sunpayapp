@@ -572,6 +572,7 @@ class _SubmitButton extends _Scan2PayWrapper with _Providers {
     }
     return Container(
       width: double.infinity,
+      height: 44,
       margin: const EdgeInsets.only(bottom: 10),
       child: StateButton(
         label: t.finance.payNow,
