@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -105,13 +106,18 @@ class _Qrcode extends ConsumerWidget {
         transferType: 'TRANSFER_WALLET',
       ),
     );
+    
     final limitView = switch (limits) {
-      AsyncData(:final value) => SizedBox(
-        height: 20,
+      AsyncData(:final value) => ConstrainedBox(
+        constraints: const BoxConstraints(
+          minHeight: 20,
+          maxHeight: 30
+        ),
         child: Center(
-          child: Text(
+          child: AutoSizeText(
             '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${coin.symbol}',
             style: const TextStyle(color: AppColors.primary),
+            minFontSize: 10,
           ),
         ),
       ),
