@@ -25,6 +25,22 @@ extension StringExtension on String {
     return list;
   }
 
+  bool get isChineseChar {
+    if (isEmpty) return false;
+    int code = runes.first;
+    return code >= 0x4E00 && code <= 0x9FFF;
+  }
+
+  String get capitalized {
+    if (isEmpty) return this;
+    return this[0].toUpperCase() + substring(1).toLowerCase();
+  }
+
+  String get wordCapitalized {
+    if (isEmpty) return this;
+    return split(' ').map((word) => word.capitalized).join(' ');
+  }
+
   String camel2AllCase({String separator = '_', bool allLowerCase = false}) {
     final s = replaceAllMapped(
       RegExp(r'([a-z])([A-Z])'),
