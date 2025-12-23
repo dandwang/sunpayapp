@@ -35,25 +35,26 @@ dart run flutter_native_splash:create
 echo "\n▨ 生成 icon_launcher 文件 ▨"
 dart run flutter_launcher_icons
 
+DATE=$(date +"%Y%m%d%H%M")
 # 分级处理逻辑
 case $TYPE in
     ipa)
         echo "\n🤖 执行iOS构建流程"
         BUILD_DIR="build/ios/ipa"
         flutter build ipa --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
-        mv $BUILD_DIR/lanton.ipa $BUILD_DIR/$APP_NAME-$ENV.ipa
+        mv $BUILD_DIR/lanton.ipa $BUILD_DIR/$APP_NAME-$ENV-$DATE.ipa
         ;;
     apk)
         echo "\n📱 执行 Android apk 构建流程"
         BUILD_DIR="build/app/outputs/apk/release"
         flutter build apk --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
-        mv $BUILD_DIR/app-release.apk $BUILD_DIR/$APP_NAME-$ENV.apk
+        mv $BUILD_DIR/app-release.apk $BUILD_DIR/$APP_NAME-$ENV-$DATE.apk
         ;;
     aab)
         echo "\n📱 执行 Android aab 构建流程"
         BUILD_DIR="build/app/outputs/bundle/release"
         flutter build appbundle --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
-        mv $BUILD_DIR/app-release.aab $BUILD_DIR/$APP_NAME-$ENV.aab
+        mv $BUILD_DIR/app-release.aab $BUILD_DIR/$APP_NAME-$ENV-$DATE.aab
         ;;
 esac
 
