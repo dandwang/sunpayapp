@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lanton/models/kyc.dart';
 
 import '../common/utils/file.dart';
 import '../extensions/object.dart';
@@ -106,13 +107,10 @@ class _Qrcode extends ConsumerWidget {
         transferType: 'TRANSFER_WALLET',
       ),
     );
-    
+
     final limitView = switch (limits) {
       AsyncData(:final value) => ConstrainedBox(
-        constraints: const BoxConstraints(
-          minHeight: 20,
-          maxHeight: 30
-        ),
+        constraints: const BoxConstraints(minHeight: 20, maxHeight: 30),
         child: Center(
           child: AutoSizeText(
             '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${coin.symbol}',
@@ -333,6 +331,7 @@ class _DownloadShareButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).value;
+    final kycData = ref.watch(kycDataProvider).value;
     final coin = ref.watch(_coinProvider)!;
     final amount = ref.watch(_amountProvider);
     final qrcode = ref
@@ -361,11 +360,12 @@ class _DownloadShareButtons extends ConsumerWidget {
             iconString: 'assets/receive_download.png',
             labelString: t.common.download,
             onPressed: () async {
-              final isReady = _isReady(me, qrcode, qrcodeInfo);
+              final isReady = _isReady(me, kycData, qrcode, qrcodeInfo);
               if (!isReady) return;
               await _download(
                 context,
                 me: me!,
+                kycData: kycData,
                 symbol: coin.symbol,
                 amount: amount,
                 qrcode: qrcode!,
@@ -377,11 +377,12 @@ class _DownloadShareButtons extends ConsumerWidget {
             iconString: 'assets/receive_share.png',
             labelString: t.common.share,
             onPressed: () async {
-              final isReady = _isReady(me, qrcode, qrcodeInfo);
+              final isReady = _isReady(me, kycData, qrcode, qrcodeInfo);
               if (!isReady) return;
               await _share(
                 context,
                 me: me!,
+                kycData: kycData,
                 symbol: coin.symbol,
                 amount: amount,
                 qrcode: qrcode!,
@@ -410,6 +411,7 @@ class _DownloadShareButtons extends ConsumerWidget {
   Future<void> _download(
     BuildContext context, {
     required User me,
+    KycData? kycData,
     required String symbol,
     required String amount,
     required String qrcode,
@@ -419,6 +421,7 @@ class _DownloadShareButtons extends ConsumerWidget {
       // show widget
       final widget = AlbumReceiveQrcode(
         me: me,
+        kycData: kycData,
         symbol: symbol,
         amount: amount,
         qrcode: qrcode,
@@ -457,6 +460,7 @@ class _DownloadShareButtons extends ConsumerWidget {
   Future<void> _share(
     BuildContext context, {
     required User me,
+    KycData? kycData,
     required String symbol,
     required String amount,
     required String qrcode,
@@ -468,6 +472,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         context,
         AlbumReceiveQrcode(
           me: me,
+          kycData: kycData,
           symbol: symbol,
           amount: amount,
           qrcode: qrcode,
@@ -484,8 +489,12 @@ class _DownloadShareButtons extends ConsumerWidget {
     }
   }
 
-  bool _isReady(User? me, String? qrcode, QrcodeInfo? info) {
+  bool _isReady(User? me, KycData? kycData, String? qrcode, QrcodeInfo? info) {
     if (me == null) {
+      showToast(t.error.common.tryLater);
+      return false;
+    }
+    if (me.isKYCed && kycData == null) {
       showToast(t.error.common.tryLater);
       return false;
     }

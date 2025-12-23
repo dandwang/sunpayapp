@@ -1,6 +1,7 @@
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lanton/models/kyc.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/order.dart';
@@ -64,6 +65,7 @@ class AlbumBillDetail extends StatelessWidget {
 
 class AlbumReceiveQrcode extends StatelessWidget {
   final User me;
+  final KycData? kycData;
   final String symbol;
   final String amount;
   final String qrcode;
@@ -72,6 +74,7 @@ class AlbumReceiveQrcode extends StatelessWidget {
   const AlbumReceiveQrcode({
     super.key,
     required this.me,
+    this.kycData,
     required this.symbol,
     required this.amount,
     required this.qrcode,
@@ -153,7 +156,9 @@ class AlbumReceiveQrcode extends StatelessWidget {
                 FractionallySizedBox(
                   widthFactor: 0.4,
                   child: Text(
-                    qrcodeInfo.isMerchant ? qrcodeInfo.userName! : me.nickname,
+                    qrcodeInfo.isMerchant
+                        ? qrcodeInfo.userName!
+                        : kycData?.englishFullName ?? me.nickname,
                     style: makeTextStyle(
                       size: AppFontSize.large,
                       weight: AppFontWeight.bold,
