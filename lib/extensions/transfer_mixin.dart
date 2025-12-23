@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -322,14 +321,15 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
               ref.read(accountErrorProvider.notifier).set(t.transfer.unsupport);
               return;
             }
-            final coin = config.firstWhereOrNull(
-              (e) => e.currencyCode == user.currency,
-            );
-            if (coin != null) {
+            final coins1 = config.map((e) => e.currencyCode).toSet();
+            final coins2 = user.currencies?.toSet();
+            if (coins2 == null || coins1.intersection(coins2).isEmpty) {
+              ref.read(accountErrorProvider.notifier).set(t.transfer.unsupport);
+            } else {
+              final coinText = coins1.intersection(coins2).first;
+              final coin = config.firstWhere((e) => e.currencyCode == coinText);
               ref.read(coinProvider.notifier).set(coin);
               ref.read(amountErrorProvider.notifier).set('');
-            } else {
-              ref.read(accountErrorProvider.notifier).set(t.transfer.unsupport);
             }
           }
         }

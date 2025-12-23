@@ -20,7 +20,7 @@ class TransferUser {
     this.name,
     required this.isKyced,
     this.accountId,
-    this.currency,
+    this.currencies,
     this.mobileArea,
     this.mobileNo,
     this.bankName,
@@ -43,7 +43,7 @@ class TransferUser {
       id: object['account'],
       name: object['accountName'],
       isKyced: object['kycStatus'] == 1,
-      currency: object['accountCurrency']
+      currencies: object['accountCurrency']?.split(',')
     );
   }
 
@@ -74,7 +74,7 @@ class TransferUser {
   final String? accountId;
 
   /// support bakong bank only
-  final String? currency;
+  final List<String>? currencies;
 
   /// spec fields for bakong wallet
   final String? mobileArea;
