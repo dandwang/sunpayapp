@@ -290,12 +290,13 @@ class _LimitAmount extends _Scan2PayWrapper {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(scan2PayCoinProvider(initCoin));
-    return SizedBox(
-      height: 20,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 20, maxHeight: 30),
       child: Center(
-        child: Text(
+        child: AutoSizeText(
           '${t.exchange.limitAmount}: ${coin.transferMin}~${coin.transferMax} ${coin.currencyCode}',
           style: const TextStyle(color: AppColors.primary),
+          minFontSize: 10,
         ),
       ),
     );
