@@ -48,47 +48,35 @@ class _TopView extends StatelessWidget {
           t.exchange.hintText,
           style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
         ),
-        SizedBox(
-          height: 25,
-          child: Row(
-            spacing: 5,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
+        Text.rich(
+          TextSpan(
+            text: '${t.exchange.loss} ${data.outAmount}',
+            style: textTheme.titleLarge?.copyWith(
+              color: AppColors.text,
+              fontSize: 20,
+            ),
             children: [
-              Text(
-                '${t.exchange.loss} ${data.outAmount}',
-                style: textTheme.titleLarge?.copyWith(
-                  color: AppColors.text,
-                  fontSize: 20,
-                ),
-              ),
-              Text(
-                data.outCoin,
+              TextSpan(
+                text: ' ${data.outCoin}',
                 style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
-              ),
-            ],
+              )
+            ]
           ),
         ),
         const SizedBox(height: 20),
-        SizedBox(
-          height: 25,
-          child: Row(
-            spacing: 5,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
+        Text.rich(
+          TextSpan(
+            text: '${t.exchange.obtain}: ${data.inAmount}',
+            style: textTheme.titleLarge?.copyWith(
+              color: AppColors.primary,
+              fontSize: 20,
+            ),
             children: [
-              Text(
-                '${t.exchange.obtain}: ${data.inAmount}',
-                style: textTheme.titleLarge?.copyWith(
-                  color: AppColors.primary,
-                  fontSize: 20,
-                ),
-              ),
-              Text(
-                data.inCoin,
+              TextSpan(
+                text: ' ${data.inCoin}',
                 style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
-              ),
-            ],
+              )
+            ]
           ),
         ),
       ],
