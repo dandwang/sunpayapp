@@ -266,12 +266,16 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
         ],
       ),
     );
-    return Stack(
+    final child = Stack(
       children: [
         const SizedBox(height: 237),
         const Positioned(left: 0, bottom: 15, right: 0, child: _BakongQrCode()),
         assetView,
       ],
+    );
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+      child: child,
     );
   }
 
