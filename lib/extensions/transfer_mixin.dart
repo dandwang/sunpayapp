@@ -435,18 +435,29 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     };
 
     TextInputFormatter? inputFormatter;
-    final allCurrencies = ref.watch(apiGetCurrenciesProvider);
-    switch (allCurrencies) {
-      case AsyncData(:final value):
+    switch (widget.mode) {
+      case TransferMode.bakongBank:
         final coin_ = coin.value;
         if (coin_ != null) {
-          final m = value
-              .firstWhere((e) => e.currency == coin_.currencyCode)
-              .displayDecimals;
-          inputFormatter = digitsLimitedDecimalTextInputFormatter(13, m);
+          if (coin_.currencyCode == 'USD') {
+            inputFormatter = digitsLimitedDecimalTextInputFormatter(13, 2);
+          }
         }
         break;
       default:
+        final allCurrencies = ref.watch(apiGetCurrenciesProvider);
+        switch (allCurrencies) {
+          case AsyncData(:final value):
+            final coin_ = coin.value;
+            if (coin_ != null) {
+              final m = value
+                  .firstWhere((e) => e.currency == coin_.currencyCode)
+                  .displayDecimals;
+              inputFormatter = digitsLimitedDecimalTextInputFormatter(13, m);
+            }
+            break;
+          default:
+        }
     }
     inputFormatter ??= digitsLimitedDecimalTextInputFormatter(13, 0);
 
