@@ -13,7 +13,7 @@ if [[ $# -lt 1 || $# -gt 2 ]] || \
     echo "❌ 参数错误"
     echo "用法: $0 <类型> [环境]"
     echo "必选类型:"
-    echo "  ipa - iOS应用包 | apk - Android应用包"
+    echo "  ipa - iOS应用包 | apk - Android应用包 | aab - Android Google Play 安装包"
     echo "可选环境 (默认dev):"
     echo "  dev | uat | prod"
     exit 1
