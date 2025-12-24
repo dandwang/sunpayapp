@@ -17,7 +17,7 @@ if [[ $# -lt 1 || $# -gt 2 ]] || \
     exit 1
 fi
 
-APP_NAME="LantonPay"
+APP_NAME="Lanton"
 
 # 构建信息展示
 echo "\n▨ 构建参数组合 ▨"
