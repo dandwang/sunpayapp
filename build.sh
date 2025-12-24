@@ -1,5 +1,7 @@
 #!/bin/zsh
 
+APP_NAME="Lanton"
+
 # 参数校验框架
 TYPE=${1:-}
 ENV=${2:-dev}
@@ -16,8 +18,6 @@ if [[ $# -lt 1 || $# -gt 2 ]] || \
     echo "  dev | uat | prod"
     exit 1
 fi
-
-APP_NAME="Lanton"
 
 # 构建信息展示
 echo "\n▨ 构建参数组合 ▨"
