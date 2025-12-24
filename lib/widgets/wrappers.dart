@@ -29,11 +29,14 @@ class BoxWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const defaultFontSize = 14.0;
+    final scaledFontSize = MediaQuery.of(context).textScaler.scale(defaultFontSize);
+    final delta = scaledFontSize - defaultFontSize;
     final content = Container(
       width: width,
       height: height,
       margin: margin,
-      padding: padding,
+      padding: padding ?? EdgeInsets.symmetric(vertical: delta / 2),
       decoration: BoxDecoration(
         color: backgroundColor,
         border: Border.all(color: borderColor, width: borderWidth),
@@ -50,7 +53,7 @@ class BoxWrapper extends StatelessWidget {
               content,
               Positioned(
                 left: 20 + (margin?.left ?? 0),
-                top: -10 + (margin?.top ?? 0),
+                top: -scaledFontSize / 1.5 + (margin?.top ?? 0),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   color: backgroundColor,
