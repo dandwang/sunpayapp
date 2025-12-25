@@ -150,7 +150,7 @@ class _Qrcode extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(32, 16, 32, 4),
                   child: Text(
-                    kycData?.englishFullName ?? me?.nickname ?? '',
+                    _name(me, kycData),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -214,6 +214,12 @@ class _Qrcode extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  String _name(User? me, KycData? kycData) {
+    if (me == null) return '';
+    if (me.isKYCed) return kycData?.englishFullName ?? '';
+    return me.nickname;
   }
 }
 
