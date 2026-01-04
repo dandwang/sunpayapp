@@ -14,6 +14,32 @@ BaseDeviceInfo deviceInfo(Ref ref) => throw UnimplementedError();
 
 extension DeviceInfoExtension on BaseDeviceInfo {
   String get name {
-    return Platform.isIOS ? data['name'] : data['manufacturer'];
+    if (Platform.isIOS) {
+      final info = this as IosDeviceInfo;
+      return info.name;
+    } else {
+      final info = this as AndroidDeviceInfo;
+      return info.manufacturer;
+    }
+  }
+
+  String? get id {
+    if (Platform.isIOS) {
+      final info = this as IosDeviceInfo;
+      return info.identifierForVendor;
+    } else {
+      final info = this as AndroidDeviceInfo;
+      return info.id;
+    }
+  }
+
+  String get systemVersion {
+    if (Platform.isIOS) {
+      final info = this as IosDeviceInfo;
+      return info.systemVersion;
+    } else {
+      final info = this as AndroidDeviceInfo;
+      return info.version.release;
+    }
   }
 }
