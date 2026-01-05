@@ -407,7 +407,7 @@ class _DownloadShareButtons extends ConsumerWidget {
         Container(
           alignment: Alignment.center,
           transformAlignment: Alignment.center,
-          transform: Matrix4.identity().scaled(0.8, 0.8),
+          transform: Matrix4.identity().scaledByDouble(0.8, 0.8, 1, 1),
           child: widget,
         ),
       );
