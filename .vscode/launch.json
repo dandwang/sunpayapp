@@ -10,7 +10,7 @@
             "type": "dart",
             "args": [
                 "-d",
-                "C5D9179F-40BA-4E67-84AD-0FEE1AFEEDB5",
+                "87718C4B-8796-49C2-B4CF-9A357E8BD5B7",
                 // "--dart-define=ENV=prod",
             ],
         },
