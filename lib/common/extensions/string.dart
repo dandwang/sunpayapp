@@ -23,4 +23,14 @@ extension StringExtension on String {
     }
     return list;
   }
+
+  String get capitalized {
+    if (isEmpty) return this;
+    return this[0].toUpperCase() + substring(1).toLowerCase();
+  }
+
+  String get wordCapitalized {
+    if (isEmpty) return this;
+    return split(' ').map((word) => word.capitalized).join(' ');
+  }
 }

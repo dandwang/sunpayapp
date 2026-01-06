@@ -1,3 +1,6 @@
+import 'package:pinyin/pinyin.dart';
+
+import '../common/extensions/string.dart';
 import '../i18n/strings.g.dart';
 
 enum KycStatus {
@@ -84,6 +87,27 @@ class KycData {
   final String? rearImage;
   final KycStatus? status;
   late final List<String?>? images = [frontImage, rearImage];
+  
+  String? get englishFullName {
+    final left = firstName;
+    final right = lastName;
+    final hasLeft = left?.isNotEmpty ?? false;
+    final hasRight = right?.isNotEmpty ?? false;
+    String? fullName;
+    if (hasLeft) {
+      if (hasRight) {
+        fullName = '$left $right';
+      } else {
+        fullName = left;
+      }
+    } else {
+      if (hasRight) {
+        fullName = right;
+      }
+    }
+    if (fullName == null) return null;
+    return PinyinHelper.getPinyin(fullName, separator: '').wordCapitalized;
+  }
   
   Map toJson() {
     return {

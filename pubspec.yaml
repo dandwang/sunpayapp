@@ -86,6 +86,7 @@ dependencies:
       ref: feature/#31_-_use_overlay_instead_of_navigator
   toastification: ^3.0.3
   flutter_easyloading: ^3.0.5
+  pinyin: ^3.3.0
 
 dev_dependencies:
   flutter_test:
