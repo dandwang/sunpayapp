@@ -196,17 +196,32 @@ Future<String> apiGenerateReceiveQrcode(
   required ReceiveQrcode receiveQrcode,
   String? amount,
   String? symbol,
+  bool? forDownload,
 }) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
     '/user/createQr',
     data: {
       'codeType': receiveQrcode.type,
+      if (forDownload != null) 'download': forDownload,
       if (amount != null) 'amount': amount,
       if (symbol != null) 'currency': symbol,
     },
   );
   return response.apiData;
+}
+
+@riverpod
+Future<QrcodeInfo> apiGetReceiveQrcodeInfo(
+  Ref ref, {
+  required ReceiveQrcode receiveQrcode,
+}) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/user/qrCodeExtInfo',
+    data: {'codeType': receiveQrcode.type},
+  );
+  return QrcodeInfo.fromJson(response.apiData);
 }
 
 @riverpod
@@ -257,7 +272,7 @@ Future<void> apiPayBakongQrcodeOrder(
 }
 
 /// [payType] "0收款 1付款"
-/// 
+///
 /// [transferType] TRANSFER_WALLET | TRANSFER_BANK
 @riverpod
 Future<Map> apiBakongQrcodeAmountLimit(
@@ -595,17 +610,18 @@ extension on Response {
 }
 
 /// 查询用户转账额度
-/// 
+///
 /// [bizType] TRANSFER_WALLET | TRANSFER | TRANSFER_BANK
 @riverpod
-Future<String> apiGetAmountRemains(Ref ref, {
+Future<String> apiGetAmountRemains(
+  Ref ref, {
   required String bizType,
-  required String coin
+  required String coin,
 }) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
     '/mini/transfer/getRemainDailyAmount',
-    data: {'bizType': bizType, 'currency': coin,},
+    data: {'bizType': bizType, 'currency': coin},
   );
   return response.apiData['remainAmount'];
 }

@@ -21,6 +21,7 @@
     "exchangeOutSymbol": "រូបិយប័ណ្ណដែលត្រូវទិញ",
     "exchangeRate": "អត្រាប្តូរប្រាក់",
     "fee": "កម្រៃសេវា",
+    "merchantId": "",
     "needToPay": "ចំនួនបង់ប្រាក់",
     "operator": "ប្រតិបត្តិករ",
     "orderedDate": "ពេលវេលាបញ្ជាទិញ",

@@ -21,6 +21,7 @@
     "exchangeOutSymbol": "Currency Exchanged Out",
     "exchangeRate": "Exchange Rate",
     "fee": "Fee",
+    "merchantId": "",
     "needToPay": "Payment Amount",
     "operator": "Operator",
     "orderedDate": "Order Time",

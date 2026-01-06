@@ -1,9 +1,5 @@
-// import 'package:freezed_annotation/freezed_annotation.dart';
-
-// part 'qrcode.freezed.dart';
-// part 'qrcode.g.dart';
-
 import 'package:flutter/material.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
@@ -11,6 +7,9 @@ import '../utils/colors.dart';
 import '../widgets/images.dart';
 import 'order.dart';
 import 'payment.dart';
+
+part 'qrcode.freezed.dart';
+part 'qrcode.g.dart';
 
 enum ReceiveQrcode {
   personal(type: 'RCP'),
@@ -98,4 +97,17 @@ class QrcodePaymentResult extends PaymentResult {
       ),
     );
   }
+}
+
+@freezed
+abstract class QrcodeInfo with _$QrcodeInfo {
+  const QrcodeInfo._();
+
+  const factory QrcodeInfo({
+    required bool isMerchant,
+    String? userName,
+  }) = _QrcodeInfo;
+
+  factory QrcodeInfo.fromJson(Map<String, dynamic> json) =>
+      _$QrcodeInfoFromJson(json);
 }
