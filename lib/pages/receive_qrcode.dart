@@ -3,11 +3,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:sunpay/providers/kyc.dart';
 
 import '../common/utils/file.dart';
 import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
+import '../models/kyc.dart';
 import '../models/qrcode.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
@@ -41,7 +43,9 @@ class ReceiveQrcodePage extends ConsumerWidget {
     final hidden = ref.watch(_viewHiddenProvider);
     final coins = ref.watch(getBakongTransferConfigProvider('TRANSFER_WALLET'));
     final contentView = switch (coins) {
-      AsyncValue(isLoading: true) => const Center(child: CupertinoActivityIndicator(),),
+      AsyncValue(isLoading: true) => const Center(
+        child: CupertinoActivityIndicator(),
+      ),
       AsyncData(:final value) when value.isNotEmpty => Visibility.maintain(
         visible: !hidden,
         child: ListView(
@@ -61,22 +65,20 @@ class ReceiveQrcodePage extends ConsumerWidget {
       ),
       AsyncValue(:final error) => Column(
         children: [
-          Text('$error', style: const TextStyle(color: AppColors.grey8F),),
+          Text('$error', style: const TextStyle(color: AppColors.grey8F)),
           FilledButton.icon(
             onPressed: () {
               ref.invalidate(getBakongTransferConfigProvider);
             },
             label: Text(t.common.reload),
             icon: const Icon(Icons.refresh),
-          )
+          ),
         ],
       ),
     };
     return Scaffold(
       appBar: AppBar(title: Image.asset('assets/receive_title.png')),
-      body: SafeArea(
-        child: contentView
-      ),
+      body: SafeArea(child: contentView),
     );
   }
 }
@@ -88,6 +90,7 @@ class _Qrcode extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).valueOrNull;
+    final kycData = ref.watch(kycDataProvider).valueOrNull;
     final coin = ref.watch(_coinProvider)!;
     final amount = ref.watch(_amountProvider);
     final asyncQrcode = ref.watch(
@@ -112,9 +115,9 @@ class _Qrcode extends ConsumerWidget {
             '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${coin.symbol}',
             style: const TextStyle(color: AppColors.primary),
           ),
-        )
+        ),
       ),
-      _ => const SizedBox(height: 20,),
+      _ => const SizedBox(height: 20),
     };
     return Container(
       margin: margin,
@@ -145,7 +148,7 @@ class _Qrcode extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(32, 16, 32, 4),
                   child: Text(
-                    me?.nickname ?? '',
+                    _name(me, kycData),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -210,6 +213,12 @@ class _Qrcode extends ConsumerWidget {
       ),
     );
   }
+
+  String _name(User? me, KycData? kycData) {
+    if (me == null) return '';
+    if (me.isKYCed) return kycData?.englishFullName ?? '';
+    return me.nickname;
+  }
 }
 
 Widget _qrcodeSquare(WidgetRef ref, AsyncValue<String> asyncQrcode) {
@@ -264,17 +273,21 @@ class _CoinAmountButtons extends ConsumerWidget {
   const _CoinAmountButtons();
 
   onCoinPick(WidgetRef ref) async {
-    final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).unwrapPrevious().valueOrNull!;
+    final coins =
+        ref
+            .read(getBakongTransferConfigProvider('TRANSFER_WALLET'))
+            .unwrapPrevious()
+            .valueOrNull!;
     final coin = ref.read(_coinProvider);
     final selectedCoin = await showAppSheet<String?>(
-      ref.context, 
+      ref.context,
       builder: (_) {
         return ListTileSheet(
           title: t.transfer.pickCoin,
           items: coins.map((e) => e.currencyCode).toList(),
           selectedItem: coin?.symbol,
         );
-      }
+      },
     );
     if (selectedCoin != null) {
       ref.read(_coinProvider.notifier).set(Coin(symbol: selectedCoin));
@@ -291,10 +304,7 @@ class _CoinAmountButtons extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 20,
         children: [
-          _button(
-            text: t.finance.setCoin,
-            onPressed: () => onCoinPick(ref),
-          ),
+          _button(text: t.finance.setCoin, onPressed: () => onCoinPick(ref)),
           _button(
             text: t.finance.setAmount,
             onPressed: () async {
