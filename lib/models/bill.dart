@@ -88,7 +88,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
 
-  BizType get bizType => BizType.fromId(subType);
+  BizType get bizType => BizType(subType);
   BillStatus get billStatus => BillStatus.fromId(status);
   ExtraTransferType get extraTransferType => switch (bankIcon) {
     'QRCODE' => ExtraTransferType.khqr,
@@ -104,7 +104,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     return bizType.amountPrefix;
   }
 
-  String get localizedBizType => switch (bizType) {
+  String get localizedBizType => switch (bizType.id) {
     BizType.transferOut =>
       '${t.transfer.self} - ${t.extraTransferType.nativeOut}',
     BizType.transferIn =>
@@ -128,14 +128,14 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   String get localizedStatus => billStatus.localizedName;
   String translatedStatus(Translations t) => billStatus.translatedName(t);
 
-  String get title => switch (bizType) {
+  String get title => switch (bizType.id) {
     BizType.transferOut || BizType.transferIn => nickname ?? '--',
     _ => localizedBizType,
   };
 
   Widget? titleImage() {
     const size = 40.0;
-    final image = switch (bizType) {
+    final image = switch (bizType.id) {
       BizType.pay || BizType.receive => switch (extraTransferType) {
         ExtraTransferType.bakong => Image.asset(
           'assets/transfer_extra_bakong.png',
@@ -227,7 +227,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         ],
       ),
     );
-    if (bizType == BizType.exchangeSub) {
+    if (bizType.id == BizType.exchangeSub) {
       return Column(
         children: [
           amountWidget,
@@ -276,14 +276,14 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     );
     final createdDate = OrderDetailItem(t.bill.orderedDate, txDate.ymdhm);
     final completedDate = OrderDetailItem(
-      bizType == BizType.merchantRefund
+      bizType.id == BizType.merchantRefund
           ? t.bill.refundedDate
           : t.bill.completedDate,
       txCompletedDate?.ymdhm ?? '--',
     );
     final remark = OrderDetailItem(t.bill.remark, transferRemark ?? '--');
 
-    return switch (bizType) {
+    return switch (bizType.id) {
       BizType.mobileRecharge => [
         type,
         status,
@@ -317,7 +317,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         OrderDetailItem(t.bill.receiveCompany, 'Sun Pay'),
         OrderDetailItem(t.bill.receiveSymbol, symbol),
         OrderDetailItem(t.bill.receiveAmount, amount),
-        if (bizType == BizType.transferIn)
+        if (bizType.id == BizType.transferIn)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         if (meUserName != null) OrderDetailItem(t.bill.payee, meUserName!),
         OrderDetailItem(t.bill.paymentCompany, outBankOrCompany ?? ''),
@@ -325,7 +325,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           OrderDetailItem(t.bill.payer, nickname!)
         else if (payUserName != null)
           OrderDetailItem(t.bill.payer, payUserName!),
-        if (bizType == BizType.receive) txHash,
+        if (bizType.id == BizType.receive) txHash,
         createdDate,
         completedDate,
         remark,
@@ -338,7 +338,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         OrderDetailItem(t.bill.paymentCompany, 'Sun Pay'),
         OrderDetailItem(t.bill.paymentSymbol, symbol),
         OrderDetailItem(t.bill.paymentAmount, amount),
-        if (bizType == BizType.transferOut)
+        if (bizType.id == BizType.transferOut)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         if (meUserName != null) OrderDetailItem(t.bill.payer, meUserName!),
         OrderDetailItem(t.bill.receiveCompany, outBankOrCompany ?? ''),
@@ -346,7 +346,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           OrderDetailItem(t.bill.payee, nickname!)
         else if (receiveUserName != null)
           OrderDetailItem(t.bill.payee, receiveUserName!),
-        if (bizType == BizType.pay) txHash,
+        if (bizType.id == BizType.pay) txHash,
         createdDate,
         completedDate,
         remark,
@@ -360,8 +360,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         status,
         bizNo,
         txNo,
-        if (bizType == BizType.merchantUpPay ||
-            bizType == BizType.merchantPayment) ...[
+        if (bizType.id == BizType.merchantUpPay ||
+            bizType.id == BizType.merchantPayment) ...[
           OrderDetailItem(t.bill.paymentSymbol, symbol),
           OrderDetailItem(t.bill.paymentAmount, amount),
           if (meUserName != null) OrderDetailItem(t.bill.payer, meUserName!),
@@ -405,50 +405,49 @@ List<DailyBills> makeDailyBillsList(List<Bill> bills) {
   ).entries.map((e) => DailyBills(day: e.key, bills: e.value)).toList();
 }
 
-enum BizType {
-  batchTransfer('BATCH_TRANSFER'),
-  chainHuioneWithdraw('CHAIN_HUIONE_WITHDRAW'),
-  chainWithdraw('CHAIN_WITHDRAW'),
-  depositApRecharge('DEPOSIT_AP_RECHARGE'),
-  depositChain('DEPOSIT_CHAIN'),
-  depositHuioneChain('DEPOSIT_HUIONE_CHAIN'),
-  electric('ELECTRIC'),
-  exchangeSub('EXCHANGE_SUB'),
-  fiatRefund('FIAT_REFUND'),
-  fiatWithdraw('FIAT_WITHDRAW'),
-  finCurrent('FIN_CURRENT'),
-  finCurrentInterest('FIN_CURRENT_INTEREST'),
-  finCurrentRansom('FIN_CURRENT_RANSOM'),
-  finTerm('FIN_TERM'),
-  finTermInterest('FIN_TERM_INTEREST'),
-  finTermRansom('FIN_TERM_RANSOM'),
-  merchantCollection('MERCHANT_COLLECTION'),
-  merchantDownReceive('MERCHANT_DOWN_RECEIVE'),
-  merchantPayment('MERCHANT_PAYMENT'),
-  merchantTransfer('MERCHANT_TRANSFER'),
-  merchantUpPay('MERCHANT_UP_PAY'),
-  merchantRefund('MERCHANT_REFUND'),
-  mobileRecharge('MOBILE_RECHARGE'),
-  passwordTransferIn('PASSWORD_TRANSFER_IN'),
-  passwordTransferOut('PASSWORD_TRANSFER_OUT'),
-  pay('PAY'),
-  receive('RECEIVE'),
-  redPacketReceive('RED_PACKET_RECEIVE'),
-  redPacketSend('RED_PACKET_SEND'),
-  transferIn('TRANSFER_IN'),
-  transferOut('TRANSFER_OUT'),
-  water('WATER');
+class BizType {
+  static const batchTransfer = 'BATCH_TRANSFER';
+  static const chainHuioneWithdraw = 'CHAIN_HUIONE_WITHDRAW';
+  static const chainWithdraw = 'CHAIN_WITHDRAW';
+  static const depositApRecharge = 'DEPOSIT_AP_RECHARGE';
+  static const depositChain = 'DEPOSIT_CHAIN';
+  static const depositHuioneChain = 'DEPOSIT_HUIONE_CHAIN';
+  static const electric = 'ELECTRIC';
+  static const exchangeSub = 'EXCHANGE_SUB';
+  static const fiatRefund = 'FIAT_REFUND';
+  static const fiatWithdraw = 'FIAT_WITHDRAW';
+  static const finCurrent = 'FIN_CURRENT';
+  static const finCurrentInterest = 'FIN_CURRENT_INTEREST';
+  static const finCurrentRansom = 'FIN_CURRENT_RANSOM';
+  static const finTerm = 'FIN_TERM';
+  static const finTermInterest = 'FIN_TERM_INTEREST';
+  static const finTermRansom = 'FIN_TERM_RANSOM';
+  static const merchantCollection = 'MERCHANT_COLLECTION';
+  static const merchantDownReceive = 'MERCHANT_DOWN_RECEIVE';
+  static const merchantPayment = 'MERCHANT_PAYMENT';
+  static const merchantTransfer = 'MERCHANT_TRANSFER';
+  static const merchantTransferIn = 'MERCHANT_TRANSFER_IN';
+  static const merchantTransferOut = 'MERCHANT_TRANSFER_OUT';
+  static const merchantUpPay = 'MERCHANT_UP_PAY';
+  static const merchantRefund = 'MERCHANT_REFUND';
+  static const mobileRecharge = 'MOBILE_RECHARGE';
+  static const passwordTransferIn = 'PASSWORD_TRANSFER_IN';
+  static const passwordTransferOut = 'PASSWORD_TRANSFER_OUT';
+  static const pay = 'PAY';
+  static const receive = 'RECEIVE';
+  static const redPacketReceive = 'RED_PACKET_RECEIVE';
+  static const redPacketSend = 'RED_PACKET_SEND';
+  static const transferIn = 'TRANSFER_IN';
+  static const transferOut = 'TRANSFER_OUT';
+  static const water = 'WATER';
 
   final String id;
 
   const BizType(this.id);
-  factory BizType.fromId(String id) {
-    return values.firstWhere((e) => e.id == id);
-  }
 
-  String get localizedName => t.bill.types[id]!;
+  String get localizedName => t.bill.types[id] ?? id;
 
-  TransferDirection get transferDirection => switch (this) {
+  TransferDirection get transferDirection => switch (id) {
     batchTransfer ||
     chainHuioneWithdraw ||
     chainWithdraw ||
@@ -458,6 +457,7 @@ enum BizType {
     finTerm ||
     merchantPayment ||
     merchantTransfer ||
+    merchantTransferOut ||
     merchantUpPay ||
     mobileRecharge ||
     passwordTransferOut ||
@@ -469,7 +469,7 @@ enum BizType {
     _ => TransferDirection.iin,
   };
 
-  Color get amountColor => switch (this) {
+  Color get amountColor => switch (id) {
     batchTransfer ||
     chainHuioneWithdraw ||
     chainWithdraw ||
@@ -479,17 +479,18 @@ enum BizType {
     finTerm ||
     merchantPayment ||
     merchantTransfer ||
+    merchantTransferOut ||
     merchantUpPay ||
     mobileRecharge ||
     passwordTransferOut ||
     pay ||
     redPacketSend ||
     transferOut ||
-    water => AppColors.primary,
+    water => const Color(0xFFFF4E53),
     _ => AppColors.text,
   };
 
-  String get amountPrefix => switch (this) {
+  String get amountPrefix => switch (id) {
     batchTransfer ||
     chainHuioneWithdraw ||
     chainWithdraw ||
@@ -499,6 +500,7 @@ enum BizType {
     finTerm ||
     merchantPayment ||
     merchantTransfer ||
+    merchantTransferOut ||
     merchantUpPay ||
     mobileRecharge ||
     passwordTransferOut ||

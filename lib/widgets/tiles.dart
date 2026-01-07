@@ -68,7 +68,7 @@ class DailyBillsTile extends StatelessWidget {
       title: Text(bill.title),
       subtitle: Text(bill.translatedStatus(context.t)),
       trailing:
-          bill.bizType == BizType.exchangeSub
+          bill.bizType.id == BizType.exchangeSub
               ? Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
