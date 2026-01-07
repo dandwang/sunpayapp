@@ -5,7 +5,6 @@ import 'package:jiffy/jiffy.dart';
 
 import '../common/json_converters.dart';
 import '../extensions/date_time.dart';
-import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
@@ -80,7 +79,11 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     String? fee,
     // signature
     String? clientSign,
+    String? merchantId,
     String? merchantName,
+    String? payUserName,
+    String? receiveUserName,
+    String? meUserName,
   }) = _Bill;
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -258,32 +261,14 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   @override
   List<OrderDetailItem> detailItems() {
-    var reciprocalNameField = t.bill.reciprocalNickname;
-    if (extraTransferType == ExtraTransferType.khqr) {
-      if (bizType == BizType.pay) {
-        reciprocalNameField = t.bill.payee;
-      } else if (bizType == BizType.receive) {
-        reciprocalNameField = t.bill.payer;
-      }
-    } else if (extraTransferType == ExtraTransferType.native) {
-      if (bizType == BizType.transferOut) {
-        reciprocalNameField = t.bill.payee;
-      } else if (bizType == BizType.transferIn) {
-        reciprocalNameField = t.bill.payer;
-      }
-    }
     final type = OrderDetailItem(t.bill.bizType, localizedBizType);
     final status = OrderDetailItem(t.bill.status, localizedStatus);
     final bizNo = OrderDetailItem(t.bill.bizNo, orderId, copyText: orderId);
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
-    final reciprocalNickname = OrderDetailItem(
-      reciprocalNameField,
-      nickname ?? '--',
-    );
-    final reciprocalAccount = OrderDetailItem(
-      t.bill.reciprocalAccount,
-      bakongAccount?.displayedAccount ?? '--',
-      copyText: bakongAccount,
+    final txHash = OrderDetailItem(
+      t.bill.txHash,
+      bakongHash ?? '',
+      copyText: bakongHash,
     );
     final reciprocalCompany = OrderDetailItem(
       t.bill.reciprocalCompany,
@@ -329,13 +314,18 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         status,
         bizNo,
         txNo,
+        OrderDetailItem(t.bill.receiveCompany, 'Sun Pay'),
         OrderDetailItem(t.bill.receiveSymbol, symbol),
         OrderDetailItem(t.bill.receiveAmount, amount),
         if (bizType == BizType.transferIn)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
-        reciprocalAccount,
-        reciprocalNickname,
-        reciprocalCompany,
+        if (meUserName != null) OrderDetailItem(t.bill.payee, meUserName!),
+        OrderDetailItem(t.bill.paymentCompany, outBankOrCompany ?? ''),
+        if (nickname != null)
+          OrderDetailItem(t.bill.payer, nickname!)
+        else if (payUserName != null)
+          OrderDetailItem(t.bill.payer, payUserName!),
+        if (bizType == BizType.receive) txHash,
         createdDate,
         completedDate,
         remark,
@@ -345,16 +335,18 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         status,
         bizNo,
         txNo,
-        if (bakongHash != null)
-          OrderDetailItem(t.bill.bakongHash, bakongHash!.desensitizedTxHash, copyText: bakongHash),
+        OrderDetailItem(t.bill.paymentCompany, 'Sun Pay'),
         OrderDetailItem(t.bill.paymentSymbol, symbol),
         OrderDetailItem(t.bill.paymentAmount, amount),
         if (bizType == BizType.transferOut)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
-        reciprocalAccount,
-        if (extraTransferType != ExtraTransferType.khqr && nickname != null)
-          reciprocalNickname,
-        reciprocalCompany,
+        if (meUserName != null) OrderDetailItem(t.bill.payer, meUserName!),
+        OrderDetailItem(t.bill.receiveCompany, outBankOrCompany ?? ''),
+        if (nickname != null)
+          OrderDetailItem(t.bill.payee, nickname!)
+        else if (receiveUserName != null)
+          OrderDetailItem(t.bill.payee, receiveUserName!),
+        if (bizType == BizType.pay) txHash,
         createdDate,
         completedDate,
         remark,
@@ -372,14 +364,22 @@ abstract class Bill with _$Bill implements IOrderDetailView {
             bizType == BizType.merchantPayment) ...[
           OrderDetailItem(t.bill.paymentSymbol, symbol),
           OrderDetailItem(t.bill.paymentAmount, amount),
+          if (meUserName != null) OrderDetailItem(t.bill.payer, meUserName!),
+          if (receiveUserName != null)
+            OrderDetailItem(t.bill.reciprocalAccount, receiveUserName!),
         ] else ...[
           OrderDetailItem(t.bill.receiveSymbol, symbol),
           OrderDetailItem(t.bill.receiveAmount, amount),
+          if (meUserName != null) OrderDetailItem(t.bill.payee, meUserName!),
+          if (payUserName != null)
+            OrderDetailItem(t.bill.reciprocalAccount, payUserName!),
         ],
         reciprocalCompany,
         createdDate,
         completedDate,
-        OrderDetailItem(t.bill.txDetail, merchantName ?? '--'),
+        if (merchantId != null) OrderDetailItem(t.bill.merchantId, merchantId!),
+        if (merchantName != null)
+          OrderDetailItem(t.bill.txDetail, merchantName!),
       ],
       _ => [
         type,
