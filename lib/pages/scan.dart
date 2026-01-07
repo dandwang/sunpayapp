@@ -49,40 +49,44 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         backgroundColor: Colors.transparent,
         title: AppText(t.common.scan, color: Colors.white),
       ),
-      body: MobileScanner(
-        controller: _controller,
-        onDetect: (capture) async {
-          await Future.delayed(const Duration(milliseconds: 500));
-          await _handleBarcodeCapture(capture);
-        },
-        overlayBuilder: (context, constraints) {
-          return SizedBox.expand(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: Image.asset('assets/camera_focus.png')),
-                FittedBox(
-                  fit: BoxFit.fill,
-                  child: Stack(
-                    children: [
-                      Image.asset('assets/camera_mask.png'),
-                      Positioned.fill(
-                        child: Column(
-                          children: [
-                            const SizedBox(height: 36),
-                            _cameraButtonsRow(),
-                            const SizedBox(height: 16),
-                            _logosRow(),
-                          ],
+      body: Stack(
+        children: [
+          MobileScanner(
+            controller: _controller,
+            onDetect: (capture) async {
+              await Future.delayed(const Duration(milliseconds: 500));
+              await _handleBarcodeCapture(capture);
+            },
+          ),
+          Positioned(
+            child: SizedBox.expand(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: Image.asset('assets/camera_focus.png')),
+                  FittedBox(
+                    fit: BoxFit.fill,
+                    child: Stack(
+                      children: [
+                        Image.asset('assets/camera_mask.png'),
+                        Positioned.fill(
+                          child: Column(
+                            children: [
+                              const SizedBox(height: 36),
+                              _cameraButtonsRow(),
+                              const SizedBox(height: 16),
+                              _logosRow(),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          );
-        },
+          ),
+        ],
       ),
     );
   }
