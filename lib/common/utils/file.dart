@@ -42,7 +42,8 @@ Future<File> saveWidgeteToFile(
   final pngImageData = await controller.captureFromWidget(
     widget,
     context: context,
-    targetSize: Size(mediaWidth, 900)
+    pixelRatio: MediaQuery.of(context).devicePixelRatio,
+    targetSize: Size(mediaWidth, 900),
   );
   final file = await savePngImageDataToFile(pngImageData, fileBaseName);
   if (saveToAlbum) {
