@@ -11,6 +11,8 @@
   },
   "bill": {
     "amount": "金额",
+    "arrivalAmount": "到账金额",
+    "arrivalCurrency": "到账币种",
     "bakongHash": "Bakong Hash",
     "bizNo": "业务单号",
     "bizType": "业务类型",

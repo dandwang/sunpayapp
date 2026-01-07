@@ -59,6 +59,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     @JsonKey(name: 'outCurrencyCode') String? outSymbol,
     @JsonKey(name: 'outSideAccount') String? outAccount,
     @JsonKey(name: 'outSideBankOrCompany') String? outBankOrCompany,
+    @JsonKey(name: 'originCurrency') String? originalSymbol,
+    @JsonKey(name: 'originAmount') String? originalAmount,
     String? bakongAccount,
     String? bakongHash,
     required String groupTime,
@@ -89,7 +91,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
 
   BizType get bizType => BizType(subType);
-  BillStatus get billStatus => BillStatus.fromId(status);
+  BillStatus get billStatus => BillStatus(status);
   ExtraTransferType get extraTransferType => switch (bankIcon) {
     'QRCODE' => ExtraTransferType.khqr,
     'BANK' => ExtraTransferType.bakong,
@@ -103,6 +105,9 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   String get amountPrefix {
     return bizType.amountPrefix;
   }
+
+  bool get isDifferentSymbol =>
+      originalSymbol != null && originalSymbol != symbol;
 
   String get localizedBizType => switch (bizType.id) {
     BizType.transferOut =>
@@ -340,6 +345,10 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         OrderDetailItem(t.bill.paymentAmount, amount),
         if (bizType.id == BizType.transferOut)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
+        if (bizType.id == BizType.pay && isDifferentSymbol) ...[
+          OrderDetailItem(t.bill.arrivalCurrency, originalSymbol ?? ''),
+          OrderDetailItem(t.bill.arrivalAmount, originalAmount ?? ''),
+        ],
         if (meUserName != null) OrderDetailItem(t.bill.payer, meUserName!),
         OrderDetailItem(t.bill.receiveCompany, outBankOrCompany ?? ''),
         if (nickname != null)
@@ -512,282 +521,311 @@ class BizType {
   };
 }
 
-enum BillStatus {
-  billApRechargeException('bill_ap_recharge_exception'),
-  billApRechargeFailed('bill_ap_recharge_failed'),
-  billApRechargeIncomeBalance('bill_ap_recharge_income_balance'),
-  billApRechargeOutTime('bill_ap_recharge_out_time'),
-  billApRechargePaySuccess('bill_ap_recharge_pay_success'),
-  billApRechargePending('bill_ap_recharge_pending'),
-  billApRechargeSuccess('bill_ap_recharge_success'),
-  billApRechargeWaitingPay('bill_ap_recharge_waiting_pay'),
-  billBatchTransferComplete('bill_batch_transfer_complete'),
-  billBatchTransferDiscard('bill_batch_transfer_discard'),
-  billBatchTransferInTransfer('bill_batch_transfer_in_transfer'),
-  billBatchTransferPayCancel('bill_batch_transfer_pay_cancel'),
-  billBatchTransferPayExpire('bill_batch_transfer_pay_expire'),
-  billBatchTransferPayFail('bill_batch_transfer_pay_fail'),
-  billBatchTransferPaySuccess('bill_batch_transfer_pay_success'),
-  billBatchTransferPaying('bill_batch_transfer_paying'),
-  billBatchTransferRefundFail('bill_batch_transfer_refund_fail'),
-  billBatchTransferRefunded('bill_batch_transfer_refunded'),
-  billBatchTransferRefunding('bill_batch_transfer_refunding'),
-  billBatchTransferWaitPay('bill_batch_transfer_wait_pay'),
-  billBatchTransferWaitRefund('bill_batch_transfer_wait_refund'),
-  billChainHuioneRechargeException('bill_chain_huione_recharge_exception'),
-  billChainHuioneRechargeSuccess('bill_chain_huione_recharge_success'),
-  billChainRechargeException('bill_chain_recharge_exception'),
-  billChainRechargeSuccess('bill_chain_recharge_success'),
-  billChainWithdrawFreezeFail('bill_chain_withdraw_freeze_fail'),
-  billChainWithdrawInit('bill_chain_withdraw_init'),
-  billChainWithdrawInitFail('bill_chain_withdraw_init_fail'),
-  billChainWithdrawPaid('bill_chain_withdraw_paid'),
-  billChainWithdrawPayCancel('bill_chain_withdraw_pay_cancel'),
-  billChainWithdrawPaying('bill_chain_withdraw_paying'),
-  billChainWithdrawRefuseToRefund('bill_chain_withdraw_refuse_to_refund'),
-  billChainWithdrawRefuseToRefundFail(
-    'bill_chain_withdraw_refuse_to_refund_fail',
-  ),
-  billChainWithdrawRefuseToRefunding('bill_chain_withdraw_refuse_to_refunding'),
-  billChainWithdrawRefused('bill_chain_withdraw_refused'),
-  billChainWithdrawSettleFail('bill_chain_withdraw_settle_fail'),
-  billChainWithdrawSettleFailToRefund(
-    'bill_chain_withdraw_settle_fail_to_refund',
-  ),
-  billChainWithdrawSettleFailToRefundFail(
-    'bill_chain_withdraw_settle_fail_to_refund_fail',
-  ),
-  billChainWithdrawSettleFailToRefundIng(
-    'bill_chain_withdraw_settle_fail_to_refund_ing',
-  ),
-  billChainWithdrawSettleFailToRefundSuccess(
-    'bill_chain_withdraw_settle_fail_to_refund_success',
-  ),
-  billChainWithdrawSuccess('bill_chain_withdraw_success'),
-  billChainWithdrawTimeoutClosed('bill_chain_withdraw_timeout_closed'),
-  billChainWithdrawWaitAudit('bill_chain_withdraw_wait_audit'),
-  billChainWithdrawWaitPay('bill_chain_withdraw_wait_pay'),
-  billChainWithdrawWaitWithdraw('bill_chain_withdraw_wait_withdraw'),
-  billChainWithdrawWithdrawing('bill_chain_withdraw_withdrawing'),
-  billCollectionSuccess('bill_collection_success'),
-  billElectricOfflineComplete('bill_electric_offline_complete'),
-  billElectricOfflineProcessing('bill_electric_offline_processing'),
-  billElectricPaid('bill_electric_paid'),
-  billElectricPayFail('bill_electric_pay_fail'),
-  billElectricPayTimeout('bill_electric_pay_timeout'),
-  billElectricPaying('bill_electric_paying'),
-  billElectricPendingPay('bill_electric_pending_pay'),
-  billElectricRefundFail('bill_electric_refund_fail'),
-  billElectricRefunded('bill_electric_refunded'),
-  billElectricRefunding('bill_electric_refunding'),
-  billExchangeExchanging('bill_exchange_exchanging'),
-  billExchangeFail('bill_exchange_fail'),
-  billExchangePayCancel('bill_exchange_pay_cancel'),
-  billExchangePayTimeout('bill_exchange_pay_timeout'),
-  billExchangeSuccess('bill_exchange_success'),
-  billExchangeWaitingPay('bill_exchange_waiting_pay'),
-  billFiatRefundRefundSuccess('bill_fiat_refund_refund_success'),
-  billFiatWithdrawFreezeFail('bill_fiat_withdraw_freeze_fail'),
-  billFiatWithdrawInit('bill_fiat_withdraw_init'),
-  billFiatWithdrawInitFail('bill_fiat_withdraw_init_fail'),
-  billFiatWithdrawPaid('bill_fiat_withdraw_paid'),
-  billFiatWithdrawPayCancel('bill_fiat_withdraw_pay_cancel'),
-  billFiatWithdrawPaying('bill_fiat_withdraw_paying'),
-  billFiatWithdrawRefuseToRefund('bill_fiat_withdraw_refuse_to_refund'),
-  billFiatWithdrawRefuseToRefundFail(
-    'bill_fiat_withdraw_refuse_to_refund_fail',
-  ),
-  billFiatWithdrawRefuseToRefunding('bill_fiat_withdraw_refuse_to_refunding'),
-  billFiatWithdrawRefused('bill_fiat_withdraw_refused'),
-  billFiatWithdrawSettleFail('bill_fiat_withdraw_settle_fail'),
-  billFiatWithdrawSuccess('bill_fiat_withdraw_success'),
-  billFiatWithdrawTimeoutClosed('bill_fiat_withdraw_timeout_closed'),
-  billFiatWithdrawWaitAudit('bill_fiat_withdraw_wait_audit'),
-  billFiatWithdrawWaitPay('bill_fiat_withdraw_wait_pay'),
-  billFiatWithdrawWaitWithdraw('bill_fiat_withdraw_wait_withdraw'),
-  billFiatWithdrawWithdrawing('bill_fiat_withdraw_withdrawing'),
-  billFinCurrentInterestInit('bill_fin_current_interest_init'),
-  billFinCurrentInterestInitSuccess('bill_fin_current_interest_init_success'),
-  billFinCurrentInterestTransferFail('bill_fin_current_interest_transfer_fail'),
-  billFinCurrentInterestTransferPending(
-    'bill_fin_current_interest_transfer_pending',
-  ),
-  billFinCurrentInterestTransferSuccess(
-    'bill_fin_current_interest_transfer_success',
-  ),
-  billFinCurrentPayFail('bill_fin_current_pay_fail'),
-  billFinCurrentPayTimeout('bill_fin_current_pay_timeout'),
-  billFinCurrentPaying('bill_fin_current_paying'),
-  billFinCurrentPosition('bill_fin_current_position'),
-  billFinCurrentRansomCheckPass('bill_fin_current_ransom_check_pass'),
-  billFinCurrentRansomCheckRefuse('bill_fin_current_ransom_check_refuse'),
-  billFinCurrentRansomChecking('bill_fin_current_ransom_checking'),
-  billFinCurrentRansomIng('bill_fin_current_ransom_ing'),
-  billFinCurrentRansomRansomFail('bill_fin_current_ransom_ransom_fail'),
-  billFinCurrentRansomRansomPending('bill_fin_current_ransom_ransom_pending'),
-  billFinCurrentRansomRansomSuccess('bill_fin_current_ransom_ransom_success'),
-  billFinCurrentRansomSuccess('bill_fin_current_ransom_success'),
-  billFinCurrentRansomToCheck('bill_fin_current_ransom_to_check'),
-  billFinCurrentRansomTransferFail('bill_fin_current_ransom_transfer_fail'),
-  billFinCurrentToPay('bill_fin_current_to_pay'),
-  billFinTermInterestComplete('bill_fin_term_interest_complete'),
-  billFinTermInterestInterestComplete(
-    'bill_fin_term_interest_interest_complete',
-  ),
-  billFinTermInterestInterestSending('bill_fin_term_interest_interest_sending'),
-  billFinTermInterestNeedNotInterest(
-    'bill_fin_term_interest_need_not_interest',
-  ),
-  billFinTermInterestSending('bill_fin_term_interest_sending'),
-  billFinTermInterestWait('bill_fin_term_interest_wait'),
-  billFinTermPayFail('bill_fin_term_pay_fail'),
-  billFinTermPayTimeout('bill_fin_term_pay_timeout'),
-  billFinTermPaying('bill_fin_term_paying'),
-  billFinTermPosition('bill_fin_term_position'),
-  billFinTermRansomCheckPass('bill_fin_term_ransom_check_pass'),
-  billFinTermRansomCheckRefuse('bill_fin_term_ransom_check_refuse'),
-  billFinTermRansomChecking('bill_fin_term_ransom_checking'),
-  billFinTermRansomIng('bill_fin_term_ransom_ing'),
-  billFinTermRansomInterestSuccess('bill_fin_term_ransom_interest_success'),
-  billFinTermRansomRansomFail('bill_fin_term_ransom_ransom_fail'),
-  billFinTermRansomRansomPending('bill_fin_term_ransom_ransom_pending'),
-  billFinTermRansomRansomSuccess('bill_fin_term_ransom_ransom_success'),
-  billFinTermRansomSuccess('bill_fin_term_ransom_success'),
-  billFinTermRansomToCheck('bill_fin_term_ransom_to_check'),
-  billFinTermRansomTransferFail('bill_fin_term_ransom_transfer_fail'),
-  billFinTermToPay('bill_fin_term_to_pay'),
-  billMerchantCollectionSuccess('bill_merchant_collection_success'),
-  billMerchantPayMerchantClose('bill_merchant_pay_merchant_close'),
-  billMerchantPayPayFail('bill_merchant_pay_pay_fail'),
-  billMerchantPayPayPending('bill_merchant_pay_pay_pending'),
-  billMerchantPayPaySuccess('bill_merchant_pay_pay_success'),
-  billMerchantPayRefundSuccess('bill_merchant_pay_refund_success'),
-  billMerchantPaySuccess('bill_merchant_pay_success'),
-  billMerchantPayTimeOutClose('bill_merchant_pay_time_out_close'),
-  billMerchantPayUserClose('bill_merchant_pay_user_close'),
-  billMerchantPayWaittingPay('bill_merchant_pay_waitting_pay'),
-  billMerchantTransferInFailure('bill_merchant_transfer_in_failure'),
-  billMerchantTransferInProcessing('bill_merchant_transfer_in_processing'),
-  billMerchantTransferInSuccess('bill_merchant_transfer_in_success'),
-  billMerchantTransferOutFailure('bill_merchant_transfer_out_failure'),
-  billMerchantTransferOutProcessing('bill_merchant_transfer_out_processing'),
-  billMerchantTransferOutSuccess('bill_merchant_transfer_out_success'),
-  billMobileRechargePaid('bill_mobile_recharge_paid'),
-  billMobileRechargePayFail('bill_mobile_recharge_pay_fail'),
-  billMobileRechargePayTimeout('bill_mobile_recharge_pay_timeout'),
-  billMobileRechargePaying('bill_mobile_recharge_paying'),
-  billMobileRechargePendingPay('bill_mobile_recharge_pending_pay'),
-  billMobileRechargeRechargeFail('bill_mobile_recharge_recharge_fail'),
-  billMobileRechargeRechargeSuccess('bill_mobile_recharge_recharge_success'),
-  billMobileRechargeRecharging('bill_mobile_recharge_recharging'),
-  billMobileRechargeRefundFail('bill_mobile_recharge_refund_fail'),
-  billMobileRechargeRefunded('bill_mobile_recharge_refunded'),
-  billMobileRechargeRefunding('bill_mobile_recharge_refunding'),
-  billPasswordTransferInSuccess('bill_password_transfer_in_success'),
-  billPasswordTransferOutComplete('bill_password_transfer_out_complete'),
-  billPasswordTransferOutPasswordErrorTimesLimit(
-    'bill_password_transfer_out_password_error_times_limit',
-  ),
-  billPasswordTransferOutPasswordErrorTimesLimitRefundFail(
-    'bill_password_transfer_out_password_error_times_limit_refund_fail',
-  ),
-  billPasswordTransferOutPasswordErrorTimesLimitRefunded(
-    'bill_password_transfer_out_password_error_times_limit_refunded',
-  ),
-  billPasswordTransferOutPasswordErrorTimesLimitRefunding(
-    'bill_password_transfer_out_password_error_times_limit_refunding',
-  ),
-  billPasswordTransferOutPasswordErrorTimesLimitWaitRefund(
-    'bill_password_transfer_out_password_error_times_limit_wait_refund',
-  ),
-  billPasswordTransferOutPayCancel('bill_password_transfer_out_pay_cancel'),
-  billPasswordTransferOutPayExpire('bill_password_transfer_out_pay_expire'),
-  billPasswordTransferOutPayFail('bill_password_transfer_out_pay_fail'),
-  billPasswordTransferOutPaySuccess('bill_password_transfer_out_pay_success'),
-  billPasswordTransferOutPaying('bill_password_transfer_out_paying'),
-  billPasswordTransferOutReceiveExpire(
-    'bill_password_transfer_out_receive_expire',
-  ),
-  billPasswordTransferOutReceiveExpireRefundFail(
-    'bill_password_transfer_out_receive_expire_refund_fail',
-  ),
-  billPasswordTransferOutReceiveExpireRefunded(
-    'bill_password_transfer_out_receive_expire_refunded',
-  ),
-  billPasswordTransferOutReceiveExpireRefunding(
-    'bill_password_transfer_out_receive_expire_refunding',
-  ),
-  billPasswordTransferOutReceiveExpireWaitRefund(
-    'bill_password_transfer_out_receive_expire_wait_refund',
-  ),
-  billPasswordTransferOutReceiveFail('bill_password_transfer_out_receive_fail'),
-  billPasswordTransferOutReceiveFailRefundFail(
-    'bill_password_transfer_out_receive_fail_refund_fail',
-  ),
-  billPasswordTransferOutReceiveFailRefunded(
-    'bill_password_transfer_out_receive_fail_refunded',
-  ),
-  billPasswordTransferOutReceiveFailRefunding(
-    'bill_password_transfer_out_receive_fail_refunding',
-  ),
-  billPasswordTransferOutReceiveFailWaitRefund(
-    'bill_password_transfer_out_receive_fail_wait_refund',
-  ),
-  billPasswordTransferOutReceiving('bill_password_transfer_out_receiving'),
-  billPasswordTransferOutRefundFail('bill_password_transfer_out_refund_fail'),
-  billPasswordTransferOutRefunded('bill_password_transfer_out_refunded'),
-  billPasswordTransferOutRefunding('bill_password_transfer_out_refunding'),
-  billPasswordTransferOutWaitPay('bill_password_transfer_out_wait_pay'),
-  billPaymentFail('bill_payment_fail'),
-  billPaymentPayCancel('bill_payment_pay_cancel'),
-  billPaymentPayExpire('bill_payment_pay_expire'),
-  billPaymentPaying('bill_payment_paying'),
-  billPaymentSuccess('bill_payment_success'),
-  billPaymentWaitPay('bill_payment_wait_pay'),
-  billRedPacketReceiveSuccess('bill_red_packet_receive_success'),
-  billRedPacketSendCreateFail('bill_red_packet_send_create_fail'),
-  billRedPacketSendFinish('bill_red_packet_send_finish'),
-  billRedPacketSendInit('bill_red_packet_send_init'),
-  billRedPacketSendPaid('bill_red_packet_send_paid'),
-  billRedPacketSendPayCancel('bill_red_packet_send_pay_cancel'),
-  billRedPacketSendPayExpire('bill_red_packet_send_pay_expire'),
-  billRedPacketSendPayFail('bill_red_packet_send_pay_fail'),
-  billRedPacketSendPaying('bill_red_packet_send_paying'),
-  billRedPacketSendPendingPay('bill_red_packet_send_pending_pay'),
-  billRedPacketSendPendingRefund('bill_red_packet_send_pending_refund'),
-  billRedPacketSendReceiving('bill_red_packet_send_receiving'),
-  billRedPacketSendRefund('bill_red_packet_send_refund'),
-  billRedPacketSendRefundFail('bill_red_packet_send_refund_fail'),
-  billRedPacketSendRefunding('bill_red_packet_send_refunding'),
-  billTransferInSuccess('bill_transfer_in_success'),
-  billTransferInTransferSuccess('bill_transfer_in_transfer_success'),
-  billTransferOutFail('bill_transfer_out_fail'),
-  billTransferOutIncomeIng('bill_transfer_out_income_ing'),
-  billTransferOutPayCancel('bill_transfer_out_pay_cancel'),
-  billTransferOutPayTimeout('bill_transfer_out_pay_timeout'),
-  billTransferOutPaying('bill_transfer_out_paying'),
-  billTransferOutSuccess('bill_transfer_out_success'),
-  billTransferOutTransferFail('bill_transfer_out_transfer_fail'),
-  billTransferOutTransferSuccess('bill_transfer_out_transfer_success'),
-  billTransferOutWaitPay('bill_transfer_out_wait_pay'),
-  billWaterOfflineComplete('bill_water_offline_complete'),
-  billWaterOfflineProcessing('bill_water_offline_processing'),
-  billWaterPaid('bill_water_paid'),
-  billWaterPayFail('bill_water_pay_fail'),
-  billWaterPayTimeout('bill_water_pay_timeout'),
-  billWaterPaying('bill_water_paying'),
-  billWaterPendingPay('bill_water_pending_pay'),
-  billWaterRefundFail('bill_water_refund_fail'),
-  billWaterRefunded('bill_water_refunded'),
-  billWaterRefunding('bill_water_refunding');
+class BillStatus {
+  static const billApRechargeException = 'bill_ap_recharge_exception';
+  static const billApRechargeFailed = 'bill_ap_recharge_failed';
+  static const billApRechargeIncomeBalance = 'bill_ap_recharge_income_balance';
+  static const billApRechargeOutTime = 'bill_ap_recharge_out_time';
+  static const billApRechargePaySuccess = 'bill_ap_recharge_pay_success';
+  static const billApRechargePending = 'bill_ap_recharge_pending';
+  static const billApRechargeSuccess = 'bill_ap_recharge_success';
+  static const billApRechargeWaitingPay = 'bill_ap_recharge_waiting_pay';
+  static const billBatchTransferComplete = 'bill_batch_transfer_complete';
+  static const billBatchTransferDiscard = 'bill_batch_transfer_discard';
+  static const billBatchTransferInTransfer = 'bill_batch_transfer_in_transfer';
+  static const billBatchTransferPayCancel = 'bill_batch_transfer_pay_cancel';
+  static const billBatchTransferPayExpire = 'bill_batch_transfer_pay_expire';
+  static const billBatchTransferPayFail = 'bill_batch_transfer_pay_fail';
+  static const billBatchTransferPaySuccess = 'bill_batch_transfer_pay_success';
+  static const billBatchTransferPaying = 'bill_batch_transfer_paying';
+  static const billBatchTransferRefundFail = 'bill_batch_transfer_refund_fail';
+  static const billBatchTransferRefunded = 'bill_batch_transfer_refunded';
+  static const billBatchTransferRefunding = 'bill_batch_transfer_refunding';
+  static const billBatchTransferWaitPay = 'bill_batch_transfer_wait_pay';
+  static const billBatchTransferWaitRefund = 'bill_batch_transfer_wait_refund';
+  static const billChainHuioneRechargeException =
+      'bill_chain_huione_recharge_exception';
+  static const billChainHuioneRechargeSuccess =
+      'bill_chain_huione_recharge_success';
+  static const billChainRechargeException = 'bill_chain_recharge_exception';
+  static const billChainRechargeSuccess = 'bill_chain_recharge_success';
+  static const billChainWithdrawFreezeFail = 'bill_chain_withdraw_freeze_fail';
+  static const billChainWithdrawInit = 'bill_chain_withdraw_init';
+  static const billChainWithdrawInitFail = 'bill_chain_withdraw_init_fail';
+  static const billChainWithdrawPaid = 'bill_chain_withdraw_paid';
+  static const billChainWithdrawPayCancel = 'bill_chain_withdraw_pay_cancel';
+  static const billChainWithdrawPaying = 'bill_chain_withdraw_paying';
+  static const billChainWithdrawRefuseToRefund =
+      'bill_chain_withdraw_refuse_to_refund';
+  static const billChainWithdrawRefuseToRefundFail =
+      'bill_chain_withdraw_refuse_to_refund_fail';
+  static const billChainWithdrawRefuseToRefunding =
+      'bill_chain_withdraw_refuse_to_refunding';
+  static const billChainWithdrawRefused = 'bill_chain_withdraw_refused';
+  static const billChainWithdrawSettleFail = 'bill_chain_withdraw_settle_fail';
+  static const billChainWithdrawSettleFailToRefund =
+      'bill_chain_withdraw_settle_fail_to_refund';
+  static const billChainWithdrawSettleFailToRefundFail =
+      'bill_chain_withdraw_settle_fail_to_refund_fail';
+  static const billChainWithdrawSettleFailToRefundIng =
+      'bill_chain_withdraw_settle_fail_to_refund_ing';
+  static const billChainWithdrawSettleFailToRefundSuccess =
+      'bill_chain_withdraw_settle_fail_to_refund_success';
+  static const billChainWithdrawSuccess = 'bill_chain_withdraw_success';
+  static const billChainWithdrawTimeoutClosed =
+      'bill_chain_withdraw_timeout_closed';
+  static const billChainWithdrawWaitAudit = 'bill_chain_withdraw_wait_audit';
+  static const billChainWithdrawWaitPay = 'bill_chain_withdraw_wait_pay';
+  static const billChainWithdrawWaitWithdraw =
+      'bill_chain_withdraw_wait_withdraw';
+  static const billChainWithdrawWithdrawing = 'bill_chain_withdraw_withdrawing';
+  static const billCollectionSuccess = 'bill_collection_success';
+  static const billElectricOfflineComplete = 'bill_electric_offline_complete';
+  static const billElectricOfflineProcessing =
+      'bill_electric_offline_processing';
+  static const billElectricPaid = 'bill_electric_paid';
+  static const billElectricPayFail = 'bill_electric_pay_fail';
+  static const billElectricPayTimeout = 'bill_electric_pay_timeout';
+  static const billElectricPaying = 'bill_electric_paying';
+  static const billElectricPendingPay = 'bill_electric_pending_pay';
+  static const billElectricRefundFail = 'bill_electric_refund_fail';
+  static const billElectricRefunded = 'bill_electric_refunded';
+  static const billElectricRefunding = 'bill_electric_refunding';
+  static const billExchangeExchanging = 'bill_exchange_exchanging';
+  static const billExchangeFail = 'bill_exchange_fail';
+  static const billExchangePayCancel = 'bill_exchange_pay_cancel';
+  static const billExchangePayTimeout = 'bill_exchange_pay_timeout';
+  static const billExchangeSuccess = 'bill_exchange_success';
+  static const billExchangeWaitingPay = 'bill_exchange_waiting_pay';
+  static const billFiatRefundRefundSuccess = 'bill_fiat_refund_refund_success';
+  static const billFiatWithdrawFreezeFail = 'bill_fiat_withdraw_freeze_fail';
+  static const billFiatWithdrawInit = 'bill_fiat_withdraw_init';
+  static const billFiatWithdrawInitFail = 'bill_fiat_withdraw_init_fail';
+  static const billFiatWithdrawPaid = 'bill_fiat_withdraw_paid';
+  static const billFiatWithdrawPayCancel = 'bill_fiat_withdraw_pay_cancel';
+  static const billFiatWithdrawPaying = 'bill_fiat_withdraw_paying';
+  static const billFiatWithdrawRefuseToRefund =
+      'bill_fiat_withdraw_refuse_to_refund';
+  static const billFiatWithdrawRefuseToRefundFail =
+      'bill_fiat_withdraw_refuse_to_refund_fail';
+  static const billFiatWithdrawRefuseToRefunding =
+      'bill_fiat_withdraw_refuse_to_refunding';
+  static const billFiatWithdrawRefused = 'bill_fiat_withdraw_refused';
+  static const billFiatWithdrawSettleFail = 'bill_fiat_withdraw_settle_fail';
+  static const billFiatWithdrawSuccess = 'bill_fiat_withdraw_success';
+  static const billFiatWithdrawTimeoutClosed =
+      'bill_fiat_withdraw_timeout_closed';
+  static const billFiatWithdrawWaitAudit = 'bill_fiat_withdraw_wait_audit';
+  static const billFiatWithdrawWaitPay = 'bill_fiat_withdraw_wait_pay';
+  static const billFiatWithdrawWaitWithdraw =
+      'bill_fiat_withdraw_wait_withdraw';
+  static const billFiatWithdrawWithdrawing = 'bill_fiat_withdraw_withdrawing';
+  static const billFinCurrentInterestInit = 'bill_fin_current_interest_init';
+  static const billFinCurrentInterestInitSuccess =
+      'bill_fin_current_interest_init_success';
+  static const billFinCurrentInterestTransferFail =
+      'bill_fin_current_interest_transfer_fail';
+  static const billFinCurrentInterestTransferPending =
+      'bill_fin_current_interest_transfer_pending';
+  static const billFinCurrentInterestTransferSuccess =
+      'bill_fin_current_interest_transfer_success';
+  static const billFinCurrentPayFail = 'bill_fin_current_pay_fail';
+  static const billFinCurrentPayTimeout = 'bill_fin_current_pay_timeout';
+  static const billFinCurrentPaying = 'bill_fin_current_paying';
+  static const billFinCurrentPosition = 'bill_fin_current_position';
+  static const billFinCurrentRansomCheckPass =
+      'bill_fin_current_ransom_check_pass';
+  static const billFinCurrentRansomCheckRefuse =
+      'bill_fin_current_ransom_check_refuse';
+  static const billFinCurrentRansomChecking =
+      'bill_fin_current_ransom_checking';
+  static const billFinCurrentRansomIng = 'bill_fin_current_ransom_ing';
+  static const billFinCurrentRansomRansomFail =
+      'bill_fin_current_ransom_ransom_fail';
+  static const billFinCurrentRansomRansomPending =
+      'bill_fin_current_ransom_ransom_pending';
+  static const billFinCurrentRansomRansomSuccess =
+      'bill_fin_current_ransom_ransom_success';
+  static const billFinCurrentRansomSuccess = 'bill_fin_current_ransom_success';
+  static const billFinCurrentRansomToCheck = 'bill_fin_current_ransom_to_check';
+  static const billFinCurrentRansomTransferFail =
+      'bill_fin_current_ransom_transfer_fail';
+  static const billFinCurrentToPay = 'bill_fin_current_to_pay';
+  static const billFinTermInterestComplete = 'bill_fin_term_interest_complete';
+  static const billFinTermInterestInterestComplete =
+      'bill_fin_term_interest_interest_complete';
+  static const billFinTermInterestInterestSending =
+      'bill_fin_term_interest_interest_sending';
+  static const billFinTermInterestNeedNotInterest =
+      'bill_fin_term_interest_need_not_interest';
+  static const billFinTermInterestSending = 'bill_fin_term_interest_sending';
+  static const billFinTermInterestWait = 'bill_fin_term_interest_wait';
+  static const billFinTermPayFail = 'bill_fin_term_pay_fail';
+  static const billFinTermPayTimeout = 'bill_fin_term_pay_timeout';
+  static const billFinTermPaying = 'bill_fin_term_paying';
+  static const billFinTermPosition = 'bill_fin_term_position';
+  static const billFinTermRansomCheckPass = 'bill_fin_term_ransom_check_pass';
+  static const billFinTermRansomCheckRefuse =
+      'bill_fin_term_ransom_check_refuse';
+  static const billFinTermRansomChecking = 'bill_fin_term_ransom_checking';
+  static const billFinTermRansomIng = 'bill_fin_term_ransom_ing';
+  static const billFinTermRansomInterestSuccess =
+      'bill_fin_term_ransom_interest_success';
+  static const billFinTermRansomRansomFail = 'bill_fin_term_ransom_ransom_fail';
+  static const billFinTermRansomRansomPending =
+      'bill_fin_term_ransom_ransom_pending';
+  static const billFinTermRansomRansomSuccess =
+      'bill_fin_term_ransom_ransom_success';
+  static const billFinTermRansomSuccess = 'bill_fin_term_ransom_success';
+  static const billFinTermRansomToCheck = 'bill_fin_term_ransom_to_check';
+  static const billFinTermRansomTransferFail =
+      'bill_fin_term_ransom_transfer_fail';
+  static const billFinTermToPay = 'bill_fin_term_to_pay';
+  static const billMerchantCollectionSuccess =
+      'bill_merchant_collection_success';
+  static const billMerchantPayMerchantClose =
+      'bill_merchant_pay_merchant_close';
+  static const billMerchantPayPayFail = 'bill_merchant_pay_pay_fail';
+  static const billMerchantPayPayPending = 'bill_merchant_pay_pay_pending';
+  static const billMerchantPayPaySuccess = 'bill_merchant_pay_pay_success';
+  static const billMerchantPayRefundSuccess =
+      'bill_merchant_pay_refund_success';
+  static const billMerchantPaySuccess = 'bill_merchant_pay_success';
+  static const billMerchantPayTimeOutClose = 'bill_merchant_pay_time_out_close';
+  static const billMerchantPayUserClose = 'bill_merchant_pay_user_close';
+  static const billMerchantPayWaittingPay = 'bill_merchant_pay_waitting_pay';
+  static const billMerchantTransferInFailure =
+      'bill_merchant_transfer_in_failure';
+  static const billMerchantTransferInProcessing =
+      'bill_merchant_transfer_in_processing';
+  static const billMerchantTransferInSuccess =
+      'bill_merchant_transfer_in_success';
+  static const billMerchantTransferOutFailure =
+      'bill_merchant_transfer_out_failure';
+  static const billMerchantTransferOutProcessing =
+      'bill_merchant_transfer_out_processing';
+  static const billMerchantTransferOutSuccess =
+      'bill_merchant_transfer_out_success';
+  static const billMobileRechargePaid = 'bill_mobile_recharge_paid';
+  static const billMobileRechargePayFail = 'bill_mobile_recharge_pay_fail';
+  static const billMobileRechargePayTimeout =
+      'bill_mobile_recharge_pay_timeout';
+  static const billMobileRechargePaying = 'bill_mobile_recharge_paying';
+  static const billMobileRechargePendingPay =
+      'bill_mobile_recharge_pending_pay';
+  static const billMobileRechargeRechargeFail =
+      'bill_mobile_recharge_recharge_fail';
+  static const billMobileRechargeRechargeSuccess =
+      'bill_mobile_recharge_recharge_success';
+  static const billMobileRechargeRecharging = 'bill_mobile_recharge_recharging';
+  static const billMobileRechargeRefundFail =
+      'bill_mobile_recharge_refund_fail';
+  static const billMobileRechargeRefunded = 'bill_mobile_recharge_refunded';
+  static const billMobileRechargeRefunding = 'bill_mobile_recharge_refunding';
+  static const billPasswordTransferInSuccess =
+      'bill_password_transfer_in_success';
+  static const billPasswordTransferOutComplete =
+      'bill_password_transfer_out_complete';
+  static const billPasswordTransferOutPasswordErrorTimesLimit =
+      'bill_password_transfer_out_password_error_times_limit';
+  static const billPasswordTransferOutPasswordErrorTimesLimitRefundFail =
+      'bill_password_transfer_out_password_error_times_limit_refund_fail';
+  static const billPasswordTransferOutPasswordErrorTimesLimitRefunded =
+      'bill_password_transfer_out_password_error_times_limit_refunded';
+  static const billPasswordTransferOutPasswordErrorTimesLimitRefunding =
+      'bill_password_transfer_out_password_error_times_limit_refunding';
+  static const billPasswordTransferOutPasswordErrorTimesLimitWaitRefund =
+      'bill_password_transfer_out_password_error_times_limit_wait_refund';
+  static const billPasswordTransferOutPayCancel =
+      'bill_password_transfer_out_pay_cancel';
+  static const billPasswordTransferOutPayExpire =
+      'bill_password_transfer_out_pay_expire';
+  static const billPasswordTransferOutPayFail =
+      'bill_password_transfer_out_pay_fail';
+  static const billPasswordTransferOutPaySuccess =
+      'bill_password_transfer_out_pay_success';
+  static const billPasswordTransferOutPaying =
+      'bill_password_transfer_out_paying';
+  static const billPasswordTransferOutReceiveExpire =
+      'bill_password_transfer_out_receive_expire';
+  static const billPasswordTransferOutReceiveExpireRefundFail =
+      'bill_password_transfer_out_receive_expire_refund_fail';
+  static const billPasswordTransferOutReceiveExpireRefunded =
+      'bill_password_transfer_out_receive_expire_refunded';
+  static const billPasswordTransferOutReceiveExpireRefunding =
+      'bill_password_transfer_out_receive_expire_refunding';
+  static const billPasswordTransferOutReceiveExpireWaitRefund =
+      'bill_password_transfer_out_receive_expire_wait_refund';
+  static const billPasswordTransferOutReceiveFail =
+      'bill_password_transfer_out_receive_fail';
+  static const billPasswordTransferOutReceiveFailRefundFail =
+      'bill_password_transfer_out_receive_fail_refund_fail';
+  static const billPasswordTransferOutReceiveFailRefunded =
+      'bill_password_transfer_out_receive_fail_refunded';
+  static const billPasswordTransferOutReceiveFailRefunding =
+      'bill_password_transfer_out_receive_fail_refunding';
+  static const billPasswordTransferOutReceiveFailWaitRefund =
+      'bill_password_transfer_out_receive_fail_wait_refund';
+  static const billPasswordTransferOutReceiving =
+      'bill_password_transfer_out_receiving';
+  static const billPasswordTransferOutRefundFail =
+      'bill_password_transfer_out_refund_fail';
+  static const billPasswordTransferOutRefunded =
+      'bill_password_transfer_out_refunded';
+  static const billPasswordTransferOutRefunding =
+      'bill_password_transfer_out_refunding';
+  static const billPasswordTransferOutWaitPay =
+      'bill_password_transfer_out_wait_pay';
+  static const billPaymentFail = 'bill_payment_fail';
+  static const billPaymentPayCancel = 'bill_payment_pay_cancel';
+  static const billPaymentPayExpire = 'bill_payment_pay_expire';
+  static const billPaymentPaying = 'bill_payment_paying';
+  static const billPaymentSuccess = 'bill_payment_success';
+  static const billPaymentWaitPay = 'bill_payment_wait_pay';
+  static const billRedPacketReceiveSuccess = 'bill_red_packet_receive_success';
+  static const billRedPacketSendCreateFail = 'bill_red_packet_send_create_fail';
+  static const billRedPacketSendFinish = 'bill_red_packet_send_finish';
+  static const billRedPacketSendInit = 'bill_red_packet_send_init';
+  static const billRedPacketSendPaid = 'bill_red_packet_send_paid';
+  static const billRedPacketSendPayCancel = 'bill_red_packet_send_pay_cancel';
+  static const billRedPacketSendPayExpire = 'bill_red_packet_send_pay_expire';
+  static const billRedPacketSendPayFail = 'bill_red_packet_send_pay_fail';
+  static const billRedPacketSendPaying = 'bill_red_packet_send_paying';
+  static const billRedPacketSendPendingPay = 'bill_red_packet_send_pending_pay';
+  static const billRedPacketSendPendingRefund =
+      'bill_red_packet_send_pending_refund';
+  static const billRedPacketSendReceiving = 'bill_red_packet_send_receiving';
+  static const billRedPacketSendRefund = 'bill_red_packet_send_refund';
+  static const billRedPacketSendRefundFail = 'bill_red_packet_send_refund_fail';
+  static const billRedPacketSendRefunding = 'bill_red_packet_send_refunding';
+  static const billTransferInSuccess = 'bill_transfer_in_success';
+  static const billTransferInTransferSuccess =
+      'bill_transfer_in_transfer_success';
+  static const billTransferOutFail = 'bill_transfer_out_fail';
+  static const billTransferOutIncomeIng = 'bill_transfer_out_income_ing';
+  static const billTransferOutPayCancel = 'bill_transfer_out_pay_cancel';
+  static const billTransferOutPayTimeout = 'bill_transfer_out_pay_timeout';
+  static const billTransferOutPaying = 'bill_transfer_out_paying';
+  static const billTransferOutSuccess = 'bill_transfer_out_success';
+  static const billTransferOutTransferFail = 'bill_transfer_out_transfer_fail';
+  static const billTransferOutTransferSuccess =
+      'bill_transfer_out_transfer_success';
+  static const billTransferOutWaitPay = 'bill_transfer_out_wait_pay';
+  static const billWaterOfflineComplete = 'bill_water_offline_complete';
+  static const billWaterOfflineProcessing = 'bill_water_offline_processing';
+  static const billWaterPaid = 'bill_water_paid';
+  static const billWaterPayFail = 'bill_water_pay_fail';
+  static const billWaterPayTimeout = 'bill_water_pay_timeout';
+  static const billWaterPaying = 'bill_water_paying';
+  static const billWaterPendingPay = 'bill_water_pending_pay';
+  static const billWaterRefundFail = 'bill_water_refund_fail';
+  static const billWaterRefunded = 'bill_water_refunded';
+  static const billWaterRefunding = 'bill_water_refunding';
 
   final String id;
 
   const BillStatus(this.id);
-  factory BillStatus.fromId(String id) {
-    return values.firstWhere((e) => e.id == id);
-  }
 
-  String get localizedName => t.bill.statuses[id]!;
-  String translatedName(Translations t) => t.bill.statuses[id]!;
+  String get localizedName => t.bill.statuses[id] ?? id;
+  String translatedName(Translations t) => t.bill.statuses[id] ?? id;
 }

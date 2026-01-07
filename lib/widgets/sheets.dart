@@ -674,13 +674,13 @@ class BillDetailSheet extends ConsumerWidget {
   bool get _hasPaymentButton {
     if (bill is! Bill) return false;
     final billModel = bill as Bill;
-    return billModel.billStatus == BillStatus.billMobileRechargePendingPay;
+    return billModel.billStatus.id == BillStatus.billMobileRechargePendingPay;
   }
 
   Future<void> _pay(WidgetRef ref) async {
     if (bill is! Bill) return;
     final billModel = bill as Bill;
-    switch (billModel.billStatus) {
+    switch (billModel.billStatus.id) {
       case BillStatus.billMobileRechargePendingPay:
         final pinCode = await showPinCodeVerify(ref);
         if (pinCode == null) return;
