@@ -237,11 +237,24 @@ Future<QrcodeInfo> apiGetReceiveQrcodeInfo(
   return QrcodeInfo.fromJson(response.apiData);
 }
 
+/// 二维码识别
+/// 
+/// 如果识别为bakong码, 返回[Lanton2BakongPayee]实例
+/// 
+/// 如果识别为lanton内部账号, 返回[Lanton2LantonPayee]实例
 @riverpod
 Future<Payee> apiParseQrcode(Ref ref, {required String qrcode}) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.post('/user/get', data: {'code': qrcode});
-  return Payee.fromJson(response.apiData['dataObj']);
+  final response = await dio.post(
+    '/user/get',
+    data: {'code': qrcode, 'version': 1},
+  );
+  final qrcodeType = ReceiveQrcodeType.fromString(response.apiData['type']);
+  if (qrcodeType == ReceiveQrcodeType.bakong) {
+    return Lanton2BakongPayee.fromJson(response.apiData['dataObj']);
+  } else {
+    return Lanton2LantonPayee.fromJson(response.apiData['dataObj']);
+  }
 }
 
 @riverpod

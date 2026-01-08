@@ -33,8 +33,8 @@ mixin TransferMixin {
       transferAmountProvider(value);
   StringValueProvider get amountErrorProvider =>
       stringValueProvider(StringValueClan.transferAmountError);
-  TransferSelectedCoinProvider selectedCoinProvider(String bizType) =>
-      transferSelectedCoinProvider(bizType: bizType);
+  TransferSelectedCoinProvider selectedCoinProvider(String bizType, [String? coin]) =>
+      transferSelectedCoinProvider(bizType: bizType, coin: coin);
   StringValueProvider get feeProvider =>
       stringValueProvider(StringValueClan.transferFees);
   TextInputProvider get remarkProvider =>
@@ -155,6 +155,11 @@ class _AccountInputState extends ConsumerState<_AccountInput>
             }
           }
         });
+        break;
+      case TransferMode.lantonPay:
+        if (widget.initValue != null) {
+          onAccountFetch(widget.initValue!);
+        }
         break;
       default:
     }
@@ -302,7 +307,7 @@ class _AmountInput extends ConsumerStatefulWidget {
 class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   Timer? timer;
   late final inputController = TextEditingController(text: widget.initAmount);
-  late final coinProvider = selectedCoinProvider(widget.mode.bizType);
+  late final coinProvider = selectedCoinProvider(widget.mode.bizType, widget.initCoin);
 
   @override
   initState() {
@@ -424,7 +429,9 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       ),
       AsyncData(:final value) when value != null => _CoinPickButton(
         coin: value,
-        onPressed: () => onCoinPick(ref),
+        onPressed: (widget.initCoin != null && widget.initAmount != null)
+            ? null
+            : () => onCoinPick(ref),
       ),
       _ => IconButton(
         onPressed: () {
@@ -662,7 +669,7 @@ class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
 class _CoinPickButton extends StatelessWidget {
   const _CoinPickButton({required this.coin, required this.onPressed});
   final TransferCoin coin;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -682,7 +689,8 @@ class _CoinPickButton extends StatelessWidget {
             coin.currencyCode,
             style: const TextStyle(color: AppColors.grey8F, fontSize: 14),
           ),
-          const Icon(Icons.arrow_drop_down, color: AppColors.greyBB),
+          if (onPressed != null)
+            const Icon(Icons.arrow_drop_down, color: AppColors.greyBB),
         ],
       ),
     );

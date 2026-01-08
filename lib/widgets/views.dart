@@ -186,7 +186,9 @@ class TextInputView extends StatelessWidget {
                 placeholder: placeholder,
                 placeholderStyle: greyTextStyle,
                 style: textStyle,
-                clearButtonMode: OverlayVisibilityMode.editing,
+                clearButtonMode: readOnly
+                    ? OverlayVisibilityMode.never
+                    : OverlayVisibilityMode.editing,
                 textInputAction: textInputAction,
                 keyboardType: keyboardType,
                 maxLength: maxLength,

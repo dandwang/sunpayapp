@@ -1,31 +1,96 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'coin.dart';
+import './qrcode.dart';
 
 part 'payee.freezed.dart';
 part 'payee.g.dart';
 
-@freezed
-abstract class Payee with _$Payee {
-  const Payee._();
+/// 扫码结果识别
+abstract class Payee {
+  Payee({
+    this.account,
+    this.amount,
+    this.symbol,
+    this.userId,
+    this.bank,
+    this.bankIcon,
+    this.merchantName,
+  });
 
-  const factory Payee({
-    @JsonKey(name: 'accountInformation') String? account,
-    @JsonKey(name: 'acquiringBank') String? bank,
-    String? bankIcon,
-    @JsonKey(name: 'transactionCurrency') String? symbol,
-    @JsonKey(name: 'transactionAmount') String? amount,
-    String? merchantName,
-  }) = _Payee;
+  /// 二维码类型
+  ReceiveQrcodeType get qrcodeType;
 
-  factory Payee.fromJson(Map<String, dynamic> json) => _$PayeeFromJson(json);
+  /// 公共字段
+  String? account;
+  String? amount;
+  String? symbol;
 
+  /// [ReceiveQrcodeType.personal] 特有字段
+  String? userId;
+
+  /// [ReceiveQrcodeType.bakong] 特有字段
+  String? bank;
+  String? bankIcon;
+  String? merchantName;
+
+  /// 币种
   Coin? get coin {
     return switch (symbol) {
       '840' => Coin.usd,
       '116' => Coin.khr,
+      'USD' => Coin.usd,
+      'KHR' => Coin.khr,
       _ => null,
     };
+  }
+}
+
+/// 扫码结果识别为bakong码, 使用该模型
+class Lanton2BakongPayee extends Payee {
+  @override
+  ReceiveQrcodeType get qrcodeType => ReceiveQrcodeType.bakong;
+
+  Lanton2BakongPayee._({
+    super.account,
+    super.amount,
+    super.symbol,
+    super.bank,
+    super.bankIcon,
+    super.merchantName,
+  });
+
+  factory Lanton2BakongPayee.fromJson(Map object) {
+    return Lanton2BakongPayee._(
+      account: object['accountInformation'],
+      amount: object['transactionAmount'],
+      symbol: object['transactionCurrency'],
+      bank: object['acquiringBank'],
+      bankIcon: object['bankIcon'],
+      merchantName: object['merchantName']
+    );
+  }
+}
+
+/// 扫码结果为lanton内部账号, 使用该模型
+class Lanton2LantonPayee extends Payee {
+  @override
+  ReceiveQrcodeType get qrcodeType => ReceiveQrcodeType.personal;
+
+  Lanton2LantonPayee._({
+    super.account,
+    super.amount,
+    super.symbol,
+    super.userId,
+  });
+
+  factory Lanton2LantonPayee.fromJson(Map object) {
+    return Lanton2LantonPayee._(
+      account: object['accountId']?.toString(),
+      amount: object['amount'],
+      symbol: object['symbol'],
+      userId: object['userId']
+    );
   }
 }
 

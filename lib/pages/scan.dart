@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lanton/models/qrcode.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../i18n/strings.g.dart';
@@ -268,10 +269,17 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         showToast(t.scanQrcode.dontPayForMyself);
         return;
       }
-      context.pushReplacementNamed(
-        AppRoute.scanToPay.name,
-        extra: (qrcode, payee),
-      );
+      if (payee.qrcodeType == ReceiveQrcodeType.bakong) {
+        context.pushReplacementNamed(
+          AppRoute.scanToPay.name,
+          extra: (qrcode, payee),
+        );
+      } else {
+        context.pushReplacementNamed(
+          AppRoute.transfer2Lantonpay.name,
+          extra: payee,
+        );
+      }
     } finally {
       hideLoading();
       // wait for route transition to complete

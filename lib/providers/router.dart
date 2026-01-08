@@ -715,8 +715,19 @@ GoRoute _transferRoute = GoRoute(
       name: AppRoute.transfer2Lantonpay.name,
       path: AppRoute.transfer2Lantonpay.path,
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, _) {
-        return const CupertinoPage(child: Transfer2LantonPayPage());
+      pageBuilder: (_, state) {
+        final extra = state.extra as Lanton2LantonPayee?;
+        var amount = extra?.amount;
+        if (amount == '0') {
+          amount = null;
+        }
+        return CupertinoPage(
+          child: Transfer2LantonPayPage(
+            account: extra?.userId,
+            amount: amount,
+            coin: extra?.symbol,
+          ),
+        );
       },
     ),
     GoRoute(
