@@ -1,5 +1,7 @@
 #!/bin/zsh
 
+APP_NAME="Sun"
+
 # 参数校验框架
 TYPE=${1:-}
 ENV=${2:-dev}
@@ -17,8 +19,6 @@ if [[ $# -lt 1 || $# -gt 2 ]] || \
     exit 1
 fi
 
-APP_NAME="SunPay"
-
 # 构建信息展示
 echo "\n▨ 构建参数组合 ▨"
 echo "类型: $TYPE"
@@ -34,25 +34,26 @@ dart run flutter_native_splash:create
 echo "\n▨ 生成 icon_launcher 文件 ▨"
 dart run flutter_launcher_icons
 
+DATE=$(date +"%Y%m%d%H%M")
 # 分级处理逻辑
 case $TYPE in
     ipa)
         echo "\n🤖 执行iOS构建流程"
         BUILD_DIR="build/ios/ipa"
         flutter build ipa --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
-        mv $BUILD_DIR/sunpay.ipa $BUILD_DIR/$APP_NAME-$ENV.ipa
+        mv $BUILD_DIR/sun.ipa $BUILD_DIR/$APP_NAME-$ENV-$DATE.ipa
         ;;
     apk)
         echo "\n📱 执行 Android apk 构建流程"
         BUILD_DIR="build/app/outputs/apk/release"
         flutter build apk --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
-        mv $BUILD_DIR/app-release.apk $BUILD_DIR/$APP_NAME-$ENV.apk
+        mv $BUILD_DIR/app-release.apk $BUILD_DIR/$APP_NAME-$ENV-$DATE.apk
         ;;
     aab)
         echo "\n📱 执行 Android aab 构建流程"
         BUILD_DIR="build/app/outputs/bundle/release"
         flutter build appbundle --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV
-        mv $BUILD_DIR/app-release.aab $BUILD_DIR/$APP_NAME-$ENV.aab
+        mv $BUILD_DIR/app-release.aab $BUILD_DIR/$APP_NAME-$ENV-$DATE.aab
         ;;
 esac
 
@@ -60,3 +61,4 @@ echo "Output: $BUILD_DIR/"
 DATE=$(date +"%Y-%m-%d %H:%M:%S")
 echo "\n✅ 构建完成！$DATE"
 exit 0
+
