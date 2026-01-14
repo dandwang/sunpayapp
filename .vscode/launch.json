@@ -5,14 +5,9 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Sim",
+            "name": "iOS",
             "request": "launch",
             "type": "dart",
-            "args": [
-                "-d",
-                "87718C4B-8796-49C2-B4CF-9A357E8BD5B7",
-                // "--dart-define=ENV=prod",
-            ],
         },
         {
             "name": "iPhone",
