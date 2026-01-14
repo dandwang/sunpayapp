@@ -107,7 +107,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       ),
       floatingActionButton: _SubmitButton(
         coin: _selectedCoinNotifier,
-        account: widget.payee.account ?? User.noAccount,
+        account: widget.payee.displayAccount ?? User.noAccount,
         qrCode: widget.qrcode,
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

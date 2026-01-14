@@ -18,9 +18,19 @@ abstract class Payee with _$Payee {
     @JsonKey(name: 'transactionCurrency') String? symbol,
     @JsonKey(name: 'transactionAmount') String? amount,
     required String merchantName,
+    required String merchantType,
+    String? merchantId,
   }) = _Payee;
 
   factory Payee.fromJson(Map<String, dynamic> json) => _$PayeeFromJson(json);
+
+  String? get displayAccount {
+    return switch (merchantType) {
+      '29' => account,
+      '30' => merchantId,
+      _ => null,
+    };
+  }
 
   Coin? get coin {
     if (symbol == null) return null;
