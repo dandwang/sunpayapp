@@ -375,6 +375,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           OrderDetailItem(t.bill.payer, nickname!)
         else if (payUserName != null)
           OrderDetailItem(t.bill.payer, payUserName!),
+        if (bakongAccount != null)
+          OrderDetailItem(t.bill.paymentAccount, bakongAccount!),
         if (bizType.id == BizType.receive) txHash,
         createdDate,
         completedDate,
@@ -400,6 +402,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           OrderDetailItem(t.bill.payee, nickname!)
         else if (receiveUserName != null)
           OrderDetailItem(t.bill.payee, receiveUserName!),
+        if (bakongAccount != null)
+          OrderDetailItem(t.bill.receiveAccount, bakongAccount!),
         if (bizType.id == BizType.pay) txHash,
         createdDate,
         completedDate,
@@ -422,6 +426,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           BizType.merchantTransferOut => [
             OrderDetailItem(t.bill.paymentSymbol, symbol),
             OrderDetailItem(t.bill.paymentAmount, amount),
+            if (bakongAccount != null)
+              OrderDetailItem(t.bill.paymentAccount, bakongAccount!),
             if (meUserName != null) OrderDetailItem(t.bill.payer, meUserName!),
             if (receiveUserName != null)
               OrderDetailItem(t.bill.reciprocalAccount, receiveUserName!),
@@ -429,6 +435,8 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           _ => [
             OrderDetailItem(t.bill.receiveSymbol, symbol),
             OrderDetailItem(t.bill.receiveAmount, amount),
+            if (bakongAccount != null)
+              OrderDetailItem(t.bill.receiveAccount, bakongAccount!),
             if (meUserName != null) OrderDetailItem(t.bill.payee, meUserName!),
             if (payUserName != null)
               OrderDetailItem(t.bill.reciprocalAccount, payUserName!),
