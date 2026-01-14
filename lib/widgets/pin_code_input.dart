@@ -95,6 +95,7 @@ class _Keyboard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final codeProvider = textInputProvider(TextInputClan.pinCode);
     return CupertinoNumberKeyboard2(
+      random: true,
       onInput: (char) {
         if (locked) {
           return;

@@ -57,18 +57,35 @@ class CupertinoNumberKeyboard2 extends StatelessWidget {
     this.maxHeight = 370,
     this.padding = const EdgeInsets.symmetric(horizontal: 44, vertical: 20),
     this.showDot = false,
+    this.random = false,
     required this.onInput,
     required this.onBackspace
   });
   final double maxHeight;
   final EdgeInsets padding;
   final bool showDot;
+  final bool random;
   final ValueChanged<String> onInput;
   final VoidCallback onBackspace;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (_, c) {
+      final keyButtons = [
+        _KeyButton2(label: '1', onPressed: () => onInput('1')),
+        _KeyButton2(label: '2', onPressed: () => onInput('2')),
+        _KeyButton2(label: '3', onPressed: () => onInput('3')),
+        _KeyButton2(label: '4', onPressed: () => onInput('4')),
+        _KeyButton2(label: '5', onPressed: () => onInput('5')),
+        _KeyButton2(label: '6', onPressed: () => onInput('6')),
+        _KeyButton2(label: '7', onPressed: () => onInput('7')),
+        _KeyButton2(label: '8', onPressed: () => onInput('8')),
+        _KeyButton2(label: '9', onPressed: () => onInput('9')),
+        _KeyButton2(label: '0', onPressed: () => onInput('0')),
+      ];
+      if (random) {
+        keyButtons.shuffle();
+      }
       return Container(
         padding: padding,
         constraints: BoxConstraints(
@@ -81,31 +98,19 @@ class CupertinoNumberKeyboard2 extends StatelessWidget {
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _KeyButton2(label: '1', onPressed: () => onInput('1'),),
-                  _KeyButton2(label: '2', onPressed: () => onInput('2'),),
-                  _KeyButton2(label: '3', onPressed: () => onInput('3'),),
-                ],
+                children: keyButtons.sublist(0, 3),
               )
             ),
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _KeyButton2(label: '4', onPressed: () => onInput('4'),),
-                  _KeyButton2(label: '5', onPressed: () => onInput('5'),),
-                  _KeyButton2(label: '6', onPressed: () => onInput('6'),),
-                ],
+                children: keyButtons.sublist(3, 6),
               )
             ),
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _KeyButton2(label: '7', onPressed: () => onInput('7'),),
-                  _KeyButton2(label: '8', onPressed: () => onInput('8'),),
-                  _KeyButton2(label: '9', onPressed: () => onInput('9'),),
-                ],
+                children: keyButtons.sublist(6, 9),
               )
             ),
             Expanded(
@@ -116,7 +121,7 @@ class CupertinoNumberKeyboard2 extends StatelessWidget {
                     _KeyButton2(label: '.', onPressed: () => onInput('.'),)
                   else
                     const _KeyButton2(),
-                  _KeyButton2(label: '0', onPressed: () => onInput('0'),),
+                  keyButtons.last,
                   _KeyButton2(isBackspace: true, onPressed: () => onBackspace(),),
                 ],
               )
