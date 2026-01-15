@@ -283,7 +283,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         'remark': data.remark,
         'receiverAccountId': data.user.id,
         'receiverAccountNo': data.user.id,
-        'receiverUser': data.user.id,
+        'receiverUser': data.user.name,
         'receiverAccountName': data.user.id,
       };
       ref.read(loadingProvider.notifier).set(true);
