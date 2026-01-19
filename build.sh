@@ -25,6 +25,7 @@ echo "类型: $TYPE"
 echo "环境: $ENV"
 echo "▨$(printf '%.0s▨' {1..20})▨"
 
+find lib \( -name "*.g.dart" -o -name "*.freezed.dart" \) -type f -delete
 echo "\n▨ 生成 i18n 文件 ▨"
 dart run slang
 echo "\n▨ 生成 riverpod 文件 ▨"
