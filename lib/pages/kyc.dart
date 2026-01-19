@@ -427,7 +427,7 @@ class _FirstNameInput extends ConsumerWidget {
     return TextInputView(
       title: t.kyc.firstName,
       placeholder: t.kyc.pFirstName,
-      maxLength: 16,
+      maxLength: 255,
       controller: ref.watch(kycFirstNameProvider(initValue)),
     );
   }
@@ -442,7 +442,7 @@ class _LastNameInput extends ConsumerWidget {
     return TextInputView(
       title: t.kyc.lastName,
       placeholder: t.kyc.pLastName,
-      maxLength: 16,
+      maxLength: 255,
       controller: ref.watch(kycLastNameProvider(initValue)),
     );
   }
