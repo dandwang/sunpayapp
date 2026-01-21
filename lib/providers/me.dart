@@ -1,4 +1,6 @@
+import 'package:lanton/providers/router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../models/user.dart';
 import '../utils/logger.dart';
@@ -19,6 +21,11 @@ class Me extends _$Me {
     }
     final me = await ref.watch(apiGetMeProvider.future);
     logger.i('MeProvider init: $me');
+    if (pendingDeepLink case final uri?) {
+      launchUrl(uri);
+      pendingDeepLink = null;
+    }
+    logger.i('MeProvider end');
     return me;
   }
 

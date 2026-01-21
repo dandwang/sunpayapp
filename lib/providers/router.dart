@@ -74,7 +74,6 @@ import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
-import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
@@ -94,6 +93,9 @@ const _qrcode = '';
 
 const _shellRouteName = 'shell';
 final _shellNavigatorKey = GlobalKey<StatefulNavigationShellState>();
+
+Uri? _lastUri;
+Uri? pendingDeepLink;
 
 @riverpod
 GoRouter router(Ref ref) {
@@ -209,20 +211,20 @@ GoRouter router(Ref ref) {
         branches: _branches,
       ),
     ],
-    redirect: (context, state) async {
+    redirect: (context, state) {
       logger.i('LantonApp will redirect to: ${state.uri}');
-      Uri? redirectedUri;
-      if (state.uri.scheme == appUriScheme) {
-        redirectedUri = await _redirectForDeepLink(ref, state.uri);
-      }
+      Uri? redirectedUri = state.uri.scheme == appUriScheme
+          ? _redirectForDeepLink(ref, state.uri)
+          : state.uri;
       logger.i('LantonApp did redirect to: $redirectedUri');
+      _lastUri = redirectedUri;
       return redirectedUri?.toString();
     },
   );
 }
 
 // redirected uri path must start with '/'
-Future<Uri?> _redirectForDeepLink(Ref ref, Uri uri) async {
+Uri? _redirectForDeepLink(Ref ref, Uri deepLink) {
   final accessToken = ref.read(accessTokenProvider);
   if (accessToken == null) {
     // user is not logged in, redirect to login page with reason
@@ -233,39 +235,30 @@ Future<Uri?> _redirectForDeepLink(Ref ref, Uri uri) async {
       },
     );
   }
-  try {
-    showLoading();
-    final me = await ref.read(meProvider.future);
-    if (!me.isRegisteredUser) {
-      // user is not logged in, redirect to login page with reason
-      return Uri(
-        path: AppRoute.login.path,
-        queryParameters: {
-          AppRouteQueryParameter.reason.name: t.user.requestAfterLogin,
-        },
-      );
+  final fallbackUri = _lastUri ?? Uri(path: AppRoute.home.path);
+  final me = ref.read(meProvider).value;
+  logger.i('LantonApp redirectForDeepLink me: $me');
+  if (me == null || !me.isRegisteredUser) {
+    // user is not logged in, save deep link for me
+    pendingDeepLink ??= deepLink;
+    return fallbackUri;
+  }
+  if (deepLink.path == AppRoutePathParameter.requestAuthorize.name) {
+    return Uri(
+      path: '${AppRoute.home.path}${AppRoute.authorization.path}',
+      queryParameters: deepLink.queryParameters,
+    );
+  } else if (deepLink.path == AppRoutePathParameter.requestPay.name) {
+    if (!me.isKYCed) {
+      return Uri(path: '${AppRoute.home.path}${AppRoute.kyc.path}');
     }
-    if (uri.path == AppRoutePathParameter.requestAuthorize.name) {
-      return Uri(
-        path: '${AppRoute.home.path}${AppRoute.authorization.path}',
-        queryParameters: uri.queryParameters,
-      );
-    } else if (uri.path == AppRoutePathParameter.requestPay.name) {
-      if (!me.isKYCed) {
-        return Uri(path: '${AppRoute.home.path}${AppRoute.kyc.path}');
-      }
-      return Uri(
-        path: '${AppRoute.home.path}${AppRoute.payment.path}',
-        queryParameters: uri.queryParameters,
-      );
-    }
-  } catch (e) {
-    showErrorToast(e);
-  } finally {
-    hideLoading();
+    return Uri(
+      path: '${AppRoute.home.path}${AppRoute.payment.path}',
+      queryParameters: deepLink.queryParameters,
+    );
   }
   // don't return null for deeplink or got no route error
-  return Uri(path: AppRoute.home.path);
+  return fallbackUri;
 }
 
 class _CenterButton extends ConsumerWidget {
