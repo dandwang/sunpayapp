@@ -14,6 +14,10 @@ class SelectedCoin extends _$SelectedCoin {
   Coin? build(SelectedCoinClan clan) {
     logRef(ref, 'SelectedCoinProvider $clan');
     final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).valueOrNull!;
+    final coin = coins.firstWhereOrNull((e) => e.currencyCode == 'KHR');
+    if (coin != null) {
+      return Coin.khr;
+    }
     return Coin(symbol: coins[0].currencyCode);
   }
 
