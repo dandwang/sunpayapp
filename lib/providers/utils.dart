@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -5,6 +8,7 @@ import '../utils/dialogs.dart';
 import '../utils/local_auth.dart';
 import '../utils/routes.dart';
 import 'access_token.dart';
+import 'app_info.dart';
 import 'router.dart';
 
 part 'utils.g.dart';
@@ -35,6 +39,18 @@ class Utils extends _$Utils {
     );
     if (confirmed ?? false) {
       logout();
+    }
+  }
+
+  void reloadWebView(InAppWebViewController? controller) {
+    if (!Platform.isIOS) return;
+    final version = ref.read(deviceInfoProvider).systemVersion;
+    final splitVersions = version.split('.');
+    if (splitVersions.isEmpty) return;
+    final major = int.tryParse(splitVersions.first);
+    if (major == null) return;
+    if (major >= 26) {
+      controller?.reload();
     }
   }
 }

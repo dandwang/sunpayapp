@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names
+
 import 'dart:convert' as convert;
 import 'dart:io';
 
@@ -863,6 +865,18 @@ Future<AppUpdate?> apiGetAppUpdate(Ref ref) async {
     return null;
   }
   return AppUpdate.fromJson(list[0]);
+}
+
+enum H5UrlType { WOWNOW, EZSPA }
+
+/// 获取h5链接
+///
+/// type: [H5UrlType] 链接类型
+@riverpod
+Future<String> apiGetH5Url(Ref ref, H5UrlType type) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/user/auth/getH5Url', data: {'type': type.name});
+  return response.apiData;
 }
 
 extension on Response {

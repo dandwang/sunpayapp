@@ -57,7 +57,9 @@ enum AppRoute {
   splashScreen,
   setPatternLock,
   webLoginAuth,
+  embeddedWeb,
   batchTransfer;
+
 
   String get path => '/$name';
 }
@@ -72,6 +74,7 @@ enum AppRoutePathParameter {
 
 enum AppRouteQueryParameter {
   id,
+  url,
   shouldDo,
   reason,
   appCode,

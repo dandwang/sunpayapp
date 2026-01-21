@@ -457,8 +457,22 @@ class _MainButtons extends ConsumerWidget {
     final serviceButton = _GridButton(
       label: context.t.customerService.self,
       assetName: 'home_help',
-      onPressed: () {
-        showCustomerService(context);
+      onPressed: () async {
+        // showCustomerService(context);
+        try {
+          showLoading();
+          final url = await ref.read(
+            apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
+          );
+          if (!context.mounted) return;
+          context.pushNamed(AppRoute.embeddedWeb.name, queryParameters: {
+            AppRouteQueryParameter.url.name: url
+          });
+        } catch (e) {
+          showErrorToast(e);
+        } finally {
+          hideLoading();
+        }
       },
     );
     return Column(

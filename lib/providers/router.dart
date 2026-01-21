@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lanton/extensions/bottom_navigation_bar_item.dart';
 import 'package:lanton/providers/app_update.dart';
+import 'package:lanton/pages/embedded_web.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -581,6 +582,17 @@ List<StatefulShellBranch> _branches = [
               final orderId = (state.extra as Map)['id']!;
               return CupertinoPage(child: BatchTransferPage(orderId: orderId));
             },
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.embeddedWeb.name,
+            path: AppRoute.embeddedWeb.path,
+            pageBuilder: (context, state) => CupertinoPage(
+              child: EmbeddedWebPage(
+                url:
+                    state.uri.queryParameters[AppRouteQueryParameter.url.name]!,
+              ),
+            ),
           ),
         ],
       ),
