@@ -105,12 +105,17 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         throw t.transfer.amountRemain(amount: '$remainAmount $coin');
       }
       if (!ref.context.mounted) return;
+      final flag = switch (initAccount) {
+        != null => Lanton2LantonFlag.scan,
+        _ => Lanton2LantonFlag.inner,
+      };
       final data = TransferPreview(
         user: ref.read(accountProvider(initAccount))!,
         amount: amount,
         coin: coin,
         fees: ref.read(feeProvider),
         remark: ref.read(remarkProvider),
+        lanton2lantonFlag: flag,
       );
       ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
     } catch (e) {

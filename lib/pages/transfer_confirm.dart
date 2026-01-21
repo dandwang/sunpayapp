@@ -190,6 +190,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         'payeeId': data.user.id,
         'remark': data.remark,
         'symbol': data.coin,
+        'transferInnerType': data.lanton2lantonFlag!.index + 1
       };
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createTransferOrderProvider(options).future);

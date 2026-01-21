@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/coin.dart';
@@ -14,6 +15,10 @@ class SelectedCoin extends _$SelectedCoin {
   Coin? build(SelectedCoinClan clan) {
     logRef(ref, 'SelectedCoinProvider $clan');
     final coins = ref.read(getBakongTransferConfigProvider('TRANSFER_WALLET')).value!;
+    final coin = coins.firstWhereOrNull((e) => e.currencyCode == 'KHR');
+    if (coin != null) {
+      return Coin.khr;
+    }
     return Coin(symbol: coins[0].currencyCode);
   }
 

@@ -13,9 +13,20 @@ import '../utils/colors.dart';
 part 'transfer.freezed.dart';
 part 'transfer.g.dart';
 
+/// lanton 2 lanton来源标记
+enum Lanton2LantonFlag {
+  /// 内部入口
+  inner,
+  /// 钱包入口
+  wallet,
+  /// 扫码入口
+  scan,
+}
+
 /// 转账用户
 class TransferUser {
   TransferUser({
+    this.mode,
     required this.id,
     this.name,
     required this.isKyced,
@@ -27,12 +38,23 @@ class TransferUser {
   });
 
   factory TransferUser.from(Map object) {
+    String? name;
+    if (object['kyc'] != null) {
+      name = object['kyc'] == 0
+        ? object['nickName'] ?? object['userName']
+        : '${object['lastName']}${object['firstName']}';
+    } else {
+      name = object['nickName'] ?? object['userName'];
+      if (name == null) {
+        if (object['firstName'] != null) {
+          name = '${object['lastName']}${object['firstName']}';
+        }
+      }
+    }
     return TransferUser(
+      mode: TransferMode.lantonPay,
       id: object['bizNo'],
-      name:
-          object['kyc'] == 0
-              ? (object['nickName'] ?? object['userName'])
-              : '${object['lastName']}${object['firstName']}',
+      name: name,
       isKyced: object['kyc'] == 1,
       accountId: object['accountNo']
     );
@@ -40,15 +62,17 @@ class TransferUser {
 
   factory TransferUser.fromBank(Map object) {
     return TransferUser(
+      mode: TransferMode.bakongBank,
       id: object['account'],
       name: object['accountName'],
       isKyced: object['kycStatus'] == 1,
-      currencies: object['accountCurrency']?.split(',')
+      currencies: object['accountCurrency']?.split(','),
     );
   }
 
   factory TransferUser.fromWallet(Map object) {
     return TransferUser(
+      mode: TransferMode.bakongWallet,
       id: object['accountId'],
       name: object['accountName'],
       isKyced: object['kycStatus'] == 'PARTIAL_KYC',
@@ -60,11 +84,14 @@ class TransferUser {
 
   TransferUser copyWith({String? id, String? name}) {
     return TransferUser(
+      mode: mode,
       id: id ?? this.id,
       name: name ?? this.name,
       isKyced: isKyced,
     );
   }
+
+  final TransferMode? mode;
 
   final String? name;
   final String id;
@@ -123,6 +150,7 @@ class TransferPreview {
     this.fees,
     this.bank,
     this.remark,
+    this.lanton2lantonFlag,
   });
 
   final TransferMode mode;
@@ -132,6 +160,8 @@ class TransferPreview {
   final String? fees;
   final TransferBank? bank;
   final String? remark;
+  /// Note: lanton转lanton 标记
+  final Lanton2LantonFlag? lanton2lantonFlag;
 
   String? get payAmount {
     if (fees == null) {

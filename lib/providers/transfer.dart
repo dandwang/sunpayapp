@@ -41,7 +41,14 @@ Future<TransferUser> checkBakongWalletTransferExist(Ref ref, {
 }) async {
   final dio = ref.read(dioProvider);
   final data = { 'mobileArea': mobileArea, 'mobile': mobile };
-  final response = await dio.post('/mini/bakong/queryAccountByMobile', data: data);
+  /// Case 1: 如果是lanton内部用户, 走内转
+  var response = await dio.post('/mini/bakong/checkInnerDetail', data: data);
+  if (response.data != null) {
+    var user = response.data['data'];
+    return TransferUser.from(user);
+  }
+  /// Case 2: 如果不是lanton内部用户, 走钱包
+  response = await dio.post('/mini/bakong/queryAccountByMobile', data: data);
   final user = response.data['data'];
   if (user == null) {
     throw t.transfer.notExist;
