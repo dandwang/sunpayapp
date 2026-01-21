@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/utils/colors.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
@@ -12,6 +13,7 @@ import '../widgets/tiles.dart';
 import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
 import 'kyc.dart';
+import '../providers/app_update.dart';
 
 class MePage extends ConsumerWidget {
   const MePage({super.key});
@@ -19,6 +21,8 @@ class MePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).value;
+    final appUpdateInfo = ref.watch(appUpdateProvider).value;
+    final hasBadge = appUpdateInfo != null && appUpdateInfo.unread;
     return Scaffold(
       appBar: AppBar(title: Text(t.me.self)),
       body: SafeArea(
@@ -112,9 +116,29 @@ class MePage extends ConsumerWidget {
                 children: [
                   AppListTile(
                     leadingImage: 'assets/me_settings.png',
-                    titleText: t.me.settings,
+                    title: hasBadge
+                        ? RichText(
+                            text: TextSpan(
+                              text: t.me.settings,
+                              style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 16,
+                              ),
+                              children: [
+                                const WidgetSpan(
+                                  alignment: PlaceholderAlignment.top,
+                                  child: CircleAvatar(
+                                    backgroundColor: AppColors.red,
+                                    radius: 3,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        : Text(t.me.settings),
                     hasDetail: true,
                     onTap: () {
+                      ref.read(appUpdateProvider.notifier).read();
                       context.pushNamed(AppRoute.settings.name);
                     },
                   ),

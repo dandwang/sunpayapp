@@ -2,6 +2,7 @@ import 'package:better_pattern_lock/better_pattern_lock.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/providers/app_update.dart';
 import 'package:lottie/lottie.dart';
 
 import '../common/providers/countdown.dart';
@@ -383,6 +384,7 @@ class _PatternLockPageState extends ConsumerState<PatternLockPage> {
           if (savedPattern.equals(pattern)) {
             unlockScreen();
             // ref.read(meProvider.notifier).checkAppUpdate();
+            ref.read(appUpdateProvider.notifier).reload();
           } else {
             _remainingTimes.value--;
             _text.value = t.localAuth.pattern.error.remaining(

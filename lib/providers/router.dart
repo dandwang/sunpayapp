@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/extensions/bottom_navigation_bar_item.dart';
+import 'package:lanton/providers/app_update.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -337,12 +339,25 @@ class _BottomAppBar extends ConsumerWidget {
       const Expanded(flex: 1, child: SizedBox.expand());
 
   Widget _bar(BuildContext context, WidgetRef ref, int index) {
+    final appUpdateInfo = ref.watch(appUpdateProvider).value;
     final barItem = _barItems(context)[index];
     final selected = index == navigationShell.currentIndex;
+
+    final hasBadge =
+        barItem.id == 'me' && appUpdateInfo != null && appUpdateInfo.unread;
+
     return Expanded(
       flex: 2,
       child: ColumnButton(
-        icon: selected ? barItem.activeIcon : barItem.icon,
+        icon: hasBadge
+            ? Badge(
+                backgroundColor: AppColors.red,
+                child: selected ? barItem.activeIcon : barItem.icon,
+              )
+            : selected
+            ? barItem.activeIcon
+            : barItem.icon,
+
         label: AppText(
           barItem.label!,
           color: selected ? AppColors.primary : AppColors.text2,
@@ -352,11 +367,11 @@ class _BottomAppBar extends ConsumerWidget {
         alignment: Alignment.center,
         onPressed: () {
           navigationShell.goBranch(index);
-          switch (index) {
-            case 0:
+          switch (barItem.id) {
+            case 'home':
               // switch to home page
               ref.invalidate(apiGetAssetsInfoProvider);
-            case 1:
+            case 'me':
               // switch to me page
               ref.read(meProvider.notifier).reload();
             default:
@@ -372,12 +387,12 @@ List<BottomNavigationBarItem> _barItems(BuildContext context) => [
     icon: Image.asset('assets/nav_home.png'),
     activeIcon: Image.asset('assets/nav_home_selected.png'),
     label: context.t.home.self,
-  ),
+  ).withId('home'),
   BottomNavigationBarItem(
     icon: Image.asset('assets/nav_me.png'),
     activeIcon: Image.asset('assets/nav_me_selected.png'),
     label: context.t.me.self,
-  ),
+  ).withId('me'),
 ];
 
 List<StatefulShellBranch> _branches = [

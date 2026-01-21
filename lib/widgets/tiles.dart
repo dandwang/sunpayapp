@@ -496,6 +496,7 @@ class AppListTile extends StatelessWidget {
     final hasTrailingDetail = hasDetail ?? false;
     return ListTile(
       horizontalTitleGap: horizontalTitleGap,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       leading:
           leading ??
           ((leadingImage?.isNotEmpty ?? false)

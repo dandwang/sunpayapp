@@ -11,6 +11,7 @@ const _pinCodeLastSeenDateKey = 'pinCodeLastSeenDate';
 const _localAuthSystemEnabledKey = 'localAuthSystemEnabled';
 const _localAuthPatternKey = 'localAuthPattern';
 const _backgroundLockLatencyKey = 'backgroundLockLatency';
+const _readAppVersionsKey = 'readAppVersions';
 
 @riverpod
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
@@ -78,4 +79,13 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
   List<String>? _stringListValue(String key) => getStringList(key);
   Future<void> _setStringListValue(String key, List<String>? value) =>
       value != null ? setStringList(key, value) : remove(key);
+
+  // readAppVersions
+  List<String>? get readAppVersions => getStringList(_readAppVersionsKey);
+  Future<void> addReadAppVersion(String version) async {
+    final versions = getStringList(_readAppVersionsKey) ?? [];
+    if (versions.contains(version)) return;
+    versions.add(version);
+    await setStringList(_readAppVersionsKey, versions);
+  }
 }

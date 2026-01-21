@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/common/extensions/async_value.dart';
+import 'package:lanton/models/app_update.dart';
+import 'package:lanton/providers/app_update.dart';
+import 'package:lanton/widgets/dialogs.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -30,6 +34,8 @@ import 'kyc.dart';
 import 'pin_code_verify.dart';
 import '../models/assets.dart';
 
+String? _checkedLatestAppVersion;
+
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
@@ -38,6 +44,8 @@ class HomePage extends ConsumerStatefulWidget {
 }
 
 class _HomePageState extends ConsumerState<HomePage> {
+  bool _isAppUpdateDialogShowing = false;
+
   @override
   void initState() {
     super.initState();
@@ -49,6 +57,21 @@ class _HomePageState extends ConsumerState<HomePage> {
         lockScreen();
       }
     });
+
+    ref.listenManual(appUpdateProvider, (_, asyncValue) async {
+      if (!asyncValue.ready) return;
+      final appUpdateInfo = asyncValue.requireValue;
+      final appUpdate = appUpdateInfo.appUpdate;
+      if (appUpdate == null) return;
+      if (_checkedLatestAppVersion == appUpdate.latestVersion) return;
+      _checkedLatestAppVersion = appUpdate.latestVersion;
+      if (appUpdateInfo.type != AppUpdateType.no) {
+        if (_isAppUpdateDialogShowing) return;
+        _isAppUpdateDialogShowing = true;
+        await showAppUpdateDialog(appUpdateInfo: appUpdateInfo);
+        _isAppUpdateDialogShowing = false;
+      }
+    }, fireImmediately: true);
   }
 
   @override

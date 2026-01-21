@@ -1,6 +1,12 @@
 {
   "app": {
-    "version": "Current Version"
+    "version": "Current Version",
+    "upToDate": "Up to date",
+    "updateAvailable": "Update available",
+    "newVersionReleased": "New version available $version",
+    "updateNow": "Update Now",
+    "updateVersion": "Version update",
+    "updateLater": "Update later"
   },
   "authorization": {
     "agreement": "User Authorization Agreement",

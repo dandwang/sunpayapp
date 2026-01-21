@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
+import 'package:lanton/models/app_update.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/advertisement.dart';
@@ -238,9 +239,9 @@ Future<QrcodeInfo> apiGetReceiveQrcodeInfo(
 }
 
 /// 二维码识别
-/// 
+///
 /// 如果识别为bakong码, 返回[Lanton2BakongPayee]实例
-/// 
+///
 /// 如果识别为lanton内部账号, 返回[Lanton2LantonPayee]实例
 @riverpod
 Future<Payee> apiParseQrcode(Ref ref, {required String qrcode}) async {
@@ -843,6 +844,25 @@ Future<String> apiGetAmountRemains(
 Future<void> apiWebLogin(Ref ref, String code) async {
   final dio = ref.read(dioProvider);
   await dio.post('/batchTransfer/authLogin', data: {'loginCode': code});
+}
+
+// App Update
+@riverpod
+Future<AppUpdate?> apiGetAppUpdate(Ref ref) async {
+  final dio = ref.watch(dioProvider);
+  final response = await dio.post(
+    '/appversion/query',
+    data: {
+      'client': Platform.isIOS ? 'IOS' : 'ANDROID',
+      'pageIndex': 1,
+      'pageSize': 10,
+    },
+  );
+  final list = response.apiData['rows'] as List;
+  if (list.isEmpty) {
+    return null;
+  }
+  return AppUpdate.fromJson(list[0]);
 }
 
 extension on Response {

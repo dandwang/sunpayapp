@@ -91,6 +91,7 @@ dependencies:
   open_settings_plus: ^0.4.0
   lottie: ^3.3.1
   pinyin: ^3.3.0
+  pub_semver: ^2.2.0
 
 dev_dependencies:
   flutter_test:

@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/models/app_update.dart';
+import 'package:lanton/providers/app_update.dart';
+import 'package:lanton/utils/colors.dart';
+import 'package:lanton/widgets/dialogs.dart';
+import 'package:lanton/widgets/tiles.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/app_info.dart';
@@ -12,27 +17,82 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final packageInfo = ref.watch(appPackageInfoProvider);
+    final appUpdateInfo = ref.watch(appUpdateProvider).value;
+    final canUpdate =
+        appUpdateInfo != null && appUpdateInfo.type != AppUpdateType.no;
     return Scaffold(
       appBar: AppBar(title: Text(t.me.settings)),
       body: SafeArea(
-        child: Center(
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              const SizedBox(height: 60),
-              Text(
-                '${t.app.version} V${packageInfo.version}',
-                textAlign: TextAlign.center,
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            AppListTile(
+              title: canUpdate
+                  ? RichText(
+                      text: TextSpan(
+                        text: t.app.updateVersion,
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                        ),
+                        children: [
+                          const WidgetSpan(
+                            alignment: PlaceholderAlignment.top,
+                            child: CircleAvatar(
+                              backgroundColor: AppColors.red,
+                              radius: 3,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : Text(t.app.updateVersion),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('V${packageInfo.version}'),
+                  if (canUpdate)
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(4, 0, 0, 0),
+                      padding: const EdgeInsets.only(left: 6),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            t.app.updateAvailable,
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                          const Icon(
+                            Icons.keyboard_arrow_right,
+                            size: 20,
+                            color: Colors.white,
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    Text('(${t.app.upToDate})'),
+                ],
               ),
-              const SizedBox(height: 20),
-              ActionButton(
-                text: t.user.logout,
-                onPressed: () {
-                  ref.read(utilsProvider.notifier).askToLogout();
-                },
-              ),
-            ],
-          ),
+              onTap: () {
+                if (canUpdate) {
+                  showAppUpdateDialog(appUpdateInfo: appUpdateInfo);
+                }
+              },
+            ),
+            const AppDivider(),
+            const SizedBox(height: 80),
+            ActionButton(
+              text: t.user.logout,
+              onPressed: () {
+                ref.read(utilsProvider.notifier).askToLogout();
+              },
+            ),
+          ],
         ),
       ),
     );

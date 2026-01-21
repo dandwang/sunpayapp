@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app_lock/flutter_app_lock.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/providers/app_update.dart';
 import 'package:lanton/providers/utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -72,6 +73,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
         // we should unlock screen
         unlockScreen();
         // ref.read(meProvider.notifier).checkAppUpdate();
+        ref.read(appUpdateProvider.notifier).reload();
       }
     });
 
@@ -92,6 +94,10 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) async {
     if (state == AppLifecycleState.resumed) {
+      if (!isLockScreenShowing) {
+        ref.read(appUpdateProvider.notifier).reload();
+      }
+
       // get the latest local auth status
       ref.invalidate(localAuthProvider);
     }

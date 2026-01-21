@@ -1,6 +1,12 @@
 {
   "app": {
-    "version": "វឺហ្សិនបច្ចុប្បន្ន"
+    "version": "វឺហ្សិនបច្ចុប្បន្ន",
+    "upToDate": "ទាន់សម័យ",
+    "updateAvailable": "ការអាប់ដេតមាន",
+    "newVersionReleased": "កំណែថ្មី $version",
+    "updateNow": "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ",
+    "updateVersion": "កំណែអាប់ដេត",
+    "updateLater": "ធ្វើបច្ចុប្បន្នភាពនៅពេលក្រោយ"
   },
   "authorization": {
     "agreement": "កិច្ចព្រមព្រៀងះអនុញ្ញាត",
