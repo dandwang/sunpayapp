@@ -307,7 +307,7 @@ class _AmountInput extends ConsumerStatefulWidget {
 class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   Timer? timer;
   late final inputController = TextEditingController(text: widget.initAmount);
-  late final coinProvider = selectedCoinProvider(widget.mode.bizType, widget.initCoin);
+  late var coinProvider = selectedCoinProvider(widget.mode.bizType, widget.initCoin);
 
   @override
   initState() {
@@ -319,7 +319,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           ref.invalidate(coinProvider);
         } else {
           final config = ref
-              .read(getBakongTransferConfigProvider('TRANSFER_BANK'))
+              .read(getTransferConfigProvider(bizType: widget.mode.bizType))
               .value;
           if (config != null) {
             if (config.isEmpty) {
@@ -340,20 +340,32 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
         }
       });
     }
+    /// bakong钱包, 如果输入的账号时lanton内部账号, 币种配置需要获取内部的配置,
+    /// 否则获取bakong 钱包的币种配置
+    if (widget.mode == TransferMode.bakongWallet) {
+      ref.listenManual(accountProvider(null), (_, user) {
+        if (user == null) {
+          coinProvider = selectedCoinProvider(widget.mode.bizType, widget.initCoin);
+          ref.invalidate(transferSelectedCoinProvider);
+        } else {
+          if (user.mode == TransferMode.lantonPay) {
+            coinProvider = selectedCoinProvider(TransferMode.lantonPay.bizType, widget.initCoin);
+            ref.invalidate(transferSelectedCoinProvider);
+          }
+        }
+      });
+    }
   }
 
   void onCoinPick(WidgetRef ref) async {
-    final transferCoins = switch (widget.mode) {
-      TransferMode.lantonPay => ref.read(getTransferConfigProvider()).value!,
-      _ => ref.read(getBakongTransferConfigProvider(widget.mode.bizType)).value!,
-    };
+    final coins = ref.read(getTransferConfigProvider(bizType: widget.mode.bizType)).value!;
     final coin = ref.read(coinProvider);
     final selectedCoin = await showAppSheet<String?>(
       ref.context,
       builder: (_) {
         return ListTileSheet(
           title: t.transfer.pickCoin,
-          items: transferCoins.map((e) => e.currencyCode).toList(),
+          items: coins.map((e) => e.currencyCode).toList(),
           selectedItem: coin.value?.currencyCode,
         );
       },
@@ -362,7 +374,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
       if (selectedCoin == coin.value?.currencyCode) {
         return;
       }
-      final transferCoin = transferCoins.firstWhere(
+      final transferCoin = coins.firstWhere(
         (e) => e.currencyCode == selectedCoin,
       );
       ref.read(coinProvider.notifier).set(transferCoin);      
@@ -584,7 +596,27 @@ class _Summary extends ConsumerStatefulWidget {
 }
 
 class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
-  late final coinProvider = selectedCoinProvider(widget.mode.bizType);
+  late var coinProvider = selectedCoinProvider(widget.mode.bizType);
+
+  @override
+  initState() {
+    super.initState();
+    /// bakong钱包, 如果输入的账号时lanton内部账号, 币种配置需要获取内部的配置,
+    /// 否则获取bakong 钱包的币种配置
+    if (widget.mode == TransferMode.bakongWallet) {
+      ref.listenManual(accountProvider(null), (_, user) {
+        if (user == null) {
+          coinProvider = selectedCoinProvider(widget.mode.bizType, widget.initCoin);
+          ref.invalidate(transferSelectedCoinProvider);
+        } else {
+          if (user.mode == TransferMode.lantonPay) {
+            coinProvider = selectedCoinProvider(TransferMode.lantonPay.bizType, widget.initCoin);
+            ref.invalidate(transferSelectedCoinProvider);
+          }
+        }
+      });
+    }
+  }
 
   void fetchFees() async {
     final amount = ref.read(amountProvider(widget.initAmount));

@@ -109,10 +109,6 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         true => TransferMode.lantonPay,
         _ => TransferMode.bakongWallet,
       };
-      final flag = switch (account.mode == TransferMode.lantonPay) {
-        true => Lanton2LantonFlag.inner,
-        _ => Lanton2LantonFlag.wallet,
-      };
       final data = TransferPreview(
         user: account,
         amount: amount,
@@ -120,7 +116,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         fees: ref.read(feeProvider),
         remark: ref.read(remarkProvider),
         mode: mode,
-        lanton2lantonFlag: flag,
+        lanton2lantonFlag: Lanton2LantonFlag.wallet,
       );
       ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
     } catch (e) {

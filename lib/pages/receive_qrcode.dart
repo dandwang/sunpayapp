@@ -41,7 +41,7 @@ class ReceiveQrcodePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hidden = ref.watch(_viewHiddenProvider);
-    final coins = ref.watch(getBakongTransferConfigProvider('TRANSFER_WALLET'));
+    final coins = ref.watch(getTransferConfigProvider(bizType: 'TRANSFER_WALLET'));
     final contentView = switch (coins) {
       AsyncValue(isLoading: true) => const Center(
         child: CupertinoActivityIndicator(),
@@ -68,7 +68,7 @@ class ReceiveQrcodePage extends ConsumerWidget {
           Text('$error', style: const TextStyle(color: AppColors.grey8F)),
           FilledButton.icon(
             onPressed: () {
-              ref.invalidate(getBakongTransferConfigProvider);
+              ref.invalidate(getTransferConfigProvider);
             },
             label: Text(t.common.reload),
             icon: const Icon(Icons.refresh),
@@ -276,7 +276,7 @@ class _CoinAmountButtons extends ConsumerWidget {
 
   void onCoinPick(WidgetRef ref) async {
     final coins = ref
-        .read(getBakongTransferConfigProvider('TRANSFER_WALLET'))
+        .read(getTransferConfigProvider(bizType: 'TRANSFER_WALLET'))
         .unwrapPrevious()
         .value!;
     final coin = ref.read(_coinProvider);
