@@ -127,70 +127,8 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
             //     AppRouteQueryParameter.to.name: params['to'],
             //   },
             // );
-            try {
-              showLoading();
-
-              /// attach order
-              final orderId = params['orderId'];
-              final order = await ref.read(
-                apiConfirmExternalOrderProvider(orderId: orderId).future,
-              );
-              hideLoading();
-              final pinCode = await showPinCodeVerify(ref);
-              if (pinCode == null) return;
-              if (!mounted) return;
-              ref.read(shouldReloadWebViewProvider.notifier).set(true);
-              await showPaymentProcess(
-                context: context,
-                accountId: order.appName,
-                asyncPayment: () async {
-                  try {
-                    // create order
-                    final order = await ref.read(
-                      apiConfirmExternalOrderProvider(orderId: orderId).future,
-                    );
-                    // sign order
-                    final signature = await ref
-                        .read(payCryptoInstanceProvider.notifier)
-                        .sign(order.clientSign);
-                    // pay order
-                    await ref.read(
-                      apiPayExternalOrderProvider(
-                        orderId: orderId,
-                        symbol: order.symbol,
-                        amount: order.amount,
-                        bizType: order.bizType,
-                        password: pinCode,
-                        clientSign: signature,
-                      ).future,
-                    );
-                    // payment succeeded
-                    return OtcPaymentResult(
-                      orderId: orderId,
-                      status: PaymentStatus.succeed,
-                      symbol: order.symbol,
-                      amount: order.amount,
-                    );
-                  } catch (e) {
-                    if (ref.context.mounted) {
-                      showErrorToast(e);
-                    }
-                    return OtcPaymentResult(
-                      orderId: orderId,
-                      status: PaymentStatus.failed,
-                      symbol: order.symbol,
-                      amount: order.amount,
-                    );
-                  }
-                },
-              );
-              return orderId;
-            } catch (e) {
-              showErrorToast(e);
-              return null;
-            } finally {
-              hideLoading();
-            }
+            print('💡💡💡 pay order ${params}');
+            return await _pay(params['orderNo']);
           case 'language':
             final lang = LocaleSettings.currentLocale.languageRegionCode;
             return lang.replaceAll('-', '_');
@@ -221,6 +159,7 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
       initialUrlRequest: URLRequest(url: WebUri(widget.url)),
       onPermissionRequest: (controller, request) async {
         // 处理权限请求
+        print('💡💡💡 onPermissionRequest $request');
         if (request.resources.contains(PermissionResourceType.GEOLOCATION)) {
           return PermissionResponse(
             resources: request.resources,
@@ -266,5 +205,73 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
         child: Stack(children: [webview, if (extraView != null) extraView]),
       ),
     );
+  }
+
+  Future<String?> _pay(String orderId) async {
+    try {
+      showLoading();
+
+      /// attach order
+      final order = await ref.read(
+        apiConfirmExternalOrderProvider(orderId: orderId).future,
+      );
+      print('💡💡💡 confirm order $order');
+
+      hideLoading();
+      final pinCode = await showPinCodeVerify(ref);
+      if (pinCode == null) orderId;
+      if (!mounted) return orderId;
+      ref.read(shouldReloadWebViewProvider.notifier).set(true);
+      await showPaymentProcess(
+        context: context,
+        accountId: order.appName,
+        asyncPayment: () async {
+          try {
+            // create order
+            final order = await ref.read(
+              apiConfirmExternalOrderProvider(orderId: orderId).future,
+            );
+            // sign order
+            final signature = await ref
+                .read(payCryptoInstanceProvider.notifier)
+                .sign(order.clientSign);
+            // pay order
+            await ref.read(
+              apiPayExternalOrderProvider(
+                orderId: orderId,
+                symbol: order.symbol,
+                amount: order.amount,
+                bizType: order.bizType,
+                password: pinCode!,
+                clientSign: signature,
+              ).future,
+            );
+            // payment succeeded
+            return OtcPaymentResult(
+              orderId: orderId,
+              status: PaymentStatus.succeed,
+              symbol: order.symbol,
+              amount: order.amount,
+            );
+          } catch (e) {
+            if (ref.context.mounted) {
+              showErrorToast(e);
+            }
+            return OtcPaymentResult(
+              orderId: orderId,
+              status: PaymentStatus.failed,
+              symbol: order.symbol,
+              amount: order.amount,
+            );
+          }
+        },
+      );
+      return orderId;
+    } catch (e) {
+      showErrorToast(e);
+      return null;
+    } finally {
+      hideLoading();
+    }
   }
 }
