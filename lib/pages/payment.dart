@@ -125,7 +125,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
         try {
           // create order
           final order = await ref.read(
-            apiConfirmOtcOrderProvider(orderId: widget.orderId).future,
+            apiConfirmExternalOrderProvider(orderId: widget.orderId).future,
           );
           // sign order
           final signature = await ref
@@ -133,7 +133,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
               .sign(order.clientSign);
           // pay order
           await ref.read(
-            apiPayOtcOrderProvider(
+            apiPayExternalOrderProvider(
               orderId: widget.orderId,
               symbol: order.symbol,
               amount: order.amount,

@@ -11,6 +11,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/exchange.dart';
+import '../models/order.dart';
 import '../models/payee.dart';
 import '../models/payment.dart';
 import '../models/transfer.dart';
@@ -25,6 +26,8 @@ import '../pages/change_password.dart';
 import '../pages/coined_bill_list.dart';
 import '../pages/contact_us.dart';
 import '../pages/customer_service.dart';
+import '../pages/embedded_web_payment.dart';
+import '../pages/embedded_web_waiting_payment.dart';
 import '../pages/exchange.dart';
 import '../pages/exchange_confirm.dart';
 import '../pages/forgot_password.dart';
@@ -593,6 +596,31 @@ List<StatefulShellBranch> _branches = [
                     state.uri.queryParameters[AppRouteQueryParameter.url.name]!,
               ),
             ),
+            routes: [
+              GoRoute(
+                name: AppRoute.embeddedWebWaitingPayment.name,
+                path: AppRoute.embeddedWebWaitingPayment.path,
+                parentNavigatorKey: rootNavigatorKey,
+                pageBuilder: (context, state) {
+                  final order = state.extra as ExternalOrder;
+                  return CupertinoPage(
+                    child: EmbeddedWebWaitingPaymentPage(order: order),
+                  );
+                },
+              ),
+              GoRoute(
+                name: AppRoute.embeddedWebPayment.name,
+                path: AppRoute.embeddedWebPayment.path,
+                parentNavigatorKey: rootNavigatorKey,
+                pageBuilder: (context, state) {
+                  final ExternalOrder order = (state.extra as Map)['order'];
+                  final password = (state.extra as Map)['password'];
+                  return CupertinoPage(
+                    child: EmbeddedWebPaymentPage(order: order, password: password),
+                  );
+                },
+              ),
+            ],
           ),
         ],
       ),

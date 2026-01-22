@@ -322,18 +322,36 @@ Future<Map> apiBakongQrcodeAmountLimit(
   return response.data['data'];
 }
 
+/// 确认外部订单
 @riverpod
-Future<OtcOrder> apiConfirmOtcOrder(Ref ref, {required String orderId}) async {
+Future<ExternalOrder> apiConfirmExternalOrder(
+  Ref ref, {
+  required String orderId,
+}) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
     '/merchant/collection/confirmOrder',
     data: {'bizNo': orderId},
   );
-  return OtcOrder.fromJson(response.apiData);
+  return ExternalOrder.fromJson(response.apiData);
 }
 
+/// 查询外部订单详情
 @riverpod
-Future<void> apiPayOtcOrder(
+Future<ExternalOrderDetail> apiGetExternalOrderDetail(
+  Ref ref,
+  String bizNo,
+  String bizType,
+) async {
+  final dio = ref.watch(dioProvider);
+  final data = {'bizNo': bizNo, 'bizType': bizType};
+  final response = await dio.post('/order/detail', data: data);
+  return ExternalOrderDetail.fromJson(response.apiData);
+}
+
+/// 支付外部订单
+@riverpod
+Future<void> apiPayExternalOrder(
   Ref ref, {
   required String orderId,
   required String symbol,
@@ -355,6 +373,12 @@ Future<void> apiPayOtcOrder(
       'clientSign': clientSign,
     },
   );
+}
+
+@riverpod
+Future<void> apiCancelExternalOrder(Ref ref, String bizNo) async {
+  final dio = ref.read(dioProvider);
+  await dio.post('/merchant/collection/closeOrder', data: {'bizNo': bizNo});
 }
 
 @riverpod
@@ -875,7 +899,10 @@ enum H5UrlType { WOWNOW, EZSPA }
 @riverpod
 Future<String> apiGetH5Url(Ref ref, H5UrlType type) async {
   final dio = ref.read(dioProvider);
-  final response = await dio.post('/user/auth/getH5Url', data: {'type': type.name});
+  final response = await dio.post(
+    '/user/auth/getH5Url',
+    data: {'type': type.name},
+  );
   return response.apiData;
 }
 

@@ -8,12 +8,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/otc.dart';
+import '../models/payment.dart';
+import '../providers/apis.dart';
 import '../providers/locale.dart';
+import '../providers/pay_crypto.dart';
 import '../providers/simples.dart';
 import '../providers/utils.dart';
 import '../utils/overlays.dart';
-import '../utils/routes.dart';
 import '../widgets/views.dart';
+import 'payment_process.dart';
+import 'pin_code_verify.dart';
 
 const _jsBridge = 'PaiBridge';
 
@@ -113,17 +118,79 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
         final params = args['params'];
         switch (method) {
           case 'pay':
-            context.goNamed(
-              AppRoute.payment.name,
-              queryParameters: {
-                AppRouteQueryParameter.orderId.name: params['orderId'],
-                AppRouteQueryParameter.symbol.name: params['symbol'],
-                AppRouteQueryParameter.amount.name: params['amount'],
-                AppRouteQueryParameter.to.name: params['to'],
-                AppRouteQueryParameter.appReturnUrl.name:
-                    params['appReturnUrl'],
-              },
-            );
+            // context.goNamed(
+            //   AppRoute.payment.name,
+            //   queryParameters: {
+            //     AppRouteQueryParameter.orderId.name: params['orderId'],
+            //     AppRouteQueryParameter.symbol.name: params['symbol'],
+            //     AppRouteQueryParameter.amount.name: params['amount'],
+            //     AppRouteQueryParameter.to.name: params['to'],
+            //   },
+            // );
+            try {
+              showLoading();
+
+              /// attach order
+              final orderId = params['orderId'];
+              final order = await ref.read(
+                apiConfirmExternalOrderProvider(orderId: orderId).future,
+              );
+              hideLoading();
+              final pinCode = await showPinCodeVerify(ref);
+              if (pinCode == null) return;
+              if (!mounted) return;
+              ref.read(shouldReloadWebViewProvider.notifier).set(true);
+              await showPaymentProcess(
+                context: context,
+                accountId: order.appName,
+                asyncPayment: () async {
+                  try {
+                    // create order
+                    final order = await ref.read(
+                      apiConfirmExternalOrderProvider(orderId: orderId).future,
+                    );
+                    // sign order
+                    final signature = await ref
+                        .read(payCryptoInstanceProvider.notifier)
+                        .sign(order.clientSign);
+                    // pay order
+                    await ref.read(
+                      apiPayExternalOrderProvider(
+                        orderId: orderId,
+                        symbol: order.symbol,
+                        amount: order.amount,
+                        bizType: order.bizType,
+                        password: pinCode,
+                        clientSign: signature,
+                      ).future,
+                    );
+                    // payment succeeded
+                    return OtcPaymentResult(
+                      orderId: orderId,
+                      status: PaymentStatus.succeed,
+                      symbol: order.symbol,
+                      amount: order.amount,
+                    );
+                  } catch (e) {
+                    if (ref.context.mounted) {
+                      showErrorToast(e);
+                    }
+                    return OtcPaymentResult(
+                      orderId: orderId,
+                      status: PaymentStatus.failed,
+                      symbol: order.symbol,
+                      amount: order.amount,
+                    );
+                  }
+                },
+              );
+              return orderId;
+            } catch (e) {
+              showErrorToast(e);
+              return null;
+            } finally {
+              hideLoading();
+            }
           case 'language':
             final lang = LocaleSettings.currentLocale.languageRegionCode;
             return lang.replaceAll('-', '_');
@@ -152,6 +219,19 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
         allowsBackForwardNavigationGestures: false,
       ),
       initialUrlRequest: URLRequest(url: WebUri(widget.url)),
+      onPermissionRequest: (controller, request) async {
+        // 处理权限请求
+        if (request.resources.contains(PermissionResourceType.GEOLOCATION)) {
+          return PermissionResponse(
+            resources: request.resources,
+            action: PermissionResponseAction.GRANT,
+          );
+        }
+        return PermissionResponse(
+          resources: request.resources,
+          action: PermissionResponseAction.DENY,
+        );
+      },
       onWebViewCreated: (controller) {
         _webViewController = controller;
         injectHandlers();

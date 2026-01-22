@@ -58,8 +58,9 @@ enum AppRoute {
   setPatternLock,
   webLoginAuth,
   embeddedWeb,
+  embeddedWebWaitingPayment,
+  embeddedWebPayment,
   batchTransfer;
-
 
   String get path => '/$name';
 }

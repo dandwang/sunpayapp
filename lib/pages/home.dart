@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/advertisement.dart';
+import '../models/assets.dart';
 import '../models/user.dart';
 import '../models/web.dart';
 import '../providers/apis.dart';
@@ -29,10 +30,8 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
 import '../widgets/text.dart';
-import 'customer_service.dart';
 import 'kyc.dart';
 import 'pin_code_verify.dart';
-import '../models/assets.dart';
 
 String? _checkedLatestAppVersion;
 
@@ -465,9 +464,10 @@ class _MainButtons extends ConsumerWidget {
             apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
           );
           if (!context.mounted) return;
-          context.pushNamed(AppRoute.embeddedWeb.name, queryParameters: {
-            AppRouteQueryParameter.url.name: url
-          });
+          context.pushNamed(
+            AppRoute.embeddedWeb.name,
+            queryParameters: {AppRouteQueryParameter.url.name: url},
+          );
         } catch (e) {
           showErrorToast(e);
         } finally {
