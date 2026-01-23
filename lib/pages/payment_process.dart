@@ -50,14 +50,16 @@ class _PaymentInProcessPageState extends State<PaymentInProcessPage> {
     asyncRun();
   }
 
-  void asyncRun() async {
+  Future<void> asyncRun() async {
     final result = await widget.asyncPayment();
+    debugPrint('--------------> asyncRun start $result');
     if (!mounted) return;
     if (result is EmbeddedWebPaymentResult) {
-      context.pushReplacementNamed(AppRoute.paymentResult.name, extra: result);
+      await context.pushNamed(AppRoute.paymentResult.name, extra: result);
     } else {
       context.goNamed(AppRoute.paymentResult.name, extra: result);
     }
+    debugPrint('--------------> asyncRun end');
   }
 
   @override

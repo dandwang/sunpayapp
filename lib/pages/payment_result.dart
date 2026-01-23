@@ -32,8 +32,12 @@ class PaymentResultPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(backgroundColor: AppColors.greyF8),
+    final isEmbeddedWebResult = data is EmbeddedWebPaymentResult;
+    final scaffold = Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: !isEmbeddedWebResult,
+        backgroundColor: AppColors.greyF8,
+      ),
       backgroundColor: AppColors.greyF8,
       body: SafeArea(
         child: Column(
@@ -48,6 +52,9 @@ class PaymentResultPage extends StatelessWidget {
               state: ButtonState.enabled,
               onPressed: () {
                 context.pop();
+                if (isEmbeddedWebResult) {
+                  context.pop();
+                }
               },
             ),
             const SizedBox(height: 24),
@@ -71,6 +78,9 @@ class PaymentResultPage extends StatelessWidget {
         ),
       ),
     );
+    return isEmbeddedWebResult
+        ? PopScope(canPop: false, child: scaffold)
+        : scaffold;
   }
 }
 

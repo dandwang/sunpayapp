@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -8,7 +6,6 @@ import '../utils/dialogs.dart';
 import '../utils/local_auth.dart';
 import '../utils/routes.dart';
 import 'access_token.dart';
-import 'app_info.dart';
 import 'router.dart';
 
 part 'utils.g.dart';

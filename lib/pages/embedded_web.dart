@@ -119,8 +119,14 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
         debugPrint('💡💡💡 js call: $method $params');
         switch (method) {
           case 'pay':
-            final result = await _onPay(params['orderNo']);
-            return result;
+            try {
+              final result = await _onPay(params['orderNo']);
+              debugPrint('💡💡💡 result: $result');
+              return result;
+            } catch (e) {
+              debugPrint('💡💡💡 error: $e');
+              return null;
+            }
           case 'language':
             final lang = LocaleSettings.currentLocale.languageRegionCode;
             return lang.replaceAll('-', '_');
@@ -185,8 +191,9 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
     );
   }
 
-  Future<String?> _onPay(String orderId) async {
+  Future<bool?> _onPay(String orderId) async {
     try {
+      debugPrint('--------> onPay');
       showLoading();
       // attach order
       final order = await ref.read(
@@ -194,9 +201,11 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
       );
       hideLoading();
       final pinCode = await showPinCodeVerify(ref);
-      if (pinCode == null) orderId;
-      if (!mounted) return orderId;
+      debugPrint('--------> pinCode $pinCode');
+      if (pinCode == null) return null;
+      if (!mounted) return null;
       ref.read(shouldReloadWebViewProvider.notifier).set(true);
+      debugPrint('--------> payment start');
       await showPaymentProcess(
         context: context,
         accountId: order.appName,
@@ -217,7 +226,7 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
                 symbol: order.symbol,
                 amount: order.amount,
                 bizType: order.bizType,
-                password: pinCode!,
+                password: pinCode,
                 clientSign: signature,
               ).future,
             );
@@ -229,9 +238,7 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
               amount: order.amount,
             );
           } catch (e) {
-            if (ref.context.mounted) {
-              showErrorToast(e);
-            }
+            showErrorToast(e);
             return EmbeddedWebPaymentResult(
               orderId: orderId,
               status: PaymentStatus.failed,
@@ -241,7 +248,8 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
           }
         },
       );
-      return orderId;
+      debugPrint('--------> payment end');
+      return true;
     } catch (e) {
       showErrorToast(e);
       return null;
