@@ -43,14 +43,14 @@ class Utils extends _$Utils {
   }
 
   void reloadWebView(InAppWebViewController? controller) {
-    if (!Platform.isIOS) return;
-    final version = ref.read(deviceInfoProvider).systemVersion;
-    final splitVersions = version.split('.');
-    if (splitVersions.isEmpty) return;
-    final major = int.tryParse(splitVersions.first);
-    if (major == null) return;
-    if (major >= 26) {
-      controller?.reload();
-    }
+    // if (!Platform.isIOS) return;
+    // final version = ref.read(deviceInfoProvider).systemVersion;
+    // final splitVersions = version.split('.');
+    // if (splitVersions.isEmpty) return;
+    // final major = int.tryParse(splitVersions.first);
+    // if (major == null) return;
+    // if (major >= 26) {
+    //   controller?.reload();
+    // }
   }
 }

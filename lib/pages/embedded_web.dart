@@ -119,7 +119,8 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
         debugPrint('💡💡💡 js call: $method $params');
         switch (method) {
           case 'pay':
-            return await _onPay(params['orderNo']);
+            final result = await _onPay(params['orderNo']);
+            return result;
           case 'language':
             final lang = LocaleSettings.currentLocale.languageRegionCode;
             return lang.replaceAll('-', '_');
@@ -148,20 +149,6 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
         allowsBackForwardNavigationGestures: false,
       ),
       initialUrlRequest: URLRequest(url: WebUri(widget.url)),
-      // onPermissionRequest: (controller, request) async {
-      //   // 处理权限请求
-      //   debugPrint('💡💡💡 onPermissionRequest $request');
-      //   if (request.resources.contains(PermissionResourceType.GEOLOCATION)) {
-      //     return PermissionResponse(
-      //       resources: request.resources,
-      //       action: PermissionResponseAction.GRANT,
-      //     );
-      //   }
-      //   return PermissionResponse(
-      //     resources: request.resources,
-      //     action: PermissionResponseAction.DENY,
-      //   );
-      // },
       onWebViewCreated: (controller) {
         _webViewController = controller;
         injectHandlers();
