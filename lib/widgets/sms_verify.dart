@@ -131,7 +131,30 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
         return;
       }
 
-      if (['M10014', 'M10018', 'M10017'].contains(e.response?.data['code'])) {
+      if ([
+        'M10001', // 消息不存在
+        'M10002', // 消息通道不可用
+        'M10003', // 您今日短信验证次数超过上限，如有问题，请联系客服
+        'M10004', // 不支持的消息通道
+        'M10005', // 短信发送过于频繁，请1分钟后再次尝试
+        'M10006', // 验证码发送失败，请稍候再试
+        'M10007', // 发送目标转换失败
+        'M10008', // 模板不存在
+        'M10009', // 必须设置发送目标
+        'M10010', // 未分配的消息通道
+        'M10011', // 消息通道未启用
+        'M10012', // 消息通道未配置发送范围
+        'M10013', // 手机号码格式错误
+        'M10014', // 不支持的地区或运营商
+        'M10015', // 发送目标类型不合法
+        'M10016', // 邮箱格式错误
+        'M10017', // 部分消息发送失败
+        'M10018', // 消息发送失败
+        'M10019', // 消息推送失败
+        'M10020', // 消息模板解析失败
+        'M10021', // USPEEDO模板ID不存在
+        'M20001', // 发送目标不存在
+      ].contains(e.response?.data['code'])) {
         debugPrint('e.response: ${e.response}');
         Navigator.of(context).pop(true);
         if (e.message != null) showToast(e.message!);
