@@ -429,6 +429,7 @@
     "common": {
       "dataCanNotBeEmpty": "Data Cannot Be Empty",
       "network": "Network abnormality, please try again later",
+      "operations": "Too many requests, please try again later",
       "tryLater": "Unknown error"
     },
     "input": {

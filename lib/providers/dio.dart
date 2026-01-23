@@ -51,6 +51,7 @@ Dio dio(Ref ref) {
             DioException(
               requestOptions: response.requestOptions,
               message: apiResponse.msg,
+              response: response,
             ),
           );
         }
@@ -64,7 +65,26 @@ Dio dio(Ref ref) {
               : null;
           handler.reject(DioException(requestOptions: error.requestOptions));
           ref.read(utilsProvider.notifier).logout(reason: reason);
-        } else {
+        }
+        else if (kDebugMode) {
+          handler.reject(
+            DioException(
+              requestOptions: error.requestOptions,
+              message: error.message,
+              type: error.type,
+            ),
+          );
+        }
+        else if (error.response?.statusCode == 429) { // 操作频繁
+          handler.reject(
+            DioException(
+              requestOptions: error.requestOptions,
+              message: t.error.common.operations,
+              type: error.type,
+            ),
+          );
+        }
+        else {
           /// Always showing network error
           handler.reject(
             DioException(

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/dio.dart';
+import '../utils/overlays.dart';
 
 /// 图片验证成功后, 自动发送验证码
 ///
@@ -125,17 +126,27 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } on DioException catch (e) {
-      if (mounted) {
-        setState(() {
-          errMsg = null;
-          vErrMsg = '${e.message}';
-          authImages = null;
-          isVerifying = false;
-          slideValue = 0;
-          align = Alignment.centerLeft;
-        });
-        Future.delayed(const Duration(seconds: 1), onRequestAuthImages);
+      if (!mounted) {
+        Navigator.of(context).pop(false);
+        return;
       }
+
+      if (['M10014', 'M10018', 'M10017'].contains(e.response?.data['code'])) {
+        debugPrint('e.response: ${e.response}');
+        Navigator.of(context).pop(true);
+        if (e.message != null) showToast(e.message!);
+        return;
+      }
+
+      setState(() {
+        errMsg = null;
+        vErrMsg = '${e.message}';
+        authImages = null;
+        isVerifying = false;
+        slideValue = 0;
+        align = Alignment.centerLeft;
+      });
+      Future.delayed(const Duration(seconds: 1), onRequestAuthImages);
     }
   }
 

@@ -871,6 +871,28 @@ class _RouteObserver extends NavigatorObserver {
 
   _RouteObserver(this.ref);
 
+  // @override
+  // void didPop(Route route, Route? previousRoute) {
+  //   super.didPop(route, previousRoute);
+  // }
+
+  @override
+  void didPush(Route route, Route? previousRoute) {
+    debugPrint('当前路由-name: ${route.settings.name}');
+    super.didPush(route, previousRoute);
+  }
+
+  // @override
+  // void didRemove(Route route, Route? previousRoute) {
+  //   super.didRemove(route, previousRoute);
+  // }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    debugPrint('当前路由-name: ${newRoute?.settings.name}');
+    super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
+  }
+
   @override
   void didChangeTop(Route topRoute, Route? previousTopRoute) {
     super.didChangeTop(topRoute, previousTopRoute);

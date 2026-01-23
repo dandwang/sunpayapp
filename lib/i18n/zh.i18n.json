@@ -429,6 +429,7 @@
     "common": {
       "dataCanNotBeEmpty": "数据不能为空",
       "network": "网络错误，请稍候重试",
+      "operations": "操作频繁，请稍候再试",
       "tryLater": "请稍后重试"
     },
     "input": {

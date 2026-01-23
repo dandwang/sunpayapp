@@ -254,6 +254,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       }
     } catch (e) {
       showErrorToast(e);
+    } finally {
       ref.read(loadingProvider.notifier).set(false);
     }
   }
