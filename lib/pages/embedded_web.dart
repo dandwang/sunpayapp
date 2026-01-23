@@ -148,20 +148,20 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
         allowsBackForwardNavigationGestures: false,
       ),
       initialUrlRequest: URLRequest(url: WebUri(widget.url)),
-      onPermissionRequest: (controller, request) async {
-        // 处理权限请求
-        debugPrint('💡💡💡 onPermissionRequest $request');
-        if (request.resources.contains(PermissionResourceType.GEOLOCATION)) {
-          return PermissionResponse(
-            resources: request.resources,
-            action: PermissionResponseAction.GRANT,
-          );
-        }
-        return PermissionResponse(
-          resources: request.resources,
-          action: PermissionResponseAction.DENY,
-        );
-      },
+      // onPermissionRequest: (controller, request) async {
+      //   // 处理权限请求
+      //   debugPrint('💡💡💡 onPermissionRequest $request');
+      //   if (request.resources.contains(PermissionResourceType.GEOLOCATION)) {
+      //     return PermissionResponse(
+      //       resources: request.resources,
+      //       action: PermissionResponseAction.GRANT,
+      //     );
+      //   }
+      //   return PermissionResponse(
+      //     resources: request.resources,
+      //     action: PermissionResponseAction.DENY,
+      //   );
+      // },
       onWebViewCreated: (controller) {
         _webViewController = controller;
         injectHandlers();

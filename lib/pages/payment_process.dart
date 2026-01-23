@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/order.dart';
 import '../models/payment.dart';
 import '../pages/payment_result.dart';
 import '../utils/routes.dart';
@@ -51,7 +52,10 @@ class _PaymentInProcessPageState extends State<PaymentInProcessPage> {
 
   void asyncRun() async {
     final result = await widget.asyncPayment();
-    if (mounted) {
+    if (!mounted) return;
+    if (result is EmbeddedWebPaymentResult) {
+      context.pushReplacementNamed(AppRoute.paymentResult.name, extra: result);
+    } else {
       context.goNamed(AppRoute.paymentResult.name, extra: result);
     }
   }
