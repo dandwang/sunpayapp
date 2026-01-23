@@ -108,7 +108,7 @@ abstract class KycPermission with _$KycPermission {
     required bool exchange,
     required bool transfer,
     @JsonKey(name: 'transferBank') required bool transferBakongBank,
-    @JsonKey(name: 'transferWallet') required bool transferBakongWallet,
+    @JsonKey(name: 'transferBakongWallet') required bool transferBakongWallet,
     @JsonKey(name: 'withdrawThunes') required bool thunesWithdraw,
   }) = _KycPermission;
 
