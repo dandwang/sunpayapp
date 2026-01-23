@@ -3,6 +3,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../common/json_converters.dart';
 import '../i18n/strings.g.dart';
+import '../utils/colors.dart';
+import 'payment.dart';
 
 part 'order.freezed.dart';
 part 'order.g.dart';
@@ -83,6 +85,7 @@ abstract class ExternalOrderDetail with _$ExternalOrderDetail {
 
   const factory ExternalOrderDetail({
     required String amount,
+
     /// OneEx 不一定有billNo
     String? billNo,
     required String bizNo,
@@ -93,10 +96,8 @@ abstract class ExternalOrderDetail with _$ExternalOrderDetail {
     String? receive,
     required String oppositeName,
     String? remark,
-    @EpochDateTimeConverter()
-    DateTime? createTime,
-    @EpochDateTimeConverter()
-    DateTime? completeTime,
+    @EpochDateTimeConverter() DateTime? createTime,
+    @EpochDateTimeConverter() DateTime? completeTime,
     required String status,
   }) = _ExternalOrderDetail;
 
@@ -111,5 +112,74 @@ abstract class ExternalOrderDetail with _$ExternalOrderDetail {
     };
   }
 
-  factory ExternalOrderDetail.fromJson(Map<String, dynamic> json) => _$ExternalOrderDetailFromJson(json);
+  factory ExternalOrderDetail.fromJson(Map<String, dynamic> json) =>
+      _$ExternalOrderDetailFromJson(json);
+}
+
+class EmbeddedWebPaymentResult extends PaymentResult {
+  final String? symbol;
+  final String? amount;
+
+  EmbeddedWebPaymentResult({
+    required super.orderId,
+    required super.status,
+    this.symbol,
+    this.amount,
+  }) : super(type: PaymentType.transfer);
+
+  factory EmbeddedWebPaymentResult.failed(String orderId) {
+    return EmbeddedWebPaymentResult(
+      orderId: orderId,
+      status: PaymentStatus.failed,
+    );
+  }
+
+  @override
+  List<OrderDetailItem> detailItems() {
+    return switch (status) {
+      PaymentStatus.failed => [OrderDetailItem(t.transfer.orderId, orderId)],
+      _ => [
+        OrderDetailItem(t.transfer.orderId, orderId),
+        OrderDetailItem(t.transfer.status, t.common.success),
+        OrderDetailItem(t.bill.paymentAmount, '$amount $symbol'),
+      ],
+    };
+  }
+
+  @override
+  Widget? buildTitle() {
+    if (status == PaymentStatus.failed) {
+      return null;
+    }
+    return Column(
+      children: [
+        Image.asset('assets/payment_succeed.png'),
+        const SizedBox(height: 10),
+        Text(
+          t.bill.statuses['bill_payment_success']!,
+          style: const TextStyle(fontSize: 20, color: AppColors.text),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget? buildHeader() {
+    return Text.rich(
+      TextSpan(
+        text: '-$amount',
+        style: const TextStyle(
+          fontSize: 34,
+          color: AppColors.red,
+          fontWeight: FontWeight.w600,
+        ),
+        children: [
+          TextSpan(
+            text: ' $symbol',
+            style: const TextStyle(color: AppColors.grey8F, fontSize: 16),
+          ),
+        ],
+      ),
+    );
+  }
 }

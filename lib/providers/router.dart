@@ -616,7 +616,10 @@ List<StatefulShellBranch> _branches = [
                   final ExternalOrder order = (state.extra as Map)['order'];
                   final password = (state.extra as Map)['password'];
                   return CupertinoPage(
-                    child: EmbeddedWebPaymentPage(order: order, password: password),
+                    child: EmbeddedWebPaymentPage(
+                      order: order,
+                      password: password,
+                    ),
                   );
                 },
               ),

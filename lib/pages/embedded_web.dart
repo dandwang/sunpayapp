@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../i18n/strings.g.dart';
-import '../models/otc.dart';
+import '../models/order.dart';
 import '../models/payment.dart';
 import '../providers/apis.dart';
 import '../providers/locale.dart';
@@ -116,19 +116,10 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
         final args = jsonDecode(message[0]);
         final method = args['method'];
         final params = args['params'];
+        debugPrint('💡💡💡 js call: $method $params');
         switch (method) {
           case 'pay':
-            // context.goNamed(
-            //   AppRoute.payment.name,
-            //   queryParameters: {
-            //     AppRouteQueryParameter.orderId.name: params['orderId'],
-            //     AppRouteQueryParameter.symbol.name: params['symbol'],
-            //     AppRouteQueryParameter.amount.name: params['amount'],
-            //     AppRouteQueryParameter.to.name: params['to'],
-            //   },
-            // );
-            print('💡💡💡 pay order ${params}');
-            return await _pay(params['orderNo']);
+            return await _onPay(params['orderNo']);
           case 'language':
             final lang = LocaleSettings.currentLocale.languageRegionCode;
             return lang.replaceAll('-', '_');
@@ -159,7 +150,7 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
       initialUrlRequest: URLRequest(url: WebUri(widget.url)),
       onPermissionRequest: (controller, request) async {
         // 处理权限请求
-        print('💡💡💡 onPermissionRequest $request');
+        debugPrint('💡💡💡 onPermissionRequest $request');
         if (request.resources.contains(PermissionResourceType.GEOLOCATION)) {
           return PermissionResponse(
             resources: request.resources,
@@ -207,16 +198,13 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
     );
   }
 
-  Future<String?> _pay(String orderId) async {
+  Future<String?> _onPay(String orderId) async {
     try {
       showLoading();
-
-      /// attach order
+      // attach order
       final order = await ref.read(
         apiConfirmExternalOrderProvider(orderId: orderId).future,
       );
-      print('💡💡💡 confirm order $order');
-
       hideLoading();
       final pinCode = await showPinCodeVerify(ref);
       if (pinCode == null) orderId;
@@ -247,7 +235,7 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
               ).future,
             );
             // payment succeeded
-            return OtcPaymentResult(
+            return EmbeddedWebPaymentResult(
               orderId: orderId,
               status: PaymentStatus.succeed,
               symbol: order.symbol,
@@ -257,7 +245,7 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
             if (ref.context.mounted) {
               showErrorToast(e);
             }
-            return OtcPaymentResult(
+            return EmbeddedWebPaymentResult(
               orderId: orderId,
               status: PaymentStatus.failed,
               symbol: order.symbol,
