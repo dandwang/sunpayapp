@@ -14,9 +14,19 @@ Future<ColDescription> fetchBillsDescription(Ref ref, ColMode mode) async {
   final response = switch (mode) {
     ColMode.phone => await dio.post('/recharge/support/desc/config'),
     ColMode.water => await dio.post('/water/support/desc/config'),
-    ColMode.elec => await dio.post('/electric/support/desc/config')
+    ColMode.elec => await dio.post('/electric/support/desc/config'),
   };
   return ColDescription.from(response.data['data']);
+}
+
+@riverpod
+Future<List<ColDescription>> lifePaymentList(Ref ref) async {
+  final futures = await Future.wait([
+    ref.watch(fetchBillsDescriptionProvider(ColMode.phone).future),
+    ref.watch(fetchBillsDescriptionProvider(ColMode.elec).future),
+    ref.watch(fetchBillsDescriptionProvider(ColMode.water).future),
+  ]);
+  return futures;
 }
 
 @riverpod
@@ -52,18 +62,15 @@ Future<Map> createPhoneBillOrder(Ref ref, Map data) async {
 @riverpod
 Future<void> payPhoneBillOrder(Ref ref, Map data) async {
   final dio = ref.read(dioProvider);
-  await dio.post(
-    '/recharge/pay', 
-    data: { ...data, 'equipmentId': '1', },
-  );
+  await dio.post('/recharge/pay', data: {...data, 'equipmentId': '1'});
 }
 
 @riverpod
 Future<ColBillResult> getPhoneBillOrder(Ref ref, String orderId) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
-    '/recharge/detail', 
-    data: {'orderNo': orderId,},
+    '/recharge/detail',
+    data: {'orderNo': orderId},
   );
   return ColBillResult.from(response.data['data'], PaymentType.phoneBill);
 }
@@ -79,8 +86,8 @@ class SelectedPhoneBillProduct extends _$SelectedPhoneBillProduct {
     state = product;
   }
 }
-/// >>>>>>>>>>>>>>>>>>>>>> 话费 END <<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
+/// >>>>>>>>>>>>>>>>>>>>>> 话费 END <<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 /// >>>>>>>>>>>>>>>>>>>>>> 电费 BEGIN <<<<<<<<<<<<<<<<<<<<<<<<<<<<
 @riverpod
@@ -107,13 +114,14 @@ Future<Map> payElecBillOrder(Ref ref, Map data) async {
 @riverpod
 Future<ColBillResult> getElecBillOrder(Ref ref, String orderId) async {
   final dio = ref.read(dioProvider);
-  final response = await dio.post('/electric/detail', data: {
-    'orderNo': orderId
-  });
+  final response = await dio.post(
+    '/electric/detail',
+    data: {'orderNo': orderId},
+  );
   return ColBillResult.from(response.data['data'], PaymentType.elecBill);
 }
-/// >>>>>>>>>>>>>>>>>>>>>> 电费 END <<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
+/// >>>>>>>>>>>>>>>>>>>>>> 电费 END <<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 /// >>>>>>>>>>>>>>>>>>>>>> 水费 BEGIN <<<<<<<<<<<<<<<<<<<<<<<<<<<<
 @riverpod
@@ -140,9 +148,7 @@ Future<Map> payWaterBillOrder(Ref ref, Map data) async {
 @riverpod
 Future<ColBillResult> getWaterBillOrder(Ref ref, String orderId) async {
   final dio = ref.read(dioProvider);
-  final response = await dio.post('/water/detail', data: {
-    'orderNo': orderId
-  });
+  final response = await dio.post('/water/detail', data: {'orderNo': orderId});
   return ColBillResult.from(response.data['data'], PaymentType.waterBill);
 }
 /// >>>>>>>>>>>>>>>>>>>>>> 水费 END <<<<<<<<<<<<<<<<<<<<<<<<<<<<

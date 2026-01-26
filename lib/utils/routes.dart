@@ -9,6 +9,7 @@ enum AppRoute {
   billList,
   coinedBillList,
   me,
+  life,
   setName,
   pinCodeSetting,
   pinCodeVerify,

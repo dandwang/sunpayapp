@@ -573,6 +573,10 @@
     "vi": "Vietnamese",
     "zh": "Simplified Chinese"
   },
+  "life": {
+    "self": "Life",
+    "title": "Local life"
+  },
   "localAuth": {
     "biometricHint": "Verify ID",
     "clickToAuth": "Tap to verify",

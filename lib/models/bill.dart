@@ -5,7 +5,6 @@ import 'package:jiffy/jiffy.dart';
 
 import '../common/json_converters.dart';
 import '../extensions/date_time.dart';
-import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
@@ -308,7 +307,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
     final txNo = OrderDetailItem(t.bill.txNo, txId, copyText: txId);
     final txHash = OrderDetailItem(
       t.bill.txHash,
-      bakongHash?.desensitizedTxHash ?? '',
+      bakongHash ?? '',
       copyText: bakongHash,
     );
 

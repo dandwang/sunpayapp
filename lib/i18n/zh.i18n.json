@@ -573,6 +573,10 @@
     "vi": "越南语",
     "zh": "简体中文"
   },
+  "life": {
+    "self": "生活",
+    "title": "本地生活"
+  },
   "localAuth": {
     "biometricHint": "验证身份",
     "clickToAuth": "点击验证",
