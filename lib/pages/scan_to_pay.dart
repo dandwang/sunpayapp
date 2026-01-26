@@ -37,13 +37,196 @@ class ScanToPayPage extends ConsumerStatefulWidget {
 }
 
 mixin _Providers {
-  StringValueProvider get amountProvider =>
-      stringValueProvider(StringValueClan.scanQrcodeAmount);
-  InputProvider get remarkProvider => inputProvider(InputClan.remark);
+  TextInputProvider get remarkProvider =>
+      textInputProvider(TextInputClan.remark);
+}
+
+abstract class _Scan2PayWrapper extends ConsumerWidget {
+  _Scan2PayWrapper({required this.payee, required this.config}) {
+    initCoin = switch (payee.coin) {
+      != null => config.firstWhere((e) => e.currencyCode == payee.coin!.symbol),
+      _ => config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
+    };
+    canSwithReceiveCoin = payee.coin == null;
+  }
+
+  final Payee payee;
+  final List<TransferCoin> config;
+  late final TransferCoin initCoin;
+  late final bool canSwithReceiveCoin;
+}
+
+abstract class _Scan2PayStatefulWrapper extends ConsumerStatefulWidget {
+  _Scan2PayStatefulWrapper({required this.payee, required this.config}) {
+    initCoin = switch (payee.coin) {
+      != null => config.firstWhere((e) => e.currencyCode == payee.coin!.symbol),
+      _ => config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
+    };
+    canSwithReceiveCoin = payee.coin == null;
+  }
+
+  final Payee payee;
+  final List<TransferCoin> config;
+  late final TransferCoin initCoin;
+  late final bool canSwithReceiveCoin;
 }
 
 class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
-  final _selectedCoinNotifier = ValueNotifier<Coin>(Coin.usd);
+  @override
+  Widget build(BuildContext context) {
+    final config = ref.watch(
+      getTransferConfigProvider(bizType: 'TRANSFER_WALLET', dr: 1),
+    );
+    final contentView = switch (config) {
+      AsyncValue(isLoading: true) => const Center(
+        child: CupertinoActivityIndicator(),
+      ),
+      AsyncData(:final value) => Column(
+        children: [
+          const SizedBox(height: 8),
+          _ReceiveAccount(payee: widget.payee),
+          const SizedBox(height: 20),
+          _Amount(payee: widget.payee, config: value),
+          _DebitAmount(payee: widget.payee, config: value),
+          _LimitAmount(payee: widget.payee, config: value),
+          BoxWrapper(
+            margin: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                _BillAccount(payee: widget.payee, config: value),
+                const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16)),
+                _Remark(),
+              ],
+            ),
+          ),
+          if (widget.payee.amount == null)
+            Expanded(
+              child: _Keyboard(payee: widget.payee, config: value),
+            ),
+          Container(height: 20),
+        ],
+      ),
+      _ => const SizedBox(),
+    };
+    final submitButton = switch (config) {
+      AsyncData(:final value) => _SubmitButton(
+        payee: widget.payee,
+        qrCode: widget.qrcode,
+        config: value,
+      ),
+      _ => null,
+    };
+
+    return Scaffold(
+      appBar: AppBar(title: Image.asset('assets/scan2pay_title.png')),
+      body: SafeArea(child: contentView),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(bottom: bottomPadding),
+        child: submitButton,
+      ),
+    );
+  }
+}
+
+class _ReceiveAccount extends StatelessWidget {
+  const _ReceiveAccount({required this.payee});
+  final Payee payee;
+
+  @override
+  Widget build(BuildContext context) {
+    return BoxWrapper(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      child: ListTile(
+        leading: UriImage(payee.bankIcon, size: 48),
+        title: Text(payee.account ?? payee.merchantName ?? ''),
+        subtitle: payee.bank != null ? Text(payee.bank!) : null,
+      ),
+    );
+  }
+}
+
+class _Amount extends _Scan2PayWrapper {
+  _Amount({required super.payee, required super.config});
+
+  void onPickCoin(WidgetRef ref) async {
+    final coins = config.map((e) => e.currencyCode).toList();
+    final selectedCoin = await showAppSheet<String>(
+      ref.context,
+      builder: (_) => ListTileSheet(
+        title: t.transfer.pickCoin, 
+        items: coins,
+        selectedItem: ref.read(scan2PayCoinProvider(initCoin)).currencyCode,
+      ),
+    );
+    if (selectedCoin != null) {
+      final coin = config.firstWhere((e) => e.currencyCode == selectedCoin);
+      ref.read(scan2PayCoinProvider(initCoin).notifier).setCoin(coin);
+    }
+  }
+
+  Widget buildCoin(WidgetRef ref, TransferCoin coin) {
+    Widget coinView = Container(
+      height: 24,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: const Color(0xFF7D9FED),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        spacing: 3,
+        children: [
+          AppText(
+            coin.currencyCode,
+            color: Colors.white,
+            size: AppFontSize.small,
+            weight: AppFontWeight.medium,
+          ),
+          if (canSwithReceiveCoin)
+            const Icon(Icons.keyboard_arrow_down, color: Colors.white),
+        ],
+      ),
+    );
+    if (canSwithReceiveCoin) {
+      coinView = GestureDetector(
+        child: coinView,
+        onTap: () => onPickCoin(ref),
+      );
+    }
+    return coinView;
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final amount = ref.watch(scan2PayAmountProvider(payee.amount));
+    final coin = ref.watch(scan2PayCoinProvider(initCoin));
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width * 0.7,
+          ),
+          child: AutoSizeText(
+            amount.isEmpty ? '0' : amount,
+            style: makeTextStyle(fontSize: 54, weight: AppFontWeight.semiBold),
+            maxLines: 1,
+          ),
+        ),
+        const SizedBox(width: 4),
+        buildCoin(ref, coin),
+      ],
+    );
+  }
+}
+
+class _DebitAmount extends _Scan2PayStatefulWrapper {
+  _DebitAmount({required super.payee, required super.config});
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _DebitAmountState();
+}
+
+class _DebitAmountState extends ConsumerState<_DebitAmount> {
+  Timer? timer;
 
   @override
   void initState() {

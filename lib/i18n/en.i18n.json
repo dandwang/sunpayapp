@@ -410,8 +410,7 @@
     "returnToMerchant": "Return to Merchant",
     "scanToPay": "Scan to Pay",
     "selectCoin": "Select Currency",
-    "setAmount": "Set Amount",
-    "setCoin": "Select Coin",
+    "setCoinAndAmount": "Set Currency And Amount",
     "unavailableFunction": "This Function is Unavailable"
   },
   "forgetPassword": {
