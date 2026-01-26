@@ -36,6 +36,7 @@ Dio dio(Ref ref) {
   dio.options.baseUrl = _apiBaseURL;
   dio.options.contentType = Headers.jsonContentType;
   dio.setLanguage(LocaleSettings.currentLocale.languageRegionCode);
+  dio.setUtcOffset(DateTime.now().timeZoneOffset.inHours);
   dio.options.headers['equipmentId'] = '1';
 
   dio.interceptors.add(
@@ -110,6 +111,10 @@ extension DioExtension on Dio {
 
   void setLanguage(String languageRegionCode) {
     options.headers['lang'] = languageRegionCode;
+  }
+
+  void setUtcOffset(int offset) {
+    options.headers['offsetHours'] = offset;
   }
 
   Dio cloned({
