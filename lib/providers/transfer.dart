@@ -109,16 +109,6 @@ Future<List<TransferCoin>> getTransferConfig(Ref ref, {
   return data.map<TransferCoin>((e) => TransferCoin.fromJson(e)).toList();
 }
 
-/// 获取bakong转账配置详情
-/// 
-/// [bizType] TRANSFER_BANK|TRANSFER_WALLET|TRANSFER_BAKONG_WALLET
-@riverpod
-Future<List<TransferCoin>> getBakongTransferConfig(Ref ref, String bizType) async {
-  final dio = ref.watch(dioProvider);
-  final response = await dio.get('/mini/transfer/getConfigDetail?bizType=$bizType');
-  final data = response.data['data']['configDetails'];
-  return data.map<TransferCoin>((e) => TransferCoin.fromJson(e)).toList();
-}
 
 /// 获取Bakong银行信息
 @riverpod
@@ -198,10 +188,7 @@ class TransferSelectedCoin extends _$TransferSelectedCoin {
   /// [bizType] TRANSFER | TRANSFER_BANK | TRANSFER_WALLET
   @override
   Future<TransferCoin?> build({ required String bizType, String? coin }) async {
-    final coins = switch (bizType) {
-      'TRANSFER' => await ref.watch(getTransferConfigProvider().future),
-      _ => await ref.watch(getBakongTransferConfigProvider(bizType).future)
-    };
+    final coins = await ref.watch(getTransferConfigProvider(bizType: bizType).future);
     final index = coins.indexWhere((e) => e.currencyCode == coin);
     if (index >= 0) {
       return coins[index];
@@ -217,13 +204,7 @@ class TransferSelectedCoin extends _$TransferSelectedCoin {
   }
 
   void reload() {
-    switch (bizType) {
-      case 'TRANSFER': 
-        ref.invalidate(getTransferConfigProvider);
-        break;
-      default:
-        ref.invalidate(getBakongTransferConfigProvider);
-    }
+    ref.invalidate(getTransferConfigProvider);
   }
 }
 

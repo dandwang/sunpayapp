@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +72,7 @@ class ReceiveQrcodePage extends ConsumerWidget with _Providers {
           Text('$error', style: const TextStyle(color: AppColors.grey8F)),
           FilledButton.icon(
             onPressed: () {
-              ref.invalidate(getBakongTransferConfigProvider);
+              ref.invalidate(getTransferConfigProvider);
             },
             label: Text(t.common.reload),
             icon: const Icon(Icons.refresh),
@@ -98,7 +99,7 @@ class _Qrcode extends ConsumerWidget with _Providers {
     final amount = ref.watch(amountProvider);
     final asyncQrcode = ref.watch(
       apiGenerateReceiveQrcodeProvider(
-        receiveQrcode: _receiveQrcode,
+        receiveQrcode: ReceiveQrcode.bakong,
         amount: amount,
         symbol: coin?.symbol,
       ),
@@ -347,7 +348,7 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
     final qrcode = ref
         .watch(
           apiGenerateReceiveQrcodeProvider(
-            receiveQrcode: ReceiveQrcodeType.bakong,
+            receiveQrcode: ReceiveQrcode.bakong,
             forDownload: true,
             amount: amount,
             symbol: coin?.symbol,
@@ -357,7 +358,7 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
     final qrcodeInfo = ref
         .watch(
           apiGetReceiveQrcodeInfoProvider(
-            receiveQrcode: ReceiveQrcodeType.bakong,
+            receiveQrcode: ReceiveQrcode.bakong,
           ),
         )
         .value;

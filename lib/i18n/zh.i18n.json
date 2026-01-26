@@ -580,6 +580,7 @@
   "scanQrcode": {
     "cannotRecognize": "无法识别",
     "dontPayForMyself": "不能给自己转账",
+    "switchToCoin": "余额不足, 是否切换$coin付款?",
     "torch": "手电筒",
     "uploadQR": "上传QR"
   },

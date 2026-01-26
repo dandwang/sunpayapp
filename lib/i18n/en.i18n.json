@@ -580,6 +580,7 @@
   "scanQrcode": {
     "cannotRecognize": "Unrecognized",
     "dontPayForMyself": "You cannot transfer to yourself.",
+    "switchToCoin": "Insufficient balance, switch to $coin payment?",
     "torch": "Flashlight",
     "uploadQR": "Upload QR Code"
   },

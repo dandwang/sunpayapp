@@ -25,8 +25,10 @@ import '../providers/apis.dart';
 import '../providers/coin.dart';
 import '../providers/locale.dart';
 import '../providers/me.dart';
-import '../providers/utils.dart';
+import '../providers/transfer.dart';
 import '../providers/values.dart';
+import '../providers/recharge.dart';
+import '../providers/pin_code_auth_type.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
@@ -647,7 +649,11 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
             amountLimitView,
             SizedBox(
               width: double.infinity,
-              child: ActionButton(text: t.common.ok, onPressed: onAction),
+              child: ActionButton(
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                text: t.common.ok,
+                onPressed: onAction,
+              ),
             ),
             const SheetBottom(),
           ],

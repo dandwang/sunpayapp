@@ -234,6 +234,8 @@ Future<Payee> apiParseQrcode(Ref ref, {required String qrcode}) async {
 @riverpod
 Future<BakongOrder> apiCreateBakongQrcodeOrder(
   Ref ref, {
+  String? originalSymbol,
+  String? originalAmount,
   required String symbol,
   required String amount,
   required String qrcode,
@@ -243,6 +245,8 @@ Future<BakongOrder> apiCreateBakongQrcodeOrder(
   final response = await dio.post(
     '/mini/bakong/create',
     data: {
+      'originCurrency': originalSymbol,
+      'originAmount': originalAmount,
       'currency': symbol,
       'amount': amount,
       'qrCode': qrcode,

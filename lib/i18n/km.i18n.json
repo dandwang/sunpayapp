@@ -580,6 +580,7 @@
   "scanQrcode": {
     "cannotRecognize": "មិនស្គាល់",
     "dontPayForMyself": "មិនអាចផ្ទេរប្រាក់ទៅខ្លួនឯងបានទេ",
+    "switchToCoin": "សមតុល្យមិនគ្រប់គ្រាន់ ប្តូរទៅការទូទាត់ $coin?",
     "torch": "ពន្លឺ",
     "uploadQR": "ជ្រើសរើស QR"
   },

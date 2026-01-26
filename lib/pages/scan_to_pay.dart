@@ -1,8 +1,20 @@
+import 'dart:async';
+
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sunpay/extensions/text_style.dart';
+import 'package:sunpay/providers/inputs.dart';
+import 'package:sunpay/providers/pay_crypto.dart';
+import 'package:sunpay/providers/scan_to_pay.dart';
+import 'package:sunpay/utils/dialogs.dart';
+import 'package:sunpay/utils/sheets.dart';
+import 'package:sunpay/widgets/sheets.dart';
 
 import '../extensions/string.dart';
 import '../i18n/strings.g.dart';
@@ -37,8 +49,8 @@ class ScanToPayPage extends ConsumerStatefulWidget {
 }
 
 mixin _Providers {
-  TextInputProvider get remarkProvider =>
-      textInputProvider(TextInputClan.remark);
+  InputProvider get remarkProvider =>
+      inputProvider(InputClan.remark);
 }
 
 abstract class _Scan2PayWrapper extends ConsumerWidget {
@@ -117,6 +129,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       _ => null,
     };
 
+    final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
     return Scaffold(
       appBar: AppBar(title: Image.asset('assets/scan2pay_title.png')),
       body: SafeArea(child: contentView),
@@ -231,317 +244,381 @@ class _DebitAmountState extends ConsumerState<_DebitAmount> {
   @override
   void initState() {
     super.initState();
+    ref.listenManual(
+      scan2PayAmountProvider(widget.payee.amount),
+      (_, _) => fetchCals(),
+    );
+    ref.listenManual(
+      scan2PayBillCoinProvider(widget.initCoin),
+      (_, _) => fetchCals(),
+    );
+  }
 
-    if (widget.payee.coin case final coin?) {
-      _selectedCoinNotifier.value = coin;
+  void fetchCals() {
+    if (timer != null) {
+      timer?.cancel();
     }
-    Future(() {
-      ref.read(amountProvider.notifier).set(widget.payee.amount ?? '');
-    });
-    _selectedCoinNotifier.addListener(() {
-      ref.invalidate(apiBakongQrcodeAmountLimitProvider);
+    timer = Timer(const Duration(seconds: 1), () async {
+      try {
+        final coin = ref.read(scan2PayCoinProvider(widget.initCoin));
+        final billCoin = ref.read(scan2PayBillCoinProvider(widget.initCoin));
+        if (coin.currencyCode == billCoin.currencyCode) {
+          ref.read(scan2PayDebitAmountProvider.notifier).set('');
+          return;
+        }
+        final amount = ref.read(scan2PayAmountProvider(widget.payee.amount));
+        final decimalAmount = Decimal.tryParse(amount);
+        if (decimalAmount == null || decimalAmount == Decimal.zero) {
+          ref.read(scan2PayDebitAmountProvider.notifier).set('');
+          return;
+        }
+        final provider = scan2PayCalsProvider(
+          billCurrency: billCoin.currencyCode,
+          receiveAmount: amount,
+          receiveCurrency: coin.currencyCode,
+        );
+        final cals = await ref.read(provider.future);
+        final cal = cals.firstWhere(
+          (e) => e.payCurrency == billCoin.currencyCode,
+        );
+        final debitAmount =
+            '${t.transfer.debitAmount}: ${'${cal.payAmount} ${cal.payCurrency} (${cal.rate})'}';
+        ref.read(scan2PayDebitAmountProvider.notifier).set(debitAmount);
+      } catch (e) {
+        showErrorToast(e);
+        ref.read(scan2PayDebitAmountProvider.notifier).set('');
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final disabled =
-        widget.payee.amount == null || widget.payee.amount!.isEmpty;
-    final coin = _selectedCoinNotifier.value.symbol;
-    final limits = ref.watch(
-      apiBakongQrcodeAmountLimitProvider(
-        coin: coin,
-        payType: 1,
-        transferType: 'TRANSFER_WALLET',
-      ),
-    );
-    final limitView = switch (limits) {
-      AsyncData(:final value) => SizedBox(
-        height: 20,
-        child: Center(
-          child: Text(
-            '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} $coin',
-            style: const TextStyle(color: AppColors.primary),
-          ),
+    final debitAmount = ref.watch(scan2PayDebitAmountProvider);
+    return switch (debitAmount.isEmpty) {
+      true => const SizedBox(),
+      _ => Container(
+        height: 30,
+        decoration: BoxDecoration(
+          color: const Color(0x1A3253A1),
+          borderRadius: BorderRadius.circular(5),
         ),
-      ),
-      _ => const SizedBox(height: 20),
-    };
-    return Scaffold(
-      appBar: AppBar(title: Image.asset('assets/scan2pay_title.png')),
-      body: GestureDetector(
-        onTap: () {
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        child: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 8),
-              _payee(),
-              const SizedBox(height: 20),
-              _amount(),
-              limitView,
-              _payer(),
-              if (disabled) _keyboard(),
-              Container(height: 54),
-            ],
-          ),
-        ),
-      ),
-      floatingActionButton: _SubmitButton(
-        coin: _selectedCoinNotifier,
-        account: widget.payee.displayAccount ?? User.noAccount,
-        qrCode: widget.qrcode,
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-    );
-  }
-
-  Widget _payee() {
-    return BoxWrapper(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      child: ListTile(
-        leading: UriImage(widget.payee.bankIcon, size: 48),
-        title: Text(widget.payee.bakongAccount),
-        subtitle: Text(widget.payee.bank),
-        trailing: Text(widget.payee.merchantName),
-      ),
-    );
-  }
-
-  Widget _amount() {
-    final amount = ref.watch(amountProvider);
-    // final provider = apiBakongQrcodeAmountLimitProvider(
-    //   coin: _selectedCoinNotifier.value.symbol,
-    // );
-    // final maxAmount = ref.watch(provider);
-    // final limitView = switch (maxAmount) {
-    //   AsyncData(:final value) => Text('${t.exchange.limitAmount}: 0~$value ${_selectedCoinNotifier.value.symbol}'),
-    //   _ => const SizedBox(),
-    // };
-    return Column(
-      spacing: 20,
-      children: [
-        Row(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.of(context).size.width * 0.7,
-              ),
-              child: AutoSizeText(
-                amount.isEmpty ? '0' : amount,
-                style: makeTextStyle(
-                  fontSize: 54,
-                  weight: AppFontWeight.semiBold,
-                ),
-                maxLines: 1,
-              ),
-            ),
-            const SizedBox(width: 4),
-            Container(
-              height: 24,
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
-                color: AppColors.orange,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: ValueListenableBuilder(
-                valueListenable: _selectedCoinNotifier,
-                builder: (context, selectedCoin, _) {
-                  return AppText(
-                    selectedCoin.symbol,
-                    color: Colors.white,
-                    size: AppFontSize.small,
-                    weight: AppFontWeight.medium,
-                  );
-                },
-              ),
+            Text(
+              debitAmount,
+              style: const TextStyle().colored(AppColors.primary),
             ),
           ],
         ),
-        // limitView,
-      ],
-    );
-  }
-
-  Widget _payer() {
-    final me = ref.watch(meProvider).valueOrNull;
-    ref.watch(remarkProvider);
-    const iconSize = 16.0;
-    const prefixSpacing = 16.0;
-    return BoxWrapper(
-      margin: const EdgeInsets.all(16),
-      child: ListView(
-        shrinkWrap: true,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Row(
-              children: [
-                AppText(t.finance.payFrom, color: AppColors.hintText),
-                const SizedBox(width: 8),
-                Text(me?.displayedAccount ?? User.noAccount),
-              ],
-            ),
-          ),
-          const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16)),
-          InputText(
-            inputProvider: remarkProvider,
-            isDense: true,
-            prefixIcon: Row(
-              children: [
-                const SizedBox(width: prefixSpacing),
-                Image.asset(
-                  'assets/edit.png',
-                  width: iconSize,
-                  height: iconSize,
-                ),
-              ],
-            ),
-            prefixIconConstraints: BoxConstraints.tight(
-              const Size(prefixSpacing + iconSize, iconSize),
-            ),
-            hintText: t.common.remark,
-          ),
-        ],
       ),
-    );
+    };
   }
 
-  Widget _keyboard() {
-    return Expanded(
-      child: ValueListenableBuilder(
-        valueListenable: _selectedCoinNotifier,
-        builder: (context, selectedCoin, _) {
-          return CupertinoNumberKeyboard2(
-            showDot: selectedCoin.allowInputDecimalPoint,
-            onInput: (value) {
-              final inputText = ref.read(amountProvider);
-              final target = '$inputText$value';
-              if (target.canBeInput(selectedCoin.regExpForInput)) {
-                ref.read(amountProvider.notifier).set(target);
-              }
-            },
-            onBackspace: () {
-              final inputText = ref.read(amountProvider);
-              ref.read(amountProvider.notifier).set(inputText.removeLast);
-            },
-          );
-        },
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+}
+
+class _LimitAmount extends _Scan2PayWrapper {
+  _LimitAmount({required super.payee, required super.config});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final coin = ref.watch(scan2PayCoinProvider(initCoin));
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 20, maxHeight: 30),
+      child: Center(
+        child: AutoSizeText(
+          '${t.exchange.limitAmount}: ${coin.transferMin}~${coin.transferMax} ${coin.currencyCode}',
+          style: const TextStyle(color: AppColors.primary),
+          minFontSize: 10,
+        ),
       ),
     );
   }
 }
 
-class _SubmitButton extends ConsumerWidget with _Providers {
-  _SubmitButton({
-    required this.coin,
-    required this.account,
-    required this.qrCode,
-  });
-  final ValueNotifier<Coin> coin;
-  final String account;
-  final String qrCode;
+class _BillAccount extends _Scan2PayWrapper {
+  _BillAccount({required super.payee, required super.config});
 
-  bool isAvailable(Map limits, String amount) {
-    final decimalAmount = Decimal.parse(amount);
-    return Decimal.parse(limits['minAmount']) > decimalAmount ||
-        Decimal.parse(limits['maxAmount']) < decimalAmount;
+  void onPickCoin(WidgetRef ref) async {
+    final coin = ref.read(scan2PayBillCoinProvider(initCoin));
+    final selectedCoin = await showAppSheet<String?>(
+      ref.context,
+      builder: (_) {
+        return ListTileSheet(
+          title: t.transfer.pickCoin,
+          items: config.map((e) => e.currencyCode).toList(),
+          selectedItem: coin.currencyCode,
+        );
+      },
+    );
+    if (selectedCoin != null && selectedCoin != coin.currencyCode) {
+      final newCoin = config.firstWhere((e) => e.currencyCode == selectedCoin);
+      ref.read(scan2PayBillCoinProvider(initCoin).notifier).set(newCoin);
+    }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final limits = ref.watch(
-      apiBakongQrcodeAmountLimitProvider(
-        coin: coin.value.symbol,
-        payType: 1,
-        transferType: 'TRANSFER_WALLET',
+    final me = ref.watch(meProvider).value;
+    final billCoin = ref.watch(scan2PayBillCoinProvider(initCoin));
+    final billCoinView = GestureDetector(
+      onTap: () => onPickCoin(ref),
+      child: Container(
+        height: 24,
+        decoration: BoxDecoration(
+          color: const Color(0x1A3253A1),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        padding: const EdgeInsets.only(left: 8, right: 3),
+        child: Row(
+          spacing: 3,
+          children: [
+            Text(
+              billCoin.currencyCode,
+              style: const TextStyle().colored(AppColors.primary),
+            ),
+            const Icon(
+              Icons.keyboard_arrow_down,
+              size: 18,
+              color: AppColors.primary,
+            ),
+          ],
+        ),
       ),
     );
-    var buttonState = switch (limits) {
-      AsyncData() => ButtonState.enabled,
-      AsyncLoading() => ButtonState.disabled,
-      _ => ButtonState.enabled,
-    };
-    final amount = ref.watch(amountProvider);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        children: [
+          AppText(t.finance.payFrom, color: AppColors.hintText),
+          const SizedBox(width: 8),
+          Text(me?.displayedAccount ?? User.noAccount),
+          const Spacer(),
+          billCoinView,
+        ],
+      ),
+    );
+  }
+}
+
+class _Remark extends ConsumerWidget with _Providers {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(remarkProvider, (_, _) {});
+    const iconSize = 16.0;
+    const prefixSpacing = 16.0;
+    return InputText(
+      inputProvider: remarkProvider,
+      isDense: true,
+      prefixIcon: Row(
+        children: [
+          const SizedBox(width: prefixSpacing),
+          Image.asset('assets/edit.png', width: iconSize, height: iconSize),
+        ],
+      ),
+      prefixIconConstraints: BoxConstraints.tight(
+        const Size(prefixSpacing + iconSize, iconSize),
+      ),
+      hintText: t.common.remark,
+    );
+  }
+}
+
+class _Keyboard extends _Scan2PayWrapper {
+  _Keyboard({required super.payee, required super.config});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final coin = ref.watch(scan2PayCoinProvider(initCoin));
+    final amountProvider = scan2PayAmountProvider(payee.amount);
+    return CupertinoNumberKeyboard2(
+      showDot: coin.allowInputDecimalPoint,
+      padding: const EdgeInsets.symmetric(horizontal: 44),
+      onInput: (value) {
+        final inputText = ref.read(amountProvider);
+        if (inputText.isEmpty && value == '.') {
+          return;
+        }
+        if (inputText == '0' && value != '0' && value != '.') {
+          ref.read(amountProvider.notifier).set(value);
+          return;
+        }
+        final target = '$inputText$value';
+        if (target.canBeInput(coin.regExpForInput)) {
+          ref.read(amountProvider.notifier).set(target);
+        }
+      },
+      onBackspace: () {
+        final inputText = ref.read(amountProvider);
+        ref.read(amountProvider.notifier).set(inputText.removeLast);
+      },
+    );
+  }
+}
+
+class _SubmitButton extends _Scan2PayWrapper with _Providers {
+  _SubmitButton({
+    required super.payee,
+    required super.config,
+    required this.qrCode,
+  });
+  final String qrCode;
+
+  bool isAvailable(String? min, String? max, String amount) {
+    final decimalAmount = Decimal.parse(amount);
+    if (min case final String minAmount) {
+      if (Decimal.parse(minAmount) > decimalAmount) {
+        return false;
+      }
+    }
+    if (max case final String maxAmount) {
+      if (Decimal.parse(maxAmount) < decimalAmount) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  void onSubmitted(WidgetRef ref) async {
+    final amount = ref.read(scan2PayAmountProvider(payee.amount));
+    final coin = ref.read(scan2PayCoinProvider(initCoin));
+    final billCoin = ref.read(scan2PayBillCoinProvider(initCoin));
+    try {
+      showLoading();
+      final provider = scan2PayCalsProvider(
+        billCurrency: billCoin.currencyCode,
+        receiveAmount: amount,
+        receiveCurrency: coin.currencyCode,
+      );
+      final cals = await ref.read(provider.future);
+
+      /// 判断其它币种是否满足支付
+      if (!cals
+          .firstWhere((e) => e.payCurrency == billCoin.currencyCode)
+          .enough) {
+        hideLoading();
+        final firstEnouth = cals.firstWhereOrNull((e) => e.enough);
+        if (firstEnouth == null) {
+          throw t.transfer.lessBalance;
+        } else {
+          if (!ref.context.mounted) return;
+          showAppDialog(
+            context: ref.context,
+            titleText: t.common.tips,
+            contentText:
+                '${t.scanQrcode.switchToCoin(coin: firstEnouth.payCurrency)}\n(${firstEnouth.payAmount}${firstEnouth.payCurrency})',
+            onConfirm: () {
+              final newCoin = config.firstWhere(
+                (e) => e.currencyCode == firstEnouth.payCurrency,
+              );
+              ref
+                  .read(scan2PayBillCoinProvider(initCoin).notifier)
+                  .set(newCoin);
+              ref.context.pop();
+            },
+          );
+        }
+        return;
+      }
+
+      final account = payee.account ?? payee.merchantName ?? '';
+      final symbol = billCoin.currencyCode;
+      final remark = ref.read(remarkProvider);
+      final billAmount = cals
+          .firstWhere((e) => e.payCurrency == billCoin.currencyCode)
+          .payAmount;
+
+      /// 查询支付额度是否满足
+      final remainAmount = await ref.read(
+        apiGetAmountRemainsProvider(
+          bizType: 'TRANSFER_WALLET',
+          coin: symbol,
+        ).future,
+      );
+      if (Decimal.parse(remainAmount) < Decimal.parse(billAmount)) {
+        throw t.transfer.amountRemain(amount: '$remainAmount $symbol');
+      }
+      hideLoading();
+
+      final pinCode = await showPinCodeVerify(ref);
+      if (pinCode == null) return;
+      if (!ref.context.mounted) return;
+      BakongOrder? order;
+      await showPaymentProcess(
+        context: ref.context,
+        accountId: account,
+        asyncPayment: () async {
+          try {
+            order = await ref.read(
+              apiCreateBakongQrcodeOrderProvider(
+                originalSymbol: coin.currencyCode,
+                originalAmount: amount,
+                symbol: symbol,
+                amount: billAmount,
+                qrcode: qrCode,
+                remark: remark,
+              ).future,
+            );
+            // sign order
+            final signature = await ref
+                .read(payCryptoInstanceProvider.notifier)
+                .sign(order!.clientSign);
+            // pay order
+            await ref.read(
+              apiPayBakongQrcodeOrderProvider(
+                bakongNo: order!.bakongNo,
+                password: pinCode,
+                clientSign: signature,
+              ).future,
+            );
+            final result = await ref.read(
+              getScanToPayOrderProvider(order!.bakongNo).future,
+            );
+            return result;
+          } catch (e) {
+            showErrorToast(e);
+            return ScanToPayResult.failed(order?.bakongNo ?? account);
+          }
+        },
+      );
+    } catch (e) {
+      showErrorToast(e);
+    } finally {
+      hideLoading();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final coin = ref.watch(scan2PayCoinProvider(initCoin));
+    final billCoin = ref.watch(scan2PayBillCoinProvider(initCoin));
+    final amount = ref.watch(scan2PayAmountProvider(payee.amount));
+    ButtonState buttonState;
     if (amount.isEmpty || amount == '0') {
       buttonState = ButtonState.disabled;
+    } else if (coin.currencyCode == billCoin.currencyCode) {
+      buttonState = isAvailable(coin.transferMin, coin.transferMax, amount)
+          ? ButtonState.enabled
+          : ButtonState.disabled;
     } else {
-      buttonState = switch (limits) {
-        AsyncData(:final value) =>
-          isAvailable(value, amount)
-              ? ButtonState.disabled
-              : ButtonState.enabled,
-        AsyncLoading() => ButtonState.disabled,
-        _ => ButtonState.enabled,
-      };
+      buttonState = ButtonState.enabled;
     }
     return Container(
       width: double.infinity,
+      height: 44,
       margin: const EdgeInsets.only(bottom: 10),
       child: StateButton(
         label: t.finance.payNow,
         state: buttonState,
-        onPressed: () async {
-          final symbol = coin.value.symbol;
-          final amount = ref.read(amountProvider);
-          final remark = ref.read(remarkProvider);
-          try {
-            EasyLoading.show(maskType: EasyLoadingMaskType.clear);
-            final remainAmount = await ref.read(
-              apiGetAmountRemainsProvider(
-                bizType: 'TRANSFER_WALLET',
-                coin: symbol,
-              ).future,
-            );
-            if (Decimal.parse(remainAmount) < Decimal.parse(amount)) {
-              throw t.transfer.amountRemain(amount: '$remainAmount $symbol');
-            }
-            EasyLoading.dismiss();
-          } catch (e) {
-            EasyLoading.showToast('$e');
-            return;
-          }
-          final pinCode = await showPinCodeVerify(ref);
-          if (pinCode == null) return;
-          BakongOrder? order;
-          await showPaymentProcess(
-            context: context,
-            accountId: account,
-            asyncPayment: () async {
-              try {
-                order = await ref.read(
-                  apiCreateBakongQrcodeOrderProvider(
-                    symbol: symbol,
-                    amount: amount,
-                    qrcode: qrCode,
-                    remark: remark,
-                  ).future,
-                );
-                // sign order
-                final signature = await ref.read(
-                  apiClientSignProvider(clientSign: order!.clientSign).future,
-                );
-                // pay order
-                await ref.read(
-                  apiPayBakongQrcodeOrderProvider(
-                    bakongNo: order!.bakongNo,
-                    password: pinCode,
-                    clientSign: signature,
-                  ).future,
-                );
-                final result = await ref.read(
-                  getScanToPayOrderProvider(order!.bakongNo).future,
-                );
-                return result;
-              } catch (e) {
-                showErrorToast(e);
-                return ScanToPayResult.failed(order?.bakongNo ?? account);
-              }
-            },
-          );
-        },
+        onPressed: () => onSubmitted(ref),
       ),
     );
   }

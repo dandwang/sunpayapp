@@ -315,7 +315,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
           ref.invalidate(coinProvider);
         } else {
           final config = ref
-              .read(getBakongTransferConfigProvider('TRANSFER_BANK'))
+              .read(getTransferConfigProvider(bizType: 'TRANSFER_BANK'))
               .value;
           if (config != null) {
             if (config.isEmpty) {
@@ -338,10 +338,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   }
 
   void onCoinPick(WidgetRef ref) async {
-    final transferCoins = switch (widget.mode) {
-      TransferMode.sunpay => ref.read(getTransferConfigProvider()).value!,
-      _ => ref.read(getBakongTransferConfigProvider(widget.mode.bizType)).value!,
-    };
+    final transferCoins = ref.read(getTransferConfigProvider(bizType: widget.mode.bizType)).value!;
     final coin = ref.read(coinProvider);
     final selectedCoin = await showAppSheet<String?>(
       ref.context,
