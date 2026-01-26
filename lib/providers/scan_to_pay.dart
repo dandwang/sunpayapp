@@ -24,6 +24,10 @@ class Scan2PayCoin extends _$Scan2PayCoin {
   TransferCoin build(TransferCoin initValue) {
     return initValue;
   }
+
+  void setCoin(TransferCoin value) {
+    state = value;
+  }
 }
 
 @riverpod

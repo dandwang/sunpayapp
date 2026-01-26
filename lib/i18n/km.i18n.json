@@ -503,8 +503,7 @@
     "returnToMerchant": "ត្រឡប់ទៅអាជីវករ",
     "scanToPay": "ស្កេន QR ទូទាត់",
     "selectCoin": "ជ្រើសរើសប្រភេទរូបិយប័ណ្ណ",
-    "setAmount": "កំណត់ចំនួនប្រាក់",
-    "setCoin": "កំណត់ប្រភេទរូបិយប័ណ្ណ",
+    "setCoinAndAmount": "កំណត់ចំនួនទឹកប្រាក់ និងប្រភេទរូបិយប័ណ្ណ",
     "unavailableFunction": "មុខងារនេះមិនទាន់បើក"
   },
   "forgetPassword": {

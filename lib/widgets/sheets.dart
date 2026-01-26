@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:math';
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:decimal/decimal.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/cupertino.dart';
@@ -27,6 +28,7 @@ import '../providers/local_auth.dart';
 import '../providers/locale.dart';
 import '../providers/me.dart';
 import '../providers/utils.dart';
+import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/local_auth.dart';
 import '../utils/overlays.dart';
@@ -427,58 +429,212 @@ class ContactUsSheet extends StatelessWidget {
   }
 }
 
-class InputNumberSheet extends ConsumerStatefulWidget {
-  final RegExp? regExp;
-  final bool showDot;
-  const InputNumberSheet({super.key, this.regExp, this.showDot = false});
+class SetCoinAndAmountSheet extends ConsumerStatefulWidget {
+  const SetCoinAndAmountSheet({super.key});
 
   @override
-  ConsumerState<InputNumberSheet> createState() => _InputNumberSheetState();
+  ConsumerState<SetCoinAndAmountSheet> createState() => _SetCoinAndAmountSheetState();
 }
 
-class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
-  final ValueNotifier<String> _inputNumberNotifier = ValueNotifier('');
+class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
+  final coinProvider = selectedCoinProvider(SelectedCoinClan.sheet);
+  late final ValueNotifier<String> _inputNumberNotifier;
+  bool expandedCoinPicker = false;
 
   @override
   void initState() {
     super.initState();
+    final amount = ref.read(stringValueProvider(StringValueClan.receiveQrcodeAmount));
+    _inputNumberNotifier = ValueNotifier(amount);
+  }
+
+  /// 点击确认触发
+ void onAction() {
+    final coin = ref.read(coinProvider);
+    final limits = ref
+        .read(
+          apiBakongQrcodeAmountLimitProvider(
+            coin: coin!.symbol,
+            payType: 0,
+            transferType: 'TRANSFER_WALLET',
+          ),
+        )
+        .value;
+    
+    final amount = _inputNumberNotifier.value.isEmpty ? '0' : _inputNumberNotifier.value;
+    final nonZero = Decimal.parse(amount) > Decimal.zero;
+    if (limits != null && nonZero) {
+      final minAmount = Decimal.tryParse(limits['minAmount']);
+      final maxAmount = Decimal.tryParse(limits['maxAmount']);
+      if (minAmount != null && maxAmount != null) {
+        final amount = Decimal.parse(_inputNumberNotifier.value);
+        if (amount > maxAmount || amount < minAmount) {
+          showToast(
+            '${t.exchange.limitAmount}: $minAmount ~ $maxAmount ${coin.symbol}',
+          );
+          return;
+        }
+      }
+    }
+    Navigator.of(context).pop((coin, nonZero ? _inputNumberNotifier.value : ''));
+  }
+
+  /// 币种按钮
+  Widget buildCoinButton(Coin coin, {bool selected = true, bool showArrow = true,}) {
+    final color = selected ? Colors.white : Colors.grey;
+    return Container(
+      decoration: BoxDecoration(
+        color: selected ? AppColors.primary : Colors.white,
+        borderRadius: BorderRadius.circular(5),
+      ),
+      padding: const EdgeInsets.only(left: 5, right: 0),
+      child: GestureDetector(
+        onTap: () {
+          setState(() {
+            expandedCoinPicker = !expandedCoinPicker;
+          });
+          ref.read(coinProvider.notifier).set(coin);
+        },
+        child: Row(
+          spacing: 4,
+          children: [
+            Text(
+              coin.symbol,
+              style: TextStyle(fontSize: 16, color: color),
+            ),
+            if (showArrow)
+              Icon(Icons.keyboard_arrow_down, color: color),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 币种选择下拉按钮
+  Widget buildCoinButtonDropdown(Coin coin) {
+    final coins = ref
+        .read(getTransferConfigProvider(bizType: 'TRANSFER_WALLET'))
+        .unwrapPrevious()
+        .value!;
+    final padding = switch (expandedCoinPicker) {
+      true => const EdgeInsets.all(5),
+      _ => null,
+    };
+    final decoration = switch (expandedCoinPicker) {
+      true => BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(5),
+        boxShadow: kElevationToShadow[1]!
+      ),
+      _ => null,
+    };
+    final child = switch (expandedCoinPicker) {
+      true => Column(
+        spacing: 5,
+        children: List.generate(coins.length, (index) {
+          final builtCoin = switch (coins[index].currencyCode) {
+            'USD' => Coin.usd,
+            'KHR' => Coin.khr,
+            _ => Coin(symbol: coins[index].currencyCode),
+          };
+          return buildCoinButton(
+            builtCoin,
+            selected: coin.symbol == coins[index].currencyCode,
+            showArrow: false,
+          );
+        }),
+      ),
+      _ => buildCoinButton(coin)
+    };
+    return AnimatedContainer(
+      width: expandedCoinPicker ? 78 : 68,
+      height: expandedCoinPicker ? 65 : 25,
+      duration: const Duration(milliseconds: 250),
+      padding: padding,
+      decoration: decoration,
+      child: child,
+    );
+  }
+
+  /// 金额
+  Widget buildAmountView(String amount) {
+    final amountColor = switch (amount.isEmpty) {
+      false => Colors.black,
+      _ => AppColors.greyBB,
+    };
+    return Flexible(
+      child: AutoSizeText(
+        maxLines: 1,
+        amount.isEmpty ? '0' : amount,
+        style: TextStyle(
+          fontSize: 64,
+          fontWeight: FontWeight.bold,
+          color: amountColor,
+          height: 0.8,
+        ),
+        minFontSize: 8,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final selectedCoin = ref.watch(
-      selectedCoinProvider(SelectedCoinClan.receiveQrcode),
-    )!;
+    final selectedCoin = ref.watch(coinProvider)!;
+    final amountLimits = ref.watch(
+      apiBakongQrcodeAmountLimitProvider(
+        coin: selectedCoin.symbol,
+        payType: 0,
+        transferType: 'TRANSFER_WALLET',
+      ),
+    );
+    final amountLimitView = switch (amountLimits) {
+      AsyncValue(isLoading: true) => const Center(child: CupertinoActivityIndicator(),),
+      AsyncData(:final value) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 20, maxHeight: 30),
+        child: Center(
+          child: AutoSizeText(
+            '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${selectedCoin.symbol}',
+            style: const TextStyle(color: AppColors.orange),
+            minFontSize: 10,
+          ),
+        ),
+      ),
+      _ => const SizedBox(height: 20),
+    };
+
+    final onAction = switch (amountLimits.unwrapPrevious().value) {
+      null => null,
+      _ => this.onAction,
+    };
+
     return ValueListenableBuilder(
       valueListenable: _inputNumberNotifier,
       builder: (context, inputText, _) {
         return Column(
+          spacing: 10,
           mainAxisSize: MainAxisSize.min,
           children: [
             SheetTitle(titleText: t.finance.inputAmount),
-            Text.rich(
-              TextSpan(
-                text: inputText.isEmpty ? '0' : inputText,
-                style: makeTextStyle(fontSize: 24, weight: AppFontWeight.bold),
+            Container(
+              height: 80,
+              padding: const EdgeInsets.symmetric(horizontal: 25),
+              child: Row(
+                spacing: 5,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const WidgetSpan(child: SizedBox(width: 4)),
-                  TextSpan(
-                    text: selectedCoin.symbol,
-                    style: makeTextStyle(
-                      size: AppFontSize.medium,
-                      weight: AppFontWeight.normal,
-                    ),
-                  ),
+                  buildAmountView(inputText),
+                  buildCoinButtonDropdown(selectedCoin),
                 ],
               ),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: CupertinoNumberKeyboard2(
-                showDot: widget.showDot,
+                showDot: selectedCoin.allowInputDecimalPoint,
                 onInput: (value) {
                   final target = '$inputText$value';
-                  if (target.canBeInput(widget.regExp)) {
+                  if (target.canBeInput(selectedCoin.regExpForInput)) {
                     _inputNumberNotifier.value = target;
                   }
                 },
@@ -487,36 +643,10 @@ class _InputNumberSheetState extends ConsumerState<InputNumberSheet> {
                 },
               ),
             ),
+            amountLimitView,
             SizedBox(
               width: double.infinity,
-              child: ActionButton(
-                text: t.common.ok,
-                onPressed: () {
-                  final limits = ref
-                      .read(
-                        apiBakongQrcodeAmountLimitProvider(
-                          coin: selectedCoin.symbol,
-                          payType: 0,
-                          transferType: 'TRANSFER_WALLET',
-                        ),
-                      )
-                      .value;
-                  if (limits != null) {
-                    final minAmount = Decimal.tryParse(limits['minAmount']);
-                    final maxAmount = Decimal.tryParse(limits['maxAmount']);
-                    if (minAmount != null && maxAmount != null) {
-                      final amount = Decimal.parse(_inputNumberNotifier.value);
-                      if (amount > maxAmount || amount < minAmount) {
-                        showToast(
-                          '${t.exchange.limitAmount}: $minAmount ~ $maxAmount ${selectedCoin.symbol}',
-                        );
-                        return;
-                      }
-                    }
-                  }
-                  Navigator.of(context).pop(_inputNumberNotifier.value);
-                },
-              ),
+              child: ActionButton(text: t.common.ok, onPressed: onAction),
             ),
             const SheetBottom(),
           ],

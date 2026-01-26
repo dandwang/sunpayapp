@@ -503,8 +503,7 @@
     "returnToMerchant": "返回商户",
     "scanToPay": "扫码支付",
     "selectCoin": "选择币种",
-    "setAmount": "设置金额",
-    "setCoin": "设置币种",
+    "setCoinAndAmount": "设置币种和金额",
     "unavailableFunction": "此功能未开放"
   },
   "forgetPassword": {

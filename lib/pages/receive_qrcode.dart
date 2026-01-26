@@ -29,18 +29,22 @@ import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 import '../providers/transfer.dart';
 
-final _coinProvider = selectedCoinProvider(SelectedCoinClan.receiveQrcode);
-final _amountProvider = stringValueProvider(
-  StringValueClan.receiveQrcodeAmount,
-);
-final _viewHiddenProvider = boolValueProvider(BoolValueClan.receiveViewHidden);
+final _defaultCoin = Coin.khr;
+mixin _Providers {
+  SelectedCoinProvider get coinProvider =>
+      selectedCoinProvider(SelectedCoinClan.receiveQrcode);
+  StringValueProvider get amountProvider =>
+      stringValueProvider(StringValueClan.receiveQrcodeAmount);
+  BoolValueProvider get viewHiddenProvider =>
+      boolValueProvider(BoolValueClan.receiveViewHidden);
+}
 
-class ReceiveQrcodePage extends ConsumerWidget {
+class ReceiveQrcodePage extends ConsumerWidget with _Providers {
   const ReceiveQrcodePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hidden = ref.watch(_viewHiddenProvider);
+    final hidden = ref.watch(viewHiddenProvider);
     final coins = ref.watch(getTransferConfigProvider(bizType: 'TRANSFER_WALLET'));
     final contentView = switch (coins) {
       AsyncValue(isLoading: true) => const Center(
@@ -57,7 +61,7 @@ class ReceiveQrcodePage extends ConsumerWidget {
             const SizedBox(height: 16),
             const _ReceiveTo(),
             const SizedBox(height: 16),
-            const _CoinAmountButtons(),
+            const _SetCoinAndAmountButton(),
             const SizedBox(height: 16),
             const _DownloadShareButtons(),
           ],
@@ -83,7 +87,7 @@ class ReceiveQrcodePage extends ConsumerWidget {
   }
 }
 
-class _Qrcode extends ConsumerWidget {
+class _Qrcode extends ConsumerWidget with _Providers {
   final EdgeInsets? margin;
   const _Qrcode({this.margin});
 
@@ -91,36 +95,15 @@ class _Qrcode extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final kycData = ref.watch(kycDataProvider).value;
     final me = ref.watch(meProvider).value;
-    final coin = ref.watch(_coinProvider)!;
-    final amount = ref.watch(_amountProvider);
+    final coin = ref.watch(coinProvider);
+    final amount = ref.watch(amountProvider);
     final asyncQrcode = ref.watch(
       apiGenerateReceiveQrcodeProvider(
         receiveQrcode: ReceiveQrcodeType.bakong,
         amount: amount,
-        symbol: coin.symbol,
+        symbol: coin?.symbol,
       ),
     );
-    final limits = ref.watch(
-      apiBakongQrcodeAmountLimitProvider(
-        coin: coin.symbol,
-        payType: 0,
-        transferType: 'TRANSFER_WALLET',
-      ),
-    );
-
-    final limitView = switch (limits) {
-      AsyncData(:final value) => ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 20, maxHeight: 30),
-        child: Center(
-          child: AutoSizeText(
-            '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${coin.symbol}',
-            style: const TextStyle(color: AppColors.primary),
-            minFontSize: 10,
-          ),
-        ),
-      ),
-      _ => const SizedBox(height: 20),
-    };
     return Container(
       margin: margin,
       clipBehavior: Clip.hardEdge,
@@ -157,36 +140,49 @@ class _Qrcode extends ConsumerWidget {
                 ),
                 InkWell(
                   onTap: () async {
-                    await _handleEnterAmount(context, ref, coin);
+                    // await _handleEnterAmount(context, ref);
                   },
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
-                    child: Text.rich(
-                      TextSpan(
-                        text: amount.isEmpty ? '0' : amount,
-                        style: makeTextStyle(
-                          fontSize: 24,
-                          weight: AppFontWeight.bold,
-                        ),
-                        children: [
-                          const WidgetSpan(child: SizedBox(width: 4)),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text.rich(
                           TextSpan(
-                            text: coin.symbol,
+                            text: (coin == null) ? (amount.isEmpty ? '0' : amount) : amount,
                             style: makeTextStyle(
-                              size: AppFontSize.medium,
-                              weight: AppFontWeight.normal,
+                              fontSize: 24,
+                              weight: AppFontWeight.bold,
                             ),
+                            children: [
+                              const WidgetSpan(child: SizedBox(width: 4)),
+                              TextSpan(
+                                text: coin?.symbol ?? '',
+                                style: makeTextStyle(
+                                  size: AppFontSize.medium,
+                                  weight: AppFontWeight.bold,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      textAlign: TextAlign.left,
+                          textAlign: TextAlign.left,
+                        ),
+                        if (coin != null || amount.isNotEmpty)
+                          GestureDetector(
+                            onTap: () {
+                              ref.invalidate(coinProvider);
+                              ref.invalidate(amountProvider);
+                            },
+                            child: Image.asset('assets/close_circle.png'),
+                          ),
+                      ],
                     ),
                   ),
                 ),
                 const SizedBox(height: 20),
                 const AppDottedLine(),
                 const SizedBox(height: 10),
-                limitView,
+                _CoinLimitView(),
                 const SizedBox(height: 10),
                 Stack(
                   children: [
@@ -271,82 +267,91 @@ class _ReceiveTo extends ConsumerWidget {
   }
 }
 
-class _CoinAmountButtons extends ConsumerWidget {
-  const _CoinAmountButtons();
-
-  void onCoinPick(WidgetRef ref) async {
-    final coins = ref
-        .read(getTransferConfigProvider(bizType: 'TRANSFER_WALLET'))
-        .unwrapPrevious()
-        .value!;
-    final coin = ref.read(_coinProvider);
-    final selectedCoin = await showAppSheet<String?>(
-      ref.context,
-      builder: (_) {
-        return ListTileSheet(
-          title: t.transfer.pickCoin,
-          items: coins.map((e) => e.currencyCode).toList(),
-          selectedItem: coin?.symbol,
-        );
-      },
+class _CoinLimitView extends ConsumerWidget with _Providers {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final coin = ref.watch(coinProvider);
+    if (coin == null) {
+      return const SizedBox.shrink();
+    }
+    final limits = ref.watch(
+      apiBakongQrcodeAmountLimitProvider(
+        coin: coin.symbol,
+        payType: 0,
+        transferType: 'TRANSFER_WALLET',
+      ),
     );
-    if (selectedCoin != null) {
-      ref.read(_coinProvider.notifier).set(Coin(symbol: selectedCoin));
-      ref.read(_amountProvider.notifier).set('');
+
+    return switch (limits) {
+      AsyncData(:final value) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 20, maxHeight: 30),
+        child: Center(
+          child: AutoSizeText(
+            '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${coin.symbol}',
+            style: const TextStyle(color: AppColors.orange),
+            minFontSize: 10,
+          ),
+        ),
+      ),
+      _ => const SizedBox(height: 20),
+    };
+  }
+}
+
+class _SetCoinAndAmountButton extends ConsumerWidget with _Providers {
+  const _SetCoinAndAmountButton();
+  
+  void onSetCoinAndAmount(WidgetRef ref) async {
+    final result = await showAppSheet<(Coin, String)>(
+      ref.context,
+      builder: (_) => const SetCoinAndAmountSheet(),
+    );
+    if (result != null) {
+      ref.read(coinProvider.notifier).set(result.$1);
+      ref.read(amountProvider.notifier).set(result.$2);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final coin = ref.watch(_coinProvider)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 48),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: 20,
-        children: [
-          _button(text: t.finance.setCoin, onPressed: () => onCoinPick(ref)),
-          _button(
-            text: t.finance.setAmount,
-            onPressed: () async {
-              await _handleEnterAmount(context, ref, coin);
-            },
+      child: Center(
+        child: FilledButton(
+          onPressed: () {
+            onSetCoinAndAmount(ref);
+          },
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.primary,
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            textStyle: makeTextStyle(weight: AppFontWeight.semiBold),
           ),
-        ],
+          child: Text(t.finance.setCoinAndAmount),
+        ),
       ),
     );
   }
-
-  Widget _button({required String text, VoidCallback? onPressed}) => Expanded(
-    child: FilledButton(
-      onPressed: onPressed,
-      style: TextButton.styleFrom(
-        foregroundColor: AppColors.primary,
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        textStyle: makeTextStyle(weight: AppFontWeight.semiBold),
-      ),
-      child: Text(text),
-    ),
-  );
 }
 
-class _DownloadShareButtons extends ConsumerWidget {
+class _DownloadShareButtons extends ConsumerWidget with _Providers {
   const _DownloadShareButtons();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).value;
     final kycData = ref.watch(kycDataProvider).value;
-    final coin = ref.watch(_coinProvider)!;
-    final amount = ref.watch(_amountProvider);
+    final coin = ref.watch(coinProvider);
+    final amount = ref.watch(amountProvider);
     final qrcode = ref
         .watch(
           apiGenerateReceiveQrcodeProvider(
             receiveQrcode: ReceiveQrcodeType.bakong,
             forDownload: true,
             amount: amount,
-            symbol: coin.symbol,
+            symbol: coin?.symbol,
           ),
         )
         .value;
@@ -372,7 +377,7 @@ class _DownloadShareButtons extends ConsumerWidget {
                 context,
                 me: me!,
                 kycData: kycData,
-                symbol: coin.symbol,
+                symbol: coin?.symbol ?? _defaultCoin.symbol,
                 amount: amount,
                 qrcode: qrcode!,
                 qrcodeInfo: qrcodeInfo!,
@@ -389,7 +394,7 @@ class _DownloadShareButtons extends ConsumerWidget {
                 context,
                 me: me!,
                 kycData: kycData,
-                symbol: coin.symbol,
+                symbol: coin?.symbol ?? _defaultCoin.symbol,
                 amount: amount,
                 qrcode: qrcode!,
                 qrcodeInfo: qrcodeInfo!,
@@ -509,22 +514,5 @@ class _DownloadShareButtons extends ConsumerWidget {
       return false;
     }
     return true;
-  }
-}
-
-Future<void> _handleEnterAmount(
-  BuildContext context,
-  WidgetRef ref,
-  Coin coin,
-) async {
-  final amount = await showAppSheet<String>(
-    context,
-    builder: (_) => InputNumberSheet(
-      showDot: coin.allowInputDecimalPoint,
-      regExp: coin.regExpForInput,
-    ),
-  );
-  if (amount != null) {
-    ref.read(_amountProvider.notifier).set(amount);
   }
 }

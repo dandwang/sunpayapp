@@ -54,26 +54,30 @@ abstract class _Scan2PayWrapper extends ConsumerWidget {
   _Scan2PayWrapper({required this.payee, required this.config}) {
     initCoin = switch (payee.coin) {
       != null => config.firstWhere((e) => e.currencyCode == payee.coin!.symbol),
-      _ => config.first,
+      _ => config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
     };
+    canSwithReceiveCoin = payee.coin == null;
   }
 
   final Payee payee;
   final List<TransferCoin> config;
   late final TransferCoin initCoin;
+  late final bool canSwithReceiveCoin;
 }
 
 abstract class _Scan2PayStatefulWrapper extends ConsumerStatefulWidget {
   _Scan2PayStatefulWrapper({required this.payee, required this.config}) {
     initCoin = switch (payee.coin) {
       != null => config.firstWhere((e) => e.currencyCode == payee.coin!.symbol),
-      _ => config.first,
+      _ => config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
     };
+    canSwithReceiveCoin = payee.coin == null;
   }
 
   final Payee payee;
   final List<TransferCoin> config;
   late final TransferCoin initCoin;
+  late final bool canSwithReceiveCoin;
 }
 
 class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
@@ -153,6 +157,53 @@ class _ReceiveAccount extends StatelessWidget {
 class _Amount extends _Scan2PayWrapper {
   _Amount({required super.payee, required super.config});
 
+  void onPickCoin(WidgetRef ref) async {
+    final coins = config.map((e) => e.currencyCode).toList();
+    final selectedCoin = await showAppSheet<String>(
+      ref.context,
+      builder: (_) => ListTileSheet(
+        title: t.transfer.pickCoin, 
+        items: coins,
+        selectedItem: ref.read(scan2PayCoinProvider(initCoin)).currencyCode,
+      ),
+    );
+    if (selectedCoin != null) {
+      final coin = config.firstWhere((e) => e.currencyCode == selectedCoin);
+      ref.read(scan2PayCoinProvider(initCoin).notifier).setCoin(coin);
+    }
+  }
+
+  Widget buildCoin(WidgetRef ref, TransferCoin coin) {
+    Widget coinView = Container(
+      height: 24,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: const Color(0xFF7D9FED),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        spacing: 3,
+        children: [
+          AppText(
+            coin.currencyCode,
+            color: Colors.white,
+            size: AppFontSize.small,
+            weight: AppFontWeight.medium,
+          ),
+          if (canSwithReceiveCoin)
+            const Icon(Icons.keyboard_arrow_down, color: Colors.white),
+        ],
+      ),
+    );
+    if (canSwithReceiveCoin) {
+      coinView = GestureDetector(
+        child: coinView,
+        onTap: () => onPickCoin(ref),
+      );
+    }
+    return coinView;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final amount = ref.watch(scan2PayAmountProvider(payee.amount));
@@ -171,22 +222,7 @@ class _Amount extends _Scan2PayWrapper {
           ),
         ),
         const SizedBox(width: 4),
-        Container(
-          height: 24,
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            color: const Color(0xFF7D9FED),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Center(
-            child: AppText(
-              coin.currencyCode,
-              color: Colors.white,
-              size: AppFontSize.small,
-              weight: AppFontWeight.medium,
-            ),
-          ),
-        ),
+        buildCoin(ref, coin),
       ],
     );
   }
