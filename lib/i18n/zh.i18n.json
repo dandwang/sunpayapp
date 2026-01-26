@@ -574,8 +574,12 @@
     "zh": "简体中文"
   },
   "life": {
+    "electricity": "电费缴纳",
+    "mobile": "话费充值",
     "self": "生活",
-    "title": "本地生活"
+    "service": "本地服务",
+    "title": "本地生活",
+    "water": "水费缴纳"
   },
   "localAuth": {
     "biometricHint": "验证身份",

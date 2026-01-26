@@ -30,6 +30,7 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
 import '../widgets/text.dart';
+import 'customer_service.dart';
 import 'kyc.dart';
 import 'pin_code_verify.dart';
 
@@ -456,23 +457,8 @@ class _MainButtons extends ConsumerWidget {
     final serviceButton = _GridButton(
       label: context.t.customerService.self,
       assetName: 'home_help',
-      onPressed: () async {
-        // showCustomerService(context);
-        try {
-          showLoading();
-          final url = await ref.read(
-            apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
-          );
-          if (!context.mounted) return;
-          context.pushNamed(
-            AppRoute.embeddedWeb.name,
-            queryParameters: {AppRouteQueryParameter.url.name: url},
-          );
-        } catch (e) {
-          showErrorToast(e);
-        } finally {
-          hideLoading();
-        }
+      onPressed: () {
+        showCustomerService(context);
       },
     );
     return Column(

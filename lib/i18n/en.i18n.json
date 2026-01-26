@@ -574,8 +574,12 @@
     "zh": "Simplified Chinese"
   },
   "life": {
+    "electricity": "Electricity bill",
+    "mobile": "Phone bill",
     "self": "Life",
-    "title": "Local life"
+    "service": "Local services",
+    "title": "Local life",
+    "water": "Water bill"
   },
   "localAuth": {
     "biometricHint": "Verify ID",
