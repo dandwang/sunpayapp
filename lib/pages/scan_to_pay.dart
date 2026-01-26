@@ -5,20 +5,12 @@ import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sunpay/extensions/text_style.dart';
-import 'package:sunpay/providers/inputs.dart';
-import 'package:sunpay/providers/pay_crypto.dart';
-import 'package:sunpay/providers/scan_to_pay.dart';
-import 'package:sunpay/utils/dialogs.dart';
-import 'package:sunpay/utils/sheets.dart';
-import 'package:sunpay/widgets/sheets.dart';
 
 import '../extensions/string.dart';
+import '../extensions/text_style.dart';
 import '../i18n/strings.g.dart';
-import '../models/coin.dart';
 import '../models/order.dart';
 import '../models/payee.dart';
 import '../models/transfer.dart';
@@ -27,8 +19,13 @@ import '../providers/apis.dart';
 import '../providers/me.dart';
 import '../providers/transfer.dart';
 import '../providers/values.dart';
+import '../providers/pay_crypto.dart';
+import '../providers/scan_to_pay.dart';
+import '../utils/dialogs.dart';
+import '../utils/sheets.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
+import '../widgets/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/cupertino_keyboard.dart';
 import '../widgets/images.dart';
@@ -151,8 +148,8 @@ class _ReceiveAccount extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ListTile(
         leading: UriImage(payee.bankIcon, size: 48),
-        title: Text(payee.account ?? payee.merchantName ?? ''),
-        subtitle: payee.bank != null ? Text(payee.bank!) : null,
+        title: Text(payee.account ?? payee.merchantName),
+        subtitle: Text(payee.bank),
       ),
     );
   }
@@ -529,7 +526,7 @@ class _SubmitButton extends _Scan2PayWrapper with _Providers {
         return;
       }
 
-      final account = payee.account ?? payee.merchantName ?? '';
+      final account = payee.account ?? payee.merchantName;
       final symbol = billCoin.currencyCode;
       final remark = ref.read(remarkProvider);
       final billAmount = cals
