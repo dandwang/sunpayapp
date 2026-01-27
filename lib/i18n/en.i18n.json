@@ -576,6 +576,7 @@
   "life": {
     "electricity": "Electricity bill",
     "mobile": "Phone bill",
+    "payment": "Utility payment",
     "self": "Life",
     "service": "Local services",
     "title": "Local life",

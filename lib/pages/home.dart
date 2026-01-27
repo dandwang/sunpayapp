@@ -24,17 +24,16 @@ import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/local_auth.dart';
-import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
 import '../widgets/text.dart';
 import 'customer_service.dart';
-import 'kyc.dart';
 import 'pin_code_verify.dart';
 
 String? _checkedLatestAppVersion;
+final _bannerListProvider = apiGetAdvertisementListProvider(type: 2);
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -87,7 +86,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               ..read(meProvider.notifier).reload()
               ..invalidate(apiGetAssetsInfoProvider)
               ..invalidate(apiGetPermissionsProvider)
-              ..invalidate(apiGetHomeAdvertisementsProvider);
+              ..invalidate(_bannerListProvider);
           },
           child: ListView(
             shrinkWrap: true,
@@ -432,19 +431,34 @@ class _MainButtons extends ConsumerWidget {
         context.pushNamed(AppRoute.thunesEntry.name);
       },
     );
-    final rechargeButton = _GridButton(
-      label: context.t.costOfLiving.self,
-      assetName: 'home_recharge',
+    final scanCodeButton = _GridButton(
+      label: context.t.common.scan,
+      assetName: 'home_scan_code',
       onPressed: () async {
-        if (me == null) {
-          showToast(context.t.error.common.network);
+        // if (me == null) {
+        //   showToast(context.t.error.common.network);
+        //   return;
+        // }
+        // if (!me.isKYCed) {
+        //   showKycAuth(context);
+        //   return;
+        // }
+        // context.pushNamed(AppRoute.costOfLiving.name);
+        final isReady = checkIfUserPermissionReady(me, permissions);
+        if (!isReady) return;
+        if (!me!.isKYCed) {
+          showGoKycDialog(context);
           return;
         }
-        if (!me.isKYCed) {
-          showKycAuth(context);
+        if (!permissions!.bakongEgress) {
+          showAppDialog(
+            context: context,
+            titleText: t.common.tips,
+            contentText: t.finance.unavailableFunction,
+          );
           return;
         }
-        context.pushNamed(AppRoute.costOfLiving.name);
+        context.goNamed(AppRoute.scan.name);
       },
     );
     final billButton = _GridButton(
@@ -478,7 +492,7 @@ class _MainButtons extends ConsumerWidget {
         ),
         Row(
           children: [
-            Expanded(child: rechargeButton),
+            Expanded(child: scanCodeButton),
             verticalLine,
             Expanded(child: billButton),
             verticalLine,
@@ -536,7 +550,7 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
 
   @override
   Widget build(BuildContext context) {
-    final ads = ref.watch(apiGetHomeAdvertisementsProvider).value;
+    final ads = ref.watch(_bannerListProvider).value;
     final interval = ref.watch(apiGetHomeAdvertisementIntervalProvider).value;
     return ads?.isNotEmpty ?? false
         ? _banners(ads!, interval)

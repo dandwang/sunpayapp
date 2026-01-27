@@ -1,15 +1,21 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/advertisement.dart';
+import '../models/web.dart';
 import '../providers/apis.dart';
 import '../providers/cost_of_living.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
+import '../widgets/images.dart';
 
 class LifePage extends ConsumerWidget {
   const LifePage({super.key});
@@ -35,18 +41,23 @@ class LifePage extends ConsumerWidget {
         ),
         body: SafeArea(
           child: ListView(
+            // padding: const EdgeInsets.symmetric(horizontal: 16),
             children: [
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: _CarouselBanners(),
+              ),
               ListTile(
                 horizontalTitleGap: 0,
                 leading: Image.asset('assets/life_payment.png'),
-                title: Text(t.life.title),
+                title: Text(t.life.payment),
               ),
               _EquantListView(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: 4,
                 totalLength: MediaQuery.of(context).size.width,
                 separatorLength: 2,
-                itemBuilder: (_, i) => _LifeButton(i),
+                itemBuilder: (_, i) => _PaymentButton(i),
                 separatorBuilder: (_, i) => Container(
                   color: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 12),
@@ -84,6 +95,90 @@ class LifePage extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _CarouselBanners extends ConsumerStatefulWidget {
+  const _CarouselBanners();
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _CarouselBannersState();
+}
+
+class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
+  var activeIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final ads = ref.watch(apiGetAdvertisementListProvider(type: 3)).value;
+    // final interval = ref.watch(apiGetHomeAdvertisementIntervalProvider).value;
+    return ads?.isNotEmpty ?? false
+        ? _banners(ads!, const Duration(seconds: 3))
+        : const SizedBox.shrink();
+  }
+
+  Widget _banners(List<Advertisement> ads, Duration? interval) {
+    final scrollable = ads.length > 1;
+    final carousel = Container(
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(14)),
+      clipBehavior: Clip.hardEdge,
+      child: CarouselSlider(
+        options: CarouselOptions(
+          height: 128,
+          viewportFraction: 1,
+          enableInfiniteScroll: scrollable,
+          autoPlay: scrollable,
+          autoPlayInterval: interval ?? const Duration(seconds: 2),
+          onPageChanged: (index, _) {
+            setState(() {
+              activeIndex = index;
+            });
+          },
+        ),
+        items: ads.map((ad) => _advertisement(ad)).toList(),
+      ),
+    );
+    final dotIndicator = Positioned(
+      left: 0,
+      right: 0,
+      bottom: 6,
+      child: Center(
+        child: AnimatedSmoothIndicator(
+          activeIndex: activeIndex,
+          count: ads.length,
+          effect: const ExpandingDotsEffect(
+            expansionFactor: 2,
+            dotWidth: 8,
+            dotHeight: 8,
+            activeDotColor: Colors.white,
+          ),
+        ),
+      ),
+    );
+    return scrollable ? Stack(children: [carousel, dotIndicator]) : carousel;
+  }
+
+  Widget _advertisement(Advertisement ad) {
+    return InkWell(
+      onTap: () async {
+        final jumpUriString = ad.jumpUrl;
+        final html = ad.content;
+        if (jumpUriString != null && jumpUriString.isNotEmpty) {
+          final uri = Uri.parse(jumpUriString);
+          launchUrl(uri);
+        } else if (html != null && html.isNotEmpty) {
+          context.pushNamed(
+            AppRoute.web.name,
+            extra: WebInfo(title: ad.title, html: html),
+          );
+        }
+      },
+      child: SizedBox(
+        width: double.infinity,
+        child: FittedBox(fit: BoxFit.fill, child: UriImage(ad.imageUrl)),
       ),
     );
   }
@@ -142,10 +237,10 @@ class _EquantListView extends StatelessWidget {
   }
 }
 
-class _LifeButton extends ConsumerWidget {
+class _PaymentButton extends ConsumerWidget {
   final int index;
 
-  const _LifeButton(this.index);
+  const _PaymentButton(this.index);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

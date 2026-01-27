@@ -78,6 +78,7 @@ import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
+import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
@@ -331,8 +332,9 @@ class _BottomAppBar extends ConsumerWidget {
     final selected = index == navigationShell.currentIndex;
 
     final hasBadge =
-        barItem.id == 'me' && appUpdateInfo != null && appUpdateInfo.unread;
+        index == 2 && appUpdateInfo != null && appUpdateInfo.unread;
 
+    final me = ref.watch(meProvider).value;
     return Expanded(
       child: ColumnButton(
         icon: hasBadge
@@ -353,15 +355,23 @@ class _BottomAppBar extends ConsumerWidget {
         alignment: Alignment.center,
         onPressed: () {
           navigationShell.goBranch(index);
-          switch (barItem.id) {
-            case 'home':
-              // switch to home page
+          switch (index) {
+            case 0: // switch to home page
               ref.invalidate(apiGetAssetsInfoProvider);
-            case 'me':
-              // switch to me page
+            case 1: // switch to life page
+              if (me == null) {
+                showToast(context.t.error.common.tryLater);
+                return;
+              }
+              if (!me.isKYCed) {
+                showKycAuth(context);
+                return;
+              }
+            case 2: // switch to me page
               ref.read(meProvider.notifier).reload();
             default:
           }
+          navigationShell.goBranch(index);
         },
       ),
     );

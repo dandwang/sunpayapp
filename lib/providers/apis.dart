@@ -147,11 +147,14 @@ Future<AssetsInfo> apiGetAssetsInfo(Ref ref) async {
 }
 
 @riverpod
-Future<List<Advertisement>> apiGetHomeAdvertisements(Ref ref) async {
+Future<List<Advertisement>> apiGetAdvertisementList(
+  Ref ref, {
+  required int type,
+}) async {
   final dio = ref.watch(dioProvider);
   final response = await dio.post(
     '/advertisement/list',
-    data: {'pageIndex': 1, 'pageSize': 20, 'status': 1, 'type': 2},
+    data: {'pageIndex': 1, 'pageSize': 20, 'status': 1, 'type': type},
   );
   final list = response.apiData['rows'] as List;
   return list.map((e) => Advertisement.fromJson(e)).toList();

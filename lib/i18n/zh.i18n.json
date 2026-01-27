@@ -576,6 +576,7 @@
   "life": {
     "electricity": "电费缴纳",
     "mobile": "话费充值",
+    "payment": "生活缴费",
     "self": "生活",
     "service": "本地服务",
     "title": "本地生活",
