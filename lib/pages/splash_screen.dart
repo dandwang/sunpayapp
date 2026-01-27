@@ -17,7 +17,6 @@ class _SplashScreenPageState extends ConsumerState<SplashScreenPage> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 2), () {
-      if (!mounted) return;
       hideOverlay();
     });
   }
