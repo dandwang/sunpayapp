@@ -17,6 +17,7 @@ import 'package:toastification/toastification.dart' show ToastificationWrapper;
 import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
 import 'pages/pattern_lock.dart';
+import 'pages/splash_screen.dart';
 import 'providers/app_info.dart';
 import 'providers/local_auth.dart';
 import 'providers/locale.dart';
@@ -61,6 +62,10 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+
+    Future(() {
+      showOverlay(const SplashScreenPage());
+    });
 
     ref.listenManual(appLockEnabledProvider, (_, asyncValue) async {
       if (asyncValue.isLoading || !asyncValue.hasValue) return;

@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../providers/router.dart';
-import '../utils/routes.dart';
+import '../utils/overlays.dart';
 
 class SplashScreenPage extends ConsumerStatefulWidget {
-  final String rootRoutePath;
 
-  const SplashScreenPage({super.key, required this.rootRoutePath});
+  const SplashScreenPage({super.key});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
@@ -16,17 +13,12 @@ class SplashScreenPage extends ConsumerStatefulWidget {
 }
 
 class _SplashScreenPageState extends ConsumerState<SplashScreenPage> {
-  int keepSeconds = 2;
-
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(seconds: keepSeconds), () {
+    Future.delayed(const Duration(seconds: 2), () {
       if (!mounted) return;
-      final router = ref.read(routerProvider);
-      if (router.state.name == AppRoute.splashScreen.name) {
-        context.go(widget.rootRoutePath);
-      }
+      hideOverlay();
     });
   }
 

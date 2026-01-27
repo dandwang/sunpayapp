@@ -58,7 +58,6 @@ import '../pages/set_pin_code.dart';
 import '../pages/settings.dart';
 import '../pages/signin.dart';
 import '../pages/signup.dart';
-import '../pages/splash_screen.dart';
 import '../pages/thunes_contact_list.dart';
 import '../pages/thunes_entry.dart';
 import '../pages/thunes_input_amount.dart';
@@ -106,21 +105,14 @@ GoRouter router(Ref ref) {
   // NOTE: use ref.read here instead of ref.watch
   // because we need the state only on app launching
   final accessToken = ref.read(accessTokenProvider);
-  final rootRoutePath = accessToken == null
+  final initialLocation = accessToken == null
       ? AppRoute.login.path
       : AppRoute.home.path;
   return GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: AppRoute.splashScreen.path,
+    initialLocation: initialLocation,
     observers: [_RouteObserver(ref)],
     routes: [
-      GoRoute(
-        name: AppRoute.splashScreen.name,
-        path: AppRoute.splashScreen.path,
-        builder: (context, state) {
-          return SplashScreenPage(rootRoutePath: rootRoutePath);
-        },
-      ),
       _signRoute,
       GoRoute(
         name: AppRoute.pinCodeVerify.name,
