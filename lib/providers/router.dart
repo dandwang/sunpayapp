@@ -2,9 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/extensions/bottom_navigation_bar_item.dart';
-import 'package:lanton/providers/app_update.dart';
-import 'package:lanton/pages/embedded_web.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -31,6 +28,7 @@ import '../pages/col_phone_bill.dart';
 import '../pages/col_water_bill.dart';
 import '../pages/contact_us.dart';
 import '../pages/customer_service.dart';
+import '../pages/embedded_web.dart';
 import '../pages/embedded_web_payment.dart';
 import '../pages/embedded_web_waiting_payment.dart';
 import '../pages/exchange.dart';
@@ -73,6 +71,7 @@ import '../pages/verify_password.dart';
 import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
 import '../pages/web_login_auth.dart';
+import '../providers/app_update.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/globals.dart';
@@ -375,7 +374,7 @@ List<BottomNavigationBarItem> _barItems(BuildContext context) => [
     icon: Image.asset('assets/nav_home.png'),
     activeIcon: Image.asset('assets/nav_home_selected.png'),
     label: context.t.home.self,
-  ).withId('home'),
+  ),
   BottomNavigationBarItem(
     icon: Image.asset('assets/nav_life.png'),
     activeIcon: Image.asset('assets/nav_life_selected.png'),
@@ -385,7 +384,7 @@ List<BottomNavigationBarItem> _barItems(BuildContext context) => [
     icon: Image.asset('assets/nav_me.png'),
     activeIcon: Image.asset('assets/nav_me_selected.png'),
     label: context.t.me.self,
-  ).withId('me'),
+  ),
 ];
 
 List<StatefulShellBranch> _branches = [
