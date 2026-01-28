@@ -56,7 +56,7 @@ abstract class _Scan2PayWrapper extends ConsumerWidget {
       != null => config.firstWhere((e) => e.currencyCode == payee.coin!.symbol),
       _ => config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
     };
-    canSwithReceiveCoin = payee.coin == null;
+    canSwithReceiveCoin = payee.coin == null || payee.coin!.symbol == 'KHR';
   }
 
   final Payee payee;
@@ -71,7 +71,7 @@ abstract class _Scan2PayStatefulWrapper extends ConsumerStatefulWidget {
       != null => config.firstWhere((e) => e.currencyCode == payee.coin!.symbol),
       _ => config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
     };
-    canSwithReceiveCoin = payee.coin == null;
+    canSwithReceiveCoin = payee.coin == null || payee.coin!.symbol == 'KHR';
   }
 
   final Payee payee;
