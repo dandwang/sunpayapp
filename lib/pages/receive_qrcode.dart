@@ -29,7 +29,6 @@ import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 import '../providers/transfer.dart';
 
-final _defaultCoin = Coin.khr;
 mixin _Providers {
   SelectedCoinProvider get coinProvider =>
       selectedCoinProvider(SelectedCoinClan.receiveQrcode);
@@ -377,7 +376,7 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
                 context,
                 me: me!,
                 kycData: kycData,
-                symbol: coin?.symbol ?? _defaultCoin.symbol,
+                symbol: coin?.symbol,
                 amount: amount,
                 qrcode: qrcode!,
                 qrcodeInfo: qrcodeInfo!,
@@ -394,7 +393,7 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
                 context,
                 me: me!,
                 kycData: kycData,
-                symbol: coin?.symbol ?? _defaultCoin.symbol,
+                symbol: coin?.symbol,
                 amount: amount,
                 qrcode: qrcode!,
                 qrcodeInfo: qrcodeInfo!,
@@ -423,7 +422,7 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
     BuildContext context, {
     required User me,
     KycData? kycData,
-    required String symbol,
+    String? symbol,
     required String amount,
     required String qrcode,
     required QrcodeInfo qrcodeInfo,
@@ -472,7 +471,7 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
     BuildContext context, {
     required User me,
     KycData? kycData,
-    required String symbol,
+    String? symbol,
     required String amount,
     required String qrcode,
     required QrcodeInfo qrcodeInfo,

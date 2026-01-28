@@ -66,7 +66,7 @@ class AlbumBillDetail extends StatelessWidget {
 class AlbumReceiveQrcode extends StatelessWidget {
   final User me;
   final KycData? kycData;
-  final String symbol;
+  final String? symbol;
   final String amount;
   final String qrcode;
   final QrcodeInfo qrcodeInfo;
@@ -83,6 +83,9 @@ class AlbumReceiveQrcode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final symbolAmountColor = symbol == null && amount.isEmpty
+      ? null
+      : AppColors.greyEE;
     return Stack(
       children: [
         Container(
@@ -143,11 +146,11 @@ class AlbumReceiveQrcode extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppColors.greyEE,
+                    color: symbolAmountColor,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: AppText(
-                    amount.isNotEmpty ? '$amount $symbol' : symbol,
+                    amount.isNotEmpty ? '$amount $symbol' : (symbol ?? ''),
                     size: AppFontSize.large,
                     weight: AppFontWeight.bold,
                   ),
