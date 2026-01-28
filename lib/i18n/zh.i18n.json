@@ -1,12 +1,12 @@
 {
   "app": {
-    "version": "当前版本",
+    "newVersionReleased": "发现新版本 $version",
     "upToDate": "最新",
     "updateAvailable": "可用更新",
-    "newVersionReleased": "发现新版本 $version",
+    "updateLater": "稍后更新",
     "updateNow": "立即更新",
     "updateVersion": "版本更新",
-    "updateLater": "稍后更新"
+    "version": "当前版本"
   },
   "authorization": {
     "agreement": "用户授权协议",
@@ -519,6 +519,39 @@
     "nickName": "帮助",
     "self": "客服中心"
   },
+  "dateTime": {
+    "currentDay": "今日",
+    "currentWeek": "本周",
+    "currentYear": "今年",
+    "custom": "自定义时间",
+    "date": {
+      "end": "结束日期",
+      "filter": "日期筛选",
+      "select": "选择日期",
+      "selectStartFirst": "请先选择起始日期",
+      "start": "开始时间"
+    },
+    "halfYear": "半年",
+    "lastMonth": "上月",
+    "month": "本月",
+    "noFilter": "全部时间",
+    "threeMonth": "近三月",
+    "time": {
+      "end": "结束时间",
+      "filter": "时间筛选",
+      "select": "选择时间",
+      "selectStartFirst": "请先选择起始时间",
+      "start": "起始时间"
+    },
+    "timeAgo": {
+      "days": "$days 天前",
+      "hours": "$hours 小时前",
+      "minutes": "$minutes 分钟前"
+    },
+    "unknown": "未知频次",
+    "week": "一周",
+    "year": "近一年"
+  },
   "error": {
     "common": {
       "dataCanNotBeEmpty": "数据不能为空",
@@ -714,6 +747,10 @@
     "security": "安全",
     "self": "我的",
     "settings": "设置"
+  },
+  "notes": {
+    "system": "系统通知",
+    "transaction": "交易通知"
   },
   "otcOrderDetail": {
     "payee": "付款人信息"

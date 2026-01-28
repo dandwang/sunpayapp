@@ -1,12 +1,12 @@
 {
   "app": {
-    "version": "Current Version",
+    "newVersionReleased": "New version available $version",
     "upToDate": "Up to date",
     "updateAvailable": "Update available",
-    "newVersionReleased": "New version available $version",
+    "updateLater": "Update later",
     "updateNow": "Update Now",
     "updateVersion": "Version update",
-    "updateLater": "Update later"
+    "version": "Current Version"
   },
   "authorization": {
     "agreement": "User Authorization Agreement",
@@ -519,6 +519,39 @@
     "nickName": "Help",
     "self": "Customer Service"
   },
+  "dateTime": {
+    "currentDay": "Today",
+    "currentWeek": "This Week",
+    "currentYear": "This Year",
+    "custom": "Custom Time",
+    "date": {
+      "end": "EndDate",
+      "filter": "Date Filter",
+      "select": "Select Date",
+      "selectStartFirst": "Please select the start date first",
+      "start": "Start Date"
+    },
+    "halfYear": "Half a Year",
+    "lastMonth": "Last Month",
+    "month": "One Month",
+    "noFilter": "All Time",
+    "threeMonth": "3 Months",
+    "time": {
+      "end": "End Time",
+      "filter": "Time Filter",
+      "select": "Select Time",
+      "selectStartFirst": "Please select the start time first",
+      "start": "Start Time"
+    },
+    "timeAgo": {
+      "days": "$days days ago",
+      "hours": "$hours hours ago",
+      "minutes": "$minutes minutes ago"
+    },
+    "unknown": "Unknown Frequency",
+    "week": "One Week",
+    "year": "Past Year"
+  },
   "error": {
     "common": {
       "dataCanNotBeEmpty": "Data Cannot Be Empty",
@@ -714,6 +747,10 @@
     "security": "Security",
     "self": "Me",
     "settings": "Settings"
+  },
+  "notes": {
+    "system": "System Notification",
+    "transaction": "Transaction Notification"
   },
   "otcOrderDetail": {
     "payee": "Payer Information"

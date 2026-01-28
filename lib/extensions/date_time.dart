@@ -32,4 +32,18 @@ extension DateTimeExtension on DateTime {
   String get yyyyMMdd {
     return DateFormat('yyyy-MM-dd').format(toLocal());
   }
+
+  String get timeAgo {
+    final now = DateTime.now();
+    final difference = now.difference(this);
+    final diffInMinutes = difference.inMinutes;
+    if (diffInMinutes < 60) {
+      return t.dateTime.timeAgo.minutes(minutes: diffInMinutes);
+    }
+    final diffInHours = difference.inHours;
+    if (diffInHours < 24) {
+      return t.dateTime.timeAgo.hours(hours: diffInHours);
+    }
+    return t.dateTime.timeAgo.days(days: difference.inDays);
+  }
 }

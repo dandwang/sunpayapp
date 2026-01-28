@@ -94,6 +94,8 @@ dependencies:
   pub_semver: ^2.2.0
   geolocator: ^14.0.2
   android_id: ^0.5.1
+  marquee: ^2.3.0
+  flutter_html: ^3.0.0
 
 dev_dependencies:
   flutter_test:

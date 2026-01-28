@@ -1,12 +1,12 @@
 {
   "app": {
-    "version": "វឺហ្សិនបច្ចុប្បន្ន",
+    "newVersionReleased": "កំណែថ្មី $version",
     "upToDate": "ទាន់សម័យ",
     "updateAvailable": "ការអាប់ដេតមាន",
-    "newVersionReleased": "កំណែថ្មី $version",
+    "updateLater": "ធ្វើបច្ចុប្បន្នភាពនៅពេលក្រោយ",
     "updateNow": "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ",
     "updateVersion": "កំណែអាប់ដេត",
-    "updateLater": "ធ្វើបច្ចុប្បន្នភាពនៅពេលក្រោយ"
+    "version": "វឺហ្សិនបច្ចុប្បន្ន"
   },
   "authorization": {
     "agreement": "កិច្ចព្រមព្រៀងះអនុញ្ញាត",
@@ -519,6 +519,39 @@
     "nickName": "ជំនួយ",
     "self": "ផ្នែកសេវាកម្មអតិថិជន"
   },
+  "dateTime": {
+    "currentDay": "ថ្ងៃនេះ",
+    "currentWeek": "សប្តាហ៍នេះ",
+    "currentYear": "ឆ្នាំនេះ",
+    "custom": "កំណត់ពេលវេលាដោយខ្លួនឯង",
+    "date": {
+      "end": "ថ្ងៃបញ្ចប់",
+      "filter": "ជ្រើសរើសកាលបរិច្ឆេត",
+      "select": "ជ្រើសរើសកាលបរិច្ឆេត",
+      "selectStartFirst": "សូមជ្រើសរើសកាលបរិច្ឆេទចាប់ផ្តើមជាមុនសិន",
+      "start": "ថ្ងៃចាប់ផ្តើម"
+    },
+    "halfYear": "កន្លះឆ្នាំ",
+    "lastMonth": "ខែមុន",
+    "month": "មួយខែ",
+    "noFilter": "ពេលវេលាទាំងអស់",
+    "threeMonth": "បីខែ",
+    "time": {
+      "end": "ថ្ងៃបញ្ចប់",
+      "filter": "ជ្រើសរើសពេលវេលា",
+      "select": "ជ្រើសរើសពេលវេលា",
+      "selectStartFirst": "សូមជ្រើសរើសពេលចាប់ផ្តើមជាមុនសិន",
+      "start": "ពេលវេលាចាប់ផ្តើម"
+    },
+    "timeAgo": {
+      "days": "$days ថ្ងៃមុន",
+      "hours": "$hours ម៉ោងមុន",
+      "minutes": "$minutes នាទីមុន"
+    },
+    "unknown": "រយៈពេលមិនត្រឹមត្រូវ",
+    "week": "មួយសប្តាហ៍",
+    "year": "១ ឆ្នាំកន្លងមក"
+  },
   "error": {
     "common": {
       "dataCanNotBeEmpty": "ទិន្នន័យមិនអាចទទេរ",
@@ -714,6 +747,10 @@
     "security": "សុវត្ថិភាព",
     "self": "អំពីខ្ញុំ",
     "settings": "កំណត់"
+  },
+  "notes": {
+    "system": "ការជូនដំណឹងប្រព័ន្ធ",
+    "transaction": "សេចក្តីជូនដំណឹងអំពីប្រតិបត្តិការ"
   },
   "otcOrderDetail": {
     "payee": "ព័ត៌មានអ្នកបង់ប្រាក់"
