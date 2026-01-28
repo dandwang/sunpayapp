@@ -605,14 +605,16 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
       _ => const SizedBox(height: 20),
     };
 
-    final onAction = switch (amountLimits.unwrapPrevious().value) {
-      null => null,
-      _ => this.onAction,
-    };
-
     return ValueListenableBuilder(
       valueListenable: _inputNumberNotifier,
       builder: (context, inputText, _) {
+        void Function()? actionCallback = onAction;
+        if (amountLimits.unwrapPrevious().value == null) {
+          actionCallback = null;
+        }
+        if (inputText.isEmpty || Decimal.tryParse(inputText) == Decimal.zero) {
+          actionCallback = null;
+        }
         return Column(
           spacing: 10,
           mainAxisSize: MainAxisSize.min,
@@ -649,11 +651,7 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
             amountLimitView,
             SizedBox(
               width: double.infinity,
-              child: ActionButton(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                text: t.common.ok,
-                onPressed: onAction,
-              ),
+              child: ActionButton(text: t.common.ok, onPressed: actionCallback),
             ),
             const SheetBottom(),
           ],
