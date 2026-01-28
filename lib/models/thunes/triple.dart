@@ -43,7 +43,25 @@ abstract class ThunesCredit with _$ThunesCredit {
       _$ThunesCreditFromJson(json);
 
   String? get recipient =>
-      cardNumber ?? bankAccountNumber ?? accountNumber ?? msisdn ?? email;
+      cardNumber ??
+      bankAccountNumber ??
+      accountNumber ??
+      msisdn ??
+      email ??
+      iban ??
+      clabe ??
+      cbu ??
+      cbuAlias ??
+      swiftBicCode ??
+      bikCode ??
+      ifsCode ??
+      sortCode ??
+      abaRoutingNumber ??
+      bsbNumber ??
+      branchNumber ??
+      routingCode ??
+      entityTtId ??
+      accountType;
   String? get desensitizedRecipient =>
       cardNumber?.desensitizedThunesCreditCardNumber ??
       bankAccountNumber?.desensitizedThunesBankAccountNumber ??
