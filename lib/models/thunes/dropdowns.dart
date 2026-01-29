@@ -157,5 +157,5 @@ enum ThunesDropdownSourceOfFunds implements ThunesDropdown {
   String get value => underlyingValue;
 
   @override
-  String get label => t['thunes.gender.$underlyingValue'] ?? underlyingValue;
+  String get label => t['thunes.sourceOfFunds.$underlyingValue'] ?? underlyingValue;
 }

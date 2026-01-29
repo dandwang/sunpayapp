@@ -309,7 +309,11 @@ class ThunesUtils extends _$ThunesUtils {
     ThunesKey.countryIsoCode ||
     ThunesKey.idCountryIsoCode ||
     ThunesKey.countryOfBirthIsoCode ||
-    ThunesKey.nationalityCountryIsoCode => _readSelectedValue(field),
+    ThunesKey.nationalityCountryIsoCode ||
+    ThunesKey.beneficiaryRelationship ||
+    ThunesKey.sourceOfFunds ||
+    ThunesKey.accountType ||
+    ThunesKey.gender => _readSelectedValue(field),
     _ => _readInputTextValue(field),
   };
 
@@ -326,6 +330,10 @@ class ThunesUtils extends _$ThunesUtils {
       case ThunesKey.idCountryIsoCode:
       case ThunesKey.countryOfBirthIsoCode:
       case ThunesKey.nationalityCountryIsoCode:
+      case ThunesKey.beneficiaryRelationship:
+      case ThunesKey.sourceOfFunds:
+      case ThunesKey.accountType:
+      case ThunesKey.gender:
         _setSelectedValue(field, value);
       default:
         _setInputTextValue(field, value);
