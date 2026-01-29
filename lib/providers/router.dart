@@ -13,6 +13,9 @@ import '../models/payment.dart';
 import '../models/thunes/client.dart';
 import '../models/transfer.dart';
 import '../models/web.dart';
+import '../modules/internal_message/models.dart';
+import '../modules/internal_message/pages/note_detail.dart';
+import '../modules/internal_message/pages/notes.dart';
 import '../pages/asset_list.dart';
 import '../pages/authorization.dart';
 import '../pages/batch_transfer.dart';
@@ -629,6 +632,21 @@ List<StatefulShellBranch> _branches = [
                     ),
                   );
                 },
+              ),
+            ],
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.notes.name,
+            path: AppRoute.notes.path,
+            builder: (context, state) => const NotesPage(),
+            routes: [
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                name: AppRoute.noteDetail.name,
+                path: AppRoute.noteDetail.path,
+                builder: (context, state) =>
+                    NoteDetailPage(state.extra as Note),
               ),
             ],
           ),

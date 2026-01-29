@@ -17,6 +17,7 @@ import '../models/advertisement.dart';
 import '../models/assets.dart';
 import '../models/user.dart';
 import '../models/web.dart';
+import '../modules/internal_message/widgets.dart';
 import '../providers/apis.dart';
 import '../providers/local_auth.dart';
 import '../providers/me.dart';
@@ -76,8 +77,6 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // WORKROUND: need an AppBar to set the status bar style when poped from other styled page
-      appBar: AppBar(toolbarHeight: 0),
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColors.primary,
@@ -93,6 +92,9 @@ class _HomePageState extends ConsumerState<HomePage> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             children: [
               const _Logo(),
+              const SizedBox(height: 4),
+              const CarouselNotes(),
+              const SizedBox(height: 16),
               const _AssetWithBakongQrCode(),
               const _MainButtons(),
               const SizedBox(height: 4),
@@ -111,15 +113,12 @@ class _Logo extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16),
       alignment: Alignment.centerLeft,
       child: Row(
         children: [
           Image.asset('assets/home_logo.png'),
-          // IconButton(
-          //   onPressed: () {},
-          //   icon: Image.asset('assets/notification.png'),
-          // ),
+          const Spacer(),
+          const NoteIconButton(),
         ],
       ),
     );

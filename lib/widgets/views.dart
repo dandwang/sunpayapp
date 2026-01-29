@@ -1,7 +1,10 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loadmore_listview/loadmore_listview.dart';
 
@@ -10,6 +13,7 @@ import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/bill.dart';
 import '../models/paginations.dart';
+import '../models/web.dart';
 import '../providers/paginations.dart';
 import '../utils/colors.dart';
 import 'tiles.dart';
@@ -386,6 +390,38 @@ class PaginationView<Model, Item> extends StatelessWidget {
       onLoadMore: onLoadMore,
       onRefresh: onRefresh,
       refreshBackgroundColor: AppColors.primary,
+    );
+  }
+}
+
+class WebView extends StatefulWidget {
+  final WebInfo webInfo;
+
+  const WebView(this.webInfo, {super.key});
+
+  @override
+  State<WebView> createState() => _WebViewState();
+}
+
+class _WebViewState extends State<WebView> {
+  // var _contentHeight = 200.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final url = widget.webInfo.url;
+    final html = widget.webInfo.html;
+    return InAppWebView(
+      gestureRecognizers: {
+        Factory<OneSequenceGestureRecognizer>(
+          () => EagerGestureRecognizer(),
+        ),
+      }.toSet(),
+      initialSettings: InAppWebViewSettings(
+        javaScriptEnabled: true,
+        transparentBackground: true,
+      ),
+      initialUrlRequest: url != null ? URLRequest(url: WebUri(url)) : null,
+      initialData: html != null ? InAppWebViewInitialData(data: html) : null,
     );
   }
 }

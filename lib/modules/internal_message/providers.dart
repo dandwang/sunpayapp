@@ -66,3 +66,33 @@ class NoteTransactionPagination extends _$NoteTransactionPagination {
     });
   }
 }
+
+@riverpod
+class NoteSystemPagination extends _$NoteSystemPagination {
+  final _type = NoteType.SYSTEM_NOTIFICATION;
+
+  @override
+  Future<LimitedPagination<Note>> build() async {
+    final pagination = await ref.read(
+      apiNoteGetPaginationProvider(type: _type, limit: _limit).future,
+    );
+    ref
+        .read(noteSystemFirstIdProvider.notifier)
+        .set(pagination.items.firstOrNull?.id);
+    return pagination;
+  }
+
+  Future<void> loadMore() async {
+    await delayThrowingException(() async {
+      final lastPagination = state.requireValue;
+      final pagination = await ref.read(
+        apiNoteGetPaginationProvider(
+          type: _type,
+          lastId: lastPagination.items.lastOrNull?.id,
+          limit: _limit,
+        ).future,
+      );
+      state = AsyncData(pagination.mergeLastItems(lastPagination.items));
+    });
+  }
+}

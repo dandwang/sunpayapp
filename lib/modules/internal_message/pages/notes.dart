@@ -5,7 +5,6 @@ import 'package:loadmore_listview/loadmore_listview.dart';
 import '../../../extensions/object.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../models/paginations.dart';
-import '../../../providers/me.dart';
 import '../../../utils/colors.dart';
 import '../../../widgets/tiles.dart';
 import '../../../widgets/views.dart';
@@ -13,17 +12,6 @@ import '../apis.dart';
 import '../models.dart';
 import '../providers.dart';
 import '../widgets.dart';
-
-// import '../extensions/object.dart';
-// import '../i18n/strings.g.dart';
-// import '../models/notes.dart';
-// import '../models/pagination.dart';
-// import '../providers/apis.dart';
-// import '../providers/notes.dart';
-// import '../providers/paginations.dart';
-// import '../utils/colors.dart';
-// import '../widgets/tiles.dart';
-// import '../widgets/views.dart';
 
 const _textColor = Color(0xFF111111);
 
@@ -139,8 +127,6 @@ class _NotesPageState extends ConsumerState<NotesPage> {
 }
 
 class _TransactionNoteListView extends ConsumerWidget {
-  final _paginationProvider = noteTransactionPaginationProvider;
-
   const _TransactionNoteListView();
 
   @override
@@ -177,11 +163,12 @@ class _TransactionNoteListView extends ConsumerWidget {
       onRefresh: () => ref.refresh(_paginationProvider.future),
     );
   }
+
+  NoteTransactionPaginationProvider get _paginationProvider =>
+      noteTransactionPaginationProvider;
 }
 
 class _SystemNoteListView extends ConsumerWidget {
-  final _paginationProvider = noteSystemPaginationProvider;
-
   const _SystemNoteListView();
 
   @override
@@ -218,6 +205,9 @@ class _SystemNoteListView extends ConsumerWidget {
       onRefresh: () => ref.refresh(_paginationProvider.future),
     );
   }
+
+  NoteSystemPaginationProvider get _paginationProvider =>
+      noteSystemPaginationProvider;
 }
 
 extension on WidgetRef {
@@ -243,6 +233,6 @@ extension on WidgetRef {
         ).future,
       );
     }
-    ref.invalidate(unreadNoteListProvider);
+    invalidate(unreadNoteListProvider);
   }
 }

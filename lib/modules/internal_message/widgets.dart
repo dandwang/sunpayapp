@@ -34,10 +34,9 @@ class _CarouselNotesState extends ConsumerState<CarouselNotes> {
 
   Widget _notes(List<Note> notes) {
     final carousel = Container(
-      margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.greyEE,
         borderRadius: BorderRadius.circular(14),
       ),
       clipBehavior: Clip.hardEdge,
@@ -139,7 +138,10 @@ class TransactionNoteTile extends ConsumerWidget {
                   child: Align(
                     alignment: Alignment.topLeft,
                     child: note.unread
-                        ? const CircleAvatar(radius: 3, backgroundColor: Colors.red)
+                        ? const CircleAvatar(
+                            radius: 3,
+                            backgroundColor: Colors.red,
+                          )
                         : null,
                   ),
                 ),
@@ -159,7 +161,10 @@ class TransactionNoteTile extends ConsumerWidget {
                 ),
                 const SizedBox(width: 4),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: note.transactionBackgroundColor,
                     borderRadius: BorderRadius.circular(4),
@@ -229,7 +234,10 @@ class SystemNoteTile extends ConsumerWidget {
                   child: Align(
                     alignment: Alignment.topLeft,
                     child: note.unread
-                        ? const CircleAvatar(radius: 3, backgroundColor: Colors.red)
+                        ? const CircleAvatar(
+                            radius: 3,
+                            backgroundColor: Colors.red,
+                          )
                         : null,
                   ),
                 ),
@@ -257,7 +265,10 @@ class SystemNoteTile extends ConsumerWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const Icon(Icons.keyboard_arrow_right, color: AppColors.grey77),
+                  const Icon(
+                    Icons.keyboard_arrow_right,
+                    color: AppColors.grey77,
+                  ),
                 ],
               ],
             ),
@@ -292,3 +303,33 @@ class SystemNoteTile extends ConsumerWidget {
   }
 }
 
+class NoteIconButton extends ConsumerWidget {
+  const NoteIconButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notes = ref.watch(unreadNoteListProvider).value;
+    final hasUnreadNotes = notes != null && notes.isNotEmpty;
+    final child = Image.asset('assets/home_bell.png');
+
+    return IconButton(
+      onPressed: () async {
+        context.goNamed(AppRoute.notes.name);
+      },
+      // icon: Stack(
+      //   children: [
+      //     Image.asset('assets/home_bell.png'),
+      //     if (hasUnreadNotes)
+      //       const Positioned(
+      //         top: 0,
+      //         right: 0,
+      //         child: CircleAvatar(radius: 3, backgroundColor: Colors.red),
+      //       ),
+      //   ],
+      // ),
+      icon: hasUnreadNotes
+          ? Badge(backgroundColor: AppColors.red, child: child)
+          : child,
+    );
+  }
+}
