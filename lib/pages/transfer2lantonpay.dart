@@ -80,7 +80,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
   Future<void> onSubmitted(WidgetRef ref) async {
     try {
       final coin = ref
-          .read(selectedCoinProvider('TRANSFER'))
+          .read(selectedCoinProvider('TRANSFER', initCoin))
           .value!
           .currencyCode;
       final amount = ref.read(amountProvider(initAmount))!;
