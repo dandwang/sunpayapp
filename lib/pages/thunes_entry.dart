@@ -634,16 +634,12 @@ class _ThunesField extends ConsumerWidget {
     ThunesKey.lastname ||
     ThunesKey.firstname ||
     ThunesKey.middlename ||
-    ThunesKey.lastname2 => _TextInput(
-      field: field,
-      validator: englishLettersValidator,
-      desensitizer: (text) => text?.desensitizedThunesPersonName,
-    ),
+    ThunesKey.lastname2 ||
     ThunesKey.nativename => _TextInput(
       field: field,
       desensitizer: (text) => text?.desensitizedThunesPersonName,
     ),
-    _ => _TextInput(field: field, validator: englishValidator),
+    _ => _TextInput(field: field),
   };
 }
 
