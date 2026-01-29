@@ -596,7 +596,7 @@ class _Summary extends ConsumerStatefulWidget {
 }
 
 class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
-  late var coinProvider = selectedCoinProvider(widget.mode.bizType);
+  late var coinProvider = selectedCoinProvider(widget.mode.bizType, widget.initCoin);
 
   @override
   initState() {
