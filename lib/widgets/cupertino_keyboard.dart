@@ -9,9 +9,11 @@ import '../utils/colors.dart';
 class CupertinoNumberKeyboard extends StatelessWidget {
   const CupertinoNumberKeyboard({
     super.key,
+    this.random = false,
     required this.onInput,
     required this.onBackspace
   });
+  final bool random;
   final ValueChanged<String> onInput;
   final VoidCallback onBackspace;
 
@@ -20,6 +22,21 @@ class CupertinoNumberKeyboard extends StatelessWidget {
     final itemWidth = (MediaQuery.of(context).size.width - 24) / 3;
     final itemHeight = 46.0;
     final size = Size(itemWidth, itemHeight);
+    final items = [
+      _KeyButton(size: size, label: '1', onPressed: () => onInput('1')),
+      _KeyButton(size: size, label: '2', onPressed: () => onInput('2')),
+      _KeyButton(size: size, label: '3', onPressed: () => onInput('3')),
+      _KeyButton(size: size, label: '4', onPressed: () => onInput('4')),
+      _KeyButton(size: size, label: '5', onPressed: () => onInput('5')),
+      _KeyButton(size: size, label: '6', onPressed: () => onInput('6')),
+      _KeyButton(size: size, label: '7', onPressed: () => onInput('7')),
+      _KeyButton(size: size, label: '8', onPressed: () => onInput('8')),
+      _KeyButton(size: size, label: '9', onPressed: () => onInput('9')),
+      _KeyButton(size: size, label: '0', onPressed: () => onInput('0')),
+    ];
+    if (random) {
+      items.shuffle();
+    }
 
     return Container(
       height: 260,
@@ -32,17 +49,9 @@ class CupertinoNumberKeyboard extends StatelessWidget {
         spacing: 6,
         runSpacing: 6,
         children: [
-          _KeyButton(size: size, label: '1', onPressed: () => onInput('1'),),
-          _KeyButton(size: size, label: '2', onPressed: () => onInput('2'),),
-          _KeyButton(size: size, label: '3', onPressed: () => onInput('3'),),
-          _KeyButton(size: size, label: '4', onPressed: () => onInput('4'),),
-          _KeyButton(size: size, label: '5', onPressed: () => onInput('5'),),
-          _KeyButton(size: size, label: '6', onPressed: () => onInput('6'),),
-          _KeyButton(size: size, label: '7', onPressed: () => onInput('7'),),
-          _KeyButton(size: size, label: '8', onPressed: () => onInput('8'),),
-          _KeyButton(size: size, label: '9', onPressed: () => onInput('9'),),
+          ...items.sublist(0, 9),
           SizedBox(width: size.width, height: size.height,),
-          _KeyButton(size: size, label: '0', onPressed: () => onInput('0'),),
+          items.last,
           _BackspaceButton(size: size, onPressed: onBackspace,)
         ],
       ),

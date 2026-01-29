@@ -233,6 +233,7 @@ class _Keyboard extends ConsumerWidget with _Providers {
     final isSecondTime = ref.watch(isSecondInputProvider);
     final provider = isSecondTime ? secondInputProvider : firstInputProvider;
     return CupertinoNumberKeyboard(
+      random: true,
       onInput: (char) {
         final text = ref.read(provider);
         if (text.length == 6) {
