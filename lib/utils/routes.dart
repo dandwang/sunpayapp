@@ -65,7 +65,9 @@ enum AppRoute {
   exportBillsHistory,
   notes,
   noteDetail,
-  batchTransfer;
+  batchTransfer,
+  exportBills,
+  exportBillsHistory;
 
   String get path => '/$name';
 }
