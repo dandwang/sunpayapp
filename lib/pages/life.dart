@@ -13,6 +13,7 @@ import '../providers/apis.dart';
 import '../providers/cost_of_living.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
+import '../utils/locations.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/images.dart';
@@ -332,6 +333,7 @@ class _ServiceButton extends ConsumerWidget {
         switch (index) {
           case 0: // WOWNOW
             try {
+              await getCurrentLocation();
               showLoading();
               final url = await ref.read(
                 apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
