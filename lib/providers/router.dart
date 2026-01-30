@@ -33,6 +33,8 @@ import '../pages/embedded_web_payment.dart';
 import '../pages/embedded_web_waiting_payment.dart';
 import '../pages/exchange.dart';
 import '../pages/exchange_confirm.dart';
+import '../pages/export_bills.dart';
+import '../pages/export_bills_history.dart';
 import '../pages/forgot_password.dart';
 import '../pages/home.dart';
 import '../pages/kyc.dart';
@@ -182,6 +184,16 @@ GoRouter router(Ref ref) {
         name: AppRoute.web.name,
         path: AppRoute.web.path,
         builder: (context, state) => WebPage(state.extra as WebInfo),
+      ),
+      GoRoute(
+        name: AppRoute.exportBills.name,
+        path: '/${AppRoute.exportBills.name}',
+        builder: (context, state) => const ExportBillsPage(),
+      ),
+      GoRoute(
+        name: AppRoute.exportBillsHistory.name,
+        path: '/${AppRoute.exportBillsHistory.name}',
+        builder: (context, state) => const ExportBillsHistoryPage(),
       ),
       GoRoute(
         name: AppRoute.coinedBillList.name,

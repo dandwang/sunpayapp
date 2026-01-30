@@ -8,6 +8,8 @@ import 'package:dio/dio.dart';
 import 'package:lanton/models/app_update.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../extensions/date_time2.dart';
+import '../extensions/generics.dart';
 import '../models/advertisement.dart';
 import '../models/apis.dart';
 import '../models/assets.dart';
@@ -15,6 +17,7 @@ import '../models/bill.dart';
 import '../models/coin.dart';
 import '../models/currency.dart';
 import '../models/customer_service.dart';
+import '../models/export_bills.dart';
 import '../models/order.dart';
 import '../models/paginations.dart';
 import '../models/payee.dart';
@@ -23,6 +26,7 @@ import '../models/thunes/client.dart';
 import '../models/user.dart';
 import '../pages/country_picker.dart';
 import '../providers/access_token.dart';
+import 'date_range.dart';
 import 'dio.dart';
 
 part 'apis.g.dart';
@@ -907,6 +911,96 @@ Future<String> apiGetH5Url(Ref ref, H5UrlType type) async {
     data: {'type': type.name},
   );
   return response.apiData;
+}
+
+@riverpod
+/// 导出账单
+Future<void> apiAddExportBillsRecord(
+  Ref ref, {
+  String? currency, // 币种编码
+  required String email, // 邮箱
+  required String exportType, // 导出类型 PDF or EXCEL
+}) {
+  final dio = ref.watch(dioProvider);
+  final dateProvider = dateRangeProvider(DateRangeClan.exportBills);
+  final dateRange = ref.read(dateProvider);
+  final startDate = dateRange.start;
+  final endDate = dateRange.end;
+
+  return dio
+    .post('/mini/bill/addExportRecord', data: {
+      if (currency != null) 'currency': currency,
+      'email': email,
+      'exportType': exportType,
+      if (startDate != null) 'monthStart': startDate.yyyyMMddHHmmss,
+      if (endDate != null) 'monthEnd': endDate.yyyyMMddHHmmss,
+    })
+    .then((response) => response.apiData);
+}
+
+/// 导出账单历史记录
+@riverpod
+class ApiExportBillsList extends _$ApiExportBillsList {
+  bool _isLoading = false;
+
+  @override
+  Future<Pagination<ExportBillsInfo>> build({
+    int pageIndex = 1,
+  }) => _build(
+    pageIndex: pageIndex,
+  );
+
+  Future<Pagination<ExportBillsInfo>> _build({
+    required int pageIndex,
+  }) {
+    _isLoading = true;
+
+    final dio = ref.watch(dioProvider);
+
+    return dio
+      .post(
+        '/mini/bill/exportHistory',
+        data: {
+          'pageIndex': pageIndex,
+          'pageSize': 15,
+        },
+      )
+      .then(
+        (response) => Pagination<ExportBillsInfo>.fromJson(
+          response.apiData,
+          (json) => ExportBillsInfo.fromJson(json as Map<String, dynamic>),
+        ),
+      )
+      .whenComplete(() {
+        _isLoading = false;
+      });
+  }
+
+  Future<void> loadMore({String? categoryCode, DateTime? startTime, DateTime? endTime}) {
+    if (_isLoading || state.isLoading || state.value.isNull) {
+      return Future.value();
+    }
+
+    final Pagination<ExportBillsInfo>(:pageNumber, :items, :totalPages) =
+        state.requireValue;
+    if (pageNumber >= totalPages) {
+      return Future.value();
+    }
+
+    return _build(
+      pageIndex: pageNumber + 1,
+    ).then((result) {
+      state = AsyncValue.data(
+        state.requireValue.copyWith(
+          pageNumber: result.pageNumber,
+          totalPages: result.totalPages,
+          pageSize: result.pageSize,
+          totalItems: result.totalItems,
+          items: [...items, ...result.items],
+        ),
+      );
+    });
+  }
 }
 
 extension on Response {

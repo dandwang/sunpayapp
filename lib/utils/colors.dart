@@ -29,4 +29,5 @@ class AppColors {
   static const error = Color(0xFFB00020);
   static const blue = Color(0xFF005EFF);
   static const green = Color(0xFF2BA588);
+  static const buttonBackground = Color(0xFFF5F7FA);
 }

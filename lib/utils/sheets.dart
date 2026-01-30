@@ -7,18 +7,28 @@ Future<T?> showAppSheet<T>(
   bool isScrollControlled = true,
   bool useRootNavigator = true,
   bool useSafeArea = false,
+  bool hasPadding = false,
+  bool isDismissible = true,
   double maxHeightRatio = 0.9
 }) async {
+  final paddingWidget = hasPadding ? Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: builder(context),
+  ) : builder(context);
+
   return await showModalBottomSheet(
     context: context,
-    builder: builder,
+    isDismissible: isDismissible,
+    builder: useSafeArea ? (context) => SafeArea(
+      child: paddingWidget
+    ) : (context) => paddingWidget,
     isScrollControlled: isScrollControlled,
     useRootNavigator: useRootNavigator,
     useSafeArea: useSafeArea,
     backgroundColor: backgroundColor,
     scrollControlDisabledMaxHeightRatio: maxHeightRatio,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      borderRadius: BorderRadius.vertical(top: .circular(16)),
     ),
   );
 }

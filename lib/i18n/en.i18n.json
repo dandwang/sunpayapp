@@ -326,6 +326,54 @@
       "WATER": "Water Bill - Payment"
     }
   },
+  "refresh": {
+    "cancel": "Continue pulling to refresh",
+    "refresh": "Release to refresh",
+    "refreshed": "Refresh complete",
+    "refreshing": "Refreshing"
+  },
+  "exportBills": {
+    "title": "Export",
+    "alert": {
+      "cancel": "Edit",
+      "email": "Confirm Email Address",
+      "subtitle": "The transaction records of $email contain personal information. To protect your privacy, please confirm whether the email address is correct.",
+      "title": "The file will be sent to"
+    },
+    "coin": "Coin",
+    "confirm": "Confirm and Submit",
+    "export": "Export Bills",
+    "fail": {
+      "title": "Email request failed"
+    },
+    "fileType": "File Type",
+    "form": {
+      "dateTime": "Please enter time",
+      "email": "Please enter email"
+    },
+    "phone": "Phone Number",
+    "rangeDate": "Date Range",
+    "createDate": "Application Time",
+    "exportCode": "Export Code",
+    "exportRecord": "Export Records",
+    "receiveEmail": "Receive Email",
+    "record": "Record",
+    "success": {
+      "dateTime": "Sent Time",
+      "email": "Recipient Email",
+      "subtitle": "The bill file will be sent to your email within 24 hours. Please check it in time.",
+      "title": "Email request submitted"
+    },
+    "userId": "User ID",
+    "status(map)": {
+      "INIT": "Initialized",
+      "UPLOADED": "Pending",
+      "SEND": "Sent",
+      "BUILD_FAIL": "Send Failed",
+      "UPLOAD_FAIL": "Send Failed",
+      "SEND_FAIL": "Send Failed"
+    }
+  },
   "card": {
     "self": "Cards"
   },
@@ -351,6 +399,7 @@
     "ok": "OK",
     "option": "Option",
     "pay": "Pay",
+    "quickSelect": "Quick Select",
     "reject": "Reject",
     "reload": "Reload",
     "remark": "Remark",
@@ -418,6 +467,51 @@
   },
   "countryPick": {
     "select": "Select Area Code"
+  },
+  "coin": {
+    "all": "ALL",
+    "filter": "Currency Filter",
+    "type": {
+      "crypto": "Cryptocurrency",
+      "fiat": "Fiat Currency"
+    }
+  },
+  "dateTime": {
+    "currentDay": "Today",
+    "currentWeek": "This Week",
+    "currentYear": "This Year",
+    "custom": "Custom Time",
+    "date": {
+      "end": "EndDate",
+      "filter": "Date Filter",
+      "select": "Select Date",
+      "selectStartFirst": "Please select the start date first",
+      "start": "Start Date"
+    },
+    "halfYear": "Half a Year",
+    "lastMonth": "Last Month",
+    "month": "One Month",
+    "noFilter": "All Time",
+    "threeMonth": "3 Months",
+    "time": {
+      "end": "End Time",
+      "filter": "Time Filter",
+      "select": "Select Time",
+      "selectStartFirst": "Please select the start time first",
+      "start": "Start Time"
+    },
+    "timeAgo": {
+      "days": "$days days ago",
+      "hours": "$hours hours ago",
+      "minutes": "$minutes minutes ago"
+    },
+    "unknown": "Unknown Frequency",
+    "week": "One Week",
+    "year": "Past Year"
+  },
+  "widgets": {
+    "all": "All",
+    "datePicker": "Time Selection"
   },
   "customerService": {
     "call": "Call Us",

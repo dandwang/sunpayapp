@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lanton/common/widgets/custom_safe_area.dart';
 
 import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
@@ -14,6 +15,7 @@ class ActionButton extends StatelessWidget {
   final EdgeInsets? margin;
   final EdgeInsets? padding;
   final VoidCallback? onPressed;
+  final bool useSafeArea;
   final String text;
 
   const ActionButton({
@@ -21,16 +23,19 @@ class ActionButton extends StatelessWidget {
     this.margin = const EdgeInsets.fromLTRB(16, 0, 16, 16),
     this.padding,
     this.onPressed,
+    this.useSafeArea = false,
     required this.text,
   });
 
   @override
   Widget build(BuildContext context) {
+    final child = FilledButton(onPressed: onPressed, child: Text(text));
+
     return Container(
-      height: 44,
+      // height: 44,
       margin: margin,
       padding: padding,
-      child: FilledButton(onPressed: onPressed, child: Text(text)),
+      child: useSafeArea ? CustomSafeArea(top: false, left: false, right: false, child: child) : child,
     );
   }
 }
