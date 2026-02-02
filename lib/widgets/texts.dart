@@ -17,12 +17,13 @@ class MultilinedText extends StatelessWidget {
     final segments = text.trim().split('\n');
     return segments.length > 1
         ? ListView(
-          shrinkWrap: true,
-          children: [
-            for (final segment in segments)
-              NextLineIndentedText(text: segment.trim(), style: style),
-          ],
-        )
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            children: [
+              for (final segment in segments)
+                NextLineIndentedText(text: segment.trim(), style: style),
+            ],
+          )
         : Text(text, style: style, textAlign: textAlign);
   }
 }
@@ -50,7 +51,9 @@ class NextLineIndentedText extends StatelessWidget {
         children: [
           Text(match[1]!, style: style),
           const SizedBox(width: 4),
-          Expanded(child: Text(match[2]!, style: style, textAlign: textAlign)),
+          Expanded(
+            child: Text(match[2]!, style: style, textAlign: textAlign),
+          ),
         ],
       );
     } else {

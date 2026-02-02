@@ -33,9 +33,8 @@ class SecuritySettingsPage extends ConsumerWidget {
                     onTap: () async {
                       context.pushNamed(
                         AppRoute.verifyPhoneNumber.name,
-                        extra:
-                            VerifyPhoneNumberReason
-                                .changePinCodeVerifyPhoneNumber,
+                        extra: VerifyPhoneNumberReason
+                            .changePinCodeVerifyPhoneNumber,
                       );
                     },
                   ),
@@ -106,14 +105,11 @@ class _ScreenLockState extends ConsumerState<_ScreenLock> {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Text(
-                          t.localAuth.system.description,
-                          style: Theme.of(context).textTheme.bodyMedium!
-                              .copyWith(color: AppColors.greyBB),
-                        ),
-                      ],
+                    Text(
+                      t.localAuth.system.description,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium!.copyWith(color: AppColors.greyBB),
                     ),
                   ],
                 ),
@@ -139,14 +135,11 @@ class _ScreenLockState extends ConsumerState<_ScreenLock> {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Text(
-                          t.localAuth.pattern.description,
-                          style: Theme.of(context).textTheme.bodyMedium!
-                              .copyWith(color: AppColors.greyBB),
-                        ),
-                      ],
+                    Text(
+                      t.localAuth.pattern.description,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium!.copyWith(color: AppColors.greyBB),
                     ),
                   ],
                 ),

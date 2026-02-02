@@ -400,7 +400,7 @@ class ContactUsSheet extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   AppText(t.customerService.call, color: Colors.blue[600]),
-                  child,
+                  Expanded(child: child),
                 ],
               ),
             );

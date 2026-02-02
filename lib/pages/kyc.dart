@@ -354,7 +354,7 @@ class _ComparisonTile extends StatelessWidget {
       ],
     );
     return Container(
-      height: 55,
+      // height: 55,
       padding: const EdgeInsets.only(left: 5),
       child: child,
     );
