@@ -2,10 +2,12 @@ import 'package:lanton/providers/router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../i18n/strings.g.dart';
 import '../models/user.dart';
 import '../utils/logger.dart';
 import 'access_token.dart';
 import 'apis.dart';
+import 'locale.dart';
 
 part 'me.g.dart';
 
@@ -25,7 +27,7 @@ class Me extends _$Me {
       launchUrl(uri);
       pendingDeepLink = null;
     }
-    logger.i('MeProvider end');
+    await _doWithMe(me);
     return me;
   }
 
@@ -38,5 +40,14 @@ class Me extends _$Me {
     final me = await future;
     if (me.kycLevel >= kycLevel) return;
     state = AsyncData(me.copyWith(kycLevel: kycLevel));
+  }
+
+  Future<void> _doWithMe(User me) async {
+    // pass language to server
+    ref.read(
+      apiUpdateLanguageProvider(
+        languageRegionCode: LocaleSettings.currentLocale.languageRegionCode,
+      ),
+    );
   }
 }

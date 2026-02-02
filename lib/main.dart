@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app_lock/flutter_app_lock.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/common/extensions/async_value.dart';
 import 'package:lanton/providers/app_update.dart';
 import 'package:lanton/providers/utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -18,6 +19,7 @@ import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
 import 'pages/pattern_lock.dart';
 import 'pages/splash_screen.dart';
+import 'providers/apis.dart';
 import 'providers/app_info.dart';
 import 'providers/local_auth.dart';
 import 'providers/locale.dart';
@@ -87,7 +89,14 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     });
 
     // keep locale provider alive through the app life
-    ref.listenManual(localeProvider, (_, _) {});
+    ref.listenManual(localeProvider, (_, asyncValue) {
+      if (!asyncValue.ready) return;
+      final languageRegionCode =
+          LocaleSettings.currentLocale.languageRegionCode;
+      ref.read(
+        apiUpdateLanguageProvider(languageRegionCode: languageRegionCode),
+      );
+    });
   }
 
   @override

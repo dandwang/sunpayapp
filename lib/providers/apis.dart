@@ -481,6 +481,15 @@ Future<void> apiSetPassword(Ref ref, String password) async {
   );
 }
 
+@riverpod
+Future<void> apiUpdateLanguage(
+  Ref ref, {
+  required String languageRegionCode,
+}) async {
+  final dio = ref.watch(dioProvider);
+  await dio.post('/user/center/updateLange', data: {'lang': languageRegionCode});
+}
+
 /// 验证PIN码
 @riverpod
 Future<void> apiPinCodeVerify(
