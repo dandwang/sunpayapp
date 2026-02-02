@@ -4,21 +4,21 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:lanton/models/kyc.dart';
 
 import '../common/utils/file.dart';
 import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
 import '../models/coin.dart';
+import '../models/kyc.dart';
 import '../models/qrcode.dart';
 import '../models/user.dart';
 import '../providers/apis.dart';
 import '../providers/coin.dart';
 import '../providers/kyc.dart';
 import '../providers/me.dart';
+import '../providers/transfer.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
@@ -27,7 +27,6 @@ import '../widgets/sheets.dart';
 import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
-import '../providers/transfer.dart';
 
 mixin _Providers {
   SelectedCoinProvider get coinProvider =>
@@ -428,7 +427,6 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
     required QrcodeInfo qrcodeInfo,
   }) async {
     try {
-      // show widget
       final widget = AlbumReceiveQrcode(
         me: me,
         kycData: kycData,
@@ -437,20 +435,7 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
         qrcode: qrcode,
         qrcodeInfo: qrcodeInfo,
       );
-      showOverlay(
-        Container(
-          alignment: Alignment.center,
-          transformAlignment: Alignment.center,
-          transform: Matrix4.identity().scaledByDouble(0.8, 0.8, 1, 1),
-          child: widget,
-        ),
-      );
-      await Future.delayed(overlayAnimationWaitingDuration);
-      await Future.delayed(const Duration(milliseconds: 500));
-      hideOverlay();
-      await Future.delayed(overlayAnimationWaitingDuration);
-      if (!context.mounted) return;
-      // save widget to album
+      // save to album
       showLoading();
       await saveWidgeteToFile(
         context,
@@ -458,7 +443,6 @@ class _DownloadShareButtons extends ConsumerWidget with _Providers {
         'qrcode_download',
         saveToAlbum: true,
       );
-      hideLoading();
       showToast(t.system.savedToAlbum);
     } catch (e) {
       showErrorToast(e);

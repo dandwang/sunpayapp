@@ -1,11 +1,11 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../common/widgets/painters.dart';
 import '../i18n/strings.g.dart';
 import '../models/advertisement.dart';
 import '../models/web.dart';
@@ -25,6 +25,7 @@ class LifePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
       decoration: const BoxDecoration(
+        color: Colors.white,
         image: DecorationImage(
           image: AssetImage('assets/life_background.png'),
           fit: .fill,
@@ -42,7 +43,6 @@ class LifePage extends ConsumerWidget {
         ),
         body: SafeArea(
           child: ListView(
-            // padding: const EdgeInsets.symmetric(horizontal: 16),
             children: [
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),
@@ -53,22 +53,10 @@ class LifePage extends ConsumerWidget {
                 leading: Image.asset('assets/life_payment.png'),
                 title: Text(t.life.payment),
               ),
-              _EquantListView(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
+              _ButtonsRow(
                 itemCount: 4,
-                totalLength: MediaQuery.of(context).size.width,
-                separatorLength: 2,
                 itemBuilder: (_, i) => _PaymentButton(i),
-                separatorBuilder: (_, i) => Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: const DottedLine(
-                    direction: Axis.vertical,
-                    dashLength: 2,
-                    dashColor: AppColors.greyD5,
-                    lineThickness: 1,
-                  ),
-                ),
+                separatorBuilder: (_, i) => const _VDivider(),
               ),
               const SizedBox(height: 20),
               ListTile(
@@ -76,22 +64,10 @@ class LifePage extends ConsumerWidget {
                 leading: Image.asset('assets/life_service.png'),
                 title: Text(t.life.service),
               ),
-              _EquantListView(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
+              _ButtonsRow(
                 itemCount: 4,
-                totalLength: MediaQuery.of(context).size.width,
-                separatorLength: 2,
                 itemBuilder: (_, i) => _ServiceButton(i),
-                separatorBuilder: (_, i) => Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: const DottedLine(
-                    direction: Axis.vertical,
-                    dashLength: 2,
-                    dashColor: AppColors.greyD5,
-                    lineThickness: 1,
-                  ),
-                ),
+                separatorBuilder: (_, i) => const _VDivider(),
               ),
             ],
           ),
@@ -118,7 +94,7 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
     // final interval = ref.watch(apiGetHomeAdvertisementIntervalProvider).value;
     return ads?.isNotEmpty ?? false
         ? _banners(ads!, const Duration(seconds: 3))
-        : const SizedBox.shrink();
+        : Container(height: 128);
   }
 
   Widget _banners(List<Advertisement> ads, Duration? interval) {
@@ -185,35 +161,23 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
   }
 }
 
-class _EquantListView extends StatelessWidget {
-  final EdgeInsets margin;
+class _ButtonsRow extends StatelessWidget {
   final int itemCount;
-  final double separatorLength;
-  final double totalLength;
   final Widget Function(BuildContext, int) itemBuilder;
   final Widget Function(BuildContext, int) separatorBuilder;
 
-  const _EquantListView({
-    this.margin = EdgeInsets.zero,
+  const _ButtonsRow({
     required this.itemCount,
-    required this.totalLength,
-    required this.separatorLength,
     required this.itemBuilder,
     required this.separatorBuilder,
   });
 
   @override
   Widget build(BuildContext context) {
-    final itemLength =
-        (totalLength -
-            margin.left -
-            margin.right -
-            (itemCount - 1) * separatorLength) /
-        itemCount;
     return Container(
-      margin: margin,
-      height: itemLength,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
+        color: Colors.white,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           const BoxShadow(
@@ -223,16 +187,16 @@ class _EquantListView extends StatelessWidget {
           ),
         ],
       ),
-      clipBehavior: .hardEdge,
-      child: ListView.separated(
-        scrollDirection: .horizontal,
-        itemBuilder: (context, i) =>
-            SizedBox(width: itemLength, child: itemBuilder(context, i)),
-        separatorBuilder: (_, i) => SizedBox(
-          width: separatorLength,
-          child: separatorBuilder(context, i),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: .start,
+          children: [
+            for (var i = 0; i < itemCount; ++i) ...[
+              Expanded(child: itemBuilder(context, i)),
+              if (i < itemCount - 1) const _VDivider(),
+            ],
+          ],
         ),
-        itemCount: itemCount,
       ),
     );
   }
@@ -245,7 +209,7 @@ class _PaymentButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (index >= 3) return Container(color: Colors.white);
+    if (index >= 3) return const SizedBox.shrink();
     final iconString = _icon(index);
     final labelString = _label(context, index);
     return InkWell(
@@ -281,13 +245,13 @@ class _PaymentButton extends ConsumerWidget {
         }
       },
       child: Container(
-        color: Colors.white,
+        padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: Column(
           children: [
             const SizedBox(height: 16),
-            Image.asset(iconString),
+            Image.asset(iconString, width: 36, height: 36),
             const SizedBox(height: 4),
-            Text(labelString),
+            Text(labelString, textAlign: .center),
           ],
         ),
       ),
@@ -325,7 +289,7 @@ class _ServiceButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (index >= 1) return Container(color: Colors.white);
+    if (index >= 1) return const SizedBox.shrink();
     final iconString = _icon(index);
     final labelString = _label(context, index);
     return InkWell(
@@ -353,13 +317,13 @@ class _ServiceButton extends ConsumerWidget {
         }
       },
       child: Container(
-        color: Colors.white,
+        padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: Column(
           children: [
             const SizedBox(height: 16),
-            Image.asset(iconString),
+            Image.asset(iconString, width: 36, height: 36),
             const SizedBox(height: 4),
-            Text(labelString),
+            Text(labelString, textAlign: .center),
           ],
         ),
       ),
@@ -375,4 +339,20 @@ class _ServiceButton extends ConsumerWidget {
     0 => 'WOWNOW',
     _ => throw 'Invalid Index',
   };
+}
+
+class _VDivider extends StatelessWidget {
+  const _VDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 2,
+      height: double.infinity,
+      margin: const EdgeInsets.symmetric(vertical: 16),
+      child: const CustomPaint(
+        painter: DashLinePainter(direction: .vertical, color: AppColors.greyD5),
+      ),
+    );
+  }
 }

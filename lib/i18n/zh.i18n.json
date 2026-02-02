@@ -326,56 +326,16 @@
       "WATER": "水费-缴费"
     }
   },
-  "refresh": {
-    "cancel": "继续下拉刷新",
-    "refresh": "松开刷新",
-    "refreshed": "刷新完成",
-    "refreshing": "正在刷新"
-  },
-  "exportBills": {
-    "title": "导出",
-    "alert": {
-      "cancel": "修改",
-      "email": "确认邮箱地址",
-      "subtitle": "$email 交易流水包含个人信息，为保护您的隐私，请确认邮箱是否正确。",
-      "title": "文件即将发送至"
-    },
-    "coin": "币种",
-    "confirm": "确认并提交",
-    "export": "导出账单",
-    "fail": {
-      "title": "邮件发送申请失败"
-    },
-    "fileType": "文件类型",
-    "form": {
-      "dateTime": "请输入时间",
-      "email": "请输入邮箱"
-    },
-    "phone": "手机号",
-    "rangeDate": "起止时间",
-    "createDate": "申请时间",
-    "exportCode": "导出编号",
-    "exportRecord": "导出记录",
-    "receiveEmail": "接收邮箱",
-    "record": "记录",
-    "success": {
-      "dateTime": "发送时间",
-      "email": "收件邮箱",
-      "subtitle": "账单文件将在24小时内发送至邮箱，请及时关注",
-      "title": "邮件发送申请已提交"
-    },
-    "userId": "用户ID",
-    "status(map)": {
-      "INIT": "初始化",
-      "UPLOADED": "待发送",
-      "SEND": "已发送",
-      "BUILD_FAIL": "发送失败",
-      "UPLOAD_FAIL": "发送失败",
-      "SEND_FAIL": "发送失败"
-    }
-  },
   "card": {
     "self": "卡片"
+  },
+  "coin": {
+    "all": "全部币种",
+    "filter": "币种筛选",
+    "type": {
+      "crypto": "加密货币",
+      "fiat": "法币"
+    }
   },
   "common": {
     "agree": "同意",
@@ -384,6 +344,7 @@
     "cancel": "取消",
     "close": "关闭",
     "comingSoon": "即将开放",
+    "completeNow": "立即完善",
     "confirm": "确认",
     "confirmToDelete": "是否确认删除？",
     "contactUs": "联系我们",
@@ -467,51 +428,6 @@
   },
   "countryPick": {
     "select": "选择区号"
-  },
-  "coin": {
-    "all": "全部币种",
-    "filter": "币种筛选",
-    "type": {
-      "crypto": "加密货币",
-      "fiat": "法币"
-    }
-  },
-  "dateTime": {
-    "currentDay": "今日",
-    "currentWeek": "本周",
-    "currentYear": "今年",
-    "custom": "自定义时间",
-    "date": {
-      "end": "结束日期",
-      "filter": "日期筛选",
-      "select": "选择日期",
-      "selectStartFirst": "请先选择起始日期",
-      "start": "开始时间"
-    },
-    "halfYear": "半年",
-    "lastMonth": "上月",
-    "month": "本月",
-    "noFilter": "全部时间",
-    "threeMonth": "近三月",
-    "time": {
-      "end": "结束时间",
-      "filter": "时间筛选",
-      "select": "选择时间",
-      "selectStartFirst": "请先选择起始时间",
-      "start": "起始时间"
-    },
-    "timeAgo": {
-      "days": "$days 天前",
-      "hours": "$hours 小时前",
-      "minutes": "$minutes 分钟前"
-    },
-    "unknown": "未知频次",
-    "week": "一周",
-    "year": "近一年"
-  },
-  "widgets": {
-    "all": "全部",
-    "datePicker": "时间选择"
   },
   "customerService": {
     "call": "电话联系",
@@ -599,6 +515,48 @@
     "toCoin": "购入币种",
     "transactionDate": "交易日期",
     "transferAmount": "支付金额"
+  },
+  "exportBills": {
+    "alert": {
+      "cancel": "修改",
+      "email": "确认邮箱地址",
+      "subtitle": "$email 交易流水包含个人信息，为保护您的隐私，请确认邮箱是否正确。",
+      "title": "文件即将发送至"
+    },
+    "coin": "币种",
+    "confirm": "确认并提交",
+    "createDate": "申请时间",
+    "export": "导出账单",
+    "exportCode": "导出编号",
+    "exportRecord": "导出记录",
+    "fail": {
+      "title": "邮件发送申请失败"
+    },
+    "fileType": "文件类型",
+    "form": {
+      "dateTime": "请输入时间",
+      "email": "请输入邮箱"
+    },
+    "phone": "手机号",
+    "rangeDate": "起止时间",
+    "receiveEmail": "接收邮箱",
+    "record": "记录",
+    "status(map)": {
+      "BUILD_FAIL": "发送失败",
+      "INIT": "初始化",
+      "SEND": "已发送",
+      "SEND_FAIL": "发送失败",
+      "UPLOADED": "待发送",
+      "UPLOAD_FAIL": "发送失败"
+    },
+    "success": {
+      "dateTime": "发送时间",
+      "email": "收件邮箱",
+      "subtitle": "账单文件将在24小时内发送至邮箱，请及时关注",
+      "title": "邮件发送申请已提交"
+    },
+    "title": "导出",
+    "userId": "用户ID"
   },
   "extraTransferType": {
     "bakongIn": "Bakong收款",
@@ -740,6 +698,9 @@
       "self": "生物识别"
     }
   },
+  "location": {
+    "enableSettings": "请先在设置中开启位置服务"
+  },
   "me": {
     "contactUs": "联系我们",
     "kyc": "实名认证",
@@ -817,6 +778,12 @@
     "count": "红包个数",
     "remainAmount": "领取金额",
     "self": "红包"
+  },
+  "refresh": {
+    "cancel": "继续下拉刷新",
+    "refresh": "松开刷新",
+    "refreshed": "刷新完成",
+    "refreshing": "正在刷新"
   },
   "scanQrcode": {
     "cannotRecognize": "无法识别",
@@ -1017,6 +984,14 @@
     "minutes": "$minutes 分",
     "seconds": "$seconds 秒"
   },
+  "tips": {
+    "noFunction": "更多服务，请联系客服咨询",
+    "noKyc": "为保证您的资金安全请先完善KYC认证",
+    "noPassword": "为保证您的资金安全请先设置支付密码",
+    "nonmainDevice": "请使用主设备登陆使用该功能",
+    "recommendedPayment": "推荐使用$appName支付",
+    "setPaymentPasswordSucceed": "设置支付密码成功"
+  },
   "transfer": {
     "account": "账户",
     "addToFavorite": "添加到收藏",
@@ -1124,5 +1099,9 @@
     "desc": "授权登录批量转账后台",
     "reject": "拒绝",
     "self": "登录授权"
+  },
+  "widgets": {
+    "all": "全部",
+    "datePicker": "时间选择"
   }
 }

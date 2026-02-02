@@ -5,6 +5,7 @@ import 'package:loadmore_listview/loadmore_listview.dart';
 import '../../../extensions/object.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../models/paginations.dart';
+import '../../../providers/utils.dart';
 import '../../../utils/colors.dart';
 import '../../../widgets/tiles.dart';
 import '../../../widgets/views.dart';
@@ -106,12 +107,14 @@ class _NotesPageState extends ConsumerState<NotesPage> {
             .read(apiNoteGetCountProvider(type: NoteType.SYSTEM_NOTIFICATION))
             .value ??
         0;
-    ref.markNotesAsRead(
-      transactionFirstId: transactionFirstId,
-      transactionUnreadCount: transactionUnreadCount,
-      systemFirstId: systemFirstId,
-      systemUnreadCount: systemUnreadCount,
-    );
+    ref
+        .read(utilsProvider.notifier)
+        .markNotesAsRead(
+          transactionFirstId: transactionFirstId,
+          transactionUnreadCount: transactionUnreadCount,
+          systemFirstId: systemFirstId,
+          systemUnreadCount: systemUnreadCount,
+        );
   }
 
   Widget _buildTab({required Widget child, required int badgeCount}) {
@@ -210,29 +213,3 @@ class _SystemNoteListView extends ConsumerWidget {
       noteSystemPaginationProvider;
 }
 
-extension on WidgetRef {
-  Future<void> markNotesAsRead({
-    int? transactionFirstId,
-    required int transactionUnreadCount,
-    int? systemFirstId,
-    required int systemUnreadCount,
-  }) async {
-    if (transactionFirstId != null && transactionUnreadCount > 0) {
-      await read(
-        apiNoteMarkBatchAsReadProvider(
-          type: NoteType.TRANSACTION_NOTIFICATION,
-          noteId: transactionFirstId,
-        ).future,
-      );
-    }
-    if (systemFirstId != null && systemUnreadCount > 0) {
-      await read(
-        apiNoteMarkBatchAsReadProvider(
-          type: NoteType.SYSTEM_NOTIFICATION,
-          noteId: systemFirstId,
-        ).future,
-      );
-    }
-    invalidate(unreadNoteListProvider);
-  }
-}

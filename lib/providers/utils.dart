@@ -2,6 +2,9 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
+import '../modules/internal_message/apis.dart';
+import '../modules/internal_message/models.dart';
+import '../modules/internal_message/providers.dart';
 import '../utils/dialogs.dart';
 import '../utils/local_auth.dart';
 import '../utils/routes.dart';
@@ -49,5 +52,30 @@ class Utils extends _$Utils {
     // if (major >= 26) {
     //   controller?.reload();
     // }
+  }
+
+  Future<void> markNotesAsRead({
+    int? transactionFirstId,
+    required int transactionUnreadCount,
+    int? systemFirstId,
+    required int systemUnreadCount,
+  }) async {
+    if (transactionFirstId != null && transactionUnreadCount > 0) {
+      await ref.read(
+        apiNoteMarkBatchAsReadProvider(
+          type: NoteType.TRANSACTION_NOTIFICATION,
+          noteId: transactionFirstId,
+        ).future,
+      );
+    }
+    if (systemFirstId != null && systemUnreadCount > 0) {
+      await ref.read(
+        apiNoteMarkBatchAsReadProvider(
+          type: NoteType.SYSTEM_NOTIFICATION,
+          noteId: systemFirstId,
+        ).future,
+      );
+    }
+    ref.invalidate(unreadNoteListProvider);
   }
 }

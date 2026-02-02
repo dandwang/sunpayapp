@@ -12,9 +12,19 @@ Future<bool> checkKycPermission(
   UserOperation operation,
   Permissions permission,
 ) async {
-  if (me.canOperate(operation, permission)) {
-    return true;
+  if (!me.isKYCed) {
+    final confirmed = await showAppDialog(
+      context: context,
+      titleText: t.common.tips,
+      contentText: t.tips.noKyc,
+      confirmButtonText: t.common.completeNow,
+    );
+    if ((confirmed ?? false) && context.mounted) {
+      showKycAuth(context);
+    }
+    return false;
   }
+  if (me.canOperate(operation, permission)) return true;
   if (me.canOperateIfUpgradingKycLevel(operation, permission)) {
     showKycAuth(context);
   } else {

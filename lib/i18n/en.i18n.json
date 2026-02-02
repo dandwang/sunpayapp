@@ -326,56 +326,16 @@
       "WATER": "Water Bill - Payment"
     }
   },
-  "refresh": {
-    "cancel": "Continue pulling to refresh",
-    "refresh": "Release to refresh",
-    "refreshed": "Refresh complete",
-    "refreshing": "Refreshing"
-  },
-  "exportBills": {
-    "title": "Export",
-    "alert": {
-      "cancel": "Edit",
-      "email": "Confirm Email Address",
-      "subtitle": "The transaction records of $email contain personal information. To protect your privacy, please confirm whether the email address is correct.",
-      "title": "The file will be sent to"
-    },
-    "coin": "Coin",
-    "confirm": "Confirm and Submit",
-    "export": "Export Bills",
-    "fail": {
-      "title": "Email request failed"
-    },
-    "fileType": "File Type",
-    "form": {
-      "dateTime": "Please enter time",
-      "email": "Please enter email"
-    },
-    "phone": "Phone Number",
-    "rangeDate": "Date Range",
-    "createDate": "Application Time",
-    "exportCode": "Export Code",
-    "exportRecord": "Export Records",
-    "receiveEmail": "Receive Email",
-    "record": "Record",
-    "success": {
-      "dateTime": "Sent Time",
-      "email": "Recipient Email",
-      "subtitle": "The bill file will be sent to your email within 24 hours. Please check it in time.",
-      "title": "Email request submitted"
-    },
-    "userId": "User ID",
-    "status(map)": {
-      "INIT": "Initialized",
-      "UPLOADED": "Pending",
-      "SEND": "Sent",
-      "BUILD_FAIL": "Send Failed",
-      "UPLOAD_FAIL": "Send Failed",
-      "SEND_FAIL": "Send Failed"
-    }
-  },
   "card": {
     "self": "Cards"
+  },
+  "coin": {
+    "all": "ALL",
+    "filter": "Currency Filter",
+    "type": {
+      "crypto": "Cryptocurrency",
+      "fiat": "Fiat Currency"
+    }
   },
   "common": {
     "agree": "Agree",
@@ -384,6 +344,7 @@
     "cancel": "Cancel",
     "close": "Close",
     "comingSoon": "Coming Soon",
+    "completeNow": "Complete Now",
     "confirm": "Confirm",
     "confirmToDelete": "Confirm deletion?",
     "contactUs": "Contact Us",
@@ -467,51 +428,6 @@
   },
   "countryPick": {
     "select": "Select Area Code"
-  },
-  "coin": {
-    "all": "ALL",
-    "filter": "Currency Filter",
-    "type": {
-      "crypto": "Cryptocurrency",
-      "fiat": "Fiat Currency"
-    }
-  },
-  "dateTime": {
-    "currentDay": "Today",
-    "currentWeek": "This Week",
-    "currentYear": "This Year",
-    "custom": "Custom Time",
-    "date": {
-      "end": "EndDate",
-      "filter": "Date Filter",
-      "select": "Select Date",
-      "selectStartFirst": "Please select the start date first",
-      "start": "Start Date"
-    },
-    "halfYear": "Half a Year",
-    "lastMonth": "Last Month",
-    "month": "One Month",
-    "noFilter": "All Time",
-    "threeMonth": "3 Months",
-    "time": {
-      "end": "End Time",
-      "filter": "Time Filter",
-      "select": "Select Time",
-      "selectStartFirst": "Please select the start time first",
-      "start": "Start Time"
-    },
-    "timeAgo": {
-      "days": "$days days ago",
-      "hours": "$hours hours ago",
-      "minutes": "$minutes minutes ago"
-    },
-    "unknown": "Unknown Frequency",
-    "week": "One Week",
-    "year": "Past Year"
-  },
-  "widgets": {
-    "all": "All",
-    "datePicker": "Time Selection"
   },
   "customerService": {
     "call": "Call Us",
@@ -599,6 +515,48 @@
     "toCoin": "Purchase Currency",
     "transactionDate": "Transaction Date",
     "transferAmount": "Payment Amount"
+  },
+  "exportBills": {
+    "alert": {
+      "cancel": "Edit",
+      "email": "Confirm Email Address",
+      "subtitle": "The transaction records of $email contain personal information. To protect your privacy, please confirm whether the email address is correct.",
+      "title": "The file will be sent to"
+    },
+    "coin": "Coin",
+    "confirm": "Confirm and Submit",
+    "createDate": "Application Time",
+    "export": "Export Bills",
+    "exportCode": "Export Code",
+    "exportRecord": "Export Records",
+    "fail": {
+      "title": "Email request failed"
+    },
+    "fileType": "File Type",
+    "form": {
+      "dateTime": "Please enter time",
+      "email": "Please enter email"
+    },
+    "phone": "Phone Number",
+    "rangeDate": "Date Range",
+    "receiveEmail": "Receive Email",
+    "record": "Record",
+    "status(map)": {
+      "BUILD_FAIL": "Send Failed",
+      "INIT": "Initialized",
+      "SEND": "Sent",
+      "SEND_FAIL": "Send Failed",
+      "UPLOADED": "Pending",
+      "UPLOAD_FAIL": "Send Failed"
+    },
+    "success": {
+      "dateTime": "Sent Time",
+      "email": "Recipient Email",
+      "subtitle": "The bill file will be sent to your email within 24 hours. Please check it in time.",
+      "title": "Email request submitted"
+    },
+    "title": "Export",
+    "userId": "User ID"
   },
   "extraTransferType": {
     "bakongIn": "Receive via Bakong",
@@ -740,6 +698,9 @@
       "self": "Identity verification login"
     }
   },
+  "location": {
+    "enableSettings": "Please enable location services in settings first."
+  },
   "me": {
     "contactUs": "Contact Us",
     "kyc": "KYC",
@@ -817,6 +778,12 @@
     "count": "Number of Red Packets",
     "remainAmount": "Amount Received",
     "self": "Red Packet"
+  },
+  "refresh": {
+    "cancel": "Continue pulling to refresh",
+    "refresh": "Release to refresh",
+    "refreshed": "Refresh complete",
+    "refreshing": "Refreshing"
   },
   "scanQrcode": {
     "cannotRecognize": "Unrecognized",
@@ -1017,6 +984,14 @@
     "minutes": "$minutes Minutes",
     "seconds": "$seconds Seconds"
   },
+  "tips": {
+    "noFunction": "For more services, please contact customer support.",
+    "noKyc": "To protect your funds, please complete KYC verification first.",
+    "noPassword": "To protect your funds, please set a payment password first.",
+    "nonmainDevice": "Please log in on your primary device to use this feature.",
+    "recommendedPayment": "Payment using $appName is preferred",
+    "setPaymentPasswordSucceed": "Payment Password Set Successfully"
+  },
   "transfer": {
     "account": "Account",
     "addToFavorite": "Add To Favorite",
@@ -1124,5 +1099,9 @@
     "desc": "Authorize login to the batch transfer backend",
     "reject": "Reject",
     "self": "Login"
+  },
+  "widgets": {
+    "all": "All",
+    "datePicker": "Time Selection"
   }
 }

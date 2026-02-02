@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,7 @@ import '../models/web.dart';
 import '../modules/internal_message/models.dart';
 import '../modules/internal_message/pages/note_detail.dart';
 import '../modules/internal_message/pages/notes.dart';
+import '../modules/internal_message/providers.dart';
 import '../pages/asset_list.dart';
 import '../pages/authorization.dart';
 import '../pages/batch_transfer.dart';
@@ -79,9 +81,10 @@ import '../pages/web_login_auth.dart';
 import '../providers/app_update.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
+import '../utils/dialogs.dart';
 import '../utils/globals.dart';
 import '../utils/logger.dart';
-import '../utils/overlays.dart';
+import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
@@ -95,7 +98,7 @@ part 'router.g.dart';
 // const _qrcode = '00020101021229440013testkhqr@lant01099691000720210Lanton Pay520459995303116540430005802KH5911855-12345676010PHNOM PENH62290302PX071919533786964802887699917001317603423809746304B01F';
 // lanton-uat KHQR: TEL: +855 1234567, 0 USD
 // const _qrcode = '00020101021129440013testkhqr@lant01099691000720210Lanton Pay5204599953038405802KH5911855-12345676010PHNOM PENH62290302PX071919533786964802887699917001317604100744706304E7E0';
-// const _qrcode = '';
+const _qrcode = '';
 
 const _shellRouteName = 'shell';
 final _shellNavigatorKey = GlobalKey<StatefulNavigationShellState>();
@@ -212,6 +215,9 @@ GoRouter router(Ref ref) {
             body: navigationShell,
             extendBody: true,
             bottomNavigationBar: _BottomAppBar(navigationShell),
+            floatingActionButton: const _CenterButton(),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerDocked,
           ),
         ),
         branches: _branches,
@@ -267,52 +273,52 @@ Uri? _redirectForDeepLink(Ref ref, Uri deepLink) {
   return fallbackUri;
 }
 
-// class _CenterButton extends ConsumerWidget {
-//   const _CenterButton();
+class _CenterButton extends ConsumerWidget {
+  const _CenterButton();
 
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final me = ref.watch(meProvider).value;
-//     final permissions = ref.watch(apiGetPermissionsProvider).value;
-//     return IconButton(
-//       onPressed: () async {
-//         if (kDebugMode && _qrcode.isNotEmpty) {
-//           _handleQrcode(context, ref, _qrcode);
-//         } else {
-//           final isReady = checkIfUserPermissionReady(me, permissions);
-//           if (!isReady) return;
-//           if (!me!.isKYCed) {
-//             showGoKycDialog(context);
-//             return;
-//           }
-//           if (!permissions!.bakongEgress) {
-//             showAppDialog(
-//               context: context,
-//               titleText: t.common.tips,
-//               contentText: t.finance.unavailableFunction,
-//             );
-//             return;
-//           }
-//           context.goNamed(AppRoute.scan.name);
-//         }
-//       },
-//       icon: Image.asset('assets/nav_scan.png'),
-//     );
-//   }
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).value;
+    final permissions = ref.watch(apiGetPermissionsProvider).value;
+    return IconButton(
+      onPressed: () async {
+        if (kDebugMode && _qrcode.isNotEmpty) {
+          _handleQrcode(context, ref, _qrcode);
+        } else {
+          final isReady = checkIfUserPermissionReady(me, permissions);
+          if (!isReady) return;
+          if (!me!.isKYCed) {
+            showGoKycDialog(context);
+            return;
+          }
+          if (!permissions!.bakongEgress) {
+            showAppDialog(
+              context: context,
+              titleText: t.common.tips,
+              contentText: t.finance.unavailableFunction,
+            );
+            return;
+          }
+          context.goNamed(AppRoute.scan.name);
+        }
+      },
+      icon: Image.asset('assets/nav_scan.png'),
+    );
+  }
 
-//   Future<void> _handleQrcode(
-//     BuildContext context,
-//     WidgetRef ref,
-//     String qrcode,
-//   ) async {
-//     final payee = await ref.read(apiParseQrcodeProvider(qrcode: qrcode).future);
-//     if (!context.mounted) return;
-//     context.pushReplacementNamed(
-//       AppRoute.scanToPay.name,
-//       extra: (qrcode, payee),
-//     );
-//   }
-// }
+  Future<void> _handleQrcode(
+    BuildContext context,
+    WidgetRef ref,
+    String qrcode,
+  ) async {
+    final payee = await ref.read(apiParseQrcodeProvider(qrcode: qrcode).future);
+    if (!context.mounted) return;
+    context.pushReplacementNamed(
+      AppRoute.scanToPay.name,
+      extra: (qrcode, payee),
+    );
+  }
+}
 
 class _BottomAppBar extends ConsumerWidget {
   final StatefulNavigationShell navigationShell;
@@ -328,6 +334,7 @@ class _BottomAppBar extends ConsumerWidget {
       height: 56,
       color: Colors.white,
       padding: EdgeInsets.zero,
+      shape: const CircularNotchedRectangle(),
       child: Row(children: bars),
     );
   }
@@ -336,11 +343,8 @@ class _BottomAppBar extends ConsumerWidget {
     final appUpdateInfo = ref.watch(appUpdateProvider).value;
     final barItem = _barItems(context)[index];
     final selected = index == navigationShell.currentIndex;
-
     final hasBadge =
-        index == 2 && appUpdateInfo != null && appUpdateInfo.unread;
-
-    final me = ref.watch(meProvider).value;
+        index == 1 && appUpdateInfo != null && appUpdateInfo.unread;
     return Expanded(
       child: ColumnButton(
         icon: hasBadge
@@ -363,17 +367,10 @@ class _BottomAppBar extends ConsumerWidget {
           navigationShell.goBranch(index);
           switch (index) {
             case 0: // switch to home page
-              ref.invalidate(apiGetAssetsInfoProvider);
-            case 1: // switch to life page
-              if (me == null) {
-                showToast(context.t.error.common.tryLater);
-                return;
-              }
-              if (!me.isKYCed) {
-                showKycAuth(context);
-                return;
-              }
-            case 2: // switch to me page
+              ref
+                ..invalidate(apiGetAssetsInfoProvider)
+                ..invalidate(unreadNoteListProvider);
+            case 1: // switch to me page
               ref.read(meProvider.notifier).reload();
             default:
           }
@@ -389,11 +386,6 @@ List<BottomNavigationBarItem> _barItems(BuildContext context) => [
     icon: Image.asset('assets/nav_home.png'),
     activeIcon: Image.asset('assets/nav_home_selected.png'),
     label: context.t.home.self,
-  ),
-  BottomNavigationBarItem(
-    icon: Image.asset('assets/nav_life.png'),
-    activeIcon: Image.asset('assets/nav_life_selected.png'),
-    label: context.t.life.self,
   ),
   BottomNavigationBarItem(
     icon: Image.asset('assets/nav_me.png'),
@@ -501,6 +493,7 @@ List<StatefulShellBranch> _branches = [
             },
           ),
           GoRoute(
+            name: AppRoute.payment.name,
             path: AppRoute.payment.path,
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) {
@@ -650,16 +643,12 @@ List<StatefulShellBranch> _branches = [
               ),
             ],
           ),
+          GoRoute(
+            name: AppRoute.life.name,
+            path: AppRoute.life.path,
+            builder: (context, state) => const LifePage(),
+          ),
         ],
-      ),
-    ],
-  ),
-  StatefulShellBranch(
-    routes: [
-      GoRoute(
-        name: AppRoute.life.name,
-        path: AppRoute.life.path,
-        builder: (context, state) => const LifePage(),
       ),
     ],
   ),
@@ -943,8 +932,10 @@ class _RouteObserver extends NavigatorObserver {
     switch (index) {
       case 0:
         // back to home page
-        ref.invalidate(apiGetAssetsInfoProvider);
-      case 2:
+        ref
+          ..invalidate(apiGetAssetsInfoProvider)
+          ..invalidate(unreadNoteListProvider);
+      case 1:
         // back to me page
         ref.read(meProvider.notifier).reload();
       default:

@@ -77,7 +77,7 @@ void showErrorToast(
   final msg = e.errorMessage;
   // do nothing if there is no msg.
   // for example: api returns error code 401
-  if (msg == null) return;
+  if (msg == null || msg.isEmpty) return;
   showToast(msg, context: context, duration: duration);
 }
 

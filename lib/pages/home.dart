@@ -17,6 +17,7 @@ import '../models/advertisement.dart';
 import '../models/assets.dart';
 import '../models/user.dart';
 import '../models/web.dart';
+import '../modules/internal_message/providers.dart';
 import '../modules/internal_message/widgets.dart';
 import '../providers/apis.dart';
 import '../providers/local_auth.dart';
@@ -25,12 +26,14 @@ import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/local_auth.dart';
+import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/images.dart';
 import '../widgets/text.dart';
 import 'customer_service.dart';
+import 'kyc.dart';
 import 'pin_code_verify.dart';
 
 String? _checkedLatestAppVersion;
@@ -85,6 +88,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               ..read(meProvider.notifier).reload()
               ..invalidate(apiGetAssetsInfoProvider)
               ..invalidate(apiGetPermissionsProvider)
+              ..invalidate(unreadNoteListProvider)
               ..invalidate(_bannerListProvider);
           },
           child: ListView(
@@ -431,33 +435,18 @@ class _MainButtons extends ConsumerWidget {
       },
     );
     final scanCodeButton = _GridButton(
-      label: context.t.common.scan,
-      assetName: 'home_scan_code',
+      label: t.life.title,
+      assetName: 'home_life',
       onPressed: () async {
-        // if (me == null) {
-        //   showToast(context.t.error.common.network);
-        //   return;
-        // }
-        // if (!me.isKYCed) {
-        //   showKycAuth(context);
-        //   return;
-        // }
-        // context.pushNamed(AppRoute.costOfLiving.name);
-        final isReady = checkIfUserPermissionReady(me, permissions);
-        if (!isReady) return;
-        if (!me!.isKYCed) {
-          showGoKycDialog(context);
+        if (me == null) {
+          showToast(t.error.common.tryLater);
           return;
         }
-        if (!permissions!.bakongEgress) {
-          showAppDialog(
-            context: context,
-            titleText: t.common.tips,
-            contentText: t.finance.unavailableFunction,
-          );
+        if (!me.isKYCed) {
+          showKycAuth(context);
           return;
         }
-        context.goNamed(AppRoute.scan.name);
+        context.pushNamed(AppRoute.life.name);
       },
     );
     final billButton = _GridButton(
