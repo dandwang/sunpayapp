@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/order.dart';
@@ -158,6 +159,25 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
       onWebViewCreated: (controller) {
         _webViewController = controller;
         injectHandlers();
+      },
+      shouldOverrideUrlLoading: (controller, navigationAction) async {
+        final uri = navigationAction.request.url;
+        // Check if the URL scheme is 'tel', 'mailto', or 'sms'
+        if (uri?.scheme == 'tel' ||
+            uri?.scheme == 'mailto' ||
+            uri?.scheme == 'sms') {
+          // Launch the URL using the native application
+          if (await canLaunchUrlString(uri.toString())) {
+            await launchUrlString(uri.toString());
+            // Cancel the InAppWebView navigation
+            return NavigationActionPolicy.CANCEL;
+          } else {
+            // Handle cases where the link can't be launched (e.g., no phone app on the device)
+            return NavigationActionPolicy.CANCEL;
+          }
+        }
+        // For all other URLs, allow the navigation
+        return NavigationActionPolicy.ALLOW;
       },
       onProgressChanged: (context, progress) {
         onLoading(progress);
