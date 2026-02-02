@@ -34,8 +34,8 @@ mixin TransferMixin {
       transferAmountProvider(value);
   StringValueProvider get amountErrorProvider =>
       stringValueProvider(StringValueClan.transferAmountError);
-  TransferSelectedCoinProvider selectedCoinProvider(String bizType) =>
-      transferSelectedCoinProvider(bizType: bizType);
+  TransferSelectedCoinProvider selectedCoinProvider(String bizType, [String? initCoin]) =>
+      transferSelectedCoinProvider(bizType: bizType, coin: initCoin);
   StringValueProvider get feeProvider =>
       stringValueProvider(StringValueClan.transferFees);
   TextInputProvider get remarkProvider =>
@@ -303,7 +303,7 @@ class _AmountInput extends ConsumerStatefulWidget {
 class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
   Timer? timer;
   late final inputController = TextEditingController(text: widget.initAmount);
-  late final coinProvider = selectedCoinProvider(widget.mode.bizType);
+  late final coinProvider = selectedCoinProvider(widget.mode.bizType, widget.initCoin);
 
   @override
   initState() {
@@ -563,7 +563,7 @@ class _Summary extends ConsumerStatefulWidget {
 }
 
 class _SummaryState extends ConsumerState<_Summary> with TransferMixin {
-  late final coinProvider = selectedCoinProvider(widget.mode.bizType);
+  late final coinProvider = selectedCoinProvider(widget.mode.bizType, widget.initCoin);
 
   void fetchFees() async {
     final amount = ref.read(amountProvider(widget.initAmount));
