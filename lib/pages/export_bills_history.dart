@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../common/widgets/custom_safe_area.dart';
-import '../extensions/date_time.dart';
+import '../extensions/date_time2.dart';
 import '../extensions/object.dart';
 import '../i18n/strings.g.dart';
 import '../models/export_bills.dart';
@@ -131,7 +131,7 @@ class _ExportBillsHistoryState extends ConsumerState<ExportBillsHistoryPage> {
                             mainAxisAlignment: .spaceBetween,
                             children: [
                               Text(t.exportBills.rangeDate, style: labelStyle),
-                              Flexible(child: Text('${item.startTime.yearMonth} - ${item.endTime.yearMonth}', style: valueStyle)),
+                              Flexible(child: Text('${item.startTime.yyyyMMdd2} - ${item.endTime.yyyyMMdd2}', style: valueStyle)),
                             ],
                           ),
                           divider,
