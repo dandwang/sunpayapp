@@ -61,13 +61,11 @@ enum AppRoute {
   embeddedWeb,
   embeddedWebWaitingPayment,
   embeddedWebPayment,
+  batchTransfer,
   exportBills,
   exportBillsHistory,
   notes,
-  noteDetail,
-  batchTransfer,
-  exportBills,
-  exportBillsHistory;
+  noteDetail;
 
   String get path => '/$name';
 }

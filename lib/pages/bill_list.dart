@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
-import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../widgets/views.dart';
 
