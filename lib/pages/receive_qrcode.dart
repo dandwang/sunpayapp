@@ -207,7 +207,7 @@ class _Qrcode extends ConsumerWidget with _Providers {
                 ),
                 Container(
                   width: double.infinity,
-                  margin: const EdgeInsets.all(10),
+                  margin: const EdgeInsets.all(12),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFDF6E9),
@@ -219,7 +219,7 @@ class _Qrcode extends ConsumerWidget with _Providers {
                     textAlign: .center,
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 4),
               ],
             ),
           ),
