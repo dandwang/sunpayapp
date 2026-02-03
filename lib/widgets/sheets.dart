@@ -54,11 +54,14 @@ class SheetTitle extends StatelessWidget {
   final Widget? title;
   final String? titleText;
   final bool showBar;
+  final bool hasClose;
+
   const SheetTitle({
     super.key,
     this.title,
     this.titleText,
     this.showBar = true,
+    this.hasClose = false,
   });
 
   @override
@@ -93,13 +96,7 @@ class SheetTitle extends StatelessWidget {
                 ),
             ],
           ),
-          const IconButton(onPressed: null, icon: SizedBox(width: iconSize)),
-          // IconButton(
-          //   onPressed: () {
-          //     Navigator.of(context).pop();
-          //   },
-          //   icon: const Icon(Icons.close, size: iconSize),
-          // ),
+          IconButton(onPressed: hasClose ? Navigator.of(context).pop : null , icon: hasClose ? const Icon(Icons.close, size: iconSize) : const SizedBox(width: iconSize)),
         ],
       ),
     );

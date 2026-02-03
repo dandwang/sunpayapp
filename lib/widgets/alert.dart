@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../widgets/sheets.dart';
+import '../i18n/strings.g.dart';
 import '../utils/colors.dart';
 
 /// sample alert
@@ -86,7 +86,7 @@ class Alert {
       Color? surfaceTintColor,
       Duration insetAnimationDuration = const Duration(milliseconds: 100),
       Curve insetAnimationCurve = Curves.decelerate,
-      EdgeInsets insetPadding = const .symmetric(horizontal: 15, vertical: 16),
+      EdgeInsets insetPadding = const .symmetric(horizontal: 22, vertical: 20),
       Clip? clipBehavior,
       ShapeBorder shape = const RoundedRectangleBorder(
         borderRadius: .all(.circular(16)),
@@ -113,7 +113,7 @@ class Alert {
         surfaceTintColor: surfaceTintColor,
         insetAnimationDuration: insetAnimationDuration,
         insetAnimationCurve: insetAnimationCurve,
-        insetPadding: insetPadding,
+        // insetPadding: insetPadding,
         clipBehavior: clipBehavior,
         shape: shape,
         alignment: alignment,
@@ -121,54 +121,41 @@ class Alert {
         child: Container(
           padding: insetPadding,
           decoration: BoxDecoration(
-            borderRadius: .circular(16),
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color(0xFFEAF4FF), // 左上淡蓝
-                Color(0xFFFFF4EC), // 右上淡暖
-                Color(0xFFFFFFFF), // 底部白
-              ],
-              stops: [0.0, 0.5, 1.0],
-            ),
+            borderRadius: .circular(12),
+            color: Colors.white,
           ),
           child: Column(
-            spacing: 10,
+            spacing: 22,
             mainAxisSize: .min,
             mainAxisAlignment: .spaceBetween,
             children: [
-              if (title != null) SheetTitle(title: Text(title, textAlign: .center, style: const .new(color: AppColors.text, fontSize: 18, fontWeight: .w500))),
-              if (content != null) Flexible(child: content),
-              Row(
-                spacing: 10,
+              if (title != null) Row(
                 mainAxisAlignment: .spaceBetween,
                 children: [
-                  Expanded(
-                    child: cancel ?? TextButton(
-                      style: TextButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        side: const BorderSide(color: AppColors.greyEE, width: 1),
-                        shape: RoundedRectangleBorder(borderRadius: .circular(12)),
-                      ),
-                      onPressed: () => Navigator.of(context).pop(false), 
-                      child: const Text('取消', style: .new(color: AppColors.text, fontSize: 16)),
-                    ),
-                  ),
-                  Expanded(
-                    child: confrim ?? TextButton(
-                      style: TextButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: .circular(12),
-                        ),
-                      ),
-                      onPressed: () => Navigator.of(context).pop(true), 
-                      child: const Text('确认', style: .new(color: Colors.white, fontSize: 16)),
+                  Text(title, style: const .new(color: AppColors.text3, fontSize: 14, fontWeight: .w700)),
+                  IconButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    icon: const Icon(Icons.close, size: 22),
+                    style: IconButton.styleFrom(
+                      padding: .zero,
+                      minimumSize: .zero,
+                      tapTargetSize: .shrinkWrap,
                     ),
                   ),
                 ],
-              )
+              ),
+              if (content != null) Flexible(child: content),
+              TextButton(
+                style: TextButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  padding: const .symmetric(horizontal: 19, vertical: 4),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: .circular(6),
+                  ),
+                ),
+                onPressed: () => Navigator.of(context).pop(true), 
+                child: Text(t.common.confirm, style: const .new(color: Colors.white, fontSize: 16, fontWeight: .w600)),
+              ),
             ],
           ),
         ),

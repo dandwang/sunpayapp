@@ -1,3 +1,4 @@
+import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -61,7 +62,8 @@ class OrderStatusHeader extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Column(
-      spacing: 7,
+      spacing: 3,
+      mainAxisSize: .min,
       mainAxisAlignment: .center,
       children: [
         Text(title, style: .new(fontSize: 20, color: titleColor, fontWeight: .w600)),
@@ -97,11 +99,13 @@ class OrderStatusFooter extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return ListView(
+      shrinkWrap: true,
       children: [
         for (final (index, item) in items.indexed) Padding(
           padding: const .only(bottom: 15),
           child: Column(
             spacing: 15,
+            mainAxisSize: .min,
             children: [
               Row(
                 spacing: 10,
@@ -216,68 +220,84 @@ class OrderStatusCard extends StatelessWidget {
     subtitle: subtitle,
     subtitleColor: subtitleColor,
   ),
-  footer = OrderStatusFooter(
+  footer = items.isNotEmpty ? OrderStatusFooter(
     items: items,
     labelBuilder: labelBuilder,
     valueBuilder: valueBuilder,
-  );
+  ) : null;
 
   @override
   Widget build(BuildContext context) {
 
-    return ColoredBox(
-      color: AppColors.greyF8,
-      child: CustomSafeArea.all(
-        isSafe: useSafeArea,
-        child: Column(
-          spacing: 20,
-          mainAxisAlignment: .spaceBetween,
-          children: [
-            Flexible(
-              child: Container(
-                margin: const .only(top: kToolbarHeight),
-                padding: const .fromLTRB(15, kToolbarHeight, 15, 0),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: .circular(12),
-                ),
-                child: Stack(
-                  fit: .expand,
-                  clipBehavior: .none,
+    return Scaffold(
+      appBar: AppBar(),
+      resizeToAvoidBottomInset: true,
+      body: ColoredBox(
+        color: AppColors.greyF8,
+        child: CustomSafeArea.all(
+          isSafe: useSafeArea,
+          child: Column(
+            spacing: 20,
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              Flexible(
+                child: Column(
+                  mainAxisSize: .min,
                   children: [
-                    Column(
-                      spacing: 30,
-                      mainAxisAlignment: .center,
-                      children: [
-                        if (header != null) header!,
-                        if (footer != null) Expanded(child: footer!),
-                      ],
+                    Container(
+                      padding: const .only(left: 23.5, right: 23.5, top: 23, bottom: 54),
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: .vertical(top: .circular(16), bottom: .elliptical(16, 20)),
+                      ),
+                      child: Column(
+                        spacing: 10,
+                        mainAxisSize: .min,
+                        mainAxisAlignment: .center,
+                        children: [
+                          UriImage(asset, size: 52),
+                          if (header != null) header!,
+                        ],
+                      ),
                     ),
-                    if (asset != null) Positioned(
-                      top: -kToolbarHeight * 2,
-                      left: 0,
-                      right: 0,
-                      child: UriImage(asset, size: 100),// UriImage('assets/pay_succeeded.png', size: 100),
+                    if (footer != null) const Padding(
+                      padding: .symmetric(horizontal: 16),
+                      child: DottedLine(
+                        dashLength: 8,
+                        dashGapLength: 8,
+                        dashColor: AppColors.greyD5,
+                        lineThickness: 0.5,
+                      ),
+                    ),
+                    if (footer != null) Flexible(
+                      child: Container(
+                      padding: const .symmetric(vertical: 18, horizontal: 10),
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: .vertical(bottom: .circular(16), top: .elliptical(16, 20)),
+                      ),
+                      child: footer,
+                    ),
                     ),
                   ],
                 ),
               ),
-            ),
-            Column(
-              spacing: 1,
-              children: [
-                if (additional != null) additional!,
-                action ?? FractionallySizedBox(
-                  widthFactor: 1,
-                  child: ActionButton(
-                    margin: .zero,
-                    text: t.common.done,
-                    onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
+              Column(
+                spacing: 1,
+                children: [
+                  if (additional != null) additional!,
+                  action ?? FractionallySizedBox(
+                    widthFactor: 1,
+                    child: ActionButton(
+                      margin: .zero,
+                      text: t.common.done,
+                      onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
+                    ),
                   ),
-                ),
-              ],
-            )
-          ],
+                ],
+              )
+            ],
+          ),
         ),
       ),
     );

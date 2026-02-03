@@ -5,9 +5,11 @@ class AppColors {
   static const lightPrimary = Color(0xFFF2F8ED);
   static const text = Colors.black;
   static const text2 = Color(0xFF797979);
+  static const text3 = Color(0xFF302F2F);
   static const hintText = Color(0xFFC5C5C5);
   static const background = Color(0xFFF8F8F8);
   static const background2 = Color(0xFFF0F0F0);
+  static const background3 = Color(0xFFF3F3F3);
   static const backgroundInputReadOnly = Color(0xFFD5D5D5);
   static const backgroundInput = Color(0xFFE5E5E5);
   static const dashline = Color(0xFFEEEEEE);

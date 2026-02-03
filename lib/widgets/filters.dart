@@ -684,6 +684,7 @@ class _DateRangeFilterState extends ConsumerState<DateRangeFilter> {
         useSafeArea: true,
         isScrollControlled: false,
         maxHeightRatio: 9 / 16,
+        backgroundColor: AppColors.background3,
         builder: (context) {
           return StatefulBuilder(
             builder: (context, setState) {
