@@ -545,6 +545,7 @@
   },
   "receiveQrcode": {
     "hint": "使用此二维码收款",
+    "noCurrencyHint": "未设置币种时，默认支持美元（USD）与瑞尔（KHR）收款",
     "payeeAccount": "收款人账号",
     "slogon": "扫码.支付.完成"
   },
