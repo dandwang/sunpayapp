@@ -11,6 +11,7 @@ import '../models/advertisement.dart';
 import '../models/web.dart';
 import '../providers/apis.dart';
 import '../providers/cost_of_living.dart';
+import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
 import '../utils/locations.dart';
@@ -23,6 +24,8 @@ class LifePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider).value;
+    final isNormalUser = me != null && !me.isReviewer;
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
@@ -59,16 +62,18 @@ class LifePage extends ConsumerWidget {
                 separatorBuilder: (_, i) => const _VDivider(),
               ),
               const SizedBox(height: 20),
-              ListTile(
-                horizontalTitleGap: 0,
-                leading: Image.asset('assets/life_service.png'),
-                title: Text(t.life.service),
-              ),
-              _ButtonsRow(
-                itemCount: 4,
-                itemBuilder: (_, i) => _ServiceButton(i),
-                separatorBuilder: (_, i) => const _VDivider(),
-              ),
+              if (isNormalUser) ...[
+                ListTile(
+                  horizontalTitleGap: 0,
+                  leading: Image.asset('assets/life_service.png'),
+                  title: Text(t.life.service),
+                ),
+                _ButtonsRow(
+                  itemCount: 4,
+                  itemBuilder: (_, i) => _ServiceButton(i),
+                  separatorBuilder: (_, i) => const _VDivider(),
+                ),
+              ],
             ],
           ),
         ),
