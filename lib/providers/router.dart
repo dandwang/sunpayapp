@@ -644,6 +644,7 @@ List<StatefulShellBranch> _branches = [
             ],
           ),
           GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
             name: AppRoute.life.name,
             path: AppRoute.life.path,
             builder: (context, state) => const LifePage(),
