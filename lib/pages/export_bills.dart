@@ -80,16 +80,17 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
       ),
       body: Form(
         key: formKey,
-        child: Container(
-          padding: const .only(left: 15, right: 15, top: 16),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            // borderRadius: .circular(8),
-          ),
-          child: Column(
-            mainAxisAlignment: .spaceBetween,
-            children: [
-              Flexible(
+        child: Column(
+          mainAxisAlignment: .spaceBetween,
+          children: [
+            Flexible(
+              child: Container(
+                margin: const .symmetric(horizontal: 15),
+                padding: const .symmetric(vertical: 15, horizontal: 16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: .circular(12),
+                ),
                 child: Column(
                   mainAxisSize: .min,
                   children: [
@@ -263,83 +264,83 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                   ],
                 ),
               ),
-              FractionallySizedBox(
-                widthFactor: 1,
-                child: ActionButton(
-                  useSafeArea: true,
-                  onPressed: dateRange.hasValue && email != null ? () async {
-                    if (!formKey.currentState.letBoolean((it) => it.validate())) return;
-                
-                    final isOk = await Alert.confirm(
-                      context,
-                      title: t.exportBills.alert.email,
-                      content: Column(
-                        spacing: 5,
-                        mainAxisSize: .min,
-                        // crossAxisAlignment: .start,
-                        children: [
-                          Text('${t.exportBills.alert.title}:', style: const .new(fontSize: 16, color: AppColors.grey21)),
-                          Text(t.exportBills.alert.subtitle(email: email ?? '--'), style: const .new(fontSize: 16, color: AppColors.grey21)),
-                        ],
+            ),
+            FractionallySizedBox(
+              widthFactor: 1,
+              child: ActionButton(
+                useSafeArea: true,
+                onPressed: dateRange.hasValue && email != null ? () async {
+                  if (!formKey.currentState.letBoolean((it) => it.validate())) return;
+              
+                  final isOk = await Alert.confirm(
+                    context,
+                    title: t.exportBills.alert.email,
+                    content: Column(
+                      spacing: 5,
+                      mainAxisSize: .min,
+                      // crossAxisAlignment: .start,
+                      children: [
+                        Text('${t.exportBills.alert.title}:', style: const .new(fontSize: 16, color: AppColors.grey21)),
+                        Text(t.exportBills.alert.subtitle(email: email ?? '--'), style: const .new(fontSize: 16, color: AppColors.grey21)),
+                      ],
+                    ),
+                    cancel: TextButton(
+                      style: TextButton.styleFrom(
+                        side: const BorderSide(color: AppColors.greyEE, width: 1),
+                        shape: RoundedRectangleBorder(borderRadius: .circular(12)),
+                        backgroundColor: Colors.white,
                       ),
-                      cancel: TextButton(
-                        style: TextButton.styleFrom(
-                          side: const BorderSide(color: AppColors.greyEE, width: 1),
-                          shape: RoundedRectangleBorder(borderRadius: .circular(12)),
-                          backgroundColor: Colors.white,
+                      onPressed: () => Navigator.of(context).pop(false), 
+                      child: Text(t.exportBills.alert.cancel, style: const .new(color: AppColors.text, fontSize: 16)),
+                    ),
+                  );
+              
+                  if (!isOk) return;
+              
+                  try {
+                    showLoading();
+              
+                    await ref.read(apiAddExportBillsRecordProvider(
+                      currency: currency,
+                      email: email!,
+                      exportType: exportType,
+                    ).future);
+              
+                    if (!context.mounted) return;
+              
+                    Navigator.of(context).push(
+                      MaterialPageRoute<dynamic>(
+                        builder: (BuildContext context) => OrderStatusCard.succeed(
+                          useSafeArea: true,
+                          title: t.exportBills.success.title,
+                          subtitle: t.exportBills.success.subtitle,
+                          items: [
+                            .new(label: t.exportBills.success.email, value: email),
+                            .new(label: t.exportBills.success.dateTime, value: DateTime.now().yyyyMMddHHmmss),
+                          ],
                         ),
-                        onPressed: () => Navigator.of(context).pop(false), 
-                        child: Text(t.exportBills.alert.cancel, style: const .new(color: AppColors.text, fontSize: 16)),
-                      ),
+                      )
                     );
-                
-                    if (!isOk) return;
-                
-                    try {
-                      showLoading();
-                
-                      await ref.read(apiAddExportBillsRecordProvider(
-                        currency: currency,
-                        email: email!,
-                        exportType: exportType,
-                      ).future);
-                
-                      if (!context.mounted) return;
-                
-                      Navigator.of(context).push(
-                        MaterialPageRoute<dynamic>(
-                          builder: (BuildContext context) => OrderStatusCard.succeed(
-                            useSafeArea: true,
-                            title: t.exportBills.success.title,
-                            subtitle: t.exportBills.success.subtitle,
-                            items: [
-                              .new(label: t.exportBills.success.email, value: email),
-                              .new(label: t.exportBills.success.dateTime, value: DateTime.now().yyyyMMddHHmmss),
-                            ],
-                          ),
-                        )
-                      );
-                    } catch(error) {
-                      if (!context.mounted) return;
-                
-                      Navigator.of(context).push(
-                        MaterialPageRoute<dynamic>(
-                          builder: (BuildContext context) => OrderStatusCard.failed(
-                            useSafeArea: true,
-                            title: t.exportBills.fail.title,
-                            subtitle: error.errorMessage,
-                          ),
-                        )
-                      );
-                    } finally {
-                      hideLoading();
-                    }
-                  } : null,
-                  text: t.exportBills.confirm,
-                ),
+                  } catch(error) {
+                    if (!context.mounted) return;
+              
+                    Navigator.of(context).push(
+                      MaterialPageRoute<dynamic>(
+                        builder: (BuildContext context) => OrderStatusCard.failed(
+                          useSafeArea: true,
+                          title: t.exportBills.fail.title,
+                          subtitle: error.errorMessage,
+                        ),
+                      )
+                    );
+                  } finally {
+                    hideLoading();
+                  }
+                } : null,
+                text: t.exportBills.confirm,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

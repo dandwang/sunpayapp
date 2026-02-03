@@ -38,7 +38,7 @@ abstract class ExportBillsInfo with _$ExportBillsInfo {
     @EpochDateTimeConverter()
     required DateTime endTime,
     // 币种
-    String? currency,
+    String? currencyCode,
     // 邮箱
     String? email,
     // 导出记录编码
