@@ -312,6 +312,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                       MaterialPageRoute<dynamic>(
                         builder: (BuildContext context) => OrderStatusCard.succeed(
                           useSafeArea: true,
+                          hasBack: true,
                           title: t.exportBills.success.title,
                           subtitle: t.exportBills.success.subtitle,
                           items: [
@@ -328,6 +329,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                       MaterialPageRoute<dynamic>(
                         builder: (BuildContext context) => OrderStatusCard.failed(
                           useSafeArea: true,
+                          hasBack: true,
                           title: t.exportBills.fail.title,
                           subtitle: error.errorMessage,
                         ),

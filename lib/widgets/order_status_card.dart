@@ -2,6 +2,7 @@ import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 import '../common/widgets/custom_safe_area.dart';
 import '../extensions/date_time2.dart';
@@ -151,6 +152,7 @@ class OrderStatusCard extends StatelessWidget {
   // final void Function()? onCompleted;
   final Widget? action;
   final bool useSafeArea;
+  final bool hasBack;
 
   const OrderStatusCard({
     super.key,
@@ -160,6 +162,7 @@ class OrderStatusCard extends StatelessWidget {
     this.additional,
     this.action,
     this.useSafeArea = false,
+    this.hasBack = false,
   });
 
   OrderStatusCard.succeed({
@@ -168,6 +171,7 @@ class OrderStatusCard extends StatelessWidget {
     this.additional,
     this.action,
     this.useSafeArea = false,
+    this.hasBack = false,
     required String title,
     Color titleColor = AppColors.grey21,
     String? subtitle,
@@ -206,6 +210,7 @@ class OrderStatusCard extends StatelessWidget {
     this.additional,
     this.action,
     this.useSafeArea = false,
+    this.hasBack = false,
     required String title,
     Color titleColor = AppColors.grey21,
     String? subtitle,
@@ -230,7 +235,7 @@ class OrderStatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: hasBack ? AppBar() : null,
       resizeToAvoidBottomInset: true,
       body: ColoredBox(
         color: AppColors.greyF8,
