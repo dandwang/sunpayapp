@@ -73,7 +73,8 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
         actions: [
           IconButton(
             onPressed: () => context.pushNamed(AppRoute.exportBillsHistory.name),
-            icon: Image.asset('assets/thunes_order_list.png'),
+            // icon: const Icon(Icons.assignment_outlined),
+            icon: Image.asset('assets/order_list.png', width: 18),
           ),
         ]
       ),
@@ -275,10 +276,10 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                       content: Column(
                         spacing: 5,
                         mainAxisSize: .min,
-                        crossAxisAlignment: .start,
+                        // crossAxisAlignment: .start,
                         children: [
-                          Text('${t.exportBills.alert.title}:'),
-                          Text(t.exportBills.alert.subtitle(email: email ?? '--')),
+                          Text('${t.exportBills.alert.title}:', style: const .new(fontSize: 16, color: AppColors.grey21)),
+                          Text(t.exportBills.alert.subtitle(email: email ?? '--'), style: const .new(fontSize: 16, color: AppColors.grey21)),
                         ],
                       ),
                       cancel: TextButton(

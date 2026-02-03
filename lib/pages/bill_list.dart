@@ -16,7 +16,7 @@ class BillListPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(context.t.bill.self),
         actions: [
-          TextButton(
+          TextButton.icon(
             onPressed: () {
               context.pushNamed(AppRoute.exportBills.name);
             },
@@ -25,7 +25,9 @@ class BillListPage extends ConsumerWidget {
             //   minimumSize: .zero,
             //   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             // ),
-            child: Text(t.exportBills.title, style: const .new(fontSize: 14, color: AppColors.primary)),
+            // icon: const Icon(Icons.launch),
+            icon: Image.asset('assets/export.png', width: 18),
+            label: Text(t.exportBills.title, style: const .new(fontSize: 14, fontWeight: .w500)),
           )
         ],
       ),
