@@ -43,7 +43,9 @@ class ReceiveQrcodePage extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hidden = ref.watch(viewHiddenProvider);
-    final coins = ref.watch(getTransferConfigProvider(bizType: 'TRANSFER_WALLET'));
+    final coins = ref.watch(
+      getTransferConfigProvider(bizType: 'TRANSFER_WALLET'),
+    );
     final contentView = switch (coins) {
       AsyncValue(isLoading: true) => const Center(
         child: CupertinoActivityIndicator(),
@@ -147,7 +149,9 @@ class _Qrcode extends ConsumerWidget with _Providers {
                       children: [
                         Text.rich(
                           TextSpan(
-                            text: (coin == null) ? (amount.isEmpty ? '0' : amount) : amount,
+                            text: (coin == null)
+                                ? (amount.isEmpty ? '0' : amount)
+                                : amount,
                             style: makeTextStyle(
                               fontSize: 24,
                               weight: AppFontWeight.bold,
@@ -201,7 +205,21 @@ class _Qrcode extends ConsumerWidget with _Providers {
                       ),
                   ],
                 ),
-                const SizedBox(height: 40),
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFDF6E9),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    t.receiveQrcode.noCurrencyHint,
+                    style: const TextStyle(color: Color(0xFFFF8D28), ),
+                    textAlign: .center,
+                  ),
+                ),
+                const SizedBox(height: 20),
               ],
             ),
           ),
@@ -298,7 +316,7 @@ class _CoinLimitView extends ConsumerWidget with _Providers {
 
 class _SetCoinAndAmountButton extends ConsumerWidget with _Providers {
   const _SetCoinAndAmountButton();
-  
+
   void onSetCoinAndAmount(WidgetRef ref) async {
     final result = await showAppSheet<(Coin, String)>(
       ref.context,

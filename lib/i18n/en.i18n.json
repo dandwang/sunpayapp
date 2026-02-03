@@ -770,6 +770,7 @@
   },
   "receiveQrcode": {
     "hint": "Use this QR code to receive payment",
+    "noCurrencyHint": "If no currency is set, USD and KHR are supported by default.",
     "payeeAccount": "Recipient Account",
     "self": "KHQR",
     "slogon": "Scan · Pay · Done"
