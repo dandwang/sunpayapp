@@ -38,6 +38,7 @@ class LifePage extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         extendBodyBehindAppBar: true,
         appBar: AppBar(
+          foregroundColor: Colors.white,
           title: Text(
             t.life.title,
             style: const TextStyle(color: Colors.white),
