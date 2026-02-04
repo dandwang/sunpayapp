@@ -422,6 +422,9 @@ class DateRangeFilter extends ConsumerStatefulWidget {
   });
 
   factory DateRangeFilter.simple(DateRangeClan dateRangeClan, {
+    Duration duration = .zero,
+    DateTime? minimumDate,
+    DateTime? maximumDate,
     CupertinoDatePickerMode mode = .date,
     Color primaryColor = AppColors.primary,
     int tabLength = 2,
@@ -599,7 +602,7 @@ class DateRangeFilter extends ConsumerStatefulWidget {
                   onPressed: () => onChange?.call(
                     .new(
                         startDate: value.startDate,
-                        endDate: value.endDate ?? value.startDate?.endOfDay ?? .now().endOfDay,
+                        endDate: value.endDate ?? value.startDate?.endOfDay,
                       ),
                       newStep: 1
                     ),
@@ -613,13 +616,19 @@ class DateRangeFilter extends ConsumerStatefulWidget {
                 key: ValueKey(step),
                 mode: mode,
                 use24hFormat: true,
-                maximumDate: .now().endOfDay,
+                minimumDate: step == 0 ? minimumDate : value.startDate,
+                maximumDate: step == 0 ? maximumDate : value.startDate?.endOfDay.add(duration).min(maximumDate),
                 initialDateTime: step == 0 ? value.start : value.end,
                 // dateOrder: .ymd,
-                onDateTimeChanged: (time) => onChange?.call(.new(
-                  startDate: step == 0 ? time : value.startDate,
-                  endDate: step == 1 ? time : value.endDate,
-                )),
+                onDateTimeChanged: (time) {
+                  final startDate = step == 0 ? time.startOfDay : value.startDate;
+                  final endDate = step == 1 ? time.endOfDay : value.endDate?.min(value.startDate?.add(duration ?? .zero));
+
+                  onChange?.call(.new(
+                    startDate: startDate,
+                    endDate: startDate == value.startDate ? endDate : null,
+                  ));
+                },
               )
             ),
             Row(
@@ -639,12 +648,18 @@ class DateRangeFilter extends ConsumerStatefulWidget {
   }
 
   factory DateRangeFilter.placeholder(DateRangeClan dateRangeClan, {
+    Duration duration = .zero,
+    DateTime? minimumDate,
+    DateTime? maximumDate,
     CupertinoDatePickerMode mode = .date,
     Color primaryColor = AppColors.primary,
     int tabLength = 2,
     required Widget Function(BuildContext context, { required DateRange date }) placeholderBuilder,
   }) => .simple(
     dateRangeClan,
+    duration: duration,
+    minimumDate: minimumDate,
+    maximumDate: maximumDate,
     mode: mode,
     primaryColor: primaryColor,
     tabLength: tabLength,

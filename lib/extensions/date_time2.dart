@@ -4,6 +4,18 @@ import 'package:jiffy/jiffy.dart';
 import '../i18n/strings.g.dart';
 
 extension DateTimeExtension on DateTime {
+  DateTime min(DateTime? other) {
+    return other?.isBefore(this) == true ? other! : this;
+  }
+
+  DateTime max(DateTime? other) {
+    return other?.isAfter(this) == true ? other! : this;
+  }
+
+  bool isSame(DateTime? other) {
+    return other == this;
+  }
+
   int get secondsSinceEpoch {
     return (microsecondsSinceEpoch / 1000).round();
   }

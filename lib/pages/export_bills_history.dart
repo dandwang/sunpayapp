@@ -67,7 +67,7 @@ class _ExportBillsHistoryState extends ConsumerState<ExportBillsHistoryPage> {
             //       spacing: 5,
             //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
             //       children: [
-            //         DateRangeFilter.simple(DateRangeClan.productOrderHistory),
+            //         DateRangeFilter.simple(DateRangeClan.productOrderHistory, maximumDate: .now().endOfDay),
             //         ProductFilter(),
             //       ],
             //     ),

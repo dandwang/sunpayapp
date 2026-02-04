@@ -168,6 +168,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                 
                                 return DateRangeFilter.placeholder(
                                   DateRangeClan.exportBills,
+                                  maximumDate: .now().endOfDay,
                                   // mode: .monthYear,
                                   placeholderBuilder: (context, {required date}) => date.isNull ? Text(t.exportBills.form.dateTime, style: placeholderTextStyle) : Container(
                                     padding: const .symmetric(horizontal: 7, vertical: 4),
