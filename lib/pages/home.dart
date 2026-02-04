@@ -80,6 +80,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(toolbarHeight: 0, surfaceTintColor: Colors.transparent),
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColors.primary,
