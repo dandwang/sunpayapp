@@ -2,7 +2,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/utils/debounce.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -39,7 +38,7 @@ class LifePage extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         extendBodyBehindAppBar: true,
         appBar: AppBar(
-          // systemOverlayStyle: .light,
+          systemOverlayStyle: .light,
           foregroundColor: Colors.white,
           title: Text(
             t.life.title,
@@ -301,15 +300,17 @@ class _ServiceButton extends ConsumerWidget {
     final iconString = _icon(index);
     final labelString = _label(context, index);
     return InkWell(
-      onTap: debouncedHandler(() async {
+      onTap: () async {
         switch (index) {
           case 0: // WOWNOW
             try {
-              await getCurrentLocation();
               showLoading();
+              await getCurrentLocation();
+              debugPrint('fetch h5 url...');
               final url = await ref.read(
                 apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
               );
+              debugPrint('url $url');
               if (!context.mounted) return;
               context.pushNamed(
                 AppRoute.embeddedWeb.name,
@@ -322,7 +323,7 @@ class _ServiceButton extends ConsumerWidget {
             }
           default:
         }
-      }),
+      },
       child: Container(
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: Column(
