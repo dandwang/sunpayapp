@@ -5,7 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import '../i18n/strings.g.dart';
 import 'dialogs.dart';
 
-Future<Position> getCurrentLocation() async {
+Future<Position?> getCurrentLocation({required bool shouldGetLocation}) async {
   bool serviceEnabled;
   LocationPermission permission;
 
@@ -42,9 +42,13 @@ Future<Position> getCurrentLocation() async {
 
   // When we reach here, permissions are granted and we can
   // continue accessing the position of the device.
-  final position = await Geolocator.getCurrentPosition();
-  debugPrint('position $position');
-  return position;
+  if (shouldGetLocation) {
+    final position = await Geolocator.getCurrentPosition();
+    debugPrint('position $position');
+    return position;
+  } else {
+    return null;
+  }
 }
 
 Future<void> _showGoSettingsDialog() async {

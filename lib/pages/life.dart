@@ -305,7 +305,7 @@ class _ServiceButton extends ConsumerWidget {
           case 0: // WOWNOW
             try {
               showLoading();
-              await getCurrentLocation();
+              await getCurrentLocation(shouldGetLocation: false);
               debugPrint('fetch h5 url...');
               final url = await ref.read(
                 apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
