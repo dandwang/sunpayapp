@@ -422,7 +422,7 @@ class DateRangeFilter extends ConsumerStatefulWidget {
   });
 
   factory DateRangeFilter.simple(DateRangeClan dateRangeClan, {
-    Duration duration = .zero,
+    Duration? duration,
     DateTime? minimumDate,
     DateTime? maximumDate,
     CupertinoDatePickerMode mode = .date,
@@ -617,7 +617,7 @@ class DateRangeFilter extends ConsumerStatefulWidget {
                 mode: mode,
                 use24hFormat: true,
                 minimumDate: step == 0 ? minimumDate : value.startDate,
-                maximumDate: step == 0 ? maximumDate : value.startDate?.endOfDay.add(duration).min(maximumDate),
+                maximumDate: step == 0 || duration == null ? maximumDate : value.startDate?.endOfDay.add(duration).min(maximumDate),
                 initialDateTime: step == 0 ? value.start : value.end,
                 // dateOrder: .ymd,
                 onDateTimeChanged: (time) {
@@ -648,7 +648,7 @@ class DateRangeFilter extends ConsumerStatefulWidget {
   }
 
   factory DateRangeFilter.placeholder(DateRangeClan dateRangeClan, {
-    Duration duration = .zero,
+    Duration? duration,
     DateTime? minimumDate,
     DateTime? maximumDate,
     CupertinoDatePickerMode mode = .date,
