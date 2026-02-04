@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/utils/debounce.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -300,7 +301,7 @@ class _ServiceButton extends ConsumerWidget {
     final iconString = _icon(index);
     final labelString = _label(context, index);
     return InkWell(
-      onTap: () async {
+      onTap: debouncedHandler(() async {
         switch (index) {
           case 0: // WOWNOW
             try {
@@ -319,10 +320,9 @@ class _ServiceButton extends ConsumerWidget {
             } finally {
               hideLoading();
             }
-
           default:
         }
-      },
+      }),
       child: Container(
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: Column(
