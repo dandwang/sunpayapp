@@ -123,7 +123,7 @@ class _ExportBillsHistoryState extends ConsumerState<ExportBillsHistoryPage> {
                             mainAxisAlignment: .spaceBetween,
                             children: [
                               Text(t.exportBills.coin, style: labelStyle),
-                              Flexible(child: Text(item.currencyCode ?? '--', style: valueStyle)),
+                              Flexible(child: Text(item.currencyCode ?? t.widgets.all, style: valueStyle)),
                             ],
                           ),
                           divider,
@@ -139,7 +139,7 @@ class _ExportBillsHistoryState extends ConsumerState<ExportBillsHistoryPage> {
                             mainAxisAlignment: .spaceBetween,
                             children: [
                               Text(t.exportBills.createDate, style: labelStyle),
-                              Flexible(child: Text(item.createTime.yearMonth, style: valueStyle)),
+                              Flexible(child: Text(item.createTime.yyyyMMddHHmmss2, style: valueStyle)),
                             ],
                           ),
                           divider,

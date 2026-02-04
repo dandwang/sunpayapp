@@ -40,6 +40,10 @@ extension DateTimeExtension on DateTime {
     return DateFormat('yyyy-MM-dd HH:mm:ss').format(toLocal());
   }
 
+  String get yyyyMMddHHmmss2 {
+    return DateFormat('yyyy.MM.dd HH:mm:ss').format(toLocal());
+  }
+
   /// y year
   /// M month
   /// d day
