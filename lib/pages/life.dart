@@ -101,7 +101,7 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
     // final interval = ref.watch(apiGetHomeAdvertisementIntervalProvider).value;
     return ads?.isNotEmpty ?? false
         ? _banners(ads!, const Duration(seconds: 3))
-        : Container(height: 128);
+        : const SizedBox.shrink();
   }
 
   Widget _banners(List<Advertisement> ads, Duration? interval) {
