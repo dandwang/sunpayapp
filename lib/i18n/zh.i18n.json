@@ -699,7 +699,9 @@
     }
   },
   "location": {
-    "enableSettings": "请先在设置中开启位置服务"
+    "hintForDenied": "请求位置权限被拒绝",
+    "hintForDisabled": "位置服务未开启",
+    "hintForGoSettings": "请先在设置中开启位置服务"
   },
   "me": {
     "contactUs": "联系我们",

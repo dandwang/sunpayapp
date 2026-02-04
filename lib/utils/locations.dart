@@ -16,7 +16,7 @@ Future<Position> getCurrentLocation() async {
     // Location services are not enabled don't continue
     // accessing the position and request users of the
     // App to enable the location services.
-    return Future.error('Location services are disabled.');
+    return Future.error(t.location.hintForDisabled);
   }
 
   permission = await Geolocator.checkPermission();
@@ -30,7 +30,7 @@ Future<Position> getCurrentLocation() async {
       // Android's shouldShowRequestPermissionRationale
       // returned true. According to Android guidelines
       // your App should show an explanatory UI now.
-      return Future.error('Location permissions are denied');
+      return Future.error(t.location.hintForDenied);
     }
   }
 
@@ -50,7 +50,7 @@ Future<Position> getCurrentLocation() async {
 Future<void> _showGoSettingsDialog() async {
   final confirmed = await showAppDialog(
     titleText: t.common.tips,
-    contentText: t.location.enableSettings,
+    contentText: t.location.hintForGoSettings,
     confirmButtonText: t.common.goSettings,
   );
   if (confirmed ?? false) {
