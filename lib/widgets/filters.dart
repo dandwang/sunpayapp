@@ -622,7 +622,7 @@ class DateRangeFilter extends ConsumerStatefulWidget {
                 // dateOrder: .ymd,
                 onDateTimeChanged: (time) {
                   final startDate = step == 0 ? time.startOfDay : value.startDate;
-                  final endDate = step == 1 ? time.endOfDay : value.endDate?.min(value.startDate?.add(duration));
+                  final endDate = step == 1 ? time.endOfDay : value.endDate?.min(value.startDate?.add(duration ?? .zero));
 
                   onChange?.call(.new(
                     startDate: startDate,
