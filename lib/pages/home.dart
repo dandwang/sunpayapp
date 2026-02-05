@@ -21,6 +21,7 @@ import '../providers/apis.dart';
 import '../providers/app_update.dart';
 import '../providers/local_auth.dart';
 import '../providers/me.dart';
+import '../providers/shared_preferences.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
@@ -436,7 +437,7 @@ class _MainButtons extends ConsumerWidget {
       },
     );
     final lifeButton = _GridButton(
-      isNew: true,
+      isNew: ref.watch(sharedPrefsProvider).isLifeNew,
       label: t.life.title,
       assetName: 'home_life',
       onPressed: () async {
@@ -448,6 +449,8 @@ class _MainButtons extends ConsumerWidget {
           showKycAuth(context);
           return;
         }
+
+        ref.read(sharedPrefsProvider).setIsLifeNew(false); // 清除本地生活 new 标识
         context.pushNamed(AppRoute.life.name);
       },
     );
