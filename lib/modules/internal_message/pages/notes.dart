@@ -61,7 +61,7 @@ class _NotesPageState extends ConsumerState<NotesPage> {
           scrolledUnderElevation: 0,
           title: TabBar(
             tabs: tabs.map((e) => e.$1).toList(),
-            indicatorColor: AppColors.background,
+            indicatorColor: AppColors.primary,
             dividerColor: Colors.transparent,
             labelStyle: const TextStyle(
               color: _textColor,

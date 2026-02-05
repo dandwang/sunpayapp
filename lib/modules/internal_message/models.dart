@@ -57,7 +57,7 @@ abstract class Note with _$Note {
   bool get unread => status == 'UNREAD';
   bool get isSystemType => type == NoteType.SYSTEM_NOTIFICATION.name;
   NoteType get noteType => NoteType.fromName(type);
-  Color get transactionBackgroundColor => const Color(0xFFE4EAFC);
+  Color get transactionBackgroundColor => const Color(0xFFA0FC91).withAlpha(30);
   Color get transactionTextColor => AppColors.primary;
   String get transactionText => title;
   String get titleText => fromTemplate ? t.notes.system : summary ?? '';
