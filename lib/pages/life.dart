@@ -306,11 +306,9 @@ class _ServiceButton extends ConsumerWidget {
             try {
               showLoading();
               await enableLocationService();
-              debugPrint('fetch h5 url...');
               final url = await ref.read(
                 apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
               );
-              debugPrint('url $url');
               if (!context.mounted) return;
               context.pushNamed(
                 AppRoute.embeddedWeb.name,
@@ -344,7 +342,7 @@ class _ServiceButton extends ConsumerWidget {
   };
 
   String _label(BuildContext context, int index) => switch (index) {
-    0 => 'WOWNOW',
+    0 => t.life.wownow,
     _ => throw 'Invalid Index',
   };
 }

@@ -663,9 +663,10 @@
     "mobile": "Phone bill",
     "payment": "Utility payment",
     "self": "Life",
-    "service": "Local services",
+    "service": "Takeout",
     "title": "Local life",
-    "water": "Water bill"
+    "water": "Water bill",
+    "wownow": "WOWNOW"
   },
   "localAuth": {
     "biometricHint": "Verify ID",

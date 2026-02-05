@@ -435,7 +435,8 @@ class _MainButtons extends ConsumerWidget {
         context.pushNamed(AppRoute.thunesEntry.name);
       },
     );
-    final scanCodeButton = _GridButton(
+    final lifeButton = _GridButton(
+      isNew: true,
       label: t.life.title,
       assetName: 'home_life',
       onPressed: () async {
@@ -481,7 +482,7 @@ class _MainButtons extends ConsumerWidget {
         ),
         Row(
           children: [
-            Expanded(child: scanCodeButton),
+            Expanded(child: lifeButton),
             verticalLine,
             Expanded(child: billButton),
             verticalLine,
@@ -498,13 +499,24 @@ class _GridButton extends StatelessWidget {
     required this.label,
     required this.assetName,
     required this.onPressed,
+    this.isNew,
   });
   final String label;
   final String assetName;
   final VoidCallback onPressed;
+  final bool? isNew;
 
   @override
   Widget build(BuildContext context) {
+    final img = Image.asset('assets/$assetName.png');
+    final image = isNew ?? false
+        ? Badge(
+            backgroundColor: const Color(0xFFFF6D6D),
+            textStyle: const TextStyle(fontSize: 10),
+            label: const Text('NEW'),
+            child: img,
+          )
+        : img;
     return CupertinoButton(
       padding: EdgeInsets.zero,
       onPressed: onPressed,
@@ -513,7 +525,7 @@ class _GridButton extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Image.asset('assets/$assetName.png'),
+            image,
             Text(
               label,
               style: const TextStyle(color: AppColors.grey21, fontSize: 14),
