@@ -555,6 +555,7 @@
       "subtitle": "The bill file will be sent to your email within 24 hours. Please check it in time.",
       "title": "Email request submitted"
     },
+    "timeTips": "*The maximum export time range per request is 365 days. For longer periods, please export separately.",
     "title": "Export",
     "userId": "User ID"
   },
