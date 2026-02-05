@@ -158,7 +158,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                           child: FormField(
                             initialValue: dateRange,
                             validator: nonNullValidator,
-                            autovalidateMode: .onUserInteraction,
+                            autovalidateMode: .onUnfocus,
                             errorBuilder: (context, errorText) => Align(alignment: .centerRight, child: Text(errorText, textAlign: .right)),
                             builder: (field) => Consumer(
                               builder: (context, ref, _) {
