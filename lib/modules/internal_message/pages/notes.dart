@@ -155,6 +155,7 @@ class _TransactionNoteListView extends ConsumerWidget {
   Widget _listView(WidgetRef ref, LimitedPagination<Note> pagination) {
     final items = pagination.items;
     return LoadMoreListView.separated(
+      refreshBackgroundColor: AppColors.primary,
       itemBuilder: (BuildContext context, int index) =>
           TransactionNoteTile(items[index]),
       separatorBuilder: (BuildContext context, int index) =>
@@ -197,6 +198,7 @@ class _SystemNoteListView extends ConsumerWidget {
   Widget _listView(WidgetRef ref, LimitedPagination<Note> pagination) {
     final items = pagination.items;
     return LoadMoreListView.separated(
+      refreshBackgroundColor: AppColors.primary,
       itemBuilder: (BuildContext context, int index) =>
           SystemNoteTile(items[index]),
       separatorBuilder: (BuildContext context, int index) =>
@@ -212,4 +214,3 @@ class _SystemNoteListView extends ConsumerWidget {
   NoteSystemPaginationProvider get _paginationProvider =>
       noteSystemPaginationProvider;
 }
-
