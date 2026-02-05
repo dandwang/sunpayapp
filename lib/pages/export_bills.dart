@@ -208,7 +208,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                             child: TextFormField(
                               textAlign: .end,
                               style: valueTextStyle,
-                              autovalidateMode: .onUserInteraction,
+                              autovalidateMode: .onUnfocus,
                               errorBuilder: (context, errorText) => Align(alignment: .centerRight, child: Text(errorText, textAlign: .right)),
                               decoration: .new(
                                 // label: Text(t.exportBills.form.email, textAlign: .right, style: placeholderTextStyle),
@@ -275,7 +275,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
               FractionallySizedBox(
                 widthFactor: 1,
                 child: ActionButton(
-                  useSafeArea: true,
+                  useSafeArea: false,
                   onPressed: dateRange.hasValue && email != null ? () async {
                     if (!formKey.currentState.letBoolean((it) => it.validate())) return;
                 
