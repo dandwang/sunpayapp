@@ -1,17 +1,14 @@
 import 'package:app_settings/app_settings.dart';
-import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../i18n/strings.g.dart';
 import 'dialogs.dart';
 
-Future<Position?> getCurrentLocation({required bool shouldGetLocation}) async {
-  bool serviceEnabled;
-  LocationPermission permission;
-
+Future<Position?> enableLocationService({
+  bool shouldGetLocation = false,
+}) async {
   // Test if location services are enabled.
-  serviceEnabled = await Geolocator.isLocationServiceEnabled();
-  debugPrint('serviceEnabled $serviceEnabled');
+  final serviceEnabled = await Geolocator.isLocationServiceEnabled();
   if (!serviceEnabled) {
     // Location services are not enabled don't continue
     // accessing the position and request users of the
@@ -19,11 +16,9 @@ Future<Position?> getCurrentLocation({required bool shouldGetLocation}) async {
     return Future.error(t.location.hintForDisabled);
   }
 
-  permission = await Geolocator.checkPermission();
-  debugPrint('permission $permission');
+  LocationPermission permission = await Geolocator.checkPermission();
   if (permission == LocationPermission.denied) {
     permission = await Geolocator.requestPermission();
-    debugPrint('permission 2 $permission');
     if (permission == LocationPermission.denied) {
       // Permissions are denied, next time you could try
       // requesting permissions again (this is also where
@@ -44,7 +39,6 @@ Future<Position?> getCurrentLocation({required bool shouldGetLocation}) async {
   // continue accessing the position of the device.
   if (shouldGetLocation) {
     final position = await Geolocator.getCurrentPosition();
-    debugPrint('position $position');
     return position;
   } else {
     return null;
