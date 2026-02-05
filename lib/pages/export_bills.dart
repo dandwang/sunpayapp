@@ -124,8 +124,9 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                 ).future);
           
                 if (!context.mounted) return;
-                final exportBillsRequestTime = ref.watch(objectValueProvider<DateTime>(ObjectClan.exportBillsRequestTime));
-          
+                final provider = objectValueProvider<DateTime>(ObjectClan.exportBillsRequestTime);
+                ref.read(provider.notifier).set(.now());
+
                 Navigator.of(context).push(
                   MaterialPageRoute<dynamic>(
                     builder: (BuildContext context) => OrderStatusCard.succeed(
@@ -135,7 +136,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                       subtitle: t.exportBills.success.subtitle,
                       items: [
                         .new(label: t.exportBills.success.email, value: email),
-                        .new(label: t.exportBills.createDate, value: exportBillsRequestTime?.yyyyMMddHHmmss),
+                        .new(label: t.exportBills.createDate, value: ref.watch(provider)?.yyyyMMddHHmmss),
                       ],
                     ),
                   )
