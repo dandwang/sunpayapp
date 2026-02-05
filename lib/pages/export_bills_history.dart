@@ -57,6 +57,7 @@ class _ExportBillsHistoryState extends ConsumerState<ExportBillsHistoryPage> {
         actions: [],
       ),
       body: CustomSafeArea(
+        top: false,
         child: Column(
           children: [
             // SingleChildScrollView(
@@ -86,9 +87,9 @@ class _ExportBillsHistoryState extends ConsumerState<ExportBillsHistoryPage> {
                   shrinkWrap: true,
                   controller: scrollController,
                   children: [
-                    for (final item in value.items) Container(
+                    for (final (index, item) in value.items.indexed) Container(
                       padding: const .symmetric(horizontal: 16, vertical: 18),
-                      margin: const .only(top: 18),
+                      margin: .only(top: index == 0 ? 0 : 18),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: .circular(12),
