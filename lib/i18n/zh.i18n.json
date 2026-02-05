@@ -479,7 +479,7 @@
       "completeFilling": "请完善信息",
       "invalidAmount": "金额不合法",
       "invalidCreditCardNumber": "银行卡号不合法",
-      "invalidEmail": "邮箱地址不合法",
+      "invalidEmail": "无效的邮箱地址",
       "invalidIdCardNumber": "身份证号不合法",
       "invalidPhoneNumber": "手机号不合法",
       "maxAmountAllowed": "最大输入金额：$amount",
