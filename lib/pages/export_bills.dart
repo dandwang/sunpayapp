@@ -10,6 +10,7 @@ import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/date_range.dart';
 import '../providers/me.dart';
+import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
@@ -123,6 +124,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                 ).future);
           
                 if (!context.mounted) return;
+                final exportBillsRequestTime = ref.watch(objectValueProvider<DateTime>(ObjectClan.exportBillsRequestTime));
           
                 Navigator.of(context).push(
                   MaterialPageRoute<dynamic>(
@@ -133,7 +135,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                       subtitle: t.exportBills.success.subtitle,
                       items: [
                         .new(label: t.exportBills.success.email, value: email),
-                        .new(label: t.exportBills.success.dateTime, value: DateTime.now().yyyyMMddHHmmss),
+                        .new(label: t.exportBills.createDate, value: exportBillsRequestTime?.yyyyMMddHHmmss),
                       ],
                     ),
                   )

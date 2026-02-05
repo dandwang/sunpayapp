@@ -5,9 +5,10 @@ import 'dart:io';
 
 import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
-import 'package:lanton/models/app_update.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../models/app_update.dart';
+import '../providers/values.dart';
 import '../extensions/date_time2.dart';
 import '../extensions/generics.dart';
 import '../models/advertisement.dart';
@@ -944,7 +945,13 @@ Future<void> apiAddExportBillsRecord(
       if (startDate != null) 'monthStart': startDate.yyyyMMddHHmmss,
       if (endDate != null) 'monthEnd': endDate.yyyyMMddHHmmss,
     })
-    .then((response) => response.apiData);
+    .then((response) {
+      if (ref.mounted) {
+        ref.read(objectValueProvider<DateTime>(ObjectClan.exportBillsRequestTime).notifier).set(.now());
+      }
+
+      return response.apiData;
+    });
 }
 
 /// 导出账单历史记录

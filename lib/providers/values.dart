@@ -179,6 +179,7 @@ enum ObjectClan {
   thunesSenderBirthDate,
   thunesSenderIdDeliveryDate,
   thunesSenderIdExpirationDate,
+  exportBillsRequestTime,
 }
 
 @riverpod
