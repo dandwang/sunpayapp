@@ -543,7 +543,7 @@
     "record": "Record",
     "status(map)": {
       "BUILD_FAIL": "Send Failed",
-      "INIT": "Initialized",
+      "INIT": "Pending",
       "SEND": "Sent",
       "SEND_FAIL": "Send Failed",
       "UPLOADED": "Pending",

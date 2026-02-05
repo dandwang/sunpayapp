@@ -543,7 +543,7 @@
     "record": "记录",
     "status(map)": {
       "BUILD_FAIL": "发送失败",
-      "INIT": "初始化",
+      "INIT": "待发送",
       "SEND": "已发送",
       "SEND_FAIL": "发送失败",
       "UPLOADED": "待发送",
