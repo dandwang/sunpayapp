@@ -552,95 +552,100 @@ class _ThunesField extends ConsumerWidget {
   const _ThunesField({required this.type, required this.field});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => switch (field.key) {
-    ThunesKey.msisdn => _PhoneNumberField(
-      field,
-      key: ValueKey(ref.watch(thunesSelectedWithdrawWayIdProvider)),
-    ),
-    ThunesKey.dateOfBirth ||
-    ThunesKey.idDeliveryDate ||
-    ThunesKey.idExpirationDate => _DateField(field),
-    ThunesKey.countryIsoCode ||
-    ThunesKey.idCountryIsoCode ||
-    ThunesKey.countryOfBirthIsoCode ||
-    ThunesKey.nationalityCountryIsoCode => _CountryField(field),
-    ThunesKey.idType => _DropdownMenu(
-      field: field,
-      entries: ThunesDropdown.entries(ThunesDropdownIdType.values),
-    ),
-    ThunesKey.gender => _DropdownMenu(
-      field: field,
-      entries: ThunesDropdown.entries(ThunesDropdownGender.values),
-    ),
-    ThunesKey.accountType => _DropdownMenu(
-      field: field,
-      entries: ThunesDropdown.entries(ThunesDropdownBankAccountType.values),
-    ),
-    ThunesKey.beneficiaryRelationship => _DropdownMenu(
-      field: field,
-      entries: ThunesDropdown.entries(
-        ThunesDropdownBeneficiaryRelationship.values,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedCountryCode = ref.watch(thunesSelectedCountryCodeProvider);
+    return switch (field.key) {
+      ThunesKey.msisdn => _PhoneNumberField(
+        field,
+        key: ValueKey(ref.watch(thunesSelectedWithdrawWayIdProvider)),
       ),
-    ),
-    ThunesKey.sourceOfFunds => _DropdownMenu(
-      field: field,
-      entries: ThunesDropdown.entries(ThunesDropdownSourceOfFunds.values),
-    ),
-    // china union pay card number
-    ThunesKey.cardNumber => Consumer(
-      builder: (context, ref, _) {
-        final cardNumber = ref
-            .watch(debounceProvider(ref.watch(field.inputTextProvider)))
-            .value;
-        final forceErrorText = ref
-            .watch(
-              thunesChinaUnionPayCardNumberForceErrorTextProvider(cardNumber),
-            )
-            .value;
-        return _TextInput(
-          field: field,
-          forceErrorText: forceErrorText,
-          desensitizer: (text) => text?.desensitizedThunesCreditCardNumber,
-        );
-      },
-    ),
-    // china resident id number
-    ThunesKey.code => _TextInput(
-      field: field,
-      validator: chinaResidentIdNumberValidator,
-      desensitizer: (text) => text?.desensitizedThunesIdNumber,
-    ),
-    ThunesKey.idNumber => Consumer(
-      builder: (context, ref, _) {
-        final validator = ref
-            .watch(thunesIdNumberFieldValidatorProvider(type))
-            .value;
-        return _TextInput(
-          field: field,
-          validator: validator,
-          desensitizer: (text) => text?.desensitizedThunesIdNumber,
-        );
-      },
-    ),
-    ThunesKey.bankAccountNumber => _TextInput(
-      field: field,
-      desensitizer: (text) => text?.desensitizedThunesBankAccountNumber,
-    ),
-    ThunesKey.email => _TextInput(
-      field: field,
-      validator: emailValidator,
-      desensitizer: (text) => text?.desensitizedEmail,
-    ),
-    ThunesKey.lastname ||
-    ThunesKey.firstname ||
-    ThunesKey.middlename ||
-    ThunesKey.lastname2 ||
-    ThunesKey.nativename => _TextInput(
-      field: field,
-      desensitizer: (text) => text?.desensitizedThunesPersonName,
-    ),
-    _ => _TextInput(field: field),
-  };
+      ThunesKey.dateOfBirth ||
+      ThunesKey.idDeliveryDate ||
+      ThunesKey.idExpirationDate => _DateField(field),
+      ThunesKey.countryIsoCode ||
+      ThunesKey.idCountryIsoCode ||
+      ThunesKey.countryOfBirthIsoCode ||
+      ThunesKey.nationalityCountryIsoCode => _CountryField(field),
+      ThunesKey.idType => _DropdownMenu(
+        field: field,
+        entries: ThunesDropdown.entries(ThunesDropdownIdType.values),
+      ),
+      ThunesKey.gender => _DropdownMenu(
+        field: field,
+        entries: ThunesDropdown.entries(ThunesDropdownGender.values),
+      ),
+      ThunesKey.accountType => _DropdownMenu(
+        field: field,
+        entries: ThunesDropdown.entries(ThunesDropdownBankAccountType.values),
+      ),
+      ThunesKey.beneficiaryRelationship => _DropdownMenu(
+        field: field,
+        entries: ThunesDropdown.entries(
+          ThunesDropdownBeneficiaryRelationship.values,
+        ),
+      ),
+      ThunesKey.sourceOfFunds => _DropdownMenu(
+        field: field,
+        entries: ThunesDropdown.entries(ThunesDropdownSourceOfFunds.values),
+      ),
+      // china union pay card number
+      ThunesKey.cardNumber => Consumer(
+        builder: (context, ref, _) {
+          final cardNumber = ref
+              .watch(debounceProvider(ref.watch(field.inputTextProvider)))
+              .value;
+          final forceErrorText = ref
+              .watch(
+                thunesChinaUnionPayCardNumberForceErrorTextProvider(cardNumber),
+              )
+              .value;
+          return _TextInput(
+            field: field,
+            forceErrorText: forceErrorText,
+            desensitizer: (text) => text?.desensitizedThunesCreditCardNumber,
+          );
+        },
+      ),
+      // china resident id number
+      ThunesKey.code => _TextInput(
+        field: field,
+        validator: selectedCountryCode == 'CHN'
+            ? chinaResidentIdNumberValidator
+            : null,
+        desensitizer: (text) => text?.desensitizedThunesIdNumber,
+      ),
+      ThunesKey.idNumber => Consumer(
+        builder: (context, ref, _) {
+          final validator = ref
+              .watch(thunesIdNumberFieldValidatorProvider(type))
+              .value;
+          return _TextInput(
+            field: field,
+            validator: validator,
+            desensitizer: (text) => text?.desensitizedThunesIdNumber,
+          );
+        },
+      ),
+      ThunesKey.bankAccountNumber => _TextInput(
+        field: field,
+        desensitizer: (text) => text?.desensitizedThunesBankAccountNumber,
+      ),
+      ThunesKey.email => _TextInput(
+        field: field,
+        validator: emailValidator,
+        desensitizer: (text) => text?.desensitizedEmail,
+      ),
+      ThunesKey.lastname ||
+      ThunesKey.firstname ||
+      ThunesKey.middlename ||
+      ThunesKey.lastname2 ||
+      ThunesKey.nativename => _TextInput(
+        field: field,
+        desensitizer: (text) => text?.desensitizedThunesPersonName,
+      ),
+      _ => _TextInput(field: field),
+    };
+  }
 }
 
 class _FieldListSelection extends ConsumerStatefulWidget {
