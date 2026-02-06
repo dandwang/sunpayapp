@@ -430,8 +430,8 @@
     "select": "选择区号"
   },
   "customerService": {
-    "call": "电话联系",
-    "chat": "联系客服",
+    "call": "拨打客服热线",
+    "chat": "客服中心",
     "nickName": "帮助",
     "self": "客服中心"
   },

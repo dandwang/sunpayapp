@@ -6,6 +6,7 @@ import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loadmore_listview/loadmore_listview.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -96,7 +97,12 @@ class SheetTitle extends StatelessWidget {
                 ),
             ],
           ),
-          IconButton(onPressed: hasClose ? Navigator.of(context).pop : null , icon: hasClose ? const Icon(Icons.close, size: iconSize) : const SizedBox(width: iconSize)),
+          IconButton(
+            onPressed: hasClose ? Navigator.of(context).pop : null,
+            icon: hasClose
+                ? const Icon(Icons.close, size: iconSize)
+                : const SizedBox(width: iconSize),
+          ),
         ],
       ),
     );
@@ -349,7 +355,7 @@ class LanguageSheet extends ConsumerWidget {
   }
 }
 
-class ContactUsSheet extends StatelessWidget {
+class ContactUsSheet extends ConsumerWidget {
   const ContactUsSheet({super.key});
 
   Future<void> onCall(String telNo) async {
@@ -358,7 +364,13 @@ class ContactUsSheet extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    const textStyle = TextStyle(
+      color: Color(0xFF0066FF),
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+    );
+    var telNo = ref.watch(apiGetCustomerServiceTelNoProvider).value;
     Widget child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -379,37 +391,54 @@ class ContactUsSheet extends StatelessWidget {
         ),
         const SizedBox(height: 15),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
-        Consumer(
-          builder: (_, ref, child) {
-            final telNo = ref.watch(apiGetCustomerServiceTelNoProvider);
-            final child = switch (telNo) {
-              AsyncValue(isLoading: true) => const CupertinoActivityIndicator(
-                radius: 8,
-              ),
-              AsyncData(:final value) => Text(
-                '($value)',
-                style: const TextStyle().colored(Colors.blue[600]!),
-              ),
-              _ => const SizedBox(),
-            };
-            return CupertinoButton(
-              onPressed: telNo.value != null
-                  ? () => onCall(telNo.value!)
-                  : null,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  AppText(t.customerService.call, color: Colors.blue[600]),
-                  Expanded(child: child),
-                ],
-              ),
-            );
-          },
+        Container(
+          constraints: const BoxConstraints(minHeight: 50),
+          child: InkWell(
+            onTap: () async {
+              context.pop();
+              try {
+                showLoading();
+                telNo ??= await ref.read(
+                  apiGetCustomerServiceTelNoProvider.future,
+                );
+                onCall(telNo!);
+              } catch (e) {
+                showErrorToast(e);
+              } finally {
+                hideLoading();
+              }
+            },
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                Image.asset('assets/contact_phone.png', width: 24, height: 24),
+                const SizedBox(width: 4),
+                Text(t.customerService.call, style: textStyle),
+              ],
+            ),
+          ),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
-        CupertinoButton(
-          child: AppText(t.customerService.chat, color: Colors.blue[600]),
-          onPressed: () => showCustomerService(context),
+        Container(
+          constraints: const BoxConstraints(minHeight: 50),
+          child: InkWell(
+            onTap: () {
+              context.pop();
+              showCustomerService(context);
+            },
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                Image.asset(
+                  'assets/contact_customer_service.png',
+                  width: 24,
+                  height: 24,
+                ),
+                const SizedBox(width: 4),
+                Text(t.customerService.chat, style: textStyle),
+              ],
+            ),
+          ),
         ),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         const SheetBottom(),
@@ -430,7 +459,8 @@ class SetCoinAndAmountSheet extends ConsumerStatefulWidget {
   const SetCoinAndAmountSheet({super.key});
 
   @override
-  ConsumerState<SetCoinAndAmountSheet> createState() => _SetCoinAndAmountSheetState();
+  ConsumerState<SetCoinAndAmountSheet> createState() =>
+      _SetCoinAndAmountSheetState();
 }
 
 class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
@@ -441,12 +471,14 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
   @override
   void initState() {
     super.initState();
-    final amount = ref.read(stringValueProvider(StringValueClan.receiveQrcodeAmount));
+    final amount = ref.read(
+      stringValueProvider(StringValueClan.receiveQrcodeAmount),
+    );
     _inputNumberNotifier = ValueNotifier(amount);
   }
 
   /// 点击确认触发
- void onAction() {
+  void onAction() {
     final coin = ref.read(coinProvider);
     final limits = ref
         .read(
@@ -457,8 +489,10 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
           ),
         )
         .value;
-    
-    final amount = _inputNumberNotifier.value.isEmpty ? '0' : _inputNumberNotifier.value;
+
+    final amount = _inputNumberNotifier.value.isEmpty
+        ? '0'
+        : _inputNumberNotifier.value;
     final nonZero = Decimal.parse(amount) > Decimal.zero;
     if (limits != null && nonZero) {
       final minAmount = Decimal.tryParse(limits['minAmount']);
@@ -473,11 +507,17 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
         }
       }
     }
-    Navigator.of(context).pop((coin, nonZero ? _inputNumberNotifier.value : ''));
+    Navigator.of(
+      context,
+    ).pop((coin, nonZero ? _inputNumberNotifier.value : ''));
   }
 
   /// 币种按钮
-  Widget buildCoinButton(Coin coin, {bool selected = true, bool showArrow = true,}) {
+  Widget buildCoinButton(
+    Coin coin, {
+    bool selected = true,
+    bool showArrow = true,
+  }) {
     final color = selected ? Colors.white : Colors.grey;
     return Container(
       decoration: BoxDecoration(
@@ -495,12 +535,8 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
         child: Row(
           spacing: 4,
           children: [
-            Text(
-              coin.symbol,
-              style: TextStyle(fontSize: 16, color: color),
-            ),
-            if (showArrow)
-              Icon(Icons.keyboard_arrow_down, color: color),
+            Text(coin.symbol, style: TextStyle(fontSize: 16, color: color)),
+            if (showArrow) Icon(Icons.keyboard_arrow_down, color: color),
           ],
         ),
       ),
@@ -521,7 +557,7 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
       true => BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(5),
-        boxShadow: kElevationToShadow[1]!
+        boxShadow: kElevationToShadow[1]!,
       ),
       _ => null,
     };
@@ -541,7 +577,7 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
           );
         }),
       ),
-      _ => buildCoinButton(coin)
+      _ => buildCoinButton(coin),
     };
     return AnimatedContainer(
       width: expandedCoinPicker ? 78 : 68,
@@ -585,7 +621,9 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
       ),
     );
     final amountLimitView = switch (amountLimits) {
-      AsyncValue(isLoading: true) => const Center(child: CupertinoActivityIndicator(),),
+      AsyncValue(isLoading: true) => const Center(
+        child: CupertinoActivityIndicator(),
+      ),
       AsyncData(:final value) => ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 20, maxHeight: 30),
         child: Center(
