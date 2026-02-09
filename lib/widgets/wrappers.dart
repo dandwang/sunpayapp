@@ -32,11 +32,12 @@ class BoxWrapper extends StatelessWidget {
     const defaultFontSize = 14.0;
     final scaledFontSize = MediaQuery.of(context).textScaler.scale(defaultFontSize);
     final delta = scaledFontSize - defaultFontSize;
+    final verticalPadding = (delta / 2).clamp(0.0, double.infinity);
     final content = Container(
       width: width,
       height: height,
       margin: margin,
-      padding: padding ?? EdgeInsets.symmetric(vertical: delta / 2),
+      padding: padding ?? EdgeInsets.symmetric(vertical: verticalPadding),
       decoration: BoxDecoration(
         color: backgroundColor,
         border: Border.all(color: borderColor, width: borderWidth),

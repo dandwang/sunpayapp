@@ -20,16 +20,19 @@ import 'i18n/strings.g.dart';
 import 'pages/pattern_lock.dart';
 import 'pages/splash_screen.dart';
 import 'providers/apis.dart';
+import 'providers/app_env.dart';
 import 'providers/app_info.dart';
 import 'providers/local_auth.dart';
 import 'providers/locale.dart';
 import 'providers/router.dart';
 import 'providers/shared_preferences.dart';
+import 'providers/talker.dart';
 import 'providers/theme.dart';
 import 'utils/constants.dart';
 import 'utils/local_auth.dart';
 import 'utils/logger.dart';
 import 'utils/overlays.dart';
+import 'package:talker_flutter/talker_flutter.dart';
 
 Future<void> main() async {
   PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
@@ -135,7 +138,33 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => AppLock(
         key: appLockKey,
-        builder: (_, _) => child!,
+        builder: (_, _) => Stack(
+          clipBehavior: Clip.none,
+          children: [
+            child!,
+            Consumer(
+              builder: (ctx, ref, _) {
+                if (isEnvProd) return const SizedBox.shrink();
+                if (!ref.watch(talkerEnabledProvider)) return const SizedBox.shrink();
+                return Positioned(
+                  right: 16,
+                  bottom: 100,
+                  child: FloatingActionButton.small(
+                    heroTag: null,
+                    onPressed: () {
+                      Navigator.of(ctx).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => TalkerScreen(talker: ref.read(talkerProvider)),
+                        ),
+                      );
+                    },
+                    child: const Icon(Icons.bug_report),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
         lockScreenBuilder: (context) => MaterialApp(
           home: PatternLockPage(key: patternLockPageKey),
           theme: ref.watch(themeProvider),

@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lanton/models/app_update.dart';
+import 'package:lanton/providers/app_env.dart';
 import 'package:lanton/providers/app_update.dart';
 import 'package:lanton/utils/colors.dart';
+import 'package:lanton/utils/constants.dart';
+import 'package:lanton/utils/dialogs.dart';
 import 'package:lanton/widgets/dialogs.dart';
 import 'package:lanton/widgets/tiles.dart';
+import 'package:lanton/widgets/user.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/app_info.dart';
@@ -26,6 +30,18 @@ class SettingsPage extends ConsumerWidget {
         child: ListView(
           shrinkWrap: true,
           children: [
+            if (!isEnvProd)
+              AppListTile(
+                title: const Text('当前环境'),
+                trailing: MultiTapTrigger(
+                  hitSlop: const EdgeInsets.only(left: 24, top: 12, bottom: 12),
+                  onTrigger: () => showEnvironmentDialog(context),
+                  child: Text(ref.watch(currentEnvProvider).toUpperCase()),
+                ),
+                onTap: () => showEnvironmentDialog(context),
+              ),
+            const SizedBox(height: 10),
+            const AppDivider(),
             AppListTile(
               title: canUpdate
                   ? RichText(

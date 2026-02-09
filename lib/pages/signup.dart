@@ -12,13 +12,13 @@ import '../pages/country_picker.dart';
 import '../pages/set_pin_code.dart';
 import '../pages/verification_code.dart';
 import '../providers/access_token.dart';
+import '../providers/app_env.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
 import '../providers/local_auth.dart';
 import '../providers/locale.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
@@ -180,7 +180,8 @@ class _Agreement extends ConsumerWidget with _Providers {
                     ..onTap = () {
                       final lang =
                           LocaleSettings.currentLocale.languageRegionCode;
-                      final url = '$h5DocBaseURL/setting/doc?type=3&lang=$lang';
+                      final baseUrl = ref.watch(h5DocBaseURLProvider);
+                      final url = '$baseUrl/setting/doc?type=3&lang=$lang';
                       context.pushNamed(
                         AppRoute.web.name,
                         extra: WebInfo(

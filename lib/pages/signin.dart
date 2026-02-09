@@ -11,16 +11,19 @@ import '../pages/pin_code_verify.dart';
 import '../pages/set_pin_code.dart';
 import '../pages/verification_code.dart';
 import '../providers/access_token.dart';
+import '../providers/app_env.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
 import '../providers/local_auth.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sms_verify.dart';
+import '../widgets/user.dart';
 import '../widgets/views.dart';
 
 mixin _Providers {
@@ -109,18 +112,27 @@ class _SigninPageState extends State<SigninPage> with SignMixin {
   }
 }
 
-class _SigninLogo extends StatelessWidget {
+class _SigninLogo extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Image.asset('assets/sign_logo.png'),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: TitleTile(context.t.sign.signin),
-        ),
-      ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final welcome = context.t.sign.signin;
+    final envLabel = isEnvProd
+        ? welcome
+        : '$welcome【${ref.watch(currentEnvProvider).toUpperCase()} 环境】';
+    return MultiTapTrigger(
+      onTrigger: () {
+        if (!isEnvProd) showEnvironmentDialog(context);
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.asset('assets/sign_logo.png'),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: TitleTile(envLabel),
+          ),
+        ],
+      ),
     );
   }
 }

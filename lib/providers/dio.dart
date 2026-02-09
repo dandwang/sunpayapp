@@ -2,20 +2,17 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:lanton/providers/utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:talker_dio_logger/talker_dio_logger.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/apis.dart';
 import '../providers/locale.dart';
 import '../utils/logger.dart';
 import 'access_token.dart';
+import 'app_env.dart';
+import 'talker.dart';
 
 part 'dio.g.dart';
-
-final _apiBaseURL = switch (const String.fromEnvironment('ENV')) {
-  'prod' => 'https://lantonpay-api.usentus.com/app/wallet-app',
-  'uat' => 'https://lantonpay-api.nppuat.com/app/wallet-app',
-  _ => 'https://dev-lantonpay-api.paiops.com/app/wallet-app',
-};
 
 const _accessTokenKey = 'app-token';
 
@@ -23,6 +20,10 @@ const _accessTokenKey = 'app-token';
 Dio dio(Ref ref) {
   logRef(ref, 'DioProvider');
   final dio = Dio();
+  dio.options.baseUrl = ref.watch(baseUrlProvider);
+  ref.listen(baseUrlProvider, (_, url) {
+    dio.options.baseUrl = url;
+  }, fireImmediately: true);
   ref.listen(accessTokenProvider, (_, accessToken) {
     logger.d('DioProvider listen accessToken -> $accessToken');
     dio.setAccessToken(accessToken);
@@ -33,12 +34,12 @@ Dio dio(Ref ref) {
       dio.setLanguage(locale.languageRegionCode);
     }
   }, fireImmediately: true);
-  dio.options.baseUrl = _apiBaseURL;
   dio.options.contentType = Headers.jsonContentType;
   dio.setLanguage(LocaleSettings.currentLocale.languageRegionCode);
   dio.setUtcOffset(DateTime.now().timeZoneOffset.inHours);
   dio.options.headers['equipmentId'] = '1';
 
+  dio.interceptors.add(TalkerDioLogger(talker: ref.read(talkerProvider)));
   dio.interceptors.add(
     QueuedInterceptorsWrapper(
       onResponse: (response, handler) {
