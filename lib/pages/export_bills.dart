@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -295,6 +296,9 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                                     textAlign: .end,
                                     style: valueTextStyle,
                                     autovalidateMode: .onUnfocus,
+                                    inputFormatters: [
+                                      FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                                    ],
                                     errorBuilder: (context, errorText) => Align(alignment: .centerRight, child: Text(errorText, textAlign: .right)),
                                     decoration: .new(
                                       // label: Text(t.exportBills.form.email, textAlign: .right, style: placeholderTextStyle),
