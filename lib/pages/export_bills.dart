@@ -297,7 +297,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                                     style: valueTextStyle,
                                     autovalidateMode: .onUnfocus,
                                     inputFormatters: [
-                                      trimedTextInputFormatter,
+                                      trimmedTextInputFormatter,
                                     ],
                                     errorBuilder: (context, errorText) => Align(alignment: .centerRight, child: Text(errorText, textAlign: .right)),
                                     decoration: .new(

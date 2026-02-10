@@ -10,4 +10,4 @@ TextInputFormatter digitsLimitedDecimalTextInputFormatter(int n, int m) =>
           : oldValue,
     );
 
-final trimedTextInputFormatter = FilteringTextInputFormatter.deny(RegExp(r'\s|\n|\r'));
+final trimmedTextInputFormatter = FilteringTextInputFormatter.deny(RegExp(r'\s|\n|\r'));
