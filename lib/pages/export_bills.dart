@@ -228,7 +228,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                                       ),
                                     ),
                                     value: currency,
-                                    options: ref.watch(apiGetCoinListProvider).value.or([])/* .where((e) => e.type == CoinType.crypto) */.map((coin) => .new(
+                                    options: ref.watch(apiGetCoinListProvider).value.or([]).where((e) => e.valid && e.showStatus).map((coin) => .new(
                                       icon: coin.icon,
                                       label: coin.symbol,
                                       value: coin.symbol,

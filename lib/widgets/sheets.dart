@@ -568,7 +568,7 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
           final builtCoin = switch (coins[index].currencyCode) {
             'USD' => Coin.usd,
             'KHR' => Coin.khr,
-            _ => Coin(symbol: coins[index].currencyCode),
+            _ => Coin(symbol: coins[index].currencyCode, valid: true, showStatus: true),
           };
           return buildCoinButton(
             builtCoin,
