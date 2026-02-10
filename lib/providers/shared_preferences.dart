@@ -5,7 +5,7 @@ part 'shared_preferences.g.dart';
 
 const _accessTokenKey = 'accessToken';
 const _languageKey = 'language';
-const _lifeNewKey = 'lifeNew';
+const _lifeHasNewKey = 'lifeHasNew';
 const _pinCodeAuthTimeKey = 'pinCodeAuthTime';
 const _pinCodeKey = 'piCode';
 const _pinCodeLastSeenDateKey = 'pinCodeLastSeenDate';
@@ -29,8 +29,8 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
       _setStringValue(_languageKey, value);
 
   // 本地生活（new 标识）
-  bool get isLifeNew => _boolValue(_lifeNewKey) ?? true;
-  Future<void> setIsLifeNew(bool value) => _setBoolValue(_lifeNewKey, value);
+  bool get lifeHasNew => _boolValue(_lifeHasNewKey) ?? true;
+  Future<void> setLifeHasNew(bool value) => _setBoolValue(_lifeHasNewKey, value);
 
   // pinCodeAuthTime
   Duration? get pinCodeAuthTime {

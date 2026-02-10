@@ -9,6 +9,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../common/extensions/async_value.dart';
+import '../common/providers/values.dart';
 import '../i18n/strings.g.dart';
 import '../models/advertisement.dart';
 import '../models/app_update.dart';
@@ -21,7 +22,7 @@ import '../providers/apis.dart';
 import '../providers/app_update.dart';
 import '../providers/local_auth.dart';
 import '../providers/me.dart';
-import '../providers/simples.dart';
+import '../providers/shared_preferences.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/dialogs.dart';
@@ -377,6 +378,10 @@ class _MainButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final lifeHasNewProvider = valueProvider<bool>(
+      'lifeHasNew',
+      initialValue: ref.read(sharedPrefsProvider).lifeHasNew,
+    );
     final me = ref.watch(meProvider).value;
     final permissions = ref.watch(apiGetPermissionsProvider).value;
     final itemWidth = ((MediaQuery.of(context).size.width - 32) / 3) * 0.8;
@@ -437,7 +442,7 @@ class _MainButtons extends ConsumerWidget {
       },
     );
     final lifeButton = _GridButton(
-      isNew: ref.watch(isNewOnLifeProvider),
+      isNew: ref.watch(lifeHasNewProvider),
       label: t.life.title,
       assetName: 'home_life',
       onPressed: () async {
@@ -449,8 +454,10 @@ class _MainButtons extends ConsumerWidget {
           showKycAuth(context);
           return;
         }
-        ref.read(isNewOnLifeProvider.notifier).read(); // 清除本地生活 new 标识
         context.pushNamed(AppRoute.life.name);
+        // 清除本地生活 new 标识
+        ref.read(lifeHasNewProvider.notifier).set(false);
+        ref.read(sharedPrefsProvider).setLifeHasNew(false);
       },
     );
     final billButton = _GridButton(
