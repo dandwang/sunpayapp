@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../common/text_input_formatters.dart';
 import '../common/widgets/custom_safe_area.dart' show CustomSafeArea;
 import '../extensions/date_time2.dart';
 import '../extensions/generics.dart';
@@ -297,7 +298,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                                     style: valueTextStyle,
                                     autovalidateMode: .onUnfocus,
                                     inputFormatters: [
-                                      FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                                      trimedTextInputFormatter,
                                     ],
                                     errorBuilder: (context, errorText) => Align(alignment: .centerRight, child: Text(errorText, textAlign: .right)),
                                     decoration: .new(
