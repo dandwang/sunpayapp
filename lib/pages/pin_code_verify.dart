@@ -31,10 +31,11 @@ import '../widgets/pin_code_input.dart';
 /// 强制验证不要使用该控件, 查看[LockScreenAuth]
 Future<String?> showPinCodeVerify(
   WidgetRef ref, {
-  PinCodeContentView contentView = const DefaultPinCodeContentView(),
+  PinCodeContentView? contentView,
   String? telCode,
   String? telNo,
   bool? isViewMode,
+  bool forUpdate = false,
 }) async {
   if (isViewMode ?? false) {
     final pinCode = _readPinCode(ref);
@@ -42,10 +43,11 @@ Future<String?> showPinCodeVerify(
   }
   return ref.context.pushNamed<String>(
     AppRoute.pinCodeVerify.name,
-    extra: contentView,
+    extra: contentView ?? DefaultPinCodeContentView(forUpdate: forUpdate),
     queryParameters: {
       AppRouteQueryParameter.countryCode.name: telCode,
       AppRouteQueryParameter.phoneNumber.name: telNo,
+      AppRouteQueryParameter.forUpdate.name: forUpdate.toString(),
     },
   );
 }
@@ -56,7 +58,8 @@ abstract class PinCodeContentView extends StatelessWidget {
 
 /// 默认内容视图, 不包括PIN码输入框和键盘
 class DefaultPinCodeContentView extends PinCodeContentView {
-  const DefaultPinCodeContentView({super.key});
+  final bool forUpdate;
+  const DefaultPinCodeContentView({super.key, required this.forUpdate});
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +76,9 @@ class DefaultPinCodeContentView extends PinCodeContentView {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 67),
           child: Text(
-            context.t.pinCodeVerify.hintText,
+            forUpdate
+                ? context.t.pinCodeVerify.hintForUpdate
+                : context.t.pinCodeVerify.hintText,
             style: const TextStyle(fontSize: 14, color: AppColors.grey8F),
             textAlign: TextAlign.center,
           ),
@@ -110,8 +115,8 @@ class TransferPinCodeContentView extends PinCodeContentView {
               TextSpan(
                 text: ' ${data.coin}',
                 style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
-              )
-            ]
+              ),
+            ],
           ),
         ),
         Text.rich(
@@ -125,8 +130,8 @@ class TransferPinCodeContentView extends PinCodeContentView {
                   color: AppColors.text,
                   fontSize: 18,
                 ),
-              )
-            ]
+              ),
+            ],
           ),
         ),
       ],
@@ -256,6 +261,7 @@ class PinCodeVerifyPage extends ConsumerStatefulWidget {
   final String? telCode;
   final String? telNo;
   final bool? isViewMode;
+  final bool forUpdate;
 
   const PinCodeVerifyPage({
     super.key,
@@ -264,6 +270,7 @@ class PinCodeVerifyPage extends ConsumerStatefulWidget {
     this.dismissWhenForceVerified,
     this.telCode,
     this.telNo,
+    this.forUpdate = false,
     this.isViewMode,
   });
 
@@ -290,6 +297,7 @@ class _PinCodeVerifyPageState extends ConsumerState<PinCodeVerifyPage> {
             child: _Inputs(
               telCode: widget.telCode,
               telNo: widget.telNo,
+              forUpdate: widget.forUpdate,
               forceVerify: widget.force,
               dismissWhenForceVerified: widget.dismissWhenForceVerified,
             ),
@@ -360,11 +368,13 @@ class _Inputs extends ConsumerWidget with _Providers {
   _Inputs({
     this.telCode,
     this.telNo,
+    this.forUpdate = false,
     required this.forceVerify,
     this.dismissWhenForceVerified,
   });
   final String? telCode;
   final String? telNo;
+  final bool forUpdate;
   final bool forceVerify;
   final VoidCallback? dismissWhenForceVerified;
 
@@ -404,6 +414,7 @@ class _Inputs extends ConsumerWidget with _Providers {
       children: [
         PinCodeInput(
           locked: locked,
+          forUpdate: forUpdate,
           onSubmitted: (code) => onSubmit(ref, code),
         ),
         if (loading)

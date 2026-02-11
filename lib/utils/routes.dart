@@ -99,5 +99,8 @@ enum AppRouteQueryParameter {
   phoneNumber,
   account,
   token,
+  password,
+  verificationCode,
+  forUpdate,
   nonce,
 }

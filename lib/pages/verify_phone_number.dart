@@ -71,8 +71,13 @@ enum VerifyPhoneNumberReason {
 
 class VerifyPhoneNumberPage extends ConsumerWidget {
   final VerifyPhoneNumberReason reason;
+  final String? oldPinCode;
 
-  const VerifyPhoneNumberPage({super.key, required this.reason});
+  const VerifyPhoneNumberPage({
+    super.key,
+    required this.reason,
+    this.oldPinCode,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -189,7 +194,11 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                     }
                   case VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber:
                     // changePinCode step 2: set pin code
-                    final succeeded = await showPinCodeSetting(context);
+                    final succeeded = await showPinCodeSetting(
+                      context,
+                      oldPinCode: oldPinCode,
+                      verificationCode: verificationCode,
+                    );
                     if (!context.mounted) return;
                     if (succeeded ?? false) {
                       showToast(t.common.xxxSucceeded(xxx: t.pin.change));

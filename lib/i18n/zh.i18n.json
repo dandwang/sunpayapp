@@ -432,6 +432,7 @@
   "customerService": {
     "call": "拨打客服热线",
     "chat": "客服中心",
+    "contact": "联系客服",
     "nickName": "帮助",
     "self": "客服中心"
   },
@@ -768,9 +769,11 @@
     "titleForUpdate": "新的支付密码"
   },
   "pinCodeVerify": {
+    "forget": "忘记支付密码？",
+    "hintForUpdate": "请输入当前的支付密码以验证身份",
     "hintText": "请输入6位支付密码",
     "lockedHintText": "已锁定支付密码, 请稍后再试.",
-    "title": "支付密码"
+    "title": "验证支付密码"
   },
   "receiveQrcode": {
     "hint": "使用此二维码收款",

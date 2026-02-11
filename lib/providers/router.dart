@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/common/extensions/string.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../i18n/strings.g.dart';
@@ -130,10 +131,14 @@ GoRouter router(Ref ref) {
               parameters[AppRouteQueryParameter.countryCode.name]!;
           final phoneNumber =
               parameters[AppRouteQueryParameter.phoneNumber.name]!;
+          final forUpdate =
+              parameters[AppRouteQueryParameter.forUpdate.name]?.toBool ??
+              false;
           return PinCodeVerifyPage(
             contentView: state.extra as Widget,
             telCode: countryCode,
             telNo: phoneNumber,
+            forUpdate: forUpdate,
           );
         },
       ),
@@ -164,7 +169,14 @@ GoRouter router(Ref ref) {
         builder: (context, state) {
           final parameters = state.uri.queryParameters;
           final token = parameters[AppRouteQueryParameter.token.name];
-          return SetPinCodePage(token: token);
+          final oldPinCode = parameters[AppRouteQueryParameter.password.name];
+          final verificationCode =
+              parameters[AppRouteQueryParameter.verificationCode.name];
+          return SetPinCodePage(
+            token: token,
+            oldPinCode: oldPinCode,
+            verificationCode: verificationCode,
+          );
         },
       ),
       GoRoute(
@@ -690,6 +702,10 @@ List<StatefulShellBranch> _branches = [
                     path: AppRoute.verifyPhoneNumber.path,
                     builder: (context, state) => VerifyPhoneNumberPage(
                       reason: state.extra as VerifyPhoneNumberReason,
+                      oldPinCode:
+                          state.uri.queryParameters[AppRouteQueryParameter
+                              .password
+                              .name],
                     ),
                   ),
                 ],

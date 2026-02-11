@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../i18n/strings.g.dart';
+import '../pages/customer_service.dart';
 import '../providers/inputs.dart';
 import '../utils/colors.dart';
 import '../widgets/cupertino_keyboard.dart';
@@ -31,10 +33,12 @@ class PinCodeInput extends StatelessWidget {
     super.key,
     this.threshold = 6,
     this.locked = false,
+    this.forUpdate = false,
     required this.onSubmitted,
   });
   final int threshold;
   final bool locked;
+  final bool forUpdate;
   final ValueChanged<String> onSubmitted;
 
   @override
@@ -42,7 +46,32 @@ class PinCodeInput extends StatelessWidget {
     return Column(
       children: [
         _Inputs(count: threshold, locked: locked, onSubmitted: onSubmitted),
-        const SizedBox(height: 40),
+        const SizedBox(height: 12),
+        if (forUpdate)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Row(
+              mainAxisAlignment: .end,
+              children: [
+                Expanded(
+                  child: Text(
+                    t.pinCodeVerify.forget,
+                    style: const TextStyle(color: AppColors.greyBB),
+                    textAlign: .right,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    showCustomerService(context);
+                  },
+                  child: Text(
+                    t.customerService.contact,
+                    style: const TextStyle(color: AppColors.blue),
+                  ),
+                ),
+              ],
+            ),
+          ),
         Flexible(child: _Keyboard(locked: locked)),
       ],
     );
@@ -150,12 +179,9 @@ class _InputTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
           border: borderColor != null ? Border.all(color: borderColor) : null,
         ),
-        child:
-            char != null
-                ? Center(
-                  child: Text(char!, style: const TextStyle(fontSize: 22)),
-                )
-                : null,
+        child: char != null
+            ? Center(child: Text(char!, style: const TextStyle(fontSize: 22)))
+            : null,
       ),
     );
   }

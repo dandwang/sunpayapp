@@ -59,4 +59,6 @@ extension StringExtension on String {
     if (list.length == 1) return (null, list[0]);
     return (list[0].trimStart('+'), list[1]);
   }
+
+  bool? get toBool => bool.tryParse(this);
 }

@@ -30,19 +30,34 @@ enum PinCodeTwiceMode { signup, other }
 /// 设置PIN码
 /// if token is not null: sets pin code for the first time
 /// if token is null: update pin code
-Future<bool?> showPinCodeSetting(BuildContext context, {String? token}) async {
+Future<bool?> showPinCodeSetting(
+  BuildContext context, {
+  String? token,
+  String? oldPinCode,
+  String? verificationCode,
+}) async {
   return context.pushNamed<bool>(
     AppRoute.setPinCode.name,
     queryParameters: {
       if (token != null) AppRouteQueryParameter.token.name: token,
+      if (oldPinCode != null) AppRouteQueryParameter.password.name: oldPinCode,
+      if (verificationCode != null)
+        AppRouteQueryParameter.verificationCode.name: verificationCode,
     },
   );
 }
 
 /// 设置PIN码
 class SetPinCodePage extends ConsumerWidget with _Providers {
-  const SetPinCodePage({super.key, this.token});
+  const SetPinCodePage({
+    super.key,
+    this.token,
+    this.oldPinCode,
+    this.verificationCode,
+  });
   final String? token;
+  final String? oldPinCode;
+  final String? verificationCode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -76,7 +91,11 @@ class SetPinCodePage extends ConsumerWidget with _Providers {
                 const Spacer(),
                 _ErrorText(),
                 const SizedBox(height: 10),
-                _SubmitButton(token: token),
+                _SubmitButton(
+                  token: token,
+                  oldPinCode: oldPinCode,
+                  verificationCode: verificationCode,
+                ),
                 const SizedBox(height: 60),
               ],
             ),
@@ -162,8 +181,10 @@ class _ErrorText extends ConsumerWidget with _Providers {
 }
 
 class _SubmitButton extends ConsumerWidget with _Providers {
-  const _SubmitButton({this.token});
+  const _SubmitButton({this.token, this.oldPinCode, this.verificationCode});
   final String? token;
+  final String? oldPinCode;
+  final String? verificationCode;
 
   void onSubmit(WidgetRef ref) async {
     final isSecondTimes = ref.read(isSecondInputProvider);
@@ -186,7 +207,13 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         );
       } else {
         // update pin code
-        await ref.read(apiUpdatePinCodeProvider(pinCode: secondInput).future);
+        await ref.read(
+          apiUpdatePinCodeProvider(
+            pinCode: secondInput,
+            oldPinCode: oldPinCode!,
+            verificationCode: verificationCode!,
+          ).future,
+        );
       }
       if (!ref.context.mounted) return;
       Navigator.of(ref.context).pop(true);

@@ -487,7 +487,10 @@ Future<void> apiUpdateLanguage(
   required String languageRegionCode,
 }) async {
   final dio = ref.watch(dioProvider);
-  await dio.post('/user/center/updateLange', data: {'lang': languageRegionCode});
+  await dio.post(
+    '/user/center/updateLange',
+    data: {'lang': languageRegionCode},
+  );
 }
 
 /// 验证PIN码
@@ -582,9 +585,21 @@ Future<void> apiSetPinCode(
 }
 
 @riverpod
-Future<void> apiUpdatePinCode(Ref ref, {required String pinCode}) async {
+Future<void> apiUpdatePinCode(
+  Ref ref, {
+  required String pinCode,
+  required String oldPinCode,
+  required String verificationCode,
+}) async {
   final dio = ref.watch(dioProvider);
-  await dio.post('/user/center/updatePinCode', data: {'payPassword': pinCode});
+  await dio.post(
+    '/user/center/updatePinCode',
+    data: {
+      'payPassword': pinCode,
+      'oldPassword': oldPinCode,
+      'code': verificationCode,
+    },
+  );
 }
 
 @riverpod
@@ -937,14 +952,17 @@ Future<void> apiAddExportBillsRecord(
   final endDate = dateRange.end;
 
   return dio
-    .post('/mini/bill/addExportRecord', data: {
-      if (currency != null) 'currency': currency,
-      'email': email,
-      'exportType': exportType,
-      if (startDate != null) 'monthStart': startDate.yyyyMMddHHmmss,
-      if (endDate != null) 'monthEnd': endDate.yyyyMMddHHmmss,
-    })
-    .then((response) => response.apiData);
+      .post(
+        '/mini/bill/addExportRecord',
+        data: {
+          if (currency != null) 'currency': currency,
+          'email': email,
+          'exportType': exportType,
+          if (startDate != null) 'monthStart': startDate.yyyyMMddHHmmss,
+          if (endDate != null) 'monthEnd': endDate.yyyyMMddHHmmss,
+        },
+      )
+      .then((response) => response.apiData);
 }
 
 /// 导出账单历史记录
@@ -953,39 +971,35 @@ class ApiExportBillsList extends _$ApiExportBillsList {
   bool _isLoading = false;
 
   @override
-  Future<Pagination<ExportBillsInfo>> build({
-    int pageIndex = 1,
-  }) => _build(
-    pageIndex: pageIndex,
-  );
+  Future<Pagination<ExportBillsInfo>> build({int pageIndex = 1}) =>
+      _build(pageIndex: pageIndex);
 
-  Future<Pagination<ExportBillsInfo>> _build({
-    required int pageIndex,
-  }) {
+  Future<Pagination<ExportBillsInfo>> _build({required int pageIndex}) {
     _isLoading = true;
 
     final dio = ref.watch(dioProvider);
 
     return dio
-      .post(
-        '/mini/bill/exportHistory',
-        data: {
-          'pageIndex': pageIndex,
-          'pageSize': 15,
-        },
-      )
-      .then(
-        (response) => Pagination<ExportBillsInfo>.fromJson(
-          response.apiData,
-          (json) => ExportBillsInfo.fromJson(json as Map<String, dynamic>),
-        ),
-      )
-      .whenComplete(() {
-        _isLoading = false;
-      });
+        .post(
+          '/mini/bill/exportHistory',
+          data: {'pageIndex': pageIndex, 'pageSize': 15},
+        )
+        .then(
+          (response) => Pagination<ExportBillsInfo>.fromJson(
+            response.apiData,
+            (json) => ExportBillsInfo.fromJson(json as Map<String, dynamic>),
+          ),
+        )
+        .whenComplete(() {
+          _isLoading = false;
+        });
   }
 
-  Future<void> loadMore({String? categoryCode, DateTime? startTime, DateTime? endTime}) {
+  Future<void> loadMore({
+    String? categoryCode,
+    DateTime? startTime,
+    DateTime? endTime,
+  }) {
     if (_isLoading || state.isLoading || state.value.isNull) {
       return Future.value();
     }
@@ -996,9 +1010,7 @@ class ApiExportBillsList extends _$ApiExportBillsList {
       return Future.value();
     }
 
-    return _build(
-      pageIndex: pageNumber + 1,
-    ).then((result) {
+    return _build(pageIndex: pageNumber + 1).then((result) {
       state = AsyncValue.data(
         state.requireValue.copyWith(
           pageNumber: result.pageNumber,

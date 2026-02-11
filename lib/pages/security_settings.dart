@@ -9,6 +9,7 @@ import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
+import 'pin_code_verify.dart';
 import 'verify_phone_number.dart';
 
 class SecuritySettingsPage extends ConsumerWidget {
@@ -31,8 +32,17 @@ class SecuritySettingsPage extends ConsumerWidget {
                     titleText: t.pin.change,
                     hasDetail: true,
                     onTap: () async {
+                      final pinCode = await showPinCodeVerify(
+                        ref,
+                        forUpdate: true,
+                      );
+                      if (pinCode == null) return;
+                      if (!context.mounted) return;
                       context.pushNamed(
                         AppRoute.verifyPhoneNumber.name,
+                        queryParameters: {
+                          AppRouteQueryParameter.password.name: pinCode,
+                        },
                         extra: VerifyPhoneNumberReason
                             .changePinCodeVerifyPhoneNumber,
                       );

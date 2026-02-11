@@ -432,6 +432,7 @@
   "customerService": {
     "call": "Call Us",
     "chat": "Support Chat",
+    "contact": "Contact us",
     "nickName": "Help",
     "self": "Customer Service"
   },
@@ -768,6 +769,8 @@
     "titleForUpdate": "New Password"
   },
   "pinCodeVerify": {
+    "forget": "Forgot password?",
+    "hintForUpdate": "Please enter your current payment password to verify your identity.",
     "hintText": "Please enter your 6-digit password",
     "lockedHintText": "Password is locked.  Please try again later.",
     "title": "Password"
