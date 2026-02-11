@@ -305,6 +305,7 @@ class _KycEquityComparison extends StatelessWidget {
                   middle: Image.asset('assets/checked.png'),
                   trailing: '--',
                 ),
+                const SizedBox(height: 8),
               ],
             ),
           ),
