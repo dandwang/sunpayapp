@@ -150,15 +150,19 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                 );
                 if (canNext != true) return;
                 if (!context.mounted) return;
+                final isChanginPinCode =
+                    reason ==
+                    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber;
                 final verificationCode = await showVerificationCodePage(
                   context,
-                  title:
-                      reason ==
-                          VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber
+                  title: isChanginPinCode
                       ? t.verificationCode.changePassword
                       : t.verificationCode.changePhoneNumber,
                   telCode: countryCode,
                   telNo: phoneNumber,
+                  syncCallAfterVerified: isChanginPinCode
+                      ? (_) async => true // don't verify code for changing pin code
+                      : null,
                 );
                 if (verificationCode == null) return;
                 if (!context.mounted) return;
