@@ -61,18 +61,21 @@ class _LanguageButton extends ConsumerWidget {
       'km' => t.languageSettings.km,
       _ => t.languageSettings.en,
     };
-    return CupertinoButton(
-      onPressed: () => onLanguagePick(context),
-      child: Row(
-        children: [
-          Image.asset('assets/earth.png'),
-          const SizedBox(width: 5,),
-          Text(
-            languageText,
-            style: textStyle?.copyWith(color: AppColors.grey8F),
-          ),
-          const Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F),
-        ],
+    return InkWell(
+      onTap: () => onLanguagePick(context),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          children: [
+            Image.asset('assets/earth.png'),
+            const SizedBox(width: 5,),
+            Text(
+              languageText,
+              style: textStyle?.copyWith(color: AppColors.grey8F),
+            ),
+            const Icon(Icons.arrow_drop_down, size: 18, color: AppColors.grey8F),
+          ],
+        ),
       ),
     );
   }
