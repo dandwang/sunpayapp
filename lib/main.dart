@@ -145,16 +145,19 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
             Consumer(
               builder: (ctx, ref, _) {
                 if (isEnvProd) return const SizedBox.shrink();
-                if (!ref.watch(talkerEnabledProvider)) return const SizedBox.shrink();
+                if (!ref.watch(talkerEnabledProvider)) {
+                  return const SizedBox.shrink();
+                }
                 return Positioned(
                   right: 16,
                   bottom: 100,
                   child: FloatingActionButton.small(
                     heroTag: null,
                     onPressed: () {
-                      Navigator.of(ctx).push(
+                      rootNavigatorKey.currentState?.push(
                         MaterialPageRoute<void>(
-                          builder: (_) => TalkerScreen(talker: ref.read(talkerProvider)),
+                          builder: (_) =>
+                              TalkerScreen(talker: ref.read(talkerProvider)),
                         ),
                       );
                     },
