@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/web.dart';
+import '../providers/app_env.dart';
 import '../providers/apis.dart';
 import '../providers/locale.dart';
 import '../utils/colors.dart';
@@ -128,8 +129,9 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                                     final lang = LocaleSettings
                                         .currentLocale
                                         .languageRegionCode;
+                                    final baseUrl = ref.watch(h5DocBaseURLProvider);
                                     final url =
-                                        '$h5DocBaseURL/setting/doc?type=2&lang=$lang';
+                                        '$baseUrl/setting/doc?type=2&lang=$lang';
                                     context.pushNamed(
                                       AppRoute.web.name,
                                       extra: WebInfo(

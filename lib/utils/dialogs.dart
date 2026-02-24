@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/utils/constants.dart';
 import 'package:lanton/utils/routes.dart';
 
 import '../i18n/strings.g.dart';
 import '../pages/kyc.dart';
+import '../providers/app_env.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/text.dart';
+import '../widgets/tiles.dart';
 import 'colors.dart';
 import 'globals.dart';
 
@@ -87,6 +91,87 @@ Future<void> showGoKycDialog(BuildContext context) async {
   if (!context.mounted) return;
   if (confirmed ?? false) {
     showKycAuth(context);
+  }
+}
+
+/// 切换环境弹窗（仅非生产包应暴露入口；生产包调用前需判断 [isEnvProd] 并 return）。
+void showEnvironmentDialog(BuildContext context) {
+  final container = ProviderScope.containerOf(context);
+  showDialog<void>(
+    barrierDismissible: false,
+    context: context,
+    builder: (ctx) => UncontrolledProviderScope(
+      container: container,
+      child: const _EnvironmentDialogContent(),
+    ),
+  );
+}
+
+class _EnvironmentDialogContent extends ConsumerWidget {
+  const _EnvironmentDialogContent();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentEnv = ref.watch(currentEnvProvider);
+    final talkerEnabled = ref.watch(talkerEnabledProvider);
+    return AlertDialog(
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const SizedBox(width: 24),
+          const Text('切换环境'),
+          IconButton(
+            icon: Image.asset(
+              'assets/close_circle.png',
+              color: AppColors.text2,
+            ),
+            onPressed: () => Navigator.of(context).pop(),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+          ),
+        ],
+      ),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 8),
+            ...AppEnv.values.map((env) {
+              final selected = currentEnv == env.name;
+              return ListTile(
+                title: AppText(
+                  env.name.toUpperCase(),
+                  size: AppFontSize.medium,
+                  weight: AppFontWeight.semiBold,
+                ),
+                trailing: selected
+                    ? const Icon(Icons.check, color: Colors.green)
+                    : null,
+                onTap: () {
+                  ref.read(currentEnvProvider.notifier).set(env.name);
+                  Navigator.of(context).pop();
+                },
+              );
+            }),
+            const AppDivider(),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('调试日志 (Talker)'),
+                Switch(
+                  value: talkerEnabled,
+                  onChanged: (value) {
+                    ref.read(talkerEnabledProvider.notifier).set(value);
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

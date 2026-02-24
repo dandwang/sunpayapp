@@ -13,6 +13,8 @@ const _localAuthSystemEnabledKey = 'localAuthSystemEnabled';
 const _localAuthPatternKey = 'localAuthPattern';
 const _backgroundLockLatencyKey = 'backgroundLockLatency';
 const _readAppVersionsKey = 'readAppVersions';
+const _currentEnvKey = 'currentEnv';
+const _talkerEnabledKey = 'talkerEnabled';
 
 @riverpod
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
@@ -84,6 +86,16 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
   List<String>? _stringListValue(String key) => getStringList(key);
   Future<void> _setStringListValue(String key, List<String>? value) =>
       value != null ? setStringList(key, value) : remove(key);
+
+  // currentEnv (运行时环境)
+  String? get currentEnv => getString(_currentEnvKey);
+  Future<void> setCurrentEnv(String? value) =>
+      value != null ? setString(_currentEnvKey, value) : remove(_currentEnvKey);
+
+  // talkerEnabled (调试日志开关)
+  bool get talkerEnabled => getBool(_talkerEnabledKey) ?? false;
+  Future<void> setTalkerEnabled(bool value) =>
+      setBool(_talkerEnabledKey, value);
 
   // readAppVersions
   List<String>? get readAppVersions => getStringList(_readAppVersionsKey);
