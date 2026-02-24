@@ -39,7 +39,17 @@ Dio dio(Ref ref) {
   dio.setUtcOffset(DateTime.now().timeZoneOffset.inHours);
   dio.options.headers['equipmentId'] = '1';
 
-  dio.interceptors.add(TalkerDioLogger(talker: ref.read(talkerProvider)));
+  dio.interceptors.add(
+    TalkerDioLogger(
+      talker: talker,
+      settings: const TalkerDioLoggerSettings(
+        printRequestHeaders: true,
+        printResponseHeaders: false,
+        printResponseMessage: true,
+      ),
+    ),
+  );
+  
   dio.interceptors.add(
     QueuedInterceptorsWrapper(
       onResponse: (response, handler) {

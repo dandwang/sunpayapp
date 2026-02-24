@@ -157,7 +157,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
                       rootNavigatorKey.currentState?.push(
                         MaterialPageRoute<void>(
                           builder: (_) =>
-                              TalkerScreen(talker: ref.read(talkerProvider)),
+                              TalkerScreen(talker: talker),
                         ),
                       );
                     },
