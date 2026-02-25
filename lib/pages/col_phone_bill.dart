@@ -436,7 +436,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       state = ButtonState.disabled;
     }
     return StateButton(
-      label: t.costOfLiving.self,
+      label: t.life.mobile,
       state: loading ? ButtonState.loading : state,
       onPressed: () => onSubmit(ref),
     );
