@@ -11,7 +11,6 @@ import '../i18n/strings.g.dart';
 import '../providers/apis.dart';
 import '../providers/date_range.dart';
 import '../providers/me.dart';
-import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
