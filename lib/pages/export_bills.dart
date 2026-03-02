@@ -127,8 +127,6 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                   ).future);
             
                   if (!context.mounted) return;
-                  final provider = objectValueProvider<DateTime>(ObjectClan.exportBillsRequestTime);
-                  ref.read(provider.notifier).set(.now());
       
                   Navigator.of(context).push(
                     MaterialPageRoute<dynamic>(
@@ -139,7 +137,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                         subtitle: t.exportBills.success.subtitle,
                         items: [
                           .new(label: t.exportBills.success.email, value: email),
-                          .new(label: t.exportBills.createDate, value: ref.watch(provider)?.yyyyMMddHHmmss),
+                          .new(label: t.exportBills.createDate, value: DateTime.now().yyyyMMddHHmmss),
                         ],
                       ),
                     )
@@ -169,7 +167,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
           spacing: 10,
           children: [
             Flexible(
-              child: Form(
+              child: SingleChildScrollView(child: Form(
                 key: formKey,
                 child: Column(
                   mainAxisSize: .min,
@@ -273,7 +271,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                                               spacing: 5,
                                               mainAxisSize: .min,
                                               children: [
-                                                Text('${date.start?.yyyyMMdd2}-${date.end?.yyyyMMdd2}', style: valueTextStyle),
+                                                Flexible(child: Text('${date.start?.yyyyMMdd2}-${date.end?.yyyyMMdd2}', style: valueTextStyle)),
                                                 const Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.grey99),
                                               ],
                                             ),
@@ -332,10 +330,12 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                                       exportType = it;
                                     })),
                                     builder: (field) {
-                                      return Row(
+                                      return Wrap(
                                         spacing: 20,
-                                        mainAxisSize: .min,
-                                        mainAxisAlignment: .end,
+                                        runSpacing: 10,
+                                        alignment: WrapAlignment.end,
+                                        // mainAxisSize: .min,
+                                        // mainAxisAlignment: .end,
                                         children: [
                                           TextButton(
                                             style: buttonStyle.copyWith(
@@ -364,7 +364,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                     ),
                   ],
                 ),
-              ),
+              ),),
             ),
             Container(
               padding: const .all(12),

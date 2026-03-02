@@ -99,7 +99,7 @@ class _ExportBillsHistoryState extends ConsumerState<ExportBillsHistoryPage> {
                           Row(
                             mainAxisAlignment: .spaceBetween,
                             children: [
-                              Text(item.email ?? '--', style: labelStyle),
+                              Flexible(child: Text(item.email ?? '--', style: labelStyle)),
                               Text(item.statusText, style: valueStyle.copyWith(color: item.statusColor)),
                             ],
                           ),

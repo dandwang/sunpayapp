@@ -21,13 +21,15 @@ class ExchangeConfirmPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          _TopView(data: data),
-          const Spacer(),
-          _SubmitButton(data),
-          const SizedBox(height: 24),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            _TopView(data: data),
+            const Spacer(),
+            _SubmitButton(data),
+            const SizedBox(height: 24),
+          ],
+        ),
       ),
     );
   }

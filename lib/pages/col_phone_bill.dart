@@ -79,7 +79,7 @@ class PhoneBillPage extends ConsumerWidget {
         backgroundColor: Colors.white,
       ),
       backgroundColor: Colors.white,
-      body: child,
+      body: SafeArea(child: child),
     );
   }
 }
@@ -540,7 +540,7 @@ class _ProductSheet extends ConsumerWidget {
         color: AppColors.greyF6,
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      child: child,
+      child: SafeArea(child: child),
     );
   }
 }

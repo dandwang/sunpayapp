@@ -535,7 +535,11 @@ class _SetCoinAndAmountSheetState extends ConsumerState<SetCoinAndAmountSheet> {
         child: Row(
           spacing: 4,
           children: [
-            Text(coin.symbol, style: TextStyle(fontSize: 16, color: color)),
+            Text(
+              coin.symbol,
+              style: TextStyle(fontSize: 16, color: color),
+              textScaler: TextScaler.noScaling,
+            ),
             if (showArrow) Icon(Icons.keyboard_arrow_down, color: color),
           ],
         ),

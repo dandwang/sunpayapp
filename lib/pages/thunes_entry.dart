@@ -1012,6 +1012,7 @@ class _DesensitizedTextCover extends StatelessWidget {
     left: 4,
     right: 48,
     top: 10,
+    bottom: 5, /// 为啥不设置为0, 为了避免遮住圆角
     child: IgnorePointer(
       child: Container(
         height: 44,

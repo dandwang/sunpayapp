@@ -264,7 +264,7 @@ class _Tile extends StatelessWidget {
         spacing: 5,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          rightTextLabel,
+          Flexible(child: rightTextLabel),
           SvgPicture.asset(
             'assets/copy_to_clipboard.svg',
             colorFilter: const ColorFilter.mode(

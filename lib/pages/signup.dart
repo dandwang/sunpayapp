@@ -204,7 +204,8 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   void onSubmit(WidgetRef ref) async {
     FocusManager.instance.primaryFocus?.unfocus();
     final telCode = ref.read(telCodeProvider);
-    final telNo = ref.read(telNoProvider);
+    var telNo = ref.read(telNoProvider).trim();
+    telNo = telNo.replaceAll(' ', '');
     try {
       ref.read(loadingProvider.notifier).set(true);
       await ref.read(

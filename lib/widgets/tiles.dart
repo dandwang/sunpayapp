@@ -74,35 +74,57 @@ class DailyBillsTile extends ConsumerWidget {
     final amountColor = bill.amountColor;
     final amountPrefix = bill.amountPrefix;
     final symbolLetter = getSymbolLetter(bill.symbol);
-    return ListTile(
-      leading: bill.titleImage(),
-      title: Text(bill.title),
-      subtitle: Text(bill.translatedStatus(ref.context.t)),
-      trailing: bill.bizType.id == BizType.exchangeSub
-          ? Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                AppText(
-                  '$symbolLetter${bill.amount}',
-                  color: AppColors.text,
-                  size: AppFontSize.large,
-                  weight: AppFontWeight.semiBold,
-                ),
-                AppText(
-                  '-${getSymbolLetter(bill.outSymbol!)}${bill.outAmount}',
-                  color: const Color(0xFFFF4E53),
-                  size: AppFontSize.large,
-                  weight: AppFontWeight.semiBold,
-                ),
-              ],
-            )
-          : AppText(
-              '$amountPrefix$symbolLetter${bill.amount}',
-              color: amountColor,
+
+    Widget title = Text(bill.title);
+    if (bill.bizType.id == BizType.exchangeSub) {
+      title = Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          title,
+          Flexible(
+            child: AppText(
+              '$symbolLetter${bill.amount}',
+              color: AppColors.text,
               size: AppFontSize.large,
               weight: AppFontWeight.semiBold,
             ),
+          ),
+        ],
+      );
+    }
+
+    Widget subtitle = Text(bill.translatedStatus(ref.context.t));
+    if (bill.bizType.id == BizType.exchangeSub) {
+      subtitle = Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          subtitle,
+          Flexible(
+            child: AppText(
+              '-${getSymbolLetter(bill.outSymbol!)}${bill.outAmount}',
+              color: const Color(0xFFFF4E53),
+              size: AppFontSize.large,
+              weight: AppFontWeight.semiBold,
+            ),
+          ),
+        ],
+      );
+    }
+
+    Widget? trailing;
+    if (bill.bizType.id != BizType.exchangeSub) {
+      trailing = AppText(
+        '$amountPrefix$symbolLetter${bill.amount}',
+        color: amountColor,
+        size: AppFontSize.large,
+        weight: AppFontWeight.semiBold,
+      );
+    }
+    return ListTile(
+      leading: bill.titleImage(),
+      title: title,
+      subtitle: subtitle,
+      trailing: trailing,
       onTap: () async {
         if (bill.subType == BizType.batchTransfer) {
           try {
@@ -370,10 +392,10 @@ class ThunesOrderTile extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                Flexible(child: Text(
                   '${t.thunes.orderedDate}: ${order.createdDate.ymdhm}',
                   style: const TextStyle(color: AppColors.greyBB),
-                ),
+                )),
                 Text(
                   order.localizedStatusText,
                   style: TextStyle(color: order.statusColor),

@@ -168,7 +168,7 @@ class _KysStatus extends ConsumerWidget {
           ],
         ),
         Container(
-          height: 48,
+          constraints: const BoxConstraints(minHeight: 48),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
@@ -845,7 +845,7 @@ Future<void> _showKycAuthStatus({
     isDismissible: true,
     isScrollControlled: false,
     builder: (context) {
-      return Material(
+      final child = Material(
         type: MaterialType.transparency,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -883,6 +883,7 @@ Future<void> _showKycAuthStatus({
           ],
         ),
       );
+      return SafeArea(child: child);
     },
   );
 }

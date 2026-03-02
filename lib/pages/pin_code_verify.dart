@@ -285,24 +285,26 @@ class _PinCodeVerifyPageState extends ConsumerState<PinCodeVerifyPage> {
     return Scaffold(
       appBar: widget.force ? null : AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          if (widget.force) const SizedBox(height: kToolbarHeight),
-          const SizedBox(height: 30),
-          widget.contentView,
-          const SizedBox(height: 4),
-          _ErrorText(forceVerify: widget.force),
-          const SizedBox(height: 10),
-          Flexible(
-            child: _Inputs(
-              telCode: widget.telCode,
-              telNo: widget.telNo,
-              forUpdate: widget.forUpdate,
-              forceVerify: widget.force,
-              dismissWhenForceVerified: widget.dismissWhenForceVerified,
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (widget.force) const SizedBox(height: kToolbarHeight),
+            const SizedBox(height: 30),
+            widget.contentView,
+            const SizedBox(height: 4),
+            _ErrorText(forceVerify: widget.force),
+            const SizedBox(height: 10),
+            Flexible(
+              child: _Inputs(
+                telCode: widget.telCode,
+                telNo: widget.telNo,
+                forUpdate: widget.forUpdate,
+                forceVerify: widget.force,
+                dismissWhenForceVerified: widget.dismissWhenForceVerified,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

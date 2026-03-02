@@ -61,7 +61,7 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
         },
-        child: contentView,
+        child: SafeArea(child: contentView),
       ),
     );
   }

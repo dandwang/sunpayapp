@@ -29,6 +29,7 @@ class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
   @override
   Widget build(BuildContext context) {
     final child = SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 25),
       child: Column(
         children: [
           buildHeader(
@@ -65,7 +66,7 @@ class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
         },
-        child: child,
+        child: SafeArea(child: child),
       ),
     );
   }

@@ -15,6 +15,7 @@ import '../utils/routes.dart';
 import '../widgets/cupertino_keyboard.dart';
 import '../widgets/sms_verify.dart';
 import '../widgets/views.dart';
+import '../extensions/text_style.dart';
 
 mixin _Providers {
   TextInputProvider get codeProvider =>
@@ -291,6 +292,8 @@ class _InputTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const fontSize = 22.0;
+    final fontHeight = estimateFontHeight(context, fontSize);
     return AspectRatio(
       aspectRatio: 1,
       child: Container(
@@ -303,7 +306,7 @@ class _InputTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
         ),
         child: char != null
-            ? Center(child: Text(char!, style: const TextStyle(fontSize: 22)))
+            ? Center(child: Text(char!, style: TextStyle(fontSize: fontSize, height: fontHeight)))
             : null,
       ),
     );

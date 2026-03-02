@@ -50,3 +50,13 @@ extension RxTextStyle on TextStyle {
     return copyWith(color: AppColors.text);
   }
 }
+
+double? estimateFontHeight(BuildContext context, double fontSize) {
+  const fontSize = 22.0;
+  final textScaler = MediaQuery.of(context).textScaler;
+  final fontScale = textScaler.scale(fontSize);
+  return switch (fontScale) {
+    > fontSize => 0.5,
+    _ => null,
+  };
+}

@@ -6,6 +6,7 @@ class AppScaffold extends StatelessWidget {
   final Widget? body;
   final Widget? floatingActionButton;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final Widget? bottomNavigationBar;
 
   const AppScaffold({
     super.key,
@@ -14,6 +15,7 @@ class AppScaffold extends StatelessWidget {
     this.body,
     this.floatingActionButton,
     this.floatingActionButtonLocation,
+    this.bottomNavigationBar,
   });
 
   @override
@@ -34,6 +36,7 @@ class AppScaffold extends StatelessWidget {
       ),
       floatingActionButton: floatingActionButton,
       floatingActionButtonLocation: floatingActionButtonLocation,
+      bottomNavigationBar: bottomNavigationBar,
     );
   }
 }

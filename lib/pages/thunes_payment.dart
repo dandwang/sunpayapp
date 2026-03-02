@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/extensions/text_style.dart';
 
 import '../extensions/date_time.dart';
 import '../i18n/strings.g.dart';
@@ -30,6 +33,15 @@ class ThunesPaymentPage extends ConsumerWidget {
     final beneficiary = ref.watch(thunesEditingBeneficiaryProvider);
     final sender = ref.watch(thunesEditingSenderProvider);
     final recipient = credit.recipient;
+
+    var paymentTextStyle_ = paymentTextStyle;
+    final fontHeight = estimateFontHeight(context, paymentTextStyle_.fontSize!);
+    paymentTextStyle_ = paymentTextStyle_.copyWith(height: fontHeight);
+
+    final textScaler = MediaQuery.of(context).textScaler;
+    final scale = textScaler.scale(paymentTextStyle_.fontSize!) / paymentTextStyle_.fontSize!;
+    final paymentIconSize = 59.0 * sqrt(scale);
+
     return AppScaffold(
       appBar: AppBar(
         title: Text(
@@ -61,7 +73,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
+                      Flexible(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
@@ -80,15 +92,20 @@ class ThunesPaymentPage extends ConsumerWidget {
                             ),
                           ),
                         ],
-                      ),
+                      )),
                       Stack(
                         children: [
-                          Image.asset('assets/thunes_circle_pay.png'),
+                          Image.asset(
+                            'assets/thunes_circle_pay.png',
+                            width: paymentIconSize,
+                            height: paymentIconSize,
+                            fit: BoxFit.fill,
+                          ),
                           Positioned.fill(
                             child: Center(
                               child: Text(
                                 t.thunes.circlePay,
-                                style: paymentTextStyle,
+                                style: paymentTextStyle_,
                               ),
                             ),
                           ),
@@ -112,7 +129,7 @@ class ThunesPaymentPage extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
+                      Flexible(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
@@ -139,15 +156,20 @@ class ThunesPaymentPage extends ConsumerWidget {
                             ),
                           ),
                         ],
-                      ),
+                      )),
                       Stack(
                         children: [
-                          Image.asset('assets/thunes_circle_receive.png'),
+                          Image.asset(
+                            'assets/thunes_circle_receive.png',
+                            width: paymentIconSize,
+                            height: paymentIconSize,
+                            fit: BoxFit.fill,
+                          ),
                           Positioned.fill(
                             child: Center(
                               child: Text(
                                 t.thunes.circleReceive,
-                                style: paymentTextStyle,
+                                style: paymentTextStyle_,
                               ),
                             ),
                           ),
@@ -177,8 +199,7 @@ class ThunesPaymentPage extends ConsumerWidget {
           ),
         ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: Container(
+      bottomNavigationBar: SafeArea(child: Container(
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         width: double.infinity,
         child: Row(
@@ -255,7 +276,7 @@ class ThunesPaymentPage extends ConsumerWidget {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../utils/colors.dart';
+import '../extensions/text_style.dart';
 
 
 /// 苹果数字键盘-长方形按钮
@@ -154,6 +155,8 @@ class _KeyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const fontSize = 25.0;
+    final fontHeight = estimateFontHeight(context, fontSize);
     return _TapFeedback(
       builder: (tapDown) {
         return Container(
@@ -167,7 +170,7 @@ class _KeyButton extends StatelessWidget {
             ]
           ),
           child: Center(
-            child: Text(label, style: const TextStyle(fontSize: 25),),
+            child: Text(label, style: TextStyle(fontSize: fontSize, height: fontHeight),),
           ),
         );
       },
@@ -188,13 +191,15 @@ class _KeyButton2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const fontSize = 25.0;
+    final fontHeight = estimateFontHeight(context, fontSize);
     return _TapFeedback(
       builder: (tapDown) {
         final child = switch (isBackspace) {
           true => Icon(tapDown ? Icons.backspace : Icons.backspace_outlined),
           _ => switch (label) {
             null => null,
-            _ => Text(label!, style: const TextStyle(fontSize: 25)),
+            _ => Text(label!, style: TextStyle(fontSize: 25, height: fontHeight)),
           },
         };
         return AspectRatio(

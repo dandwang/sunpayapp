@@ -86,7 +86,7 @@ class ElecBillPage extends ConsumerWidget {
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
         },
-        child: child,
+        child: SafeArea(child: child),
       ),
     );
   }
@@ -163,7 +163,6 @@ class _BillNumberInput extends ConsumerWidget with _Providers {
         Positioned(
           top: 0,
           right: 15,
-          height: 25,
           child: GestureDetector(
             onTap: () {
               showDemoImage(context: context, url: data.demo);

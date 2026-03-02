@@ -370,7 +370,7 @@ class ExchangePaymentResult extends PaymentResult {
 
   @override
   List<OrderDetailItem> detailItems() => [
-    OrderDetailItem(t.exchange.orderId, orderId),
+    OrderDetailItem(t.exchange.orderId, orderId, copyText: orderId),
     OrderDetailItem(t.exchange.transactionDate, dateTime?.formatted(week: false) ?? ''),
     OrderDetailItem(t.exchange.taskId, billNo!),
     OrderDetailItem(t.exchange.receivedAmount, '$inAmount $inCoin'),

@@ -212,8 +212,9 @@ class _ImageAuthWidgetState extends ConsumerState<_ImageAuthWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final titleTextView = SizedBox(
-      height: 50,
+    final titleTextView = Container(
+      constraints: const BoxConstraints(minHeight: 50),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Center(
         child: Text(
           t.smsVerify.slideToComplete,

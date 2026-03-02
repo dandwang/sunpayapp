@@ -153,7 +153,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                       spacing: 8,
                       children: [
                         Text(t.thunes.balance),
-                        Text(
+                        Flexible(child: Text(
                           isBalanceHidden
                               ? '******'
                               : balance != null
@@ -164,7 +164,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
-                        ),
+                        )),
                         SvgPicture.asset(
                           isBalanceHidden
                               ? 'assets/eye_closed.svg'
@@ -264,13 +264,13 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text(
+                    Flexible(child: Text(
                       rate?.calculateRate ?? '--',
                       style: const TextStyle(
                         color: Color(0xFF59AA59),
                         fontWeight: FontWeight.w500,
                       ),
-                    ),
+                    )),
                   ],
                 ),
               ),

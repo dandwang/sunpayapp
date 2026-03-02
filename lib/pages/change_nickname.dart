@@ -20,11 +20,16 @@ class ChangeNicknamePage extends ConsumerWidget {
     final nickname = ref.watch(nicknameProvider);
     return Scaffold(
       appBar: AppBar(
-        leading: TextButton(
-          onPressed: () async {
-            Navigator.of(context).pop();
-          },
-          child: Text(t.common.cancel),
+        leadingWidth: 100,
+        leading: Row(
+          children: [
+            TextButton(
+              onPressed: () async {
+                Navigator.of(context).pop();
+              },
+              child: Text(t.common.cancel),
+            ),
+          ],
         ),
         title: Text(t.user.nickname),
         actions: [

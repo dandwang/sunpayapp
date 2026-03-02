@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -162,8 +164,14 @@ class TextInputView extends StatelessWidget {
     final textStyle = const TextStyle(fontSize: 14, height: 1.2);
     final greyTextStyle = textStyle.copyWith(color: AppColors.grey8F);
 
+    const fontSize = 14.0;
+    const defaultHeight = 44.0;
+    final textScaler = MediaQuery.of(context).textScaler;
+    final textScale = textScaler.scale(greyTextStyle.fontSize ?? fontSize) / fontSize;
+    final minHeight = sqrt(textScale) * defaultHeight;
+
     Widget child = Container(
-      constraints: const BoxConstraints(minHeight: 44),
+      constraints: BoxConstraints(minHeight: minHeight),
       decoration: BoxDecoration(
         color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),
@@ -197,6 +205,7 @@ class TextInputView extends StatelessWidget {
                 keyboardType: keyboardType,
                 maxLength: maxLength,
                 inputFormatters: inputFormatters,
+                padding: EdgeInsets.zero,
               ),
             )
           ),
@@ -279,8 +288,14 @@ class SelectorView extends StatelessWidget {
       text = placeholder;
     }
 
+    const fontSize = 16.0;
+    const defaultHeight = 44.0;
+    final textScaler = MediaQuery.of(context).textScaler;
+    final textScale = textScaler.scale(greyTextStyle?.fontSize ?? fontSize) / fontSize;
+    final minHeight = sqrt(textScale) * defaultHeight;
+
     Widget child = Container(
-      constraints: const BoxConstraints(minHeight: 44),
+      constraints: BoxConstraints(minHeight: minHeight),
       decoration: BoxDecoration(
         color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),

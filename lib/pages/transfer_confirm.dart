@@ -23,16 +23,18 @@ class TransferConfirmPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
-      body: Column(
-        spacing: 20,
-        children: [
-          _TopView(data: data),
-          _Divider(),
-          _BottomView(data: data),
-          const Spacer(),
-          _SubmitButton(data: data),
-          const SizedBox(height: 24),
-        ],
+      body: SafeArea(
+        child: Column(
+          spacing: 20,
+          children: [
+            _TopView(data: data),
+            _Divider(),
+            _BottomView(data: data),
+            const Spacer(),
+            _SubmitButton(data: data),
+            const SizedBox(height: 24),
+          ],
+        ),
       ),
     );
   }
@@ -124,7 +126,11 @@ class _BottomView extends _Widget {
             style: textTheme.bodyMedium?.copyWith(color: AppColors.grey8F),
           ),
         if (accountName != null)
-          Text(accountName, style: const TextStyle().size(24).w500()),
+          Text(
+            accountName,
+            style: const TextStyle().size(24).w500(),
+            textAlign: TextAlign.center,
+          ),
         if (!data.user.isKyced)
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
