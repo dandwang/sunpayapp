@@ -25,6 +25,7 @@ import '../providers/me.dart';
 import '../providers/shared_preferences.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../utils/dialogs.dart';
 import '../utils/local_auth.dart';
 import '../utils/overlays.dart';
@@ -474,15 +475,32 @@ class _MainButtons extends ConsumerWidget {
         showCustomerService(context);
       },
     );
+    final buttons = isStoreHuawei
+        ? [
+            transferButton,
+            lifeButton,
+            billButton,
+            serviceButton,
+            const SizedBox.shrink(),
+            const SizedBox.shrink(),
+          ]
+        : [
+            transferButton,
+            exchangeButton,
+            thunesButton,
+            lifeButton,
+            billButton,
+            serviceButton,
+          ];
     return Column(
       children: [
         Row(
           children: [
-            Expanded(child: transferButton),
+            Expanded(child: buttons[0]),
             verticalLine,
-            Expanded(child: exchangeButton),
+            Expanded(child: buttons[1]),
             verticalLine,
-            Expanded(child: thunesButton),
+            Expanded(child: buttons[2]),
           ],
         ),
         Row(
@@ -491,11 +509,11 @@ class _MainButtons extends ConsumerWidget {
         ),
         Row(
           children: [
-            Expanded(child: lifeButton),
+            Expanded(child: buttons[3]),
             verticalLine,
-            Expanded(child: billButton),
+            Expanded(child: buttons[4]),
             verticalLine,
-            Expanded(child: serviceButton),
+            Expanded(child: buttons[5]),
           ],
         ),
       ],

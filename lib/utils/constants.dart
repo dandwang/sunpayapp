@@ -7,15 +7,14 @@ const paipayPackageName = 'com.newpaipay.app';
 const paipayUrlScheme = 'paipay';
 const paipayAppName = 'PaiPay';
 
-const overlayAnimationDuration = Duration(milliseconds: 300);
-const overlayAnimationWaitingDuration = Duration(milliseconds: 500);
-
 /// 编译时环境，打包时通过 -d ENV=prod 等传入，运行时不变。
 const buildEnv = String.fromEnvironment('ENV', defaultValue: 'dev');
-
 const isEnvProd = buildEnv == 'prod';
 const isEnvUat = buildEnv == 'uat';
 const isEnvDev = buildEnv == 'dev';
+
+const buildStore = String.fromEnvironment('STORE');
+const isStoreHuawei = buildStore == 'huawei';
 
 /// 运行时可选环境枚举，与 [buildEnv] 区分：当前请求发往哪由 provider 决定。
 enum AppEnv {
