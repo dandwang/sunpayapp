@@ -498,7 +498,7 @@ class _SummaryTile extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(title, style: textStyle),
-        Text(subtitle, style: textStyle),
+        Flexible(child: Text(subtitle, style: textStyle)),
       ],
     );
   }

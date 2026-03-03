@@ -53,7 +53,7 @@ class ElecBillPage extends ConsumerWidget {
             ),
             _Summary(value),
             const SizedBox(height: 20),
-            _BottonHints(),
+            _BottomHints(),
             const SizedBox(height: 30),
             _SubmitButton(),
           ],
@@ -348,7 +348,7 @@ class _Summary extends ConsumerWidget with _Providers {
   }
 }
 
-class _BottonHints extends ConsumerWidget {
+class _BottomHints extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     late final textStyle = Theme.of(context).textTheme.bodyMedium;
@@ -498,7 +498,7 @@ class _SummaryTile extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(title, style: textStyle),
-        Text(subtitle, style: textStyle),
+        Flexible(child: Text(subtitle, style: textStyle)),
       ],
     );
   }

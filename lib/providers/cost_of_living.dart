@@ -33,7 +33,9 @@ Future<List<ColDescription>> lifePaymentList(Ref ref) async {
 class ColSelectedCoin extends _$ColSelectedCoin {
   @override
   String? build() {
-    return null;
+    final config = ref.read(getPhoneBillConfigProvider).value!;
+    final coins = config.availableCoins;
+    return coins.length == 1 ? coins.first : null;
   }
 
   void set(String coin) {

@@ -494,7 +494,7 @@
       "mismatch": "两次输入的密码不一致"
     },
     "phoneNumber": {
-      "invalid": "无效的号码"
+      "invalid": "暂不支持该号段"
     }
   },
   "exchange": {

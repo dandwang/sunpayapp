@@ -11,7 +11,6 @@ import '../pages/payment_process.dart';
 import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
 import '../providers/inputs.dart';
-import '../providers/me.dart';
 import '../providers/pay_crypto.dart';
 import '../providers/cost_of_living.dart';
 import '../providers/values.dart';
@@ -52,6 +51,8 @@ class PhoneBillPage extends ConsumerWidget {
               thickness: 0.5,
             ),
             _Summary(),
+            const SizedBox(height: 20),
+            _BottomHints(),
             const SizedBox(height: 30),
             _SubmitButton(),
           ],
@@ -79,7 +80,12 @@ class PhoneBillPage extends ConsumerWidget {
         backgroundColor: Colors.white,
       ),
       backgroundColor: Colors.white,
-      body: SafeArea(child: child),
+      body: GestureDetector(
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: SafeArea(child: child),
+      ),
     );
   }
 }
@@ -123,12 +129,12 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
   @override
   void initState() {
     super.initState();
-    Future(() {
-      final me = ref.read(meProvider).value;
-      controller.text = me?.phoneNumber ?? '';
-      ref.read(telNoProvider.notifier).set(controller.text);
-      isValidate(controller.text);
-    });
+    // Future(() {
+    //   final me = ref.read(meProvider).value;
+    //   controller.text = me?.phoneNumber ?? '';
+    //   ref.read(telNoProvider.notifier).set(controller.text);
+    //   isValidate(controller.text);
+    // });
   }
 
   void isValidate(String telNo) {
@@ -163,7 +169,7 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
       errorText: error.isEmpty ? null : error,
       maxLength: 10,
       leading: const Text(
-        '  +855  ',
+        ' +855  ',
         style: TextStyle(fontSize: 15, color: AppColors.grey8F),
       ),
       onChanged: (text) {
@@ -195,11 +201,13 @@ class _CoinSelector extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final coin = ref.watch(colSelectedCoinProvider);
+    final config = ref.read(getPhoneBillConfigProvider).value!;
+    final coins = config.availableCoins;
     return SelectorView(
       title: t.costOfLiving.coin,
       placeholder: t.costOfLiving.pCoin,
       value: coin,
-      onTap: () => onCoinPick(ref),
+      onTap: coins.length == 1 ? null : () => onCoinPick(ref),
     );
   }
 }
@@ -208,67 +216,58 @@ class _AmountSelector extends ConsumerWidget with _Providers {
   const _AmountSelector({required this.data});
   final PhoneBillConfig data;
 
-  void onProductPick(WidgetRef ref) async {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final telNo = ref.watch(telNoProvider);
-    final selectedProduct = ref.read(selectedPhoneBillProductProvider);
     if (!telNo.startsWith('0') && telNo.length < 2) {
-      return;
+      ref.invalidate(selectedPhoneBillProductProvider);
+      return const SizedBox();
     }
     if (telNo.startsWith('0') && telNo.length < 3) {
-      return;
+      ref.invalidate(selectedPhoneBillProductProvider);
+      return const SizedBox();
     }
+    final product = ref.watch(selectedPhoneBillProductProvider);
     final prefix = telNo.startsWith('0')
         ? telNo.substring(0, 3)
         : '0${telNo.substring(0, 2)}';
     final products = data.findProducts(prefix);
+    if (products != null && products.isNotEmpty) {
+      final index = products.indexWhere((e) => e.id == product?.id);
+      if (index < 0) {
+        ref.invalidate(selectedPhoneBillProductProvider);
+      }
+    }
     if (products == null || products.isEmpty) {
-      showToast(t.costOfLiving.toast.unsupport);
-      return;
+      return const SizedBox();
     }
-    final product = await showAppSheet<PhoneBillProduct>(
-      ref.context,
-      builder: (_) {
-        return _ProductSheet(products: products, selected: selectedProduct);
-      },
-    );
-    if (product != null) {
-      ref.read(selectedPhoneBillProductProvider.notifier).set(product);
-    }
-  }
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(telNoProvider, (_, code) {
-      final telNo = ref.watch(telNoProvider);
-      final selectedProduct = ref.read(selectedPhoneBillProductProvider);
-      if (selectedProduct == null) {
-        return;
-      }
-      if (!telNo.startsWith('0') && telNo.length < 2) {
-        ref.invalidate(selectedPhoneBillProductProvider);
-        return;
-      }
-      if (telNo.startsWith('0') && telNo.length < 3) {
-        ref.invalidate(selectedPhoneBillProductProvider);
-        return;
-      }
-      final prefix = telNo.startsWith('0')
-          ? telNo.substring(0, 3)
-          : '0${telNo.substring(0, 2)}';
-      final products = data.findProducts(prefix);
-      if (products != null && products.isNotEmpty) {
-        final index = products.indexWhere((e) => e.id == selectedProduct.id);
-        if (index < 0) {
-          ref.invalidate(selectedPhoneBillProductProvider);
-        }
-      }
-    });
-    final product = ref.watch(selectedPhoneBillProductProvider);
-    return SelectorView(
-      title: t.costOfLiving.amount,
-      placeholder: t.costOfLiving.pAmount,
-      value: product != null ? '${product.amount} ${product.coin}' : null,
-      onTap: () => onProductPick(ref),
+    final textStyle = Theme.of(context).textTheme.bodyMedium;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(t.costOfLiving.amount, style: textStyle),
+          GridView.count(
+            shrinkWrap: true,
+            crossAxisCount: 4,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 15,
+            childAspectRatio: 2,
+            physics: const NeverScrollableScrollPhysics(),
+            children: List.generate(products.length, (index) {
+              return _ProductTile(
+                product: products[index],
+                selected: products[index].id == product?.id,
+                onTap: () {
+                  ref.read(selectedPhoneBillProductProvider.notifier).set(products[index]);
+                },
+              );
+            }),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -372,6 +371,40 @@ class _Summary extends ConsumerWidget with _Providers {
   }
 }
 
+class _BottomHints extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    late final textStyle = Theme.of(context).textTheme.bodyMedium;
+    final desc = ref.watch(fetchBillsDescriptionProvider(ColMode.phone));
+    return switch (desc) {
+      AsyncData(:final value) when value.bizDesc != null => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+        margin: const EdgeInsets.symmetric(horizontal: 15),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFAE5),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          spacing: 10,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Text(
+            //   t.bills.introduce,
+            //   style: textStyle,
+            // ),
+            Text(
+              value.bizDesc!,
+              style: textStyle?.copyWith(color: const Color(0xFFF66F00)),
+            ),
+          ],
+        ),
+      ),
+      _ => const SizedBox(),
+    };
+  }
+}
+
 class _SubmitButton extends ConsumerWidget with _Providers {
   void onSubmit(WidgetRef ref) async {
     final telNo = ref.read(telNoProvider);
@@ -443,6 +476,41 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   }
 }
 
+class _ProductTile extends StatelessWidget {
+  const _ProductTile({
+    required this.product,
+    this.selected = false,
+    required this.onTap
+  });
+  final PhoneBillProduct product;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final bgColor = switch (selected) {
+      true => AppColors.primary,
+      _ => AppColors.background3,
+    };
+    final textColor = switch (selected) {
+      true => Colors.white,
+      _ => Colors.black,
+    };
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        color: bgColor,
+        child: Center(
+          child: Text(
+            '\$${product.amount}',
+            style: TextStyle(color: textColor),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _SummaryTile extends StatelessWidget {
   const _SummaryTile({
     required this.isPrimary,
@@ -465,7 +533,7 @@ class _SummaryTile extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(title, style: textStyle),
-        Text(subtitle, style: textStyle),
+        Flexible(child: Text(subtitle, style: textStyle)),
       ],
     );
   }
@@ -482,108 +550,4 @@ mixin _Providers {
       boolValueProvider(BoolValueClan.addFavorite);
   BoolValueProvider get loadingProvider =>
       boolValueProvider(BoolValueClan.rechargeLoading);
-}
-
-class _ProductSheet extends ConsumerWidget {
-  const _ProductSheet({required this.products, this.selected});
-  final List<PhoneBillProduct> products;
-  final PhoneBillProduct? selected;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final size = MediaQuery.of(context).size.width;
-    const columns = 5;
-    final itemWidth = (size - 30 - (columns - 1) * 10) / columns;
-
-    Widget child = Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const SizedBox(height: 5),
-        Container(
-          width: 60,
-          height: 4,
-          decoration: BoxDecoration(
-            color: AppColors.greyC5,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-        ListTile(
-          title: Text(t.costOfLiving.pAmount, style: const TextStyle().large()),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: List.generate(products.length, (index) {
-              return _ProductTile(
-                products[index],
-                selected: selected,
-                width: itemWidth,
-                onTap: () {
-                  Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).pop(products[index]);
-                },
-              );
-            }),
-          ),
-        ),
-        const SizedBox(height: 24),
-      ],
-    );
-
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(
-        color: AppColors.greyF6,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      child: SafeArea(child: child),
-    );
-  }
-}
-
-class _ProductTile extends StatelessWidget {
-  const _ProductTile(
-    this.product, {
-    this.selected,
-    required this.width,
-    required this.onTap,
-  });
-  final PhoneBillProduct product;
-  final PhoneBillProduct? selected;
-  final double width;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final isSelected = selected?.id == product.id;
-    Widget child = SizedBox(
-      width: width,
-      child: AspectRatio(
-        aspectRatio: 1.2,
-        child: Container(
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary : Colors.white,
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: Center(
-            child: Text(
-              '\$ ${product.amount}',
-              style: const TextStyle().medium().colored(
-                isSelected ? Colors.white : Colors.black,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    return CupertinoButton(
-      padding: EdgeInsets.zero,
-      onPressed: onTap,
-      child: child,
-    );
-  }
 }
