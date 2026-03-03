@@ -13,7 +13,6 @@ import '../providers/exchange.dart';
 import '../providers/inputs.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
-import '../utils/geometries.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
@@ -37,19 +36,19 @@ class _ExchangePageState extends ConsumerState<ExchangePage> {
       AsyncValue(isLoading: true) => const Center(
         child: CupertinoActivityIndicator(),
       ),
-      AsyncData(:final value) => Column(
-        children: [
-          _ToCurrencyPickerView(value, _controller),
-          const SizedBox(height: 20),
-          _FromCurrencyPickerView(value, _controller),
-          const SizedBox(height: 20),
-          _AmountInput(value, _controller),
-          const SizedBox(height: 30),
-          _Summary(value),
-          const Spacer(),
-          _SubmitButton(value),
-          SizedBox(height: bottomPadding + 16),
-        ],
+      AsyncData(:final value) => SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 24),
+        child: Column(
+          children: [
+            _ToCurrencyPickerView(value, _controller),
+            const SizedBox(height: 20),
+            _FromCurrencyPickerView(value, _controller),
+            const SizedBox(height: 20),
+            _AmountInput(value, _controller),
+            const SizedBox(height: 30),
+            _Summary(value),
+          ],
+        ),
       ),
       AsyncValue(:final error) => Center(
         child: Column(
@@ -67,6 +66,11 @@ class _ExchangePageState extends ConsumerState<ExchangePage> {
         ),
       ),
     };
+
+    final submitButton = switch (coinPairs) {
+      AsyncData(:final value) => _SubmitButton(value),
+      _ => const SizedBox(),
+    };
     return Scaffold(
       appBar: AppBar(
         title: Text(t.exchange.self),
@@ -81,6 +85,7 @@ class _ExchangePageState extends ConsumerState<ExchangePage> {
         },
         child: child,
       ),
+      bottomNavigationBar: submitButton,
     );
   }
 
@@ -205,20 +210,15 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
         child: const Icon(Icons.refresh, size: 18, color: AppColors.grey8F),
       ),
     };
-    return Stack(
-      alignment: Alignment.topRight,
-      children: [
-        SelectorView(
-          title: t.exchange.fromCoin,
-          leading: assetName != null
-              ? SizedBox(height: 25, child: Image.asset(assetName))
-              : null,
-          value: coin?.symbol,
-          placeholder: t.common.select,
-          onTap: () => onCoinPick(ref),
-        ),
-        Padding(padding: const EdgeInsets.only(right: 15), child: balanceView),
-      ],
+    return SelectorView(
+      title: t.exchange.fromCoin,
+      leading: assetName != null
+          ? SizedBox(height: 25, child: Image.asset(assetName))
+          : null,
+      value: coin?.symbol,
+      placeholder: t.common.select,
+      subtitle: balanceView,
+      onTap: () => onCoinPick(ref),
     );
   }
 }
@@ -402,7 +402,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       }
     }
 
-    return StateButton(
+    final child = StateButton(
       label: t.common.confirm,
       state: state,
       onPressed: () {
@@ -423,6 +423,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
         context.pushNamed(AppRoute.exchangeConfirm.name, extra: data);
       },
     );
+    return SafeArea(minimum: const EdgeInsets.only(bottom: 24), child: child,);
   }
 }
 
@@ -448,7 +449,7 @@ class _SummaryTile extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(title, style: textStyle),
-        Text(subtitle, style: textStyle),
+        Flexible(child: Text(subtitle, style: textStyle)),
       ],
     );
   }

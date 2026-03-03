@@ -245,7 +245,7 @@ class TextInputView extends StatelessWidget {
 
 /// 选择视图
 /// +----------------------------------+
-/// | [title]                          |
+/// | [title]               [subtitle] |
 /// |+--------------------------------+|
 /// ||[initialValue]                  ||
 /// |+--------------------------------+|
@@ -258,6 +258,7 @@ class SelectorView extends StatelessWidget {
     required this.placeholder,
     this.value,
     this.leading,
+    this.subtitle,
     this.onTap,
   });
 
@@ -271,6 +272,7 @@ class SelectorView extends StatelessWidget {
 
   /// Widgets
   final Widget? leading;
+  final Widget? subtitle;
 
   /// Callbacks
   final VoidCallback? onTap;
@@ -326,7 +328,14 @@ class SelectorView extends StatelessWidget {
         if (title != null)
           ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 25),
-            child: Text(title!, style: textStyle),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(title!, style: textStyle),
+                if (subtitle != null)
+                  Flexible(child: subtitle!),
+              ],
+            ),
           ),
         child,
       ],

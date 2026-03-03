@@ -24,18 +24,18 @@ class TransferConfirmPage extends StatelessWidget {
       appBar: AppBar(backgroundColor: Colors.white),
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Column(
-          spacing: 20,
-          children: [
-            _TopView(data: data),
-            _Divider(),
-            _BottomView(data: data),
-            const Spacer(),
-            _SubmitButton(data: data),
-            const SizedBox(height: 24),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            spacing: 20,
+            children: [
+              _TopView(data: data),
+              _Divider(),
+              _BottomView(data: data),
+            ],
+          ),
         ),
       ),
+      bottomNavigationBar: _SubmitButton(data: data),
     );
   }
 }
@@ -127,11 +127,11 @@ class _BottomView extends _Widget {
           ),
         if (accountName != null)
           Text(
-            accountName,
+            accountName * 4,
             style: const TextStyle().size(24).w500(),
             textAlign: TextAlign.center,
           ),
-        if (!data.user.isKyced)
+        // if (!data.user.isKyced)
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
@@ -369,10 +369,13 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final loading = ref.watch(loadingProvider);
     final state = loading ? ButtonState.loading : ButtonState.enabled;
-    return StateButton(
-      label: t.common.confirm,
-      state: state,
-      onPressed: () => onSubmit(ref),
+    return SafeArea(
+      minimum: const EdgeInsets.only(bottom: 24),
+      child: StateButton(
+        label: t.common.confirm,
+        state: state,
+        onPressed: () => onSubmit(ref),
+      ),
     );
   }
 }

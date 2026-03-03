@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -257,6 +259,10 @@ class StateButton extends StatelessWidget {
       _ => AppColors.greyC5,
     };
 
+    final fontSize = textStyle?.fontSize ?? 16.0;
+    final textScaler = MediaQuery.of(context).textScaler;
+    final scale = sqrt(textScaler.scale(fontSize) / fontSize);
+
     Widget child = switch (state) {
       ButtonState.loading => const Center(
         child: CupertinoActivityIndicator(radius: 8),
@@ -267,9 +273,7 @@ class StateButton extends StatelessWidget {
     Widget contentView = Container(
       width: double.infinity,
       margin: margin,
-      constraints: BoxConstraints(
-        minHeight: height
-      ),
+      height: height * scale,
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(6),
