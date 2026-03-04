@@ -127,11 +127,11 @@ class _BottomView extends _Widget {
           ),
         if (accountName != null)
           Text(
-            accountName * 4,
+            accountName,
             style: const TextStyle().size(24).w500(),
             textAlign: TextAlign.center,
           ),
-        // if (!data.user.isKyced)
+        if (!data.user.isKyced)
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
