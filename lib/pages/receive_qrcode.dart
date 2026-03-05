@@ -184,7 +184,7 @@ class _Qrcode extends ConsumerWidget with _Providers {
                 const SizedBox(height: 20),
                 const AppDottedLine(),
                 const SizedBox(height: 10),
-                _CoinLimitView(),
+                // /* if (coin == null || amount.isEmpty)  */_CoinLimitView(),
                 const SizedBox(height: 10),
                 Stack(
                   children: [
@@ -205,7 +205,7 @@ class _Qrcode extends ConsumerWidget with _Providers {
                       ),
                   ],
                 ),
-                Container(
+                coin == null || amount.isEmpty ? Container(
                   width: double.infinity,
                   margin: const EdgeInsets.all(12),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -218,7 +218,7 @@ class _Qrcode extends ConsumerWidget with _Providers {
                     style: const TextStyle(color: Color(0xFFFF8D28), ),
                     textAlign: .center,
                   ),
-                ),
+                ) : const SizedBox(height: 20),
                 const SizedBox(height: 4),
               ],
             ),
