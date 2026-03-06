@@ -280,6 +280,8 @@ class _ScanPageState extends ConsumerState<ScanPage> {
           extra: payee,
         );
       }
+    } catch (err) {
+      showErrorToast(err);
     } finally {
       hideLoading();
       // wait for route transition to complete
