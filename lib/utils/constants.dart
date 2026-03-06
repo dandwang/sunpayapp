@@ -14,7 +14,7 @@ const isEnvUat = buildEnv == 'uat';
 const isEnvDev = buildEnv == 'dev';
 
 const buildStore = String.fromEnvironment('STORE');
-const isStoreHuawei = buildStore == 'huawei';
+const isBuildingForHuaweiStore = buildStore == 'huawei';
 
 /// 运行时可选环境枚举，与 [buildEnv] 区分：当前请求发往哪由 provider 决定。
 enum AppEnv {

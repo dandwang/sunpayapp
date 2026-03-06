@@ -475,7 +475,7 @@ class _MainButtons extends ConsumerWidget {
         showCustomerService(context);
       },
     );
-    final buttons = isStoreHuawei
+    final buttons = isBuildingForHuaweiStore
         ? [
             transferButton,
             lifeButton,
