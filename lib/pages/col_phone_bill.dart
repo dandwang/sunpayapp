@@ -175,6 +175,9 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
       onChanged: (text) {
         ref.read(telNoProvider.notifier).set(text);
         isValidate(text);
+        if (text.isEmpty) {
+          ref.invalidate(selectedPhoneBillProductProvider);
+        }
       },
       inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
     );
@@ -220,11 +223,9 @@ class _AmountSelector extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final telNo = ref.watch(telNoProvider);
     if (!telNo.startsWith('0') && telNo.length < 2) {
-      ref.invalidate(selectedPhoneBillProductProvider);
       return const SizedBox();
     }
     if (telNo.startsWith('0') && telNo.length < 3) {
-      ref.invalidate(selectedPhoneBillProductProvider);
       return const SizedBox();
     }
     final product = ref.watch(selectedPhoneBillProductProvider);
@@ -232,12 +233,6 @@ class _AmountSelector extends ConsumerWidget with _Providers {
         ? telNo.substring(0, 3)
         : '0${telNo.substring(0, 2)}';
     final products = data.findProducts(prefix);
-    if (products != null && products.isNotEmpty) {
-      final index = products.indexWhere((e) => e.id == product?.id);
-      if (index < 0) {
-        ref.invalidate(selectedPhoneBillProductProvider);
-      }
-    }
     if (products == null || products.isEmpty) {
       return const SizedBox();
     }

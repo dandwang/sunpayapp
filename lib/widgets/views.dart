@@ -103,7 +103,7 @@ class TitleTile extends StatelessWidget {
 ///
 /// ```
 /// +-------------------------------+----
-/// |[title]                        | 25
+/// |[title]              [subtitle]| 25
 /// +-------------------------------+----
 /// |[TextField]                    | 44
 /// +-------------------------------+----
@@ -117,6 +117,7 @@ class TextInputView extends StatelessWidget {
     this.title,
     required this.placeholder,
     this.errorText,
+    this.subtitle,
     this.leading,
     this.trailing,
     this.focusNode,
@@ -141,6 +142,7 @@ class TextInputView extends StatelessWidget {
   final String? errorText;
 
   /// Widgets
+  final Widget? subtitle;
   final Widget? leading;
   final Widget? trailing;
 
@@ -220,7 +222,14 @@ class TextInputView extends StatelessWidget {
         if (title != null)
           ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 25),
-            child: Text(title!, style: textStyle),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(title!, style: textStyle),
+                if (subtitle != null)
+                  Flexible(child: subtitle!),
+              ],
+            ),
           ),
         child,
         if (!ignoreError)

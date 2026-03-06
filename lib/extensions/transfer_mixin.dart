@@ -241,46 +241,40 @@ class _AccountInputState extends ConsumerState<_AccountInput>
       TransferMode.lantonPay => null,
       _ => 24,
     };
-    return Stack(
-      children: [
-        TextInputView(
-          focusNode: focusNode,
-          controller: controller,
-          title: widget.title,
-          placeholder: t.transfer.pAccount,
-          readOnly: widget.initValue != null && widget.initValue!.isNotEmpty,
-          errorText: error.isEmpty ? null : error,
-          maxLength: maxLength,
-          leading: leading,
-          trailing: loading
-              ? const Padding(
-                  padding: EdgeInsets.only(right: 15),
-                  child: CupertinoActivityIndicator(radius: 8),
-                )
-              : null,
-          onChanged: (text) {
-            ref.read(accountErrorProvider.notifier).set('');
-            ref.invalidate(accountProvider(widget.initValue));
-            if (widget.mode == TransferMode.lantonPay && text.length >= 9) {
-              onAccountFetch(text);
-            }
-            debugPrint('-------> ${kmMobileReg.hasMatch(text)}');
-            if (widget.mode == TransferMode.bakongWallet && kmMobileReg.hasMatch(text)) {
-              onAccountFetch(text);
-            }
-          },
-          inputFormatters: [FilteringTextInputFormatter.allow(regExp)],
-        ),
-        if (widget.showAccountName ?? false)
-          Positioned(
-            top: 0,
-            right: 16,
-            child: Text(
+    return TextInputView(
+      focusNode: focusNode,
+      controller: controller,
+      title: widget.title,
+      placeholder: t.transfer.pAccount,
+      readOnly: widget.initValue != null && widget.initValue!.isNotEmpty,
+      errorText: error.isEmpty ? null : error,
+      maxLength: maxLength,
+      leading: leading,
+      trailing: loading
+          ? const Padding(
+              padding: EdgeInsets.only(right: 15),
+              child: CupertinoActivityIndicator(radius: 8),
+            )
+          : null,
+      subtitle: (widget.showAccountName ?? false)
+          ? Text(
               user?.name ?? '',
               style: const TextStyle(color: AppColors.grey77),
-            ),
-          ),
-      ],
+            )
+          : null,
+      onChanged: (text) {
+        ref.read(accountErrorProvider.notifier).set('');
+        ref.invalidate(accountProvider(widget.initValue));
+        if (widget.mode == TransferMode.lantonPay && text.length >= 9) {
+          onAccountFetch(text);
+        }
+        debugPrint('-------> ${kmMobileReg.hasMatch(text)}');
+        if (widget.mode == TransferMode.bakongWallet &&
+            kmMobileReg.hasMatch(text)) {
+          onAccountFetch(text);
+        }
+      },
+      inputFormatters: [FilteringTextInputFormatter.allow(regExp)],
     );
   }
 
