@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../common/providers/values.dart';
+import '../common/regular_expressions.dart';
+import '../i18n/strings.g.dart';
 import '../models/kyc.dart';
 import '../providers/dio.dart';
 
 part 'kyc.g.dart';
+
+final kycFirstNameErrorProvider = nullableValueProvider<String>(
+  'kycFirstNameError',
+);
+final kycLastNameErrorProvider = nullableValueProvider<String>(
+  'kycLastNameError',
+);
 
 @riverpod
 Future<KycData> kycData(Ref ref) async {
@@ -76,7 +86,7 @@ class KycImages extends _$KycImages {
     return images;
   }
 
-  void setImage(String? url, { required int at }) {
+  void setImage(String? url, {required int at}) {
     if (at == 0) {
       state = [url, state?[1]];
     } else {
@@ -115,6 +125,12 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     final lastNameC = ref.read(kycLastNameProvider(kycData?.lastName));
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
     final cardNoC = ref.read(kycCardNumberProvider(kycData?.cardNunber));
+    final firstNameOk = _checkPersonName(isFirstName: true);
+    final lastNameOk = _checkPersonName(isFirstName: false);
+    if (!firstNameOk || !lastNameOk) {
+      state = false;
+      return;
+    }
     if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
       state = false;
       return;
@@ -124,5 +140,25 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
       return;
     }
     state = true;
+  }
+
+  bool _checkPersonName({required bool isFirstName}) {
+    final kycData = ref.read(kycDataProvider).value;
+    final controller = isFirstName
+        ? ref.read(kycFirstNameProvider(kycData?.firstName))
+        : ref.read(kycLastNameProvider(kycData?.lastName));
+    final name = controller.text;
+    final errorProvider = isFirstName
+        ? kycFirstNameErrorProvider
+        : kycLastNameErrorProvider;
+    if (name.isNotEmpty &&
+        !regexKhmerLetters.hasMatch(name) &&
+        !regexEnglishLetters.hasMatch(name)) {
+      ref.read(errorProvider.notifier).set(t.error.input.onlyEnglishOrKhmer);
+      return false;
+    } else {
+      ref.read(errorProvider.notifier).set(null);
+      return true;
+    }
   }
 }

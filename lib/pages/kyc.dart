@@ -425,10 +425,12 @@ class _FirstNameInput extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final error = ref.watch(kycFirstNameErrorProvider);
     return TextInputView(
       title: t.kyc.firstName,
       placeholder: t.kyc.pFirstName,
       maxLength: 255,
+      errorText: error,
       controller: ref.watch(kycFirstNameProvider(initValue)),
     );
   }
@@ -440,10 +442,12 @@ class _LastNameInput extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final error = ref.watch(kycLastNameErrorProvider);
     return TextInputView(
       title: t.kyc.lastName,
       placeholder: t.kyc.pLastName,
       maxLength: 255,
+      errorText: error,
       controller: ref.watch(kycLastNameProvider(initValue)),
     );
   }

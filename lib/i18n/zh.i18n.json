@@ -487,7 +487,8 @@
       "minAmountAllowed": "最小输入金额：$amount",
       "mustBeEnglish": "只能输入英文字母数字标点",
       "mustBeEnglishLetters": "只能输入英文字母",
-      "mustNotBeEmpty": "不能为空"
+      "mustNotBeEmpty": "不能为空",
+      "onlyEnglishOrKhmer": "只能输入英文或高棉语"
     },
     "password": {
       "length": "密码长度必须大于等于8位",

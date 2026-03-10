@@ -487,7 +487,8 @@
       "minAmountAllowed": "Minimum input amount: $amount",
       "mustBeEnglish": "Only English letters, numbers, and punctuation",
       "mustBeEnglishLetters": "Only English letters",
-      "mustNotBeEmpty": "Cannot be empty"
+      "mustNotBeEmpty": "Cannot be empty",
+      "onlyEnglishOrKhmer": "Only English or Khmer can be entered"
     },
     "password": {
       "length": "Password must be at least 8 characters",

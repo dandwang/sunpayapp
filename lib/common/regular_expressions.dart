@@ -20,3 +20,4 @@ final regexAlphanumericWithPunctuation = RegExp(r'^[a-zA-Z0-9\s.,!?;:-]+$');
 final regexAllUpperCaseLetters = RegExp(r'^[A-Z\W\d_]+$');
 final regexThunesFieldsList = RegExp(r'\[[^\[\]]+\]');
 final regexEmail = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+final regexKhmerLetters = RegExp(r'^[\u1780-\u17FF\s]+$');
