@@ -207,9 +207,10 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
   Widget build(BuildContext context) {
     final countries = ref.read(supportCountriesProvider).value!;
     final country = ref.watch(phoneBillSelectedCountryProvider).value!;
+    final textColor = countries.length == 1 ? AppColors.grey8F : Colors.black;
     Widget leading = Text(
-      ' +${country.areaNumber}  ',
-      style: const TextStyle(fontSize: 15, color: AppColors.grey8F),
+      '  ${country.areaNumber}  ',
+      style: TextStyle(fontSize: 15, color: textColor),
     );
     if (countries.length > 1) {
       leading = GestureDetector(
@@ -217,7 +218,12 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
         child: Row(
           children: [
             leading,
-            const Icon(Icons.arrow_drop_down, size: 18,),
+            Icon(
+              Icons.arrow_drop_down,
+              size: 18,
+              color: textColor,
+            ),
+            const SizedBox(width: 5,),
           ],
         ),
       );
@@ -467,12 +473,14 @@ class _SubmitButton extends ConsumerWidget with _Providers {
     final telNo = ref.read(telNoProvider);
     final coin = ref.read(colSelectedCoinProvider);
     final product = ref.read(selectedPhoneBillProductProvider);
+    final country = ref.read(phoneBillSelectedCountryProvider).value!;
     try {
       final data = {
-        'mobileArea': '855',
+        'mobileArea': country.areaNumber,
         'mobileNo': telNo,
         'payCurrency': coin,
         'productId': product!.id,
+        'countryId': country.countryId
       };
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createPhoneBillOrderProvider(data).future);
