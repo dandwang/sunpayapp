@@ -180,6 +180,7 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
         }
       },
       inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
+      keyboardType: TextInputType.number,
     );
   }
 }
