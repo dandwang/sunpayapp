@@ -384,6 +384,8 @@ class _MainButtons extends ConsumerWidget {
       initialValue: ref.read(sharedPrefsProvider).lifeHasNew,
     );
     final me = ref.watch(meProvider).value;
+    final isNormalUser = me != null && !me.isReviewer;
+    final hideEntries = !isNormalUser && isBuildingForHuaweiStore;
     final permissions = ref.watch(apiGetPermissionsProvider).value;
     final itemWidth = ((MediaQuery.of(context).size.width - 32) / 3) * 0.8;
     final verticalLine = DottedLine(
@@ -475,7 +477,7 @@ class _MainButtons extends ConsumerWidget {
         showCustomerService(context);
       },
     );
-    final buttons = isBuildingForHuaweiStore
+    final buttons = hideEntries
         ? [
             transferButton,
             lifeButton,
