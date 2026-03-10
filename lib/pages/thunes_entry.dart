@@ -1014,12 +1014,11 @@ class _DesensitizedTextCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Positioned(
     left: 4,
-    right: 48,
-    top: 10,
-    bottom: 5, /// 为啥不设置为0, 为了避免遮住圆角
+    right: 48, // clear button
+    top: MediaQuery.of(context).textScaler.scale(14) / 2, // title on box
+    bottom: MediaQuery.of(context).textScaler.scale(16), // error text
     child: IgnorePointer(
       child: Container(
-        height: 44,
         padding: const EdgeInsets.all(8),
         color: Colors.white,
         child: Text(desensitizedText),
