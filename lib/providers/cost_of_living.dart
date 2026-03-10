@@ -33,7 +33,8 @@ Future<List<ColDescription>> lifePaymentList(Ref ref) async {
 class ColSelectedCoin extends _$ColSelectedCoin {
   @override
   String? build() {
-    final config = ref.read(getPhoneBillConfigProvider).value!;
+    final country = ref.read(phoneBillSelectedCountryProvider).value!;
+    final config = ref.read(getPhoneBillConfigProvider(country.countryId)).value!;
     final coins = config.availableCoins;
     return coins.length == 1 ? coins.first : null;
   }
@@ -45,11 +46,20 @@ class ColSelectedCoin extends _$ColSelectedCoin {
 
 /// >>>>>>>>>>>>>>>>>>>>>> 话费 BEGIN <<<<<<<<<<<<<<<<<<<<<<<<<<<<
 @riverpod
-Future<PhoneBillConfig> getPhoneBillConfig(Ref ref) async {
+Future<List<SupportCountry>> supportCountries(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.post('/recharge/support/countries');
+  return (response.data['data'] as List)
+    .map((e) => SupportCountry.from(e))
+    .toList();
+}
+
+@riverpod
+Future<PhoneBillConfig> getPhoneBillConfig(Ref ref, String countryId) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
     '/recharge/support/config',
-    data: {'countryId': '2'},
+    data: {'countryId': countryId},
   );
   return PhoneBillConfig.from(response.data['data']);
 }
@@ -75,6 +85,19 @@ Future<ColBillResult> getPhoneBillOrder(Ref ref, String orderId) async {
     data: {'orderNo': orderId},
   );
   return ColBillResult.from(response.data['data'], PaymentType.phoneBill);
+}
+
+@riverpod
+class PhoneBillSelectedCountry extends _$PhoneBillSelectedCountry {
+  @override
+  Future<SupportCountry> build() async {
+    final countries = await ref.watch(supportCountriesProvider.future);
+    return countries.first;
+  }
+
+  void set(SupportCountry value) {
+    state = AsyncValue.data(value);
+  }
 }
 
 @riverpod

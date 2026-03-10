@@ -92,6 +92,37 @@ abstract class WaterBillConfig with _$WaterBillConfig {
   List<String> get coins => availableCoins.split(',');
 }
 
+class SupportCountry {
+  SupportCountry._({
+    required this.areaNumber,
+    required this.countryCode,
+    required this.countryId,
+    required this.currencyCode,
+    required this.ename,
+    required this.cname
+  });
+
+  factory SupportCountry.from(Map object) {
+    return SupportCountry._(
+      areaNumber: object['areaNumber'],
+      countryCode: object['countryCode'],
+      countryId: object['countryId'],
+      currencyCode: object['currencyCode'],
+      ename: object['ename'],
+      cname: object['cname']
+    );
+  }
+
+  final String areaNumber;
+  final String countryCode;
+  final String countryId;
+  final String currencyCode;
+  final String ename;
+  final String cname;
+
+  late final String flag;
+}
+
 class PhoneBillConfig {
   PhoneBillConfig._(
     this._rules, {

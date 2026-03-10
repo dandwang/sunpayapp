@@ -28,36 +28,58 @@ class PhoneBillPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final config = ref.watch(getPhoneBillConfigProvider);
-    final child = switch (config) {
+    final country = ref.watch(phoneBillSelectedCountryProvider);
+    final child = switch (country) {
       AsyncValue(isLoading: true) => const Center(
         child: CupertinoActivityIndicator(),
       ),
-      AsyncData(:final value) => SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 24),
-        child: Column(
-          children: [
-            _Header(),
-            _PhoneNumberInput(value),
-            _CoinSelector(),
-            const SizedBox(height: 20),
-            _AmountSelector(data: value),
-            const SizedBox(height: 20),
-            // _AddToFavorite(),
-            const Divider(
-              indent: 15,
-              endIndent: 15,
-              color: AppColors.greyEE,
-              thickness: 0.5,
-            ),
-            _Summary(),
-            const SizedBox(height: 20),
-            _BottomHints(),
-            const SizedBox(height: 30),
-            _SubmitButton(),
-          ],
+      AsyncData(:final value) => switch (ref.watch(
+        getPhoneBillConfigProvider(value.countryId),
+      )) {
+        AsyncValue(isLoading: true) => const Center(
+          child: CupertinoActivityIndicator(),
         ),
-      ),
+        AsyncData(:final value) => SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 24),
+          child: Column(
+            children: [
+              _Header(),
+              _PhoneNumberInput(value),
+              _CoinSelector(),
+              const SizedBox(height: 20),
+              _AmountSelector(data: value),
+              const SizedBox(height: 20),
+              // _AddToFavorite(),
+              const Divider(
+                indent: 15,
+                endIndent: 15,
+                color: AppColors.greyEE,
+                thickness: 0.5,
+              ),
+              _Summary(),
+              const SizedBox(height: 20),
+              _BottomHints(),
+              const SizedBox(height: 30),
+              _SubmitButton(),
+            ],
+          ),
+        ),
+        AsyncValue(:final error) => Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('$error', style: const TextStyle().small().grey8F()),
+              FilledButton.icon(
+                onPressed: () {
+                  ref.invalidate(getPhoneBillConfigProvider);
+                },
+                label: Text(t.common.reload),
+                icon: const Icon(Icons.refresh),
+              ),
+            ],
+          ),
+        ),
+      },
       AsyncValue(:final error) => Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -65,7 +87,7 @@ class PhoneBillPage extends ConsumerWidget {
             Text('$error', style: const TextStyle().small().grey8F()),
             FilledButton.icon(
               onPressed: () {
-                ref.invalidate(getPhoneBillConfigProvider);
+                ref.invalidate(phoneBillSelectedCountryProvider);
               },
               label: Text(t.common.reload),
               icon: const Icon(Icons.refresh),
@@ -74,6 +96,7 @@ class PhoneBillPage extends ConsumerWidget {
         ),
       ),
     };
+
     return Scaffold(
       appBar: AppBar(
         title: Text(t.costOfLiving.phone.selfSample),
@@ -159,8 +182,47 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
     }
   }
 
+  void onPickingCountry() async {
+    final countries = ref.read(supportCountriesProvider).value!;
+    final country = ref.read(phoneBillSelectedCountryProvider).value!;
+    final countryAreaNumber = await showAppSheet<String>(
+      ref.context,
+      builder: (_) => ListTileSheet(
+        title: t.transfer.pickCoin,
+        items: countries.map((e) => e.areaNumber).toList(),
+        selectedItem: country.areaNumber,
+      ),
+    );
+    if (countryAreaNumber == null) {
+      return;
+    }
+    if (countryAreaNumber == country.areaNumber) {
+      return;
+    }
+    final selectedCountry = countries.firstWhere((e) => e.areaNumber == countryAreaNumber);
+    ref.read(phoneBillSelectedCountryProvider.notifier).set(selectedCountry);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final countries = ref.read(supportCountriesProvider).value!;
+    final country = ref.watch(phoneBillSelectedCountryProvider).value!;
+    Widget leading = Text(
+      ' +${country.areaNumber}  ',
+      style: const TextStyle(fontSize: 15, color: AppColors.grey8F),
+    );
+    if (countries.length > 1) {
+      leading = GestureDetector(
+        onTap: onPickingCountry,
+        child: Row(
+          children: [
+            leading,
+            const Icon(Icons.arrow_drop_down, size: 18,),
+          ],
+        ),
+      );
+    }
+
     final error = ref.watch(errorProvider);
     return TextInputView(
       controller: controller,
@@ -168,10 +230,7 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
       placeholder: t.costOfLiving.pTelNo,
       errorText: error.isEmpty ? null : error,
       maxLength: 10,
-      leading: const Text(
-        ' +855  ',
-        style: TextStyle(fontSize: 15, color: AppColors.grey8F),
-      ),
+      leading: leading,
       onChanged: (text) {
         ref.read(telNoProvider.notifier).set(text);
         isValidate(text);
@@ -187,8 +246,9 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
 
 class _CoinSelector extends ConsumerWidget {
   void onCoinPick(WidgetRef ref) async {
+    final country = ref.read(phoneBillSelectedCountryProvider).value!;
     final selectedCoin = ref.watch(colSelectedCoinProvider);
-    final config = ref.read(getPhoneBillConfigProvider).value!;
+    final config = ref.read(getPhoneBillConfigProvider(country.countryId)).value!;
     final coin = await showAppSheet<String>(
       ref.context,
       builder: (_) => ListTileSheet(
@@ -204,8 +264,9 @@ class _CoinSelector extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final country = ref.watch(phoneBillSelectedCountryProvider).value!;
     final coin = ref.watch(colSelectedCoinProvider);
-    final config = ref.read(getPhoneBillConfigProvider).value!;
+    final config = ref.read(getPhoneBillConfigProvider(country.countryId)).value!;
     final coins = config.availableCoins;
     return SelectorView(
       title: t.costOfLiving.coin,
