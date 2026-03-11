@@ -640,7 +640,7 @@ class _ThunesField extends ConsumerWidget {
       ThunesKey.middlename ||
       ThunesKey.lastname2 => _TextInput(
         field: field,
-        validator: englishLettersValidator,
+        validator: englishLettersWithoutBlankValidator,
         desensitizer: (text) => text?.desensitizedThunesPersonName,
       ),
       ThunesKey.nativename => _TextInput(

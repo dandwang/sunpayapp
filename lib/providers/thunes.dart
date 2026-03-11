@@ -246,7 +246,6 @@ class ThunesUtils extends _$ThunesUtils {
   }
 
   String? preferredWithdrawWayId(ThunesCountryConfig countryConfig) {
-    const chinaUnionPayWithdrawWayId = isEnvProd ? '2136' : '2067';
     final withdrawWayConfig = countryConfig.withdrawWays.firstWhereOrNull(
       (e) => e.withdrawWayId == chinaUnionPayWithdrawWayId,
     );

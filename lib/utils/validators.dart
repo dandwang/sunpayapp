@@ -38,6 +38,15 @@ FormFieldValidator<String> emailValidator = (input) {
   return null;
 };
 
+FormFieldValidator<String> englishLettersWithoutBlankValidator = (input) {
+  final error = notEmptyValidator(input);
+  if (error != null) return error;
+  if (!regexEnglishLettersWithoutBlank.hasMatch(input!)) {
+    return t.error.input.mustBeEnglishLetters;
+  }
+  return null;
+};
+
 FormFieldValidator<String> englishLettersValidator = (input) {
   final error = notEmptyValidator(input);
   if (error != null) return error;

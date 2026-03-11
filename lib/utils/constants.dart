@@ -44,3 +44,5 @@ String h5DocBaseUrlForEnv(String env) {
 const iosAppStoreURL = 'https://apps.apple.com/app/id$appAppleID';
 const androidMarketURL =
     'https://play.google.com/store/apps/details?id=$appPackageName';
+
+const chinaUnionPayWithdrawWayId = isEnvProd ? '2136' : '2067';
