@@ -189,12 +189,12 @@ Future<ThunesFee?> thunesFee(Ref ref) async {
 }
 
 @riverpod
-Map<String, String> thunesEditingFieldInfo(Ref ref, ThunesFieldType type) {
+Map<String, String?> thunesEditingFieldInfo(Ref ref, ThunesFieldType type) {
   final notifier = ref.read(thunesUtilsProvider.notifier);
   final fields = ref.watch(thunesSelectedFieldListProvider(type));
   return {
     for (final field in fields)
-      field.key.underlyingValue: notifier.readField(field)!,
+      field.key.underlyingValue: notifier.readField(field),
   };
 }
 
@@ -341,7 +341,7 @@ class ThunesUtils extends _$ThunesUtils {
 
   String? _readFullPhoneNumber(ThunesField field) {
     final countryDialCode = ref.read(field.selectedValueProvider) ?? '';
-    final phoneNumber = ref.read(field.inputTextProvider);
+    final phoneNumber = ref.read(field.inputTextProvider).trim();
     if (countryDialCode.isEmpty && phoneNumber.isEmpty) return '';
     final countryDialCodeWithoutPlus = countryDialCode.trimStart('+');
     return '+$countryDialCodeWithoutPlus $phoneNumber';
@@ -353,7 +353,7 @@ class ThunesUtils extends _$ThunesUtils {
   String? _readSelectedValue(ThunesField field) =>
       ref.read(field.selectedValueProvider);
   String? _readInputTextValue(ThunesField field) =>
-      ref.read(field.inputTextProvider);
+      ref.read(field.inputTextProvider).trim();
 
   void _setFullPhoneNumber(ThunesField field, String? fullPhoneNumber) {
     if (fullPhoneNumber == null) {

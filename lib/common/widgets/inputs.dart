@@ -42,6 +42,7 @@ class TextFieldInput extends ConsumerStatefulWidget {
   final EdgeInsets? contentPadding;
   final List<TextInputFormatter>? inputFormatters;
   final TextInputType? keyboardType;
+  final TextCapitalization? textCapitalization;
   final bool obscureText;
   final AutovalidateMode? autovalidateMode;
   final String? Function(String?)? validator;
@@ -74,6 +75,7 @@ class TextFieldInput extends ConsumerStatefulWidget {
     this.contentPadding,
     this.inputFormatters,
     this.keyboardType,
+    this.textCapitalization,
     this.obscureText = false,
     this.autovalidateMode,
     this.validator,
@@ -179,6 +181,7 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
             maxLength: widget.maxLength,
             inputFormatters: widget.inputFormatters,
             keyboardType: widget.keyboardType,
+            textCapitalization: widget.textCapitalization ?? TextCapitalization.none,
             onChanged: (value) {
               // sync suffix icon state with controller's text
               setState(() {});

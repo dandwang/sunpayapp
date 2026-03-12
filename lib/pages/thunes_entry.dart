@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/utils/constants.dart';
 
 import '../common/providers/debounce.dart';
 import '../common/providers/values.dart';
@@ -54,6 +55,21 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
       for (final type in ThunesFieldType.values) {
         ref.read(thunesUtilsProvider.notifier).resetAllFields(type);
       }
+      final isChinaUnionPay = withdrawWayId == chinaUnionPayWithdrawWayId;
+      if (isChinaUnionPay) {
+        const idType = 'NATIONAL_ID';
+        ref
+          ..read(
+            const ThunesBeneficiaryField(
+              ThunesKey.idType,
+            ).selectedValueProvider.notifier,
+          ).set(idType)
+          ..read(
+            const ThunesSenderField(
+              ThunesKey.idType,
+            ).selectedValueProvider.notifier,
+          ).set(idType);
+      }
     });
 
     ref.listenManual(thunesSavedSenderProvider, (_, asyncValue) {
@@ -80,6 +96,7 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
       ..watch(thunesSelectedContactProvider)
       ..watch(apiGetCountryListProvider)
       ..watch(apiThunesGetCountryListProvider);
+    final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
     return Form(
       key: _formKey,
       child: AppScaffold(
@@ -130,6 +147,36 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
             child: ActionButton(
               text: t.common.next,
               onPressed: () {
+                final isChinaUnionPay =
+                    withdrawWayId == chinaUnionPayWithdrawWayId;
+                if (isChinaUnionPay) {
+                  // special for china union pay,
+                  // use idNumber as china resident id number
+                  final beneficiaryIdNumber = ref.read(
+                    const ThunesBeneficiaryField(
+                      ThunesKey.idNumber,
+                    ).inputTextProvider,
+                  );
+                  ref
+                      .read(
+                        const ThunesBeneficiaryField(
+                          ThunesKey.code,
+                        ).resetInputProvider.notifier,
+                      )
+                      .set(beneficiaryIdNumber);
+                  final senderIdNumber = ref.read(
+                    const ThunesSenderField(
+                      ThunesKey.idNumber,
+                    ).inputTextProvider,
+                  );
+                  ref
+                      .read(
+                        const ThunesSenderField(
+                          ThunesKey.code,
+                        ).resetInputProvider.notifier,
+                      )
+                      .set(senderIdNumber);
+                }
                 final enabled = _formKey.currentState!.validate();
                 if (!enabled) {
                   showToast(t.error.input.completeFilling);
@@ -140,14 +187,15 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
                     '💡💡💡 $type ${ref.read(thunesEditingFieldInfoProvider(type))}',
                   );
                 }
+
                 context.pushNamed(AppRoute.thunesInputAmount.name);
 
-                // const field = ThunesCreditField(ThunesKey.branchNumber);
+                // const field = ThunesCreditField(ThunesKey.idNumber);
                 // final inputValue = ref.read(field.inputTextProvider);
                 // final resetValue = ref.read(field.resetInputProvider);
                 // final selectedValue = ref.read(field.selectedValueProvider);
                 // print(
-                //   '💡💡💡 ${field.key}: inputValue $inputValue, resetValue $resetValue, selectedValue $selectedValue',
+                //   '💡💡💡 ${field.key}: inputValue: $inputValue, resetValue: $resetValue, selectedValue: $selectedValue',
                 // );
               },
             ),
@@ -554,6 +602,8 @@ class _ThunesField extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedCountryCode = ref.watch(thunesSelectedCountryCodeProvider);
+    final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
+    final isChinaUnionPay = withdrawWayId == chinaUnionPayWithdrawWayId;
     return switch (field.key) {
       ThunesKey.msisdn => _PhoneNumberField(
         field,
@@ -566,10 +616,13 @@ class _ThunesField extends ConsumerWidget {
       ThunesKey.idCountryIsoCode ||
       ThunesKey.countryOfBirthIsoCode ||
       ThunesKey.nationalityCountryIsoCode => _CountryField(field),
-      ThunesKey.idType => _DropdownMenu(
-        field: field,
-        entries: ThunesDropdown.entries(ThunesDropdownIdType.values),
-      ),
+      ThunesKey.idType =>
+        isChinaUnionPay
+            ? const SizedBox.shrink()
+            : _DropdownMenu(
+                field: field,
+                entries: ThunesDropdown.entries(ThunesDropdownIdType.values),
+              ),
       ThunesKey.gender => _DropdownMenu(
         field: field,
         entries: ThunesDropdown.entries(ThunesDropdownGender.values),
@@ -607,13 +660,16 @@ class _ThunesField extends ConsumerWidget {
         },
       ),
       // china resident id number
-      ThunesKey.code => _TextInput(
-        field: field,
-        validator: selectedCountryCode == 'CHN'
-            ? chinaResidentIdNumberValidator
-            : null,
-        desensitizer: (text) => text?.desensitizedThunesIdNumber,
-      ),
+      ThunesKey.code =>
+        isChinaUnionPay
+            ? const SizedBox.shrink()
+            : _TextInput(
+                field: field,
+                validator: selectedCountryCode == 'CHN'
+                    ? chinaResidentIdNumberValidator
+                    : null,
+                desensitizer: (text) => text?.desensitizedThunesIdNumber,
+              ),
       ThunesKey.idNumber => Consumer(
         builder: (context, ref, _) {
           final validator = ref
@@ -640,12 +696,17 @@ class _ThunesField extends ConsumerWidget {
       ThunesKey.middlename ||
       ThunesKey.lastname2 => _TextInput(
         field: field,
-        validator: englishLettersWithoutBlankValidator,
+        validator: thunesPersonNameValidator,
         desensitizer: (text) => text?.desensitizedThunesPersonName,
+        textCapitalization: TextCapitalization.characters,
       ),
       ThunesKey.nativename => _TextInput(
         field: field,
         desensitizer: (text) => text?.desensitizedThunesPersonName,
+      ),
+      ThunesKey.address => _TextInput(
+        field: field,
+        validator: thunesAddressValidator,
       ),
       _ => _TextInput(field: field),
     };
@@ -717,18 +778,25 @@ class _TextInput extends ConsumerWidget {
   final Validator? validator;
   final String? forceErrorText;
   final Desensitizer? desensitizer;
+  final TextCapitalization? textCapitalization;
 
   const _TextInput({
     required this.field,
     this.validator,
     this.forceErrorText,
     this.desensitizer,
+    this.textCapitalization,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
+    final isChinaUnionPay = withdrawWayId == chinaUnionPayWithdrawWayId;
+    final isIdNumberField = field.key == ThunesKey.idNumber;
     return _Box(
-      title: field.localizedKeyName,
+      title: isChinaUnionPay && isIdNumberField
+          ? t.thunes.sender.code
+          : field.localizedKeyName,
       child: TextFieldInput(
         inputProvider: field.inputTextProvider,
         resetProvider: field.resetInputProvider,
@@ -739,6 +807,7 @@ class _TextInput extends ConsumerWidget {
         validator: validator ?? notEmptyValidator,
         forceErrorText: forceErrorText,
         keyboardType: field.keyboardType,
+        textCapitalization: textCapitalization,
         inputFormatters: [LengthLimitingTextInputFormatter(field.maxLength)],
       ),
     );
@@ -810,6 +879,7 @@ class _DateFieldState extends ConsumerState<_DateField> {
     final dateString = ref.watch(provider);
     final date = dateString != null ? DateTime.tryParse(dateString) : null;
     return FormField(
+      initialValue: dateString,
       validator: nonNullValidator,
       builder: (FormFieldState fieldState) => Consumer(
         builder: (context, ref, _) {
@@ -876,6 +946,7 @@ class _CountryFieldState extends ConsumerState<_CountryField> {
         .watch(thunesCountryProvider(countryCode: countryCode))
         .value;
     return FormField(
+      initialValue: countryCode,
       validator: nonNullValidator,
       builder: (FormFieldState fieldState) => Consumer(
         builder: (context, ref, _) {
@@ -940,12 +1011,13 @@ class _DropdownMenuState extends ConsumerState<_DropdownMenu> {
   @override
   Widget build(BuildContext context) {
     final provider = widget.field.selectedValueProvider;
-    final value = ref.watch(provider);
+    final selectedValue = ref.watch(provider);
     final selectedEntry = widget.entries.firstWhereOrNull(
-      (e) => e.value == value,
+      (e) => e.value == selectedValue,
     );
     _controller.text = selectedEntry?.label ?? '';
     return FormField(
+      initialValue: selectedValue,
       validator: nonNullValidator,
       builder: (FormFieldState fieldState) => Consumer(
         builder: (context, ref, _) {
