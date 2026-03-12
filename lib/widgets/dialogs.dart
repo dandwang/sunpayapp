@@ -143,17 +143,19 @@ Future<bool?> showAppUpdateDialog({
                               SizedBox(
                                 width: double.infinity,
                                 child: FilledButton(
-                                  onPressed: () {
-                                    Navigator.of(context).pop(true);
-                                    if (Platform.isIOS) {
-                                      launchUrlString(iosAppStoreURL);
-                                    } else {
-                                      if (appUpdate.downloadUrl?.isNotEmpty ??
-                                          false) {
-                                        launchUrlString(appUpdate.downloadUrl!);
-                                      } else {
-                                        launchUrlString(androidMarketURL);
+                                  onPressed: () async {
+                                    if (!forced) {
+                                      Navigator.of(context).pop();
+                                    }
+                                    final url = switch (Platform.isIOS) {
+                                      true => iosAppStoreURL,
+                                      _ => switch(appUpdate.downloadUrl?.isNotEmpty ?? false) {
+                                        true => appUpdate.downloadUrl!,
+                                        _ => androidMarketURL,
                                       }
+                                    };
+                                    if (await canLaunchUrlString(url)) {
+                                      launchUrlString(url);
                                     }
                                   },
                                   style: FilledButton.styleFrom(
