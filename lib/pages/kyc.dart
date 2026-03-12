@@ -923,15 +923,18 @@ class _CardTypePickerView extends StatelessWidget {
           actions: const [CloseButton(), SizedBox(width: 5)],
         ),
         const SizedBox(height: 1),
-        buildTile(
-          t.kyc.idCard,
+        ListTile(
+          title: Text(t.kyc.idCard),
           onTap: () {
             Navigator.of(context).pop(KycCardType.id);
           },
         ),
-        const SizedBox(height: 1),
-        buildTile(
-          t.kyc.passport,
+        ListTile(
+          title: Text(t.kyc.passport),
+          subtitle: Text(
+            t.kyc.passportHints,
+            style: const TextStyle(color: AppColors.primary),
+          ),
           onTap: () {
             Navigator.of(context).pop(KycCardType.passport);
           },
@@ -942,7 +945,7 @@ class _CardTypePickerView extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: const BoxDecoration(
-        color: AppColors.greyF5,
+        // color: AppColors.greyF5,
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: child,

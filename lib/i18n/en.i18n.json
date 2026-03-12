@@ -633,6 +633,7 @@
     "pFirstName": "Please enter your first name",
     "pLastName": "Please enter your surname",
     "passport": "Passport",
+    "passportHints": "*For non-Cambodian citizens, please select your passport for verification",
     "reauth": "Reverify",
     "requestAfterKyc": "Resubmit after KYC approval",
     "safeTitle": "KYC Verification",

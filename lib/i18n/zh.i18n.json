@@ -633,6 +633,7 @@
     "pFirstName": "请输入名字",
     "pLastName": "请输入姓氏",
     "passport": "护照",
+    "passportHints": "*非柬埔寨国家人员，请选择护照进行认证",
     "reauth": "重新认证",
     "requestAfterKyc": "认证通过后重新发起请求",
     "safeTitle": "KYC安全认证",
