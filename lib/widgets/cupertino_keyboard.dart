@@ -7,7 +7,7 @@ import '../extensions/text_style.dart';
 
 
 /// 苹果数字键盘-长方形按钮
-class CupertinoNumberKeyboard extends StatelessWidget {
+class CupertinoNumberKeyboard extends StatefulWidget {
   const CupertinoNumberKeyboard({
     super.key,
     this.random = false,
@@ -19,25 +19,32 @@ class CupertinoNumberKeyboard extends StatelessWidget {
   final VoidCallback onBackspace;
 
   @override
-  Widget build(BuildContext context) {
-    final itemWidth = (MediaQuery.of(context).size.width - 24) / 3;
-    final itemHeight = 46.0;
-    final size = Size(itemWidth, itemHeight);
-    final items = [
-      _KeyButton(size: size, label: '1', onPressed: () => onInput('1')),
-      _KeyButton(size: size, label: '2', onPressed: () => onInput('2')),
-      _KeyButton(size: size, label: '3', onPressed: () => onInput('3')),
-      _KeyButton(size: size, label: '4', onPressed: () => onInput('4')),
-      _KeyButton(size: size, label: '5', onPressed: () => onInput('5')),
-      _KeyButton(size: size, label: '6', onPressed: () => onInput('6')),
-      _KeyButton(size: size, label: '7', onPressed: () => onInput('7')),
-      _KeyButton(size: size, label: '8', onPressed: () => onInput('8')),
-      _KeyButton(size: size, label: '9', onPressed: () => onInput('9')),
-      _KeyButton(size: size, label: '0', onPressed: () => onInput('0')),
-    ];
-    if (random) {
+  createState() => _CupertinoNumberKeyboard();
+}
+
+class _CupertinoNumberKeyboard extends State<CupertinoNumberKeyboard> {
+  final itemHeight = 46.0;
+  final items = List.generate(10, (index) => '${index == 9 ? 0 : index + 1}');
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (widget.random) {
       items.shuffle();
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final itemWidth = (MediaQuery.of(context).size.width - 24) / 3;
+    final size = Size(itemWidth, itemHeight);
+
+    final newItems = items.map((item) => _KeyButton(
+      size: size,
+      label: item,
+      onPressed: () => widget.onInput(item))
+    ).toList();
 
     return Container(
       height: 260,
@@ -50,10 +57,10 @@ class CupertinoNumberKeyboard extends StatelessWidget {
         spacing: 6,
         runSpacing: 6,
         children: [
-          ...items.sublist(0, 9),
+          ...newItems.sublist(0, 9),
           SizedBox(width: size.width, height: size.height,),
-          items.last,
-          _BackspaceButton(size: size, onPressed: onBackspace,)
+          newItems.last,
+          _BackspaceButton(size: size, onPressed: widget.onBackspace,)
         ],
       ),
     );
@@ -61,7 +68,7 @@ class CupertinoNumberKeyboard extends StatelessWidget {
 }
 
 /// 苹果数字键盘-圆形按钮
-class CupertinoNumberKeyboard2 extends StatelessWidget {
+class CupertinoNumberKeyboard2 extends StatefulWidget {
   const CupertinoNumberKeyboard2({
     super.key,
     this.maxHeight = 370,
@@ -79,28 +86,30 @@ class CupertinoNumberKeyboard2 extends StatelessWidget {
   final VoidCallback onBackspace;
 
   @override
+  State<StatefulWidget> createState() => _CupertinoNumberKeyboard2();
+}
+
+class _CupertinoNumberKeyboard2 extends State<CupertinoNumberKeyboard2> {
+  final items = List.generate(10, (index) => '${index == 9 ? 0 : index + 1}');
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.random) {
+      items.shuffle();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (_, c) {
-      final keyButtons = [
-        _KeyButton2(label: '1', onPressed: () => onInput('1')),
-        _KeyButton2(label: '2', onPressed: () => onInput('2')),
-        _KeyButton2(label: '3', onPressed: () => onInput('3')),
-        _KeyButton2(label: '4', onPressed: () => onInput('4')),
-        _KeyButton2(label: '5', onPressed: () => onInput('5')),
-        _KeyButton2(label: '6', onPressed: () => onInput('6')),
-        _KeyButton2(label: '7', onPressed: () => onInput('7')),
-        _KeyButton2(label: '8', onPressed: () => onInput('8')),
-        _KeyButton2(label: '9', onPressed: () => onInput('9')),
-        _KeyButton2(label: '0', onPressed: () => onInput('0')),
-      ];
-      if (random) {
-        keyButtons.shuffle();
-      }
+      final keyButtons = items.map((item) => _KeyButton2(label: item, onPressed: () => widget.onInput(item))).toList();
+      
       return Container(
-        padding: padding,
+        padding: widget.padding,
         constraints: BoxConstraints(
           minHeight: 0,
-          maxHeight: min(maxHeight, c.maxHeight)
+          maxHeight: min(widget.maxHeight, c.maxHeight)
         ),
         child: Column(
           spacing: 20,
@@ -127,12 +136,12 @@ class CupertinoNumberKeyboard2 extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  if (showDot)
-                    _KeyButton2(label: '.', onPressed: () => onInput('.'),)
+                  if (widget.showDot)
+                    _KeyButton2(label: '.', onPressed: () => widget.onInput('.'),)
                   else
                     const _KeyButton2(),
                   keyButtons.last,
-                  _KeyButton2(isBackspace: true, onPressed: () => onBackspace(),),
+                  _KeyButton2(isBackspace: true, onPressed: () => widget.onBackspace()),
                 ],
               )
             ),

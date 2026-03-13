@@ -13,6 +13,8 @@ import '../extensions/generics.dart';
 import '../models/advertisement.dart';
 import '../models/apis.dart';
 import '../models/assets.dart';
+import '../models/bakong_link_account_info.dart';
+import '../models/bakong_link_account_verify_pin_result.dart';
 import '../models/bill.dart';
 import '../models/coin.dart';
 import '../models/currency.dart';
@@ -28,6 +30,7 @@ import '../pages/country_picker.dart';
 import '../providers/access_token.dart';
 import 'date_range.dart';
 import 'dio.dart';
+import 'values.dart';
 
 part 'apis.g.dart';
 
@@ -1022,6 +1025,106 @@ class ApiExportBillsList extends _$ApiExportBillsList {
       );
     });
   }
+}
+
+@riverpod
+/// bakong 关联账户信息
+Future<BakongLinkAccountInfo> apiBakongLinkAccountInfo(Ref ref) {
+  final dio = ref.watch(dioProvider);
+
+  return dio
+      .get('/user/bakong/link-account/info')
+      .then((response) => BakongLinkAccountInfo.fromJson(response.apiData));
+}
+
+@riverpod
+/// 添加 bakong pin
+Future<void> apiBakongLinkAccountAddPin(Ref ref, {
+  required String pin,
+}) {
+  final dio = ref.watch(dioProvider);
+
+  return dio
+    .post(
+      '/user/bakong/link-account/addPin',
+      data: {
+        'pin': pin,
+      }
+    )
+    .then((response) => response.apiData);
+}
+
+@riverpod
+/// 修改pin-校验旧pin
+Future<BakongLinkAccountVerifyPinResult> apiBakongLinkAccountVerifyPin(Ref ref, {
+  required String pin,
+}) {
+  final dio = ref.watch(dioProvider);
+
+  return dio
+    .post(
+      '/user/bakong/link-account/verifyPin',
+      data: {
+        'pin': pin,
+      }
+    )
+    .then((response) => BakongLinkAccountVerifyPinResult.fromJson(response.apiData));
+}
+
+@riverpod
+/// 修改pin-发送验证码
+Future<void> apiBakongLinkAccountModifyPinSendCode(Ref ref, {
+  required String sn,
+}) {
+  final dio = ref.watch(dioProvider);
+  final result = ref.read(objectValueProvider<BakongLinkAccountVerifyPinResult>(.bakongLinkAccountVerifyPinResult));
+
+  return dio
+    .post(
+      '/user/bakong/link-account/modifyPinSendCode',
+      data: {
+        'sn': result?.sn,
+      }
+    )
+    .then((response) => response.apiData);
+}
+
+@riverpod
+/// 修改pin-校验验证码
+Future<bool> apiBakongLinkAccountModifyPinVerifiyCode(Ref ref, {
+  required String code,
+}) {
+  final dio = ref.watch(dioProvider);
+  final result = ref.read(objectValueProvider<BakongLinkAccountVerifyPinResult>(.bakongLinkAccountVerifyPinResult));
+
+  return dio
+    .post(
+      '/user/bakong/link-account/pinVerifiyCode',
+      data: {
+        'sn': result?.sn,
+        'code': code,
+      }
+    )
+    .then((response) => true);
+}
+
+@riverpod
+/// 修改pin-输入新pin码
+Future<void> apiBakongLinkAccountmodifyPin(Ref ref, {
+  required String pin,
+}) {
+  final dio = ref.watch(dioProvider);
+  final result = ref.read(objectValueProvider<BakongLinkAccountVerifyPinResult>(.bakongLinkAccountVerifyPinResult));
+
+  return dio
+    .post(
+      '/user/bakong/link-account/modifyPin',
+      data: {
+        'sn': result?.sn,
+        'pin': pin,
+      }
+    )
+    .then((response) => response.apiData);
 }
 
 extension on Response {

@@ -29,6 +29,8 @@ class AppColors {
   static const orange = Color(0xFFF37337);
   static const orangeF6 = Color(0xFFFDFAF6);
   static const orange60 = Color(0xFFFF6600);
+  static const orange98 = Color(0xFFDB983B);
+  static const orange28 = Color(0xFFFF8D28);
   static const red = Color(0xFFE21A1A);
   static const error = Color(0xFFB00020);
   static const blue = Color(0xFF005EFF);

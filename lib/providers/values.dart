@@ -28,6 +28,7 @@ enum StringValueClan {
   nameError,
   passwordError,
   transferBank,
+  bakongPinVerifyPhoneNumber,
 }
 
 enum IntValueClan { general, cardType, refreshHome }
@@ -58,6 +59,9 @@ enum BoolValueClan {
   transferUserLoading,
   rechargeLoading,
   confirmLoading,
+  bakongPinCodeSet,
+  bakongPinModify,
+  bakongPinCodeVerifying
 }
 
 @riverpod
@@ -180,6 +184,7 @@ enum ObjectClan {
   thunesSenderIdDeliveryDate,
   thunesSenderIdExpirationDate,
   exportBillsRequestTime,
+  bakongLinkAccountVerifyPinResult,
 }
 
 @riverpod

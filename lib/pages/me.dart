@@ -1,6 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lanton/providers/apis.dart';
 import 'package:lanton/utils/colors.dart';
 
 import '../i18n/strings.g.dart';
@@ -22,6 +24,7 @@ class MePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).value;
     final appUpdateInfo = ref.watch(appUpdateProvider).value;
+    final bakongLinkAccountInfo = ref.watch(apiBakongLinkAccountInfoProvider);
     final hasBadge = appUpdateInfo != null && appUpdateInfo.unread;
     return Scaffold(
       appBar: AppBar(title: Text(t.me.self)),
@@ -140,6 +143,23 @@ class MePage extends ConsumerWidget {
                     onTap: () {
                       ref.read(appUpdateProvider.notifier).read();
                       context.pushNamed(AppRoute.settings.name);
+                    },
+                  ),
+                  AppListTile(
+                    leadingImage: 'assets/bakong_settings.png',
+                    titleText: t.me.bakongWallet,
+                    trailingText: bakongLinkAccountInfo.value?.linkStatus == true ? t.common.alreadyBound : t.common.notBound,
+                    trailing: bakongLinkAccountInfo.isLoading ? const CupertinoActivityIndicator() : null,
+                    hasDetail: true,
+                    onTap: () {
+                      if ( bakongLinkAccountInfo.isLoading) return;
+
+                      if (me?.isKYCed != true) { // 必须先进行实名认证
+                        context.pushNamed(AppRoute.kycAuth.name);
+                        return;
+                      }
+
+                      context.pushNamed(bakongLinkAccountInfo.value?.pinStatus == true ? AppRoute.bakongPinVerify.name : AppRoute.bakongPinSet.name);
                     },
                   ),
                 ],

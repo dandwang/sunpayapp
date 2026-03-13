@@ -136,6 +136,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           ? extraTransferType.localizedName(false)
           : '${t.transfer.self} - ${extraTransferType.localizedName(false)}',
     BizType.batchTransfer => t.batchTransfer.self,
+    BizType.bakongWalletPay => t.extraTransferType.bakongWalletPay,
     _ => bizType.localizedName,
   };
 
@@ -537,6 +538,7 @@ class BizType {
   static const transferIn = 'TRANSFER_IN';
   static const transferOut = 'TRANSFER_OUT';
   static const water = 'WATER';
+  static const bakongWalletPay = 'BAKONG_E_WALLET_PAY';
 
   final String id;
 

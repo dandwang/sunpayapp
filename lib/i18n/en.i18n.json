@@ -15,6 +15,29 @@
     "requireMobile": "Access your nickname and phone number",
     "requirePermissions": "Request the following permissions"
   },
+  "bakongPinBind": {
+    "subtitle": "Set BaKong Wallet PIN",
+    "tip": "Please enter a 6-digit PIN",
+    "tips": {
+      "one": "1. Enter a 6-digit PIN on this page",
+      "title": "PIN Setup Guide:",
+      "two": "2. Open the Bakong APP, tap “Add Account”, choose “lanton”, enter the phone number registered in LanTon APP and Bakong APP, enter the PIN set in LanTon APP, then enter the SMS code sent to your phone number and input your account number."
+    },
+    "title": "Set Wallet PIN"
+  },
+  "bakongPinConfirm": {
+    "error": "The two PINs do not match",
+    "subtitle": "Confirm BaKong Wallet PIN",
+    "tip": "Enter again",
+    "title": "Confirm Wallet PIN"
+  },
+  "bakongPinModify": {
+    "error": "PIN verification failed",
+    "helpText": "Forgot PIN?",
+    "subtitle": "Verify BaKong Wallet PIN",
+    "tip": "Enter the current Bakong E-wallet PIN to verify your identity",
+    "title": "Change Wallet PIN"
+  },
   "batchTransfer": {
     "fees": "Handling Fees",
     "hintText": "You are performing a batch transfer",
@@ -339,6 +362,7 @@
   },
   "common": {
     "agree": "Agree",
+    "alreadyBound": "Already linked",
     "authorize": "Authorize",
     "blankContent": "No Content",
     "cancel": "Cancel",
@@ -357,6 +381,7 @@
     "goSettings": "Go to Settings",
     "goToPay": "Go to payment",
     "next": "Next",
+    "notBound": "Not linked",
     "ok": "OK",
     "option": "Option",
     "pay": "Pay",
@@ -567,6 +592,7 @@
   "extraTransferType": {
     "bakongIn": "Receive via Bakong",
     "bakongOut": "Pay via Bakong",
+    "bakongWalletPay": "Transfer Out from Bakong E-Wallet",
     "khqrIn": "Receive via KHQR",
     "khqrOut": "Pay via KHQR",
     "nativeIn": "Transfer In via LantonPay",
@@ -712,6 +738,7 @@
     "hintForGoSettings": "Please enable location services in settings first."
   },
   "me": {
+    "bakongWallet": "Bakong E-Wallet",
     "contactUs": "Contact Us",
     "kyc": "KYC",
     "language": "Language",
@@ -746,6 +773,7 @@
   },
   "phone": {
     "anew": "New Phone Number",
+    "bakongTips": "Your Bakong E-Wallet is already linked. After changing your phone number, please re-link it in the Bakong app before continuing to use the E-wallet features.",
     "bound": "Linked Phone Number",
     "change": "Change Phone Number",
     "changeHint": "Please set a new login password (min. 8 characters).",
@@ -762,6 +790,7 @@
       "set": "Auto-Lock Time After Background",
       "third": "3 Minutes"
     },
+    "bakongPinVerifyPhoneNumber": "Change Wallet PIN",
     "change": "Change Password",
     "verify": "Verify Password"
   },
@@ -1098,6 +1127,7 @@
     "tokenExpired": "Your session has expired. Please log in again."
   },
   "verificationCode": {
+    "bakongPinModify": "Verify to Change Wallet PIN",
     "changePassword": "Change Password",
     "changePhoneNumber": "Change Phone Number",
     "countDown": "Resend in $seconds",

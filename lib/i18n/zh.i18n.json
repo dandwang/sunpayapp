@@ -15,6 +15,29 @@
     "requireMobile": "获取你的昵称和手机号码",
     "requirePermissions": "获取以下权限"
   },
+  "bakongPinBind": {
+    "subtitle": "设置BaKong钱包PIN",
+    "tip": "请输入一个6位数的PIN码",
+    "tips": {
+      "one": "1、在当前页面输入6位数字PIN密码",
+      "title": "PIN设置指南:",
+      "two": "2、打开Bakong APP，“添加账户”，选择“lanton”输入您在LanTonAPP和Bakong APP注册的电话号码并在输入LanTon APP中设置PIN码，输入发送到您手机号的短信，输入您的账户号码。"
+    },
+    "title": "设置钱包PIN码"
+  },
+  "bakongPinConfirm": {
+    "error": "两次PIN码不一致",
+    "subtitle": "确认BaKong钱包PIN",
+    "tip": "再次输入",
+    "title": "确认钱包PIN码"
+  },
+  "bakongPinModify": {
+    "error": "PIN码验证失败",
+    "helpText": "忘记PIN码？",
+    "subtitle": "验证BaKong钱包PIN",
+    "tip": "输入当前的Bakong E钱包PIN以验证身份",
+    "title": "修改钱包PIN码"
+  },
   "batchTransfer": {
     "fees": "手续费",
     "hintText": "你正在进行批量转账",
@@ -339,6 +362,7 @@
   },
   "common": {
     "agree": "同意",
+    "alreadyBound": "已绑定",
     "authorize": "授权",
     "blankContent": "内容为空",
     "cancel": "取消",
@@ -357,6 +381,7 @@
     "goSettings": "去设置",
     "goToPay": "去支付",
     "next": "下一步",
+    "notBound": "未绑定",
     "ok": "确定",
     "option": "可选",
     "pay": "支付",
@@ -567,6 +592,7 @@
   "extraTransferType": {
     "bakongIn": "Bakong收款",
     "bakongOut": "Bakong付款",
+    "bakongWalletPay": "Bakong E钱包转出",
     "khqrIn": "KHQR收款",
     "khqrOut": "KHQR支付",
     "nativeIn": "LantonPay转入",
@@ -712,6 +738,7 @@
     "hintForGoSettings": "请先在设置中开启位置服务"
   },
   "me": {
+    "bakongWallet": "Bakong E钱包",
     "contactUs": "联系我们",
     "kyc": "实名认证",
     "language": "语言",
@@ -746,6 +773,7 @@
   },
   "phone": {
     "anew": "新的手机号",
+    "bakongTips": "您已绑定Bakong E钱包，更换手机号后需在Bakong APP重新绑定后继续使用E钱包功能。",
     "bound": "绑定的手机号",
     "change": "修改手机号",
     "changeHint": "请设置新的登录密码，密码长度必须大于等于8位",
@@ -762,6 +790,7 @@
       "set": "切入后台后锁定时间",
       "third": "3分钟"
     },
+    "bakongPinVerifyPhoneNumber": "修改钱包PIN码",
     "change": "修改支付密码",
     "verify": "验证支付密码"
   },
@@ -1098,6 +1127,7 @@
     "tokenExpired": "您的登录已过期，请重新登录"
   },
   "verificationCode": {
+    "bakongPinModify": "修改钱包PIN码验证",
     "changePassword": "修改支付密码验证",
     "changePhoneNumber": "修改手机号验证",
     "countDown": "$seconds秒后重新发送",

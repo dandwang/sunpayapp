@@ -533,7 +533,7 @@ class AppListTile extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (hasTrailingText)
-                      AppText(trailingText!, size: AppFontSize.mediumSmall),
+                      AppText(trailingText!, size: AppFontSize.mediumSmall, color: AppColors.greyBB),
                     if (hasTrailingDetail) const TileTrailingArrow(),
                   ],
                 )

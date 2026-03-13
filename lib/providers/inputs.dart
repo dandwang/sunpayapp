@@ -46,6 +46,9 @@ enum TextInputClan {
   thunesPayerIdCardNumber,
   thunesWithdrawAmount,
   thunesSearchCountry,
+
+  bakongPinCodeSet,
+  bakongPinVerifyPhoneNumber,
 }
 
 enum TextResetClan {

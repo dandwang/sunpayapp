@@ -25,6 +25,7 @@ import 'verification_code.dart';
 enum VerifyPhoneNumberReason {
   changePhoneNumberVerifyOldPhoneNumber,
   changePhoneNumberVerifyNewPhoneNumber,
+  bakongPinVerifyPhoneNumber,
   changePinCodeVerifyPhoneNumber;
 
   String get title => switch (this) {
@@ -33,6 +34,7 @@ enum VerifyPhoneNumberReason {
     VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber =>
       t.phone.change,
     VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => t.pin.change,
+    VerifyPhoneNumberReason.bakongPinVerifyPhoneNumber => t.pin.bakongPinVerifyPhoneNumber,
   };
 
   String get description => switch (this) {
@@ -41,12 +43,14 @@ enum VerifyPhoneNumberReason {
     VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber =>
       t.phone.anew,
     VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => t.phone.self,
+    VerifyPhoneNumberReason.bakongPinVerifyPhoneNumber => t.phone.self,
   };
 
   bool get readOnly => switch (this) {
     VerifyPhoneNumberReason.changePhoneNumberVerifyOldPhoneNumber => true,
     VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber => false,
     VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => true,
+    VerifyPhoneNumberReason.bakongPinVerifyPhoneNumber => true,
   };
 
   TextInputProvider get phoneNumberProvider => switch (this) {
@@ -54,9 +58,8 @@ enum VerifyPhoneNumberReason {
       textInputProvider(TextInputClan.verifyOldPhoneNumber),
     VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber =>
       textInputProvider(TextInputClan.verifyNewPhoneNumber),
-    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => textInputProvider(
-      TextInputClan.verifyPhoneNumber,
-    ),
+    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber => textInputProvider(TextInputClan.verifyPhoneNumber),
+    VerifyPhoneNumberReason.bakongPinVerifyPhoneNumber => textInputProvider(TextInputClan.bakongPinVerifyPhoneNumber),
   };
 
   StringValueProvider get countryCodeProvider => switch (this) {
@@ -66,6 +69,8 @@ enum VerifyPhoneNumberReason {
       stringValueProvider(StringValueClan.countryCodeOnVerifyNewPhoneNumber),
     VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber =>
       stringValueProvider(StringValueClan.countryCodeOnVerifyPhoneNumber),
+    VerifyPhoneNumberReason.bakongPinVerifyPhoneNumber =>
+      stringValueProvider(StringValueClan.bakongPinVerifyPhoneNumber),
   };
 }
 
@@ -112,9 +117,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
               countryCodeProvider: reason.countryCodeProvider,
               phoneNumberProvider: reason.phoneNumberProvider,
               initialPhoneNumber:
-                  reason ==
-                      VerifyPhoneNumberReason
-                          .changePhoneNumberVerifyNewPhoneNumber
+                  reason == .changePhoneNumberVerifyNewPhoneNumber
                   ? ''
                   : me?.phoneNumber ?? '',
               readOnly: reason.readOnly,
@@ -132,9 +135,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
             ActionButton(
               text: t.common.next,
               onPressed: () async {
-                if (reason ==
-                    VerifyPhoneNumberReason
-                        .changePhoneNumberVerifyNewPhoneNumber) {
+                if (reason == .changePhoneNumberVerifyNewPhoneNumber) {
                   final passed = await _checkNewPhoneNumber(
                     ref,
                     countryCode,
@@ -150,33 +151,31 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                 );
                 if (canNext != true) return;
                 if (!context.mounted) return;
-                final isChanginPinCode =
-                    reason ==
-                    VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber;
                 final verificationCode = await showVerificationCodePage(
                   context,
-                  title: isChanginPinCode
-                      ? t.verificationCode.changePassword
-                      : t.verificationCode.changePhoneNumber,
+                  title: switch(reason) {
+                    .changePinCodeVerifyPhoneNumber => t.verificationCode.changePassword,
+                    .bakongPinVerifyPhoneNumber => t.verificationCode.bakongPinModify,
+                    _ => t.verificationCode.changePhoneNumber,
+                  },
                   telCode: countryCode,
                   telNo: phoneNumber,
-                  syncCallAfterVerified: isChanginPinCode
-                      ? (_) async => true // don't verify code for changing pin code
-                      : null,
+                  syncCallAfterVerified: switch(reason) {
+                    .changePinCodeVerifyPhoneNumber => (_) async => true,
+                    // .bakongPinVerifyPhoneNumber => (code) => ref.read(apiBakongLinkAccountModifyPinVerifiyCodeProvider(code: code).future),
+                    _ => null,
+                  },
                 );
                 if (verificationCode == null) return;
                 if (!context.mounted) return;
                 switch (reason) {
-                  case VerifyPhoneNumberReason
-                      .changePhoneNumberVerifyOldPhoneNumber:
+                  case .changePhoneNumberVerifyOldPhoneNumber:
                     // changePhoneNumber step 2: verify new phone number
                     context.pushNamed(
                       AppRoute.verifyPhoneNumber.name,
-                      extra: VerifyPhoneNumberReason
-                          .changePhoneNumberVerifyNewPhoneNumber,
+                      extra: VerifyPhoneNumberReason.changePhoneNumberVerifyNewPhoneNumber,
                     );
-                  case VerifyPhoneNumberReason
-                      .changePhoneNumberVerifyNewPhoneNumber:
+                  case .changePhoneNumberVerifyNewPhoneNumber:
                     // changePhoneNumber step 3: verify PIN code
                     final pinCode = await showPinCodeVerify(ref);
                     if (pinCode == null) return;
@@ -196,7 +195,7 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                     if (confirmed ?? false) {
                       ref.read(utilsProvider.notifier).logout();
                     }
-                  case VerifyPhoneNumberReason.changePinCodeVerifyPhoneNumber:
+                  case .changePinCodeVerifyPhoneNumber:
                     // changePinCode step 2: set pin code
                     final succeeded = await showPinCodeSetting(
                       context,
@@ -208,6 +207,9 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
                       showToast(t.common.xxxSucceeded(xxx: t.pin.change));
                       context.goNamed(AppRoute.home.name);
                     }
+                  case .bakongPinVerifyPhoneNumber:
+                    if (!context.mounted) return;
+                    context.pushNamed(AppRoute.bakongPinModify.name);
                 }
               },
             ),

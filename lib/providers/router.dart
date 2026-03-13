@@ -21,6 +21,9 @@ import '../modules/internal_message/pages/notes.dart';
 import '../modules/internal_message/providers.dart';
 import '../pages/asset_list.dart';
 import '../pages/authorization.dart';
+import '../pages/bakong_pin_confirm.dart';
+import '../pages/bakong_pin_set.dart';
+import '../pages/bakong_pin_verify.dart';
 import '../pages/batch_transfer.dart';
 import '../pages/bill_list.dart';
 import '../pages/cards.dart';
@@ -384,6 +387,7 @@ class _BottomAppBar extends ConsumerWidget {
                 ..invalidate(unreadNoteListProvider);
             case 1: // switch to me page
               ref.read(meProvider.notifier).reload();
+              ref.invalidate(apiBakongLinkAccountInfoProvider);
             default:
           }
           navigationShell.goBranch(index);
@@ -758,6 +762,36 @@ List<StatefulShellBranch> _branches = [
             path: AppRoute.settings.path,
             builder: (context, state) => const SettingsPage(),
           ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.bakongPinSet.name,
+            path: AppRoute.bakongPinSet.path,
+            builder: (context, state) => const BakongPinSetPage(type: .set),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.bakongPinModify.name,
+            path: AppRoute.bakongPinModify.path,
+            builder: (context, state) => const BakongPinSetPage(type: .modify),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.bakongPinConfirm.name,
+            path: AppRoute.bakongPinConfirm.path,
+            builder: (context, state) => const BakongPinConfirmPage(type: .set),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.bakongPinModifyConfirm.name,
+            path: AppRoute.bakongPinModifyConfirm.path,
+            builder: (context, state) => const BakongPinConfirmPage(type: .modify),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.bakongPinVerify.name,
+            path: AppRoute.bakongPinVerify.path,
+            builder: (context, state) => const BakongPinVerifyPage(),
+          ),
         ],
       ),
     ],
@@ -955,6 +989,7 @@ class _RouteObserver extends NavigatorObserver {
       case 1:
         // back to me page
         ref.read(meProvider.notifier).reload();
+        ref.invalidate(apiBakongLinkAccountInfoProvider);
       default:
     }
   }

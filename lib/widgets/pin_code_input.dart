@@ -34,11 +34,13 @@ class PinCodeInput extends StatelessWidget {
     this.threshold = 6,
     this.locked = false,
     this.forUpdate = false,
+    this.helpText,
     required this.onSubmitted,
   });
   final int threshold;
   final bool locked;
   final bool forUpdate;
+  final String? helpText;
   final ValueChanged<String> onSubmitted;
 
   @override
@@ -55,7 +57,7 @@ class PinCodeInput extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    t.pinCodeVerify.forget,
+                    helpText ?? t.pinCodeVerify.forget,
                     style: const TextStyle(color: AppColors.greyBB),
                     textAlign: .right,
                   ),
