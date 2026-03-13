@@ -341,7 +341,7 @@ class ThunesUtils extends _$ThunesUtils {
 
   String? _readFullPhoneNumber(ThunesField field) {
     final countryDialCode = ref.read(field.selectedValueProvider) ?? '';
-    final phoneNumber = ref.read(field.inputTextProvider).trim();
+    final phoneNumber = _readInputTextValue(field) ?? '';
     if (countryDialCode.isEmpty && phoneNumber.isEmpty) return '';
     final countryDialCodeWithoutPlus = countryDialCode.trimStart('+');
     return '+$countryDialCodeWithoutPlus $phoneNumber';

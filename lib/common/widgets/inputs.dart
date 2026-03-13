@@ -216,15 +216,6 @@ class _TextFieldInputState extends ConsumerState<TextFieldInput>
     _inputController.text = text;
   }
 
-  // String get _initialText {
-  //   // NOTE: the priority: inputProvider > resetProvider > widget.initialText
-  //   if (ref.read(widget.inputProvider) case final text?) return text;
-  //   if (widget.resetProvider case final resetProvider?) {
-  //     if (ref.read(resetProvider) case final text?) return text;
-  //   }
-  //   return widget.initialText ?? '';
-  // }
-
   bool get _shouldShowDesensitizedText =>
       !_focused &&
       widget.desensitizedTextCover != null &&
