@@ -362,11 +362,24 @@ class _ComparisonTile extends StatelessWidget {
   }
 }
 
-class KycAuthPage extends ConsumerWidget {
+class KycAuthPage extends ConsumerStatefulWidget {
   const KycAuthPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _KycAuthPageState();
+}
+
+class _KycAuthPageState extends ConsumerState<KycAuthPage> {
+  @override
+  void initState() {
+    super.initState();
+    Future(() {
+      ref.read(kycEnabledNextStepProvider.notifier).onTextChanged();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final kycData = ref.watch(kycDataProvider).value;
     final contentView = SingleChildScrollView(

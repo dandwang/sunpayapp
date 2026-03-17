@@ -1088,7 +1088,7 @@ class _DesensitizedTextCover extends StatelessWidget {
     left: 4,
     right: 48, // clear button
     top: MediaQuery.of(context).textScaler.scale(14) / 2, // title on box
-    bottom: MediaQuery.of(context).textScaler.scale(16), // error text
+    height: MediaQuery.of(context).textScaler.scale(14) + 20,
     child: IgnorePointer(
       child: Container(
         padding: const EdgeInsets.all(8),

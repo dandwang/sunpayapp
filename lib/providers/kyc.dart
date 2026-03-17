@@ -104,12 +104,12 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     final lastNameC = ref.watch(kycLastNameProvider(kycData?.lastName));
     final cardType = ref.watch(kycCardProvider(kycData?.cardType));
     final cardNoC = ref.watch(kycCardNumberProvider(kycData?.cardNunber));
-    firstNameC.removeListener(_onTextChanged);
-    lastNameC.removeListener(_onTextChanged);
-    cardNoC.removeListener(_onTextChanged);
-    firstNameC.addListener(_onTextChanged);
-    lastNameC.addListener(_onTextChanged);
-    cardNoC.addListener(_onTextChanged);
+    firstNameC.removeListener(onTextChanged);
+    lastNameC.removeListener(onTextChanged);
+    cardNoC.removeListener(onTextChanged);
+    firstNameC.addListener(onTextChanged);
+    lastNameC.addListener(onTextChanged);
+    cardNoC.addListener(onTextChanged);
     if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
       return false;
     }
@@ -119,7 +119,7 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     return true;
   }
 
-  void _onTextChanged() {
+  void onTextChanged() {
     final kycData = ref.read(kycDataProvider).value;
     final firstNameC = ref.read(kycFirstNameProvider(kycData?.firstName));
     final lastNameC = ref.read(kycLastNameProvider(kycData?.lastName));
