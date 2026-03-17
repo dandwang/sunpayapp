@@ -150,32 +150,16 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
                 final isChinaUnionPay =
                     withdrawWayId == chinaUnionPayWithdrawWayId;
                 if (isChinaUnionPay) {
-                  // special for china union pay,
+                  // special process for china union pay,
                   // use idNumber as china resident id number
-                  final beneficiaryIdNumber = ref.read(
-                    const ThunesBeneficiaryField(
-                      ThunesKey.idNumber,
-                    ).inputTextProvider,
+                  _copyIdNumberToCode(
+                    const ThunesBeneficiaryField(ThunesKey.idNumber),
+                    const ThunesBeneficiaryField(ThunesKey.code),
                   );
-                  ref
-                      .read(
-                        const ThunesBeneficiaryField(
-                          ThunesKey.code,
-                        ).resetInputProvider.notifier,
-                      )
-                      .set(beneficiaryIdNumber);
-                  final senderIdNumber = ref.read(
-                    const ThunesSenderField(
-                      ThunesKey.idNumber,
-                    ).inputTextProvider,
+                  _copyIdNumberToCode(
+                    const ThunesSenderField(ThunesKey.idNumber),
+                    const ThunesSenderField(ThunesKey.code),
                   );
-                  ref
-                      .read(
-                        const ThunesSenderField(
-                          ThunesKey.code,
-                        ).resetInputProvider.notifier,
-                      )
-                      .set(senderIdNumber);
                 }
                 final enabled = _formKey.currentState!.validate();
                 if (!enabled) {
@@ -203,6 +187,14 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
         ),
       ),
     );
+  }
+
+  void _copyIdNumberToCode(ThunesField idNumberField, ThunesField codeField) {
+    final idNumber = ref.read(idNumberField.inputTextProvider);
+    // NOTE: we must set reset provider and input provider explicitly
+    // because code field widget is absent and only it's providers exist
+    ref.read(codeField.resetInputProvider.notifier).set(idNumber);
+    ref.read(codeField.inputTextProvider.notifier).set(idNumber);
   }
 
   void _watchAllFieldProviders() {
