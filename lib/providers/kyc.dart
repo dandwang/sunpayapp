@@ -99,7 +99,7 @@ class KycImages extends _$KycImages {
 class KycEnabledNextStep extends _$KycEnabledNextStep {
   @override
   bool build() {
-    final kycData = ref.read(kycDataProvider).value;
+    final kycData = ref.watch(kycDataProvider).value;
     final firstNameC = ref.watch(kycFirstNameProvider(kycData?.firstName));
     final lastNameC = ref.watch(kycLastNameProvider(kycData?.lastName));
     final cardType = ref.watch(kycCardProvider(kycData?.cardType));
@@ -111,6 +111,11 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     lastNameC.addListener(onTextChanged);
     cardNoC.addListener(onTextChanged);
     if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
+      return false;
+    }
+    final firstNameOk = _checkPersonName(firstNameC.text, true);
+    final lastNameOk = _checkPersonName(lastNameC.text, false);
+    if (!firstNameOk || !lastNameOk) {
       return false;
     }
     if (cardType == null || cardNoC.text.isEmpty) {
@@ -125,13 +130,13 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     final lastNameC = ref.read(kycLastNameProvider(kycData?.lastName));
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
     final cardNoC = ref.read(kycCardNumberProvider(kycData?.cardNunber));
-    final firstNameOk = _checkPersonName(isFirstName: true);
-    final lastNameOk = _checkPersonName(isFirstName: false);
-    if (!firstNameOk || !lastNameOk) {
+    if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
       state = false;
       return;
     }
-    if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
+    final firstNameOk = _checkPersonName(firstNameC.text, true);
+    final lastNameOk = _checkPersonName(lastNameC.text, false);
+    if (!firstNameOk || !lastNameOk) {
       state = false;
       return;
     }
@@ -142,22 +147,21 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     state = true;
   }
 
-  bool _checkPersonName({required bool isFirstName}) {
-    final kycData = ref.read(kycDataProvider).value;
-    final controller = isFirstName
-        ? ref.read(kycFirstNameProvider(kycData?.firstName))
-        : ref.read(kycLastNameProvider(kycData?.lastName));
-    final name = controller.text;
+  bool _checkPersonName(String name, bool isFirstName) {
     final errorProvider = isFirstName
         ? kycFirstNameErrorProvider
         : kycLastNameErrorProvider;
     if (name.isNotEmpty &&
         !regexKhmerLetters.hasMatch(name) &&
         !regexEnglishLetters.hasMatch(name)) {
-      ref.read(errorProvider.notifier).set(t.error.input.onlyEnglishOrKhmer);
+      Future(() {
+        ref.read(errorProvider.notifier).set(t.error.input.onlyEnglishOrKhmer);
+      });
       return false;
     } else {
-      ref.read(errorProvider.notifier).set(null);
+      Future(() {
+        ref.read(errorProvider.notifier).set(null);
+      });
       return true;
     }
   }

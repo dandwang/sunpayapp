@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loading_indicator/loading_indicator.dart';
+import 'package:sunpay/common/extensions/async_value.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/kyc.dart';
@@ -373,9 +374,6 @@ class _KycAuthPageState extends ConsumerState<KycAuthPage> {
   @override
   void initState() {
     super.initState();
-    Future(() {
-      ref.read(kycEnabledNextStepProvider.notifier).onTextChanged();
-    });
   }
 
   @override
