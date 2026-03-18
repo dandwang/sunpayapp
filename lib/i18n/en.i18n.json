@@ -477,6 +477,10 @@
       "tryLater": "Unknown error"
     },
     "input": {
+      "canNotBeEmpty": "Cannot be empty",
+      "canNotContainBlank": "Cannot contain spaces",
+      "canNotContainChinese": "Cannot contain Chinese characters",
+      "canNotContainSpecial": "Cannot contain special characters",
       "completeFilling": "Please complete the information",
       "invalidAmount": "Invalid amount",
       "invalidCreditCardNumber": "Invalid bank card number",
@@ -485,9 +489,8 @@
       "invalidPhoneNumber": "Invalid phone number",
       "maxAmountAllowed": "Maximum input amount: $amount",
       "minAmountAllowed": "Minimum input amount: $amount",
-      "mustBeEnglish": "Only English letters, numbers, and punctuation",
-      "mustBeEnglishLetters": "Only English letters",
-      "mustNotBeEmpty": "Cannot be empty",
+      "onlyAscii": "Only English letters, numbers, and punctuations",
+      "onlyEnglishLetters": "Only English letters",
       "onlyEnglishOrKhmer": "Only English or Khmer can be entered"
     },
     "password": {

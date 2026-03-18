@@ -477,6 +477,10 @@
       "tryLater": "កំហុសបច្ចេកទេស"
     },
     "input": {
+      "canNotBeEmpty": "មិនអាចទទេបានទេ។",
+      "canNotContainBlank": "មិនអាចមានចន្លោះបានទេ",
+      "canNotContainChinese": "មិនអាចមានតួអក្សរចិនបានទេ",
+      "canNotContainSpecial": "មិនអាចមានតួអក្សរពិសេសបានទេ",
       "completeFilling": "សូមបំពេញព័ត៌មានអោយបានពេញលេញ",
       "invalidAmount": "ចំនួនទឹកប្រាក់មិនត្រឹមត្រូវ",
       "invalidCreditCardNumber": "លេខកាតធនាគារមិនត្រឹមត្រូវ",
@@ -485,9 +489,8 @@
       "invalidPhoneNumber": "លេខទូរស័ព្ទមិនត្រឹមត្រូវ",
       "maxAmountAllowed": "ចំនួនទឹកប្រាក់អតិបរមា ៖ $amount",
       "minAmountAllowed": "ចំនួនទឹកប្រាក់អប្បបរមា ៖ $amount",
-      "mustBeEnglish": "វណ្ណយុត្តិអក្សរក្រមអង់គ្លេស",
-      "mustBeEnglishLetters": "អក្ខរក្រមអង់គ្លេស",
-      "mustNotBeEmpty": "មិនអាចទទេបានទេ។",
+      "onlyAscii": "តែអក្សរក្រមអង់គ្លេស",
+      "onlyEnglishLetters": "អក្ខរក្រមអង់គ្លេស",
       "onlyEnglishOrKhmer": "អាចបញ្ចូលបានតែភាសាអង់គ្លេស ឬភាសាខ្មែរប៉ុណ្ណោះ។"
     },
     "password": {

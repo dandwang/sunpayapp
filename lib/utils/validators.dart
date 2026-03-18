@@ -8,14 +8,14 @@ typedef Desensitizer = String? Function(String?);
 
 FormFieldValidator<dynamic> nonNullValidator = (input) {
   if (input == null) {
-    return t.error.input.mustNotBeEmpty;
+    return t.error.input.canNotBeEmpty;
   }
   return null;
 };
 
 FormFieldValidator<String> notEmptyValidator = (input) {
   if (input == null || input.trim().isEmpty) {
-    return t.error.input.mustNotBeEmpty;
+    return t.error.input.canNotBeEmpty;
   }
   return null;
 };
@@ -42,16 +42,16 @@ FormFieldValidator<String> englishLettersValidator = (input) {
   final error = notEmptyValidator(input);
   if (error != null) return error;
   if (!regexEnglishLetters.hasMatch(input!)) {
-    return t.error.input.mustBeEnglishLetters;
+    return t.error.input.onlyEnglishLetters;
   }
   return null;
 };
 
-FormFieldValidator<String> englishValidator = (input) {
+FormFieldValidator<String> asciiValidator = (input) {
   final error = notEmptyValidator(input);
   if (error != null) return error;
-  if (!regexAlphanumericWithPunctuation.hasMatch(input!)) {
-    return t.error.input.mustBeEnglish;
+  if (!regexAscii.hasMatch(input!)) {
+    return t.error.input.onlyAscii;
   }
   return null;
 };
@@ -68,8 +68,14 @@ FormFieldValidator<String> chinaResidentIdNumberValidator = (input) {
 FormFieldValidator<String> thunesPersonNameValidator = (input) {
   final error = notEmptyValidator(input);
   if (error != null) return error;
-  if (!regexEnglishLettersWithoutBlank.hasMatch(input!)) {
-    return t.error.input.mustBeEnglishLetters;
+  if (regexWhiteSpace.hasMatch(input!)) {
+    return t.error.input.canNotContainBlank;
+  }
+  if (regexChineseWord.hasMatch(input)) {
+    return t.error.input.canNotContainChinese;
+  }
+  if (!regexEnglishLettersWithoutBlank.hasMatch(input)) {
+    return t.error.input.onlyEnglishLetters;
   }
   return null;
 };
@@ -77,8 +83,11 @@ FormFieldValidator<String> thunesPersonNameValidator = (input) {
 FormFieldValidator<String> thunesAddressValidator = (input) {
   final error = notEmptyValidator(input);
   if (error != null) return error;
-  if (!regexAlphanumericWithPunctuation.hasMatch(input!)) {
-    return t.error.input.mustBeEnglish;
+  if (regexChineseWord.hasMatch(input!)) {
+    return t.error.input.canNotContainChinese;
+  }
+  if (!regexAscii.hasMatch(input)) {
+    return t.error.input.onlyAscii;
   }
   return null;
 };

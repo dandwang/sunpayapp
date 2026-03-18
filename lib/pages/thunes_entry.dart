@@ -161,6 +161,9 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
                     const ThunesSenderField(ThunesKey.code),
                   );
                 }
+                _changePersonNameToUpperCase(ThunesFieldType.beneficiary);
+                _changePersonNameToUpperCase(ThunesFieldType.sender);
+
                 final enabled = _formKey.currentState!.validate();
                 if (!enabled) {
                   showToast(t.error.input.completeFilling);
@@ -195,6 +198,18 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
     // because code field widget is absent and only it's providers exist
     ref.read(codeField.resetInputProvider.notifier).set(idNumber);
     ref.read(codeField.inputTextProvider.notifier).set(idNumber);
+  }
+
+  void _changePersonNameToUpperCase(ThunesFieldType type) {
+    final fields = ref.read(thunesSelectedFieldListProvider(type));
+    for (final field in fields) {
+      if (field.keyboardType == TextInputType.text) {
+        final inputValue = ref.read(field.inputTextProvider);
+        ref
+            .read(field.inputTextProvider.notifier)
+            .set(inputValue.toUpperCase());
+      }
+    }
   }
 
   void _watchAllFieldProviders() {

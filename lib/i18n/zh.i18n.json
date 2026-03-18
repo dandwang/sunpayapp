@@ -477,6 +477,10 @@
       "tryLater": "请稍后重试"
     },
     "input": {
+      "canNotBeEmpty": "不能为空",
+      "canNotContainBlank": "不能包含空格",
+      "canNotContainChinese": "不能包含中文字符",
+      "canNotContainSpecial": "不能包含特殊字符",
       "completeFilling": "请完善信息",
       "invalidAmount": "金额不合法",
       "invalidCreditCardNumber": "银行卡号不合法",
@@ -485,9 +489,8 @@
       "invalidPhoneNumber": "手机号不合法",
       "maxAmountAllowed": "最大输入金额：$amount",
       "minAmountAllowed": "最小输入金额：$amount",
-      "mustBeEnglish": "只能输入英文字母数字标点",
-      "mustBeEnglishLetters": "只能输入英文字母",
-      "mustNotBeEmpty": "不能为空",
+      "onlyAscii": "只能输入英文字母数字标点符号",
+      "onlyEnglishLetters": "只能输入英文字母",
       "onlyEnglishOrKhmer": "只能输入英文或高棉语"
     },
     "password": {

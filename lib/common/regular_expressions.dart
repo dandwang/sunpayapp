@@ -14,10 +14,11 @@ final regexChinaResidentIdNumber = RegExp(
 final regexPhoneNumber = RegExp(
   r'^\+?[1-9]\d{0,2}?[ -]?\(?\d{1,4}\)?[ -]?\d{5,14}$',
 );
+final regexWhiteSpace = RegExp(r'\s');
 final regexChineseWord = RegExp(r'[\u4e00-\u9fff]');
 final regexEnglishLetters = RegExp(r'^[a-zA-Z\s]+$');
-final regexAlphanumericWithPunctuation = RegExp(r'^[a-zA-Z0-9\s.,!?;:-]+$');
+final regexEnglishLettersWithoutBlank = RegExp(r'^[a-zA-Z]+$');
+final regexAscii = RegExp(r'^[\x20-\x7E]*$');
 final regexEmail = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
 final regexKhmerLetters = RegExp(r'^[\u1780-\u17FF\s]+$');
-final regexEnglishLettersWithoutBlank = RegExp(r'^[a-zA-Z]+$');
 final regexThunesFieldsList = RegExp(r'\[[^\[\]]+\]');
