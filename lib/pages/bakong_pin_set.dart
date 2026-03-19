@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -55,8 +57,7 @@ class _BakongPinSetPageState extends ConsumerState<BakongPinSetPage> {
           child: Column(
             spacing: 30,
             children: [
-              // if (widget.force) const SizedBox(height: kToolbarHeight),
-              const SizedBox(height: 52.97),
+              const SizedBox(height: 50),
               Text(t.bakongPinBind.subtitle, style: const .new(fontSize: 27.51, fontWeight: .w500)),
               Text(t.bakongPinBind.tip, style: const .new(fontSize: 14, color: AppColors.grey8F)),
               Padding(
@@ -84,10 +85,10 @@ class _BakongPinSetPageState extends ConsumerState<BakongPinSetPage> {
               FractionallySizedBox(
                 widthFactor: 0.5,
                 child: Padding(
-                  padding: const .only(top: 66),
+                  padding: const .only(top: 40),
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      padding: const .symmetric(horizontal: 66, vertical: 13),
+                      padding: const .symmetric(horizontal: 0, vertical: 13),
                       backgroundColor: text.length < 6 ? AppColors.greyC5 : null,
                     ),
                     onPressed: () {
@@ -162,7 +163,7 @@ class _BakongPinSetPageState extends ConsumerState<BakongPinSetPage> {
                         },
                       ),
                   ) : Container(
-                    margin: const .symmetric(horizontal: 15, vertical: 24),
+                    margin: .symmetric(horizontal: 15, vertical: max(MediaQuery.of(context).padding.bottom, 24)),
                     padding: const .symmetric(horizontal: 16, vertical: 18),
                     decoration: BoxDecoration(
                       borderRadius: .circular(8),

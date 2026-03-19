@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -56,9 +58,9 @@ class _BakongPinConfirmPageState extends ConsumerState<BakongPinConfirmPage> {
         child: SafeArea(
           bottom: false,
           child: Column(
-            spacing: 30,
+            spacing: 26,
             children: [
-              const SizedBox(height: 52.97),
+              const SizedBox(height: 40),
               Text(t.bakongPinConfirm.subtitle, style: const .new(fontSize: 27.51, fontWeight: .w500)),
               Text(t.bakongPinConfirm.tip, style: const .new(fontSize: 14, color: AppColors.grey8F)),
               Padding(
@@ -93,43 +95,46 @@ class _BakongPinConfirmPageState extends ConsumerState<BakongPinConfirmPage> {
                     spacing: 18,
                     children: [
                       Text(hasError ? t.bakongPinConfirm.error : '', style: const .new(color: AppColors.red, fontSize: 14),),
-                      FilledButton(
-                        style: FilledButton.styleFrom(
-                          padding: const .symmetric(horizontal: 66, vertical: 13),
-                          backgroundColor: pinCode.length < 6 ? AppColors.greyC5 : null,
+                      FractionallySizedBox(
+                        widthFactor: 1,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            padding: const .symmetric(horizontal: 0, vertical: 13),
+                            backgroundColor: pinCode.length < 6 ? AppColors.greyC5 : null,
+                          ),
+                          onPressed: () async {
+                            if (pinCode.length != 6) return;
+                        
+                            if (pinCode != text) {
+                              setState(() {
+                                hasError = true;
+                              });
+                        
+                              return;
+                            }
+                        
+                            try {
+                              showLoading();
+                              ref.read(loadingProvider.notifier).set(true);
+                              await ref.read(switch(widget.type) {
+                                .set => apiBakongLinkAccountAddPinProvider(pin: text).future,
+                                .modify => apiBakongLinkAccountmodifyPinProvider(pin: text).future
+                              });
+                              if (!ref.context.mounted) return;
+                              // ignore: unused_result
+                              ref.refresh(apiBakongLinkAccountInfoProvider);
+                              context.goNamed(AppRoute.me.name);
+                            } catch (e) {
+                              showErrorToast(e);
+                              // ref.read(codeProvider.notifier).set('');
+                            } finally {
+                              hideLoading();
+                              ref.read(loadingProvider.notifier).set(false);
+                            }
+                            
+                          },
+                          child: Text(t.common.ok),
                         ),
-                        onPressed: () async {
-                          if (pinCode.length != 6) return;
-
-                          if (pinCode != text) {
-                            setState(() {
-                              hasError = true;
-                            });
-                      
-                            return;
-                          }
-
-                          try {
-                            showLoading();
-                            ref.read(loadingProvider.notifier).set(true);
-                            await ref.read(switch(widget.type) {
-                              .set => apiBakongLinkAccountAddPinProvider(pin: text).future,
-                              .modify => apiBakongLinkAccountmodifyPinProvider(pin: text).future
-                            });
-                            if (!ref.context.mounted) return;
-                            // ignore: unused_result
-                            ref.refresh(apiBakongLinkAccountInfoProvider);
-                            context.goNamed(AppRoute.me.name);
-                          } catch (e) {
-                            showErrorToast(e);
-                            // ref.read(codeProvider.notifier).set('');
-                          } finally {
-                            hideLoading();
-                            ref.read(loadingProvider.notifier).set(false);
-                          }
-                          
-                        },
-                        child: Text(t.common.ok),
                       ),
                     ],
                   ),
@@ -184,7 +189,7 @@ class _BakongPinConfirmPageState extends ConsumerState<BakongPinConfirmPage> {
                         },
                       ),
                   ) : Container(
-                      margin: const .symmetric(horizontal: 15, vertical: 24),
+                      margin: .symmetric(horizontal: 15, vertical: max(MediaQuery.of(context).padding.bottom, 24)),
                       padding: const .symmetric(horizontal: 16, vertical: 18),
                       decoration: BoxDecoration(
                         borderRadius: .circular(8),
