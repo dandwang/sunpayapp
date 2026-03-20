@@ -118,7 +118,7 @@ class _BakongPinConfirmPageState extends ConsumerState<BakongPinConfirmPage> {
                               ref.read(loadingProvider.notifier).set(true);
                               await ref.read(switch(widget.type) {
                                 .set => apiBakongLinkAccountAddPinProvider(pin: text).future,
-                                .modify => apiBakongLinkAccountmodifyPinProvider(pin: text).future
+                                .modify => apiBakongLinkAccountModifyPinProvider(pin: text).future
                               });
                               if (!ref.context.mounted) return;
                               // ignore: unused_result

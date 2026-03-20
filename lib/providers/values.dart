@@ -28,6 +28,7 @@ enum StringValueClan {
   nameError,
   passwordError,
   transferBank,
+  bakongPin,
   bakongPinVerifyPhoneNumber,
 }
 
@@ -61,7 +62,9 @@ enum BoolValueClan {
   confirmLoading,
   bakongPinCodeSet,
   bakongPinModify,
-  bakongPinCodeVerifying
+  bakongPinCodeVerifying,
+  bakongPinShow,
+  bakongPinShowLoading,
 }
 
 @riverpod

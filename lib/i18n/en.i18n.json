@@ -25,6 +25,10 @@
     },
     "title": "Set Wallet PIN"
   },
+  "bakongPinCancel": {
+    "subtitle": "All accounts linked to Bakong will be unlinked. You will need to link them again to continue using the service.",
+    "title": "Unlink Notice"
+  },
   "bakongPinConfirm": {
     "error": "The two PINs do not match",
     "subtitle": "Confirm BaKong Wallet PIN",
@@ -37,6 +41,11 @@
     "subtitle": "Verify BaKong Wallet PIN",
     "tip": "Enter the current Bakong E-wallet PIN to verify your identity",
     "title": "Change Wallet PIN"
+  },
+  "bakongPinReset": {
+    "resetButton": "Reset",
+    "tips": "* Do not share this code with anyone. It is only used to link your Lanton account to the Bakong app.",
+    "title": "BaKong Wallet PIN"
   },
   "batchTransfer": {
     "fees": "Handling Fees",

@@ -9,6 +9,7 @@ Future<T?> showAppSheet<T>(
   bool useSafeArea = false,
   bool hasPadding = false,
   bool isDismissible = true,
+  Clip? clipBehavior,
   double maxHeightRatio = 0.9
 }) async {
   final paddingWidget = hasPadding ? Padding(
@@ -27,6 +28,7 @@ Future<T?> showAppSheet<T>(
     useSafeArea: useSafeArea,
     backgroundColor: backgroundColor,
     scrollControlDisabledMaxHeightRatio: maxHeightRatio,
+    clipBehavior: clipBehavior,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: .circular(16)),
     ),

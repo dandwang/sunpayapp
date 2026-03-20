@@ -1110,7 +1110,7 @@ Future<bool> apiBakongLinkAccountModifyPinVerifiyCode(Ref ref, {
 
 @riverpod
 /// 修改pin-输入新pin码
-Future<void> apiBakongLinkAccountmodifyPin(Ref ref, {
+Future<void> apiBakongLinkAccountModifyPin(Ref ref, {
   required String pin,
 }) {
   final dio = ref.watch(dioProvider);
@@ -1125,6 +1125,26 @@ Future<void> apiBakongLinkAccountmodifyPin(Ref ref, {
       }
     )
     .then((response) => response.apiData);
+}
+
+@riverpod
+/// 查看pin
+Future<String> apiBakongLinkAccountShowPin(Ref ref, {
+  String? payPassword,
+}) {
+  final dio = ref.watch(dioProvider);
+
+  return dio.post('/user/bakong/link-account/showPin', data: {
+    if (payPassword != null) 'payPassword': payPassword
+  }).then((response) => response.apiData);
+}
+
+@riverpod
+/// 撤销pin
+Future<void> apiBakongLinkAccountRevokePin(Ref ref) {
+  final dio = ref.watch(dioProvider);
+
+  return dio.post('/user/bakong/link-account/revokePin');
 }
 
 extension on Response {

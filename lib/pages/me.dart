@@ -1,9 +1,14 @@
+import 'dart:math';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lanton/providers/apis.dart';
+import 'package:lanton/providers/values.dart';
 import 'package:lanton/utils/colors.dart';
+import 'package:lanton/utils/dialogs.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/me.dart';
@@ -16,6 +21,7 @@ import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
 import 'kyc.dart';
 import '../providers/app_update.dart';
+import 'pin_code_verify.dart';
 
 class MePage extends ConsumerWidget {
   const MePage({super.key});
@@ -26,6 +32,7 @@ class MePage extends ConsumerWidget {
     final appUpdateInfo = ref.watch(appUpdateProvider).value;
     final bakongLinkAccountInfo = ref.watch(apiBakongLinkAccountInfoProvider);
     final hasBadge = appUpdateInfo != null && appUpdateInfo.unread;
+
     return Scaffold(
       appBar: AppBar(title: Text(t.me.self)),
       body: SafeArea(
@@ -152,14 +159,122 @@ class MePage extends ConsumerWidget {
                     trailing: bakongLinkAccountInfo.isLoading ? const CupertinoActivityIndicator() : null,
                     hasDetail: true,
                     onTap: () {
-                      if ( bakongLinkAccountInfo.isLoading) return;
+                      if (bakongLinkAccountInfo.isLoading) return;
 
                       if (me?.isKYCed != true) { // 必须先进行实名认证
                         context.pushNamed(AppRoute.kycAuth.name);
                         return;
                       }
 
-                      context.pushNamed(bakongLinkAccountInfo.value?.pinStatus == true ? AppRoute.bakongPinVerify.name : AppRoute.bakongPinSet.name);
+                      if (bakongLinkAccountInfo.value?.pinStatus == true) {
+
+                        showAppSheet(
+                          context,
+                          clipBehavior: .antiAlias,
+                          isDismissible: false,
+                          hasPadding: true,
+                          builder: (ctx) => Consumer(
+                            builder: (context, innerRef, child) {
+                              final pinShowProvider = boolValueProvider(.bakongPinShow);
+                              final pinLoadingProvider = boolValueProvider(.bakongPinShowLoading);
+                              final pinProvider = stringValueProvider(.bakongPin);
+                              final pinValue = innerRef.watch(stringValueProvider(.bakongPin));
+                              final pinVisible = innerRef.watch(pinShowProvider);
+                              final pinLoading = innerRef.watch(pinLoadingProvider);
+
+                              return Column(
+                                spacing: 20,
+                                mainAxisSize: .min,
+                                children: [
+                                  AppBar(
+                                    automaticallyImplyLeading: false,
+                                    backgroundColor: Colors.white,
+                                    title: Text(t.bakongPinReset.title),
+                                    actions: const [CloseButton()],
+                                  ),
+                                  Padding(
+                                    padding: const .symmetric(vertical: 20),
+                                    child: Row(
+                                      spacing: 5,
+                                      children: List.generate(
+                                        7,
+                                        (index) => Expanded(
+                                          child: index == 6 ? GestureDetector(
+                                            onTap: () async {
+                                              debugPrint('pinLoading: $pinLoading, pinVisible: $pinVisible');
+                                              if (pinLoading) return;
+
+                                              if (!pinVisible) {
+                                                try {
+                                                  ref.read(pinLoadingProvider.notifier).set(true);
+
+                                                  final pinCode = await ref.read(
+                                                    apiBakongLinkAccountShowPinProvider(
+                                                      payPassword: await showPinCodeVerify(ref)
+                                                    ).future
+                                                  );
+                                                  ref.read(pinProvider.notifier).set(pinCode);
+                                                } finally {
+                                                  ref.read(pinLoadingProvider.notifier).set(false);
+                                                }
+                                              }
+
+                                              ref.read(pinShowProvider.notifier).toggle();
+                                            },
+                                            child: pinLoading ? const CupertinoActivityIndicator() : SvgPicture.asset(pinVisible ? 'assets/eye_opened.svg' : 'assets/eye_closed.svg'),
+                                          ) : AspectRatio(
+                                            aspectRatio: 1,
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                color: AppColors.greyF8,
+                                                borderRadius: .circular(6),
+                                              ),
+                                              child: Center(child: Text(pinVisible ? pinValue[index] : '*', style: const .new(fontSize: 22))),
+                                            ),
+                                          )
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    padding: const .symmetric(horizontal: 11, vertical: 18),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.orange98.withAlpha(23),
+                                      borderRadius: .circular(4),
+                                    ),
+                                    child: Text(t.bakongPinReset.tips, style: const .new(color: AppColors.orange28))
+                                  ),
+                                  OutlinedButton(
+                                    onPressed: () async {
+                                      ctx.pop();
+                                      final isOk = await showAppDialog(
+                                        context: context,
+                                        titleText: t.bakongPinCancel.title,
+                                        contentText: t.bakongPinCancel.subtitle,
+                                      ).then((isOk) => isOk ?? false);
+
+                                      if (isOk && ref.context.mounted) {
+                                        await ref.read(apiBakongLinkAccountRevokePinProvider.future);
+                                        ref.invalidate(apiBakongLinkAccountInfoProvider);
+                                      }
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      padding: const .symmetric(horizontal: 60, vertical: 8),
+                                      shape:const RoundedRectangleBorder(
+                                      borderRadius: .all(.circular(6)),
+                                    )),
+                                    child: Text(t.bakongPinReset.resetButton),
+                                  ),
+                                  SizedBox(height: max(MediaQuery.of(context).padding.bottom, 24)),
+                                ],
+                              );
+                            }
+                          ),
+                        );
+                        return;
+                      }
+
+                      context.pushNamed(AppRoute.bakongPinSet.name);
                     },
                   ),
                 ],

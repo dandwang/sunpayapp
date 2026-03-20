@@ -151,7 +151,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   Widget? titleImage() {
     const size = 40.0;
     final image = switch (bizType.id) {
-      BizType.pay || BizType.receive => switch (extraTransferType) {
+      BizType.pay || BizType.receive || BizType.bakongWalletPay => switch (extraTransferType) {
         ExtraTransferType.bakong => Image.asset(
           'assets/transfer_extra_bakong.png',
           width: size,

@@ -25,6 +25,10 @@
     },
     "title": "设置钱包PIN码"
   },
+  "bakongPinCancel": {
+    "subtitle": "您在 Bakong 上所有已关联的帐户都将被撤销，您需要重新关联它们。",
+    "title": "撤销关联提示"
+  },
   "bakongPinConfirm": {
     "error": "两次PIN码不一致",
     "subtitle": "确认BaKong钱包PIN",
@@ -37,6 +41,11 @@
     "subtitle": "验证BaKong钱包PIN",
     "tip": "输入当前的Bakong E钱包PIN以验证身份",
     "title": "修改钱包PIN码"
+  },
+  "bakongPinReset": {
+    "resetButton": "重置",
+    "tips": "* 请勿与任何人分享此代码。它仅用于将您的 Lanton帐户链接到Bakong应用程序。",
+    "title": "BaKong钱包PIN"
   },
   "batchTransfer": {
     "fees": "手续费",

@@ -989,7 +989,7 @@ class _RouteObserver extends NavigatorObserver {
       case 1:
         // back to me page
         ref.read(meProvider.notifier).reload();
-        ref.invalidate(apiBakongLinkAccountInfoProvider);
+        // ref.invalidate(apiBakongLinkAccountInfoProvider);
       default:
     }
   }
