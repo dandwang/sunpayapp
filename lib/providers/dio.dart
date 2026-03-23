@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:lanton/providers/utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 
@@ -11,6 +10,7 @@ import '../utils/logger.dart';
 import 'access_token.dart';
 import 'app_env.dart';
 import 'talker.dart';
+import 'utils.dart';
 
 part 'dio.g.dart';
 

@@ -6,15 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app_lock/flutter_app_lock.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/common/extensions/async_value.dart';
-import 'package:lanton/providers/app_update.dart';
-import 'package:lanton/providers/utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart' show ToastificationWrapper;
 
+import 'common/extensions/async_value.dart';
+import 'providers/app_update.dart';
+import 'providers/utils.dart';
 import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
 import 'pages/pattern_lock.dart';

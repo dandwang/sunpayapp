@@ -1,6 +1,6 @@
-import 'package:lanton/common/extensions/string.dart';
 import 'package:pinyin/pinyin.dart';
 
+import '../common/extensions/string.dart';
 import '../i18n/strings.g.dart';
 
 enum KycStatus {

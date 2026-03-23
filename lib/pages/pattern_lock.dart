@@ -2,12 +2,12 @@ import 'package:better_pattern_lock/better_pattern_lock.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/providers/app_update.dart';
 import 'package:lottie/lottie.dart';
 
 import '../common/providers/countdown.dart';
 import '../extensions/duration.dart';
 import '../i18n/strings.g.dart';
+import '../providers/app_update.dart';
 import '../providers/local_auth.dart';
 import '../providers/me.dart';
 import '../providers/shared_preferences.dart';

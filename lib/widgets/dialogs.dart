@@ -3,13 +3,13 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:lanton/i18n/strings.g.dart';
-import 'package:lanton/models/app_update.dart';
-import 'package:lanton/utils/colors.dart';
-import 'package:lanton/utils/constants.dart';
-import 'package:lanton/utils/globals.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../i18n/strings.g.dart';
+import '../models/app_update.dart';
+import '../utils/colors.dart';
+import '../utils/constants.dart';
+import '../utils/globals.dart';
 import 'text.dart';
 
 class DialogTitle extends StatelessWidget {

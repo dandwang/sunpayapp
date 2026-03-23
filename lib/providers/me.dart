@@ -1,4 +1,3 @@
-import 'package:lanton/providers/router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -8,6 +7,7 @@ import '../utils/logger.dart';
 import 'access_token.dart';
 import 'apis.dart';
 import 'locale.dart';
+import 'router.dart';
 
 part 'me.g.dart';
 

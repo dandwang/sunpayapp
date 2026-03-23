@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/models/app_update.dart';
-import 'package:lanton/providers/app_env.dart';
-import 'package:lanton/providers/app_update.dart';
-import 'package:lanton/utils/colors.dart';
-import 'package:lanton/utils/constants.dart';
-import 'package:lanton/utils/dialogs.dart';
-import 'package:lanton/widgets/dialogs.dart';
-import 'package:lanton/widgets/tiles.dart';
-import 'package:lanton/widgets/user.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/app_update.dart';
+import '../providers/app_env.dart';
 import '../providers/app_info.dart';
+import '../providers/app_update.dart';
 import '../providers/utils.dart';
+import '../utils/colors.dart';
+import '../utils/constants.dart';
+import '../utils/dialogs.dart';
 import '../widgets/buttons.dart';
+import '../widgets/dialogs.dart';
+import '../widgets/tiles.dart';
+import '../widgets/user.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});

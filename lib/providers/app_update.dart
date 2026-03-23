@@ -1,8 +1,9 @@
-import 'package:lanton/models/app_update.dart';
-import 'package:lanton/providers/apis.dart';
-import 'package:lanton/providers/app_info.dart';
-import 'package:lanton/providers/shared_preferences.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../models/app_update.dart';
+import 'apis.dart';
+import 'app_info.dart';
+import 'shared_preferences.dart';
 
 part 'app_update.g.dart';
 

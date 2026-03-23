@@ -1,9 +1,9 @@
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:lanton/models/kyc.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/kyc.dart';
 import '../models/order.dart';
 import '../models/qrcode.dart';
 import '../models/user.dart';

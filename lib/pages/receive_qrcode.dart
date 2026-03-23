@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -184,7 +183,6 @@ class _Qrcode extends ConsumerWidget with _Providers {
                 const SizedBox(height: 20),
                 const AppDottedLine(),
                 const SizedBox(height: 10),
-                // /* if (coin == null || amount.isEmpty)  */_CoinLimitView(),
                 const SizedBox(height: 10),
                 Stack(
                   children: [
@@ -280,37 +278,6 @@ class _ReceiveTo extends ConsumerWidget {
         ],
       ),
     );
-  }
-}
-
-class _CoinLimitView extends ConsumerWidget with _Providers {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final coin = ref.watch(coinProvider);
-    if (coin == null) {
-      return const SizedBox.shrink();
-    }
-    final limits = ref.watch(
-      apiBakongQrcodeAmountLimitProvider(
-        coin: coin.symbol,
-        payType: 0,
-        transferType: 'TRANSFER_WALLET',
-      ),
-    );
-
-    return switch (limits) {
-      AsyncData(:final value) => ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 20, maxHeight: 30),
-        child: Center(
-          child: AutoSizeText(
-            '${t.exchange.limitAmount}: ${value['minAmount']}~${value['maxAmount']} ${coin.symbol}',
-            style: const TextStyle(color: AppColors.orange),
-            minFontSize: 10,
-          ),
-        ),
-      ),
-      _ => const SizedBox(height: 20),
-    };
   }
 }
 

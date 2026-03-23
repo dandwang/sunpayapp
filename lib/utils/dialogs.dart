@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/utils/constants.dart';
-import 'package:lanton/utils/routes.dart';
 
 import '../i18n/strings.g.dart';
 import '../pages/kyc.dart';
@@ -10,8 +8,10 @@ import '../providers/app_env.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/text.dart';
 import '../widgets/tiles.dart';
+import 'constants.dart';
 import 'colors.dart';
 import 'globals.dart';
+import 'routes.dart';
 
 /// Return true on confirmed, false or null on cancelled
 Future<bool?> showAppDialog({

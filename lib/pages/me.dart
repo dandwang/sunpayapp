@@ -5,13 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/providers/apis.dart';
-import 'package:lanton/providers/values.dart';
-import 'package:lanton/utils/colors.dart';
-import 'package:lanton/utils/dialogs.dart';
 
 import '../i18n/strings.g.dart';
+import '../providers/apis.dart';
+import '../providers/app_update.dart';
 import '../providers/me.dart';
+import '../providers/values.dart';
+import '../utils/colors.dart';
+import '../utils/dialogs.dart';
 import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
@@ -20,7 +21,6 @@ import '../widgets/tiles.dart';
 import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
 import 'kyc.dart';
-import '../providers/app_update.dart';
 import 'pin_code_verify.dart';
 
 class MePage extends ConsumerWidget {

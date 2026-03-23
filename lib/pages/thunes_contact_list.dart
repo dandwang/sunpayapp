@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lanton/utils/misc.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/thunes/client.dart';
 import '../providers/paginations.dart';
+import '../utils/misc.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
 

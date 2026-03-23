@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lanton/models/qrcode.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../i18n/strings.g.dart';
+import '../models/qrcode.dart';
 import '../providers/apis.dart';
 import '../providers/me.dart';
+import '../providers/transfer.dart';
 import '../utils/logger.dart';
 import '../utils/overlays.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
-import '../providers/transfer.dart';
 
 class ScanPage extends ConsumerStatefulWidget {
   const ScanPage({super.key});

@@ -3,9 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lanton/common/extensions/string.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../common/extensions/string.dart';
 import '../i18n/strings.g.dart';
 import '../models/assets.dart';
 import '../models/exchange.dart';
