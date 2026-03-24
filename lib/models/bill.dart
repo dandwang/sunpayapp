@@ -145,6 +145,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
 
   String get title => switch (bizType.id) {
     BizType.transferOut || BizType.transferIn => nickname ?? '--',
+    BizType.bakongWalletPay => receiveUserName ?? '--',
     _ => localizedBizType,
   };
 
@@ -220,15 +221,17 @@ abstract class Bill with _$Bill implements IOrderDetailView {
   @override
   Widget? buildTitle() {
     final image = titleImage();
+    final title = bizType.id == BizType.bakongWalletPay ? receiveUserName ?? '--' : localizedBizType;
+
     return image != null
         ? Column(
             children: [
               image,
               const SizedBox(height: 4),
-              Text(localizedBizType),
+              Text(title),
             ],
           )
-        : Text(localizedBizType);
+        : Text(title);
   }
 
   @override
@@ -254,6 +257,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         ],
       ),
     );
+
     if (bizType.id == BizType.exchangeSub) {
       return Column(
         children: [
@@ -281,9 +285,9 @@ abstract class Bill with _$Bill implements IOrderDetailView {
           ),
         ],
       );
-    } else {
-      return amountWidget;
     }
+
+    return amountWidget;
   }
 
   @override
@@ -405,6 +409,23 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         if (bakongAccount != null)
           OrderDetailItem(t.bill.receiveAccount, bakongAccount!),
         if (bizType.id == BizType.pay) txHash,
+        createdDate,
+        completedDate,
+        remark,
+      ],
+      BizType.bakongWalletPay => [
+        // OrderDetailItem(t.bill.bizType, localizedBizType),
+        type,
+        status,
+        bizNo,
+        txNo,
+        // OrderDetailItem(t.bill.paymentCompany, 'Lanton Pay'),
+        OrderDetailItem(t.bill.paymentSymbol, symbol),
+        OrderDetailItem(t.bill.paymentAmount, amount),
+        if (bakongAccount != null) OrderDetailItem(t.bill.reciprocalAccount, bakongAccount!),
+        if (receiveUserName != null) OrderDetailItem(t.bill.payee, receiveUserName!),
+        reciprocalCompany,
+        txHash,
         createdDate,
         completedDate,
         remark,
@@ -561,6 +582,7 @@ class BizType {
     mobileRecharge ||
     passwordTransferOut ||
     pay ||
+    bakongWalletPay ||
     redPacketSend ||
     transferOut ||
     water => TransferDirection.out,
@@ -583,6 +605,7 @@ class BizType {
     mobileRecharge ||
     passwordTransferOut ||
     pay ||
+    bakongWalletPay ||
     redPacketSend ||
     transferOut ||
     water => const Color(0xFFFF4E53),
@@ -604,6 +627,7 @@ class BizType {
     mobileRecharge ||
     passwordTransferOut ||
     pay ||
+    bakongWalletPay ||
     redPacketSend ||
     transferOut ||
     water => '-',
