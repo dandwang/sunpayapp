@@ -894,6 +894,12 @@
     "arrivalCurrency": "រូបិយប័ណ្ណដែលទទួលបាន",
     "arrivalWay": "វិធីសាស្ត្រទទួល",
     "balance": "សមតុល្យគណនី",
+    "bankAccountType": {
+      "CHECKING": "គណនីគ្រប់គ្រាន់",
+      "DEPOSIT": "គណនីការទុក",
+      "OTHERS": "គណនីផ្សេងទៀត",
+      "SAVINGS": "គណនីការរក្សាទុក"
+    },
     "bankOrWallet": "ធនាគារ | កាបូប",
     "beneficiary": {
       "address": "អាសយដ្ឋាន",
@@ -922,6 +928,30 @@
       "postal_code": "កូដប្រៃសណីយ៍",
       "province_state": "ខេត្ត/រដ្ឋ",
       "source_of_funds": "ប្រភពមូលនិធិ"
+    },
+    "beneficiaryRelationship": {
+      "AUNT": "ក្រុមក្រូ",
+      "BROTHER": "ក្រុមក្រូ",
+      "BROTHER_IN_LAW": "ក្រុមក្រូ",
+      "COUSIN": "ក្រុមក្រូ",
+      "DAUGHTER": "ក្រុមក្រូ",
+      "FATHER": "ក្រុមក្រូ",
+      "FATHER_IN_LAW": "ក្រុមក្រូ",
+      "FRIEND": "ក្រុមក្រូ",
+      "GRAND_FATHER": "ក្រុមក្រូ",
+      "GRAND_MOTHER": "ក្រុមក្រូ",
+      "HUSBAND": "ក្រុមក្រូ",
+      "MOTHER": "ក្រុមក្រូ",
+      "MOTHER_IN_LAW": "ក្រុមក្រូ",
+      "NEPHEW": "ក្រុមក្រូ",
+      "NIECE": "ក្រុមក្រូ",
+      "OTHER": "ក្រុមក្រូ",
+      "SELF": "គ្រូប្រុស",
+      "SISTER": "ក្រុមក្រូ",
+      "SISTER_IN_LAW": "ក្រុមក្រូ",
+      "SON": "ក្រុមក្រូ",
+      "UNCLE": "ក្រុមក្រូ",
+      "WIFE": "ក្រុមក្រូ"
     },
     "billId": "លេខប័ណ្ណជំពាក់",
     "circlePay": "បង់",
@@ -957,11 +987,13 @@
     "detail": "ព័ត៌មានលម្អិតអំពីការផ្ទេរប្រាក់អន្តរជាតិ",
     "estimatedPayAmount": "ចំនួនទឹកប្រាក់សរុបដែលរំពឹងទុកបង់",
     "fee": "ថ្លៃសេវា",
+    "gender": {
+      "FEMALE": "ស្រី",
+      "MALE": "ប្រុស"
+    },
     "hint": {
-      "address": "សូមបញ្ចូលអាសយដ្ឋានជាភាសាអង់គ្លេស",
-      "city": "សូមបញ្ចូលទីក្រុងជាភាសាអង់គ្លេស",
       "input": "សូមបញ្ចូល",
-      "name": "សូមបញ្ចូលជាអក្សរ",
+      "inputLetters": "សូមបញ្ចូលជាអក្សរ",
       "select": "សូមជ្រើសរើស"
     },
     "idType": {
@@ -1024,6 +1056,15 @@
       "postal_code": "កូដប្រៃសណីយ៍",
       "province_state": "ខេត្ត/រដ្ឋ",
       "source_of_funds": "ប្រភពមូលនិធិ"
+    },
+    "sourceOfFunds": {
+      "BUSINESS": "ការធ្វើការការងារ",
+      "CASH": "ទឹកប្រាក់ការទទួល",
+      "GIFT": "ការទទួលការទទួល",
+      "LOTTERY": "ការទទួលការទទួល",
+      "OTHER": "ផ្សេងទៀត",
+      "SALARY": "ការទទួលការទទួល",
+      "SAVINGS": "ការទទួលការទទួល"
     },
     "totalPaymentAmount": "ចំនួនទឹកប្រាក់សរុបបង់",
     "withdrawAmount": "ចំនួនទឹកប្រាក់ដក",

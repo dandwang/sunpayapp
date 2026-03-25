@@ -1042,6 +1042,7 @@ class _DropdownMenuState extends ConsumerState<_DropdownMenu> {
                     return DropdownMenu<String>(
                       controller: _controller,
                       width: constraints.maxWidth,
+                      menuHeight: 500,
                       hintText: t.thunes.hint.select,
                       inputDecorationTheme: const InputDecorationTheme(
                         contentPadding: EdgeInsets.only(left: 12),

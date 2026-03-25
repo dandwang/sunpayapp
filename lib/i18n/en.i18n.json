@@ -894,6 +894,12 @@
     "arrivalCurrency": "Arrival Currency",
     "arrivalWay": "Arrival Method",
     "balance": "Account Balance",
+    "bankAccountType": {
+      "CHECKING": "Checking Account",
+      "DEPOSIT": "Deposit Account",
+      "OTHERS": "Other Accounts",
+      "SAVINGS": "Savings Account"
+    },
     "bankOrWallet": "Bank | Wallet",
     "beneficiary": {
       "address": "Address",
@@ -922,6 +928,30 @@
       "postal_code": "Postal Code",
       "province_state": "Province/State",
       "source_of_funds": "Source of Funds"
+    },
+    "beneficiaryRelationship": {
+      "AUNT": "Aunt",
+      "BROTHER": "Brother",
+      "BROTHER_IN_LAW": "Brother-in-Law",
+      "COUSIN": "Cousin",
+      "DAUGHTER": "Daughter",
+      "FATHER": "Father",
+      "FATHER_IN_LAW": "Father-in-Law",
+      "FRIEND": "Friend",
+      "GRAND_FATHER": "Grandfather",
+      "GRAND_MOTHER": "Grandmother",
+      "HUSBAND": "Husband",
+      "MOTHER": "Mother",
+      "MOTHER_IN_LAW": "Mother-in-Law",
+      "NEPHEW": "Nephew",
+      "NIECE": "Niece",
+      "OTHER": "Other",
+      "SELF": "Self",
+      "SISTER": "Sister",
+      "SISTER_IN_LAW": "Sister-in-Law",
+      "SON": "Son",
+      "UNCLE": "Uncle",
+      "WIFE": "Wife"
     },
     "billId": "Bill ID",
     "circlePay": "Pay",
@@ -957,11 +987,13 @@
     "detail": "International Transfer Details",
     "estimatedPayAmount": "Estimated Total Payment",
     "fee": "Service Fee",
+    "gender": {
+      "FEMALE": "Female",
+      "MALE": "Male"
+    },
     "hint": {
-      "address": "Please enter address in English",
-      "city": "Please enter city in English",
       "input": "Please enter",
-      "name": "Please enter using letters",
+      "inputLetters": "Please enter using letters",
       "select": "Please select"
     },
     "idType": {
@@ -1024,6 +1056,15 @@
       "postal_code": "Postal Code",
       "province_state": "Province/State",
       "source_of_funds": "Source of Funds"
+    },
+    "sourceOfFunds": {
+      "BUSINESS": "Business",
+      "CASH": "Cash",
+      "GIFT": "Gift",
+      "LOTTERY": "Lottery",
+      "OTHER": "Other",
+      "SALARY": "Salary",
+      "SAVINGS": "Savings"
     },
     "totalPaymentAmount": "Total Payment Amount",
     "withdrawAmount": "Transfer Amount",

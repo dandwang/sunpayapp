@@ -110,11 +110,8 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     firstNameC.addListener(onTextChanged);
     lastNameC.addListener(onTextChanged);
     cardNoC.addListener(onTextChanged);
-    if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
-      return false;
-    }
-    final firstNameOk = _checkPersonName(firstNameC.text, true);
-    final lastNameOk = _checkPersonName(lastNameC.text, false);
+    final firstNameOk = _checkPersonName(firstNameC.text, true, false);
+    final lastNameOk = _checkPersonName(lastNameC.text, false, false);
     if (!firstNameOk || !lastNameOk) {
       return false;
     }
@@ -130,12 +127,8 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     final lastNameC = ref.read(kycLastNameProvider(kycData?.lastName));
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
     final cardNoC = ref.read(kycCardNumberProvider(kycData?.cardNunber));
-    if (firstNameC.text.isEmpty || lastNameC.text.isEmpty) {
-      state = false;
-      return;
-    }
-    final firstNameOk = _checkPersonName(firstNameC.text, true);
-    final lastNameOk = _checkPersonName(lastNameC.text, false);
+    final firstNameOk = _checkPersonName(firstNameC.text, true, true);
+    final lastNameOk = _checkPersonName(lastNameC.text, false, true);
     if (!firstNameOk || !lastNameOk) {
       state = false;
       return;
@@ -147,12 +140,19 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
     state = true;
   }
 
-  bool _checkPersonName(String name, bool isFirstName) {
+  bool _checkPersonName(String name, bool isFirstName, bool showError) {
     final errorProvider = isFirstName
         ? kycFirstNameErrorProvider
         : kycLastNameErrorProvider;
-    if (name.isNotEmpty &&
-        !regexKhmerLetters.hasMatch(name) &&
+    if (name.isEmpty) {
+      if (showError) {
+        Future(() {
+          ref.read(errorProvider.notifier).set(t.error.input.canNotBeEmpty);
+        });
+      }
+      return false;
+    }
+    if (!regexKhmerLetters.hasMatch(name) &&
         !regexEnglishLetters.hasMatch(name)) {
       Future(() {
         ref.read(errorProvider.notifier).set(t.error.input.onlyEnglishOrKhmer);

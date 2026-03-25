@@ -16,7 +16,8 @@ sealed class ThunesField {
     ThunesKey.firstname ||
     ThunesKey.middlename ||
     ThunesKey.lastname ||
-    ThunesKey.lastname2 => t.thunes.hint.input,
+    ThunesKey.lastname2 ||
+    ThunesKey.city => t.thunes.hint.inputLetters,
     ThunesKey.dateOfBirth ||
     ThunesKey.idDeliveryDate ||
     ThunesKey.idExpirationDate => t.thunes.hint.select,

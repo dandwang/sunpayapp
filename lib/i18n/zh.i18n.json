@@ -894,6 +894,12 @@
     "arrivalCurrency": "到账币种",
     "arrivalWay": "到账方式",
     "balance": "账户余额",
+    "bankAccountType": {
+      "CHECKING": "支票账户",
+      "DEPOSIT": "存款账户",
+      "OTHERS": "其他账户",
+      "SAVINGS": "储蓄账户"
+    },
     "bankOrWallet": "银行|钱包",
     "beneficiary": {
       "address": "地址",
@@ -922,6 +928,30 @@
       "postal_code": "邮编",
       "province_state": "省",
       "source_of_funds": "资金来源"
+    },
+    "beneficiaryRelationship": {
+      "AUNT": "祖母",
+      "BROTHER": "哥哥",
+      "BROTHER_IN_LAW": "姐夫/妹夫",
+      "COUSIN": "堂兄弟/姐妹",
+      "DAUGHTER": "女儿",
+      "FATHER": "父亲",
+      "FATHER_IN_LAW": "岳父",
+      "FRIEND": "朋友",
+      "GRAND_FATHER": "祖父",
+      "GRAND_MOTHER": "祖母",
+      "HUSBAND": "丈夫",
+      "MOTHER": "母亲",
+      "MOTHER_IN_LAW": "岳母",
+      "NEPHEW": "侄子",
+      "NIECE": "侄女",
+      "OTHER": "其他",
+      "SELF": "本人",
+      "SISTER": "姐妹",
+      "SISTER_IN_LAW": "嫂子/弟媳",
+      "SON": "儿子",
+      "UNCLE": "叔父",
+      "WIFE": "妻子"
     },
     "billId": "账单号",
     "circlePay": "付",
@@ -957,11 +987,13 @@
     "detail": "国际转账详情",
     "estimatedPayAmount": "预计支付总额",
     "fee": "服务费",
+    "gender": {
+      "FEMALE": "女",
+      "MALE": "男"
+    },
     "hint": {
-      "address": "请使用英文输入地址",
-      "city": "请使用英文输入城市",
       "input": "请输入",
-      "name": "请使用字母输入",
+      "inputLetters": "请使用字母输入",
       "select": "请选择"
     },
     "idType": {
@@ -1024,6 +1056,15 @@
       "postal_code": "邮编",
       "province_state": "省",
       "source_of_funds": "资金来源"
+    },
+    "sourceOfFunds": {
+      "BUSINESS": "业务",
+      "CASH": "现金",
+      "GIFT": "礼物",
+      "LOTTERY": "彩票",
+      "OTHER": "其他",
+      "SALARY": "工资",
+      "SAVINGS": "储蓄"
     },
     "totalPaymentAmount": "总支付金额",
     "withdrawAmount": "转账金额",
