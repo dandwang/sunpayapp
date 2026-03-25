@@ -1,6 +1,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -38,11 +39,20 @@ class _ScanPageState extends ConsumerState<ScanPage> {
   @override
   void initState() {
     super.initState();
+    SystemChrome.setPreferredOrientations([
+      .portraitUp,
+    ]);
     _controller = MobileScannerController(formats: _detectingBarcodeFormats);
   }
 
   @override
   void dispose() {
+    SystemChrome.setPreferredOrientations([
+      .portraitUp,
+      .portraitDown,
+      .landscapeLeft,
+      .landscapeRight,
+    ]);
     _controller.dispose();
     super.dispose();
   }
