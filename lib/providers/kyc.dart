@@ -152,18 +152,16 @@ class KycEnabledNextStep extends _$KycEnabledNextStep {
       }
       return false;
     }
-    const space = ' ';
-    final words = name.trim().split(space);
-    for (final word in words) {
-      if (word.isEmpty) {
-        Future(() {
-          ref
-              .read(errorProvider.notifier)
-              .set(t.error.input.onlyOneSpaceBetweenWords);
-        });
-        return false;
-      }
+    const twoSpaces = '  ';
+    if (name.trim().contains(twoSpaces)) {
+      Future(() {
+        ref
+            .read(errorProvider.notifier)
+            .set(t.error.input.onlyOneSpaceBetweenWords);
+      });
+      return false;
     }
+
     if (!regexKhmerLetters.hasMatch(name) &&
         !regexEnglishLetters.hasMatch(name)) {
       Future(() {
