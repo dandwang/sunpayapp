@@ -525,7 +525,8 @@
       "minAmountAllowed": "Minimum input amount: $amount",
       "onlyAscii": "Only English letters, numbers, and punctuations",
       "onlyEnglishLetters": "Only English letters",
-      "onlyEnglishOrKhmer": "Only English or Khmer can be entered"
+      "onlyEnglishOrKhmer": "Only English or Khmer can be entered",
+      "onlyOneSpaceBetweenWords": "Only one space between words"
     },
     "password": {
       "length": "Password must be at least 8 characters",

@@ -676,8 +676,8 @@ class _SubmitButton extends ConsumerWidget {
   /// 提交认证资料
   void onSubmitted(WidgetRef ref) async {
     final kycData = ref.read(kycDataProvider).value;
-    final firstName = ref.read(kycFirstNameProvider(kycData?.firstName)).text;
-    final lastName = ref.read(kycLastNameProvider(kycData?.lastName)).text;
+    final firstName = ref.read(kycFirstNameProvider(kycData?.firstName)).text.trim().toUpperCase();
+    final lastName = ref.read(kycLastNameProvider(kycData?.lastName)).text.trim().toUpperCase();
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
     final cardNo = ref.read(kycCardNumberProvider(kycData?.cardNunber)).text;
     final images = ref.read(kycImagesProvider(kycData?.images));

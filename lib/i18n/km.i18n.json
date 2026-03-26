@@ -525,7 +525,8 @@
       "minAmountAllowed": "ចំនួនទឹកប្រាក់អប្បបរមា ៖ $amount",
       "onlyAscii": "តែអក្សរក្រមអង់គ្លេស",
       "onlyEnglishLetters": "អក្ខរក្រមអង់គ្លេស",
-      "onlyEnglishOrKhmer": "អាចបញ្ចូលបានតែភាសាអង់គ្លេស ឬភាសាខ្មែរប៉ុណ្ណោះ។"
+      "onlyEnglishOrKhmer": "អាចបញ្ចូលបានតែភាសាអង់គ្លេស ឬភាសាខ្មែរប៉ុណ្ណោះ។",
+      "onlyOneSpaceBetweenWords": "ការមានចន្លោះបន្ថែមមិនអាចទទេបានទេ។"
     },
     "password": {
       "length": "លេខសម្ងាត់ចាប់ពី 8 តួអក្សរ",
