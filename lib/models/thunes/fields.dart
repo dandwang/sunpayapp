@@ -45,7 +45,7 @@ sealed class ThunesField {
     ThunesKey.lastname ||
     ThunesKey.firstname ||
     ThunesKey.middlename ||
-    ThunesKey.lastname2 => TextInputType.text,
+    ThunesKey.lastname2 => TextInputType.emailAddress,
     ThunesKey.nativename => TextInputType.name,
     ThunesKey.email => TextInputType.emailAddress,
     ThunesKey.cardNumber || ThunesKey.bankAccountNumber => TextInputType.number,

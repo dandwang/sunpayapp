@@ -203,7 +203,10 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
   void _changePersonNameToUpperCase(ThunesFieldType type) {
     final fields = ref.read(thunesSelectedFieldListProvider(type));
     for (final field in fields) {
-      if (field.keyboardType == TextInputType.text) {
+      if (field.key == ThunesKey.lastname ||
+          field.key == ThunesKey.firstname ||
+          field.key == ThunesKey.middlename ||
+          field.key == ThunesKey.lastname2) {
         final inputValue = ref.read(field.inputTextProvider);
         ref
             .read(field.inputTextProvider.notifier)
