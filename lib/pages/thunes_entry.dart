@@ -714,7 +714,7 @@ class _ThunesField extends ConsumerWidget {
         field: field,
         desensitizer: (text) => text?.desensitizedThunesPersonName,
       ),
-      ThunesKey.address => _TextInput(
+      ThunesKey.city || ThunesKey.address => _TextInput(
         field: field,
         validator: thunesAddressValidator,
       ),
