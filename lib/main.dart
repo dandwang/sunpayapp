@@ -14,6 +14,7 @@ import 'package:toastification/toastification.dart' show ToastificationWrapper;
 
 import 'common/extensions/async_value.dart';
 import 'providers/app_update.dart';
+import 'providers/dio.dart';
 import 'providers/utils.dart';
 import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
@@ -122,6 +123,7 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(dioProvider);
     ref.watch(utilsProvider);
     ref.watch(shouldAuthOnHomePageProvider);
     return MaterialApp.router(

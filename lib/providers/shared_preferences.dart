@@ -15,6 +15,7 @@ const _backgroundLockLatencyKey = 'backgroundLockLatency';
 const _readAppVersionsKey = 'readAppVersions';
 const _currentEnvKey = 'currentEnv';
 const _talkerEnabledKey = 'talkerEnabled';
+const _lastConnectedApiBaseUrlKey = 'lastConnectedApiBaseUrl';
 
 @riverpod
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
@@ -32,7 +33,8 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
 
   // 本地生活（new 标识）
   bool get lifeHasNew => _boolValue(_lifeHasNewKey) ?? true;
-  Future<void> setLifeHasNew(bool value) => _setBoolValue(_lifeHasNewKey, value);
+  Future<void> setLifeHasNew(bool value) =>
+      _setBoolValue(_lifeHasNewKey, value);
 
   // pinCodeAuthTime
   Duration? get pinCodeAuthTime {
@@ -105,4 +107,10 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
     versions.add(version);
     await setStringList(_readAppVersionsKey, versions);
   }
+
+  // lastConnectedApiBaseUrl
+  String? get lastConnectedApiBaseUrl =>
+      _stringValue(_lastConnectedApiBaseUrlKey);
+  Future<void> setLastConnectedApiBaseUrl(String? value) =>
+      _setStringValue(_lastConnectedApiBaseUrlKey, value);
 }

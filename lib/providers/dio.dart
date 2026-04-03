@@ -3,12 +3,14 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 
+import '../common/extensions/async_value.dart';
 import '../i18n/strings.g.dart';
 import '../models/apis.dart';
 import '../providers/locale.dart';
 import '../utils/logger.dart';
 import 'access_token.dart';
 import 'app_env.dart';
+import 'shared_preferences.dart';
 import 'talker.dart';
 import 'utils.dart';
 
@@ -20,9 +22,18 @@ const _accessTokenKey = 'app-token';
 Dio dio(Ref ref) {
   logRef(ref, 'DioProvider');
   final dio = Dio();
-  dio.options.baseUrl = ref.watch(baseUrlProvider);
-  ref.listen(baseUrlProvider, (_, url) {
-    dio.options.baseUrl = url;
+  final lastConnectedApiBaseUrl = ref
+      .read(sharedPrefsProvider)
+      .lastConnectedApiBaseUrl;
+  logger.d(
+    '💡💡💡 DioProvider lastConnectedApiBaseUrl $lastConnectedApiBaseUrl',
+  );
+  if (lastConnectedApiBaseUrl != null) {
+    dio.options.baseUrl = lastConnectedApiBaseUrl;
+  }
+  ref.listen(apiBaseUrlProvider, (_, asyncValue) {
+    if (!asyncValue.ready) return;
+    dio.options.baseUrl = asyncValue.requireValue;
   }, fireImmediately: true);
   ref.listen(accessTokenProvider, (_, accessToken) {
     logger.d('DioProvider listen accessToken -> $accessToken');
