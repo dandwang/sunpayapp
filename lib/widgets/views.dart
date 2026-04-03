@@ -185,7 +185,7 @@ class TextInputView extends StatelessWidget {
       ),
       child: Row(
         children: [
-          if (leading != null) leading!,
+          ?leading,
           Expanded(
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
@@ -315,7 +315,7 @@ class SelectorView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          if (leading != null) leading!,
+          ?leading,
           if (leading != null) const SizedBox(width: 5),
           Expanded(child: Text(text!, style: greyTextStyle)),
           if (onTap != null)

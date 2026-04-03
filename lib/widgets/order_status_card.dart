@@ -260,7 +260,7 @@ class OrderStatusCard extends StatelessWidget {
                         mainAxisAlignment: .center,
                         children: [
                           UriImage(asset, size: 52),
-                          if (header != null) header!,
+                          ?header,
                         ],
                       ),
                     ),
@@ -289,7 +289,7 @@ class OrderStatusCard extends StatelessWidget {
               Column(
                 spacing: 1,
                 children: [
-                  if (additional != null) additional!,
+                  ?additional,
                   action ?? FractionallySizedBox(
                     widthFactor: 1,
                     child: ActionButton(

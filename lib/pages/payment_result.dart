@@ -126,7 +126,7 @@ class _ContentView extends StatelessWidget {
           ),
           const SizedBox(height: 15),
         ],
-        if (header != null) header,
+        ?header,
       ],
     );
     child = Column(

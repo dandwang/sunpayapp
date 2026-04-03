@@ -107,8 +107,8 @@ Future<List<TransferCoin>> getTransferConfig(Ref ref, {
 }) async {
   final dio = ref.watch(dioProvider);
   final queryParams = {
-    if (bizType != null) 'bizType': bizType,
-    if (dr != null) 'dr': dr,
+    'bizType': ?bizType,
+    'dr': ?dr,
   };
   final response = await dio.get('/mini/transfer/getConfigDetail', queryParameters: queryParams);
   final data = response.data['data']['configDetails'];

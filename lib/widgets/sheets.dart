@@ -719,7 +719,7 @@ class BillDetailSheet extends ConsumerWidget {
       // mainAxisSize: MainAxisSize.min,
       children: [
         SheetTitle(title: title, titleText: t.bill.detail, showBar: showBar),
-        if (header != null) header,
+        ?header,
         const SizedBox(height: 16),
         const AppDivider(),
         const SizedBox(height: 8),

@@ -192,7 +192,7 @@ Future<Pagination<Bill>> apiGetBillPagination(
     data: {
       'pageIndex': pageNumber,
       'pageSize': pageSize,
-      if (symbol != null) 'currency': symbol,
+      'currency': ?symbol,
     },
   );
   return Pagination<Bill>.fromJson(
@@ -229,9 +229,9 @@ Future<String> apiGenerateReceiveQrcode(
     '/user/createQr',
     data: {
       'codeType': receiveQrcode.type,
-      if (forDownload != null) 'download': forDownload,
-      if (amount != null) 'amount': amount,
-      if (symbol != null) 'currency': symbol,
+      'download': ?forDownload,
+      'amount': ?amount,
+      'currency': ?symbol,
     },
   );
   return response.apiData;
@@ -289,7 +289,7 @@ Future<BakongOrder> apiCreateBakongQrcodeOrder(
       'currency': symbol,
       'amount': amount,
       'qrCode': qrcode,
-      if (remark != null) 'remark': remark,
+      'remark': ?remark,
     },
   );
   return BakongOrder.fromJson(response.apiData);
@@ -958,7 +958,7 @@ Future<void> apiAddExportBillsRecord(
       .post(
         '/mini/bill/addExportRecord',
         data: {
-          if (currency != null) 'currency': currency,
+          'currency': ?currency,
           'email': email,
           'exportType': exportType,
           if (startDate != null) 'monthStart': startDate.yyyyMMddHHmmss,
@@ -1135,7 +1135,7 @@ Future<String> apiBakongLinkAccountShowPin(Ref ref, {
   final dio = ref.watch(dioProvider);
 
   return dio.post('/user/bakong/link-account/showPin', data: {
-    if (payPassword != null) 'payPassword': payPassword
+    'payPassword': ?payPassword
   }).then((response) => response.apiData);
 }
 

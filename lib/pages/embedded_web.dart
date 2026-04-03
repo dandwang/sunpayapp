@@ -206,7 +206,7 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
 
     return Scaffold(
       body: SafeArea(
-        child: Stack(children: [webview, if (extraView != null) extraView]),
+        child: Stack(children: [webview, ?extraView]),
       ),
     );
   }

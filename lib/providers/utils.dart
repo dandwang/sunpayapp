@@ -24,7 +24,7 @@ class Utils extends _$Utils {
         .goNamed(
           AppRoute.login.name,
           queryParameters: {
-            if (reason != null) AppRouteQueryParameter.reason.name: reason,
+            AppRouteQueryParameter.reason.name: ?reason,
           },
         );
     ref.read(accessTokenProvider.notifier).set(null);

@@ -39,10 +39,9 @@ Future<bool?> showPinCodeSetting(
   return context.pushNamed<bool>(
     AppRoute.setPinCode.name,
     queryParameters: {
-      if (token != null) AppRouteQueryParameter.token.name: token,
-      if (oldPinCode != null) AppRouteQueryParameter.password.name: oldPinCode,
-      if (verificationCode != null)
-        AppRouteQueryParameter.verificationCode.name: verificationCode,
+      AppRouteQueryParameter.token.name: ?token,
+      AppRouteQueryParameter.password.name: ?oldPinCode,
+      AppRouteQueryParameter.verificationCode.name: ?verificationCode,
     },
   );
 }

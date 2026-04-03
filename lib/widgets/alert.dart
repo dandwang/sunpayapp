@@ -257,8 +257,7 @@ class _AlertView extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         headerView,
-        if (slot != null)
-          slot!,
+        ?slot,
         if (message != null)
           FractionallySizedBox(
             widthFactor: 0.7,
