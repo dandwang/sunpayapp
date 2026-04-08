@@ -925,7 +925,7 @@ Future<AppUpdate?> apiGetAppUpdate(Ref ref) async {
   return AppUpdate.fromJson(list[0]);
 }
 
-enum H5UrlType { WOWNOW, EZSPA }
+enum H5UrlType { WOWNOW, EZSPA, NEOLINKS }
 
 /// 获取h5链接
 ///

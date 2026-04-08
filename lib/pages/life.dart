@@ -291,7 +291,7 @@ class _ServiceButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (index >= 1) return const SizedBox.shrink();
+    if (index >= 2) return const SizedBox.shrink();
     final iconString = _icon(index);
     final labelString = _label(context, index);
     return InkWell(
@@ -303,6 +303,22 @@ class _ServiceButton extends ConsumerWidget {
               await enableLocationService();
               final url = await ref.read(
                 apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
+              );
+              if (!context.mounted) return;
+              context.pushNamed(
+                AppRoute.embeddedWeb.name,
+                queryParameters: {AppRouteQueryParameter.url.name: url},
+              );
+            } catch (e) {
+              showErrorToast(e);
+            } finally {
+              hideLoading();
+            }
+          case 1: // eSIM
+            try {
+              showLoading();
+              final url = await ref.read(
+                apiGetH5UrlProvider(H5UrlType.NEOLINKS).future,
               );
               if (!context.mounted) return;
               context.pushNamed(
@@ -333,11 +349,13 @@ class _ServiceButton extends ConsumerWidget {
 
   String _icon(int index) => switch (index) {
     0 => 'assets/life_service_wownow.png',
+    1 => 'assets/life_service_esim.png',
     _ => throw 'Invalid Index',
   };
 
   String _label(BuildContext context, int index) => switch (index) {
     0 => t.life.wownow,
+    1 => 'eSIM',
     _ => throw 'Invalid Index',
   };
 }
