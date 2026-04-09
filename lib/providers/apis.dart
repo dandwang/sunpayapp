@@ -517,15 +517,6 @@ Future<void> apiPinCodeVerify(
   await dio.post(path, data: options);
 }
 
-/// 获取所有客服
-@riverpod
-Future<List<CustomerService>> apiGetCustomerServices(Ref ref) async {
-  final dio = ref.read(dioProvider);
-  final response = await dio.get('/user/center/getCustomer');
-  final list = response.apiData as List;
-  return list.map<CustomerService>((e) => CustomerService.from(e)).toList();
-}
-
 /// 查询用户是否设置密码和PIN码
 @riverpod
 Future<UserSecurity> apiCheckUserSecurity(
@@ -1145,6 +1136,30 @@ Future<void> apiBakongLinkAccountRevokePin(Ref ref) {
   final dio = ref.watch(dioProvider);
 
   return dio.post('/user/bakong/link-account/revokePin');
+}
+
+/// 获取客服类型列表
+@riverpod
+Future<List<CustomerServiceType>> apiGetCustomerServiceTypes(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final response = await dio.get('/user/center/getCustomerTypeList');
+  return (response.apiData as List)
+      .map<CustomerServiceType>((e) => CustomerServiceType.fromJson(e))
+      .toList();
+}
+
+/// 根据客服类型获取客服列表
+@riverpod
+Future<List<CustomerService>> apiGetCustomerServices(Ref ref, CustomerServiceType type) async {
+  final dio = ref.read(dioProvider);
+  final data = {
+    'bizType': type.value,
+    'desc': type.label,
+  };
+  final response = await dio.post('/user/center/getCustomer/list', data: data);
+  return (response.apiData as List)
+      .map<CustomerService>((e) => CustomerService.from(e))
+      .toList();
 }
 
 extension on Response {

@@ -687,10 +687,11 @@
     "takePhoto": "ថតរូប",
     "tipsRequired": "សូមបញ្ជាក់ KYC ជាមុនសិន ទើបអាចប្រើមុខងារនេះបាន",
     "title": "បញ្ជាក់ KYC",
-    "uploadIdFrontHintText": "បញ្ចូល ឬថតអត្តសញ្ញាណប័ណ្ណផ្នែកខាងមុខ",
-    "uploadIdRearHintText": "បញ្ចូល ឬថតអត្តសញ្ញាណប័ណ្ណផ្នែកខាងក្រោយ",
+    "uploadHintText": "ចុចដើម្បីផ្ទុកឡើង ឬថតរូប",
+    "uploadHoldIdCard": "រូបថតកាន់អត្តសញ្ញាណប័ណ្ណ",
+    "uploadIdFrontHintText": "ផ្នែកខាងមុខនៃអត្តសញ្ញាណប័ណ្ណ",
+    "uploadIdRearHintText": "ផ្នែកខាងក្រោយនៃអត្តសញ្ញាណប័ណ្ណ",
     "uploadIdTitle": "សូមបញ្ចូលរូបថតអត្តសញ្ញាណប័ណ្ណទាំងសងខាង",
-    "uploadPassportHintText": "បញ្ចូល ឬថតលិខិតឆ្លងដែនទំព័រព័ត៌មាន",
     "uploadPassportTitle": "សូមបញ្ចូលរូបថតលិខិតឆ្លងដែន"
   },
   "languageSettings": {

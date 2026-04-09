@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loading_indicator/loading_indicator.dart';
+import 'package:photo_view/photo_view.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/kyc.dart';
@@ -480,10 +481,10 @@ class _CardTypeSelector extends ConsumerWidget {
       ref.read(kycCardNumberProvider(kycData?.cardNunber).notifier).set('');
       ref
           .read(kycImagesProvider(kycData?.images).notifier)
-          .setImage(null, at: 0);
+          .setImage(null, index: 0);
       ref
           .read(kycImagesProvider(kycData?.images).notifier)
-          .setImage(null, at: 1);
+          .setImage(null, index: 1);
       ref.read(kycCardProvider(initValue).notifier).set(cardType);
     }
   }
@@ -535,39 +536,102 @@ class _NextStep extends ConsumerWidget {
 class KycCardImagesPage extends ConsumerWidget {
   const KycCardImagesPage({super.key});
 
+  void showDemoImage(BuildContext context, {required String assetName}) {
+    showGeneralDialog(
+      context: context,
+      pageBuilder: (context, _, _) {
+        return PhotoView(
+          imageProvider: AssetImage(assetName),
+          maxScale: PhotoViewComputedScale.contained * 2,
+          minScale: PhotoViewComputedScale.contained,
+          backgroundDecoration: const BoxDecoration(color: Colors.black),
+          onTapUp: (_, _, _) {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildTitle({
+    required String assetName,
+    required String title,
+    bool showDemo = false,
+    VoidCallback? onPressedDemoButton,
+  }) {
+    return Container(
+      height: 30,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(3)
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            spacing: 5,
+            children: [
+              Image.asset(assetName),
+              Text(title),
+            ],
+          ),
+          if (showDemo)
+            InkWell(
+              onTap: onPressedDemoButton,
+              child: Text(
+                t.costOfLiving.demo,
+                style: const TextStyle(fontWeight: .bold, color: AppColors.primary),
+              ),
+            )
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final kycData = ref.read(kycDataProvider).value;
     final textTheme = Theme.of(context).textTheme;
     final cardType = ref.watch(kycCardProvider(kycData?.cardType));
+    final cardTitle = switch (cardType) {
+      .passport => t.kyc.uploadPassportTitle,
+      _ => t.kyc.uploadIdTitle,
+    };
     final contentView = SingleChildScrollView(
       child: Column(
+        spacing: 20,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset('assets/kyc_none.png'),
-          const SizedBox(height: 10),
-          Text(
-            cardType == KycCardType.id
-                ? t.kyc.uploadIdTitle
-                : t.kyc.uploadPassportTitle,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          _buildTitle(
+            assetName: 'assets/kyc_header_card.png',
+            title: cardTitle,
           ),
-          const SizedBox(height: 15),
-          Column(
-            children: [
-              const SizedBox(height: 20),
-              if (cardType == KycCardType.passport) _UploadPassportImage(),
-              if (cardType == KycCardType.id) _UploadIdImages(),
-              const SizedBox(height: 30),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 34),
-                child: Text(
-                  t.kyc.limit,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: const Color(0x99D92227),
-                  ),
-                ),
+          if (cardType == KycCardType.passport) _UploadPassportImage(),
+          if (cardType == KycCardType.id) _UploadIdImages(),
+          _buildTitle(
+            assetName: 'assets/kyc_header_card2.png',
+            title: t.kyc.uploadHoldIdCard,
+            showDemo: true,
+            onPressedDemoButton: () {
+              final assetName = switch (cardType) {
+                .id => 'assets/kyc_idcard_demo_img.png',
+                _ => 'assets/kyc_passport_demo_img.png'
+              };
+              showDemoImage(context, assetName: assetName);
+            }
+          ),
+          _UploadHandheldImage(),
+          const SizedBox(height: 30,),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 34),
+            child: Text(
+              t.kyc.limit,
+              style: textTheme.bodySmall?.copyWith(
+                color: const Color(0x99D92227),
               ),
-            ],
+            ),
           ),
         ],
       ),
@@ -600,17 +664,17 @@ class _UploadPassportImage extends ConsumerWidget
         if (url != null) {
           ref
               .read(kycImagesProvider(kycData?.images).notifier)
-              .setImage(url, at: 0);
+              .setImage(url, index: 0);
         }
       },
       child: buildImageContainer(
         assetName: 'upload_passport.png',
-        placeholder: t.kyc.uploadPassportHintText,
+        placeholder: t.kyc.uploadHintText,
         url: images != null ? images[0] : null,
         onDelete: () {
           ref
               .read(kycImagesProvider(kycData?.images).notifier)
-              .setImage(null, at: 0);
+              .setImage(null, index: 0);
         },
       ),
     );
@@ -624,50 +688,84 @@ class _UploadIdImages extends ConsumerWidget
     final kycData = ref.read(kycDataProvider).value;
     final images = ref.watch(kycImagesProvider(kycData?.images));
     debugPrint('-----> $images');
-    return Column(
-      spacing: 10,
+    return Row(
       children: [
-        GestureDetector(
-          onTap: () async {
-            final url = await pickImage(ref);
-            if (url != null) {
-              ref
-                  .read(kycImagesProvider(kycData?.images).notifier)
-                  .setImage(url, at: 0);
-            }
-          },
-          child: buildImageContainer(
-            assetName: 'upload_id_front.png',
-            placeholder: t.kyc.uploadIdFrontHintText,
-            url: images != null ? images[0] : null,
-            onDelete: () {
-              ref
-                  .read(kycImagesProvider(kycData?.images).notifier)
-                  .setImage(null, at: 0);
+        Expanded(
+          child: GestureDetector(
+            onTap: () async {
+              final url = await pickImage(ref);
+              if (url != null) {
+                ref
+                    .read(kycImagesProvider(kycData?.images).notifier)
+                    .setImage(url, index: 0);
+              }
             },
+            child: buildImageContainer(
+              twoLines: true,
+              assetName: 'upload_id_front.png',
+              placeholder: t.kyc.uploadIdFrontHintText,
+              url: images != null ? images[0] : null,
+              onDelete: () {
+                ref
+                    .read(kycImagesProvider(kycData?.images).notifier)
+                    .setImage(null, index: 0);
+              },
+            ),
           ),
         ),
-        GestureDetector(
-          onTap: () async {
-            final url = await pickImage(ref);
-            if (url != null) {
-              ref
-                  .read(kycImagesProvider(kycData?.images).notifier)
-                  .setImage(url, at: 1);
-            }
-          },
-          child: buildImageContainer(
-            assetName: 'upload_id_rear.png',
-            placeholder: t.kyc.uploadIdRearHintText,
-            url: images != null ? images[1] : null,
-            onDelete: () {
-              ref
-                  .read(kycImagesProvider(kycData?.images).notifier)
-                  .setImage(null, at: 1);
+        Expanded(
+          child: GestureDetector(
+            onTap: () async {
+              final url = await pickImage(ref);
+              if (url != null) {
+                ref
+                    .read(kycImagesProvider(kycData?.images).notifier)
+                    .setImage(url, index: 1);
+              }
             },
+            child: buildImageContainer(
+              twoLines: true,
+              assetName: 'upload_id_rear.png',
+              placeholder: t.kyc.uploadIdRearHintText,
+              url: images != null ? images[1] : null,
+              onDelete: () {
+                ref
+                    .read(kycImagesProvider(kycData?.images).notifier)
+                    .setImage(null, index: 1);
+              },
+            ),
           ),
         ),
       ],
+    );
+  }
+}
+
+class _UploadHandheldImage extends ConsumerWidget
+    with _ImagePickerBuilder, _ImagePicker {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kycData = ref.read(kycDataProvider).value;
+    final images = ref.watch(kycImagesProvider(kycData?.images));
+    return GestureDetector(
+      onTap: () async {
+        final url = await pickImage(ref);
+        if (url != null) {
+          ref
+              .read(kycImagesProvider(kycData?.images).notifier)
+              .setImage(url, index: 2);
+        }
+      },
+      child: buildImageContainer(
+        assetName: 'upload_passport.png',
+        placeholder: t.kyc.uploadHintText,
+        url: images != null ? images[2] : null,
+        onDelete: () {
+          ref
+              .read(kycImagesProvider(kycData?.images).notifier)
+              .setImage(null, index: 2);
+        },
+      ),
     );
   }
 }
@@ -688,6 +786,7 @@ class _SubmitButton extends ConsumerWidget {
       cardNunber: cardNo,
       frontImage: images![0],
       rearImage: images[1],
+      handheldImage: images[2]
     );
     try {
       showOverlay(const LoadingIndicatorOverlay(indicator: Indicator.pacman));
@@ -720,12 +819,12 @@ class _SubmitButton extends ConsumerWidget {
     final images = ref.watch(kycImagesProvider(kycData?.images));
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
     var state = ButtonState.disabled;
-    if (cardType == KycCardType.passport && images?[0] != null) {
-      state = ButtonState.enabled;
-    } else {
-      final disabled = images?.any((e) => e == null) ?? true;
-      if (!disabled) {
-        state = ButtonState.enabled;
+    if (images != null && images[2] != null) {
+      if (cardType == .passport && images[0] != null) {
+        state = .enabled;
+      }
+      if (cardType == .id && images[0] != null && images[1] != null) {
+        state = .enabled;
       }
     }
     return StateButton(
@@ -742,6 +841,7 @@ mixin _ImagePickerBuilder {
     required String placeholder,
     String? url,
     required VoidCallback onDelete,
+    bool twoLines = false,
   }) {
     BoxBorder? border;
     if (url != null) {
@@ -790,7 +890,7 @@ mixin _ImagePickerBuilder {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 57),
+      padding: EdgeInsets.symmetric(horizontal: twoLines ? 16 : 57),
       child: AspectRatio(aspectRatio: 261 / 166, child: child),
     );
   }

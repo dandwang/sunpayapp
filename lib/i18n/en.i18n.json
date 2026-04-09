@@ -687,10 +687,11 @@
     "takePhoto": "Take Photo",
     "tipsRequired": "Please complete KYC verification before using this feature.",
     "title": "KYC Audit",
-    "uploadIdFrontHintText": "Upload or Take Front Side of ID Card",
-    "uploadIdRearHintText": "Upload or Take Back Side of ID Card",
+    "uploadHintText": "Upload or Take a Photo",
+    "uploadHoldIdCard": "Photo of holding ID card",
+    "uploadIdFrontHintText": "Front of ID Card",
+    "uploadIdRearHintText": "Back of ID Card",
     "uploadIdTitle": "Please upload both sides of your ID card",
-    "uploadPassportHintText": "Upload or Take Passport Page",
     "uploadPassportTitle": "Please upload your passport"
   },
   "languageSettings": {

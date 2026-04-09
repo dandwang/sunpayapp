@@ -95,6 +95,7 @@ import '../widgets/text.dart';
 import 'access_token.dart';
 import 'apis.dart';
 import 'me.dart';
+import '/models/customer_service.dart';
 
 part 'router.g.dart';
 
@@ -148,7 +149,10 @@ GoRouter router(Ref ref) {
       GoRoute(
         name: AppRoute.customerService.name,
         path: AppRoute.customerService.path,
-        builder: (context, state) => const CustomerServicePage(),
+        builder: (context, state) {
+          final type = state.extra as CustomerServiceType;
+          return CustomerServicePage(type: type);
+        },
       ),
       GoRoute(
         name: AppRoute.setName.name,

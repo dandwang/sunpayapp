@@ -86,11 +86,16 @@ class KycImages extends _$KycImages {
     return images;
   }
 
-  void setImage(String? url, {required int at}) {
-    if (at == 0) {
-      state = [url, state?[1]];
-    } else {
-      state = [state?[0], url];
+  void setImage(String? url, {required int index}) {
+    switch (index) {
+      case 0:
+        state = [url, state?[1], state?[2]];
+        break;
+      case 1:
+        state = [state?[0], url, state?[2]];
+        break;
+      default:
+        state = [state?[0], state?[1], url];
     }
   }
 }

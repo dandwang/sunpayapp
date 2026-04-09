@@ -214,11 +214,7 @@ class _PatternLockPageState extends ConsumerState<PatternLockPage> {
         actions: <Widget>[
           TextButton.icon(
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => const CustomerServicePage(),
-                ),
-              );
+              showCustomerService(context);
             },
             icon: Image.asset('assets/customer_service.png', width: 18),
             label: Text(

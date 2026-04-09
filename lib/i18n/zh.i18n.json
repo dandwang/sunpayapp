@@ -464,8 +464,8 @@
     "select": "选择区号"
   },
   "customerService": {
-    "call": "拨打客服热线",
-    "chat": "客服中心",
+    "call": "客服电话",
+    "chat": "在线客服",
     "contact": "联系客服",
     "nickName": "帮助",
     "self": "客服中心"
@@ -687,10 +687,11 @@
     "takePhoto": "拍照",
     "tipsRequired": "请完成KYC认证后，才可使用此功能",
     "title": "实名认证",
-    "uploadIdFrontHintText": "上传或拍摄身份证正面",
-    "uploadIdRearHintText": "上传或拍摄身份证反面",
+    "uploadHintText": "上传或拍摄照片",
+    "uploadHoldIdCard": "手持证件照",
+    "uploadIdFrontHintText": "身份证正面",
+    "uploadIdRearHintText": "身份证反面",
     "uploadIdTitle": "请上传身份证正反照",
-    "uploadPassportHintText": "上传或拍摄护照页",
     "uploadPassportTitle": "请上传护照"
   },
   "languageSettings": {

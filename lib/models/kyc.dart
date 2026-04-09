@@ -56,6 +56,7 @@ class KycData {
     this.cardNunber,
     this.rearImage,
     this.frontImage,
+    this.handheldImage,
     this.status,
   });
 
@@ -70,6 +71,7 @@ class KycData {
       cardNunber: object['idNumber'],
       frontImage: object['frontImage'],
       rearImage: object['reverseImage'],
+      handheldImage: object['handheldImage'],
       status: _fromValue(object['status']),
     );
   }
@@ -88,8 +90,10 @@ class KycData {
 
   final String? frontImage;
   final String? rearImage;
+  /// 手持证件照
+  final String? handheldImage;
   final KycStatus? status;
-  late final List<String?>? images = [frontImage, rearImage];
+  late final List<String?>? images = [frontImage, rearImage, handheldImage];
 
   String? get englishFullName {
     final left = firstName;
@@ -120,6 +124,7 @@ class KycData {
       'frontImage': frontImage,
       'reverseImage': rearImage,
       'idNumber': cardNunber,
+      'handheldImage': handheldImage,
     };
   }
 }

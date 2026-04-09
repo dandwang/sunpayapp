@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loadmore_listview/loadmore_listview.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 import '../common/extensions/iterable.dart';
 import '../common/utils/file.dart';
@@ -20,7 +19,6 @@ import '../models/bill.dart';
 import '../models/coin.dart';
 import '../models/order.dart';
 import '../models/user.dart';
-import '../pages/customer_service.dart';
 import '../pages/payment_process.dart';
 import '../pages/pin_code_verify.dart';
 import '../providers/apis.dart';
@@ -50,6 +48,7 @@ import 'images.dart';
 import 'saved_to_album.dart';
 import 'text.dart';
 import 'user.dart';
+import '/pages/customer_service.dart';
 
 class SheetTitle extends StatelessWidget {
   final Widget? title;
@@ -358,19 +357,75 @@ class LanguageSheet extends ConsumerWidget {
 class ContactUsSheet extends ConsumerWidget {
   const ContactUsSheet({super.key});
 
-  Future<void> onCall(String telNo) async {
-    final uri = Uri(scheme: 'tel', path: telNo);
-    launchUrlString(uri.toString());
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final asyncTypes = ref.watch(apiGetCustomerServiceTypesProvider);
     const textStyle = TextStyle(
       color: Color(0xFF0066FF),
       fontSize: 16,
       fontWeight: FontWeight.w600,
     );
-    var telNo = ref.watch(apiGetCustomerServiceTelNoProvider).value;
+    final listView = switch (asyncTypes) {
+      AsyncValue(isLoading: true) => const SizedBox(
+        width: double.infinity,
+        height: 120,
+        child: Center(child: CupertinoActivityIndicator()),
+      ),
+      AsyncData(:final value) => ListView.separated(
+        shrinkWrap: true,
+        itemBuilder: (_, index) {
+          final assetName = switch (value[index].value) {
+            'PHONE' => 'assets/contact_phone.png',
+            'TELEGRAM' => 'assets/contact_customer_service.png',
+            _ => null,
+          };
+          return Container(
+            constraints: const BoxConstraints(minHeight: 50),
+            child: InkWell(
+              onTap: () async {
+                context.pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => CustomerServicePage(type: value[index],),
+                  ),
+                );
+                // context.pushNamed(
+                //   AppRoute.customerService.name,
+                //   extra: value[index],
+                // );
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: .min,
+                children: [
+                  if (assetName != null)
+                  Image.asset(assetName, width: 24, height: 24),
+                  const SizedBox(width: 4),
+                  Text(value[index].label, style: textStyle),
+                ],
+              ),
+            ),
+          );
+        },
+        separatorBuilder: (_, _) {
+          return const Divider(
+            color: AppColors.greyEE,
+            thickness: 0,
+            height: 1,
+          );
+        },
+        itemCount: value.length,
+      ),
+      AsyncValue(:final error) => SizedBox(
+        height: 200,
+        child: ErrorView(
+          error: error!.toString(),
+          onPressed: () {
+            ref.invalidate(apiGetCustomerServiceTypesProvider);
+          },
+        ),
+      ),
+    };
     Widget child = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -391,55 +446,7 @@ class ContactUsSheet extends ConsumerWidget {
         ),
         const SizedBox(height: 15),
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
-        Container(
-          constraints: const BoxConstraints(minHeight: 50),
-          child: InkWell(
-            onTap: () async {
-              context.pop();
-              try {
-                showLoading();
-                telNo ??= await ref.read(
-                  apiGetCustomerServiceTelNoProvider.future,
-                );
-                onCall(telNo!);
-              } catch (e) {
-                showErrorToast(e);
-              } finally {
-                hideLoading();
-              }
-            },
-            child: Row(
-              mainAxisSize: .min,
-              children: [
-                Image.asset('assets/contact_phone.png', width: 24, height: 24),
-                const SizedBox(width: 4),
-                Text(t.customerService.call, style: textStyle),
-              ],
-            ),
-          ),
-        ),
-        const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
-        Container(
-          constraints: const BoxConstraints(minHeight: 50),
-          child: InkWell(
-            onTap: () {
-              context.pop();
-              showCustomerService(context);
-            },
-            child: Row(
-              mainAxisSize: .min,
-              children: [
-                Image.asset(
-                  'assets/contact_customer_service.png',
-                  width: 24,
-                  height: 24,
-                ),
-                const SizedBox(width: 4),
-                Text(t.customerService.chat, style: textStyle),
-              ],
-            ),
-          ),
-        ),
+        listView,
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         const SheetBottom(),
       ],

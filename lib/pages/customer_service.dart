@@ -1,28 +1,39 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/customer_service.dart';
 import '../providers/apis.dart';
 import '../utils/colors.dart';
-import '../utils/routes.dart';
+import '/utils/sheets.dart';
+import '/widgets/sheets.dart';
 
-void showCustomerService(BuildContext context) {
-  context.pushNamed(AppRoute.customerService.name);
+void showCustomerService(BuildContext context) async {
+  showAppSheet(context, builder: (_) => const ContactUsSheet());
 }
 
 class CustomerServicePage extends StatelessWidget {
-  const CustomerServicePage({super.key, this.attachedLockScreen = false});
+  const CustomerServicePage({
+    super.key,
+    this.attachedLockScreen = false,
+    required this.type
+  });
   final bool attachedLockScreen;
+  final CustomerServiceType type;
 
   @override
   Widget build(BuildContext context) {
+    final title = switch (type.value) {
+      'TELEGRAM' => t.customerService.self,
+      _ => t.customerService.call,
+    };
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.customerService.self),
+        title: Text(title),
         automaticallyImplyLeading: !attachedLockScreen,
         leading:
             attachedLockScreen
@@ -37,9 +48,12 @@ class CustomerServicePage extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 24, width: double.infinity),
-            Image.asset('assets/sign_logo.png'),
+            AspectRatio(
+              aspectRatio: 2,
+              child: SvgPicture.asset('assets/customer_service.svg'),
+            ),
             const SizedBox(height: 34),
-            Expanded(child: _ServicesListView()),
+            Expanded(child: _ServicesListView(type: type,)),
           ],
         ),
       ),
@@ -49,9 +63,12 @@ class CustomerServicePage extends StatelessWidget {
 
 /// list of servicers
 class _ServicesListView extends ConsumerWidget {
+  const _ServicesListView({required this.type});
+  final CustomerServiceType type;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final services = ref.watch(apiGetCustomerServicesProvider);
+    final services = ref.watch(apiGetCustomerServicesProvider(type));
     return switch (services) {
       AsyncData(:final value) => ListView.separated(
         padding: const EdgeInsets.only(top: 15),
@@ -73,12 +90,22 @@ class _ServicerTile extends StatelessWidget {
   final CustomerService data;
 
   void onTap() async {
-    if (data.content.startsWith('http')) {
-      if (await canLaunchUrlString(data.content)) {
-        launchUrlString(data.content, mode: LaunchMode.inAppBrowserView);
-      }
-    } else {
-      launchUrlString("https://t.me/${data.content.replaceFirst("@", "")}");
+    switch (data.bizType) {
+      case 'PHONE':
+        final uri = Uri(scheme: 'tel', path: data.content);
+        launchUrlString(uri.toString());
+        break;
+      case 'TELEGRAM':
+        if (data.content.startsWith('http')) {
+          if (await canLaunchUrlString(data.content)) {
+            launchUrlString(data.content, mode: LaunchMode.inAppBrowserView);
+          }
+        } else {
+          launchUrlString("https://t.me/${data.content.replaceFirst("@", "")}");
+        }
+        break;
+      default:
+        launchUrlString(data.content);
     }
   }
 
