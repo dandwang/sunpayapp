@@ -540,14 +540,30 @@ class KycCardImagesPage extends ConsumerWidget {
     showGeneralDialog(
       context: context,
       pageBuilder: (context, _, _) {
-        return PhotoView(
-          imageProvider: AssetImage(assetName),
-          maxScale: PhotoViewComputedScale.contained * 2,
-          minScale: PhotoViewComputedScale.contained,
-          backgroundDecoration: const BoxDecoration(color: Colors.black),
-          onTapUp: (_, _, _) {
-            Navigator.of(context).pop();
-          },
+        return Scaffold(
+          appBar: AppBar(
+            leading: const CloseButton(
+              color: Colors.white,
+            ),
+            backgroundColor: Colors.black,
+          ),
+          backgroundColor: Colors.black,
+          body: PhotoView(
+            imageProvider: AssetImage(assetName),
+            maxScale: PhotoViewComputedScale.contained * 2,
+            minScale: PhotoViewComputedScale.contained,
+            backgroundDecoration: const BoxDecoration(color: Colors.black),
+            onTapUp: (_, _, _) {
+              Navigator.of(context).pop();
+            },
+          ),
+          bottomNavigationBar: SafeArea(
+            minimum: const EdgeInsets.symmetric(horizontal: 36),
+            child: Text(
+              t.kyc.handledImageDesc,
+              style: const TextStyle(color: Colors.white),
+            ),
+          ),
         );
       },
     );
@@ -883,9 +899,16 @@ mixin _ImagePickerBuilder {
         ],
       );
     } else {
+      Widget text = Text(placeholder, textAlign: TextAlign.center, maxLines: 2);
+      if (twoLines) {
+        text = Positioned(left: 10, right: 10, bottom: 10, child: text);
+      }
       child = Stack(
         alignment: const Alignment(0, 0.35),
-        children: [child, Text(placeholder)],
+        children: [
+          child,
+          text,
+        ],
       );
     }
 

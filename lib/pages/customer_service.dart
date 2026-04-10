@@ -52,7 +52,12 @@ class CustomerServicePage extends StatelessWidget {
               aspectRatio: 2,
               child: SvgPicture.asset('assets/customer_service.svg'),
             ),
-            const SizedBox(height: 34),
+            if (type.value == 'PHONE')
+              Padding(
+                padding: const EdgeInsets.only(left: 16, right: 16, top: 10),
+                child: Text(t.customerService.hintText, textAlign: TextAlign.center,),
+              ),
+            const SizedBox(height: 24),
             Expanded(child: _ServicesListView(type: type,)),
           ],
         ),
