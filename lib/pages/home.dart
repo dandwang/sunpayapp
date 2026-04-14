@@ -483,6 +483,7 @@ class _MainButtons extends ConsumerWidget {
       },
     );
     final serviceButton = _GridButton(
+      isNew: false,
       label: context.t.customerService.self,
       assetName: 'home_help',
       onPressed: () {
@@ -596,6 +597,41 @@ class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
 
   void onTap(WidgetRef ref, int index) async {
     switch (index) {
+      case 0: // WOWNOW
+        try {
+          showLoading();
+          await enableLocationService();
+          final url = await ref.read(
+            apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
+          );
+          if (!ref.context.mounted) return;
+          ref.context.pushNamed(
+            AppRoute.embeddedWeb.name,
+            queryParameters: {AppRouteQueryParameter.url.name: url},
+          );
+        } catch (e) {
+          showErrorToast(e);
+        } finally {
+          hideLoading();
+        }
+      case 1: //eSIM
+        try {
+          showLoading();
+          final url = await ref.read(
+            apiGetH5UrlProvider(H5UrlType.NEOLINKS).future,
+          );
+          if (!context.mounted) return;
+          // ignore: use_build_context_synchronously
+          context.pushNamed(
+            AppRoute.embeddedWeb.name,
+            queryParameters: {AppRouteQueryParameter.url.name: url},
+          );
+        } catch (e) {
+          showErrorToast(e);
+        } finally {
+          hideLoading();
+        }
+        break;
       case 2: // 话费
         ref.context.pushNamed(AppRoute.phoneBill.name);
       case 3: // 电费
@@ -619,23 +655,6 @@ class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
           ref.context.pushNamed(AppRoute.waterBill.name);
         } catch (e) {
           return showErrorToast(e);
-        } finally {
-          hideLoading();
-        }
-      case 0: // WOWNOW
-        try {
-          showLoading();
-          await enableLocationService();
-          final url = await ref.read(
-            apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
-          );
-          if (!ref.context.mounted) return;
-          ref.context.pushNamed(
-            AppRoute.embeddedWeb.name,
-            queryParameters: {AppRouteQueryParameter.url.name: url},
-          );
-        } catch (e) {
-          showErrorToast(e);
         } finally {
           hideLoading();
         }

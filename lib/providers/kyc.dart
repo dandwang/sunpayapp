@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../common/providers/values.dart';
-import '../common/regular_expressions.dart';
-import '../i18n/strings.g.dart';
 import '../models/kyc.dart';
 import '../providers/dio.dart';
 

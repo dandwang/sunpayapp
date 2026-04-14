@@ -31,7 +31,6 @@ import '../widgets/sheets.dart';
 import '../widgets/wrappers.dart';
 import 'country_picker.dart';
 import 'thunes_country_picker.dart';
-import '/modules/theme/providers.dart';
 
 final _formKey = GlobalKey<FormState>();
 
