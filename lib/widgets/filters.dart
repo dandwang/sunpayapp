@@ -122,7 +122,7 @@ class _SingleFilter<T> extends State<SingleFilter<T>> {
             fit: .cover,
           ),
           Expanded(child: Text(item?.label ?? t.widgets.all, style: .new(fontSize: 16, color: value == item?.value ? AppColors.primary : Colors.black, fontWeight: .w500))),
-          value == item?.value ? const Icon(Icons.check_circle, color: AppColors.primary, size: 18) : const SizedBox.shrink(),
+          value == item?.value ? Icon(Icons.check_circle, color: AppColors.primary, size: 18) : const SizedBox.shrink(),
         ],
       ),
     ),
@@ -414,7 +414,7 @@ class DateRangeFilter extends ConsumerStatefulWidget {
   const DateRangeFilter(this.dateRangeClan, {
     super.key,
     this.mode = .date,
-    this.primaryColor = AppColors.primary,
+    required this.primaryColor,
     this.tabLength = 2,
     required this.placeholderBuilder,
     required this.tabBuilder,
@@ -426,7 +426,7 @@ class DateRangeFilter extends ConsumerStatefulWidget {
     DateTime? minimumDate,
     DateTime? maximumDate,
     CupertinoDatePickerMode mode = .date,
-    Color primaryColor = AppColors.primary,
+    required Color primaryColor,
     int tabLength = 2,
     Widget Function(BuildContext context, { required DateRange date })? placeholderBuilder,
   }) {
@@ -652,7 +652,7 @@ class DateRangeFilter extends ConsumerStatefulWidget {
     DateTime? minimumDate,
     DateTime? maximumDate,
     CupertinoDatePickerMode mode = .date,
-    Color primaryColor = AppColors.primary,
+    required Color primaryColor,
     int tabLength = 2,
     required Widget Function(BuildContext context, { required DateRange date }) placeholderBuilder,
   }) => .simple(

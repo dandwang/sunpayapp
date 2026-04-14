@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../i18n/strings.g.dart';
 import '../providers/batch_transfer.dart';
 import '../widgets/views.dart';
 import '../widgets/sheets.dart';
+import '/widgets/scaffolds.dart';
 
 /// 批量转账
 class BatchTransferPage extends ConsumerWidget {
@@ -33,8 +33,8 @@ class BatchTransferPage extends ConsumerWidget {
       ),
     };
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: ScaffoldAppBar(
         title: Text(t.batchTransfer.self),
       ),
       body: contentView,

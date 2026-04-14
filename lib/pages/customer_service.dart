@@ -8,6 +8,7 @@ import '../i18n/strings.g.dart';
 import '../models/customer_service.dart';
 import '../providers/apis.dart';
 import '../utils/colors.dart';
+import '/widgets/scaffolds.dart';
 import '/utils/sheets.dart';
 import '/widgets/sheets.dart';
 
@@ -27,12 +28,12 @@ class CustomerServicePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = switch (type.value) {
-      'TELEGRAM' => t.customerService.self,
-      _ => t.customerService.call,
+      'PHONE' => type.label,
+      'TELEGRAM' => type.label,
+      _ => t.customerService.self
     };
-
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: ScaffoldAppBar(
         title: Text(title),
         automaticallyImplyLeading: !attachedLockScreen,
         leading:
@@ -116,7 +117,10 @@ class _ServicerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final assetName = switch (data.bizType) {
+      'PHONE' => 'assets/contact_us_phone.png',
+      _ => 'assets/contact_us.png',
+    };
 
     final child = Container(
       height: 75,
@@ -130,11 +134,22 @@ class _ServicerTile extends StatelessWidget {
       child: Row(
         spacing: 10,
         children: [
-          Image.asset('assets/contact_us.png'),
+          Image.asset(assetName),
           Expanded(
-            child: Text(
-              data.name,
-              style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (data.bizType == 'PHONE')
+                  Text(
+                    data.content,
+                    style: const TextStyle(fontWeight: .bold, fontSize: 14),
+                  ),
+                Text(
+                  data.name,
+                  style: const TextStyle(fontSize: 12, color: AppColors.grey77),
+                ),
+              ],
             ),
           ),
           const Icon(

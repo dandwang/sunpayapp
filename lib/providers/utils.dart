@@ -10,6 +10,9 @@ import '../utils/local_auth.dart';
 import '../utils/routes.dart';
 import 'access_token.dart';
 import 'router.dart';
+import '/modules/theme/providers.dart';
+import '/providers/shared_preferences.dart';
+import '/utils/colors.dart';
 
 part 'utils.g.dart';
 
@@ -19,6 +22,7 @@ class Utils extends _$Utils {
   void build() {}
 
   void logout({String? reason}) {
+    _clearThemeData();
     ref
         .read(routerProvider)
         .goNamed(
@@ -40,6 +44,17 @@ class Utils extends _$Utils {
     if (confirmed ?? false) {
       logout();
     }
+  }
+
+  void _clearThemeData() {
+    final todo = ref.read(appThemeProvider.notifier);
+    todo.switchTo(
+      null,
+      willChange: (_, after) {
+        ref.read(sharedPrefsProvider).saveTheme(null);
+        AppColors.primary = after.colorScheme.primary;
+      },
+    );
   }
 
   void reloadWebView(InAppWebViewController? controller) {

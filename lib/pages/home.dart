@@ -9,7 +9,6 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../common/extensions/async_value.dart';
-import '../common/providers/values.dart';
 import '../i18n/strings.g.dart';
 import '../models/advertisement.dart';
 import '../models/app_update.dart';
@@ -22,7 +21,6 @@ import '../providers/apis.dart';
 import '../providers/app_update.dart';
 import '../providers/local_auth.dart';
 import '../providers/me.dart';
-import '../providers/shared_preferences.dart';
 import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
@@ -36,8 +34,11 @@ import '../widgets/dialogs.dart';
 import '../widgets/images.dart';
 import '../widgets/text.dart';
 import 'customer_service.dart';
-import 'kyc.dart';
 import 'pin_code_verify.dart';
+import '/modules/theme/providers.dart';
+import '/providers/cost_of_living.dart';
+import '/utils/locations.dart';
+import '/widgets/scaffolds.dart';
 
 String? _checkedLatestAppVersion;
 final _bannerListProvider = apiGetAdvertisementListProvider(type: 2);
@@ -82,33 +83,62 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(toolbarHeight: 0, surfaceTintColor: Colors.transparent),
-      body: SafeArea(
-        child: RefreshIndicator(
-          color: AppColors.primary,
-          onRefresh: () async {
-            ref
-              ..read(meProvider.notifier).reload()
-              ..invalidate(apiGetAssetsInfoProvider)
-              ..invalidate(apiGetPermissionsProvider)
-              ..invalidate(unreadNoteListProvider)
-              ..invalidate(_bannerListProvider);
-          },
-          child: ListView(
-            shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              const _Logo(),
-              const SizedBox(height: 4),
-              const CarouselNotes(),
-              const SizedBox(height: 16),
-              const _AssetWithBakongQrCode(),
-              const _MainButtons(),
-              const SizedBox(height: 4),
-              const _CarouselBanners(),
-            ],
-          ),
+    final topView = Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: const AssetImage('assets/home_bg.png'),
+          fit: BoxFit.fitWidth,
+          alignment: Alignment.topCenter,
+          onError: (_, _) {}
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: const SafeArea(
+        bottom: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _Logo(),
+            SizedBox(height: 4),
+            CarouselNotes(),
+            SizedBox(height: 16),
+            _AssetWithBakongQrCode(),
+            SizedBox(height: 16),
+            _MainButtons(),
+          ],
+        ),
+      ),
+    );
+    return AppScaffold(
+      // useInverse: true,
+      useSafeArea: false,
+      body: RefreshIndicator(
+        edgeOffset: kToolbarHeight,
+        onRefresh: () async {
+          ref
+            ..read(meProvider.notifier).reload()
+            ..invalidate(apiGetAssetsInfoProvider)
+            ..invalidate(apiGetPermissionsProvider)
+            ..invalidate(unreadNoteListProvider)
+            ..invalidate(_bannerListProvider);
+        },
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            topView,
+            SafeArea(
+              top: false,
+              child: Column(
+                children: [
+                  const SizedBox(height: 14),
+                  _LivingServiceButtons(),
+                  const SizedBox(height: 16),
+                  const _CarouselBanners(),
+                  const SizedBox(height: 24,)
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -140,10 +170,11 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
     AssetsInfo? assetsInfo,
     bool visible,
     bool loading,
+    Color textColor,
   ) {
     Widget textLabel = AppText(
       visible ? '\$${assetsInfo?.totalBalance ?? "--"}' : '******',
-      color: Colors.white,
+      color: textColor,
       fontSize: 24,
       weight: AppFontWeight.semiBold,
     );
@@ -164,22 +195,21 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final appTheme = ref.watch(appThemeProvider);
+    final titleColor = appTheme.colorScheme.onInverseSurface;
+    final subtitleColor = appTheme.colorScheme.onInverseSurface;
+    final assetColor = appTheme.colorScheme.onSurfaceVariant;
+
     final me = ref.watch(meProvider).value;
     final assetVisibleProvider = boolValueProvider(BoolValueClan.assetVisible);
     final assetVisible = ref.watch(assetVisibleProvider);
     final assetsInfo = ref.watch(apiGetAssetsInfoProvider);
-    final assetsTextLabel = switch (assetsInfo) {
-      AsyncValue(isLoading: true) => buildAssetTextLabel(
-        null,
-        assetVisible,
-        true,
-      ),
-      AsyncValue(:final value) => buildAssetTextLabel(
-        value,
-        assetVisible,
-        false,
-      ),
-    };
+    final assetsTextLabel = buildAssetTextLabel(
+      assetsInfo.value,
+      assetVisible,
+      false,
+      subtitleColor
+    );
 
     final assetView = Container(
       height: 172,
@@ -202,14 +232,14 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                   const SizedBox(height: 16),
                   AppText(
                     context.t.user.account,
-                    color: _titleColor,
+                    color: titleColor,
                     size: AppFontSize.small,
                   ),
                   Row(
                     children: [
                       AppText(
                         me?.displayedAccount ?? User.noAccount,
-                        color: Colors.white.withAlpha(204),
+                        color: subtitleColor,
                         size: AppFontSize.medium,
                         weight: AppFontWeight.semiBold,
                       ),
@@ -235,7 +265,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                       Image.asset('assets/asset_overview.png'),
                       AppText(
                         context.t.finance.asset.self,
-                        color: AppColors.grey21,
+                        color: assetColor,
                         size: AppFontSize.medium,
                       ),
                     ],
@@ -259,7 +289,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                     children: [
                       AppText(
                         context.t.finance.asset.convertedBalance,
-                        color: _titleColor,
+                        color: titleColor,
                         size: AppFontSize.small,
                       ),
                       InkWell(
@@ -279,8 +309,8 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                           assetVisible
                               ? 'assets/eye_opened.svg'
                               : 'assets/eye_closed.svg',
-                          colorFilter: const ColorFilter.mode(
-                            Colors.white,
+                          colorFilter: ColorFilter.mode(
+                            titleColor,
                             BlendMode.srcIn,
                           ),
                         ),
@@ -297,8 +327,8 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
     );
     final child = Stack(
       children: [
-        const SizedBox(height: 237),
-        const Positioned(left: 0, bottom: 15, right: 0, child: _BakongQrCode()),
+        const SizedBox(height: 220),
+        const Positioned(left: 0, bottom: 0, right: 0, child: _BakongQrCode()),
         assetView,
       ],
     );
@@ -307,8 +337,6 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
       child: child,
     );
   }
-
-  Color get _titleColor => Colors.white.withAlpha(102);
 }
 
 class _BakongQrCode extends ConsumerWidget {
@@ -319,17 +347,17 @@ class _BakongQrCode extends ConsumerWidget {
     final me = ref.watch(meProvider).value;
     final permissions = ref.watch(apiGetPermissionsProvider).value;
     final child = Container(
-      height: 96,
+      height: 65,
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('assets/home_bk_bg.png'),
+          image: AssetImage('assets/home_qrcode_bg.png'),
           fit: BoxFit.fill,
         ),
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(12)),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
       ),
       child: Column(
         children: [
-          const Expanded(child: SizedBox()),
+          const SizedBox(height: 16,),
           Expanded(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -379,10 +407,6 @@ class _MainButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lifeHasNewProvider = valueProvider<bool>(
-      'lifeHasNew',
-      initialValue: ref.read(sharedPrefsProvider).lifeHasNew,
-    );
     final me = ref.watch(meProvider).value;
     final isNormalUser = me != null && !me.isReviewer;
     final hideEntries = !isNormalUser || isBuildingForHuaweiStore;
@@ -393,14 +417,14 @@ class _MainButtons extends ConsumerWidget {
       lineLength: itemWidth,
       dashLength: 2,
       dashGapLength: 1,
-      dashColor: AppColors.greyD5,
+      dashColor: AppColors.greyEE,
       lineThickness: 0.5,
     );
     final horizontalLine = DottedLine(
       lineLength: itemWidth,
       dashLength: 2,
       dashGapLength: 1,
-      dashColor: AppColors.greyD5,
+      dashColor: AppColors.greyEE,
       lineThickness: 0.5,
     );
     final transferButton = _GridButton(
@@ -444,23 +468,11 @@ class _MainButtons extends ConsumerWidget {
         context.pushNamed(AppRoute.thunesEntry.name);
       },
     );
-    final lifeButton = _GridButton(
-      isNew: ref.watch(lifeHasNewProvider),
-      label: t.life.title,
-      assetName: 'home_life',
+    final cardsButton = _GridButton(
+      label: context.t.finance.card,
+      assetName: 'home_cards',
       onPressed: () async {
-        if (me == null) {
-          showToast(t.error.common.tryLater);
-          return;
-        }
-        if (!me.isKYCed) {
-          showKycAuth(context);
-          return;
-        }
-        context.pushNamed(AppRoute.life.name);
-        // 清除本地生活 new 标识
-        ref.read(lifeHasNewProvider.notifier).set(false);
-        ref.read(sharedPrefsProvider).setLifeHasNew(false);
+        showToast(t.common.comingSoon);
       },
     );
     final billButton = _GridButton(
@@ -480,9 +492,9 @@ class _MainButtons extends ConsumerWidget {
     final buttons = hideEntries
         ? [
             transferButton,
-            lifeButton,
             billButton,
             serviceButton,
+            cardsButton,
             const SizedBox.shrink(),
             const SizedBox.shrink(),
           ]
@@ -490,11 +502,11 @@ class _MainButtons extends ConsumerWidget {
             transferButton,
             exchangeButton,
             thunesButton,
-            lifeButton,
             billButton,
             serviceButton,
+            cardsButton,
           ];
-    return Column(
+    final child = Column(
       children: [
         Row(
           children: [
@@ -519,6 +531,10 @@ class _MainButtons extends ConsumerWidget {
           ],
         ),
       ],
+    );
+    return Card(
+      elevation: 0,
+      child: child,
     );
   }
 }
@@ -552,7 +568,8 @@ class _GridButton extends StatelessWidget {
       child: AspectRatio(
         aspectRatio: 1,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          spacing: 7,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             image,
             Text(
@@ -562,6 +579,213 @@ class _GridButton extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _LivingServiceButtons extends ConsumerStatefulWidget {
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() {
+    return _LivingServiceButtonsState();
+  }
+}
+
+class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
+  final ScrollController scrollController = ScrollController();
+
+  void onTap(WidgetRef ref, int index) async {
+    switch (index) {
+      case 2: // 话费
+        ref.context.pushNamed(AppRoute.phoneBill.name);
+      case 3: // 电费
+        try {
+          showLoading();
+          final config = await ref.read(getElecBillConfigProvider.future);
+          if (!ref.context.mounted) return;
+          if (!config.status) return prevent(ref.context);
+          ref.context.pushNamed(AppRoute.elecBill.name);
+        } catch (e) {
+          return showErrorToast(e);
+        } finally {
+          hideLoading();
+        }
+      case 4: // 水费
+        try {
+          showLoading();
+          final config = await ref.read(getWaterBillConfigProvider.future);
+          if (!ref.context.mounted) return;
+          if (!config.status) return prevent(ref.context);
+          ref.context.pushNamed(AppRoute.waterBill.name);
+        } catch (e) {
+          return showErrorToast(e);
+        } finally {
+          hideLoading();
+        }
+      case 0: // WOWNOW
+        try {
+          showLoading();
+          await enableLocationService();
+          final url = await ref.read(
+            apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
+          );
+          if (!ref.context.mounted) return;
+          ref.context.pushNamed(
+            AppRoute.embeddedWeb.name,
+            queryParameters: {AppRouteQueryParameter.url.name: url},
+          );
+        } catch (e) {
+          showErrorToast(e);
+        } finally {
+          hideLoading();
+        }
+      default:
+    }
+  }
+
+  void prevent(BuildContext context) {
+    showAppDialog(
+      context: context,
+      titleText: t.common.tips,
+      contentText: t.costOfLiving.disabledFeature,
+      confirmButtonText: t.common.confirm,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = ref.watch(appThemeProvider).colorScheme;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final buttonWidth = (screenWidth - 32 - 30) / 4;
+    final buttonAssets = [
+      'assets/life_service_wownow.png',
+      'assets/life_service_esim.png',
+      'assets/life_mobile.png',
+      'assets/life_electricity.png',
+      'assets/life_water.png',
+    ];
+    final buttonTitles = [
+      t.life.wownow,
+      'eSIM',
+      context.t.life.mobile,
+      context.t.life.electricity,
+      context.t.life.water,
+    ];
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        spacing: 16,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 5, right: 5),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(t.life.title),
+                GestureDetector(
+                  child: Row(
+                    spacing: 2,
+                    children: [
+                      Icon(Icons.grid_view_rounded, color: AppColors.primary),
+                      Text(
+                        t.common.more,
+                        style: TextStyle(color: AppColors.primary, fontWeight: .bold),
+                      ),
+                    ],
+                  ),
+                  onTap: () {
+                    context.pushNamed(AppRoute.life.name);
+                  },
+                ),
+              ],
+            ),
+          ),
+          IntrinsicHeight(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.zero,
+              controller: scrollController,
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                spacing: 10,
+                children: List.generate(buttonTitles.length, (index) {
+                  return GestureDetector(
+                    onTap: () => onTap(ref, index),
+                    child: SizedBox(
+                      width: buttonWidth,
+                      child: _LivingServiceButton(
+                        buttonTitles[index],
+                        buttonAssets[index],
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
+          ),
+          ListenableBuilder(
+            listenable: scrollController,
+            builder: (_, _) {
+              if (!scrollController.hasClients || !scrollController.position.hasContentDimensions) {
+                return const SizedBox.shrink();
+              }
+              final deltaX = scrollController.offset / scrollController.position.maxScrollExtent;
+              final offsetX = deltaX * 2 - 1;
+              return Center(
+                child: Container(
+                  width: 60,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
+                    color: colorScheme.surface,
+                  ),
+                  child: Align(
+                    alignment: Alignment(offsetX, 0),
+                    child: Container(
+                      width: 30,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(2),
+                        color: AppColors.primary
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          )
+        ],
+      ),
+    );
+  }
+}
+
+class _LivingServiceButton extends ConsumerWidget {
+  const _LivingServiceButton(this.title, this.assetName);
+  final String title;
+  final String assetName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeData = ref.watch(appThemeProvider);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: themeData.colorScheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        // mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset(assetName, height: 40,),
+          Text(
+            title,
+            maxLines: 2,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+          )
+        ],
       ),
     );
   }
@@ -592,6 +816,7 @@ class _CarouselBannersState extends ConsumerState<_CarouselBanners> {
     final carousel = Container(
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(14)),
       clipBehavior: Clip.hardEdge,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       child: CarouselSlider(
         options: CarouselOptions(
           height: 100,

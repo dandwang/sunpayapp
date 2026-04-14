@@ -25,6 +25,7 @@ abstract class User with _$User {
     @JsonKey(name: 'userName') required String nickname,
     String? avatar,
     @JsonKey(name: 'kyc') required int kycLevel,
+    @JsonKey(defaultValue: 0) required int vipLevel,
   }) = _User;
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
@@ -38,6 +39,7 @@ abstract class User with _$User {
     nickname: '',
     avatar: '',
     kycLevel: 0,
+    vipLevel: 0
   );
 
   bool get isReviewer {

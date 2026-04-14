@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const primary = Color(0xFF8DC666);
-  static const lightPrimary = Color(0xFFF2F8ED);
+  /// 延迟设置主要颜色
+  static late Color primary;
+  static Color get lightPrimary => Color.lerp(primary, Colors.white, 0.9)!;
   static const text = Colors.black;
   static const text2 = Color(0xFF797979);
   static const text3 = Color(0xFF302F2F);

@@ -18,6 +18,7 @@ import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 class ExchangePage extends ConsumerStatefulWidget {
   const ExchangePage({super.key});
@@ -71,12 +72,11 @@ class _ExchangePageState extends ConsumerState<ExchangePage> {
       AsyncData(:final value) => _SubmitButton(value),
       _ => const SizedBox(),
     };
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      useInverse: true,
+      appBar: ScaffoldAppBar(
         title: Text(t.exchange.self),
-        backgroundColor: Colors.white,
       ),
-      backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -132,6 +132,7 @@ class _ToCurrencyPickerView extends ConsumerWidget with _Providers {
       _ => null,
     };
     return SelectorView(
+      useInverse: true,
       title: t.exchange.toCoin,
       leading: assetName != null
           ? SizedBox(height: 25, child: Image.asset(assetName))
@@ -211,6 +212,7 @@ class _FromCurrencyPickerView extends ConsumerWidget with _Providers {
       ),
     };
     return SelectorView(
+      useInverse: true,
       title: t.exchange.fromCoin,
       leading: assetName != null
           ? SizedBox(height: 25, child: Image.asset(assetName))
@@ -274,6 +276,7 @@ class _AmountInput extends ConsumerWidget with _Providers {
     };
     final error = ref.watch(errorProvider);
     return TextInputView(
+      useInverse: true,
       controller: controller,
       title: t.exchange.receivedAmount,
       errorText: error.isEmpty ? null : error,

@@ -12,6 +12,7 @@ import '../widgets/buttons.dart';
 import '../widgets/tiles.dart';
 import 'payment_process.dart';
 import 'pin_code_verify.dart';
+import '/widgets/scaffolds.dart';
 
 class PaymentPage extends ConsumerStatefulWidget {
   final String orderId;
@@ -36,8 +37,8 @@ class PaymentPage extends ConsumerStatefulWidget {
 class _PaymentPageState extends ConsumerState<PaymentPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(t.common.pay)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.common.pay)),
       body: SafeArea(
         child: Container(
           width: double.infinity,

@@ -21,6 +21,10 @@ import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
 import '../models/payment.dart';
+import '/widgets/scaffolds.dart';
+import '/modules/theme/providers.dart';
+
+final _selectedCoinProvider = colSelectedCoinProvider(mode: .phone);
 
 /// 话费
 class PhoneBillPage extends ConsumerWidget {
@@ -97,18 +101,12 @@ class PhoneBillPage extends ConsumerWidget {
       ),
     };
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      useInverse: true,
+      appBar: ScaffoldAppBar(
         title: Text(t.costOfLiving.phone.selfSample),
-        backgroundColor: Colors.white,
       ),
-      backgroundColor: Colors.white,
-      body: GestureDetector(
-        onTap: () {
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        child: SafeArea(child: child),
-      ),
+      body: child,
     );
   }
 }
@@ -231,6 +229,7 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
 
     final error = ref.watch(errorProvider);
     return TextInputView(
+      useInverse: true,
       controller: controller,
       title: t.costOfLiving.telNo,
       placeholder: t.costOfLiving.pTelNo,
@@ -253,7 +252,7 @@ class _PhoneNumberInputState extends ConsumerState<_PhoneNumberInput>
 class _CoinSelector extends ConsumerWidget {
   void onCoinPick(WidgetRef ref) async {
     final country = ref.read(phoneBillSelectedCountryProvider).value!;
-    final selectedCoin = ref.watch(colSelectedCoinProvider);
+    final selectedCoin = ref.watch(_selectedCoinProvider);
     final config = ref.read(getPhoneBillConfigProvider(country.countryId)).value!;
     final coin = await showAppSheet<String>(
       ref.context,
@@ -264,17 +263,18 @@ class _CoinSelector extends ConsumerWidget {
       ),
     );
     if (coin != null) {
-      ref.read(colSelectedCoinProvider.notifier).set(coin);
+      ref.read(_selectedCoinProvider.notifier).set(coin);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final country = ref.watch(phoneBillSelectedCountryProvider).value!;
-    final coin = ref.watch(colSelectedCoinProvider);
+    final coin = ref.watch(_selectedCoinProvider);
     final config = ref.read(getPhoneBillConfigProvider(country.countryId)).value!;
     final coins = config.availableCoins;
     return SelectorView(
+      useInverse: true,
       title: t.costOfLiving.coin,
       placeholder: t.costOfLiving.pCoin,
       value: coin,
@@ -379,7 +379,7 @@ class _Summary extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
     final currencies = ref.watch(apiGetCurrenciesProvider).value;
-    final coin = ref.watch(colSelectedCoinProvider);
+    final coin = ref.watch(_selectedCoinProvider);
     final product = ref.watch(selectedPhoneBillProductProvider);
     String billAmount = '--';
     String rate = '--';
@@ -471,7 +471,7 @@ class _BottomHints extends ConsumerWidget {
 class _SubmitButton extends ConsumerWidget with _Providers {
   void onSubmit(WidgetRef ref) async {
     final telNo = ref.read(telNoProvider);
-    final coin = ref.read(colSelectedCoinProvider);
+    final coin = ref.read(_selectedCoinProvider);
     final product = ref.read(selectedPhoneBillProductProvider);
     final country = ref.read(phoneBillSelectedCountryProvider).value!;
     try {
@@ -524,7 +524,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final telNo = ref.watch(telNoProvider);
-    final coin = ref.watch(colSelectedCoinProvider);
+    final coin = ref.watch(_selectedCoinProvider);
     final product = ref.watch(selectedPhoneBillProductProvider);
     final loading = ref.watch(loadingProvider);
     var state = coin == null || product == null
@@ -541,7 +541,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   }
 }
 
-class _ProductTile extends StatelessWidget {
+class _ProductTile extends ConsumerWidget {
   const _ProductTile({
     required this.product,
     this.selected = false,
@@ -552,10 +552,15 @@ class _ProductTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeData = ref.read(appThemeProvider);
+    final isDefaultTheme = themeData.code == null;
     final bgColor = switch (selected) {
       true => AppColors.primary,
-      _ => AppColors.background3,
+      _ => switch(isDefaultTheme) {
+        true => themeData.colorSchemeExtensions.inverseSurfaceContainer,
+        _ => themeData.colorScheme.surfaceContainer
+      },
     };
     final textColor = switch (selected) {
       true => Colors.white,

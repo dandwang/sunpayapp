@@ -267,7 +267,7 @@ class _Tile extends StatelessWidget {
           Flexible(child: rightTextLabel),
           SvgPicture.asset(
             'assets/copy_to_clipboard.svg',
-            colorFilter: const ColorFilter.mode(
+            colorFilter: ColorFilter.mode(
               AppColors.primary,
               BlendMode.srcIn,
             ),
@@ -297,7 +297,7 @@ class _Tile extends StatelessWidget {
                     onTap: onTap,
                     child: Text(
                       item.rightTextExtra!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.primary,
                         fontSize: 14,
                         fontWeight: FontWeight.bold,

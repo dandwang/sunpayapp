@@ -36,8 +36,8 @@ class _CarouselNotesState extends ConsumerState<CarouselNotes> {
     final carousel = Container(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
-        color: AppColors.greyEE,
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.greyF5,
+        borderRadius: BorderRadius.circular(18),
       ),
       clipBehavior: Clip.hardEdge,
       child: CarouselSlider(
@@ -106,7 +106,10 @@ class _CarouselNotesState extends ConsumerState<CarouselNotes> {
             child: SizedBox(
               width: 24,
               height: 24,
-              child: Image.asset('assets/note_checked.png'),
+              child: Image.asset(
+                'assets/note_checked.png',
+                color: AppColors.primary,
+              ),
             ),
           ),
         ],

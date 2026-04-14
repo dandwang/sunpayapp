@@ -12,7 +12,7 @@ class DotGrid extends StatelessWidget {
   const DotGrid({
     super.key,
     required this.selectedIndices,
-    this.selectedColor = AppColors.primary,
+    required this.selectedColor,
     this.unselectedColor = AppColors.greyBB,
     this.dotRadius = 20,
     this.spacing = 10,

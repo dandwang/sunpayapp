@@ -35,6 +35,7 @@ import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'payment_process.dart';
 import 'pin_code_verify.dart';
+import '/widgets/scaffolds.dart';
 
 class ScanToPayPage extends ConsumerStatefulWidget {
   final String qrcode;
@@ -126,8 +127,8 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
       _ => null,
     };
 
-    return Scaffold(
-      appBar: AppBar(title: Image.asset('assets/scan2pay_title.png')),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Image.asset('assets/scan2pay_title.png')),
       body: SafeArea(child: contentView),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.only(bottom: bottomPadding),
@@ -331,7 +332,7 @@ class _LimitAmount extends _Scan2PayWrapper {
       child: Center(
         child: AutoSizeText(
           '${t.exchange.limitAmount}: ${coin.transferMin}~${coin.transferMax} ${coin.currencyCode}',
-          style: const TextStyle(color: AppColors.primary),
+          style: TextStyle(color: AppColors.primary),
           minFontSize: 10,
         ),
       ),
@@ -380,7 +381,7 @@ class _BillAccount extends _Scan2PayWrapper {
               billCoin.currencyCode,
               style: const TextStyle().colored(AppColors.primary),
             ),
-            const Icon(
+            Icon(
               Icons.keyboard_arrow_down,
               size: 18,
               color: AppColors.primary,

@@ -7,14 +7,15 @@ import '../providers/paginations.dart';
 import '../utils/misc.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 class ThunesOrderListPage extends ConsumerWidget {
   const ThunesOrderListPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(title: Text(context.t.thunes.orderList)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(context.t.thunes.orderList)),
       body: const SafeArea(child: _ListView()),
     );
   }

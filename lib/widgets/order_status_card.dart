@@ -126,7 +126,7 @@ class OrderStatusFooter extends StatelessWidget {
                     child: SvgPicture.asset(
                       'assets/copy_to_clipboard.svg',
                       width: 32,
-                      colorFilter: const ColorFilter.mode(
+                      colorFilter: ColorFilter.mode(
                         AppColors.primary,
                         BlendMode.srcIn,
                       ),

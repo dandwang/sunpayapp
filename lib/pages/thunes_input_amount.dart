@@ -17,7 +17,7 @@ import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
-import '../widgets/scaffold.dart';
+import '../widgets/scaffolds.dart';
 
 const _hintTextColor = Color(0xFFCCE4CC);
 const _styleUp = TextStyle(
@@ -68,7 +68,7 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
         rate != null &&
         fee != null &&
         withdrawAmount.isNotEmpty;
-    return AppScaffold(
+    return ThunesAppScaffold(
       appBar: AppBar(
         title: Text(
           t.thunes.detail,
@@ -81,9 +81,9 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
       body: SafeArea(
         bottom: false,
         child: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.lightPrimary,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: ListView(
             shrinkWrap: true,

@@ -152,6 +152,16 @@ class MePage extends ConsumerWidget {
                       context.pushNamed(AppRoute.settings.name);
                     },
                   ),
+                  _divider,
+                  AppListTile(
+                    leadingImage: 'assets/me_themes.png',
+                    titleText: t.themes.self,
+                    hasDetail: true,
+                    onTap: () {
+                      context.pushNamed(AppRoute.themes.name);
+                    },
+                  ),
+                  _divider,
                   AppListTile(
                     leadingImage: 'assets/bakong_settings.png',
                     titleText: t.me.bakongWallet,

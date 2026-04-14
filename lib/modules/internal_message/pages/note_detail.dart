@@ -7,6 +7,7 @@ import '../../../models/web.dart';
 import '../../../utils/colors.dart';
 import '../../../widgets/views.dart';
 import '../models.dart';
+import '/widgets/scaffolds.dart';
 
 class NoteDetailPage extends ConsumerStatefulWidget {
   final Note note;
@@ -21,8 +22,8 @@ class _NoteDetailPageState extends ConsumerState<NoteDetailPage> {
   @override
   Widget build(BuildContext context) {
     final note = widget.note;
-    return Scaffold(
-      appBar: AppBar(scrolledUnderElevation: 0, title: Text(t.common.detail)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(scrolledUnderElevation: 0, title: Text(t.common.detail)),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

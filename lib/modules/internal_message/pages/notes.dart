@@ -13,6 +13,7 @@ import '../apis.dart';
 import '../models.dart';
 import '../providers.dart';
 import '../widgets.dart';
+import '/widgets/scaffolds.dart';
 
 const _textColor = Color(0xFF111111);
 
@@ -56,8 +57,8 @@ class _NotesPageState extends ConsumerState<NotesPage> {
     return DefaultTabController(
       initialIndex: 0,
       length: 2,
-      child: Scaffold(
-        appBar: AppBar(
+      child: AppScaffold(
+        appBar: ScaffoldAppBar(
           scrolledUnderElevation: 0,
           title: TabBar(
             tabs: tabs.map((e) => e.$1).toList(),

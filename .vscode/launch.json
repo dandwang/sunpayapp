@@ -8,6 +8,10 @@
             "name": "iOS",
             "request": "launch",
             "type": "dart",
+            "args": [
+                "-d",
+                "84877881-5095-4FD6-B74E-418487D60628"
+            ]
         },
         {
             "name": "iPhone",

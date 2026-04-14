@@ -9,6 +9,7 @@ import '../widgets/text.dart';
 import '../widgets/tiles.dart';
 import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
+import '/widgets/scaffolds.dart';
 
 class ProfileSettingsPage extends ConsumerWidget {
   const ProfileSettingsPage({super.key});
@@ -16,8 +17,8 @@ class ProfileSettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).value;
-    return Scaffold(
-      appBar: AppBar(title: Text(t.user.profile)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.user.profile)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,

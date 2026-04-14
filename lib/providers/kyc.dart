@@ -16,6 +16,10 @@ final kycLastNameErrorProvider = nullableValueProvider<String>(
   'kycLastNameError',
 );
 
+final kycCardNumberErrorProvider = nullableValueProvider<String>(
+  'kycCardNumberError',
+);
+
 @riverpod
 Future<KycData> kycData(Ref ref) async {
   final dio = ref.watch(dioProvider);
@@ -98,86 +102,8 @@ class KycImages extends _$KycImages {
         state = [state?[0], state?[1], url];
     }
   }
-}
 
-@riverpod
-class KycEnabledNextStep extends _$KycEnabledNextStep {
-  @override
-  bool build() {
-    final kycData = ref.watch(kycDataProvider).value;
-    final firstNameC = ref.watch(kycFirstNameProvider(kycData?.firstName));
-    final lastNameC = ref.watch(kycLastNameProvider(kycData?.lastName));
-    final cardType = ref.watch(kycCardProvider(kycData?.cardType));
-    final cardNoC = ref.watch(kycCardNumberProvider(kycData?.cardNunber));
-    firstNameC.removeListener(onTextChanged);
-    lastNameC.removeListener(onTextChanged);
-    cardNoC.removeListener(onTextChanged);
-    firstNameC.addListener(onTextChanged);
-    lastNameC.addListener(onTextChanged);
-    cardNoC.addListener(onTextChanged);
-    final firstNameOk = _checkPersonName(firstNameC.text, true, false);
-    final lastNameOk = _checkPersonName(lastNameC.text, false, false);
-    if (!firstNameOk || !lastNameOk) {
-      return false;
-    }
-    if (cardType == null || cardNoC.text.isEmpty) {
-      return false;
-    }
-    return true;
-  }
-
-  void onTextChanged() {
-    final kycData = ref.read(kycDataProvider).value;
-    final firstNameC = ref.read(kycFirstNameProvider(kycData?.firstName));
-    final lastNameC = ref.read(kycLastNameProvider(kycData?.lastName));
-    final cardType = ref.read(kycCardProvider(kycData?.cardType));
-    final cardNoC = ref.read(kycCardNumberProvider(kycData?.cardNunber));
-    final firstNameOk = _checkPersonName(firstNameC.text, true, true);
-    final lastNameOk = _checkPersonName(lastNameC.text, false, true);
-    if (!firstNameOk || !lastNameOk) {
-      state = false;
-      return;
-    }
-    if (cardType == null || cardNoC.text.isEmpty) {
-      state = false;
-      return;
-    }
-    state = true;
-  }
-
-  bool _checkPersonName(String name, bool isFirstName, bool showError) {
-    final errorProvider = isFirstName
-        ? kycFirstNameErrorProvider
-        : kycLastNameErrorProvider;
-    if (name.isEmpty) {
-      if (showError) {
-        Future(() {
-          ref.read(errorProvider.notifier).set(t.error.input.canNotBeEmpty);
-        });
-      }
-      return false;
-    }
-    const twoSpaces = '  ';
-    if (name.trim().contains(twoSpaces)) {
-      Future(() {
-        ref
-            .read(errorProvider.notifier)
-            .set(t.error.input.onlyOneSpaceBetweenWords);
-      });
-      return false;
-    }
-
-    if (!regexKhmerLetters.hasMatch(name) &&
-        !regexEnglishLetters.hasMatch(name)) {
-      Future(() {
-        ref.read(errorProvider.notifier).set(t.error.input.onlyEnglishOrKhmer);
-      });
-      return false;
-    } else {
-      Future(() {
-        ref.read(errorProvider.notifier).set(null);
-      });
-      return true;
-    }
+  void clear() {
+    state = [null, null, null];
   }
 }

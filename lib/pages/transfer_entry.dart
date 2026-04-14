@@ -9,6 +9,8 @@ import '../providers/me.dart';
 import '../utils/colors.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
+import '/widgets/wrappers.dart';
+import '/widgets/scaffolds.dart';
 
 class TransferEntryPage extends ConsumerStatefulWidget {
   const TransferEntryPage({super.key});
@@ -40,11 +42,9 @@ class _TransferEntryPageState extends ConsumerState<TransferEntryPage> {
       },
       _ => false,
     };
-    return Scaffold(
-      backgroundColor: AppColors.greyF5,
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: ScaffoldAppBar(
         title: Text(t.transfer.self),
-        backgroundColor: AppColors.greyF5,
       ),
       body: Column(
         spacing: 10,
@@ -136,14 +136,10 @@ class _Tile extends StatelessWidget {
       ),
       onTap: onTap,
     );
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      margin: const EdgeInsets.symmetric(horizontal: 15),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Center(child: child),
+    return BoxWrapper(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: child,
     );
   }
 }

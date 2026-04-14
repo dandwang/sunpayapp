@@ -23,6 +23,9 @@ import '../widgets/sheets.dart';
 import '../widgets/views.dart';
 import '../common/text_input_formatters.dart';
 import '../common/regular_expressions.dart';
+import '/widgets/scaffolds.dart';
+
+final _selectedCoinProvider = colSelectedCoinProvider(mode: .water);
 
 /// 水费
 class WaterBillPage extends ConsumerWidget {
@@ -75,19 +78,12 @@ class WaterBillPage extends ConsumerWidget {
         ),
       ),
     };
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      useInverse: true,
+      appBar: ScaffoldAppBar(
         title: Text(t.costOfLiving.water.selfSample),
-        backgroundColor: Colors.white,
       ),
-      backgroundColor: Colors.white,
-      body: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        child: SafeArea(child: child),
-      ),
+      body: child,
     );
   }
 }
@@ -141,6 +137,7 @@ class _BillNumberInput extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final error = ref.watch(errorProvider);
     final inputView = TextInputView(
+      useInverse: true,
       title: t.costOfLiving.serialNo,
       placeholder: t.costOfLiving.serialNoPlaceholder(
         min: data.minLen,
@@ -150,7 +147,7 @@ class _BillNumberInput extends ConsumerWidget with _Providers {
       maxLength: data.maxLen,
       leading: Text(
         ' ${data.prefix} ',
-        style: const TextStyle(fontSize: 15, color: AppColors.primary),
+        style: TextStyle(fontSize: 15, color: AppColors.primary),
       ),
       onChanged: (text) {
         ref.read(billNoProvider.notifier).set(text);
@@ -180,7 +177,7 @@ class _BillNumberInput extends ConsumerWidget with _Providers {
 
 class _CoinSelector extends ConsumerWidget {
   void onCoinPick(WidgetRef ref) async {
-    final selectedCoin = ref.watch(colSelectedCoinProvider);
+    final selectedCoin = ref.watch(_selectedCoinProvider);
     final config = ref.read(getWaterBillConfigProvider).value!;
     final coin = await showAppSheet<String>(
       ref.context,
@@ -191,14 +188,15 @@ class _CoinSelector extends ConsumerWidget {
       ),
     );
     if (coin != null) {
-      ref.read(colSelectedCoinProvider.notifier).set(coin);
+      ref.read(_selectedCoinProvider.notifier).set(coin);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final coin = ref.watch(colSelectedCoinProvider);
+    final coin = ref.watch(_selectedCoinProvider);
     return SelectorView(
+      useInverse: true,
       title: t.costOfLiving.coin,
       placeholder: t.costOfLiving.pCoin,
       value: coin,
@@ -223,6 +221,7 @@ class _AmountInput extends ConsumerWidget with _Providers {
     };
 
     return TextInputView(
+      useInverse: true,
       title: '${t.costOfLiving.billAmount} (${data.coin})',
       placeholder: t.costOfLiving.amountPlaceholder,
       maxLength: data.maxLen,
@@ -281,7 +280,7 @@ class _Summary extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
     final currencies = ref.watch(apiGetCurrenciesProvider).value;
-    final coin = ref.watch(colSelectedCoinProvider);
+    final coin = ref.watch(_selectedCoinProvider);
     final amount = ref.watch(amountProvider);
     String billAmount = '--';
     String rate = '--';
@@ -415,7 +414,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       final data = {
         'amount': amount,
         'billNo': ref.read(billNoProvider),
-        'payCurrency': ref.read(colSelectedCoinProvider),
+        'payCurrency': ref.read(_selectedCoinProvider),
       };
       ref.read(loadingProvider.notifier).set(true);
       var order = await ref.read(createWaterBillOrderProvider(data).future);
@@ -460,7 +459,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.read(getWaterBillConfigProvider).value!;
     final billNo = ref.watch(billNoProvider);
-    final coin = ref.watch(colSelectedCoinProvider);
+    final coin = ref.watch(_selectedCoinProvider);
     final loading = ref.watch(loadingProvider);
     var state = coin == null || billNo.isEmpty
         ? ButtonState.disabled

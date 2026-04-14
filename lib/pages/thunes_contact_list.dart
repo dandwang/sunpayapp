@@ -7,6 +7,7 @@ import '../providers/paginations.dart';
 import '../utils/misc.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 class ThunesContactListPage extends ConsumerWidget {
   final String? withdrawWayId;
@@ -15,8 +16,8 @@ class ThunesContactListPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(title: Text(context.t.thunes.contacts)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(context.t.thunes.contacts)),
       body: SafeArea(child: _ListView(withdrawWayId)),
     );
   }

@@ -31,6 +31,8 @@ import '../providers/access_token.dart';
 import 'date_range.dart';
 import 'dio.dart';
 import 'values.dart';
+import '/modules/theme/models.dart';
+import '/providers/me.dart';
 
 part 'apis.g.dart';
 
@@ -1159,6 +1161,21 @@ Future<List<CustomerService>> apiGetCustomerServices(Ref ref, CustomerServiceTyp
   final response = await dio.post('/user/center/getCustomer/list', data: data);
   return (response.apiData as List)
       .map<CustomerService>((e) => CustomerService.from(e))
+      .toList();
+}
+
+/// 查询可用皮肤
+@riverpod
+Future<List<AppThemeItem>> apiGetAvailableThemes(Ref ref) async {
+  final dio = ref.read(dioProvider);
+  final vipLevel = ref.read(meProvider).value?.vipLevel;
+  final data = {
+    'scope': '0,$vipLevel',
+    'enabled': true,
+  };
+  final response = await dio.post('/theme/queryAvailableForList', data: data);
+  return (response.apiData as List)
+      .map<AppThemeItem>((e) => AppThemeItem.fromJson(e))
       .toList();
 }
 

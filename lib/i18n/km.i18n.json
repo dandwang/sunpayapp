@@ -389,6 +389,7 @@
     "goHome": "ត្រឡប់ទៅទំព័រដើមវិញ",
     "goSettings": "ចូលទៅកំណត់",
     "goToPay": "ចូលទៅកាន់ការទូទាត់",
+    "more": "ច្រើនទៀត",
     "next": "ជំហានបន្ទាប់",
     "notBound": "មិនទាន់ភ្ជាប់",
     "ok": "បញ្ជាក់",
@@ -691,8 +692,8 @@
     "title": "បញ្ជាក់ KYC",
     "uploadHintText": "ចុចដើម្បីផ្ទុកឡើង ឬថតរូប",
     "uploadHoldIdCard": "រូបថតកាន់អត្តសញ្ញាណប័ណ្ណ",
-    "uploadIdFrontHintText": "ផ្នែកខាងមុខនៃអត្តសញ្ញាណប័ណ្ណ",
-    "uploadIdRearHintText": "ផ្នែកខាងក្រោយនៃអត្តសញ្ញាណប័ណ្ណ",
+    "uploadIdFrontHintText": "ខាងមុខ",
+    "uploadIdRearHintText": "ខាងក្រោយ",
     "uploadIdTitle": "សូមបញ្ចូលរូបថតអត្តសញ្ញាណប័ណ្ណទាំងសងខាង",
     "uploadPassportTitle": "សូមបញ្ចូលរូបថតលិខិតឆ្លងដែន"
   },
@@ -710,7 +711,7 @@
     "payment": "ការទូទាត់សេវាប្រើប្រាស់",
     "self": "ជីវិត",
     "service": "យកទៅញ៉ាំខាងក្រៅ",
-    "title": "ជីវិតក្នុងស្រុក",
+    "title": "សេវាកម្មក្នុងស្រុក",
     "water": "វិក្កយបត្រទឹក",
     "wownow": "WOWNOW"
   },
@@ -891,6 +892,10 @@
     "savedToAlbum": "បានរក្សាទុករូបភាព",
     "selectFromAlbum": "ជ្រើសរើសពីរូបភាព",
     "takePhoto": "ថតរូប"
+  },
+  "themes": {
+    "confirm": "យល់ព្រម",
+    "self": "ស្បែក"
   },
   "thunes": {
     "account": "គណនី",

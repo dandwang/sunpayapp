@@ -32,11 +32,22 @@ Future<List<ColDescription>> lifePaymentList(Ref ref) async {
 @riverpod
 class ColSelectedCoin extends _$ColSelectedCoin {
   @override
-  String? build() {
-    final country = ref.read(phoneBillSelectedCountryProvider).value!;
-    final config = ref.read(getPhoneBillConfigProvider(country.countryId)).value!;
-    final coins = config.availableCoins;
-    return coins.length == 1 ? coins.first : null;
+  String? build({required ColMode mode}) {
+    switch (mode) {
+      case .phone:
+        final country = ref.read(phoneBillSelectedCountryProvider).value!;
+        final config = ref.read(getPhoneBillConfigProvider(country.countryId)).value!;
+        final coins = config.availableCoins;
+        return coins.length == 1 ? coins.first : null;
+      case .water:
+        final config = ref.read(getWaterBillConfigProvider).value;
+        final coins = config?.coins;
+        return coins?.length == 1 ? coins!.first : null;
+      case .elec:
+        final config = ref.read(getElecBillConfigProvider).value;
+        final coins = config?.coins;
+        return coins?.length == 1 ? coins!.first : null;
+    }
   }
 
   void set(String coin) {

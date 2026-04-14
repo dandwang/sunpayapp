@@ -8,6 +8,7 @@ import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../widgets/buttons.dart';
 import '../providers/apis.dart';
+import '/widgets/scaffolds.dart';
 
 class WebLoginAuth extends ConsumerWidget {
   const WebLoginAuth({super.key, required this.code});
@@ -59,8 +60,8 @@ class WebLoginAuth extends ConsumerWidget {
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(title: Text(t.webLoginAuth.self)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.webLoginAuth.self)),
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

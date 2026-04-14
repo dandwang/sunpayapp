@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
@@ -14,7 +15,6 @@ import 'package:toastification/toastification.dart' show ToastificationWrapper;
 
 import 'common/extensions/async_value.dart';
 import 'providers/app_update.dart';
-import 'providers/dio.dart';
 import 'providers/utils.dart';
 import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
@@ -28,12 +28,16 @@ import 'providers/locale.dart';
 import 'providers/router.dart';
 import 'providers/shared_preferences.dart';
 import 'providers/talker.dart';
-import 'providers/theme.dart';
 import 'utils/constants.dart';
 import 'utils/local_auth.dart';
 import 'utils/logger.dart';
 import 'utils/overlays.dart';
 import 'package:talker_flutter/talker_flutter.dart';
+import 'modules/theme/providers.dart';
+import 'modules/theme/models.dart';
+import 'modules/theme/utils.dart';
+import '/utils/colors.dart';
+import '/providers/dio.dart';
 
 Future<void> main() async {
   PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
@@ -101,6 +105,13 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
         apiUpdateLanguageProvider(languageRegionCode: languageRegionCode),
       );
     });
+
+    // SystemChrome.setSystemUIOverlayStyle(
+    //   SystemUiOverlayStyle(
+    //     statusBarIconBrightness: Brightness.dark, // Android
+    //     statusBarBrightness: Brightness.light, // iOS
+    //   ),
+    // );
   }
 
   @override
@@ -123,59 +134,63 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(dioProvider);
-    ref.watch(utilsProvider);
-    ref.watch(shouldAuthOnHomePageProvider);
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      title: appName,
-      locale: TranslationProvider.of(context).flutterLocale,
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        DefaultWidgetsLocalizations.delegate,
-      ],
-      supportedLocales: SupportedLanguage.values.map((e) => Locale(e.name)),
-      theme: ref.watch(themeProvider),
-      routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => AppLock(
-        key: appLockKey,
-        builder: (_, _) => Stack(
-          clipBehavior: Clip.none,
-          children: [
-            child!,
-            Consumer(
-              builder: (ctx, ref, _) {
-                if (isEnvProd) return const SizedBox.shrink();
-                if (!ref.watch(talkerEnabledProvider)) {
-                  return const SizedBox.shrink();
-                }
-                return Positioned(
-                  right: 16,
-                  bottom: 100,
-                  child: FloatingActionButton.small(
-                    heroTag: null,
-                    onPressed: () {
-                      rootNavigatorKey.currentState?.push(
-                        MaterialPageRoute<void>(
-                          builder: (_) =>
-                              TalkerScreen(talker: talker),
-                        ),
-                      );
-                    },
-                    child: const Icon(Icons.bug_report),
-                  ),
-                );
-              },
-            ),
-          ],
+    ref.listen(dioProvider, (_, _) {});
+    ref.listen(utilsProvider, (_, _) {});
+    ref.listen(shouldAuthOnHomePageProvider, (_, _) {});
+    final appTheme = ref.watch(appThemeProvider);
+    return DefaultAssetBundle(
+      bundle: ThemeAssetBundle(appTheme.code),
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        title: appName,
+        locale: TranslationProvider.of(context).flutterLocale,
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          DefaultWidgetsLocalizations.delegate,
+        ],
+        supportedLocales: SupportedLanguage.values.map((e) => Locale(e.name)),
+        theme: appTheme.themeData,
+        themeMode: appTheme.themeMode,
+        routerConfig: ref.watch(routerProvider),
+        builder: (context, child) => AppLock(
+          key: appLockKey,
+          builder: (_, _) => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              child!,
+              Consumer(
+                builder: (ctx, ref, _) {
+                  if (isEnvProd) return const SizedBox.shrink();
+                  if (!ref.watch(talkerEnabledProvider)) {
+                    return const SizedBox.shrink();
+                  }
+                  return Positioned(
+                    right: 16,
+                    bottom: 100,
+                    child: FloatingActionButton.small(
+                      heroTag: null,
+                      onPressed: () {
+                        rootNavigatorKey.currentState?.push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => TalkerScreen(talker: talker),
+                          ),
+                        );
+                      },
+                      child: const Icon(Icons.bug_report),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+          lockScreenBuilder: (context) => MaterialApp(
+            home: PatternLockPage(key: patternLockPageKey),
+            theme: appTheme.themeData,
+          ),
+          initiallyEnabled: false,
+          initialBackgroundLockLatency: ref.read(backgroundLockLatencyProvider),
         ),
-        lockScreenBuilder: (context) => MaterialApp(
-          home: PatternLockPage(key: patternLockPageKey),
-          theme: ref.watch(themeProvider),
-        ),
-        initiallyEnabled: false,
-        initialBackgroundLockLatency: ref.read(backgroundLockLatencyProvider),
       ),
     );
   }
@@ -207,6 +222,15 @@ Future<List<Override>> _overrides() async {
 
   // set locale before any ui
   await setLocaleSettings(sharedPrefs.language);
+
+  /// set theme data
+  AppThemeItem? themeItem;
+  if (sharedPrefs.theme != null) {
+    themeItem = AppThemeItem.fromJson(json.decode(sharedPrefs.theme!));
+  }
+  final themeData = await ThemeHelper.shared.load(themeItem, mode: .light);
+  AppColors.primary = themeData.colorScheme.primary;
+  overrides.add(initAppThemeDataProvider.overrideWithValue(themeData));
 
   return overrides;
 }

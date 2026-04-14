@@ -11,14 +11,15 @@ import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'pin_code_verify.dart';
 import 'verify_phone_number.dart';
+import '/widgets/scaffolds.dart';
 
 class SecuritySettingsPage extends ConsumerWidget {
   const SecuritySettingsPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(title: Text(t.me.security)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.me.security)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,

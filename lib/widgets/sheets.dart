@@ -448,7 +448,7 @@ class ContactUsSheet extends ConsumerWidget {
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
         listView,
         const Divider(color: AppColors.greyEE, thickness: 0, height: 1),
-        const SheetBottom(),
+        // const SheetBottom(),
       ],
     );
     return Container(
@@ -1134,7 +1134,7 @@ class _SelectDateSheetState extends State<SelectDateSheet> {
             },
             child: Text(
               t.common.ok,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.primary,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -1172,7 +1172,7 @@ class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
         SheetTitle(titleText: t.common.select),
         if (systemEnabled)
           ListTile(
-            leading: const Icon(Icons.key, color: AppColors.primary),
+            leading: Icon(Icons.key, color: AppColors.primary),
             title: Padding(
               padding: const EdgeInsets.only(left: 8),
               child: Text(t.localAuth.system.self),
@@ -1183,7 +1183,7 @@ class _LocalAuthSheetState extends ConsumerState<LocalAuthSheet> {
             },
           ),
         ListTile(
-          leading: const Icon(Icons.logout, color: AppColors.primary),
+          leading: Icon(Icons.logout, color: AppColors.primary),
           title: Padding(
             padding: const EdgeInsets.only(left: 8),
             child: Text(t.localAuth.switchAccount),

@@ -25,6 +25,7 @@ import '../widgets/buttons.dart';
 import '../widgets/sms_verify.dart';
 import '../widgets/user.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 mixin _Providers {
   StringValueProvider get telCodeProvider =>
@@ -69,43 +70,29 @@ class _SigninPageState extends State<SigninPage> with SignMixin {
         );
       }
     });
-    return Scaffold(
+    return AppScaffold(
+      useInverse: true,
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(
+      appBar: ScaffoldAppBar(
         leadingWidth: 200,
-        backgroundColor: Colors.transparent,
         leading: contactUsButton,
         actions: [languageButton],
       ),
-      backgroundColor: Colors.white,
-      body: GestureDetector(
-        onTap: () {
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        child: Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              alignment: Alignment.topCenter,
-              fit: BoxFit.fitWidth,
-              image: AssetImage('assets/sign_bg.png'),
-            ),
-          ),
-          child: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _SigninLogo(),
-                const SizedBox(height: 30),
-                _PhoneNumberInput(),
-                _PasswordInput(),
-                const SizedBox(height: 20),
-                _SubmitButton(),
-                const SizedBox(height: 20),
-                _SignUp(),
-              ],
-            ),
-          ),
+      backgroundAssetName: 'assets/sign_bg.png',
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _SigninLogo(),
+            const SizedBox(height: 30),
+            _PhoneNumberInput(),
+            _PasswordInput(),
+            const SizedBox(height: 20),
+            _SubmitButton(),
+            const SizedBox(height: 20),
+            _SignUp(),
+          ],
         ),
       ),
     );
@@ -157,6 +144,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
     final readOnly = ref.watch(loadingProvider);
     final countryCode = ref.watch(telCodeProvider);
     return TextInputView(
+      useInverse: true,
       title: context.t.sign.phoneNumber,
       placeholder: context.t.sign.pPhoneNumber,
       keyboardType: TextInputType.phone,

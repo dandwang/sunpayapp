@@ -242,7 +242,7 @@ class _AlertView extends StatelessWidget {
       },
       child: Text(
         submitText!, 
-        style: submitTextStyle ?? const TextStyle(
+        style: submitTextStyle ?? TextStyle(
           fontSize: 18,
           color: AppColors.primary,
           fontWeight: FontWeight.bold

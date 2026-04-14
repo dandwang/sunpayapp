@@ -389,6 +389,7 @@
     "goHome": "返回首页",
     "goSettings": "去设置",
     "goToPay": "去支付",
+    "more": "更多",
     "next": "下一步",
     "notBound": "未绑定",
     "ok": "确定",
@@ -710,7 +711,7 @@
     "payment": "生活缴费",
     "self": "生活",
     "service": "外卖",
-    "title": "本地生活",
+    "title": "本地服务",
     "water": "水费缴纳",
     "wownow": "大象"
   },
@@ -891,6 +892,10 @@
     "savedToAlbum": "已保存至相册",
     "selectFromAlbum": "从相册选择",
     "takePhoto": "拍照"
+  },
+  "themes": {
+    "confirm": "确认更换",
+    "self": "皮肤中心"
   },
   "thunes": {
     "account": "账号",

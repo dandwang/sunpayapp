@@ -24,6 +24,7 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sms_verify.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 mixin _Providers {
   StringValueProvider get telCodeProvider =>
@@ -41,39 +42,25 @@ class SignupPage extends StatelessWidget with SignMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppScaffold(
+      useInverse: true,
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
+      appBar: ScaffoldAppBar(
         actions: [languageButton],
       ),
-      backgroundColor: Colors.white,
-      body: GestureDetector(
-        onTap: () {
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        child: Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              alignment: Alignment.topCenter,
-              fit: BoxFit.fitWidth,
-              image: AssetImage('assets/sign_bg.png'),
-            ),
-          ),
-          child: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _SignupLogo(),
-                const SizedBox(height: 30),
-                _PhoneNumberInput(),
-                _Agreement(),
-                const SizedBox(height: 50),
-                _SubmitButton(),
-              ],
-            ),
-          ),
+      backgroundAssetName: 'assets/sign_bg.png',
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _SignupLogo(),
+            const SizedBox(height: 30),
+            _PhoneNumberInput(),
+            _Agreement(),
+            const SizedBox(height: 50),
+            _SubmitButton(),
+          ],
         ),
       ),
     );
@@ -113,6 +100,7 @@ class _PhoneNumberInput extends ConsumerWidget with _Providers {
     ref.listen(telNoProvider, (_, _) {});
     final countryCode = ref.watch(telCodeProvider);
     return TextInputView(
+      useInverse: true,
       title: context.t.sign.phoneNumber,
       placeholder: context.t.sign.pPhoneNumber,
       keyboardType: TextInputType.phone,

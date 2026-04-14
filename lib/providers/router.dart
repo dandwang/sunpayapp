@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -82,6 +84,7 @@ import '../pages/verify_password.dart';
 import '../pages/verify_phone_number.dart';
 import '../pages/web.dart';
 import '../pages/web_login_auth.dart';
+import '../pages/themes.dart';
 import '../providers/app_update.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
@@ -90,8 +93,6 @@ import '../utils/globals.dart';
 import '../utils/logger.dart';
 import '../utils/permissions.dart';
 import '../utils/routes.dart';
-import '../widgets/buttons.dart';
-import '../widgets/text.dart';
 import 'access_token.dart';
 import 'apis.dart';
 import 'me.dart';
@@ -234,9 +235,6 @@ GoRouter router(Ref ref) {
             body: navigationShell,
             extendBody: true,
             bottomNavigationBar: _BottomAppBar(navigationShell),
-            floatingActionButton: const _CenterButton(),
-            floatingActionButtonLocation:
-                FloatingActionButtonLocation.centerDocked,
           ),
         ),
         branches: _branches,
@@ -292,40 +290,48 @@ Uri? _redirectForDeepLink(Ref ref, Uri deepLink) {
   return fallbackUri;
 }
 
-class _CenterButton extends ConsumerWidget {
-  const _CenterButton();
+class _BottomAppBar extends ConsumerWidget {
+  final StatefulNavigationShell navigationShell;
+  const _BottomAppBar(this.navigationShell);
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(meProvider).value;
-    final permissions = ref.watch(apiGetPermissionsProvider).value;
-    return IconButton(
-      onPressed: () async {
+  void onTap(WidgetRef ref, int index) {
+    final me = ref.read(meProvider).value;
+    final permissions = ref.read(apiGetPermissionsProvider).value;
+    switch (index) {
+      case 0: // switch to home page
+        ref
+          ..invalidate(apiGetAssetsInfoProvider)
+          ..invalidate(unreadNoteListProvider);
+        navigationShell.goBranch(0);
+      case 1:
         if (kDebugMode && _qrcode.isNotEmpty) {
-          _handleQrcode(context, ref, _qrcode);
+          handleQrcode(ref.context, ref, _qrcode);
         } else {
           final isReady = checkIfUserPermissionReady(me, permissions);
           if (!isReady) return;
           if (!me!.isKYCed) {
-            showGoKycDialog(context);
+            showGoKycDialog(ref.context);
             return;
           }
           if (!permissions!.bakongEgress) {
             showAppDialog(
-              context: context,
+              context: ref.context,
               titleText: t.common.tips,
               contentText: t.finance.unavailableFunction,
             );
             return;
           }
-          context.goNamed(AppRoute.scan.name);
+          ref.context.goNamed(AppRoute.scan.name);
         }
-      },
-      icon: Image.asset('assets/nav_scan.png'),
-    );
+      case 2: // switch to me page
+        ref.read(meProvider.notifier).reload();
+        ref.invalidate(apiBakongLinkAccountInfoProvider);
+        navigationShell.goBranch(1);
+      default:
+    }
   }
 
-  Future<void> _handleQrcode(
+  Future<void> handleQrcode(
     BuildContext context,
     WidgetRef ref,
     String qrcode,
@@ -337,82 +343,74 @@ class _CenterButton extends ConsumerWidget {
       extra: (qrcode, payee),
     );
   }
-}
-
-class _BottomAppBar extends ConsumerWidget {
-  final StatefulNavigationShell navigationShell;
-  const _BottomAppBar(this.navigationShell);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bars = List.generate(
-      _barItems(context).length,
-      (int i) => _bar(context, ref, i),
+    final List<BottomNavigationBarItem> barItems = [
+      BottomNavigationBarItem(
+        icon: Image.asset('assets/nav_home.png'),
+        activeIcon: Image.asset('assets/nav_home_selected.png'),
+        // label: context.t.home.self,
+      ),
+      BottomNavigationBarItem(
+        icon: Image.asset('assets/nav_scan.png'),
+      ),
+      BottomNavigationBarItem(
+        icon: Image.asset('assets/nav_me.png'),
+        activeIcon: Image.asset('assets/nav_me_selected.png'),
+        // label: context.t.me.self,
+      ),
+    ];
+
+    final appUpdateInfo = ref.watch(appUpdateProvider).value;
+    final hasBadge = appUpdateInfo != null && appUpdateInfo.unread;
+
+    /// 首页
+    final homeButton = GestureDetector(
+      onTap: () => onTap(ref, 0),
+      child: navigationShell.currentIndex == 0
+          ? barItems[0].activeIcon
+          : barItems[0].icon,
     );
-    return BottomAppBar(
-      height: 56,
+
+    /// 扫码
+    final scanButton = GestureDetector(
+      onTap: () => onTap(ref, 1),
+      child: barItems[1].icon,
+    );
+
+    /// 个人中心
+    Widget meButton = navigationShell.currentIndex == 1
+        ? barItems[2].activeIcon
+        : barItems[2].icon;
+    if (hasBadge) {
+      meButton = Badge(backgroundColor: AppColors.red, child: meButton);
+    }
+    meButton = GestureDetector(child: meButton, onTap: () => onTap(ref, 2));
+
+    final child = BottomAppBar(
+      height: Platform.isAndroid ? 64 : 56,
       color: Colors.white,
       padding: EdgeInsets.zero,
-      shape: const CircularNotchedRectangle(),
-      child: Row(children: bars),
-    );
-  }
-
-  Widget _bar(BuildContext context, WidgetRef ref, int index) {
-    final appUpdateInfo = ref.watch(appUpdateProvider).value;
-    final barItem = _barItems(context)[index];
-    final selected = index == navigationShell.currentIndex;
-    final hasBadge =
-        index == 1 && appUpdateInfo != null && appUpdateInfo.unread;
-    return Expanded(
-      child: ColumnButton(
-        icon: hasBadge
-            ? Badge(
-                backgroundColor: AppColors.red,
-                child: selected ? barItem.activeIcon : barItem.icon,
-              )
-            : selected
-            ? barItem.activeIcon
-            : barItem.icon,
-
-        label: AppText(
-          barItem.label!,
-          color: selected ? AppColors.primary : AppColors.text2,
-          fontSize: 10,
-        ),
-        padding: EdgeInsets.zero,
-        alignment: Alignment.center,
-        onPressed: () {
-          navigationShell.goBranch(index);
-          switch (index) {
-            case 0: // switch to home page
-              ref
-                ..invalidate(apiGetAssetsInfoProvider)
-                ..invalidate(unreadNoteListProvider);
-            case 1: // switch to me page
-              ref.read(meProvider.notifier).reload();
-              ref.invalidate(apiBakongLinkAccountInfoProvider);
-            default:
-          }
-          navigationShell.goBranch(index);
-        },
+      // elevation: 10,
+      // shadowColor: Colors.black12,
+      // shape: const CircularNotchedRectangle(),
+      child: Row(
+        children: [
+          Expanded(child: homeButton),
+          Expanded(child: scanButton),
+          Expanded(child: meButton),
+        ],
       ),
+    );
+    return Container(
+      decoration: BoxDecoration(
+        boxShadow: kElevationToShadow[1]
+      ),
+      child: child,
     );
   }
 }
-
-List<BottomNavigationBarItem> _barItems(BuildContext context) => [
-  BottomNavigationBarItem(
-    icon: Image.asset('assets/nav_home.png'),
-    activeIcon: Image.asset('assets/nav_home_selected.png'),
-    label: context.t.home.self,
-  ),
-  BottomNavigationBarItem(
-    icon: Image.asset('assets/nav_me.png'),
-    activeIcon: Image.asset('assets/nav_me_selected.png'),
-    label: context.t.me.self,
-  ),
-];
 
 List<StatefulShellBranch> _branches = [
   StatefulShellBranch(
@@ -795,6 +793,12 @@ List<StatefulShellBranch> _branches = [
             name: AppRoute.bakongPinVerify.name,
             path: AppRoute.bakongPinVerify.path,
             builder: (context, state) => const BakongPinVerifyPage(),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            name: AppRoute.themes.name,
+            path: AppRoute.themes.path,
+            builder: (context, state) => const ThemesPage(),
           ),
         ],
       ),
