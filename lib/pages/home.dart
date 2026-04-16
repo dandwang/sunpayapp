@@ -598,11 +598,17 @@ class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
   void onTap(WidgetRef ref, int index) async {
     switch (index) {
       case 0: // WOWNOW
+      case 1: // eSIM
+        final mechantId = switch (index) {
+          0 => 'WOWNOW',
+          1 => 'NEOLINKS',
+          _ => throw 'Invalid Index',
+        };
         try {
           showLoading();
           await enableLocationService();
           final url = await ref.read(
-            apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
+            apiGetH5UrlProvider(mechantId).future,
           );
           if (!ref.context.mounted) return;
           ref.context.pushNamed(
@@ -614,24 +620,6 @@ class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
         } finally {
           hideLoading();
         }
-      case 1: //eSIM
-        try {
-          showLoading();
-          final url = await ref.read(
-            apiGetH5UrlProvider(H5UrlType.NEOLINKS).future,
-          );
-          if (!context.mounted) return;
-          // ignore: use_build_context_synchronously
-          context.pushNamed(
-            AppRoute.embeddedWeb.name,
-            queryParameters: {AppRouteQueryParameter.url.name: url},
-          );
-        } catch (e) {
-          showErrorToast(e);
-        } finally {
-          hideLoading();
-        }
-        break;
       case 2: // 话费
         ref.context.pushNamed(AppRoute.phoneBill.name);
       case 3: // 电费
