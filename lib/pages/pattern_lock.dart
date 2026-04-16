@@ -70,6 +70,7 @@ class _SetPatternLockPageState extends ConsumerState<SetPatternLockPage> {
                     child: ValueListenableBuilder(
                       valueListenable: _lastPattern,
                       builder: (context, pattern, _) => DotGrid(
+                        selectedColor: AppColors.primary,
                         selectedIndices: pattern ?? List.generate(9, (i) => i),
                         spacing: constraints.maxWidth / 12,
                       ),
@@ -133,7 +134,7 @@ class _SetPatternLockPageState extends ConsumerState<SetPatternLockPage> {
                     );
                   },
                 ),
-                linkPainter: const PatternLockLinkColorPainter(
+                linkPainter: PatternLockLinkColorPainter(
                   color: AppColors.primary,
                   width: 4,
                 ),
@@ -219,7 +220,7 @@ class _PatternLockPageState extends ConsumerState<PatternLockPage> {
             icon: Image.asset('assets/customer_service.png', width: 18),
             label: Text(
               t.customerService.nickName,
-              style: const TextStyle(color: AppColors.primary),
+              style: TextStyle(color: AppColors.primary),
             ),
           ),
         ],
@@ -371,7 +372,7 @@ class _PatternLockPageState extends ConsumerState<PatternLockPage> {
                   );
           },
         ),
-        linkPainter: const PatternLockLinkColorPainter(
+        linkPainter: PatternLockLinkColorPainter(
           color: AppColors.primary,
           width: 4,
         ),

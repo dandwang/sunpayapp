@@ -12,6 +12,7 @@ import '../utils/routes.dart';
 import '../widgets/buttons.dart';
 import '../widgets/text.dart';
 import 'verify_phone_number.dart';
+import '/widgets/scaffolds.dart';
 
 class PhoneNumberPage extends ConsumerWidget {
   final _showPlainPhoneNumberNotifier = ValueNotifier(false);
@@ -22,8 +23,8 @@ class PhoneNumberPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).value;
     final bakongLinkAccountInfo = ref.watch(apiBakongLinkAccountInfoProvider);
-    return Scaffold(
-      appBar: AppBar(title: Text(t.phone.self)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.phone.self)),
       body: SafeArea(
         child: Column(
           mainAxisAlignment: .spaceBetween,

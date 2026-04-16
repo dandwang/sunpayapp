@@ -11,6 +11,7 @@ import '../providers/values.dart';
 import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../widgets/cupertino_keyboard.dart';
+import '/widgets/scaffolds.dart';
 
 enum BakongPinSetType {
   set,
@@ -39,12 +40,11 @@ class _BakongPinSetPageState extends ConsumerState<BakongPinSetPage> {
   Widget build(BuildContext context) {
     final text = ref.watch(codeProvider);
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
+    return AppScaffold(
+      useSafeArea: false,
+      appBar: ScaffoldAppBar(
         title: Text(t.bakongPinBind.title),
       ),
-      backgroundColor: Colors.white,
       body: GestureDetector(
         behavior: .translucent,
         onTap: () {

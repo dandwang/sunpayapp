@@ -389,6 +389,7 @@
     "goHome": "Return to homepage",
     "goSettings": "Go to Settings",
     "goToPay": "Go to payment",
+    "more": "More",
     "next": "Next",
     "notBound": "Not linked",
     "ok": "OK",
@@ -674,7 +675,7 @@
     "pFirstName": "Please enter your first name",
     "pLastName": "Please enter your surname",
     "passport": "Passport",
-    "passportHints": "*For non-Cambodian citizens, please select your passport for verification",
+    "passportHints": "*Non-Cambodians: passport only",
     "reauth": "Reverify",
     "requestAfterKyc": "Resubmit after KYC approval",
     "safeTitle": "KYC Verification",
@@ -691,8 +692,8 @@
     "title": "KYC Audit",
     "uploadHintText": "Upload or Take a Photo",
     "uploadHoldIdCard": "Photo of holding ID card",
-    "uploadIdFrontHintText": "Front of ID Card",
-    "uploadIdRearHintText": "Back of ID Card",
+    "uploadIdFrontHintText": "Front",
+    "uploadIdRearHintText": "Back",
     "uploadIdTitle": "Please upload both sides of your ID card",
     "uploadPassportTitle": "Please upload your passport"
   },
@@ -710,7 +711,7 @@
     "payment": "Utility payment",
     "self": "Life",
     "service": "Takeout",
-    "title": "Local life",
+    "title": "Local Services",
     "water": "Water bill",
     "wownow": "WOWNOW"
   },
@@ -891,6 +892,11 @@
     "savedToAlbum": "Saved to Album",
     "selectFromAlbum": "Choose from Album",
     "takePhoto": "Take Photo"
+  },
+  "themes": {
+    "confirm": "Ok",
+    "default": "System Theme",
+    "self": "Theme Center"
   },
   "thunes": {
     "account": "Account",

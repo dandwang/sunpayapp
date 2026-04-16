@@ -70,7 +70,8 @@ enum AppRoute {
   exportBills,
   exportBillsHistory,
   notes,
-  noteDetail;
+  noteDetail,
+  themes;
 
   String get path => '/$name';
 }

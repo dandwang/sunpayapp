@@ -5,14 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../i18n/strings.g.dart';
 import '../utils/routes.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 class BillListPage extends ConsumerWidget {
   const BillListPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: ScaffoldAppBar(
         title: Text(context.t.bill.self),
         actions: [
           TextButton.icon(

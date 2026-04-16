@@ -119,7 +119,10 @@ class _Qrcode extends ConsumerWidget with _Providers {
       ),
       child: Column(
         children: [
-          SizedBox(height: 50, child: SvgPicture.asset('assets/khqr.svg')),
+          SizedBox(
+            height: 50,
+            child: SvgPicture.asset('assets/khqr.svg', fit: BoxFit.none),
+          ),
           Material(
             color: Colors.white,
             clipBehavior: Clip.hardEdge,

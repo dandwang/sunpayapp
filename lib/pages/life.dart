@@ -53,18 +53,23 @@ class LifePage extends ConsumerWidget {
               ListTile(
                 horizontalTitleGap: 0,
                 leading: Image.asset('assets/life_payment.png'),
-                title: Text(t.life.payment),
+                title: Text(
+                  t.life.payment,
+                  style: const TextStyle(color: AppColors.grey77),
+                ),
               ),
               _ButtonsRow(
                 itemCount: 4,
                 itemBuilder: (_, i) => _PaymentButton(i),
                 separatorBuilder: (_, i) => const _VDivider(),
               ),
-              const SizedBox(height: 20),
               ListTile(
                 horizontalTitleGap: 0,
                 leading: Image.asset('assets/life_service.png'),
-                title: Text(t.life.service),
+                title: Text(
+                  t.life.title,
+                  style: const TextStyle(color: AppColors.grey77),
+                ),
               ),
               _ButtonsRow(
                 itemCount: 4,
@@ -176,19 +181,17 @@ class _ButtonsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          const BoxShadow(
-            color: AppColors.greyD5,
-            blurRadius: 4,
-            offset: Offset(0, 4),
-          ),
-        ],
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
       ),
+      // decoration: BoxDecoration(
+      //   color: Colors.white,
+      //   borderRadius: BorderRadius.circular(16),
+      //   boxShadow: kElevationToShadow[1],
+      // ),
+      shadowColor: Colors.black26,
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: .start,
@@ -356,7 +359,7 @@ class _VDivider extends StatelessWidget {
       height: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: 16),
       child: const CustomPaint(
-        painter: DashLinePainter(direction: .vertical, color: AppColors.greyD5),
+        painter: DashLinePainter(direction: .vertical, color: AppColors.greyEE),
       ),
     );
   }

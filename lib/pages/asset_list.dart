@@ -8,14 +8,15 @@ import '../providers/apis.dart';
 import '../utils/colors.dart';
 import '../widgets/tiles.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 class AssetListPage extends ConsumerWidget {
   const AssetListPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(title: Text(t.finance.asset.self)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.finance.asset.self)),
       body: const SafeArea(child: _AssetList()),
     );
   }

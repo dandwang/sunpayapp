@@ -24,6 +24,8 @@ import '../widgets/overlays.dart';
 import '../widgets/sheets.dart';
 import '../widgets/texts.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
+import '../common/regular_expressions.dart';
 
 /// 图片大小限制
 const _kb = 1024;
@@ -59,9 +61,8 @@ class _KycPageState extends ConsumerState<KycPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(t.kyc.title)),
-      backgroundColor: AppColors.greyF6,
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.kyc.title)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
@@ -118,7 +119,7 @@ class _KysStatus extends ConsumerWidget {
       AsyncData(:final value) => switch (value.status!) {
         KycStatus.succeed => Text(
           value.status!.label,
-          style: textStyle?.copyWith(color: Colors.green),
+          style: textStyle?.copyWith(color: AppColors.primary),
         ),
         KycStatus.none => Row(
           children: [
@@ -129,7 +130,7 @@ class _KysStatus extends ConsumerWidget {
                 color: AppColors.primary,
               ),
             ),
-            const Icon(
+            Icon(
               Icons.arrow_forward_ios,
               color: AppColors.primary,
               size: 18,
@@ -356,7 +357,7 @@ class _ComparisonTile extends StatelessWidget {
       ],
     );
     return Container(
-      // height: 55,
+      constraints: const BoxConstraints(minHeight: 55),
       padding: const EdgeInsets.only(left: 5),
       child: child,
     );
@@ -397,7 +398,7 @@ class _KycAuthPageState extends ConsumerState<KycAuthPage> {
               _FirstNameInput(initValue: kycData?.firstName),
               _CardTypeSelector(initValue: kycData?.cardType),
               const SizedBox(height: 20),
-              _CardNoInput(initValue: kycData?.cardNunber),
+              _CardNoInput(initValue: kycData?.cardNumber),
               const SizedBox(height: 20),
               const _NextStep(),
               const SizedBox(height: 34),
@@ -406,10 +407,9 @@ class _KycAuthPageState extends ConsumerState<KycAuthPage> {
         ],
       ),
     );
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: ScaffoldAppBar(
         title: Text(t.kyc.title),
-        backgroundColor: Colors.white,
         automaticallyImplyLeading: false,
         leading: BackButton(
           onPressed: () {
@@ -418,14 +418,7 @@ class _KycAuthPageState extends ConsumerState<KycAuthPage> {
           },
         ),
       ),
-      backgroundColor: Colors.white,
-      body: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        child: SafeArea(child: contentView),
-      ),
+      body: SafeArea(child: contentView),
     );
   }
 }
@@ -443,6 +436,11 @@ class _FirstNameInput extends ConsumerWidget {
       maxLength: 255,
       errorText: error,
       controller: ref.watch(kycFirstNameProvider(initValue)),
+      onChanged: (_) {
+        if (error != null) {
+          ref.invalidate(kycFirstNameErrorProvider);
+        }
+      },
     );
   }
 }
@@ -460,6 +458,11 @@ class _LastNameInput extends ConsumerWidget {
       maxLength: 255,
       errorText: error,
       controller: ref.watch(kycLastNameProvider(initValue)),
+      onChanged: (_) {
+        if (error != null) {
+          ref.invalidate(kycLastNameErrorProvider);
+        }
+      },
     );
   }
 }
@@ -478,13 +481,10 @@ class _CardTypeSelector extends ConsumerWidget {
     final kycData = ref.read(kycDataProvider).value;
     final previous = ref.read(kycCardProvider(initValue));
     if (cardType != null && cardType != previous) {
-      ref.read(kycCardNumberProvider(kycData?.cardNunber).notifier).set('');
+      ref.read(kycCardNumberProvider(kycData?.cardNumber).notifier).set('');
       ref
           .read(kycImagesProvider(kycData?.images).notifier)
-          .setImage(null, index: 0);
-      ref
-          .read(kycImagesProvider(kycData?.images).notifier)
-          .setImage(null, index: 1);
+          .clear();
       ref.read(kycCardProvider(initValue).notifier).set(cardType);
     }
   }
@@ -493,7 +493,22 @@ class _CardTypeSelector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cardType = ref.watch(kycCardProvider(initValue));
     return SelectorView(
-      title: t.kyc.cardType,
+      // title: t.kyc.cardType,
+      titleWidget: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 25),
+        child: Text.rich(
+          TextSpan(
+            text: t.kyc.cardType,
+            children: [
+              TextSpan(
+                text: ' ${t.kyc.passportHints}',
+                style: TextStyle(color: AppColors.primary, fontSize: 12),
+              ),
+            ],
+          ),
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+      ),
       placeholder: t.kyc.pCardType,
       value: cardType?.label,
       onTap: () => onSelect(ref),
@@ -507,13 +522,20 @@ class _CardNoInput extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final error = ref.watch(kycCardNumberErrorProvider);
     return TextInputView(
       title: t.kyc.cardNumber,
       placeholder: t.kyc.pCardNo,
-      controller: ref.read(kycCardNumberProvider(initValue)),
+      controller: ref.watch(kycCardNumberProvider(initValue)),
       inputFormatters: [
         FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]')),
       ],
+      errorText: error,
+      onChanged: (_) {
+        if (error != null) {
+          ref.invalidate(kycCardNumberErrorProvider);
+        }
+      },
     );
   }
 }
@@ -521,14 +543,58 @@ class _CardNoInput extends ConsumerWidget {
 class _NextStep extends ConsumerWidget {
   const _NextStep();
 
+  bool canNext(WidgetRef ref, KycData? kycData) {
+    final lastName = ref.read(kycLastNameProvider(kycData?.lastName)).text;
+    final firstName = ref.read(kycFirstNameProvider(kycData?.firstName)).text;
+    final cardNumber = ref.read(kycCardNumberProvider(kycData?.cardNumber)).text;
+    bool canNext = true;
+    try {
+      checkPersonName(lastName);
+    } catch (e) {
+      canNext = false;
+      ref.read(kycLastNameErrorProvider.notifier).set('$e');
+    }
+    try {
+      checkPersonName(firstName);
+    } catch (e) {
+      canNext = false;
+      ref.read(kycFirstNameErrorProvider.notifier).set('$e');
+    }
+    if (cardNumber.isEmpty) {
+      canNext = false;
+      ref
+          .read(kycCardNumberErrorProvider.notifier)
+          .set(t.error.input.canNotBeEmpty);
+    }
+    return canNext;
+  }
+
+  /// 检测失败时抛出异常, 异常包含错误信息
+  void checkPersonName(String name) {
+    if (name.isEmpty) {
+      throw t.error.input.canNotBeEmpty;
+    }
+    const twoSpaces = '  ';
+    if (name.trim().contains(twoSpaces)) {
+      throw t.error.input.onlyOneSpaceBetweenWords;
+    }
+    if (!regexKhmerLetters.hasMatch(name) &&
+        !regexEnglishLetters.hasMatch(name)) {
+      throw t.error.input.onlyEnglishOrKhmer;
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final enabled = ref.watch(kycEnabledNextStepProvider);
-    final state = enabled ? ButtonState.enabled : ButtonState.disabled;
+    final kycData = ref.watch(kycDataProvider).value;
     return StateButton(
       label: t.common.next,
-      state: state,
-      onPressed: () => context.pushNamed(AppRoute.kycCardImages.name),
+      state: .enabled,
+      onPressed: () {
+        if (canNext(ref, kycData)) {
+          context.pushNamed(AppRoute.kycCardImages.name);
+        }
+      },
     );
   }
 }
@@ -558,10 +624,13 @@ class KycCardImagesPage extends ConsumerWidget {
             },
           ),
           bottomNavigationBar: SafeArea(
-            minimum: const EdgeInsets.symmetric(horizontal: 36),
-            child: Text(
-              t.kyc.handledImageDesc,
-              style: const TextStyle(color: Colors.white),
+            child: Padding(
+              padding: const EdgeInsets.all(36),
+              child: Text(
+                t.kyc.handledImageDesc,
+                style: const TextStyle(color: Colors.white),
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         );
@@ -598,7 +667,7 @@ class KycCardImagesPage extends ConsumerWidget {
               onTap: onPressedDemoButton,
               child: Text(
                 t.costOfLiving.demo,
-                style: const TextStyle(fontWeight: .bold, color: AppColors.primary),
+                style: TextStyle(fontWeight: .bold, color: AppColors.primary),
               ),
             )
         ],
@@ -617,7 +686,7 @@ class KycCardImagesPage extends ConsumerWidget {
     };
     final contentView = SingleChildScrollView(
       child: Column(
-        spacing: 20,
+        spacing: 26,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildTitle(
@@ -652,12 +721,14 @@ class KycCardImagesPage extends ConsumerWidget {
         ],
       ),
     );
-    return Scaffold(
-      appBar: AppBar(title: Text(t.kyc.title)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.kyc.title)),
       body: SafeArea(
         child: Column(
           children: [
+            const SizedBox(height: 20,),
             Expanded(child: contentView),
+            const SizedBox(height: 20,),
             _SubmitButton(),
             const SizedBox(height: 34),
           ],
@@ -793,13 +864,13 @@ class _SubmitButton extends ConsumerWidget {
     final firstName = ref.read(kycFirstNameProvider(kycData?.firstName)).text.trim().toUpperCase();
     final lastName = ref.read(kycLastNameProvider(kycData?.lastName)).text.trim().toUpperCase();
     final cardType = ref.read(kycCardProvider(kycData?.cardType));
-    final cardNo = ref.read(kycCardNumberProvider(kycData?.cardNunber)).text;
+    final cardNo = ref.read(kycCardNumberProvider(kycData?.cardNumber)).text;
     final images = ref.read(kycImagesProvider(kycData?.images));
     final data = KycData(
       firstName: firstName,
       lastName: lastName,
       cardType: cardType!,
-      cardNunber: cardNo,
+      cardNumber: cardNo,
       frontImage: images![0],
       rearImage: images[1],
       handheldImage: images[2]
@@ -900,11 +971,8 @@ mixin _ImagePickerBuilder {
       );
     } else {
       Widget text = Text(placeholder, textAlign: TextAlign.center, maxLines: 2);
-      if (twoLines) {
-        text = Positioned(left: 10, right: 10, bottom: 10, child: text);
-      }
       child = Stack(
-        alignment: const Alignment(0, 0.35),
+        alignment: Alignment(0, twoLines ? 0.55 : 0.35),
         children: [
           child,
           text,
@@ -913,7 +981,10 @@ mixin _ImagePickerBuilder {
     }
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: twoLines ? 16 : 57),
+      padding: EdgeInsets.symmetric(
+        horizontal: twoLines ? 16 : 57,
+        vertical: twoLines ? 10 : 0,
+      ),
       child: AspectRatio(aspectRatio: 261 / 166, child: child),
     );
   }
@@ -1066,7 +1137,7 @@ class _CardTypePickerView extends StatelessWidget {
           title: Text(t.kyc.passport),
           subtitle: Text(
             t.kyc.passportHints,
-            style: const TextStyle(color: AppColors.primary),
+            style: TextStyle(color: AppColors.primary),
           ),
           onTap: () {
             Navigator.of(context).pop(KycCardType.passport);

@@ -32,7 +32,13 @@ Dio dio(Ref ref) {
     dio.options.baseUrl = lastConnectedApiBaseUrl;
   }
   ref.listen(apiBaseUrlProvider, (_, asyncValue) {
+    logger.d(
+      '💡💡💡 DioProvider lastConnectedApiBaseUrl1 $asyncValue',
+    );
     if (!asyncValue.ready) return;
+    logger.d(
+      '💡💡💡 DioProvider lastConnectedApiBaseUrl2 $asyncValue',
+    );
     dio.options.baseUrl = asyncValue.requireValue;
   }, fireImmediately: true);
   ref.listen(accessTokenProvider, (_, accessToken) {

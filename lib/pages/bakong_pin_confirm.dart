@@ -12,6 +12,7 @@ import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/cupertino_keyboard.dart';
+import '/widgets/scaffolds.dart';
 
 enum BakongPinConfirmType {
   set,
@@ -42,12 +43,11 @@ class _BakongPinConfirmPageState extends ConsumerState<BakongPinConfirmPage> {
   Widget build(BuildContext context) {
     final text = ref.watch(codeProvider);
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
+    return AppScaffold(
+      useSafeArea: false,
+      appBar: ScaffoldAppBar(
         title: Text(t.bakongPinConfirm.title),
       ),
-      backgroundColor: Colors.white,
       body: GestureDetector(
         behavior: .translucent,
         onTap: () {

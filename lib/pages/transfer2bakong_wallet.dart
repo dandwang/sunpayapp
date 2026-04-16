@@ -12,6 +12,7 @@ import '../widgets/buttons.dart';
 import '../common/regular_expressions.dart';
 import '../providers/apis.dart';
 import '../utils/overlays.dart';
+import '/widgets/scaffolds.dart';
 
 class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
   const Transfer2BakongWalletPage({super.key});
@@ -51,12 +52,11 @@ class Transfer2BakongWalletPage extends StatelessWidget with TransferMixin {
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
+    return AppScaffold(
+      useInverse: true,
+      appBar: ScaffoldAppBar(
         title: Text(t.transfer.self),
       ),
-      backgroundColor: Colors.white,
       body: GestureDetector(
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();

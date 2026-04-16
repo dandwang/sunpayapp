@@ -32,7 +32,7 @@ enum StringValueClan {
   bakongPinVerifyPhoneNumber,
 }
 
-enum IntValueClan { general, cardType, refreshHome }
+enum IntValueClan { general, cardType, refreshHome, theme }
 
 enum BoolValueClan {
   general,
@@ -188,13 +188,14 @@ enum ObjectClan {
   thunesSenderIdExpirationDate,
   exportBillsRequestTime,
   bakongLinkAccountVerifyPinResult,
+  theme,
 }
 
 @riverpod
 class ObjectValue<T> extends _$ObjectValue<T> {
   @override
-  T? build(ObjectClan clan) {
-    return null;
+  T? build(ObjectClan clan, {T? initValue}) {
+    return initValue;
   }
 
   void set(T? value) {

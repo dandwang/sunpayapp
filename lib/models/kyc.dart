@@ -53,7 +53,7 @@ class KycData {
     this.firstName,
     this.lastName,
     this.cardType,
-    this.cardNunber,
+    this.cardNumber,
     this.rearImage,
     this.frontImage,
     this.handheldImage,
@@ -68,7 +68,7 @@ class KycData {
       firstName: object['firstName'],
       lastName: object['lastName'],
       cardType: object['type'] == 1 ? KycCardType.passport : KycCardType.id,
-      cardNunber: object['idNumber'],
+      cardNumber: object['idNumber'],
       frontImage: object['frontImage'],
       rearImage: object['reverseImage'],
       handheldImage: object['handheldImage'],
@@ -86,7 +86,7 @@ class KycData {
   final KycCardType? cardType;
 
   /// 证件号码
-  final String? cardNunber;
+  final String? cardNumber;
 
   final String? frontImage;
   final String? rearImage;
@@ -123,7 +123,7 @@ class KycData {
       'type': cardType == KycCardType.id ? 2 : 1,
       'frontImage': frontImage,
       'reverseImage': rearImage,
-      'idNumber': cardNunber,
+      'idNumber': cardNumber,
       'handheldImage': handheldImage,
     };
   }

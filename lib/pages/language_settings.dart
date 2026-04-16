@@ -7,6 +7,7 @@ import '../providers/locale.dart';
 import '../utils/colors.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
+import '/widgets/scaffolds.dart';
 
 class LanguageSettingsPage extends ConsumerWidget {
   const LanguageSettingsPage({super.key});
@@ -14,8 +15,8 @@ class LanguageSettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(languageProvider);
-    return Scaffold(
-      appBar: AppBar(title: Text(t.languageSettings.self)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.languageSettings.self)),
       body: ListView(
         shrinkWrap: true,
         children: [

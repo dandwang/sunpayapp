@@ -428,7 +428,7 @@ class _Inputs extends ConsumerWidget with _Providers {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Image.asset('assets/transfer_lanton.png'),
-                  const SizedBox(
+                  SizedBox(
                     width: 80,
                     height: 60,
                     child: LoadingIndicator(

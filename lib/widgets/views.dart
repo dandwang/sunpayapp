@@ -19,6 +19,7 @@ import '../models/web.dart';
 import '../providers/paginations.dart';
 import '../utils/colors.dart';
 import 'tiles.dart';
+import '/modules/theme/providers.dart';
 
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
@@ -110,7 +111,7 @@ class TitleTile extends StatelessWidget {
 /// |                    [errorText]| 20
 /// +-------------------------------+----
 /// ```
-class TextInputView extends StatelessWidget {
+class TextInputView extends ConsumerWidget {
   const TextInputView({
     super.key,
     this.margin = const EdgeInsets.symmetric(horizontal: 15),
@@ -131,6 +132,7 @@ class TextInputView extends StatelessWidget {
     this.maxLength,
     this.inputFormatters,
     this.onChanged,
+    this.useInverse = false,
   });
 
   /// Geometry
@@ -161,8 +163,23 @@ class TextInputView extends StatelessWidget {
   /// Callbacks
   final ValueChanged<String>? onChanged;
 
+  /// 是否使用反色调(仅针对默认主题)
+  final bool useInverse;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeData = ref.watch(appThemeProvider);
+    final isDefaultTheme = themeData.code == null;
+    Color containerColor;
+    if (isDefaultTheme) {
+      containerColor = switch (useInverse) {
+        true => themeData.colorSchemeExtensions.inverseSurfaceContainer,
+        _ => themeData.colorScheme.surfaceContainer,
+      };
+    } else {
+      containerColor = themeData.colorScheme.surfaceContainer;
+    }
+
     final textStyle = const TextStyle(fontSize: 14, height: 1.2);
     final greyTextStyle = textStyle.copyWith(color: AppColors.grey8F);
 
@@ -175,7 +192,6 @@ class TextInputView extends StatelessWidget {
     Widget child = Container(
       constraints: BoxConstraints(minHeight: minHeight),
       decoration: BoxDecoration(
-        color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),
         border: errorText != null ? Border.all(color: Colors.red) : null,
       ),
@@ -231,7 +247,7 @@ class TextInputView extends StatelessWidget {
               ],
             ),
           ),
-        child,
+        Card(elevation: 0, color: containerColor, child: child),
         if (!ignoreError)
           ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 20),
@@ -259,23 +275,26 @@ class TextInputView extends StatelessWidget {
 /// ||[initialValue]                  ||
 /// |+--------------------------------+|
 /// +----------------------------------+
-class SelectorView extends StatelessWidget {
+class SelectorView extends ConsumerWidget {
   const SelectorView({
     super.key,
     this.margin = const EdgeInsets.symmetric(horizontal: 15),
     this.title,
+    this.titleWidget,
     required this.placeholder,
     this.value,
     this.leading,
     this.subtitle,
     this.onTap,
-  });
+    this.useInverse = false,
+  }): assert(!(title != null && titleWidget != null));
 
   /// Geometry
   final EdgeInsetsGeometry? margin;
 
   /// Strings
   final String? title;
+  final Widget? titleWidget;
   final String placeholder;
   final String? value;
 
@@ -286,8 +305,23 @@ class SelectorView extends StatelessWidget {
   /// Callbacks
   final VoidCallback? onTap;
 
+  /// 是否使用反色调(仅针对默认主题)
+  final bool useInverse;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeData = ref.watch(appThemeProvider);
+    final isDefaultTheme = themeData.code == null;
+    Color containerColor;
+    if (isDefaultTheme) {
+      containerColor = switch (useInverse) {
+        true => themeData.colorSchemeExtensions.inverseSurfaceContainer,
+        _ => themeData.colorScheme.surfaceContainer,
+      };
+    } else {
+      containerColor = themeData.colorScheme.surfaceContainer;
+    }
+
     var textStyle = Theme.of(context).textTheme.bodyMedium;
     var greyTextStyle = textStyle;
     if (value == null || value!.isEmpty) {
@@ -308,7 +342,6 @@ class SelectorView extends StatelessWidget {
     Widget child = Container(
       constraints: BoxConstraints(minHeight: minHeight),
       decoration: BoxDecoration(
-        color: AppColors.greyF5,
         borderRadius: BorderRadius.circular(6),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -324,10 +357,14 @@ class SelectorView extends StatelessWidget {
       ),
     );
     if (onTap != null) {
-      child = CupertinoButton(
-        padding: EdgeInsets.zero,
-        onPressed: onTap,
-        child: child,
+      child = Card(
+        elevation: 0,
+        color: containerColor,
+        child: CupertinoButton(
+          padding: EdgeInsets.zero,
+          onPressed: onTap,
+          child: child,
+        ),
       );
     }
 
@@ -346,6 +383,7 @@ class SelectorView extends StatelessWidget {
               ],
             ),
           ),
+        ?titleWidget,
         child,
       ],
     );

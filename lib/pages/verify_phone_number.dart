@@ -21,6 +21,7 @@ import '../widgets/text.dart';
 import 'pin_code_verify.dart';
 import 'set_pin_code.dart';
 import 'verification_code.dart';
+import '/widgets/scaffolds.dart';
 
 enum VerifyPhoneNumberReason {
   changePhoneNumberVerifyOldPhoneNumber,
@@ -89,8 +90,8 @@ class VerifyPhoneNumberPage extends ConsumerWidget {
     final me = ref.watch(meProvider).value;
     final countryCode = ref.watch(reason.countryCodeProvider);
     final phoneNumber = ref.watch(reason.phoneNumberProvider);
-    return Scaffold(
-      appBar: AppBar(title: Text(reason.title)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(reason.title)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,

@@ -242,6 +242,7 @@ class _AccountInputState extends ConsumerState<_AccountInput>
       _ => 24,
     };
     return TextInputView(
+      useInverse: true,
       focusNode: focusNode,
       controller: controller,
       title: widget.title,
@@ -475,6 +476,7 @@ class _AmountInputState extends ConsumerState<_AmountInput> with TransferMixin {
     inputFormatter ??= digitsLimitedDecimalTextInputFormatter(13, 0);
 
     return TextInputView(
+      useInverse: true,
       controller: inputController,
       title: t.transfer.amount,
       placeholder: placeholder,
@@ -521,6 +523,7 @@ class _RemarkInput extends ConsumerWidget with TransferMixin {
       error = ref.watch(remarkWarningProvider);
     }
     return TextInputView(
+      useInverse: true,
       title: t.transfer.remark,
       placeholder: isRequired ? t.transfer.pRequiredRemark : t.transfer.pRemark,
       maxLength: isRequired ? 255 : 50,

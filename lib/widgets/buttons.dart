@@ -12,6 +12,7 @@ import '../utils/colors.dart';
 import '../utils/overlays.dart';
 import 'images.dart';
 import 'text.dart';
+import '/modules/theme/providers.dart';
 
 class ActionButton extends StatelessWidget {
   final EdgeInsets? margin;
@@ -234,7 +235,7 @@ class CopyToClipboardButton extends ConsumerWidget {
 
 enum ButtonState { enabled, disabled, loading }
 
-class StateButton extends StatelessWidget {
+class StateButton extends ConsumerWidget {
   const StateButton({
     super.key,
     this.height = 44,
@@ -250,12 +251,13 @@ class StateButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final primaryColor = ref.read(appThemeProvider).colorScheme.primary;
     final textStyle = Theme.of(
       context,
     ).textTheme.bodyLarge?.copyWith(color: Colors.white);
     final backgroundColor = switch (state) {
-      ButtonState.enabled => AppColors.primary,
+      ButtonState.enabled => primaryColor,
       _ => AppColors.greyC5,
     };
 

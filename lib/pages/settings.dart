@@ -14,6 +14,7 @@ import '../widgets/buttons.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/tiles.dart';
 import '../widgets/user.dart';
+import '/widgets/scaffolds.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -24,8 +25,8 @@ class SettingsPage extends ConsumerWidget {
     final appUpdateInfo = ref.watch(appUpdateProvider).value;
     final canUpdate =
         appUpdateInfo != null && appUpdateInfo.type != AppUpdateType.no;
-    return Scaffold(
-      appBar: AppBar(title: Text(t.me.settings)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.me.settings)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,

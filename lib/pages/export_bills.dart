@@ -19,6 +19,7 @@ import '../widgets/alert.dart';
 import '../widgets/buttons.dart';
 import '../widgets/filters.dart';
 import '../widgets/order_status_card.dart';
+import '/widgets/scaffolds.dart';
 
 class ExportBillsPage extends ConsumerStatefulWidget {
   const ExportBillsPage({super.key});
@@ -66,11 +67,11 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
 
     return GestureDetector(
       onTap: FocusManager.instance.primaryFocus?.unfocus,
-      child: Scaffold(
-        extendBody: false,
+      child: AppScaffold(
+        extendBody: true,
         resizeToAvoidBottomInset: false,
         // padding: const .only(left: 15, right: 15, bottom: 24),
-        appBar: AppBar(
+        appBar: ScaffoldAppBar(
           title: Text(t.exportBills.export),
           // automaticallyImplyLeading: false,
           // decoratedForLeading: false,
@@ -256,6 +257,7 @@ class _ExportBillsPageState extends ConsumerState<ExportBillsPage> {
                                         });
                         
                                         return DateRangeFilter.placeholder(
+                                          primaryColor: AppColors.primary,
                                           DateRangeClan.exportBills,
                                           duration: const Duration(days: 365),
                                           maximumDate: .now().endOfDay,

@@ -9,6 +9,7 @@ import '../providers/me.dart';
 import '../utils/overlays.dart';
 import '../widgets/inputs.dart';
 import '../widgets/wrappers.dart';
+import '/widgets/scaffolds.dart';
 
 class ChangeNicknamePage extends ConsumerWidget {
   const ChangeNicknamePage({super.key});
@@ -18,8 +19,8 @@ class ChangeNicknamePage extends ConsumerWidget {
     final me = ref.watch(meProvider).value;
     final nicknameProvider = textInputProvider(TextInputClan.changeNickname);
     final nickname = ref.watch(nicknameProvider);
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: ScaffoldAppBar(
         leadingWidth: 100,
         leading: Row(
           children: [

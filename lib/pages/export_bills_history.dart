@@ -10,6 +10,7 @@ import '../models/paginations.dart';
 import '../providers/apis.dart';
 import '../utils/colors.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 class ExportBillsHistoryPage extends ConsumerStatefulWidget {
   const ExportBillsHistoryPage({super.key});
@@ -51,8 +52,8 @@ class _ExportBillsHistoryState extends ConsumerState<ExportBillsHistoryPage> {
       child: Divider(color: AppColors.greyEE, height: .5),
     );
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: ScaffoldAppBar(
         title: Text(t.exportBills.exportRecord),
         actions: [],
       ),

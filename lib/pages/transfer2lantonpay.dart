@@ -12,6 +12,7 @@ import '../providers/transfer.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
+import '/widgets/scaffolds.dart';
 
 class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
   const Transfer2LantonPayPage({
@@ -55,12 +56,11 @@ class Transfer2LantonPayPage extends StatelessWidget with TransferMixin {
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
+    return AppScaffold(
+      useInverse: true,
+      appBar: ScaffoldAppBar(
         title: Text(t.transfer.self),
       ),
-      backgroundColor: Colors.white,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {

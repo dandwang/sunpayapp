@@ -389,6 +389,7 @@
     "goHome": "返回首页",
     "goSettings": "去设置",
     "goToPay": "去支付",
+    "more": "更多",
     "next": "下一步",
     "notBound": "未绑定",
     "ok": "确定",
@@ -674,7 +675,7 @@
     "pFirstName": "请输入名字",
     "pLastName": "请输入姓氏",
     "passport": "护照",
-    "passportHints": "*非柬埔寨国家人员，请选择护照进行认证",
+    "passportHints": "*非柬埔寨用户仅支持护照认证",
     "reauth": "重新认证",
     "requestAfterKyc": "认证通过后重新发起请求",
     "safeTitle": "KYC安全认证",
@@ -710,7 +711,7 @@
     "payment": "生活缴费",
     "self": "生活",
     "service": "外卖",
-    "title": "本地生活",
+    "title": "本地服务",
     "water": "水费缴纳",
     "wownow": "大象"
   },
@@ -891,6 +892,11 @@
     "savedToAlbum": "已保存至相册",
     "selectFromAlbum": "从相册选择",
     "takePhoto": "拍照"
+  },
+  "themes": {
+    "confirm": "确认更换",
+    "default": "系统皮肤",
+    "self": "皮肤中心"
   },
   "thunes": {
     "account": "账号",

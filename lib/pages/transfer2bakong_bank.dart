@@ -19,6 +19,7 @@ import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/sheets.dart';
 import '../widgets/views.dart';
+import '/widgets/scaffolds.dart';
 
 class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
   const Transfer2BakongBankPage({super.key});
@@ -35,13 +36,13 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
           ),
           const SizedBox(height: 10),
           _SelectBank(),
-          const SizedBox(height: 20),
+          const SizedBox(height: 10),
           buildAccount(
             title: t.transfer.bankAccount,
             showAccountName: true,
             mode: TransferMode.bakongBank,
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 10),
           buildAmount(mode: TransferMode.bakongBank),
           buildRemark(isRequired: true),
           // buildFavorite(),
@@ -58,12 +59,11 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
+    return AppScaffold(
+      useInverse: true,
+      appBar: ScaffoldAppBar(
         title: Text(t.transfer.self),
       ),
-      backgroundColor: Colors.white,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
@@ -92,6 +92,7 @@ class _SelectBank extends ConsumerWidget {
     ref.listen(getBakongBanksProvider, (_, _) {});
     final bank = ref.watch(transferSelectedBankProvider);
     return SelectorView(
+      useInverse: true,
       title: t.transfer.bankName,
       placeholder: t.transfer.pBankName,
       value: bank?.name,

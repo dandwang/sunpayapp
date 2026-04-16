@@ -7,8 +7,9 @@ class BoxWrapper extends StatelessWidget {
   final double? height;
   final EdgeInsets? margin;
   final EdgeInsets? padding;
+  /// default [Card.color]
   final Color? backgroundColor;
-  final Color borderColor;
+  final Color? borderColor;
   final double? borderRadius;
   final double borderWidth;
   final Widget child;
@@ -20,8 +21,8 @@ class BoxWrapper extends StatelessWidget {
     this.height,
     this.margin,
     this.padding,
-    this.backgroundColor = Colors.white,
-    this.borderColor = Colors.white,
+    this.backgroundColor,
+    this.borderColor,
     this.borderRadius = 6,
     this.borderWidth = 0.5,
     required this.child,
@@ -33,19 +34,18 @@ class BoxWrapper extends StatelessWidget {
     final scaledFontSize = MediaQuery.of(context).textScaler.scale(defaultFontSize);
     final delta = scaledFontSize - defaultFontSize;
     final verticalPadding = (delta / 2).clamp(0.0, double.infinity);
-    final content = Container(
-      width: width,
-      height: height,
+    final content = Card(
+      elevation: 0,
+      color: backgroundColor,
       margin: margin,
-      padding: padding ?? EdgeInsets.symmetric(vertical: verticalPadding),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        border: Border.all(color: borderColor, width: borderWidth),
-        borderRadius: borderRadius != null
-            ? BorderRadius.circular(borderRadius!)
-            : null,
+      shape: RoundedRectangleBorder(
+        side: borderColor == null ? .none : BorderSide(color: borderColor!),
+        borderRadius: BorderRadius.circular(borderRadius ?? 0),
       ),
-      child: child,
+      child: Padding(
+        padding: padding ?? EdgeInsets.symmetric(vertical: verticalPadding),
+        child: child,
+      ),
     );
     return label != null
         ? Stack(

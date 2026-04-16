@@ -16,6 +16,7 @@ const _readAppVersionsKey = 'readAppVersions';
 const _currentEnvKey = 'currentEnv';
 const _talkerEnabledKey = 'talkerEnabled';
 const _lastConnectedApiBaseUrlKey = 'lastConnectedApiBaseUrl';
+const _themeKey = 'themeKey';
 
 @riverpod
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
@@ -113,4 +114,10 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
       _stringValue(_lastConnectedApiBaseUrlKey);
   Future<void> setLastConnectedApiBaseUrl(String? value) =>
       _setStringValue(_lastConnectedApiBaseUrlKey, value);
+
+  /// 主题
+  String? get theme => getString(_themeKey);
+  Future<void> saveTheme(String? value) async {
+    _setStringValue(_themeKey, value);
+  }
 }

@@ -9,6 +9,7 @@ import '../utils/colors.dart';
 import '../utils/routes.dart';
 import '../utils/overlays.dart';
 import '../utils/dialogs.dart';
+import '/widgets/scaffolds.dart';
 
 /// 缴费
 ///
@@ -19,8 +20,8 @@ class CostOfLivingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: ScaffoldAppBar(
         title: Text(t.costOfLiving.self),
         automaticallyImplyLeading: automaticallyImplyLeading,
       ),

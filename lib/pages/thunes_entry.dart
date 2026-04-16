@@ -26,7 +26,7 @@ import '../utils/routes.dart';
 import '../utils/sheets.dart';
 import '../utils/validators.dart';
 import '../widgets/buttons.dart';
-import '../widgets/scaffold.dart';
+import '../widgets/scaffolds.dart';
 import '../widgets/sheets.dart';
 import '../widgets/wrappers.dart';
 import 'country_picker.dart';
@@ -99,7 +99,7 @@ class _ThunesEntryPageState extends ConsumerState<ThunesEntryPage> {
     final withdrawWayId = ref.watch(thunesSelectedWithdrawWayIdProvider);
     return Form(
       key: _formKey,
-      child: AppScaffold(
+      child: ThunesAppScaffold(
         appBar: AppBar(
           title: Text(
             t.thunes.self,
@@ -527,8 +527,8 @@ class _BeneficiaryHeader extends ConsumerWidget {
                 Image.asset('assets/contacts.png'),
                 Text(
                   t.thunes.contacts,
-                  style: const TextStyle(
-                    color: AppColors.green,
+                  style: TextStyle(
+                    color: AppColors.primary,
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -577,10 +577,10 @@ class _SaveToContacts extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               saveToContacts
-                  ? const Icon(
+                  ? Icon(
                       size: 18,
                       Icons.check_circle,
-                      color: AppColors.green,
+                      color: AppColors.primary,
                     )
                   : const Icon(
                       size: 18,
@@ -590,8 +590,8 @@ class _SaveToContacts extends ConsumerWidget {
               const SizedBox(width: 4),
               Text(
                 t.thunes.saveAsContacts,
-                style: const TextStyle(
-                  color: AppColors.green,
+                style: TextStyle(
+                  color: AppColors.primary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -1084,6 +1084,7 @@ class _Box extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       borderRadius: 12,
       borderColor: AppColors.grey77,
+      backgroundColor: Colors.white,
       child: child,
     );
   }

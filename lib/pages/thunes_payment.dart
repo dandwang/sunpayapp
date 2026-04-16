@@ -16,7 +16,7 @@ import '../providers/pay_crypto.dart';
 import '../providers/thunes.dart';
 import '../utils/colors.dart';
 import '../utils/overlays.dart';
-import '../widgets/scaffold.dart';
+import '../widgets/scaffolds.dart';
 import '../widgets/tiles.dart';
 import '../widgets/wrappers.dart';
 import 'payment_process.dart';
@@ -42,7 +42,7 @@ class ThunesPaymentPage extends ConsumerWidget {
     final scale = textScaler.scale(paymentTextStyle_.fontSize!) / paymentTextStyle_.fontSize!;
     final paymentIconSize = 59.0 * sqrt(scale);
 
-    return AppScaffold(
+    return ThunesAppScaffold(
       appBar: AppBar(
         title: Text(
           t.thunes.detail,
