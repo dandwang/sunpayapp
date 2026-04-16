@@ -916,17 +916,15 @@ Future<AppUpdate?> apiGetAppUpdate(Ref ref) async {
   return AppUpdate.fromJson(list[0]);
 }
 
-enum H5UrlType { WOWNOW, EZSPA, NEOLINKS }
-
 /// 获取h5链接
 ///
-/// type: [H5UrlType] 链接类型
+/// merchantId: H5接入的商户id (WOWNOW, NEOLINKS...)
 @riverpod
-Future<String> apiGetH5Url(Ref ref, H5UrlType type) async {
+Future<String> apiGetH5Url(Ref ref, String merchantId) async {
   final dio = ref.read(dioProvider);
   final response = await dio.post(
     '/user/auth/getH5Url',
-    data: {'type': type.name},
+    data: {'type': merchantId},
   );
   return response.apiData;
 }

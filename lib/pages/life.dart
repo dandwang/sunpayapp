@@ -296,41 +296,21 @@ class _ServiceButton extends ConsumerWidget {
     final labelString = _label(context, index);
     return InkWell(
       onTap: () async {
-        switch (index) {
-          case 0: // WOWNOW
-            try {
-              showLoading();
-              await enableLocationService();
-              final url = await ref.read(
-                apiGetH5UrlProvider(H5UrlType.WOWNOW).future,
-              );
-              if (!context.mounted) return;
-              context.pushNamed(
-                AppRoute.embeddedWeb.name,
-                queryParameters: {AppRouteQueryParameter.url.name: url},
-              );
-            } catch (e) {
-              showErrorToast(e);
-            } finally {
-              hideLoading();
-            }
-          case 1: // eSIM
-            try {
-              showLoading();
-              final url = await ref.read(
-                apiGetH5UrlProvider(H5UrlType.NEOLINKS).future,
-              );
-              if (!context.mounted) return;
-              context.pushNamed(
-                AppRoute.embeddedWeb.name,
-                queryParameters: {AppRouteQueryParameter.url.name: url},
-              );
-            } catch (e) {
-              showErrorToast(e);
-            } finally {
-              hideLoading();
-            }
-          default:
+        try {
+          showLoading();
+          await enableLocationService();
+          final url = await ref.read(
+            apiGetH5UrlProvider(_h5MerchantId(index)).future,
+          );
+          if (!context.mounted) return;
+          context.pushNamed(
+            AppRoute.embeddedWeb.name,
+            queryParameters: {AppRouteQueryParameter.url.name: url},
+          );
+        } catch (e) {
+          showErrorToast(e);
+        } finally {
+          hideLoading();
         }
       },
       child: Container(
@@ -346,6 +326,12 @@ class _ServiceButton extends ConsumerWidget {
       ),
     );
   }
+
+  String _h5MerchantId(int index) => switch (index) {
+    0 => 'WOWNOW',
+    1 => 'NEOLINKS',
+    _ => throw 'Invalid Index',
+  };
 
   String _icon(int index) => switch (index) {
     0 => 'assets/life_service_wownow.png',
