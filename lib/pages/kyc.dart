@@ -213,8 +213,6 @@ class _KysStatus extends ConsumerWidget {
   }
 
   void onTap(BuildContext context, KycData data) {
-    context.pushNamed(AppRoute.kycAuth.name);
-    return;
     switch (data.status) {
       case KycStatus.audit:
         _showKycAuthStatus(

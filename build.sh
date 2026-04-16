@@ -47,7 +47,7 @@ case $TYPE in
     apk)
         echo "\n📱 执行 Android apk 构建流程"
         BUILD_DIR="build/app/outputs/apk/release"
-        flutter build apk --split-per-abi --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV --dart-define=STORE=$STORE
+        flutter build apk --obfuscate --split-debug-info=build/symbol --dart-define=ENV=$ENV --dart-define=STORE=$STORE
         mv $BUILD_DIR/app-release.apk $BUILD_DIR/$APP_NAME-$ENV-$DATE.apk
         ;;
     aab)
