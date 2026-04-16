@@ -22,6 +22,8 @@ import '../widgets/user.dart';
 import '../widgets/wrappers.dart';
 import 'kyc.dart';
 import 'pin_code_verify.dart';
+import '/modules/theme/providers.dart';
+import '/widgets/scaffolds.dart';
 
 class MePage extends ConsumerWidget {
   const MePage({super.key});
@@ -33,8 +35,8 @@ class MePage extends ConsumerWidget {
     final bakongLinkAccountInfo = ref.watch(apiBakongLinkAccountInfoProvider);
     final hasBadge = appUpdateInfo != null && appUpdateInfo.unread;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(t.me.self)),
+    return AppScaffold(
+      appBar: ScaffoldAppBar(title: Text(t.me.self)),
       body: SafeArea(
         child: ListView(
           shrinkWrap: true,
@@ -46,7 +48,13 @@ class MePage extends ConsumerWidget {
                 child: Row(
                   spacing: 10,
                   children: [
-                    OvalAvatar(avatar: me?.avatar, width: 60, height: 60),
+                    Stack(
+                      alignment: Alignment.bottomCenter,
+                      children: [
+                        OvalAvatar(avatar: me?.avatar, width: 60, height: 60),
+                        _VipLogo()
+                      ],
+                    ),
                     Expanded(
                       child: Text(
                         me?.nickname ?? '',
@@ -303,4 +311,43 @@ class MePage extends ConsumerWidget {
 
   Widget get _divider =>
       const AppDivider(margin: EdgeInsets.symmetric(horizontal: 16));
+}
+
+class _VipLogo extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(meProvider);
+    if (me.value == null) {
+      return const SizedBox();
+    }
+    final primaryColor = ref.watch(appThemeProvider).colorScheme.primary;
+    return Container(
+      height: 20,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        gradient: LinearGradient(
+          colors: [
+            Color.lerp(primaryColor, Colors.white, .5)!,
+            Color.lerp(primaryColor, Colors.white, .1)!,
+          ],
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        spacing: 3,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SvgPicture.asset('assets/diamond_white.svg'),
+          Text(
+            'Lv ${me.value?.kycLevel}',
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: .bold,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

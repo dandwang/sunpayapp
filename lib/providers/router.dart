@@ -384,7 +384,9 @@ class _BottomAppBar extends ConsumerWidget {
         ? barItems[2].activeIcon
         : barItems[2].icon;
     if (hasBadge) {
-      meButton = Badge(backgroundColor: AppColors.red, child: meButton);
+      meButton = Center(
+        child: Badge(backgroundColor: AppColors.red, child: meButton,),
+      );
     }
     meButton = GestureDetector(child: meButton, onTap: () => onTap(ref, 2));
 

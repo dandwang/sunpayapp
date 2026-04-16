@@ -205,7 +205,10 @@ class _KeyButton2 extends StatelessWidget {
     return _TapFeedback(
       builder: (tapDown) {
         final child = switch (isBackspace) {
-          true => Icon(tapDown ? Icons.backspace : Icons.backspace_outlined),
+          true => Icon(
+            tapDown ? Icons.backspace : Icons.backspace_outlined,
+            color: Colors.black,
+          ),
           _ => switch (label) {
             null => null,
             _ => Text(label!, style: TextStyle(fontSize: 25, height: fontHeight)),
@@ -250,7 +253,8 @@ class _BackspaceButton extends StatelessWidget {
           height: size.height,
           child: Center(
             child: Icon(
-              tapDown ? Icons.backspace : Icons.backspace_outlined
+              tapDown ? Icons.backspace : Icons.backspace_outlined,
+              color: Colors.black,
             ),
           ),
         );

@@ -502,7 +502,7 @@ class _CardTypeSelector extends ConsumerWidget {
             children: [
               TextSpan(
                 text: ' ${t.kyc.passportHints}',
-                style: TextStyle(color: AppColors.primary, fontSize: 12),
+                style: const TextStyle(color: AppColors.orange28, fontSize: 12),
               ),
             ],
           ),
@@ -1137,7 +1137,7 @@ class _CardTypePickerView extends StatelessWidget {
           title: Text(t.kyc.passport),
           subtitle: Text(
             t.kyc.passportHints,
-            style: TextStyle(color: AppColors.primary),
+            style: const TextStyle(color: AppColors.orange28),
           ),
           onTap: () {
             Navigator.of(context).pop(KycCardType.passport);

@@ -25,6 +25,7 @@ import '../models/order.dart';
 import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
 import '../models/batch_transfer.dart';
+import '/widgets/scaffolds.dart';
 
 class PaymentResultPage extends StatelessWidget {
   const PaymentResultPage({super.key, required this.data});
@@ -33,12 +34,10 @@ class PaymentResultPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isEmbeddedWebResult = data is EmbeddedWebPaymentResult;
-    final scaffold = Scaffold(
-      appBar: AppBar(
+    final scaffold = AppScaffold(
+      appBar: ScaffoldAppBar(
         automaticallyImplyLeading: !isEmbeddedWebResult,
-        backgroundColor: AppColors.greyF8,
       ),
-      backgroundColor: AppColors.greyF8,
       body: SafeArea(
         child: Column(
           children: [

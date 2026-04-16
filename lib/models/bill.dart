@@ -266,7 +266,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
             TextSpan(
               text: '-$outAmount',
               style: makeTextStyle(
-                color: AppColors.primary,
+                color: AppColors.red,
                 fontSize: 16,
                 weight: AppFontWeight.semiBold,
               ),
