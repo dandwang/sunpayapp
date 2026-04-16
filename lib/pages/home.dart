@@ -243,7 +243,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                         size: AppFontSize.medium,
                         weight: AppFontWeight.semiBold,
                       ),
-                      CopyToClipboardButton(me?.account ?? ''),
+                      CopyToClipboardButton(me?.account ?? '', color: titleColor,),
                     ],
                   ),
                 ],

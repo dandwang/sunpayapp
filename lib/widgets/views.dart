@@ -280,19 +280,21 @@ class SelectorView extends ConsumerWidget {
     super.key,
     this.margin = const EdgeInsets.symmetric(horizontal: 15),
     this.title,
+    this.titleWidget,
     required this.placeholder,
     this.value,
     this.leading,
     this.subtitle,
     this.onTap,
     this.useInverse = false,
-  });
+  }): assert(!(title != null && titleWidget != null));
 
   /// Geometry
   final EdgeInsetsGeometry? margin;
 
   /// Strings
   final String? title;
+  final Widget? titleWidget;
   final String placeholder;
   final String? value;
 
@@ -381,6 +383,7 @@ class SelectorView extends ConsumerWidget {
               ],
             ),
           ),
+        ?titleWidget,
         child,
       ],
     );

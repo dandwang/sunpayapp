@@ -366,6 +366,7 @@ sealed class AppThemeItem with _$AppThemeItem {
     linkUrl: '',
     version: '1.0.0',
   );
+  bool get isSystem => id == null && name == '系统皮肤';
 }
 
 Color _color(dynamic json, String key, {Color defaultColor = Colors.white}) {

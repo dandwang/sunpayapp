@@ -130,6 +130,7 @@ class _ScanToPayPageState extends ConsumerState<ScanToPayPage> with _Providers {
     return AppScaffold(
       appBar: ScaffoldAppBar(title: Image.asset('assets/scan2pay_title.png')),
       body: SafeArea(child: contentView),
+      resizeToAvoidBottomInset: false,
       bottomNavigationBar: Padding(
         padding: EdgeInsets.only(bottom: bottomPadding),
         child: submitButton,

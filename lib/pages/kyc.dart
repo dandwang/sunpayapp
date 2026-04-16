@@ -213,6 +213,8 @@ class _KysStatus extends ConsumerWidget {
   }
 
   void onTap(BuildContext context, KycData data) {
+    context.pushNamed(AppRoute.kycAuth.name);
+    return;
     switch (data.status) {
       case KycStatus.audit:
         _showKycAuthStatus(
@@ -493,7 +495,22 @@ class _CardTypeSelector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cardType = ref.watch(kycCardProvider(initValue));
     return SelectorView(
-      title: t.kyc.cardType,
+      // title: t.kyc.cardType,
+      titleWidget: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 25),
+        child: Text.rich(
+          TextSpan(
+            text: t.kyc.cardType,
+            children: [
+              TextSpan(
+                text: ' ${t.kyc.passportHints}',
+                style: TextStyle(color: AppColors.primary, fontSize: 12),
+              ),
+            ],
+          ),
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+      ),
       placeholder: t.kyc.pCardType,
       value: cardType?.label,
       onTap: () => onSelect(ref),
@@ -530,25 +547,20 @@ class _NextStep extends ConsumerWidget {
 
   bool canNext(WidgetRef ref, KycData? kycData) {
     final lastName = ref.read(kycLastNameProvider(kycData?.lastName)).text;
-    final firstName = ref.read(kycLastNameProvider(kycData?.firstName)).text;
+    final firstName = ref.read(kycFirstNameProvider(kycData?.firstName)).text;
     final cardNumber = ref.read(kycCardNumberProvider(kycData?.cardNumber)).text;
-    debugPrint('$cardNumber');
     bool canNext = true;
-    if (lastName.isEmpty) {
-      try {
-        checkPersonName(lastName);
-      } catch (e) {
-        canNext = false;
-        ref.read(kycLastNameErrorProvider.notifier).set('$e');
-      }
+    try {
+      checkPersonName(lastName);
+    } catch (e) {
+      canNext = false;
+      ref.read(kycLastNameErrorProvider.notifier).set('$e');
     }
-    if (firstName.isEmpty) {
-      try {
-        checkPersonName(firstName);
-      } catch (e) {
-        canNext = false;
-        ref.read(kycFirstNameErrorProvider.notifier).set('$e');
-      }
+    try {
+      checkPersonName(firstName);
+    } catch (e) {
+      canNext = false;
+      ref.read(kycFirstNameErrorProvider.notifier).set('$e');
     }
     if (cardNumber.isEmpty) {
       canNext = false;
@@ -718,6 +730,7 @@ class KycCardImagesPage extends ConsumerWidget {
           children: [
             const SizedBox(height: 20,),
             Expanded(child: contentView),
+            const SizedBox(height: 20,),
             _SubmitButton(),
             const SizedBox(height: 34),
           ],

@@ -30,8 +30,12 @@ const _styleDown = TextStyle(
   fontSize: 16,
   fontWeight: FontWeight.w500,
 );
-const _boxShadow = [
-  BoxShadow(color: _hintTextColor, blurRadius: 4, offset: Offset(0, 4)),
+final _boxShadow = [
+  BoxShadow(
+    color: Colors.black.withValues(alpha: 0.08),
+    blurRadius: 4,
+    offset: const Offset(0, 4),
+  ),
 ];
 
 class ThunesInputAmountPage extends ConsumerStatefulWidget {
@@ -159,8 +163,8 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                               : balance != null
                               ? '$balance $thunesFiatCurrencyCode'
                               : '-- $thunesFiatCurrencyCode',
-                          style: const TextStyle(
-                            color: Color(0xFF8DC666),
+                          style: TextStyle(
+                            color: AppColors.primary,
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
@@ -192,9 +196,9 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                     Expanded(
                       child: Container(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.horizontal(
+                          borderRadius: const BorderRadius.horizontal(
                             left: Radius.circular(16),
                           ),
                           boxShadow: _boxShadow,
@@ -219,9 +223,9 @@ class _ThunesInputAmountPageState extends ConsumerState<ThunesInputAmountPage> {
                     Expanded(
                       child: Container(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.horizontal(
+                          borderRadius: const BorderRadius.horizontal(
                             right: Radius.circular(16),
                           ),
                           boxShadow: _boxShadow,

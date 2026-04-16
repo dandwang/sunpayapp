@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lanton/providers/dio.dart';
 
 import '/providers/values.dart';
 import '/widgets/buttons.dart';
@@ -97,8 +98,16 @@ class _ThemeListView extends ConsumerWidget {
     return ListView.separated(
       itemCount: items.length,
       itemBuilder: (_, index) {
+        String name;
+        if (index == 0) {
+          name = t.themes.kDefault;
+        } else {
+          final obj = json.decode(items[index].name);
+          final language = ref.read(dioProvider).options.headers['lang'];
+          name = obj[language] ?? items[index].name;
+        }
         return _ThemeTile(
-          name: items[index].name,
+          name: name,
           assetName: items[index].icon ?? 'assets/theme_classic.png',
           selected: selectedIndex == index,
           onTap: () {

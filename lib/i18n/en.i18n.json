@@ -675,7 +675,7 @@
     "pFirstName": "Please enter your first name",
     "pLastName": "Please enter your surname",
     "passport": "Passport",
-    "passportHints": "*For non-Cambodian citizens, please select your passport for verification",
+    "passportHints": "*Non-Cambodians: passport only",
     "reauth": "Reverify",
     "requestAfterKyc": "Resubmit after KYC approval",
     "safeTitle": "KYC Verification",
@@ -894,8 +894,9 @@
     "takePhoto": "Take Photo"
   },
   "themes": {
-    "confirm": "",
-    "self": ""
+    "confirm": "Ok",
+    "default": "System Theme",
+    "self": "Theme Center"
   },
   "thunes": {
     "account": "Account",
