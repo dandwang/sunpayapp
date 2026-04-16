@@ -83,7 +83,10 @@ FormFieldValidator<String> thunesPersonNameValidator = (input) {
 FormFieldValidator<String> thunesAddressValidator = (input) {
   final error = notEmptyValidator(input);
   if (error != null) return error;
-  if (regexChineseWord.hasMatch(input!)) {
+  if (input!.startsWith(' ')) {
+    return t.error.input.firstCharCanNotBeSpace;
+  }
+  if (regexChineseWord.hasMatch(input)) {
     return t.error.input.canNotContainChinese;
   }
   if (!regexAscii.hasMatch(input)) {

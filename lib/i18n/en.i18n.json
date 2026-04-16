@@ -518,6 +518,7 @@
       "canNotContainChinese": "Cannot contain Chinese characters",
       "canNotContainSpecial": "Cannot contain special characters",
       "completeFilling": "Please complete the information",
+      "firstCharCanNotBeSpace": "First character cannot be a space",
       "invalidAmount": "Invalid amount",
       "invalidCreditCardNumber": "Invalid bank card number",
       "invalidEmail": "Invalid Email",

@@ -518,6 +518,7 @@
       "canNotContainChinese": "不能包含中文字符",
       "canNotContainSpecial": "不能包含特殊字符",
       "completeFilling": "请完善信息",
+      "firstCharCanNotBeSpace": "第一个字符不能是空格",
       "invalidAmount": "金额不合法",
       "invalidCreditCardNumber": "银行卡号不合法",
       "invalidEmail": "无效的邮箱地址",

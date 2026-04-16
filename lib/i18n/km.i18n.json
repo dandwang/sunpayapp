@@ -518,6 +518,7 @@
       "canNotContainChinese": "មិនអាចមានតួអក្សរចិនបានទេ",
       "canNotContainSpecial": "មិនអាចមានតួអក្សរពិសេសបានទេ",
       "completeFilling": "សូមបំពេញព័ត៌មានអោយបានពេញលេញ",
+      "firstCharCanNotBeSpace": "បំពេញព័ត៌មានអោយបានពេញលេញបានទេរូប់",
       "invalidAmount": "ចំនួនទឹកប្រាក់មិនត្រឹមត្រូវ",
       "invalidCreditCardNumber": "លេខកាតធនាគារមិនត្រឹមត្រូវ",
       "invalidEmail": "Địa chỉ email không hợp lệ",
