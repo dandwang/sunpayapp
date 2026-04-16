@@ -354,6 +354,7 @@ sealed class AppThemeItem with _$AppThemeItem {
     required String name,
     required String scopes,
     required String linkUrl,
+    @JsonKey(name: 'defaultTheme', defaultValue: false) required bool isDefault,
     @JsonKey(name: 'publishVer') required String version
   }) = _AppThemeItem;
 
@@ -365,6 +366,7 @@ sealed class AppThemeItem with _$AppThemeItem {
     scopes: '0',
     linkUrl: '',
     version: '1.0.0',
+    isDefault: false
   );
   bool get isSystem => id == null && name == '系统皮肤';
 }

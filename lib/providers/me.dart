@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:collection/collection.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -8,8 +10,14 @@ import 'access_token.dart';
 import 'apis.dart';
 import 'locale.dart';
 import 'router.dart';
+import './shared_preferences.dart';
+import '/modules/theme/models.dart';
+import '/modules/theme/utils.dart';
 
 part 'me.g.dart';
+
+bool _downloadedTheme = false;
+bool _downloading = false;
 
 @riverpod
 class Me extends _$Me {
@@ -28,6 +36,7 @@ class Me extends _$Me {
       pendingDeepLink = null;
     }
     await _doWithMe(me);
+    _downloadNextTheme(me);
     return me;
   }
 
@@ -49,5 +58,48 @@ class Me extends _$Me {
         languageRegionCode: LocaleSettings.currentLocale.languageRegionCode,
       ),
     );
+  }
+
+  /// 后台下载当前VIP等级的皮肤
+  Future<void> _downloadNextTheme(User me) async {
+    if (ref.read(sharedPrefsProvider).selectedTheme) return;
+    if (_downloadedTheme) return;
+    if (_downloading) return;
+    try {
+      final defaultTheme = await _getDefaultTheme();
+      if (defaultTheme == null) {
+        return;
+      }
+      _downloadedTheme = await ThemeHelper.shared.exists(defaultTheme.name);
+      if (!_downloadedTheme) {
+        _downloading = true;
+        await ThemeHelper.shared.download(
+          url: defaultTheme.linkUrl,
+          code: defaultTheme.code!,
+        );
+        _downloading = false;
+        _downloadedTheme = true;
+        final themeJson = json.encode(defaultTheme.toJson());
+        ref.read(sharedPrefsProvider).saveNextTheme(themeJson);
+      }
+    } catch (_) {
+      // ignore error
+      _downloading = false;
+    }
+  }
+
+  Future<AppThemeItem?> _getDefaultTheme() async {
+    final themes = await ref.read(apiGetAvailableThemesProvider.future);
+    if (themes.isEmpty) {
+      return null;
+    }
+    final defaultTheme = themes.firstWhereOrNull((e) => e.isDefault,);
+    if (defaultTheme != null) {
+      return defaultTheme;
+    }
+    if (themes.length == 1) {
+      return themes[0];
+    }
+    return null;
   }
 }

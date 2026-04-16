@@ -147,6 +147,9 @@ class _SubmitButton extends ConsumerWidget {
           ref.read(sharedPrefsProvider).saveTheme(themeValue);
           AppColors.primary = after.colorScheme.primary;
         },
+        changed: (_) {
+          ref.read(sharedPrefsProvider).saveSelectedTheme(true);
+        }
       );
       hideLoading();
     } catch (e) {

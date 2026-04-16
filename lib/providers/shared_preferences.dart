@@ -17,6 +17,8 @@ const _currentEnvKey = 'currentEnv';
 const _talkerEnabledKey = 'talkerEnabled';
 const _lastConnectedApiBaseUrlKey = 'lastConnectedApiBaseUrl';
 const _themeKey = 'themeKey';
+const _nextThemeKey = 'nextThemeKey';
+const _selectedThemeKey = 'selectedThemeKey';
 
 @riverpod
 SharedPreferencesWithCache sharedPrefs(Ref ref) => throw UnimplementedError();
@@ -119,5 +121,17 @@ extension SharedPreferencesWithCacheExtension on SharedPreferencesWithCache {
   String? get theme => getString(_themeKey);
   Future<void> saveTheme(String? value) async {
     _setStringValue(_themeKey, value);
+  }
+
+  /// 下次启动时需要加载的主题
+  String? get nextTheme => getString(_nextThemeKey);
+  Future<void> saveNextTheme(String? value) async {
+    _setStringValue(_nextThemeKey, value);
+  }
+
+  /// 是否已经选择过皮肤
+  bool get selectedTheme => getBool(_selectedThemeKey) ?? false;
+  Future<void> saveSelectedTheme(bool value) async {
+    _setBoolValue(_selectedThemeKey, value);
   }
 }

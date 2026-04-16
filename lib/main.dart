@@ -223,14 +223,33 @@ Future<List<Override>> _overrides() async {
   // set locale before any ui
   await setLocaleSettings(sharedPrefs.language);
 
+  /// set theme
+  try {
+    await _loadThemeData(sharedPrefs, overrides);
+  } catch (e) {
+    debugPrint('--------> $e');
+  }
+
+  return overrides;
+}
+
+Future<void> _loadThemeData(
+  SharedPreferencesWithCache sharedPrefs,
+  List<Override> overrides,
+) async {
   /// set theme data
   AppThemeItem? themeItem;
-  if (sharedPrefs.theme != null) {
-    themeItem = AppThemeItem.fromJson(json.decode(sharedPrefs.theme!));
+  if (sharedPrefs.selectedTheme) {
+    if (sharedPrefs.theme != null) {
+      themeItem = AppThemeItem.fromJson(json.decode(sharedPrefs.theme!));
+    }
+  } else {
+    final themeJson = sharedPrefs.nextTheme;
+    if (themeJson != null) {
+      themeItem = AppThemeItem.fromJson(json.decode(themeJson));
+    }
   }
   final themeData = await ThemeHelper.shared.load(themeItem, mode: .light);
   AppColors.primary = themeData.colorScheme.primary;
   overrides.add(initAppThemeDataProvider.overrideWithValue(themeData));
-
-  return overrides;
 }

@@ -1166,12 +1166,7 @@ Future<List<CustomerService>> apiGetCustomerServices(Ref ref, CustomerServiceTyp
 @riverpod
 Future<List<AppThemeItem>> apiGetAvailableThemes(Ref ref) async {
   final dio = ref.read(dioProvider);
-  final vipLevel = ref.read(meProvider).value?.vipLevel;
-  final data = {
-    'scopes': '$vipLevel',
-    'enabled': true,
-  };
-  final response = await dio.post('/theme/queryAvailableForList', data: data);
+  final response = await dio.post('/theme/queryAvailableForList', data: {});
   return (response.apiData as List)
       .map<AppThemeItem>((e) => AppThemeItem.fromJson(e))
       .toList();
