@@ -46,12 +46,12 @@ class ThemeHelper {
     required ThemeMode mode,
     bool forceUpdate = false,
   }) async {
-    if (theme == null) {
+    if (theme == null || theme.code == null) {
       return AppThemeData.system(themeMode: mode);
     }
 
     /// download theme if doesn't exists.
-    final shouldDonwload = await exists(theme.name);
+    final shouldDonwload = await exists(theme.code!);
     if (!shouldDonwload || forceUpdate) {
       await download(
         url: theme.linkUrl,

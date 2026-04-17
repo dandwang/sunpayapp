@@ -317,7 +317,7 @@ class _VipLogo extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider);
-    if (me.value == null) {
+    if (me.value == null || me.value!.vipLevel <= 0) {
       return const SizedBox();
     }
     final primaryColor = ref.watch(appThemeProvider).colorScheme.primary;
@@ -339,7 +339,7 @@ class _VipLogo extends ConsumerWidget {
         children: [
           SvgPicture.asset('assets/diamond_white.svg'),
           Text(
-            'Lv ${me.value?.kycLevel}',
+            'Lv ${me.value?.vipLevel}',
             style: const TextStyle(
               fontSize: 12,
               fontWeight: .bold,

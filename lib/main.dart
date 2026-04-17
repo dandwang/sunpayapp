@@ -73,10 +73,6 @@ class _AppState extends ConsumerState<_App> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
 
-    Future(() {
-      showOverlay(const SplashScreenPage());
-    });
-
     ref.listenManual(appLockEnabledProvider, (_, asyncValue) async {
       if (asyncValue.isLoading || !asyncValue.hasValue) return;
       final enabled = asyncValue.requireValue;

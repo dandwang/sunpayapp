@@ -97,6 +97,7 @@ import 'access_token.dart';
 import 'apis.dart';
 import 'me.dart';
 import '/models/customer_service.dart';
+import '../pages/splash_screen.dart';
 
 part 'router.g.dart';
 
@@ -117,15 +118,25 @@ GoRouter router(Ref ref) {
   logRef(ref, 'RouterProvider');
   // NOTE: use ref.read here instead of ref.watch
   // because we need the state only on app launching
-  final accessToken = ref.read(accessTokenProvider);
-  final initialLocation = accessToken == null
-      ? AppRoute.login.path
-      : AppRoute.home.path;
+  String initialLocation;
+  if (Platform.isAndroid) {
+    initialLocation = AppRoute.splashScreen.path;
+  } else {
+    final accessToken = ref.read(accessTokenProvider);
+    initialLocation = accessToken == null
+        ? AppRoute.login.path
+        : AppRoute.home.path;
+  }
   return GoRouter(
     navigatorKey: rootNavigatorKey,
     initialLocation: initialLocation,
     observers: [_RouteObserver(ref)],
     routes: [
+      GoRoute(
+        path: AppRoute.splashScreen.path,
+        name: AppRoute.splashScreen.name,
+        builder: (context, state) => const SplashScreenPage(),
+      ),
       _signRoute,
       GoRoute(
         name: AppRoute.pinCodeVerify.name,
@@ -299,6 +310,7 @@ class _BottomAppBar extends ConsumerWidget {
     final permissions = ref.read(apiGetPermissionsProvider).value;
     switch (index) {
       case 0: // switch to home page
+        if (navigationShell.currentIndex == 0) return;
         ref
           ..invalidate(apiGetAssetsInfoProvider)
           ..invalidate(unreadNoteListProvider);
@@ -324,6 +336,7 @@ class _BottomAppBar extends ConsumerWidget {
           ref.context.goNamed(AppRoute.scan.name);
         }
       case 2: // switch to me page
+        if (navigationShell.currentIndex == 1) return;
         ref.read(meProvider.notifier).reload();
         ref.invalidate(apiBakongLinkAccountInfoProvider);
         navigationShell.goBranch(1);

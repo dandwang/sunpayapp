@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../utils/overlays.dart';
+import '/providers/access_token.dart';
+import '/utils/routes.dart';
 
 class SplashScreenPage extends ConsumerStatefulWidget {
 
@@ -17,7 +19,12 @@ class _SplashScreenPageState extends ConsumerState<SplashScreenPage> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 2), () {
-      hideOverlay();
+      final accessToken = ref.read(accessTokenProvider);
+      final initialLocation = accessToken == null
+          ? AppRoute.login.path
+          : AppRoute.home.path;
+      // ignore: use_build_context_synchronously
+      ref.context.go(initialLocation);
     });
   }
 
