@@ -19,7 +19,6 @@ import 'providers/utils.dart';
 import '../utils/globals.dart';
 import 'i18n/strings.g.dart';
 import 'pages/pattern_lock.dart';
-import 'pages/splash_screen.dart';
 import 'providers/apis.dart';
 import 'providers/app_env.dart';
 import 'providers/app_info.dart';
