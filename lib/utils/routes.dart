@@ -86,6 +86,7 @@ enum AppRoutePathParameter {
 
 enum AppRouteQueryParameter {
   id,
+  name,
   url,
   shouldDo,
   reason,

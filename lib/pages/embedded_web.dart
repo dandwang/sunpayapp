@@ -21,11 +21,10 @@ import '../widgets/views.dart';
 import 'payment_process.dart';
 import 'pin_code_verify.dart';
 
-const _jsBridge = 'PaiBridge';
-
 class EmbeddedWebPage extends ConsumerStatefulWidget {
-  const EmbeddedWebPage({super.key, required this.url});
+  const EmbeddedWebPage({super.key, required this.url, this.bridgeName});
   final String url;
+  final String? bridgeName;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() {
@@ -111,8 +110,10 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
   }
 
   void injectHandlers() {
+    final isOldHandler = widget.bridgeName != null;
+    final handlerName = widget.bridgeName ?? 'NppWebViewBridge';
     _webViewController?.addJavaScriptHandler(
-      handlerName: _jsBridge,
+      handlerName: handlerName,
       callback: (message) async {
         final args = jsonDecode(message[0]);
         final method = args['method'];
@@ -123,14 +124,22 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
             try {
               final result = await _onPay(params['orderNo']);
               debugPrint('💡💡💡 result: $result');
-              return result;
+              if (isOldHandler) {
+                return result;
+              }
+              return result == true
+                  ? {'success': true, 'data': null}
+                  : {'success': false, 'error': null};
             } catch (e) {
               debugPrint('💡💡💡 error: $e');
-              return null;
+              return isOldHandler
+                  ? null
+                  : {'success': false, 'error': e.toString()};
             }
           case 'language':
-            final lang = LocaleSettings.currentLocale.languageRegionCode;
-            return lang.replaceAll('-', '_');
+            final lang = LocaleSettings.currentLocale.languageRegionCode
+                .replaceAll('-', '_');
+            return isOldHandler ? lang : {'success': true, 'data': lang};
           case 'loading':
             final show = params['show'];
             if (show) {
@@ -138,8 +147,14 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
             } else {
               hideLoading();
             }
+            if (!isOldHandler) {
+              return {'success': true, 'data': null};
+            }
           case 'close':
             context.pop();
+            if (!isOldHandler) {
+              return {'success': true, 'data': null};
+            }
         }
       },
     );
@@ -205,9 +220,7 @@ class _EmbeddedWebPageState extends ConsumerState<EmbeddedWebPage>
     };
 
     return Scaffold(
-      body: SafeArea(
-        child: Stack(children: [webview, ?extraView]),
-      ),
+      body: SafeArea(child: Stack(children: [webview, ?extraView])),
     );
   }
 

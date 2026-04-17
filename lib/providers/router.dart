@@ -352,9 +352,7 @@ class _BottomAppBar extends ConsumerWidget {
         activeIcon: Image.asset('assets/nav_home_selected.png'),
         // label: context.t.home.self,
       ),
-      BottomNavigationBarItem(
-        icon: Image.asset('assets/nav_scan.png'),
-      ),
+      BottomNavigationBarItem(icon: Image.asset('assets/nav_scan.png')),
       BottomNavigationBarItem(
         icon: Image.asset('assets/nav_me.png'),
         activeIcon: Image.asset('assets/nav_me_selected.png'),
@@ -406,9 +404,7 @@ class _BottomAppBar extends ConsumerWidget {
       ),
     );
     return Container(
-      decoration: BoxDecoration(
-        boxShadow: kElevationToShadow[1]
-      ),
+      decoration: BoxDecoration(boxShadow: kElevationToShadow[1]),
       child: child,
     );
   }
@@ -617,6 +613,8 @@ List<StatefulShellBranch> _branches = [
               child: EmbeddedWebPage(
                 url:
                     state.uri.queryParameters[AppRouteQueryParameter.url.name]!,
+                bridgeName:
+                    state.uri.queryParameters[AppRouteQueryParameter.name.name],
               ),
             ),
             routes: [
@@ -788,7 +786,8 @@ List<StatefulShellBranch> _branches = [
             parentNavigatorKey: rootNavigatorKey,
             name: AppRoute.bakongPinModifyConfirm.name,
             path: AppRoute.bakongPinModifyConfirm.path,
-            builder: (context, state) => const BakongPinConfirmPage(type: .modify),
+            builder: (context, state) =>
+                const BakongPinConfirmPage(type: .modify),
           ),
           GoRoute(
             parentNavigatorKey: rootNavigatorKey,
@@ -999,7 +998,7 @@ class _RouteObserver extends NavigatorObserver {
       case 1:
         // back to me page
         ref.read(meProvider.notifier).reload();
-        // ref.invalidate(apiBakongLinkAccountInfoProvider);
+      // ref.invalidate(apiBakongLinkAccountInfoProvider);
       default:
     }
   }
