@@ -68,9 +68,11 @@ class Me extends _$Me {
     try {
       final defaultTheme = await _getDefaultTheme();
       if (defaultTheme == null) {
+        final themeJson = json.encode(AppThemeItem.system.toJson());
+        ref.read(sharedPrefsProvider).saveNextTheme(themeJson);
         return;
       }
-      _downloadedTheme = await ThemeHelper.shared.exists(defaultTheme.name);
+      _downloadedTheme = await ThemeHelper.shared.exists(defaultTheme.code!);
       if (!_downloadedTheme) {
         _downloading = true;
         await ThemeHelper.shared.download(

@@ -54,6 +54,10 @@ class Utils extends _$Utils {
         ref.read(sharedPrefsProvider).saveTheme(null);
         AppColors.primary = after.colorScheme.primary;
       },
+      changed: (_) {
+        ref.read(sharedPrefsProvider).saveSelectedTheme(false);
+        ref.read(sharedPrefsProvider).saveNextTheme(null);
+      }
     );
   }
 
