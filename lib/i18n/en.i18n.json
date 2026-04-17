@@ -895,6 +895,7 @@
     "takePhoto": "Take Photo"
   },
   "themes": {
+    "changed": "Theme changed",
     "confirm": "Ok",
     "default": "System Theme",
     "self": "Theme Center"

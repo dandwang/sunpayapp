@@ -895,6 +895,7 @@
     "takePhoto": "拍照"
   },
   "themes": {
+    "changed": "皮肤更换成功",
     "confirm": "确认更换",
     "default": "系统皮肤",
     "self": "皮肤中心"

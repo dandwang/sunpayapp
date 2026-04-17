@@ -152,6 +152,7 @@ class _SubmitButton extends ConsumerWidget {
         }
       );
       hideLoading();
+      showToast(t.themes.changed);
     } catch (e) {
       showErrorToast(e);
     }
