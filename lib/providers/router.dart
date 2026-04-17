@@ -377,7 +377,7 @@ class _BottomAppBar extends ConsumerWidget {
     final hasBadge = appUpdateInfo != null && appUpdateInfo.unread;
 
     /// 首页
-    final homeButton = GestureDetector(
+    final homeButton = InkWell(
       onTap: () => onTap(ref, 0),
       child: navigationShell.currentIndex == 0
           ? barItems[0].activeIcon
@@ -385,7 +385,7 @@ class _BottomAppBar extends ConsumerWidget {
     );
 
     /// 扫码
-    final scanButton = GestureDetector(
+    final scanButton = InkWell(
       onTap: () => onTap(ref, 1),
       child: barItems[1].icon,
     );
@@ -399,7 +399,7 @@ class _BottomAppBar extends ConsumerWidget {
         child: Badge(backgroundColor: AppColors.red, child: meButton,),
       );
     }
-    meButton = GestureDetector(child: meButton, onTap: () => onTap(ref, 2));
+    meButton = InkWell(child: meButton, onTap: () => onTap(ref, 2));
 
     final child = BottomAppBar(
       height: Platform.isAndroid ? 64 : 56,
