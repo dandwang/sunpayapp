@@ -147,7 +147,7 @@ class _ServicerTile extends StatelessWidget {
                   ),
                 Text(
                   data.name,
-                  style: const TextStyle(fontSize: 12, color: AppColors.grey77),
+                  style: const TextStyle(fontWeight: .bold, fontSize: 14),
                 ),
               ],
             ),
