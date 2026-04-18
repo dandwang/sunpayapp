@@ -25,19 +25,13 @@ Dio dio(Ref ref) {
   final lastConnectedApiBaseUrl = ref
       .read(sharedPrefsProvider)
       .lastConnectedApiBaseUrl;
-  logger.d(
-    '💡💡💡 DioProvider lastConnectedApiBaseUrl $lastConnectedApiBaseUrl',
-  );
   if (lastConnectedApiBaseUrl != null) {
     dio.options.baseUrl = lastConnectedApiBaseUrl;
   }
   ref.listen(apiBaseUrlProvider, (_, asyncValue) {
-    logger.d(
-      '💡💡💡 DioProvider lastConnectedApiBaseUrl1 $asyncValue',
-    );
     if (!asyncValue.ready) return;
     logger.d(
-      '💡💡💡 DioProvider lastConnectedApiBaseUrl2 $asyncValue',
+      'DioProvider apiBaseUrlProvider $asyncValue',
     );
     dio.options.baseUrl = asyncValue.requireValue;
   }, fireImmediately: true);

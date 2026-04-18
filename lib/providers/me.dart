@@ -62,7 +62,10 @@ class Me extends _$Me {
 
   /// 后台下载当前VIP等级的皮肤
   Future<void> _downloadNextTheme(User me) async {
-    if (ref.read(sharedPrefsProvider).selectedTheme) return;
+    if (ref.read(sharedPrefsProvider).selectedTheme) {
+      _checkSelectedTheme();
+      return;
+    }
     if (_downloadedTheme) return;
     if (_downloading) return;
     try {
@@ -90,12 +93,29 @@ class Me extends _$Me {
     }
   }
 
+  Future<void> _checkSelectedTheme() async {
+    try {
+      final selectedThemeStr = ref.read(sharedPrefsProvider).theme;
+      if (selectedThemeStr == null) return;
+      final selectedTheme = AppThemeItem.fromJson(
+        json.decode(selectedThemeStr),
+      );
+      final themes = await ref.read(apiGetAvailableThemesProvider.future);
+      final selectedThemeExists = themes.any(
+        (e) => e.code == selectedTheme.code,
+      );
+      if (selectedThemeExists) return;
+      // clear saved theme
+      ref.read(sharedPrefsProvider).saveTheme(null);
+    } catch (_) {}
+  }
+
   Future<AppThemeItem?> _getDefaultTheme() async {
     final themes = await ref.read(apiGetAvailableThemesProvider.future);
     if (themes.isEmpty) {
       return null;
     }
-    final defaultTheme = themes.firstWhereOrNull((e) => e.isDefault,);
+    final defaultTheme = themes.firstWhereOrNull((e) => e.isDefault);
     if (defaultTheme != null) {
       return defaultTheme;
     }

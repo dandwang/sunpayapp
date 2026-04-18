@@ -89,7 +89,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           image: const AssetImage('assets/home_bg.png'),
           fit: BoxFit.fitWidth,
           alignment: Alignment.topCenter,
-          onError: (_, _) {}
+          onError: (_, _) {},
         ),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -134,7 +134,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   _LivingServiceButtons(),
                   const SizedBox(height: 16),
                   const _CarouselBanners(),
-                  const SizedBox(height: 24,)
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
@@ -208,7 +208,7 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
       assetsInfo.value,
       assetVisible,
       false,
-      subtitleColor
+      subtitleColor,
     );
 
     final assetView = Container(
@@ -243,7 +243,10 @@ class _AssetWithBakongQrCode extends ConsumerWidget {
                         size: AppFontSize.medium,
                         weight: AppFontWeight.semiBold,
                       ),
-                      CopyToClipboardButton(me?.account ?? '', color: titleColor,),
+                      CopyToClipboardButton(
+                        me?.account ?? '',
+                        color: titleColor,
+                      ),
                     ],
                   ),
                 ],
@@ -357,7 +360,7 @@ class _BakongQrCode extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          const SizedBox(height: 16,),
+          const SizedBox(height: 16),
           Expanded(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -408,8 +411,6 @@ class _MainButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(meProvider).value;
-    final isNormalUser = me != null && !me.isReviewer;
-    final hideEntries = !isNormalUser || isBuildingForHuaweiStore;
     final permissions = ref.watch(apiGetPermissionsProvider).value;
     final itemWidth = ((MediaQuery.of(context).size.width - 32) / 3) * 0.8;
     final verticalLine = DottedLine(
@@ -490,23 +491,14 @@ class _MainButtons extends ConsumerWidget {
         showCustomerService(context);
       },
     );
-    final buttons = hideEntries
-        ? [
-            transferButton,
-            billButton,
-            serviceButton,
-            cardsButton,
-            const SizedBox.shrink(),
-            const SizedBox.shrink(),
-          ]
-        : [
-            transferButton,
-            exchangeButton,
-            thunesButton,
-            billButton,
-            serviceButton,
-            cardsButton,
-          ];
+    final buttons = [
+      transferButton,
+      exchangeButton,
+      thunesButton,
+      billButton,
+      serviceButton,
+      cardsButton,
+    ];
     final child = Column(
       children: [
         Row(
@@ -533,10 +525,7 @@ class _MainButtons extends ConsumerWidget {
         ),
       ],
     );
-    return Card(
-      elevation: 0,
-      child: child,
-    );
+    return Card(elevation: 0, child: child);
   }
 }
 
@@ -607,9 +596,7 @@ class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
         try {
           showLoading();
           await enableLocationService();
-          final url = await ref.read(
-            apiGetH5UrlProvider(mechantId).future,
-          );
+          final url = await ref.read(apiGetH5UrlProvider(mechantId).future);
           if (!ref.context.mounted) return;
           ref.context.pushNamed(
             AppRoute.embeddedWeb.name,
@@ -697,7 +684,10 @@ class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
                       Icon(Icons.grid_view_rounded, color: AppColors.primary),
                       Text(
                         t.common.more,
-                        style: TextStyle(color: AppColors.primary, fontWeight: .bold),
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: .bold,
+                        ),
                       ),
                     ],
                   ),
@@ -733,10 +723,13 @@ class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
           ListenableBuilder(
             listenable: scrollController,
             builder: (_, _) {
-              if (!scrollController.hasClients || !scrollController.position.hasContentDimensions) {
+              if (!scrollController.hasClients ||
+                  !scrollController.position.hasContentDimensions) {
                 return const SizedBox.shrink();
               }
-              final deltaX = scrollController.offset / scrollController.position.maxScrollExtent;
+              final deltaX =
+                  scrollController.offset /
+                  scrollController.position.maxScrollExtent;
               final offsetX = deltaX * 2 - 1;
               return Center(
                 child: Container(
@@ -753,14 +746,14 @@ class _LivingServiceButtonsState extends ConsumerState<_LivingServiceButtons> {
                       height: 4,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(2),
-                        color: AppColors.primary
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
                 ),
               );
             },
-          )
+          ),
         ],
       ),
     );
@@ -785,13 +778,13 @@ class _LivingServiceButton extends ConsumerWidget {
       child: Column(
         // mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(assetName, height: 40,),
+          Image.asset(assetName, height: 40),
           Text(
             title,
             maxLines: 2,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-          )
+          ),
         ],
       ),
     );
