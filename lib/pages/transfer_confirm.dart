@@ -162,7 +162,7 @@ class _BottomView extends _Widget {
           )
         else
           Text(
-            data.user.id,
+            data.user.accountId ?? '',
             style: const TextStyle(fontSize: 18, color: AppColors.text),
           ),
       ],
@@ -209,7 +209,7 @@ class _SubmitButton extends ConsumerWidget with _Providers {
       if (!ref.context.mounted) return;
       showPaymentProcess(
         context: ref.context,
-        accountId: data.user.id,
+        accountId: data.user.accountId ?? '',
         asyncPayment: () async {
           String? orderId = order['transferCode'];
           try {
