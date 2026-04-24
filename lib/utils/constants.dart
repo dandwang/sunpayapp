@@ -3,6 +3,7 @@ const appAppleID = '6749543288';
 const appPackageName = 'com.lantoncloud.lantonpay';
 const appUriScheme = 'lanton';
 
+const oldPaiAppScheme = 'paipay';
 const paipayUrlScheme = 'paiex';
 const paipayAppName = 'PAIEX';
 

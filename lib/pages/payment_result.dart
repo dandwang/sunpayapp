@@ -8,24 +8,23 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../utils/misc.dart';
+import '/widgets/scaffolds.dart';
 import '../common/utils/file.dart';
 import '../i18n/strings.g.dart';
+import '../models/batch_transfer.dart';
+import '../models/order.dart';
 import '../models/otc.dart';
 import '../models/payment.dart';
 import '../utils/colors.dart';
-import '../utils/constants.dart';
 import '../utils/overlays.dart';
+import '../utils/sheets.dart';
 import '../widgets/buttons.dart';
 import '../widgets/overlays.dart';
 import '../widgets/saved_to_album.dart';
-import '../models/order.dart';
-import '../utils/sheets.dart';
 import '../widgets/sheets.dart';
-import '../models/batch_transfer.dart';
-import '/widgets/scaffolds.dart';
 
 class PaymentResultPage extends StatelessWidget {
   const PaymentResultPage({super.key, required this.data});
@@ -35,9 +34,7 @@ class PaymentResultPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final isEmbeddedWebResult = data is EmbeddedWebPaymentResult;
     final scaffold = AppScaffold(
-      appBar: ScaffoldAppBar(
-        automaticallyImplyLeading: !isEmbeddedWebResult,
-      ),
+      appBar: ScaffoldAppBar(automaticallyImplyLeading: !isEmbeddedWebResult),
       body: SafeArea(
         child: Column(
           children: [
@@ -64,8 +61,8 @@ class PaymentResultPage extends StatelessWidget {
                   final result = data as OtcPaymentResult;
                   if (result.callbackLaunchUrl != null) {
                     launchUrlString(result.callbackLaunchUrl!);
-                  } else {
-                    launchUrl(Uri(scheme: paipayUrlScheme));
+                  } else if (result.callerAppScheme != null) {
+                    launchExternalApp(result.callerAppScheme!);
                   }
                 },
                 child: Text(
@@ -266,10 +263,7 @@ class _Tile extends StatelessWidget {
           Flexible(child: rightTextLabel),
           SvgPicture.asset(
             'assets/copy_to_clipboard.svg',
-            colorFilter: ColorFilter.mode(
-              AppColors.primary,
-              BlendMode.srcIn,
-            ),
+            colorFilter: ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
           ),
         ],
       );

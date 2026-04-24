@@ -10,6 +10,7 @@ class OtcPaymentResult extends PaymentResult {
   final String? symbol;
   final String? amount;
   final String? callbackLaunchUrl;
+  final String? callerAppScheme;
 
   OtcPaymentResult({
     required super.orderId,
@@ -17,6 +18,7 @@ class OtcPaymentResult extends PaymentResult {
     this.symbol,
     this.amount,
     this.callbackLaunchUrl,
+    this.callerAppScheme,
   }) : super(type: PaymentType.transfer);
 
   factory OtcPaymentResult.failed(String orderId) {

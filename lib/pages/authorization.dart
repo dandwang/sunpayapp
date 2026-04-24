@@ -12,6 +12,7 @@ import '../providers/locale.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 import '../utils/logger.dart';
+import '../utils/misc.dart';
 import '../utils/overlays.dart';
 import '../utils/routes.dart';
 import '../widgets/buttons.dart';
@@ -22,6 +23,7 @@ class AuthorizationPage extends ConsumerStatefulWidget {
   final String authAppId;
   final String authState;
   final String authSign;
+  final String? callerAppScheme;
 
   const AuthorizationPage({
     super.key,
@@ -29,6 +31,7 @@ class AuthorizationPage extends ConsumerStatefulWidget {
     required this.authAppId,
     required this.authState,
     required this.authSign,
+    this.callerAppScheme,
   });
 
   @override
@@ -129,7 +132,9 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                                     final lang = LocaleSettings
                                         .currentLocale
                                         .languageRegionCode;
-                                    final baseUrl = ref.watch(h5DocBaseURLProvider);
+                                    final baseUrl = ref.watch(
+                                      h5DocBaseURLProvider,
+                                    );
                                     final url =
                                         '$baseUrl/setting/doc?type=2&lang=$lang';
                                     context.pushNamed(
@@ -167,7 +172,9 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
                         child: TextButton(
                           onPressed: () {
                             context.goNamed(AppRoute.home.name);
-                            launchUrl(Uri(scheme: paipayUrlScheme));
+                            launchExternalApp(
+                              widget.callerAppScheme ?? oldPaiAppScheme,
+                            );
                           },
                           child: Text(t.common.reject),
                         ),
@@ -194,8 +201,8 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
         ).future,
       );
       if (!mounted) return;
-      final callbackUri = Uri(
-        scheme: paipayUrlScheme,
+      final uri = Uri(
+        scheme: widget.callerAppScheme ?? oldPaiAppScheme,
         path: AppRoutePathParameter.responseAuthorize.name,
         queryParameters: {
           AppRouteQueryParameter.appCode.name: widget.appCode,
@@ -203,9 +210,9 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
           AppRouteQueryParameter.authCode.name: authCode,
         },
       );
-      logger.i('LantonApp launch: $callbackUri');
+      logger.i('LantonApp launch: $uri');
       context.goNamed(AppRoute.home.name);
-      await launchUrl(callbackUri);
+      await launchUrl(uri);
     } catch (e) {
       showErrorToast(e);
     } finally {

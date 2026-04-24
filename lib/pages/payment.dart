@@ -20,6 +20,7 @@ class PaymentPage extends ConsumerStatefulWidget {
   final String amount;
   final String to;
   final String? callbackLaunchUrl;
+  final String? callerAppScheme;
 
   const PaymentPage({
     super.key,
@@ -28,6 +29,7 @@ class PaymentPage extends ConsumerStatefulWidget {
     required this.amount,
     required this.to,
     this.callbackLaunchUrl,
+    this.callerAppScheme,
   });
 
   @override
@@ -150,6 +152,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
             symbol: widget.symbol,
             amount: widget.amount,
             callbackLaunchUrl: widget.callbackLaunchUrl,
+            callerAppScheme: widget.callerAppScheme,
           );
         } catch (e) {
           if (ref.context.mounted) {
@@ -161,6 +164,7 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
             symbol: widget.symbol,
             amount: widget.amount,
             callbackLaunchUrl: widget.callbackLaunchUrl,
+            callerAppScheme: widget.callerAppScheme,
           );
         }
       },
