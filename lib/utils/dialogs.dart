@@ -138,10 +138,10 @@ class _EnvironmentDialogContent extends ConsumerWidget {
           children: [
             const SizedBox(height: 8),
             ...AppEnv.values.map((env) {
-              final selected = currentEnv == env.name;
+              final selected = currentEnv == env;
               return ListTile(
                 title: AppText(
-                  env.name.toUpperCase(),
+                  env.toUpperCase(),
                   size: AppFontSize.medium,
                   weight: AppFontWeight.semiBold,
                 ),
@@ -149,7 +149,7 @@ class _EnvironmentDialogContent extends ConsumerWidget {
                     ? const Icon(Icons.check, color: Colors.green)
                     : null,
                 onTap: () {
-                  ref.read(currentEnvProvider.notifier).set(env.name);
+                  ref.read(currentEnvProvider.notifier).set(env);
                   Navigator.of(context).pop();
                 },
               );

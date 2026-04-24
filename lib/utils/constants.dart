@@ -11,6 +11,8 @@ class AppEnv {
   static const dev = 'dev';
   static const uat = 'uat';
   static const prod = 'prod';
+
+  static List<String> values = [dev, uat, prod];
 }
 
 /// 编译时环境，打包时通过 -d ENV=prod 等传入，运行时不变。
