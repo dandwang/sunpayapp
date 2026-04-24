@@ -60,7 +60,7 @@ String? h5DocBaseURL(Ref ref) {
 @riverpod
 Future<String> host(Ref ref) async {
   final env = ref.watch(currentEnvProvider);
-  if (env == 'prod') {
+  if (env == AppEnv.prod) {
     final builtInHost = await ref.watch(
       availableHostProvider(builtInHosts).future,
     );
