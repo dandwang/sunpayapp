@@ -42,6 +42,12 @@ class AuthorizationPage extends ConsumerStatefulWidget {
 class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
   @override
   Widget build(BuildContext context) {
+    final externalAppImage = widget.callerAppScheme == null
+        ? 'pai_old_logo.png'
+        : 'pai_logo.png';
+    final externalAppName = widget.callerAppScheme == null
+        ? oldPaiAppName
+        : paiAppName;
     return Scaffold(
       appBar: AppBar(title: Text('$appName ${t.common.authorize}')),
       body: SafeArea(
@@ -51,10 +57,10 @@ class _AuthorizationPageState extends ConsumerState<AuthorizationPage> {
             children: [
               Row(
                 children: [
-                  Image.asset('assets/pai_logo.png'),
+                  Image.asset('assets/$externalAppImage'),
                   const SizedBox(width: 8),
                   Text(
-                    t.common.xxxApplyFor(xxx: paipayAppName),
+                    t.common.xxxApplyFor(xxx: externalAppName),
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

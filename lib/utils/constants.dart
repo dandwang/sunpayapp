@@ -4,7 +4,8 @@ const appPackageName = 'com.lantoncloud.lantonpay';
 const appUriScheme = 'lanton';
 
 const oldPaiAppScheme = 'paipay';
-const paipayAppName = 'PAIEX';
+const oldPaiAppName = 'PAI';
+const paiAppName = 'PAIEX';
 
 /// 运行时可选环境枚举，与 [buildEnv] 区分：当前请求发往哪由 provider 决定。
 class AppEnv {
