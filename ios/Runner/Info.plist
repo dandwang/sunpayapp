@@ -41,7 +41,7 @@
 		<false/>
 		<key>LSApplicationQueriesSchemes</key>
 		<array>
-			<string>paipay</string>
+			<string>paiex</string>
 		</array>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>

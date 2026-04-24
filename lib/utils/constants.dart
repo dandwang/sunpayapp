@@ -3,9 +3,8 @@ const appAppleID = '6749543288';
 const appPackageName = 'com.lantoncloud.lantonpay';
 const appUriScheme = 'lanton';
 
-const paipayPackageName = 'com.newpaipay.app';
-const paipayUrlScheme = 'paipay';
-const paipayAppName = 'PaiPay';
+const paipayUrlScheme = 'paiex';
+const paipayAppName = 'PAIEX';
 
 /// 编译时环境，打包时通过 -d ENV=prod 等传入，运行时不变。
 const buildEnv = String.fromEnvironment('ENV', defaultValue: 'dev');
