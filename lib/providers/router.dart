@@ -396,7 +396,7 @@ class _BottomAppBar extends ConsumerWidget {
         : barItems[2].icon;
     if (hasBadge) {
       meButton = Center(
-        child: Badge(backgroundColor: AppColors.red, child: meButton,),
+        child: Badge(backgroundColor: AppColors.red, child: meButton),
       );
     }
     meButton = InkWell(child: meButton, onTap: () => onTap(ref, 2));
@@ -513,11 +513,14 @@ List<StatefulShellBranch> _branches = [
                   parameters[AppRouteQueryParameter.authState.name]!;
               final authSign =
                   parameters[AppRouteQueryParameter.authSign.name]!;
+              final callerAppScheme =
+                  parameters[AppRouteQueryParameter.scheme.name];
               return AuthorizationPage(
                 appCode: appCode,
                 authAppId: authAppId,
                 authState: authState,
                 authSign: authSign,
+                callerAppScheme: callerAppScheme,
               );
             },
           ),
