@@ -59,6 +59,7 @@ abstract class PinCodeContentView extends StatelessWidget {
 /// 默认内容视图, 不包括PIN码输入框和键盘
 class DefaultPinCodeContentView extends PinCodeContentView {
   final bool forUpdate;
+
   const DefaultPinCodeContentView({super.key, required this.forUpdate});
 
   @override
@@ -91,6 +92,7 @@ class DefaultPinCodeContentView extends PinCodeContentView {
 /// 转账验证PIN码时的内容视图, 不包括PIN码输入框和键盘
 class TransferPinCodeContentView extends PinCodeContentView {
   const TransferPinCodeContentView({super.key, required this.data});
+
   final TransferPreview data;
 
   @override
@@ -106,7 +108,7 @@ class TransferPinCodeContentView extends PinCodeContentView {
         ),
         Text.rich(
           TextSpan(
-            text: data.payAmount ?? data.amount,
+            text: data.amount,
             style: textTheme.titleLarge?.copyWith(
               color: AppColors.text,
               fontSize: 20,
@@ -119,6 +121,18 @@ class TransferPinCodeContentView extends PinCodeContentView {
             ],
           ),
         ),
+        if (data.fees != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              '${t.transfer.debitAmount}: ${data.payAmount} ${data.coin}',
+              style: textTheme.bodySmall?.copyWith(color: AppColors.primary),
+            ),
+          ),
         Text.rich(
           TextSpan(
             text: 'to ',
@@ -246,10 +260,13 @@ class BatchTransferContentView extends PinCodeContentView {
 mixin _Providers {
   TextInputProvider get codeProvider =>
       textInputProvider(TextInputClan.pinCode);
+
   StringValueProvider get errorProvider =>
       stringValueProvider(StringValueClan.pinCodeError);
+
   BoolValueProvider get loadingProvider =>
       boolValueProvider(BoolValueClan.pinCodeVerifying);
+
   BoolValueProvider get lockProvider =>
       boolValueProvider(BoolValueClan.pinCodeLocked);
 }
@@ -312,6 +329,7 @@ class _PinCodeVerifyPageState extends ConsumerState<PinCodeVerifyPage> {
 
 class _ErrorText extends ConsumerWidget with _Providers {
   const _ErrorText({required this.forceVerify});
+
   final bool forceVerify;
 
   void onContact(WidgetRef ref) async {
@@ -374,6 +392,7 @@ class _Inputs extends ConsumerWidget with _Providers {
     required this.forceVerify,
     this.dismissWhenForceVerified,
   });
+
   final String? telCode;
   final String? telNo;
   final bool forUpdate;

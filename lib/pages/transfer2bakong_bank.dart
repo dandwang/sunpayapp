@@ -61,9 +61,7 @@ class Transfer2BakongBankPage extends StatelessWidget with TransferMixin {
 
     return AppScaffold(
       useInverse: true,
-      appBar: ScaffoldAppBar(
-        title: Text(t.transfer.self),
-      ),
+      appBar: ScaffoldAppBar(title: Text(t.transfer.self)),
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
@@ -147,6 +145,7 @@ class _SubmitButton extends ConsumerWidget with TransferMixin {
         coin: coin,
         bank: bank,
         remark: ref.read(remarkProvider),
+        fees: ref.read(feeProvider),
       );
       ref.context.pushNamed(AppRoute.transferConfirm.name, extra: data);
     } catch (e) {
