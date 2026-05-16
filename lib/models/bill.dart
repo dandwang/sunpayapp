@@ -394,7 +394,7 @@ abstract class Bill with _$Bill implements IOrderDetailView {
         OrderDetailItem(t.bill.paymentCompany, 'Lanton Pay'),
         OrderDetailItem(t.bill.paymentSymbol, symbol),
         OrderDetailItem(t.bill.paymentAmount, amount),
-        if (bizType.id == BizType.transferOut && fee != null)
+        if ((double.tryParse(fee ?? '0') ?? 0) != 0)
           OrderDetailItem(t.bill.fee, fee ?? '--'),
         if (bizType.id == BizType.pay && isDifferentSymbol) ...[
           OrderDetailItem(t.thunes.arrivalCurrency, originalSymbol ?? ''),
