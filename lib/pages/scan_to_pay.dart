@@ -55,7 +55,8 @@ abstract class _Scan2PayWrapper extends ConsumerWidget {
   _Scan2PayWrapper({required this.payee, required this.config}) {
     initCoin = switch (payee.coin) {
       != null => config.firstWhere((e) => e.currencyCode == payee.coin!.symbol),
-      _ => config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
+      _ =>
+        config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
     };
     canSwithReceiveCoin = payee.amount == null || payee.amount == '0';
   }
@@ -70,7 +71,8 @@ abstract class _Scan2PayStatefulWrapper extends ConsumerStatefulWidget {
   _Scan2PayStatefulWrapper({required this.payee, required this.config}) {
     initCoin = switch (payee.coin) {
       != null => config.firstWhere((e) => e.currencyCode == payee.coin!.symbol),
-      _ => config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
+      _ =>
+        config.firstWhereOrNull((e) => e.currencyCode == 'KHR') ?? config.first,
     };
     canSwithReceiveCoin = payee.amount == null || payee.amount == '0';
   }
@@ -164,7 +166,7 @@ class _Amount extends _Scan2PayWrapper {
     final selectedCoin = await showAppSheet<String>(
       ref.context,
       builder: (_) => ListTileSheet(
-        title: t.transfer.pickCoin, 
+        title: t.transfer.pickCoin,
         items: coins,
         selectedItem: ref.read(scan2PayCoinProvider(initCoin)).currencyCode,
       ),
@@ -198,10 +200,7 @@ class _Amount extends _Scan2PayWrapper {
       ),
     );
     if (canSwithReceiveCoin) {
-      coinView = GestureDetector(
-        child: coinView,
-        onTap: () => onPickCoin(ref),
-      );
+      coinView = GestureDetector(child: coinView, onTap: () => onPickCoin(ref));
     }
     return coinView;
   }
@@ -250,6 +249,10 @@ class _DebitAmountState extends ConsumerState<_DebitAmount> {
       scan2PayBillCoinProvider(widget.initCoin),
       (_, _) => fetchCals(),
     );
+    ref.listenManual(
+      scan2PayCoinProvider(widget.initCoin),
+      (_, _) => fetchCals(),
+    );
   }
 
   void fetchCals() {
@@ -260,16 +263,40 @@ class _DebitAmountState extends ConsumerState<_DebitAmount> {
       try {
         final coin = ref.read(scan2PayCoinProvider(widget.initCoin));
         final billCoin = ref.read(scan2PayBillCoinProvider(widget.initCoin));
-        if (coin.currencyCode == billCoin.currencyCode) {
-          ref.read(scan2PayDebitAmountProvider.notifier).set('');
-          return;
-        }
         final amount = ref.read(scan2PayAmountProvider(widget.payee.amount));
         final decimalAmount = Decimal.tryParse(amount);
         if (decimalAmount == null || decimalAmount == Decimal.zero) {
           ref.read(scan2PayDebitAmountProvider.notifier).set('');
           return;
         }
+
+        // 扣款和到账同一币种
+        if (coin.currencyCode == billCoin.currencyCode) {
+          final fees = coin.fees(1, amount) ?? '';
+          final hasFee =
+              fees.isNotEmpty && Decimal.tryParse(fees) != Decimal.zero;
+
+          if (hasFee) {
+            // 情况1：同一币种并包含手续费，借记金额为 principal + fees
+            final totalDebit = (Decimal.parse(amount) + Decimal.parse(fees))
+                .toString();
+            final firstLine =
+                '${t.transfer.debitAmount}: $totalDebit ${coin.currencyCode}';
+            final secondLine = t.transfer.includeFees(
+              fees: fees,
+              currency: coin.currencyCode,
+            );
+            ref
+                .read(scan2PayDebitAmountProvider.notifier)
+                .set('$firstLine\n$secondLine');
+          } else {
+            // 情况2：同一币种不包含手续费 (保持现状，不展示)
+            ref.read(scan2PayDebitAmountProvider.notifier).set('');
+          }
+          return;
+        }
+
+        // 扣款和到账非同一币种
         final provider = scan2PayCalsProvider(
           billCurrency: billCoin.currencyCode,
           receiveAmount: amount,
@@ -279,9 +306,32 @@ class _DebitAmountState extends ConsumerState<_DebitAmount> {
         final cal = cals.firstWhere(
           (e) => e.payCurrency == billCoin.currencyCode,
         );
-        final debitAmount =
-            '${t.transfer.debitAmount}: ${'${cal.payAmount} ${cal.payCurrency} (${cal.rate})'}';
-        ref.read(scan2PayDebitAmountProvider.notifier).set(debitAmount);
+
+        // 此时扣款金额为 cal.payAmount，计算扣款币种对应的手续费
+        final fees = billCoin.fees(1, cal.payAmount) ?? '';
+        final hasFee =
+            fees.isNotEmpty && Decimal.tryParse(fees) != Decimal.zero;
+
+        // 借记金额为 cal.payAmount + fees
+        final displayPayAmount = hasFee
+            ? (Decimal.parse(cal.payAmount) + Decimal.parse(fees)).toString()
+            : cal.payAmount;
+
+        final firstLine = t.transfer.debitAmountApprox(
+          payAmount: displayPayAmount,
+          payCurrency: cal.payCurrency,
+        );
+        final secondLine = hasFee
+            ? t.transfer.exchangeRateAndFee(
+                rate: cal.rate,
+                fees: fees,
+                currency: billCoin.currencyCode,
+              ) // 情况3：非同一币种并包含手续费
+            : t.transfer.exchangeRateOnly(rate: cal.rate); // 情况4：非同一币种并不包含手续费
+
+        ref
+            .read(scan2PayDebitAmountProvider.notifier)
+            .set('$firstLine\n$secondLine');
       } catch (e) {
         showErrorToast(e);
         ref.read(scan2PayDebitAmountProvider.notifier).set('');
@@ -292,22 +342,31 @@ class _DebitAmountState extends ConsumerState<_DebitAmount> {
   @override
   Widget build(BuildContext context) {
     final debitAmount = ref.watch(scan2PayDebitAmountProvider);
+    final hasNewline = debitAmount.contains('\n');
     return switch (debitAmount.isEmpty) {
       true => const SizedBox(),
       _ => Container(
-        height: 30,
         decoration: BoxDecoration(
           color: const Color(0x1A3253A1),
           borderRadius: BorderRadius.circular(5),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: hasNewline ? 6 : 4,
+        ),
+        margin: const EdgeInsets.only(bottom: 4),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              debitAmount,
-              style: const TextStyle().colored(AppColors.primary),
+            Flexible(
+              child: Text(
+                debitAmount,
+                textAlign: TextAlign.center,
+                style: const TextStyle()
+                    .colored(AppColors.primary)
+                    .copyWith(height: 1.2),
+              ),
             ),
           ],
         ),
@@ -382,11 +441,7 @@ class _BillAccount extends _Scan2PayWrapper {
               billCoin.currencyCode,
               style: const TextStyle().colored(AppColors.primary),
             ),
-            Icon(
-              Icons.keyboard_arrow_down,
-              size: 18,
-              color: AppColors.primary,
-            ),
+            Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.primary),
           ],
         ),
       ),

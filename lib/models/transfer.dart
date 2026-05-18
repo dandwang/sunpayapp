@@ -334,10 +334,12 @@ abstract class TransferCoin with _$TransferCoin {
 
       // 1. 先计算出原始的乘积结果
       final result = Decimal.parse(amount) * Decimal.parse(feeValue!);
-      // 2. 确保保留2位小数并向上取整
-      final ceiledResult =
-          ((result * Decimal.fromInt(100)).ceil() / Decimal.fromInt(100))
-              .toDecimal();
+
+      // 2. 根据币种保留小数并向上取整 (如果是瑞尔 KHR 保留 0 位，美元或其他保留 2 位)
+      final ceiledResult = currencyCode == 'KHR'
+          ? result.ceil()
+          : ((result * Decimal.fromInt(100)).ceil() / Decimal.fromInt(100))
+                .toDecimal();
 
       return ceiledResult.toString();
     }
@@ -349,7 +351,17 @@ abstract class TransferCoin with _$TransferCoin {
     if (outerFeeType == 1) {
       return outerFeeValue;
     }
-    return (Decimal.parse(amount) * Decimal.parse(outerFeeValue!)).toString();
+
+    // 1. 先计算出原始的乘积结果
+    final result = Decimal.parse(amount) * Decimal.parse(outerFeeValue!);
+
+    // 2. 根据币种保留小数并向上取整 (如果是瑞尔 KHR 保留 0 位，美元或其他保留 2 位)
+    final ceiledResult = currencyCode == 'KHR'
+        ? result.ceil()
+        : ((result * Decimal.fromInt(100)).ceil() / Decimal.fromInt(100))
+              .toDecimal();
+
+    return ceiledResult.toString();
   }
 
   bool get allowInputDecimalPoint {
