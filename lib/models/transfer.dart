@@ -58,7 +58,7 @@ class TransferUser {
       mode: TransferMode.lantonPay,
       id: object['bizNo'],
       name: name,
-      isKyced: object['kyc'] == 1,
+      isKyced: object['kyc'] > 0,
       accountId: object['accountNo'],
     );
   }
